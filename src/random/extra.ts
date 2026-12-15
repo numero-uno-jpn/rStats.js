@@ -65,6 +65,9 @@ export function rinvgamma(n: number, alpha: number, options: { beta?: number } =
  * rkumar(2, 2, 3); // [0.5977236, 0.5298335]
  * ```
  *
+ * @param n Number of random variates to generate.
+ * @param a First positive shape parameter of the Kumaraswamy distribution.
+ * @param b Second positive shape parameter of the Kumaraswamy distribution.
  * @category Random numbers
  */
 export function rkumar(n: number, a: number, b: number): number[] {
@@ -86,6 +89,8 @@ export function rkumar(n: number, a: number, b: number): number[] {
  * rpareto(2, { a: 3, b: 1 }); // [1.555872, 1.390286]
  * ```
  *
+ * @param n Number of random values to generate.
+ * @param options Positive scale `a` and shape `b`.
  * @category Random numbers
  */
 export function rpareto(n: number, options: { a?: number; b?: number } = {}): number[] {
@@ -109,6 +114,8 @@ export function rpareto(n: number, options: { a?: number; b?: number } = {}): nu
  * rtriang(2, { a: 0, b: 2, c: 1 }); // [0.6376326, 1.481061]
  * ```
  *
+ * @param n Number of random values to generate.
+ * @param options Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.
  * @category Random numbers
  */
 export function rtriang(n: number, options: { a?: number; b?: number; c?: number } = {}): number[] {
@@ -137,6 +144,8 @@ export function rtriang(n: number, options: { a?: number; b?: number; c?: number
  * rlaplace(2, { mu: 0, sigma: 1 }); // [-0.7551818, 0.1457067]
  * ```
  *
+ * @param n Number of random values to generate.
+ * @param options Location `mu` and positive scale `sigma`.
  * @category Random numbers
  */
 export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {}): number[] {
@@ -164,6 +173,8 @@ export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {
  * rarcsine(2, { a: 0, b: 1 }); // [0.1640851, 0.3044923]
  * ```
  *
+ * @param n Number of random values to generate.
+ * @param options Support interval endpoints `a` and `b`.
  * @category Random numbers
  */
 export function rarcsine(n: number, options: { a?: number; b?: number } = {}): number[] {

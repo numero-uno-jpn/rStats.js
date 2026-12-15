@@ -54,6 +54,8 @@ export interface BoxplotStatsResult {
  * ```
  *
  * @throws RangeError for a negative `coef`.
+ * @param x Numeric sample for the boxplot summary.
+ * @param options See {@link BoxplotStatsOptions}; controls the whisker coefficient and confidence interval.
  * @category Descriptive statistics
  */
 export function boxplotStats(x: Sample, options: BoxplotStatsOptions = {}): BoxplotStatsResult {

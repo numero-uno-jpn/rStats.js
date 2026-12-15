@@ -196,6 +196,9 @@ export interface PairwiseWilcoxTestOptions extends PairwiseOptions, Omit<WilcoxT
  * pairwiseWilcoxTest(x, g).pValue; // [[0.3, NaN], [0.3, 0.3]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response value.
+ * @param options See {@link PairwiseWilcoxTestOptions}; controls the paired / unpaired test and p-value adjustment.
  * @category Multiple comparisons
  */
 export function pairwiseWilcoxTest(

@@ -1,0 +1,151 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pnorm",
+    "name": "pnorm",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the normal cumulative distribution function for a scalar or vector input.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s)."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "normal-options",
+            "required": false,
+            "default": {},
+            "description": "Normal distribution parameters and tail conventions.",
+            "options": [
+              {
+                "id": "mean",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Normal distribution mean."
+              },
+              {
+                "id": "sd",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Normal distribution standard deviation."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return probabilities on the natural-log scale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the normal cumulative distribution function or its upper-tail complement.",
+    "details": [
+      "For a normal random variable X with mean μ and standard deviation σ, the lower-tail result is P(X ≤ q); when lowerTail is false, the upper-tail result P(X > q) is returned.",
+      "The defaults are mean 0, sd 1, lowerTail true, and logP false.",
+      "When logP is true, the returned probability is its natural logarithm.",
+      "NaN in q, mean, or sd produces NaN element-wise.",
+      "A negative sd produces NaN. When sd is zero, the function returns the corresponding step-function endpoint: the lower tail is zero below the mean and one at or above the mean, with upper-tail and log-scale conventions applied.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability or quantile result, with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key other than mean, sd, lowerTail, or logP",
+        "message": "An unknown-option TypeError is raised for pnorm.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s).",
+        "order": 1
+      },
+      {
+        "argument": "options.mean",
+        "widget": "number-input",
+        "label": "Mean",
+        "group": "parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.sd",
+        "widget": "number-input",
+        "label": "Standard deviation",
+        "group": "parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pnorm",
+      "source": "src/distributions/normal.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

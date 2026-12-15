@@ -112,6 +112,10 @@ export interface SurvfitCoxphAt {
  * `"efron"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is
  * that of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit
  * uses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.
+ * @param time Follow-up times for the Cox model.
+ * @param status Event indicator for each observation (1 for event, 0 for censoring).
+ * @param x Numeric covariate matrix, one row per observation.
+ * @param options See {@link SurvfitCoxphOptions}; `newdata` supplies covariate profiles for the predicted curves.
  * @category Survival analysis
  * @example
  * ```ts
@@ -131,6 +135,8 @@ export function survfitCoxph(time: readonly number[], status: readonly number[],
  * const fit = coxph("Surv(time, status) ~ x", { time: [5, 3, 8, 1, 9, 4], status: [1, 1, 0, 1, 0, 1], x: [0, 1, 0, 1, 0, 1] });
  * survfitCoxph(fit, { newdata: { x: [0, 1] } }).surv[1]; // the profile x = 1
  * ```
+ * @param fit A Cox model fitted from a formula.
+ * @param options See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.
  */
 export function survfitCoxph(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
 export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, status?: readonly number[] | SurvfitCoxphFitOptions, x?: readonly (readonly number[])[],

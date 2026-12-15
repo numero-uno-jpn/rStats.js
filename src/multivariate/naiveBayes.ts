@@ -108,6 +108,7 @@ function isNumericColumn(col: ArrayLike<Cell>): boolean {
  *
  * @param formula - `"y ~ ."` or `"y ~ x1 + x2"` (no transformations)
  * @param data - the training rows: the class column and the predictors
+ * @param options - Laplace smoothing, explicit categorical levels, and missing-value handling.
  * @category Multivariate analysis
  * @example
  * ```ts
@@ -120,6 +121,11 @@ export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBaye
 /**
  * A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by
  * `names`) and the classes, as e1071's `naiveBayes(x, y)`.
+ *
+ * @param x - predictor columns, or a numeric matrix with one row per training observation.
+ * @param y - the class label for each row of `x`.
+ * @param options - optional categorical level order, Laplace smoothing, and missing-value handling.
+ * @category Multivariate analysis
  */
 export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[] }): NaiveBayesFit;
 export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[], b: DataFrame | readonly Cell[], options: NaiveBayesOptions & { names?: readonly string[] } = {}): NaiveBayesFit {
@@ -243,9 +249,18 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
  *
  * @param fit - a result of {@link naiveBayes}
  * @param newdata - the new rows: a column per predictor (or rows of a matrix in the order of the predictors)
+ * @param options - choose class labels or raw posterior probabilities and set the small-probability cutoff.
  * @category Multivariate analysis
  */
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: "raw" }): number[][];
+/**
+ * Predict classes or posterior probabilities from a fitted naive Bayes model.
+ *
+ * @param fit - the fitted classifier returned by `naiveBayes`.
+ * @param newdata - predictor columns, or a numeric matrix with one row per observation.
+ * @param options - choose class labels or raw probabilities and configure numerical cutoffs.
+ * @category Multivariate analysis
+ */
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (string | null)[];
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions = {}): (string | null)[] | number[][] {
   checkOptions(options, NAIVE_BAYES_PREDICT_KEYS, "naiveBayesPredict"); // generated: option-keys.mjs

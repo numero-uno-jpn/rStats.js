@@ -44,6 +44,11 @@ export interface MahalanobisOptions {
  * Squared Mahalanobis distances (x - center)' cov^-1 (x - center) of the rows of `x` (a vector is one row). Equivalent
  * to R's `mahalanobis()`. `center` `false` means no centring.
  *
+ * @param x Rows of observations; a vector is treated as one row.
+ * @param center Centre vector, or `false` to calculate distances without centring.
+ * @param cov Covariance matrix; when `options.inverted` is true, supply its inverse.
+ * @param options Whether `cov` is already the inverse covariance matrix.
+ *
  * @example
  * ```ts
  * mahalanobis([[1, 2], [3, 1]], [2, 1.5], [[1, 0.2], [0.2, 0.5]]); // [2.0652, 2.0652]
@@ -111,6 +116,9 @@ export interface CovWtResult {
  * Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are
  * scaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2).
  *
+ * @param x Rows of observations used to calculate the weighted covariance matrix.
+ * @param options Optional weights, correlation output, centring choice, and covariance estimator method.
+ *
  * @example
  * ```ts
  * covWt([[1, 2], [2, 3], [4, 3]], { wt: [1, 2, 1] }).cov;
@@ -168,6 +176,8 @@ export function covWt(x: MatrixInput, options: CovWtOptions = {}): CovWtResult {
  * The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to
  * R's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning "diag(V) had non-positive or NA
  * entries; the non-finite result may be dubious" goes to the warning handler ({@link setWarningHandler}).
+ *
+ * @param V Square covariance matrix.
  *
  * @example
  * ```ts
@@ -238,6 +248,9 @@ function orient(vectors: number[][]): number[][] {
  * to R's `princomp()`. The loadings' signs are fixed by making each column's largest absolute element positive (R's
  * are LAPACK's, so they can differ by sign).
  *
+ * @param x Rows of observations; pass `null` when supplying `options.covmat`.
+ * @param options Whether to use the correlation matrix, supply a covariance matrix, and compute scores.
+ *
  * @example
  * ```ts
  * const pc = princomp([[2.1, 1.0], [3.4, 0.7], [1.9, 1.5], [5.2, 2.2], [4.4, 1.9]]);
@@ -304,6 +317,9 @@ function princompScores(fit: PrincompResult, rows: number[][]): number[][] {
  * The scores of new rows on the components of a `princomp` fit: (x - center) / scale times the loadings. Equivalent
  * to R's `predict.princomp()`.
  *
+ * @param fit Fitted principal-components result returned by {@link princomp}.
+ * @param newdata New observations with columns in the same order as the fitted data; a vector is treated as one row.
+ *
  * @example
  * ```ts
  * const pc = princomp([[2.1, 1.0], [3.4, 0.7], [1.9, 1.5], [5.2, 2.2], [4.4, 1.9]]);
@@ -327,6 +343,7 @@ export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Samp
  * princompSummary(princomp([[2.1, 1.0], [3.4, 0.7], [1.9, 1.5], [5.2, 2.2], [4.4, 1.9]])).proportion;
  * ```
  *
+ * @param fit Result returned by {@link princomp}.
  * @category Multivariate analysis
  */
 export function princompSummary(fit: PrincompResult): {
@@ -361,6 +378,9 @@ export interface VarimaxOptions {
 /**
  * Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated
  * loadings and the rotation matrix (loadings = x rotmat).
+ *
+ * @param x Loadings matrix, with variables in rows and factors in columns.
+ * @param options Whether to apply Kaiser normalisation and the relative convergence tolerance.
  *
  * @example
  * ```ts
@@ -425,6 +445,9 @@ export interface PromaxOptions {
 /**
  * Promax (oblique) rotation of a loadings matrix after a normalised varimax. Equivalent to R's `promax()`. Returns the
  * rotated loadings and the rotation matrix (loadings = x rotmat).
+ *
+ * @param x Loadings matrix, with variables in rows and factors in columns.
+ * @param options Power of the target pattern used by the promax rotation.
  *
  * @example
  * ```ts

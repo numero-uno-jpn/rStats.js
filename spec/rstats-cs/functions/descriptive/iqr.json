@@ -1,0 +1,141 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.iqr",
+    "name": "IQR",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "interquartile range"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Return the difference between the third and first quartiles.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "quantile-options",
+            "required": false,
+            "default": {},
+            "description": "Quantile definition and missing-value handling.",
+            "options": [
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "default": 7,
+                "description": "Hyndman-Fan quantile definition, integer 1 through 9."
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN observations before computing."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes the interquartile range as the 0.75 quantile minus the 0.25 quantile.",
+    "details": [
+      "The result is Q(0.75) − Q(0.25), using the selected Hyndman-Fan quantile definition.",
+      "The default quantile definition is type 7.",
+      "NaN observations raise RangeError unless naRm is true, in which case they are removed.",
+      "An empty retained sample yields NaN because both requested quantiles are NaN."
+    ],
+    "statisticalNotes": [
+      "The numerical value of the interquartile range can depend on the selected quantile definition for finite samples."
+    ]
+  },
+  "result": {
+    "type": "number",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is not an integer in 1..9",
+        "message": "A RangeError states that type must be an integer in 1..9.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "x contains NaN and naRm is false",
+        "message": "A RangeError states that missing values are not allowed when naRm is false.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than type or naRm",
+        "message": "An unknown-option TypeError is raised for IQR.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "label": "Quantile definition",
+        "group": "advanced",
+        "order": 2,
+        "advanced": true,
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "group": "advanced",
+        "order": 3,
+        "advanced": true
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "IQR",
+      "source": "src/descriptive/quantile.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

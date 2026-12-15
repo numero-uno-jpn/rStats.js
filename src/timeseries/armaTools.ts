@@ -94,6 +94,9 @@ export interface ArmaAcfOptions {
  * ```
  *
  * @throws RangeError for an empty model, missing coefficients, a non-stationary AR part or a negative lagMax.
+ * @param ar Autoregressive coefficients.
+ * @param ma Moving-average coefficients.
+ * @param options See {@link ArmaAcfOptions}; selects the maximum lag and ACF versus PACF.
  * @category Time series
  */
 export function armaAcf(ar: readonly number[] = [], ma: readonly number[] = [], options: ArmaAcfOptions = {}): number[] {
@@ -142,6 +145,9 @@ export function armaAcf(ar: readonly number[] = [], ma: readonly number[] = [], 
  * ```
  *
  * @throws RangeError for lagMax below 1.
+ * @param ar Autoregressive coefficients.
+ * @param ma Moving-average coefficients.
+ * @param lagMax Number of MA-infinity weights to return.
  * @category Time series
  */
 export function armaToMa(ar: readonly number[] = [], ma: readonly number[] = [], lagMax: number): number[] {
@@ -225,6 +231,9 @@ export interface ArimaSimOptions {
  *
  * @throws RangeError for a non-stationary AR part, an inconsistent order, n not a positive integer, a burn-in shorter
  *   than p + q, or innovations that are too short.
+ * @param model ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process.
+ * @param n Number of innovations to generate (before integration adds the initial differencing values).
+ * @param options See {@link ArimaSimOptions}; controls burn-in and optional supplied innovations.
  * @category Time series
  */
 export function arimaSim(model: ArimaSimModel, n: number, options: ArimaSimOptions = {}): number[] {

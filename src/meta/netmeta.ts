@@ -211,6 +211,23 @@ function checkMultiarm(TE: readonly number[], t1: readonly string[], t2: readonl
 const matOf = (trts: readonly string[], f: (i: number, j: number) => number): TreatmentMatrix => ({ rows: [...trts], cols: [...trts], values: trts.map((_, i) => trts.map((__, j) => f(i, j))) });
 
 /**
+ * Options for a frequentist network meta-analysis.
+ * @category Meta-analysis
+ */
+interface NetmetaOptions {
+  /** Treatment used as the reference for relative treatment effects. */
+  referenceGroup?: string;
+  /** Confidence level used for heterogeneity intervals. */
+  level?: number;
+  /** Confidence level used for network common- and random-effects estimates. */
+  levelMa?: number;
+  /** Confidence level used for prediction intervals. */
+  levelPredict?: number;
+  /** Prespecified between-study heterogeneity variance; when omitted it is estimated from the network. */
+  tau2?: number;
+}
+
+/**
  * Frequentist network meta-analysis (netmeta's `netmeta()`): contrasts TE (treat1 versus treat2) with standard errors
  * seTE from studies studlab; the common effects by weighted least squares on the network graph (Ruecker 2012; multi-arm
  * studies by the effective resistances of their comparisons), Q on sum(arms - 1) - (n - 1) df, tau2 by the DL
@@ -218,9 +235,15 @@ const matOf = (trts: readonly string[], f: (i: number, j: number) => number): Tr
  * prediction interval (t on df.Q), and Q split into heterogeneity (within designs) and inconsistency (between).
  * Equivalent to `netmeta::netmeta()` in R.
  *
+ * @param TE Direct treatment-effect estimates, each comparing the treatment in `treat1` with the treatment in `treat2`.
+ * @param seTE Standard errors corresponding to the direct treatment-effect estimates in `TE`.
+ * @param treat1 First treatment label for each direct comparison.
+ * @param treat2 Second treatment label for each direct comparison.
+ * @param studlab Study identifier for each direct comparison; comparisons with the same identifier belong to the same study.
+ * @param options Reference treatment, confidence levels, and optional prespecified heterogeneity variance.
  * @category Meta-analysis
  */
-export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: { referenceGroup?: string; level?: number; levelMa?: number; levelPredict?: number; tau2?: number } = {}): NetmetaResult {
+export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: NetmetaOptions = {}): NetmetaResult {
   checkOptions(options, NETMETA_KEYS, "netmeta"); // generated: option-keys.mjs
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
@@ -352,6 +375,8 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
  * pnorm((TE_i - TE_j) / se_ij) when undesirable.
  * Equivalent to `netmeta::netrank()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Selects common or random effects and whether smaller or larger values are desirable.
  * @category Meta-analysis
  */
 export function netrank(fit: NetmetaResult, options: { random?: boolean; smallValues?: "desirable" | "undesirable" } = {}): Record<string, number> {
@@ -396,6 +421,7 @@ export interface NetsplitPart {
  * when the fit has none) is written "other:reference", as netmeta.
  * Equivalent to `netmeta::netsplit()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
  * @category Meta-analysis
  */
 export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & {
@@ -446,6 +472,9 @@ export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect
  * studies k, treatments n and comparisons, and the distance matrix (shortest path lengths; Infinity between subnets).
  * Equivalent to `netmeta::netconnection()` in R.
  *
+ * @param treat1 First treatment label for each study contrast.
+ * @param treat2 Second treatment label for each study contrast, parallel to `treat1`.
+ * @param studlab Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.
  * @category Meta-analysis
  */
 export function netconnection(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): {
@@ -517,6 +546,7 @@ const designsOf = (fit: NetmetaResult): Map<string, string> => {
  * number of arms, then alphabetically.
  * Equivalent to `netmeta::decomp.design()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
  * @category Meta-analysis
  */
 export function decompDesign(fit: NetmetaResult): DecompDesignResult {
@@ -546,6 +576,8 @@ export function decompDesign(fit: NetmetaResult): DecompDesignResult {
  * common-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).
  * Equivalent to `netmeta::netmeasures()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Selects random effects (default) or common effects.
  * @category Meta-analysis
  */
 export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = {}): {
@@ -576,6 +608,8 @@ export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = 
  * at least 0) when any arm has 0 or n events (log 74); continuous (`mean`, `sd`, `n`; sm "MD").
  * Equivalent to `netmeta::pairwise()` in R.
  *
+ * @param data Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.
+ * @param options Selects the effect measure for binary or continuous outcomes and the continuity correction for zero cells.
  * @category Meta-analysis
  */
 export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { sm?: "OR" | "RR" | "RD" | "MD"; incr?: number } = {}): {
@@ -671,15 +705,31 @@ export interface NetcombResult {
 }
 
 /**
+ * Options for the additive component network meta-analysis.
+ */
+interface DiscombOptions {
+  /** Treatment label whose component is treated as inactive and omitted from the component estimates. */
+  inactive?: string;
+  /** Separator used to split combination-treatment labels into component names. */
+  sep?: string;
+}
+
+/**
  * The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network
  * may be disconnected): treatments are "+"-joined components; the components' effects by weighted least squares on
  * X = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares
  * on comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix (two-arm studies; log 77).
  * Equivalent to `netmeta::discomb()` in R.
  *
+ * @param TE Direct treatment-effect estimates for each comparison.
+ * @param seTE Standard errors corresponding to the treatment-effect estimates.
+ * @param treat1 First treatment label for each comparison; combination labels are split into components.
+ * @param treat2 Second treatment label for each comparison; combination labels are split into components.
+ * @param studlab Study identifier for each direct comparison.
+ * @param options Inactive component and separator used in combination-treatment labels.
  * @category Meta-analysis
  */
-export function discomb(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: { inactive?: string; sep?: string } = {}): NetcombResult {
+export function discomb(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: DiscombOptions = {}): NetcombResult {
   checkOptions(options, DISCOMB_KEYS, "discomb"); // generated: option-keys.mjs
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
@@ -738,6 +788,8 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
 /**
  * {@link discomb} for a fitted network (netmeta's `netcomb()`). Equivalent to `netmeta::netcomb()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Controls the display of inactive treatments and comparison labels.
  * @category Meta-analysis
  */
 export function netcomb(fit: NetmetaResult, options: { inactive?: string; sep?: string } = {}): NetcombResult {
@@ -786,6 +838,20 @@ function formatRVector(xs: readonly number[]): string[] {
 /** R's round(x, digits) for the league table (digits a whole number): the decimal string of x at `digits` places */
 const roundTo = (x: number, digits: number): number => (Number.isFinite(x) ? Number(x.toFixed(Math.min(digits, 100))) + 0 : x);
 
+
+/** Options of {@link netleague}. */
+interface NetleagueOptions {
+  /** Use random-effects (default) or common-effect network estimates. */
+  random?: boolean;
+  /** Number of decimal places for estimates and interval limits. Default 2. */
+  digits?: number;
+  /** Opening bracket for confidence intervals. Default "(". */
+  bracket?: "(" | "[";
+  /** Separator between lower and upper confidence limits. Default " to ".
+ */
+  separator?: string;
+}
+
 /**
  * The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network
  * estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct
@@ -796,9 +862,11 @@ const roundTo = (x: number, digits: number): number => (Number.isFinite(x) ? Num
  * common decimals with trailing zeros dropped, a common width, scientific notation where it is narrower (1e+08).
  * Equivalent to `netmeta::netleague()` in R.
  *
+ * @param fit A fitted network meta-analysis returned by {@link netmeta}.
+ * @param options See {@link NetleagueOptions}.
  * @category Meta-analysis
  */
-export function netleague(fit: NetmetaResult, options: { random?: boolean; digits?: number; bracket?: "(" | "["; separator?: string } = {}): string[][] {
+export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): string[][] {
   checkOptions(options, NETLEAGUE_KEYS, "netleague"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const digits = options.digits ?? 2;
   // (R's message for a negative digits; a fractional one, which R's round takes, is an error here)
@@ -829,6 +897,7 @@ export function netleague(fit: NetmetaResult, options: { random?: boolean; digit
  * one" (M0[i][j] = 1: i directly above j).
  * Equivalent to `netmeta::netposet()` in R.
  *
+ * @param P Matrix of treatment ranking scores, with treatments in rows and outcomes in columns; scores must lie in [0, 1] or be missing.
  * @category Meta-analysis
  */
 export function netposet(P: readonly (readonly number[])[]): number[][] {

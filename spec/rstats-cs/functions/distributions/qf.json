@@ -1,0 +1,172 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qf",
+    "name": "qf",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized quantile evaluation.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "df1",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Numerator degrees of freedom."
+          },
+          {
+            "id": "df2",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Denominator degrees of freedom."
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "f-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter; omission selects the central F distribution."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return probabilities on the natural-log scale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the quantile of the F distribution.",
+    "details": [
+      "The quantile is the inverse lower- or upper-tail probability of the central or noncentral F distribution.",
+      "The support is non-negative. Both degrees of freedom must be positive; a supplied noncentrality parameter must be valid for the noncentral F distribution.",
+      "lowerTail defaults to true; false selects the upper tail. logP defaults to false; true uses natural-log probability input or output.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "Omitting ncp selects the central F distribution; supplying ncp selects the noncentral F distribution.",
+      "The defaults are lowerTail = true and logP = false."
+    ],
+    "statisticalNotes": [
+      "The lower- and upper-tail conventions are selected independently of the probability log scale."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for qf.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "df1",
+        "widget": "number-input",
+        "label": "df1",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "df2",
+        "widget": "number-input",
+        "label": "df2",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "ncp",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 5
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 6
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qf",
+      "source": "src/distributions/f.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

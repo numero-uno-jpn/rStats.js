@@ -1,0 +1,138 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qexp",
+    "name": "qexp",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the exponential quantile function.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "exponential-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Exponential rate and output options.",
+            "options": [
+              {
+                "id": "rate",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Rate parameter."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use log probabilities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse exponential cumulative distribution function.",
+    "details": [
+      "For lowerTail true, the quantile is −log(1 − p)/λ; for lowerTail false, it is −log(p)/λ.",
+      "The default rate is 1, lowerTail is true, and logP is false.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "Probability endpoints map to zero or positive infinity according to the requested tail; invalid probability inputs produce NaN.",
+      "NaN in p or rate produces NaN. A negative rate produces NaN.",
+      "A zero rate gives infinite interior quantiles; an infinite rate gives zero interior quantiles.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for qexp.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s), or log probabilities when logP is true.",
+        "order": 1
+      },
+      {
+        "argument": "options.rate",
+        "widget": "number-input",
+        "label": "Rate",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 3
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qexp",
+      "source": "src/distributions/exponential.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

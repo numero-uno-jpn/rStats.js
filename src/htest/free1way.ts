@@ -585,6 +585,9 @@ function startThetas(blocks: readonly Block[], L: LinkFns): number[][] {
  *
  * @throws RangeError for fewer than two groups or two response values, lengths that differ, negative weights, or
  *   infinite or missing values in the response.
+ * @param yIn Numeric response values, one per observation.
+ * @param groups Group label for each response value.
+ * @param options See {@link Free1wayOptions}; controls the model, link, and fitting procedure.
  * @category Hypothesis tests
  */
 export function free1way(yIn: readonly number[], groups: readonly (string | number)[], options: Free1wayOptions = {}): Free1wayResult {
@@ -922,6 +925,8 @@ export interface Free1waySummary {
  * ```
  *
  * @throws RangeError for a one-sided alternative with several coefficients or with the likelihood ratio test.
+ * @param fit Result returned by {@link free1way}.
+ * @param options Selects the test statistic and alternative hypothesis for the summary.
  * @category Hypothesis tests
  */
 export function free1waySummary(fit: Free1wayResult, options: { test?: Free1wayTest; alternative?: "two.sided" | "less" | "greater" } = {}): Free1waySummary {
@@ -999,6 +1004,8 @@ export interface Free1wayConfintOptions {
  * ```
  *
  * @throws RangeError for the permutation interval with more than two groups.
+ * @param fit Result returned by {@link free1way}.
+ * @param options See {@link Free1wayConfintOptions}; controls the confidence level and interval method.
  * @category Hypothesis tests
  */
 export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOptions = {}): number[][] {
@@ -1157,6 +1164,8 @@ function shifted(L: LinkFns, u: number, delta: number): number {
  * ```
  *
  * @throws RangeError for a negative size, n not a positive integer, or an unknown link.
+ * @param n Number of observations to generate.
+ * @param options See {@link Free1wayDesign}; specifies the group sizes and simulation design.
  * @category Hypothesis tests
  */
 export function rfree1way(n: number, options: Free1wayDesign = {}): {
@@ -1222,6 +1231,8 @@ export interface PowerFree1wayOptions extends Free1wayDesign {
  *
  * @throws RangeError for a design that is not valid (also a `mu` of another length than 1 or the number of shifts), n
  *   and power both missing, or n, delta and power all given (as R).
+ * @param n Sample size to evaluate, or `null` when sample size is the quantity to solve for.
+ * @param options See {@link PowerFree1wayOptions}; supplies the effect, design, and target power or significance level.
  * @category Hypothesis tests
  */
 export function powerFree1wayTest(n: number | null, options: PowerFree1wayOptions = {}): {

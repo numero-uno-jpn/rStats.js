@@ -225,6 +225,10 @@ function rowCount(data: DataFrame): number {
  * first factor varying fastest), named by joining the levels with `sep`, the empty ones included unless `drop`.
  * Values whose label is missing are left out.
  *
+ * @param x Values or data-frame rows to partition into groups.
+ * @param f One grouping-label vector, or one label vector per grouping factor.
+ * @param options Whether to drop empty combinations and the separator used to join multi-factor group names.
+ *
  * @example
  * ```ts
  * split([1, 2, 3], ["b", "a", "b"]); // Map { "a" => [2], "b" => [1, 3] }
@@ -233,6 +237,12 @@ function rowCount(data: DataFrame): number {
  * @category Data frames
  */
 export function split(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>;
+/** Split a typed numeric vector into groups.
+ * @param x Numeric values to partition into groups.
+ * @param f Group labels, or one label vector per grouping factor.
+ * @param options Whether to drop empty combinations and the separator used to join multi-factor group names.
+ * @category Data frames
+ */
 export function split(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>;
 export function split<T>(x: readonly T[], f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, T[]>;
 export function split<T>(
@@ -387,6 +397,10 @@ function aggregateRows(
  * and one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1
  * values, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).
  *
+ * @param formula Formula describing the response columns and grouping variables.
+ * @param data Data frame containing the formula variables.
+ * @param fun Function applied to each group's values in each response column.
+ *
  * @example
  * ```ts
  * aggregate("y ~ g", { y: [1, 2, 3, 4], g: ["b", "a", "b", "a"] }, mean); // { g: ["a", "b"], y: [3, 2] }
@@ -395,6 +409,13 @@ function aggregateRows(
  * @category Data frames
  */
 export function aggregate(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame;
+/**
+ * Data-frame form of aggregation by one or more label columns.
+ *
+ * @param x Data frame whose numeric columns are summarised.
+ * @param by Named grouping-label columns, one label per row.
+ * @param fun Function applied to each group's values in each response column.
+ */
 export function aggregate(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame;
 export function aggregate(
   first: string | DataFrame,

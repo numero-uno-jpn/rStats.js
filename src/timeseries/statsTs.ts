@@ -26,15 +26,30 @@ const ARIMA0_KEYS = ["order", "seasonal", "frequency", "includeMean", "delta"] a
 // ---------------------------------------------------------------------------------------------------------------
 // filter
 
+/** Options for linear filtering of a time series. */
+interface TsFilterOptions {
+  /** Filtering method: finite convolution or recursive filtering. */
+  method?: "convolution" | "recursive";
+  /** For convolution, 1 is one-sided and 2 is centered. */
+  sides?: 1 | 2;
+  /** Whether convolution wraps values around the ends of the series. */
+  circular?: boolean;
+  /** Initial past outputs for recursive filtering, most recent value first. */
+  init?: readonly number[];
+}
+
 /**
  * Linear filtering of a series (stats' `filter()`): convolution, y_i = sum_j f_j x_{i + o - (j - 1)} with o = 0 for
  * `sides: 1` and floor(p / 2) for `sides: 2` (NaN where an index falls outside, or wrapped with `circular`), or
  * recursive, y_i = x_i + sum_j f_j y_{i - j} with `init` (the most recent value first, as R).
  * Equivalent to R's `filter()`.
  *
+ * @param x Input time-series observations.
+ * @param f Filter coefficients, applied in the order described by the selected filtering method.
+ * @param options Convolution or recursive method, one-sided/centered alignment, circular boundaries, and recursive initial values.
  * @category Time series
  */
-export function tsFilter(x: readonly number[], f: readonly number[], options: { method?: "convolution" | "recursive"; sides?: 1 | 2; circular?: boolean; init?: readonly number[] } = {}): number[] {
+export function tsFilter(x: readonly number[], f: readonly number[], options: TsFilterOptions = {}): number[] {
   checkOptions(options, TS_FILTER_KEYS, "tsFilter"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   f = naNumbers(f); // generated: na-normalize.mjs
@@ -68,15 +83,39 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: { 
 // ---------------------------------------------------------------------------------------------------------------
 // Box.test
 
+
+/** Options of {@link boxTest}. */
+interface BoxTestOptions {
+  /** Number of autocorrelation lags included. Default 1. */
+  lag?: number;
+  /** Test statistic: Box-Pierce (default) or Ljung-Box. */
+  type?: "Box-Pierce" | "Ljung-Box";
+  /** Degrees of freedom consumed by fitted model parameters. Default 0. */
+  fitdf?: number;
+}
+
+/** Options of {@link decompose}. */
+interface DecomposeOptions {
+  /** Seasonal period; required and must exceed 1. */
+  frequency: number;
+  /** Decomposition type: additive (default) or multiplicative. */
+  type?: "additive" | "multiplicative";
+  /** Symmetric moving-average filter; defaults to the classical frequency-dependent filter.
+ */
+  filter?: readonly number[];
+}
+
 /**
  * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
  * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
  * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
  * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
  *
+ * @param x Numeric time-series observations.
+ * @param options See {@link BoxTestOptions}.
  * @category Time series
  */
-export function boxTest(x: readonly number[], options: { lag?: number; type?: "Box-Pierce" | "Ljung-Box"; fitdf?: number } = {}): {
+export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
   /** The test statistic Q. */
   statistic: number;
   /** The degrees of freedom of the chi-squared distribution (lag - fitdf). */
@@ -120,14 +159,28 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
 // ---------------------------------------------------------------------------------------------------------------
 // diffinv
 
+
+/** Options of {@link diffinv}. */
+interface DiffInvOptions {
+  /** Lag of the differencing operation. Default 1. */
+  lag?: number;
+  /** Number of times differencing was applied. Default 1. */
+  differences?: number;
+  /** Initial values for the inverse operation; length must equal lag * differences. Default all zeros.
+ */
+  xi?: readonly number[];
+}
+
 /**
  * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
  * times, starting from `xi` (zeros by default).
  * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
  *
+ * @param x Differenced time-series values.
+ * @param options See {@link DiffInvOptions}.
  * @category Time series
  */
-export function diffinv(x: readonly number[], options: { lag?: number; differences?: number; xi?: readonly number[] } = {}): number[] {
+export function diffinv(x: readonly number[], options: DiffInvOptions = {}): number[] {
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["xi"]); // generated: na-normalize.mjs
@@ -177,9 +230,11 @@ export interface DecomposeResult {
  * of the first observation in the cycle; `figure` starts at that position, as R's.
  * Equivalent to R's `decompose()`.
  *
+ * @param x Numeric seasonal time series with at least two complete periods.
+ * @param options See {@link DecomposeOptions}.
  * @category Time series
  */
-export function decompose(x: readonly number[], options: { frequency: number; type?: "additive" | "multiplicative"; filter?: readonly number[] }): DecomposeResult {
+export function decompose(x: readonly number[], options: DecomposeOptions): DecomposeResult {
   checkOptions(options, DECOMPOSE_KEYS, "decompose"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["filter"]); // generated: na-normalize.mjs
@@ -241,15 +296,31 @@ export interface ArResult {
   arScale?: { varPred: number; c: number };
 }
 
+/** Options for autoregressive model fitting. */
+interface ArOptions {
+  /** Estimation method: Yule-Walker, Burg, ordinary least squares, or maximum likelihood. */
+  method?: "yule-walker" | "burg" | "ols" | "mle";
+  /** Largest autoregressive order considered when selecting by AIC. */
+  orderMax?: number;
+  /** Whether to choose the order by AIC; false fits the maximum order. */
+  aic?: boolean;
+  /** Whether to subtract the sample mean before estimating autoregressive coefficients. */
+  demean?: boolean;
+  /** Autocovariance denominator convention used by Yule-Walker estimation. */
+  varMethod?: 1 | 2;
+}
+
 /**
  * Fits an autoregressive model with the order chosen by AIC (stats' `ar()`): Yule-Walker (default), Burg, OLS or MLE
  * (arima0 for each order; OLS and MLE with `aic: false` fit the order `orderMax` alone). As R's, a given `orderMax` is truncated and
  * must be below the number of values, and OLS fits an intercept only with `demean`.
  * Equivalent to R's `ar()`.
  *
+ * @param x Univariate time-series observations used to fit the autoregressive process.
+ * @param options Estimation method, maximum candidate order, AIC selection, centering, and autocovariance convention.
  * @category Time series
  */
-export function ar(x: readonly number[], options: { method?: "yule-walker" | "burg" | "ols" | "mle"; orderMax?: number; aic?: boolean; demean?: boolean; varMethod?: 1 | 2 } = {}): ArResult {
+export function ar(x: readonly number[], options: ArOptions = {}): ArResult {
   checkOptions(options, AR_KEYS, "ar"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // missing values and series of one value: errors, as R's (log 107)
@@ -360,6 +431,8 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
 /**
  * Predictions from an {@link ar} fit (stats' `predict.ar`): the AR recursion about the mean, se = sqrt(var.pred cumsum(psi^2)). Equivalent to R's `predict()`.
  *
+ * @param fit Result returned by {@link ar}.
+ * @param nAhead Number of future observations to predict (default 1).
  * @category Time series
  */
 export function predictAr(fit: ArResult, nAhead = 1): {
@@ -423,15 +496,31 @@ function arima0Filter(w: readonly number[], phi: readonly number[], theta: reado
   return { ssq, sumlog, n: resid.filter((v) => !Number.isNaN(v)).length, resid };
 }
 
+/** Options for the conditional-likelihood ARIMA fit. */
+interface Arima0Options {
+  /** Nonseasonal ARIMA orders [p, d, q]. */
+  order?: readonly [number, number, number];
+  /** Seasonal ARIMA orders [P, D, Q]. */
+  seasonal?: readonly [number, number, number];
+  /** Seasonal period of the time series. */
+  frequency?: number;
+  /** Whether to include a mean when no differencing is applied. */
+  includeMean?: boolean;
+  /** Prediction-variance convergence threshold; a negative value requests the exact likelihood. */
+  delta?: number;
+}
+
 /**
  * stats' `arima0()`: an ARIMA model by maximum likelihood of the differenced series (no diffuse prior; the mean with
  * `includeMean` when d + D = 0), with R's fast recursions once the prediction variance is within `delta` of its limit
  * (default 0.01, as R; a negative delta gives the exact likelihood, equal to arima's). Log 84, 87.
  * Equivalent to R's `arima0()`.
  *
+ * @param x Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.
+ * @param options Nonseasonal and seasonal orders, seasonal period, mean inclusion, and the fast-recursion threshold.
  * @category Time series
  */
-export function arima0(x: readonly number[], options: { order?: readonly [number, number, number]; seasonal?: readonly [number, number, number]; frequency?: number; includeMean?: boolean; delta?: number } = {}): ArimaResult {
+export function arima0(x: readonly number[], options: Arima0Options = {}): ArimaResult {
   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal"]); // generated: na-normalize.mjs

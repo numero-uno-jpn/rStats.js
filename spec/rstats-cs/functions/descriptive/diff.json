@@ -1,0 +1,117 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.diff",
+    "name": "diff",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute diff for an ordered numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "diff-options",
+            "required": false,
+            "default": {},
+            "description": "Lag and number of differencing passes.",
+            "options": [
+              {
+                "id": "lag",
+                "type": "integer",
+                "required": false,
+                "default": 1,
+                "description": "Positive integer lag."
+              },
+              {
+                "id": "differences",
+                "type": "integer",
+                "required": false,
+                "default": 1,
+                "description": "Positive integer number of passes."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns lagged and iterated differences of a numeric vector.",
+    "details": [
+      "One differencing pass with lag k returns x[k+1] − x[1], x[k+2] − x[2], and so on.",
+      "The default lag and number of differencing passes are both 1.",
+      "Each additional pass applies the same lagged difference to the preceding result.",
+      "If lag multiplied by differences is at least the input length, the result is empty.",
+      "NaN values propagate through every difference that depends on them."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "lag or differences is not an integer greater than or equal to 1",
+        "message": "A RangeError states that lag and differences must be integers >= 1.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than lag or differences",
+        "message": "An unknown-option TypeError is raised for diff.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "options.lag",
+        "widget": "number-input",
+        "label": "Lag",
+        "order": 2
+      },
+      {
+        "argument": "options.differences",
+        "widget": "number-input",
+        "label": "Differences",
+        "order": 3
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "diff",
+      "source": "src/descriptive/basic.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

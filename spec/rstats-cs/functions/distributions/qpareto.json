@@ -1,0 +1,161 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qpareto",
+    "name": "qpareto",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized quantile evaluation.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s) for which to calculate the quantile.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "pareto-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and tail/probability-scale options.",
+            "options": [
+              {
+                "id": "a",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Positive shape parameter."
+              },
+              {
+                "id": "b",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Positive finite lower support bound."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse cumulative probability (quantile) of the pareto distribution.",
+    "details": [
+      "Q(p) = b (1 − p)^(−1 / a).",
+      "The support is x ≥ b. a and b must be positive, and b must be finite; invalid parameters produce NaN.",
+      "lowerTail defaults to true. When false, the upper tail P(X > q) is used for the distribution function and the corresponding upper-tail probability is inverted for the quantile.",
+      "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The defaults are a = 1 and b = 1.",
+      "The quantile is at least b; probability endpoints are handled explicitly according to lowerTail and logP.",
+      "When a = +Infinity, the implementation uses the limiting point-mass convention at b."
+    ],
+    "statisticalNotes": [
+      "The distribution function and quantile are generalized inverses; endpoint conventions follow the implementation and are reviewed separately."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving the input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for qpareto.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "options.a",
+        "widget": "number-input",
+        "label": "a",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.b",
+        "widget": "number-input",
+        "label": "b",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qpareto",
+      "source": "src/distributions/pareto.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

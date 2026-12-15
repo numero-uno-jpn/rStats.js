@@ -209,6 +209,10 @@ export interface KernapplyOptions {
  * values centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:
  * every value, through fft).
  *
+ * @param x Input series, matrix of series, or first kernel to convolve.
+ * @param k Kernel applied to the series or second kernel in a convolution.
+ * @param options Whether the series is treated as circular at its boundaries.
+ *
  * @example
  * ```ts
  * kernapply([3, 1, 4, 1, 5], kernel("daniell", { m: 1 })); // [2.6667, 2, 3.3333]
@@ -219,6 +223,12 @@ export interface KernapplyOptions {
  * @category Time series
  */
 export function kernapply(x: readonly number[], k: Kernel, options?: KernapplyOptions): number[];
+/** Smooth each column of a matrix with a kernel.
+ * @param x Matrix with one time series per column.
+ * @param k Smoothing kernel.
+ * @param options Whether the series is treated as circular at its boundaries.
+ * @category Time series
+ */
 export function kernapply(x: readonly (readonly number[])[], k: Kernel, options?: KernapplyOptions): number[][];
 export function kernapply(x: Kernel, k: Kernel): Kernel;
 export function kernapply(x: readonly number[] | readonly (readonly number[])[] | Kernel, k: Kernel, options: KernapplyOptions = {}): number[] | number[][] | Kernel {

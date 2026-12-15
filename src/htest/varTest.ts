@@ -60,6 +60,10 @@ export interface VarTestResult extends Omit<HTest, "parameter" | "parameterName"
  * F test that the variances of two normal samples have a given ratio. Equivalent to R's `var.test()`. `NaN` values
  * are dropped.
  *
+ * @param x First numeric sample; `NaN` values are omitted.
+ * @param y Second numeric sample; `NaN` values are omitted.
+ * @param options See {@link VarTestOptions}.
+ *
  * @example
  * ```ts
  * varTest([1, 3, 2, 5, 4], [2, 9, 4, 12, 7, 1]).statistic; // 0.13761467889908255
@@ -77,6 +81,7 @@ export function varTest(x: Sample, y: Sample, options?: VarTestOptions): VarTest
  *
  * @param formula `"y ~ g"`.
  * @param data The data frame: an object of columns (`null` or `NaN` for a missing value).
+ * @param options See {@link VarTestOptions}.
  */
 export function varTest(formula: string, data: DataFrame, options?: VarTestOptions): VarTestResult;
 export function varTest(x: Sample | string, y: Sample | DataFrame, options: VarTestOptions = {}): VarTestResult {

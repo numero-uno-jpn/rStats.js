@@ -196,6 +196,8 @@ export function dtriang<T extends Vectorizable>(x: T, options: TriangParams & De
  * ptriang(2, { a: 0, b: 4, c: 1 });      // 0.6666666666666666
  * ```
  *
+ * @param q Quantiles at which to evaluate the triangular distribution function.
+ * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
 export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & TailOptions = {}): VectorResult<T> {
@@ -216,6 +218,8 @@ export function ptriang<T extends Vectorizable>(q: T, options: TriangParams & Ta
  * qtriang(0.9, { a: 0, b: 4, c: 1 });    // 2.904554884989668
  * ```
  *
+ * @param p Probabilities at which to evaluate the triangular quantile function.
+ * @param options See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.
  * @category Distributions
  */
 export function qtriang<T extends Vectorizable>(p: T, options: TriangParams & TailOptions = {}): VectorResult<T> {

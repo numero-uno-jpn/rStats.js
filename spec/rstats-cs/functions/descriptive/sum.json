@@ -1,0 +1,104 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.sum",
+    "name": "sum",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "total"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute sum for a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "na-rm-options",
+            "required": false,
+            "default": {},
+            "description": "Optional summary settings.",
+            "options": [
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN values before computation."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns the sum of the supplied numeric observations.",
+    "details": [
+      "The result is the arithmetic sum of all elements.",
+      "The empty input has sum 0.",
+      "If any input element is NaN, the result is NaN unless naRm is true; with naRm true, NaN elements are removed before summation.",
+      "Positive and negative infinities follow IEEE-754 arithmetic; a mixture whose sum is indeterminate yields NaN."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "number",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for sum.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "help": "Enter an ordered numeric sample.",
+        "order": 1
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "help": "Remove NaN values before computation.",
+        "group": "options",
+        "order": 2
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "sum",
+      "source": "src/descriptive/basic.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

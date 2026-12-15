@@ -92,15 +92,45 @@ const finite = (x: readonly number[], what: string): number[] => {
   return y;
 };
 
+
+/** Options of {@link adfTest}. */
+interface AdfTestOptions {
+  /** Alternative hypothesis: stationary (default) or explosive. */
+  alternative?: "stationary" | "explosive";
+  /** Number of lagged differences; defaults to trunc((n - 1)^(1/3)). */
+  k?: number;
+}
+
+/** Options of {@link kpssTest}. */
+interface KpssTestOptions {
+  /** Null hypothesis: level stationarity (default) or trend stationarity. */
+  null?: "Level" | "Trend";
+  /** Use the short truncation-lag rule. Default true. */
+  lshort?: boolean;
+}
+
+/** Options of {@link ppTest}. */
+interface PpTestOptions {
+  /** Alternative hypothesis: stationary (default) or explosive. */
+  alternative?: "stationary" | "explosive";
+  /** Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha). */
+  type?: "Z(alpha)" | "Z(t_alpha)";
+  /** Use the short truncation-lag rule. Default true.
+ */
+  lshort?: boolean;
+}
+
 /**
  * The augmented Dickey-Fuller test (tseries' `adf.test()`): Delta y_t on 1, t, y_{t-1} and k lagged differences
  * (default k = trunc((n - 1)^(1/3))), the t value of y_{t-1}; p from Fuller's tau_tau table at n - 1 (clamped to
  * [0.01, 0.99]); "explosive" gives 1 - p.
  * Equivalent to `tseries::adf.test()` in R.
  *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link AdfTestOptions}.
  * @category Time series
  */
-export function adfTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; k?: number } = {}): TseriesTest {
+export function adfTest(x: readonly number[], options: AdfTestOptions = {}): TseriesTest {
   checkOptions(options, ADF_TEST_KEYS, "adfTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "adfTest"))); const k = options.k ?? Math.trunc((y.length - 1) ** (1 / 3));
@@ -137,9 +167,11 @@ function kpssMissing(y: readonly number[], type: "level" | "trend", lag: number)
  * or trunc(12 (n/100)^0.25); p interpolated in the KPSS table (clamped to [0.01, 0.10]).
  * Equivalent to `tseries::kpss.test()` in R. A constant series gives NaN.
  *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link KpssTestOptions}.
  * @category Time series
  */
-export function kpssTest(x: readonly number[], options: { null?: "Level" | "Trend"; lshort?: boolean } = {}): TseriesTest {
+export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): TseriesTest {
   checkOptions(options, KPSS_TEST_KEYS, "kpssTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(tsInput(x, "kpssTest", { missing: "allow", minLength: 2 }))); const n = y.length; const type = options.null === "Trend" ? "trend" : "level";
@@ -166,9 +198,11 @@ export function kpssTest(x: readonly number[], options: { null?: "Level" | "Tren
  * or trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; "explosive" gives 1 - p.
  * Equivalent to `tseries::pp.test()` in R.
  *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link PpTestOptions}.
  * @category Time series
  */
-export function ppTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; type?: "Z(alpha)" | "Z(t_alpha)"; lshort?: boolean } = {}): TseriesTest {
+export function ppTest(x: readonly number[], options: PpTestOptions = {}): TseriesTest {
   checkOptions(options, PP_TEST_KEYS, "ppTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "ppTest"))); const n = y.length; const nn = n - 1;
@@ -199,6 +233,26 @@ const PO_TABLE: Record<"demean" | "plain", number[][]> = {
     [-42.87, -37.48, -33.48, -30.93, -28.85, -27.4, -26.17], [-48.52, -42.55, -38.09, -35.51, -33.8, -32.27, -30.9]],
 };
 
+
+/** Options of {@link poTest}. */
+interface PoTestOptions {
+  /** Include an intercept when regressing the first series on the remaining series. Default true. */
+  demean?: boolean;
+  /** Use the short lag-truncation rule (division by 100); false uses division by 30. Default true. */
+  lshort?: boolean;
+}
+
+/** Options of {@link terasvirtaTest}. */
+interface TerasvirtaTestOptions {
+  /** Number of autoregressive lags. Default 1. */
+  lag?: number;
+  /** Reference distribution for the test statistic: chi-squared (default) or F. */
+  type?: "Chisq" | "F";
+  /** Center and scale the series before constructing lag products. Default true.
+ */
+  scale?: boolean;
+}
+
 /**
  * The Phillips-Ouliaris cointegration test (tseries' `po.test()`): x has 2 to 6 columns (variables) as rows of
  * observations; u = the residuals of the first column on the others (with an intercept when `demean`, default),
@@ -206,9 +260,11 @@ const PO_TABLE: Record<"demean" | "plain", number[][]> = {
  * (`lshort`) or trunc((n - 1)/30); p from Table Ib / Ia (clamped to [0.01, 0.15]).
  * Equivalent to `tseries::po.test()` in R.
  *
+ * @param x Multivariate time series as a matrix of observations by variables (2 to 6 columns).
+ * @param options See {@link PoTestOptions}.
  * @category Time series
  */
-export function poTest(x: readonly (readonly number[])[], options: { demean?: boolean; lshort?: boolean } = {}): TseriesTest {
+export function poTest(x: readonly (readonly number[])[], options: PoTestOptions = {}): TseriesTest {
   checkOptions(options, PO_TEST_KEYS, "poTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const X1 = x.map((r) => finite(r, "poTest")); const n = X1.length; const k = X1[0]?.length ?? 0;
@@ -241,6 +297,7 @@ export function poTest(x: readonly (readonly number[])[], options: { demean?: bo
  * chi-squared with 2 df.
  * Equivalent to `tseries::jarque.bera.test()` in R.
  *
+ * @param x Numeric time-series observations to test for normality.
  * @category Time series
  */
 export function jarqueBeraTest(x: readonly number[]): TseriesTest {
@@ -258,6 +315,8 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
  * "greater".
  * Equivalent to `tseries::runs.test()` in R. A missing value is an error, as R.
  *
+ * @param x Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.
+ * @param options Select the alternative hypothesis: two-sided (default), less, or greater.
  * @category Time series
  */
 export function runsTest(x: readonly (boolean | number | string)[], options: { alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
@@ -304,9 +363,11 @@ function nonlinearityResult(n: number, m: number, df: number, ssr0: number, ssr1
  * F on (df, n - lag - df) (log 14). The series is standardised when `scale` (default).
  * Equivalent to `tseries::terasvirta.test()` in R. A lag below 1 is an error and a constant series gives NaN, as R.
  *
+ * @param x Numeric univariate time series.
+ * @param options See {@link TerasvirtaTestOptions}.
  * @category Time series
  */
-export function terasvirtaTest(x: readonly number[], options: { lag?: number; type?: "Chisq" | "F"; scale?: boolean } = {}): TseriesTest {
+export function terasvirtaTest(x: readonly number[], options: TerasvirtaTestOptions = {}): TseriesTest {
   checkOptions(options, TERASVIRTA_TEST_KEYS, "terasvirtaTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "terasvirtaTest"); const lag = options.lag ?? 1;
@@ -331,15 +392,37 @@ export function terasvirtaTest(x: readonly number[], options: { lag?: number; ty
 }
 
 /**
+ * Options for White's neural-network test of neglected nonlinearity.
+ */
+interface WhiteTestOptions {
+  /** Number of autoregressive lags included in the null model. */
+  lag?: number;
+  /** Number of principal components of the hidden-unit outputs retained in the auxiliary model. */
+  qstar?: number;
+  /** Number of logistic hidden units generated for the auxiliary model. */
+  q?: number;
+  /** Width of the uniform interval used to initialize hidden-unit weights. */
+  range?: number;
+  /** Reference statistic: chi-squared or F. */
+  type?: "Chisq" | "F";
+  /** Whether the input series is centered and standardized before constructing the test. */
+  scale?: boolean;
+  /** Optional seed for reproducible hidden-unit weights. */
+  seed?: number;
+}
+
+/**
  * White's neural network test for neglected nonlinearity (tseries' `white.test()`): q logistic hidden units with
  * weights runif((lag + 1) q, -range/2, range/2) (by columns, the first row on the constant), their principal components
  * 2..qstar + 1 (standardised), then the statistic as {@link terasvirtaTest} (log 15). The weights come from rStats.js's
  * R-compatible generator: with `seed` (R's `set.seed`) the value equals R's; without, the current stream is used.
  * Equivalent to `tseries::white.test()` in R.
  *
+ * @param x Time-series observations tested for neglected nonlinear structure.
+ * @param options Lag order, hidden-unit and principal-component counts, weight initialization range, statistic type, scaling, and optional random seed.
  * @category Time series
  */
-export function whiteTest(x: readonly number[], options: { lag?: number; qstar?: number; q?: number; range?: number; type?: "Chisq" | "F"; scale?: boolean; seed?: number } = {}): TseriesTest {
+export function whiteTest(x: readonly number[], options: WhiteTestOptions = {}): TseriesTest {
   checkOptions(options, WHITE_TEST_KEYS, "whiteTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "whiteTest"); if (options.scale ?? true) y = standardise(centred(y)); const lag = options.lag ?? 1; const q = options.q ?? 10; const qstar = options.qstar ?? 2; const range = options.range ?? 4;

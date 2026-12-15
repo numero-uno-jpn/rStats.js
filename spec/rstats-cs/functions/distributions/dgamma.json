@@ -1,0 +1,155 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dgamma",
+    "name": "dgamma",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the gamma density function.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s)."
+          },
+          {
+            "id": "shape",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Gamma shape parameter."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "gamma-density-options",
+            "required": false,
+            "default": {},
+            "description": "Gamma parameterization and output-tail options.",
+            "options": [
+              {
+                "id": "rate",
+                "type": "number",
+                "required": false,
+                "description": "Rate; defaults to 1 when scale is also omitted."
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "description": "Scale; defaults to 1/rate."
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return log density."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the gamma probability density function.",
+    "details": [
+      "For shape a > 0 and scale θ > 0, the density for x ≥ 0 is x^(a−1) exp(−x/θ) / (Γ(a) θ); it is zero for x < 0.",
+      "The rate parameter is the reciprocal of scale. The defaults are rate 1 and scale 1.",
+      "If rate and scale are both supplied, scale must equal 1/rate within the implementation's relative tolerance of 1e-15; otherwise RangeError is raised.",
+      "When log is true, the natural logarithm of the density is returned.",
+      "NaN in x, shape, or the effective scale produces NaN. Negative shape or non-positive scale produces NaN.",
+      "At x = 0, the density is positive infinity for 0 < shape < 1, equals 1/scale for shape = 1, and is zero for shape > 1.",
+      "When shape is zero, the implementation uses its documented degenerate boundary convention."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "rate and scale are both supplied but their product differs from 1 by at least 1e-15",
+        "message": "A RangeError states that rate and scale can both be given only when scale equals 1/rate.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for dgamma.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s).",
+        "order": 1
+      },
+      {
+        "argument": "shape",
+        "widget": "number-input",
+        "label": "Shape",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.rate",
+        "widget": "number-input",
+        "label": "Rate",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "label": "Scale",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log density",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dgamma",
+      "source": "src/distributions/gamma.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

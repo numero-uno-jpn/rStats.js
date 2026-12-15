@@ -1,0 +1,158 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.df",
+    "name": "df",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized density evaluation.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "df1",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Numerator degrees of freedom."
+          },
+          {
+            "id": "df2",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Denominator degrees of freedom."
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "f-density-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter; omission selects the central F distribution."
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the natural logarithm of the density."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the density of the F distribution.",
+    "details": [
+      "For the central distribution, F = (U / df1) / (V / df2), where U and V are independent central chi-squared variables with df1 and df2 degrees of freedom. A supplied ncp selects the noncentral F distribution.",
+      "The support is non-negative. Both degrees of freedom must be positive; a supplied noncentrality parameter must be valid for the noncentral F distribution.",
+      "When log is true, the natural logarithm of the density is returned.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "Omitting ncp selects the central F distribution; supplying ncp selects the noncentral F distribution.",
+      "The log option defaults to false."
+    ],
+    "statisticalNotes": [
+      "For continuous distributions, density is not probability mass at a single point."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for df.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "order": 1
+      },
+      {
+        "argument": "df1",
+        "widget": "number-input",
+        "label": "df1",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "df2",
+        "widget": "number-input",
+        "label": "df2",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "ncp",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "log",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "df",
+      "source": "src/distributions/f.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

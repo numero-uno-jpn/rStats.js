@@ -476,6 +476,9 @@ export function pmvt(lower: readonly number[], upper: readonly number[], df: num
  * pmvnorm([-1.96, -1.96], [1.96, 1.96], { corr: [[1, 0], [0, 1]] }).value; // ≈ 0.9025
  * ```
  *
+ * @param lower Lower integration bounds, one per dimension.
+ * @param upper Upper integration bounds, one per dimension.
+ * @param options See {@link MvtOptions}; specifies the correlation or covariance structure and numerical integration controls.
  * @category Distributions
  */
 export function pmvnorm(lower: readonly number[], upper: readonly number[], options: MvtOptions = {}): MvtProbability {
@@ -625,6 +628,9 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
  * qmvt(0.95, 20, { corr: [[1, 0.5], [0.5, 1]] }); // ≈ 2.33
  * ```
  *
+ * @param p Target probability for the multivariate t quantile.
+ * @param df Degrees of freedom of the multivariate t distribution.
+ * @param options See {@link QmvtOptions}; specifies the correlation structure and integration controls.
  * @category Distributions
  */
 export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
@@ -651,6 +657,8 @@ export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
  * qmvnorm(0.95, { corr: [[1, 0], [0, 1]] }); // ≈ 2.236
  * ```
  *
+ * @param p Target probability for the multivariate normal quantile.
+ * @param options See {@link QmvtOptions}; specifies the correlation structure and integration controls.
  * @category Distributions
  */
 export function qmvnorm(p: number, options: QmvtOptions = {}): number {

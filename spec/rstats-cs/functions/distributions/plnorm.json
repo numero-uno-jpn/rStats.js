@@ -1,0 +1,161 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.plnorm",
+    "name": "plnorm",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized distribution evaluation.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Quantile(s) at which to evaluate the cumulative probability.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "lognormal-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and tail/probability-scale options.",
+            "options": [
+              {
+                "id": "meanlog",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Mean of the logarithm."
+              },
+              {
+                "id": "sdlog",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Standard deviation of the logarithm."
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the log-normal cumulative probability or its selected tail.",
+    "details": [
+      "For q > 0, F(q) = Φ((log(q) − meanlog) / sdlog); F(q) = 0 for q ≤ 0.",
+      "The support is x > 0. Negative sdlog produces NaN; sdlog = 0 is handled as a degenerate point-mass boundary convention.",
+      "lowerTail defaults to true. When false, the upper tail P(X > q) is used for the distribution function and the corresponding upper-tail probability is inverted for the quantile.",
+      "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The defaults are meanlog = 0 and sdlog = 1.",
+      "NaN in the evaluation point or parameters propagates to the result.",
+      "The implementation treats sdlog = 0 as a degenerate boundary case at exp(meanlog), not as a non-degenerate log-normal density."
+    ],
+    "statisticalNotes": [
+      "The distribution function and quantile are generalized inverses; endpoint conventions follow the implementation and are reviewed separately."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving the input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for plnorm.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Quantile point(s)",
+        "order": 1
+      },
+      {
+        "argument": "options.meanlog",
+        "widget": "number-input",
+        "label": "meanlog",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.sdlog",
+        "widget": "number-input",
+        "label": "sdlog",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "plnorm",
+      "source": "src/distributions/lognormal.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

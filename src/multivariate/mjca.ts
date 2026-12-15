@@ -199,6 +199,8 @@ function coordinateStats(
 /**
  * Computes multiple correspondence analysis for categorical columns.
  * Equivalent to R's `ca::mjca()`.
+ * @param input Categorical data table with one column per variable.
+ * @param options See {@link MjcaOptions}; controls dimensions, category scaling, and supplementary categories.
  * @category Multivariate analysis
  */
 export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit {

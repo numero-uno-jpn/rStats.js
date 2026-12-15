@@ -138,6 +138,8 @@ export function scoreStatistic(x: number[][], r: number[], v: number[], intercep
  * glmConfint(fit); // { lower: [-15.124, -0.065819], upper: [0.57792, 4.1592] }
  * ```
  *
+ * @param given Result returned by {@link glm}.
+ * @param options See {@link GlmConfintOptions}; selects coefficients, confidence level, and likelihood-ratio or score inference.
  * @category Generalized linear models
  */
 export function glmConfint(

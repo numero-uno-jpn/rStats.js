@@ -114,6 +114,8 @@ function stateOf(fit: AovStrataFit): StrataState {
  * proj(lm("y ~ g", d)).values[0]; // [5.2111, -0.077778, -0.033333]
  * ```
  *
+ * @param fit Fitted linear-model or ANOVA-strata result.
+ * @param options See {@link ProjOptions}; controls the projection calculation.
  * @category Linear models and ANOVA
  */
 export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
@@ -121,6 +123,12 @@ export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
  * The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table
  * per stratum ("(Intercept)", the strata of the Error() terms, "Within"), the columns of all strata adding up to the
  * response, as R's proj of an aovlist.
+ */
+/**
+ * Projections for an ANOVA fit with multiple error strata.
+ *
+ * @param fit ANOVA-strata fit returned by {@link aov} with an Error() term.
+ * @param options See {@link ProjOptions}.
  */
 export function proj(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult;
 export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions = {}): ProjResult | ProjStrataResult {
@@ -252,6 +260,9 @@ export interface ModelTablesResult {
  * ```
  *
  * @throws RangeError for a weighted fit, unknown `cterms`, or data that do not give the fit's rows.
+ * @param fit Linear-model or stratified-ANOVA fit returned by the corresponding fitting function.
+ * @param data Data frame containing the observations used for the fit.
+ * @param options See {@link ModelTablesOptions}; selects the terms and table statistics to report.
  * @category Linear models and ANOVA
  */
 export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame, options: ModelTablesOptions = {}): ModelTablesResult {
@@ -409,6 +420,9 @@ export interface SeContrastOptions {
  * ```
  *
  * @throws RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length.
+ * @param fit Linear-model or stratified-ANOVA fit whose coefficients are contrasted.
+ * @param contrast One or more coefficient-contrast vectors or indicator rows.
+ * @param options See {@link SeContrastOptions}; controls the contrast covariance and standard-error calculation.
  * @category Linear models and ANOVA
  */
 export function seContrast(fit: LmFormulaResult | AovStrataFit, contrast: readonly (readonly boolean[])[] | readonly (readonly number[])[], options: SeContrastOptions = {}): number | number[] {
@@ -483,6 +497,8 @@ export interface ReplicationsResult {
  * replications("y ~ a * b", { y: [1, 2, 3, 4], a: ["p", "p", "q", "q"], b: ["u", "v", "u", "v"] }).replications; // { a: 2, b: 2, "a:b": 1 }
  * ```
  *
+ * @param formula Formula describing the factors whose cell replication counts are requested.
+ * @param data Data frame containing the factor columns.
  * @category Linear models and ANOVA
  */
 export function replications(formula: string, data: DataFrame): ReplicationsResult {
@@ -563,6 +579,8 @@ export interface AliasResult {
  * alias(lm("y ~ x1 + x2", d)).complete!.values; // [[0, 2]]
  * ```
  *
+ * @param fit Fitted linear model whose coefficient aliasing is examined.
+ * @param options Set `complete` and `partial` to request exact dependencies and estimate correlations.
  * @category Linear models and ANOVA
  */
 export function alias(fit: LmFormulaResult, options: { /** Whether to compute `complete`. Default `true` (it is still absent without aliasing). */ complete?: boolean; /** Whether to compute `partial`. Default `false`. */ partial?: boolean } = {}): AliasResult {
@@ -633,6 +651,9 @@ export interface DummyCoefOptions {
  * dummyCoef(lm("y ~ g", d), d).g; // { names: ["a", "b", "c"], values: [0, 1.2333, -1] }
  * ```
  *
+ * @param fit Linear-model fit returned by {@link lm} using a formula.
+ * @param data Data frame used to construct the model matrix.
+ * @param options See {@link DummyCoefOptions}; controls the factor and coefficient coding.
  * @category Linear models and ANOVA
  */
 export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyCoefOptions = {}): Record<string, {

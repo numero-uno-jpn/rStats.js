@@ -1,0 +1,92 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.prod",
+    "name": "prod",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute prod for an ordered numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations."
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "na-rm-options",
+            "required": false,
+            "default": {},
+            "description": "Optional missing-value handling.",
+            "options": [
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN values before computing."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns the product of all numeric observations.",
+    "details": [
+      "The result is the product of all retained observations.",
+      "The empty input has product 1.",
+      "NaN observations propagate unless naRm is true, in which case they are removed.",
+      "A zero combined with an infinite factor yields NaN; otherwise zero and infinity signs follow IEEE-754 multiplication."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "number",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "order": 2
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "prod",
+      "source": "src/descriptive/basic.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

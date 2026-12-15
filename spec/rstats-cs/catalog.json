@@ -1,0 +1,621 @@
+{
+  "formatVersion": "0.1.0",
+  "catalog": [
+    {
+      "id": "rstats.hypothesis.t-test",
+      "name": "tTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/t-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dnorm",
+      "name": "dnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/dnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.models.glm",
+      "name": "glm",
+      "area": "generalized-linear-models",
+      "spec": "functions/models/glm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.p-adjust",
+      "name": "pAdjust",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/p-adjust.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.shapiro-test",
+      "name": "shapiroTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/shapiro-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.binom-test",
+      "name": "binomTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/binom-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.sum",
+      "name": "sum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/sum.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.mean",
+      "name": "mean",
+      "area": "descriptive",
+      "spec": "functions/descriptive/mean.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.variance",
+      "name": "variance",
+      "area": "descriptive",
+      "spec": "functions/descriptive/variance.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.sd",
+      "name": "sd",
+      "area": "descriptive",
+      "spec": "functions/descriptive/sd.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.median",
+      "name": "median",
+      "area": "descriptive",
+      "spec": "functions/descriptive/median.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.range",
+      "name": "range",
+      "area": "descriptive",
+      "spec": "functions/descriptive/range.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.prod",
+      "name": "prod",
+      "area": "descriptive",
+      "spec": "functions/descriptive/prod.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cumsum",
+      "name": "cumsum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cumsum.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.diff",
+      "name": "diff",
+      "area": "descriptive",
+      "spec": "functions/descriptive/diff.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.quantile",
+      "name": "quantile",
+      "area": "descriptive",
+      "spec": "functions/descriptive/quantile.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.iqr",
+      "name": "IQR",
+      "area": "descriptive",
+      "spec": "functions/descriptive/iqr.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.fivenum",
+      "name": "fivenum",
+      "area": "descriptive",
+      "spec": "functions/descriptive/fivenum.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.rank",
+      "name": "rank",
+      "area": "descriptive",
+      "spec": "functions/descriptive/rank.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.geometric-mean",
+      "name": "geometricMean",
+      "area": "descriptive",
+      "spec": "functions/descriptive/geometricMean.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.modes",
+      "name": "modes",
+      "area": "descriptive",
+      "spec": "functions/descriptive/modes.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.mean-ad",
+      "name": "meanAD",
+      "area": "descriptive",
+      "spec": "functions/descriptive/meanAD.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cov",
+      "name": "cov",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cov.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.descriptive.cor",
+      "name": "cor",
+      "area": "descriptive",
+      "spec": "functions/descriptive/cor.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pnorm",
+      "name": "pnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/pnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qnorm",
+      "name": "qnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/qnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pt",
+      "name": "pt",
+      "area": "distributions",
+      "spec": "functions/distributions/pt.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qt",
+      "name": "qt",
+      "area": "distributions",
+      "spec": "functions/distributions/qt.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dt",
+      "name": "dt",
+      "area": "distributions",
+      "spec": "functions/distributions/dt.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dgamma",
+      "name": "dgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/dgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pgamma",
+      "name": "pgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/pgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qgamma",
+      "name": "qgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/qgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dexp",
+      "name": "dexp",
+      "area": "distributions",
+      "spec": "functions/distributions/dexp.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pexp",
+      "name": "pexp",
+      "area": "distributions",
+      "spec": "functions/distributions/pexp.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qexp",
+      "name": "qexp",
+      "area": "distributions",
+      "spec": "functions/distributions/qexp.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dunif",
+      "name": "dunif",
+      "area": "distributions",
+      "spec": "functions/distributions/dunif.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.punif",
+      "name": "punif",
+      "area": "distributions",
+      "spec": "functions/distributions/punif.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qunif",
+      "name": "qunif",
+      "area": "distributions",
+      "spec": "functions/distributions/qunif.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dbinom",
+      "name": "dbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/dbinom.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pbinom",
+      "name": "pbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/pbinom.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qbinom",
+      "name": "qbinom",
+      "area": "distributions",
+      "spec": "functions/distributions/qbinom.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dpois",
+      "name": "dpois",
+      "area": "distributions",
+      "spec": "functions/distributions/dpois.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ppois",
+      "name": "ppois",
+      "area": "distributions",
+      "spec": "functions/distributions/ppois.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qpois",
+      "name": "qpois",
+      "area": "distributions",
+      "spec": "functions/distributions/qpois.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dbeta",
+      "name": "dbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/dbeta.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pbeta",
+      "name": "pbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/pbeta.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qbeta",
+      "name": "qbeta",
+      "area": "distributions",
+      "spec": "functions/distributions/qbeta.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dchisq",
+      "name": "dchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/dchisq.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pchisq",
+      "name": "pchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/pchisq.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qchisq",
+      "name": "qchisq",
+      "area": "distributions",
+      "spec": "functions/distributions/qchisq.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dcauchy",
+      "name": "dcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/dcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pcauchy",
+      "name": "pcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/pcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qcauchy",
+      "name": "qcauchy",
+      "area": "distributions",
+      "spec": "functions/distributions/qcauchy.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlnorm",
+      "name": "dlnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/dlnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plnorm",
+      "name": "plnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/plnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlnorm",
+      "name": "qlnorm",
+      "area": "distributions",
+      "spec": "functions/distributions/qlnorm.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dweibull",
+      "name": "dweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/dweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pweibull",
+      "name": "pweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/pweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qweibull",
+      "name": "qweibull",
+      "area": "distributions",
+      "spec": "functions/distributions/qweibull.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dpareto",
+      "name": "dpareto",
+      "area": "distributions",
+      "spec": "functions/distributions/dpareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ppareto",
+      "name": "ppareto",
+      "area": "distributions",
+      "spec": "functions/distributions/ppareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qpareto",
+      "name": "qpareto",
+      "area": "distributions",
+      "spec": "functions/distributions/qpareto.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dtriang",
+      "name": "dtriang",
+      "area": "distributions",
+      "spec": "functions/distributions/dtriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.ptriang",
+      "name": "ptriang",
+      "area": "distributions",
+      "spec": "functions/distributions/ptriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qtriang",
+      "name": "qtriang",
+      "area": "distributions",
+      "spec": "functions/distributions/qtriang.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlaplace",
+      "name": "dlaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/dlaplace.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plaplace",
+      "name": "plaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/plaplace.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlaplace",
+      "name": "qlaplace",
+      "area": "distributions",
+      "spec": "functions/distributions/qlaplace.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.df",
+      "name": "df",
+      "area": "distributions",
+      "spec": "functions/distributions/df.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pf",
+      "name": "pf",
+      "area": "distributions",
+      "spec": "functions/distributions/pf.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qf",
+      "name": "qf",
+      "area": "distributions",
+      "spec": "functions/distributions/qf.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dlogis",
+      "name": "dlogis",
+      "area": "distributions",
+      "spec": "functions/distributions/dlogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.plogis",
+      "name": "plogis",
+      "area": "distributions",
+      "spec": "functions/distributions/plogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qlogis",
+      "name": "qlogis",
+      "area": "distributions",
+      "spec": "functions/distributions/qlogis.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.darcsine",
+      "name": "darcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/darcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.parcsine",
+      "name": "parcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/parcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qarcsine",
+      "name": "qarcsine",
+      "area": "distributions",
+      "spec": "functions/distributions/qarcsine.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dinvgamma",
+      "name": "dinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/dinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pinvgamma",
+      "name": "pinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/pinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qinvgamma",
+      "name": "qinvgamma",
+      "area": "distributions",
+      "spec": "functions/distributions/qinvgamma.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.dkumar",
+      "name": "dkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/dkumar.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.pkumar",
+      "name": "pkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/pkumar.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.distribution.qkumar",
+      "name": "qkumar",
+      "area": "distributions",
+      "spec": "functions/distributions/qkumar.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.cor-test",
+      "name": "corTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/cor-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.fisher-test",
+      "name": "fisherTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/fisher-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.chisq-test",
+      "name": "chisqTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/chisq-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.ks-test",
+      "name": "ksTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/ks-test.json",
+      "status": "draft"
+    },
+    {
+      "id": "rstats.hypothesis.wilcox-test",
+      "name": "wilcoxTest",
+      "area": "hypothesis-tests",
+      "spec": "functions/hypothesis-tests/wilcox-test.json",
+      "status": "draft"
+    }
+  ]
+}

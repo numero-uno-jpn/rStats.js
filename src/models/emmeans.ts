@@ -161,6 +161,10 @@ export function emmeans(object: object, specs: `~${string}` | readonly string[],
  * (R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the
  * method on the left; `adjust` is the contrasts' default adjustment.
  *
+ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
+ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
+ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
+ *
  * @example
  * ```ts
  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
@@ -171,6 +175,10 @@ export function emmeans(object: object, specs: `~${string}` | readonly string[],
 export function emmeans(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList;
 /**
  * Estimated marginal means of the variables named in `specs` (see the first form).
+ *
+ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
+ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
+ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
  *
  * @example
  * ```ts
@@ -853,6 +861,9 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
  * Pairwise comparisons of estimated marginal means: {@link contrast} with "pairwise" ("revpairwise" with `reverse`),
  * as R's `pairs(emm)`. Default adjustment tukey. Equivalent to `emmeans::pairs.emmGrid()` in R.
  *
+ * @param grid An estimated-marginal-means grid.
+ * @param options See {@link ContrastOptions} (without `interaction`).
+ *
  * @example
  * ```ts
  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
@@ -1381,6 +1392,8 @@ function adjustMessage(what: string, method: string, fam: number | string, m: nu
  * The intervals of a grid: {@link emmSummary} with `infer: [true, false]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.
  *
  * @category Estimated marginal means
+ * @param grid An estimated-marginal-means grid.
+ * @param options Summary options other than `infer`; see {@link EmmSummaryOptions}.
  */
 export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
@@ -1405,6 +1418,8 @@ export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
  * are infinite. Equivalent to `emmeans::test.emmGrid()` in R.
  *
  * @category Estimated marginal means
+ * @param grid An estimated-marginal-means grid returned by {@link emmeans} or another grid constructor.
+ * @param options See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.
  */
 export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary {
   checkOptions(options, EMM_TEST_KEYS, "emmTest"); // generated: option-keys.mjs
@@ -1827,6 +1842,8 @@ const dnormStd = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * M
  * `transform: "log"` puts them on the log scale (then ratios with `type: "response"`), "logit" on the logit scale. Equivalent to `emmeans::regrid()` in R.
  *
  * @category Estimated marginal means
+ * @param grid An estimated-marginal-means grid to re-express on another scale.
+ * @param options See {@link RegridOptions}.
  */
 export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
   checkOptions(options, REGRID_KEYS, "regrid"); // generated: option-keys.mjs
@@ -2132,6 +2149,10 @@ export function emtrends(fit: object, specs: `~${string}` | readonly string[], o
  * {@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is
  * the contrasts' default adjustment.
  *
+ * @param fit Supported fitted-model result used to estimate the marginal trends.
+ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
+ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
+ *
  * @example
  * ```ts
  * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
@@ -2141,6 +2162,10 @@ export function emtrends(fit: object, specs: `~${string}` | readonly string[], o
 export function emtrends(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList;
 /**
  * Trends over the variables named in `specs` (see the first form).
+ *
+ * @param fit Supported fitted-model result used to estimate the marginal trends.
+ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
+ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
  *
  * @example
  * ```ts

@@ -301,6 +301,10 @@ const METHOD_NAME = { cbps: "covariate balancing propensity score weighting", ip
  * cbps, ipt and ebal are solved exactly (Newton's method on the balance conditions); R stops its optimisers earlier, so
  * those weights agree with R's to about 1e-8 relative. A string covariate is a factor (levels in code-point order);
  * missing values are an error (R drops or imputes them depending on the method).
+ *
+ * @param tr - the binary treatment assignment, one value per unit.
+ * @param covariates - named numeric or categorical covariate columns.
+ * @param options - weighting method, estimand, link, stabilization, and solver controls.
  * @category Causal inference
  * @example
  * ```ts
@@ -464,9 +468,19 @@ const ALL_SAME_GROUPS = "Weights are all the same in each treatment group and wi
  * The quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls
  * for ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the
  * returned object is a copy with the trimmed weights.
+ *
+ * @param w - a fitted `WeightitResult` or a vector of weights.
+ * @param options - the upper-tail trimming quantile, optional lower-tail trimming, and treatment groups.
  * @category Causal inference
  */
 export function trimWeights(w: WeightitResult, options: TrimWeightsOptions): WeightitResult;
+/**
+ * Trim a plain vector of weights using the same quantile rule as the fitted-result overload.
+ *
+ * @param w - the weights to trim, one per unit.
+ * @param options - the trimming quantile, optional lower-tail trimming, and treatment groups.
+ * @category Causal inference
+ */
 export function trimWeights(w: readonly number[], options: TrimWeightsOptions): number[];
 export function trimWeights(w: WeightitResult | readonly number[], options: TrimWeightsOptions): WeightitResult | number[] {
   checkOptions(options, TRIM_WEIGHTS_KEYS, "trimWeights"); // generated: option-keys.mjs

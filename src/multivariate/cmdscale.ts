@@ -152,6 +152,8 @@ function orient(points: number[][]): void {
 /**
  * Classical (metric) multidimensional scaling of a dissimilarity structure.
  * Equivalent to R's `cmdscale()`.
+ * @param input Dissimilarity matrix, distance result, or labeled distance-table input.
+ * @param options See {@link CmdscaleOptions}; controls the target dimension, eigenvalues, additive correction, and returned coordinates.
  * @category Multivariate analysis
  */
 export function cmdscale(

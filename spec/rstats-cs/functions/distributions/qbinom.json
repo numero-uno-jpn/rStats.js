@@ -1,0 +1,152 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qbinom",
+    "name": "qbinom",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the binomial quantile function.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "size",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Number of trials."
+          },
+          {
+            "id": "prob",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Probability of success on each trial, in [0, 1]."
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "binomial-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Output probability options.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use log probabilities."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse binomial cumulative distribution function.",
+    "details": [
+      "For lowerTail true, returns the smallest integer k for which P(X ≤ k) is at least p; when lowerTail is false, the upper-tail probability is used.",
+      "The defaults are lowerTail true and logP false.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "size is rounded to the nearest integer with ties to even before the quantile is computed; the rounded size must be non-negative and finite.",
+      "prob must be in [0, 1]. NaN in p, size, or prob and invalid parameters produce NaN.",
+      "Probability endpoints map to zero or size according to the requested tail. If prob is zero or size rounds to zero, the quantile is zero; if prob is one, it is size.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability mass, cumulative probability, or quantile with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for qbinom.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s), or log probabilities when logP is true.",
+        "order": 1
+      },
+      {
+        "argument": "size",
+        "widget": "number-input",
+        "label": "Number of trials",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "prob",
+        "widget": "number-input",
+        "label": "Success probability",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qbinom",
+      "source": "src/distributions/binomial.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dbinom",
+    "name": "dbinom",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the binomial probability mass function.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Count value(s)."
+          },
+          {
+            "id": "size",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Number of trials."
+          },
+          {
+            "id": "prob",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Probability of success on each trial, in [0, 1]."
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "binomial-density-options",
+            "required": false,
+            "default": {},
+            "description": "Output probability options.",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return log probability mass."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the probability mass function of a binomial distribution.",
+    "details": [
+      "For integer size n ≥ 0 and success probability p in [0, 1], the mass at integer x in 0,…,n is choose(n,x) p^x (1−p)^(n−x).",
+      "The default output is probability mass; log true returns its natural logarithm.",
+      "A non-integer x or an x outside the support has zero mass.",
+      "A non-integer, negative, or non-finite size, or a probability outside [0, 1], produces NaN; NaN inputs propagate.",
+      "An infinite size has a special boundary convention: when prob is zero and x is zero, the mass is one; otherwise the mass is zero."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability mass, cumulative probability, or quantile with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for dbinom.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Count value(s).",
+        "order": 1
+      },
+      {
+        "argument": "size",
+        "widget": "number-input",
+        "label": "Number of trials",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "prob",
+        "widget": "number-input",
+        "label": "Success probability",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log probability",
+        "group": "output",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dbinom",
+      "source": "src/distributions/binomial.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

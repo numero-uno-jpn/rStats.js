@@ -74,6 +74,8 @@ export function values(x: Sample, naRm: boolean | undefined): number[] | undefin
  * sum([0.1, 0.2, 0.3]); // 0.6 (plain JS addition gives 0.6000000000000001)
  * ```
  *
+ * @param x Numeric values to sum.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function sum(x: Sample, options: NaRmOptions = {}): number
@@ -92,6 +94,8 @@ export function sum(x: Sample, options: NaRmOptions = {}): number
  * prod([1, 2, 3, 4]); // 24
  * ```
  *
+ * @param x Numeric values whose product is returned.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function prod(x: Sample, options: NaRmOptions = {}): number
@@ -178,6 +182,8 @@ export interface MeanOptions extends NaRmOptions {
  * mean([1, 2, 3, 10], { trim: 0.25 }); // 2.5
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link MeanOptions}; controls trimming and missing-value handling.
  * @category Descriptive statistics
  */
 export function mean(x: Sample, options: MeanOptions = {}): number
@@ -212,6 +218,9 @@ export function mean(x: Sample, options: MeanOptions = {}): number
  * weightedMean([1, 2, 3], [3, 1, 1]); // 1.6
  * ```
  *
+ * @param x Numeric values to average.
+ * @param w Nonnegative weights corresponding to `x`.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function weightedMean(x: Sample, w: Sample, options: NaRmOptions = {}): number
@@ -292,6 +301,8 @@ function exactWeightedMean(xs: readonly number[], ws: readonly number[]): number
  * variance([1, 2, 3, 4]); // 1.6666666666666667
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function variance(x: Sample, options: NaRmOptions = {}): number
@@ -310,6 +321,8 @@ export function variance(x: Sample, options: NaRmOptions = {}): number
  * sd([2, 4, 4, 4, 5, 5, 7, 9]); // 2.138
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function sd(x: Sample, options: NaRmOptions = {}): number
@@ -329,6 +342,8 @@ export function sd(x: Sample, options: NaRmOptions = {}): number
  * median([4, 1, 3, 2]); // 2.5
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function median(x: Sample, options: NaRmOptions = {}): number
@@ -354,6 +369,8 @@ export function median(x: Sample, options: NaRmOptions = {}): number
  * range([3, NaN, 4], { naRm: true }); // [3, 4]
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function range(x: Sample, options: NaRmOptions = {}): [number, number]
@@ -380,6 +397,7 @@ export function range(x: Sample, options: NaRmOptions = {}): [number, number]
  * cumsum([1, 2, 3, 4]); // [1, 3, 6, 10]
  * ```
  *
+ * @param x Numeric values to accumulate.
  * @category Descriptive statistics
  */
 export function cumsum(x: Sample): number[]
@@ -412,6 +430,7 @@ export function cumsum(x: Sample): number[]
  * cumprod([1, 2, 3, 4]); // [1, 2, 6, 24]
  * ```
  *
+ * @param x Numeric values whose cumulative product is returned.
  * @category Descriptive statistics
  */
 export function cumprod(x: Sample): number[]
@@ -478,6 +497,7 @@ function cumExtreme(x: Sample, better: (a: number, b: number) => boolean): numbe
  * cummax([1, 3, 2, 5, 4]); // [1, 3, 3, 5, 5]
  * ```
  *
+ * @param x Numeric values whose cumulative maxima are returned.
  * @category Descriptive statistics
  */
 export function cummax(x: Sample): number[]
@@ -494,6 +514,7 @@ export function cummax(x: Sample): number[]
  * cummin([5, 3, 4, 1, 2]); // [5, 3, 3, 1, 1]
  * ```
  *
+ * @param x Numeric values whose cumulative minima are returned.
  * @category Descriptive statistics
  */
 export function cummin(x: Sample): number[]
@@ -524,6 +545,8 @@ export interface DiffOptions {
  * diff([1, 4, 9, 16], { differences: 2 }); // [2, 2]
  * ```
  *
+ * @param x Numeric sequence to difference.
+ * @param options See {@link DiffOptions}; controls lag, order, and padding.
  * @category Descriptive statistics
  */
 export function diff(x: Sample, options: DiffOptions = {}): number[]

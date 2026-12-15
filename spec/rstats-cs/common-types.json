@@ -1,0 +1,4556 @@
+{
+  "formatVersion": "0.1.0",
+  "types": [
+    {
+      "id": "number",
+      "kind": "scalar",
+      "description": "Finite or non-finite IEEE-754 numeric value; validity is defined by each argument contract."
+    },
+    {
+      "id": "string",
+      "kind": "scalar",
+      "description": "Unicode text value."
+    },
+    {
+      "id": "boolean",
+      "kind": "scalar",
+      "description": "Boolean value."
+    },
+    {
+      "id": "numeric-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional numeric sample. Missing-value and non-finite-value handling are defined by the consuming function.",
+      "elementType": "number"
+    },
+    {
+      "id": "string-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional string values.",
+      "elementType": "string"
+    },
+    {
+      "id": "data-frame",
+      "kind": "table",
+      "description": "Column-oriented object whose properties are named columns. Formula methods select only referenced columns; missingness is defined by the consuming function."
+    },
+    {
+      "id": "formula",
+      "kind": "formula",
+      "description": "Formula string interpreted by the target statistical function; grammar and supported forms are function-specific."
+    },
+    {
+      "id": "t-test-options",
+      "kind": "record",
+      "description": "Options accepted by tTest; the complete keys and defaults are recorded in the function contract.",
+      "fields": [
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Null-hypothesis mean or mean difference."
+        },
+        {
+          "id": "paired",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether samples are paired."
+        },
+        {
+          "id": "varEqual",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether equal variances are assumed."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level."
+        },
+        {
+          "id": "naAction",
+          "type": "t-test-na-action",
+          "required": false,
+          "description": "Formula-form missing-row action."
+        }
+      ]
+    },
+    {
+      "id": "numeric-vector-or-t-test-options",
+      "kind": "semantic",
+      "description": "Either a numeric sample vector or the tTest options record in the second argument position.",
+      "variants": [
+        "numeric-vector",
+        "t-test-options"
+      ]
+    },
+    {
+      "id": "test-result",
+      "kind": "record",
+      "description": "Structured hypothesis-test result with statistic, p-value, estimates, confidence interval, and metadata.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Description of the test."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis in full form."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed test statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the test statistic."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Parameter of the null distribution, when present."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the distribution parameter, when present."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Confidence interval endpoints, when requested."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level of the interval, when present."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Estimated parameter value or values."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Names corresponding to the estimate value or values."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Null-hypothesis parameter value, when present."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the null-hypothesis parameter, when present."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test, in order."
+        }
+      ]
+    },
+    {
+      "id": "alternative-hypothesis",
+      "kind": "semantic",
+      "description": "One of two.sided, less, or greater.",
+      "acceptedValues": [
+        "two.sided",
+        "less",
+        "greater"
+      ]
+    },
+    {
+      "id": "number-or-numeric-vector",
+      "kind": "semantic",
+      "description": "A scalar estimate for one-sample/paired tests or a two-element vector for independent two-sample tests.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
+    },
+    {
+      "id": "string-or-string-vector",
+      "kind": "semantic",
+      "description": "A single estimate label or multiple labels corresponding to vector estimates.",
+      "variants": [
+        "string",
+        "string-vector"
+      ]
+    },
+    {
+      "id": "numeric-input",
+      "kind": "semantic",
+      "description": "A numeric scalar or one-dimensional numeric vector accepted by a vectorized distribution function.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
+    },
+    {
+      "id": "numeric-result",
+      "kind": "semantic",
+      "description": "A numeric scalar or a one-dimensional numeric result whose container shape and typed-array representation follow the input.",
+      "variants": [
+        "number",
+        "numeric-vector"
+      ]
+    },
+    {
+      "id": "distribution-density-options",
+      "kind": "record",
+      "description": "Options for a probability density or mass function, defined by the specific function contract.",
+      "fields": [
+        {
+          "id": "mean",
+          "type": "number",
+          "required": false,
+          "description": "Distribution mean."
+        },
+        {
+          "id": "sd",
+          "type": "number",
+          "required": false,
+          "description": "Distribution standard deviation."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to return log density."
+        }
+      ]
+    },
+    {
+      "id": "logical-scalar",
+      "kind": "scalar",
+      "description": "Boolean logical value."
+    },
+    {
+      "id": "matrix",
+      "kind": "matrix",
+      "description": "Rectangular numeric matrix represented as an array of rows or a supported matrix input object.",
+      "elementType": "number"
+    },
+    {
+      "id": "glm-family-name",
+      "kind": "semantic",
+      "description": "A generalized linear model family name supported by rStats.js glm.",
+      "acceptedValues": [
+        "gaussian",
+        "binomial",
+        "quasibinomial",
+        "poisson",
+        "quasipoisson",
+        "Gamma",
+        "inverse.gaussian",
+        "quasi",
+        "negative.binomial"
+      ]
+    },
+    {
+      "id": "glm-link",
+      "kind": "semantic",
+      "description": "A named generalized linear model link or a power-link object.",
+      "variants": [
+        "glm-link-name",
+        "glm-power-link"
+      ]
+    },
+    {
+      "id": "glm-family-spec",
+      "kind": "record",
+      "description": "A family specification containing a family name and optional link, quasi variance, negative-binomial shape, and theta-estimation metadata.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Family identifier."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Named link or power-link specification."
+        },
+        {
+          "id": "variance",
+          "type": "quasi-variance",
+          "required": false,
+          "description": "Variance function for the quasi family."
+        },
+        {
+          "id": "theta",
+          "type": "number",
+          "required": false,
+          "description": "Negative-binomial shape parameter."
+        },
+        {
+          "id": "thetaEstimated",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the shape parameter was estimated."
+        }
+      ]
+    },
+    {
+      "id": "glm-options",
+      "kind": "record",
+      "description": "Options for matrix-form glm.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name-or-spec",
+          "required": false,
+          "description": "Error family name or family specification."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Link name or power-link specification."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Prior weights."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Linear predictor offset."
+        },
+        {
+          "id": "start",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Starting coefficients."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": false,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to include an intercept."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action",
+          "required": false,
+          "description": "Missing-row action."
+        }
+      ]
+    },
+    {
+      "id": "glm-formula-options",
+      "kind": "record",
+      "description": "Options for formula-form glm.",
+      "fields": [
+        {
+          "id": "family",
+          "type": "glm-family-name-or-spec",
+          "required": false,
+          "description": "Error family name or family specification."
+        },
+        {
+          "id": "link",
+          "type": "glm-link",
+          "required": false,
+          "description": "Link name or power-link specification."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector-with-missing-or-column-name",
+          "required": false,
+          "description": "Prior weights or numeric column name."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector-with-missing-or-column-name",
+          "required": false,
+          "description": "Offset vector or numeric column name."
+        },
+        {
+          "id": "start",
+          "type": "sample-vector",
+          "required": false,
+          "description": "Starting coefficients."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": false,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": false,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action",
+          "required": false,
+          "description": "Missing-row action."
+        },
+        {
+          "id": "contrasts",
+          "type": "factor-contrast-name-map",
+          "required": false,
+          "description": "Factor contrast definitions."
+        },
+        {
+          "id": "levels",
+          "type": "factor-level-map",
+          "required": false,
+          "description": "Factor levels."
+        }
+      ]
+    },
+    {
+      "id": "glm-result",
+      "kind": "record",
+      "description": "Result of a generalized linear model fit, including coefficients, fitted values, diagnostics, and stored model data.",
+      "fields": [
+        {
+          "id": "coefficients",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Estimated coefficients; NaN for aliased columns."
+        },
+        {
+          "id": "fittedValues",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Fitted means for retained rows."
+        },
+        {
+          "id": "linearPredictors",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Linear predictors including the offset."
+        },
+        {
+          "id": "deviance",
+          "type": "number",
+          "required": true,
+          "description": "Residual deviance."
+        },
+        {
+          "id": "nullDeviance",
+          "type": "number",
+          "required": true,
+          "description": "Null deviance."
+        },
+        {
+          "id": "aic",
+          "type": "number",
+          "required": true,
+          "description": "AIC; NaN for quasi families."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "Numerical rank of the model matrix."
+        },
+        {
+          "id": "dfResidual",
+          "type": "integer",
+          "required": true,
+          "description": "Residual degrees of freedom."
+        },
+        {
+          "id": "dfNull",
+          "type": "integer",
+          "required": true,
+          "description": "Degrees of freedom of the null deviance."
+        },
+        {
+          "id": "iter",
+          "type": "integer",
+          "required": true,
+          "description": "Number of IRLS iterations."
+        },
+        {
+          "id": "converged",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the iterations converged."
+        },
+        {
+          "id": "boundary",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the final iteration step was truncated."
+        },
+        {
+          "id": "y",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Response after family-specific preparation."
+        },
+        {
+          "id": "priorWeights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights after response preparation."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working weights from the last weighted least-squares step."
+        },
+        {
+          "id": "residuals",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working residuals."
+        },
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Resolved family name."
+        },
+        {
+          "id": "link",
+          "type": "string",
+          "required": true,
+          "description": "Resolved link name."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated during fitting, in order of first occurrence."
+        },
+        {
+          "id": "qr",
+          "type": "qr-decomposition-or-undefined",
+          "required": true,
+          "description": "QR decomposition of the last weighted least-squares problem; undefined for a model without columns."
+        },
+        {
+          "id": "model",
+          "type": "glm-model-state",
+          "required": true,
+          "description": "Stored model data and settings used by refit and inference methods."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action-info",
+          "required": false,
+          "description": "Missing-row information, present when any input row was omitted."
+        },
+        {
+          "id": "usedRows",
+          "type": "boolean-vector",
+          "required": false,
+          "description": "Rows used by the last weighted least-squares step; optional implementation detail."
+        },
+        {
+          "id": "inputRowCount",
+          "type": "integer",
+          "required": false,
+          "description": "Number of input rows before missing-row omission; optional implementation detail."
+        }
+      ]
+    },
+    {
+      "id": "glm-formula-result",
+      "kind": "record",
+      "description": "Formula-form generalized linear model result, extending the matrix-form result with formula term metadata.",
+      "fields": [
+        {
+          "id": "coefficients",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Estimated coefficients; NaN for aliased columns."
+        },
+        {
+          "id": "fittedValues",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Fitted means for retained rows."
+        },
+        {
+          "id": "linearPredictors",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Linear predictors including the offset."
+        },
+        {
+          "id": "deviance",
+          "type": "number",
+          "required": true,
+          "description": "Residual deviance."
+        },
+        {
+          "id": "nullDeviance",
+          "type": "number",
+          "required": true,
+          "description": "Null deviance."
+        },
+        {
+          "id": "aic",
+          "type": "number",
+          "required": true,
+          "description": "AIC; NaN for quasi families."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "Numerical rank of the model matrix."
+        },
+        {
+          "id": "dfResidual",
+          "type": "integer",
+          "required": true,
+          "description": "Residual degrees of freedom."
+        },
+        {
+          "id": "dfNull",
+          "type": "integer",
+          "required": true,
+          "description": "Degrees of freedom of the null deviance."
+        },
+        {
+          "id": "iter",
+          "type": "integer",
+          "required": true,
+          "description": "Number of IRLS iterations."
+        },
+        {
+          "id": "converged",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the iterations converged."
+        },
+        {
+          "id": "boundary",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the final iteration step was truncated."
+        },
+        {
+          "id": "y",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Response after family-specific preparation."
+        },
+        {
+          "id": "priorWeights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights after response preparation."
+        },
+        {
+          "id": "weights",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working weights from the last weighted least-squares step."
+        },
+        {
+          "id": "residuals",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Working residuals."
+        },
+        {
+          "id": "family",
+          "type": "glm-family-name",
+          "required": true,
+          "description": "Resolved family name."
+        },
+        {
+          "id": "link",
+          "type": "string",
+          "required": true,
+          "description": "Resolved link name."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated during fitting, in order of first occurrence."
+        },
+        {
+          "id": "qr",
+          "type": "qr-decomposition-or-undefined",
+          "required": true,
+          "description": "QR decomposition of the last weighted least-squares problem; undefined for a model without columns."
+        },
+        {
+          "id": "model",
+          "type": "glm-model-state",
+          "required": true,
+          "description": "Stored model data and settings used by refit and inference methods."
+        },
+        {
+          "id": "naAction",
+          "type": "na-action-info",
+          "required": false,
+          "description": "Missing-row information, present when any input row was omitted."
+        },
+        {
+          "id": "formula",
+          "type": "string",
+          "required": true,
+          "description": "Formula string; formula overload only."
+        },
+        {
+          "id": "response",
+          "type": "string",
+          "required": true,
+          "description": "Response variable name; formula overload only."
+        },
+        {
+          "id": "coefNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "Coefficient names; formula overload only."
+        },
+        {
+          "id": "assign",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Term index assigned to each coefficient; formula overload only."
+        },
+        {
+          "id": "termLabels",
+          "type": "string-vector",
+          "required": true,
+          "description": "Labels of model terms; formula overload only."
+        },
+        {
+          "id": "order",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Degree of each model term; formula overload only."
+        },
+        {
+          "id": "variables",
+          "type": "string-vector",
+          "required": true,
+          "description": "Formula variables; formula overload only."
+        },
+        {
+          "id": "factors",
+          "type": "integer-matrix",
+          "required": true,
+          "description": "Term-to-variable factor codes; formula overload only."
+        },
+        {
+          "id": "formulaInfo",
+          "type": "formula-model-info-or-undefined",
+          "required": false,
+          "description": "Stored formula design metadata, when present."
+        },
+        {
+          "id": "usedRows",
+          "type": "boolean-vector",
+          "required": false,
+          "description": "Rows used by the last weighted least-squares step; optional implementation detail."
+        },
+        {
+          "id": "inputRowCount",
+          "type": "integer",
+          "required": false,
+          "description": "Number of input rows before missing-row omission; optional implementation detail."
+        },
+        {
+          "id": "fitOptions",
+          "type": "glm-formula-options",
+          "required": false,
+          "description": "Frozen copy of options used for formula-model refitting; formula overload only."
+        }
+      ]
+    },
+    {
+      "id": "numeric-matrix-or-vector",
+      "kind": "semantic",
+      "description": "A numeric matrix or a numeric vector accepted as a predictor design.",
+      "variants": [
+        "matrix",
+        "numeric-vector"
+      ]
+    },
+    {
+      "id": "numeric-vector-or-matrix",
+      "kind": "semantic",
+      "description": "A numeric vector or matrix accepted for the response, including two-column binomial responses where supported.",
+      "variants": [
+        "numeric-vector",
+        "matrix"
+      ]
+    },
+    {
+      "id": "sample-vector",
+      "kind": "vector",
+      "description": "One-dimensional numeric vector. Missing-value and length rules are defined by the consuming function.",
+      "elementType": "number"
+    },
+    {
+      "id": "optional-string",
+      "kind": "semantic",
+      "description": "A string value or an omitted value.",
+      "variants": [
+        "string",
+        "undefined"
+      ]
+    },
+    {
+      "id": "integer",
+      "kind": "scalar",
+      "description": "Integer-valued numeric quantity."
+    },
+    {
+      "id": "integer-vector",
+      "kind": "vector",
+      "description": "Ordered one-dimensional integer values.",
+      "elementType": "integer"
+    },
+    {
+      "id": "integer-matrix",
+      "kind": "matrix",
+      "description": "Rectangular matrix of integer codes.",
+      "elementType": "integer"
+    },
+    {
+      "id": "numeric-vector-or-column-name",
+      "kind": "semantic",
+      "description": "Numeric vector parallel to data rows or a string naming a numeric data-frame column.",
+      "variants": [
+        "numeric-vector",
+        "string"
+      ]
+    },
+    {
+      "id": "glm-family-name-or-spec",
+      "kind": "semantic",
+      "description": "A supported family name or structured family specification.",
+      "variants": [
+        "glm-family-name",
+        "glm-family-spec"
+      ]
+    },
+    {
+      "id": "na-action",
+      "kind": "semantic",
+      "description": "One of omit, exclude, or fail for model fitting.",
+      "acceptedValues": [
+        "omit",
+        "exclude",
+        "fail"
+      ]
+    },
+    {
+      "id": "factor-contrast-map",
+      "kind": "map",
+      "description": "Map of factor column names to contrast specifications.",
+      "valueType": "design-contrast"
+    },
+    {
+      "id": "factor-level-map",
+      "kind": "map",
+      "description": "Map of factor column names to explicit category levels.",
+      "valueType": "string-vector"
+    },
+    {
+      "id": "qr-decomposition-or-undefined",
+      "kind": "semantic",
+      "description": "QR decomposition result or undefined when the model has no design columns.",
+      "variants": [
+        "qr-decomposition",
+        "undefined"
+      ]
+    },
+    {
+      "id": "glm-model-state",
+      "kind": "record",
+      "description": "Stored design matrix, response, prior weights, offset, family, fitting controls, and retained row indices.",
+      "fields": [
+        {
+          "id": "x",
+          "type": "matrix",
+          "required": true,
+          "description": "Model matrix after missing-row omission."
+        },
+        {
+          "id": "columnNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "Model matrix column names."
+        },
+        {
+          "id": "yGiven",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Response as supplied, as a vector or two-column matrix."
+        },
+        {
+          "id": "priorGiven",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Prior weights as supplied."
+        },
+        {
+          "id": "offset",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Offset, one per row."
+        },
+        {
+          "id": "hasOffset",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether an offset was supplied."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the model includes an intercept."
+        },
+        {
+          "id": "familySpec",
+          "type": "glm-family-spec",
+          "required": true,
+          "description": "Resolved family and link specification."
+        },
+        {
+          "id": "epsilon",
+          "type": "number",
+          "required": true,
+          "description": "Convergence tolerance."
+        },
+        {
+          "id": "maxit",
+          "type": "integer",
+          "required": true,
+          "description": "Maximum iteration count."
+        },
+        {
+          "id": "start",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "Starting coefficients, or undefined when not supplied."
+        },
+        {
+          "id": "yScale",
+          "type": "number",
+          "required": false,
+          "description": "Power-of-two response scaling exponent when present."
+        },
+        {
+          "id": "rows",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Zero-based input row indices used by the fit."
+        }
+      ]
+    },
+    {
+      "id": "na-action-info",
+      "kind": "record",
+      "description": "Missing-row action metadata: action type, omitted zero-based row indices, and original input row count.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "na-action-info-type",
+          "required": true,
+          "description": "Missing-row action recorded on the fit."
+        },
+        {
+          "id": "omitted",
+          "type": "integer-vector",
+          "required": true,
+          "description": "Zero-based indices of omitted input rows."
+        },
+        {
+          "id": "nInput",
+          "type": "integer",
+          "required": true,
+          "description": "Number of input rows."
+        }
+      ]
+    },
+    {
+      "id": "formula-model-info-or-undefined",
+      "kind": "semantic",
+      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata, or undefined.",
+      "variants": [
+        "formula-model-info",
+        "undefined"
+      ]
+    },
+    {
+      "id": "boolean-vector",
+      "kind": "vector",
+      "description": "A one-dimensional sequence of boolean values.",
+      "elementType": "boolean"
+    },
+    {
+      "id": "p-adjust-method",
+      "kind": "semantic",
+      "description": "One of the supported p-value adjustment methods: holm, hochberg, hommel, bonferroni, BH, BY, fdr, or none; unambiguous abbreviations are accepted.",
+      "acceptedValues": [
+        "holm",
+        "hochberg",
+        "hommel",
+        "bonferroni",
+        "BH",
+        "BY",
+        "fdr",
+        "none"
+      ]
+    },
+    {
+      "id": "p-adjust-options-or-method",
+      "kind": "semantic",
+      "description": "Either the pAdjust options record or a method name string passed directly.",
+      "variants": [
+        "p-adjust-options",
+        "p-adjust-method"
+      ]
+    },
+    {
+      "id": "count-pair",
+      "kind": "vector",
+      "description": "A two-element ordered pair of non-negative integer counts: successes followed by failures.",
+      "elementType": "integer",
+      "length": 2
+    },
+    {
+      "id": "number-or-count-pair",
+      "kind": "semantic",
+      "description": "Either a scalar non-negative integer success count or a two-element [successes, failures] count pair.",
+      "variants": [
+        "integer",
+        "count-pair"
+      ]
+    },
+    {
+      "id": "binomial-test-options",
+      "kind": "record",
+      "description": "Options for the exact binomial test: hypothesized probability, alternative hypothesis, and confidence level.",
+      "fields": [
+        {
+          "id": "p",
+          "type": "number",
+          "required": false,
+          "description": "Hypothesized success probability."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level."
+        }
+      ]
+    },
+    {
+      "id": "number-or-binomial-options",
+      "kind": "semantic",
+      "description": "Either a numeric number of trials or the binomial test options record in the second argument position.",
+      "variants": [
+        "number",
+        "binomial-test-options"
+      ]
+    },
+    {
+      "id": "p-adjust-options",
+      "kind": "record",
+      "description": "Options record for p-value adjustment, containing the method and optional comparison count.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "p-adjust-method",
+          "required": false,
+          "description": "Adjustment method name; unambiguous abbreviations are accepted."
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "required": false,
+          "description": "Number of comparisons."
+        }
+      ]
+    },
+    {
+      "id": "glm-power-link",
+      "kind": "record",
+      "description": "Power-link specification object accepted by glm link configuration.",
+      "fields": [
+        {
+          "id": "power",
+          "type": "number",
+          "required": true,
+          "description": "Exponent of the power link."
+        }
+      ]
+    },
+    {
+      "id": "quasi-variance",
+      "kind": "semantic",
+      "description": "One of the supported variance functions for the quasi family.",
+      "acceptedValues": [
+        "constant",
+        "mu(1-mu)",
+        "mu",
+        "mu^2",
+        "mu^3"
+      ]
+    },
+    {
+      "id": "t-test-na-action",
+      "kind": "semantic",
+      "description": "Missing-row action for formula-form t-tests: omit or fail.",
+      "acceptedValues": [
+        "omit",
+        "fail"
+      ]
+    },
+    {
+      "id": "na-action-info-type",
+      "kind": "semantic",
+      "description": "Missing-row action recorded in a fitted result; fail is not a recorded outcome.",
+      "acceptedValues": [
+        "omit",
+        "exclude"
+      ]
+    },
+    {
+      "id": "undefined",
+      "kind": "scalar",
+      "description": "Undefined value used as an explicit alternative in result and metadata types."
+    },
+    {
+      "id": "null",
+      "kind": "scalar",
+      "description": "Null value used in expression and formula evaluation state types."
+    },
+    {
+      "id": "qr-decomposition",
+      "kind": "record",
+      "description": "Compact Householder QR decomposition.",
+      "fields": [
+        {
+          "id": "qr",
+          "type": "matrix",
+          "required": true,
+          "description": "qr field."
+        },
+        {
+          "id": "rank",
+          "type": "integer",
+          "required": true,
+          "description": "rank field."
+        },
+        {
+          "id": "qraux",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "qraux field."
+        },
+        {
+          "id": "pivot",
+          "type": "integer-vector",
+          "required": true,
+          "description": "pivot field."
+        },
+        {
+          "id": "useLapack",
+          "type": "boolean",
+          "required": true,
+          "description": "useLapack field."
+        },
+        {
+          "id": "weightExponent",
+          "type": "number",
+          "required": false,
+          "description": "weightExponent field."
+        }
+      ]
+    },
+    {
+      "id": "formula-var-kind",
+      "kind": "semantic",
+      "description": "Formula AST variable-node discriminant.",
+      "acceptedValues": [
+        "var"
+      ]
+    },
+    {
+      "id": "formula-dot-kind",
+      "kind": "semantic",
+      "description": "Formula AST dot-node discriminant.",
+      "acceptedValues": [
+        "dot"
+      ]
+    },
+    {
+      "id": "formula-num-kind",
+      "kind": "semantic",
+      "description": "Formula AST numeric-node discriminant.",
+      "acceptedValues": [
+        "num"
+      ]
+    },
+    {
+      "id": "formula-binary-kind",
+      "kind": "semantic",
+      "description": "Formula AST binary-node discriminant.",
+      "acceptedValues": [
+        "binary"
+      ]
+    },
+    {
+      "id": "formula-unary-kind",
+      "kind": "semantic",
+      "description": "Formula AST unary-node discriminant.",
+      "acceptedValues": [
+        "unary"
+      ]
+    },
+    {
+      "id": "formula-paren-kind",
+      "kind": "semantic",
+      "description": "Formula AST parenthesized-node discriminant.",
+      "acceptedValues": [
+        "paren"
+      ]
+    },
+    {
+      "id": "formula-error-kind",
+      "kind": "semantic",
+      "description": "Formula AST Error-node discriminant.",
+      "acceptedValues": [
+        "Error"
+      ]
+    },
+    {
+      "id": "formula-bar-kind",
+      "kind": "semantic",
+      "description": "Formula AST random-effects bar-node discriminant.",
+      "acceptedValues": [
+        "bar"
+      ]
+    },
+    {
+      "id": "formula-binary-operator",
+      "kind": "semantic",
+      "description": "Supported binary formula operators.",
+      "acceptedValues": [
+        "+",
+        "-",
+        "*",
+        "/",
+        ":",
+        "%in%",
+        "^"
+      ]
+    },
+    {
+      "id": "formula-unary-operator",
+      "kind": "semantic",
+      "description": "Supported unary formula operators.",
+      "acceptedValues": [
+        "+",
+        "-"
+      ]
+    },
+    {
+      "id": "formula-special",
+      "kind": "semantic",
+      "description": "Special formula variable call kinds.",
+      "acceptedValues": [
+        "offset",
+        "strata",
+        "cluster",
+        "frailty"
+      ]
+    },
+    {
+      "id": "formula-var-node",
+      "kind": "record",
+      "description": "Variable or call node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-var-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "name",
+          "type": "string",
+          "required": true,
+          "description": "name field."
+        },
+        {
+          "id": "expr",
+          "type": "expression-tree-or-undefined",
+          "required": false,
+          "description": "expr field."
+        },
+        {
+          "id": "special",
+          "type": "formula-special-or-undefined",
+          "required": false,
+          "description": "special field."
+        }
+      ]
+    },
+    {
+      "id": "formula-dot-node",
+      "kind": "record",
+      "description": "Dot node representing expansion to eligible data columns.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-dot-kind",
+          "required": true,
+          "description": "type field."
+        }
+      ]
+    },
+    {
+      "id": "formula-num-node",
+      "kind": "record",
+      "description": "Numeric literal node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-num-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "value",
+          "type": "number",
+          "required": true,
+          "description": "value field."
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "required": true,
+          "description": "text field."
+        }
+      ]
+    },
+    {
+      "id": "formula-binary-node",
+      "kind": "record",
+      "description": "Binary operation node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-binary-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "op",
+          "type": "formula-binary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "left",
+          "type": "formula-node",
+          "required": true,
+          "description": "left field."
+        },
+        {
+          "id": "right",
+          "type": "formula-node",
+          "required": true,
+          "description": "right field."
+        }
+      ]
+    },
+    {
+      "id": "formula-unary-node",
+      "kind": "record",
+      "description": "Unary operation node in a parsed formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-unary-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "op",
+          "type": "formula-unary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-paren-node",
+      "kind": "record",
+      "description": "Parenthesized formula node.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-paren-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-error-node",
+      "kind": "record",
+      "description": "Error term node in an ANOVA formula.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-error-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "arg",
+          "type": "formula-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "formula-bar-node",
+      "kind": "record",
+      "description": "Random-effects bar or double-bar formula node.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "formula-bar-kind",
+          "required": true,
+          "description": "type field."
+        },
+        {
+          "id": "double",
+          "type": "boolean",
+          "required": true,
+          "description": "double field."
+        },
+        {
+          "id": "lhs",
+          "type": "formula-node",
+          "required": true,
+          "description": "lhs field."
+        },
+        {
+          "id": "group",
+          "type": "formula-node",
+          "required": true,
+          "description": "group field."
+        }
+      ]
+    },
+    {
+      "id": "formula-node",
+      "kind": "semantic",
+      "description": "Discriminated union of parsed formula AST node records.",
+      "variants": [
+        "formula-var-node",
+        "formula-dot-node",
+        "formula-num-node",
+        "formula-binary-node",
+        "formula-unary-node",
+        "formula-paren-node",
+        "formula-error-node",
+        "formula-bar-node"
+      ]
+    },
+    {
+      "id": "expression-number-kind",
+      "kind": "semantic",
+      "description": "Numeric expression AST discriminant.",
+      "acceptedValues": [
+        "num"
+      ]
+    },
+    {
+      "id": "expression-string-kind",
+      "kind": "semantic",
+      "description": "String expression AST discriminant.",
+      "acceptedValues": [
+        "str"
+      ]
+    },
+    {
+      "id": "expression-boolean-kind",
+      "kind": "semantic",
+      "description": "Boolean expression AST discriminant.",
+      "acceptedValues": [
+        "bool"
+      ]
+    },
+    {
+      "id": "expression-name-kind",
+      "kind": "semantic",
+      "description": "Name expression AST discriminant.",
+      "acceptedValues": [
+        "name"
+      ]
+    },
+    {
+      "id": "expression-call-kind",
+      "kind": "semantic",
+      "description": "Function-call expression AST discriminant.",
+      "acceptedValues": [
+        "call"
+      ]
+    },
+    {
+      "id": "expression-unary-kind",
+      "kind": "semantic",
+      "description": "Unary expression AST discriminant.",
+      "acceptedValues": [
+        "un"
+      ]
+    },
+    {
+      "id": "expression-binary-kind",
+      "kind": "semantic",
+      "description": "Binary expression AST discriminant.",
+      "acceptedValues": [
+        "bin"
+      ]
+    },
+    {
+      "id": "expression-paren-kind",
+      "kind": "semantic",
+      "description": "Parenthesized expression AST discriminant.",
+      "acceptedValues": [
+        "paren"
+      ]
+    },
+    {
+      "id": "expression-unary-operator",
+      "kind": "semantic",
+      "description": "Supported unary expression operators.",
+      "acceptedValues": [
+        "-",
+        "+",
+        "!"
+      ]
+    },
+    {
+      "id": "expression-number-node",
+      "kind": "record",
+      "description": "Numeric expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-number-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "number",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-string-node",
+      "kind": "record",
+      "description": "String expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-string-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "string",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-boolean-node",
+      "kind": "record",
+      "description": "Boolean expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-boolean-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "boolean",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-name-node",
+      "kind": "record",
+      "description": "Name expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-name-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "v",
+          "type": "string",
+          "required": true,
+          "description": "v field."
+        }
+      ]
+    },
+    {
+      "id": "expression-argument",
+      "kind": "record",
+      "description": "Named or positional expression call argument.",
+      "fields": [
+        {
+          "id": "name",
+          "type": "string",
+          "required": false,
+          "description": "name field."
+        },
+        {
+          "id": "value",
+          "type": "expression-node",
+          "required": true,
+          "description": "value field."
+        }
+      ]
+    },
+    {
+      "id": "expression-argument-vector",
+      "kind": "vector",
+      "description": "Ordered list of expression call arguments.",
+      "itemType": "expression-argument"
+    },
+    {
+      "id": "expression-call-node",
+      "kind": "record",
+      "description": "Function call expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-call-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "fn",
+          "type": "string",
+          "required": true,
+          "description": "fn field."
+        },
+        {
+          "id": "args",
+          "type": "expression-argument-vector",
+          "required": true,
+          "description": "args field."
+        }
+      ]
+    },
+    {
+      "id": "expression-unary-node",
+      "kind": "record",
+      "description": "Unary expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-unary-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "op",
+          "type": "expression-unary-operator",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "arg",
+          "type": "expression-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "expression-binary-node",
+      "kind": "record",
+      "description": "Binary expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-binary-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "op",
+          "type": "string",
+          "required": true,
+          "description": "op field."
+        },
+        {
+          "id": "l",
+          "type": "expression-node",
+          "required": true,
+          "description": "l field."
+        },
+        {
+          "id": "r",
+          "type": "expression-node",
+          "required": true,
+          "description": "r field."
+        }
+      ]
+    },
+    {
+      "id": "expression-paren-node",
+      "kind": "record",
+      "description": "Parenthesized expression AST node.",
+      "fields": [
+        {
+          "id": "t",
+          "type": "expression-paren-kind",
+          "required": true,
+          "description": "t field."
+        },
+        {
+          "id": "arg",
+          "type": "expression-node",
+          "required": true,
+          "description": "arg field."
+        }
+      ]
+    },
+    {
+      "id": "expression-node",
+      "kind": "semantic",
+      "description": "Discriminated union of expression AST node records.",
+      "variants": [
+        "expression-number-node",
+        "expression-string-node",
+        "expression-boolean-node",
+        "expression-name-node",
+        "expression-call-node",
+        "expression-unary-node",
+        "expression-binary-node",
+        "expression-paren-node"
+      ]
+    },
+    {
+      "id": "expression-tree-or-undefined",
+      "kind": "semantic",
+      "description": "Expression AST or undefined when a formula variable is not a call.",
+      "variants": [
+        "expression-node",
+        "undefined"
+      ]
+    },
+    {
+      "id": "poly-coefficients",
+      "kind": "record",
+      "description": "Stored orthogonal polynomial call coefficients.",
+      "fields": [
+        {
+          "id": "alpha",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "alpha field."
+        },
+        {
+          "id": "norm2",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "norm2 field."
+        },
+        {
+          "id": "center",
+          "type": "number",
+          "required": true,
+          "description": "center field."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": true,
+          "description": "scale field."
+        }
+      ]
+    },
+    {
+      "id": "poly-coefficients-vector",
+      "kind": "vector",
+      "description": "Per-column polynomial coefficient records.",
+      "itemType": "poly-coefficients"
+    },
+    {
+      "id": "call-state-poly-kind",
+      "kind": "semantic",
+      "description": "poly() call-state discriminant.",
+      "acceptedValues": [
+        "poly"
+      ]
+    },
+    {
+      "id": "call-state-scale-kind",
+      "kind": "semantic",
+      "description": "scale() call-state discriminant.",
+      "acceptedValues": [
+        "scale"
+      ]
+    },
+    {
+      "id": "call-state-spline-kind",
+      "kind": "semantic",
+      "description": "ns() or bs() call-state discriminant.",
+      "acceptedValues": [
+        "ns",
+        "bs"
+      ]
+    },
+    {
+      "id": "call-state-factor-kind",
+      "kind": "semantic",
+      "description": "factor() call-state discriminant.",
+      "acceptedValues": [
+        "factor"
+      ]
+    },
+    {
+      "id": "number-or-null",
+      "kind": "semantic",
+      "description": "A number or the null missing-value marker; this is a type union, not a finite string domain.",
+      "variants": [
+        "number",
+        "null"
+      ]
+    },
+    {
+      "id": "design-contrast",
+      "kind": "semantic",
+      "description": "Contrast name accepted by the formula model-matrix implementation.",
+      "acceptedValues": [
+        "contr.treatment",
+        "contr.sum",
+        "contr.helmert",
+        "contr.poly"
+      ]
+    },
+    {
+      "id": "call-state-poly",
+      "kind": "record",
+      "description": "Stored state for a poly() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-poly-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "raw",
+          "type": "boolean",
+          "required": true,
+          "description": "raw field."
+        },
+        {
+          "id": "degree",
+          "type": "integer-vector",
+          "required": true,
+          "description": "degree field."
+        },
+        {
+          "id": "coefs",
+          "type": "poly-coefficients-vector",
+          "required": false,
+          "description": "coefs field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-scale",
+      "kind": "record",
+      "description": "Stored state for a scale() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-scale-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "center",
+          "type": "number-or-null",
+          "required": true,
+          "description": "center field."
+        },
+        {
+          "id": "scale",
+          "type": "number-or-null",
+          "required": true,
+          "description": "scale field."
+        },
+        {
+          "id": "origin",
+          "type": "number",
+          "required": false,
+          "description": "origin field."
+        },
+        {
+          "id": "offset",
+          "type": "number",
+          "required": false,
+          "description": "offset field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-spline",
+      "kind": "record",
+      "description": "Stored state for ns() or bs() spline calls.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-spline-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "knots",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "knots field."
+        },
+        {
+          "id": "boundary",
+          "type": "number-pair",
+          "required": true,
+          "description": "boundary field."
+        },
+        {
+          "id": "degree",
+          "type": "integer",
+          "required": true,
+          "description": "degree field."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "intercept field."
+        },
+        {
+          "id": "origin",
+          "type": "number",
+          "required": false,
+          "description": "origin field."
+        },
+        {
+          "id": "relKnots",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "relKnots field."
+        },
+        {
+          "id": "relBoundary",
+          "type": "number-pair",
+          "required": false,
+          "description": "relBoundary field."
+        }
+      ]
+    },
+    {
+      "id": "call-state-factor",
+      "kind": "record",
+      "description": "Stored state for a factor() call.",
+      "fields": [
+        {
+          "id": "kind",
+          "type": "call-state-factor-kind",
+          "required": true,
+          "description": "kind field."
+        },
+        {
+          "id": "levels",
+          "type": "string-vector",
+          "required": true,
+          "description": "levels field."
+        },
+        {
+          "id": "given",
+          "type": "boolean",
+          "required": true,
+          "description": "given field."
+        }
+      ]
+    },
+    {
+      "id": "call-state",
+      "kind": "semantic",
+      "description": "Discriminated union of stored formula-call state records.",
+      "variants": [
+        "call-state-poly",
+        "call-state-scale",
+        "call-state-spline",
+        "call-state-factor"
+      ]
+    },
+    {
+      "id": "formula-state-map",
+      "kind": "map",
+      "description": "String-keyed map of call labels to their learned formula call state.",
+      "valueType": "call-state"
+    },
+    {
+      "id": "formula-special-or-undefined",
+      "kind": "semantic",
+      "description": "Special formula marker or undefined.",
+      "variants": [
+        "formula-special",
+        "undefined"
+      ]
+    },
+    {
+      "id": "number-pair",
+      "kind": "vector",
+      "description": "A pair of numeric values.",
+      "elementType": "number",
+      "length": 2
+    },
+    {
+      "id": "string-vector-map",
+      "kind": "map",
+      "description": "String-keyed map of factor names to their level vectors.",
+      "valueType": "string-vector"
+    },
+    {
+      "id": "design-contrast-map",
+      "kind": "map",
+      "description": "String-keyed map of factor names to their design contrast names.",
+      "valueType": "design-contrast"
+    },
+    {
+      "id": "formula-model-info",
+      "kind": "record",
+      "description": "Stored formula, terms, factor levels, contrasts, and prediction reconstruction metadata.",
+      "fields": [
+        {
+          "id": "rhs",
+          "type": "formula-node",
+          "required": true,
+          "description": "rhs field."
+        },
+        {
+          "id": "intercept",
+          "type": "boolean",
+          "required": true,
+          "description": "intercept field."
+        },
+        {
+          "id": "state",
+          "type": "formula-state-map",
+          "required": true,
+          "description": "state field."
+        },
+        {
+          "id": "xlevels",
+          "type": "string-vector-map",
+          "required": true,
+          "description": "xlevels field."
+        },
+        {
+          "id": "contrasts",
+          "type": "design-contrast-map",
+          "required": false,
+          "description": "contrasts field."
+        },
+        {
+          "id": "colNames",
+          "type": "string-vector",
+          "required": true,
+          "description": "colNames field."
+        },
+        {
+          "id": "offsetColumn",
+          "type": "string",
+          "required": false,
+          "description": "offsetColumn field."
+        },
+        {
+          "id": "data",
+          "type": "data-frame",
+          "required": false,
+          "description": "data field."
+        },
+        {
+          "id": "rows",
+          "type": "integer-vector",
+          "required": false,
+          "description": "rows field."
+        }
+      ]
+    },
+    {
+      "id": "glm-link-name",
+      "kind": "semantic",
+      "description": "One of the named generalized linear model links supported by rStats.js.",
+      "acceptedValues": [
+        "identity",
+        "log",
+        "inverse",
+        "logit",
+        "probit",
+        "cauchit",
+        "cloglog",
+        "sqrt",
+        "1/mu^2"
+      ]
+    },
+    {
+      "id": "t-test-result",
+      "kind": "record",
+      "description": "Student t-test result, extending the shared hypothesis-test result with standard-error fields.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Description of the test."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis in full form."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed test statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the test statistic."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": true,
+          "description": "Parameter of the null distribution, when present."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the distribution parameter, when present."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": true,
+          "description": "Confidence interval endpoints, when requested."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": true,
+          "description": "Confidence level of the interval, when present."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": true,
+          "description": "Estimated parameter value or values."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Names corresponding to the estimate value or values."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": true,
+          "description": "Null-hypothesis parameter value, when present."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the null-hypothesis parameter, when present."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test, in order."
+        },
+        {
+          "id": "stdErr",
+          "type": "number",
+          "required": true,
+          "description": "Standard error of the mean or difference."
+        },
+        {
+          "id": "stdError",
+          "type": "number",
+          "required": true,
+          "description": "Alias of stdErr."
+        }
+      ]
+    },
+    {
+      "id": "binom-test-result",
+      "kind": "record",
+      "description": "Exact binomial test result with required trial, interval, estimate, and null-probability fields.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Description of the test."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis in full form."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed test statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the test statistic."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": true,
+          "description": "Parameter of the null distribution, when present."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the distribution parameter, when present."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": true,
+          "description": "Confidence interval endpoints, when requested."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": true,
+          "description": "Confidence level of the interval, when present."
+        },
+        {
+          "id": "estimate",
+          "type": "number",
+          "required": true,
+          "description": "Estimated parameter value or values."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Names corresponding to the estimate value or values."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": true,
+          "description": "Null-hypothesis parameter value, when present."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the null-hypothesis parameter, when present."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test, in order."
+        }
+      ]
+    },
+    {
+      "id": "shapiro-test-result",
+      "kind": "record",
+      "description": "Shapiro-Wilk test result, which omits the alternative-hypothesis field.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Description of the test."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed test statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the test statistic."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Parameter of the null distribution, when present."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the distribution parameter, when present."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Confidence interval endpoints, when requested."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level of the interval, when present."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Estimated parameter value or values."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Names corresponding to the estimate value or values."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Null-hypothesis parameter value, when present."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the null-hypothesis parameter, when present."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test, in order."
+        }
+      ]
+    },
+    {
+      "id": "na-rm-options",
+      "kind": "record",
+      "description": "Options shared by descriptive summaries that can remove missing numeric values.",
+      "fields": [
+        {
+          "id": "naRm",
+          "type": "boolean",
+          "required": false,
+          "description": "When true, remove NaN values before computing; otherwise a NaN propagates according to the function contract."
+        }
+      ]
+    },
+    {
+      "id": "mean-options",
+      "kind": "record",
+      "description": "Options for the arithmetic mean, including optional trimming and missing-value removal.",
+      "fields": [
+        {
+          "id": "trim",
+          "type": "number",
+          "required": false,
+          "description": "Fraction trimmed from each tail. The function documents its boundary behavior."
+        },
+        {
+          "id": "naRm",
+          "type": "boolean",
+          "required": false,
+          "description": "When true, remove NaN values before computing."
+        }
+      ]
+    },
+    {
+      "id": "diff-options",
+      "kind": "record",
+      "description": "Options for lagged and iterated finite differences.",
+      "fields": [
+        {
+          "id": "lag",
+          "type": "integer",
+          "required": false,
+          "description": "Positive integer distance between observations being subtracted."
+        },
+        {
+          "id": "differences",
+          "type": "integer",
+          "required": false,
+          "description": "Positive integer number of successive differencing passes."
+        }
+      ]
+    },
+    {
+      "id": "quantile-options",
+      "kind": "record",
+      "description": "Options for Hyndman-Fan sample quantiles and derived quantile summaries.",
+      "fields": [
+        {
+          "id": "type",
+          "type": "number",
+          "required": false,
+          "description": "Hyndman-Fan quantile definition, an integer from 1 through 9; default 7."
+        },
+        {
+          "id": "naRm",
+          "type": "boolean",
+          "required": false,
+          "description": "Remove NaN observations before computing."
+        }
+      ]
+    },
+    {
+      "id": "five-number-summary",
+      "kind": "vector",
+      "description": "Tukey five-number summary in minimum, lower hinge, median, upper hinge, maximum order.",
+      "elementType": "number",
+      "length": 5
+    },
+    {
+      "id": "rank-ties-method",
+      "kind": "semantic",
+      "description": "Tie-ranking rule used by rank.",
+      "acceptedValues": [
+        "average",
+        "first",
+        "last",
+        "random",
+        "max",
+        "min"
+      ]
+    },
+    {
+      "id": "rank-na-last",
+      "kind": "semantic",
+      "description": "Placement policy for NaN observations in rank.",
+      "acceptedValues": [
+        "last",
+        "first",
+        "keep"
+      ]
+    },
+    {
+      "id": "rank-options",
+      "kind": "record",
+      "description": "Options controlling tie ranking and placement of missing observations.",
+      "fields": [
+        {
+          "id": "tiesMethod",
+          "type": "rank-ties-method",
+          "required": false,
+          "description": "Tie-ranking rule; unambiguous prefixes are accepted."
+        },
+        {
+          "id": "naLast",
+          "type": "rank-na-last",
+          "required": false,
+          "description": "Place NaN values first or last, or preserve them as NaN."
+        }
+      ]
+    },
+    {
+      "id": "mean-ad-center-name",
+      "kind": "semantic",
+      "description": "Named center used by mean absolute deviation.",
+      "acceptedValues": [
+        "mean",
+        "median"
+      ]
+    },
+    {
+      "id": "mean-ad-center",
+      "kind": "semantic",
+      "description": "Either the arithmetic mean, the median, or an explicit numeric center.",
+      "variants": [
+        "mean-ad-center-name",
+        "number"
+      ]
+    },
+    {
+      "id": "mean-ad-options",
+      "kind": "record",
+      "description": "Options for mean absolute deviation.",
+      "fields": [
+        {
+          "id": "center",
+          "type": "mean-ad-center",
+          "required": false,
+          "description": "Center used to calculate absolute deviations; defaults to the arithmetic mean."
+        }
+      ]
+    },
+    {
+      "id": "modes-result",
+      "kind": "record",
+      "description": "Most frequent values and their shared frequency.",
+      "fields": [
+        {
+          "id": "value",
+          "type": "numeric-vector",
+          "required": true,
+          "description": "All values tied for the highest frequency, in ascending order; [NaN] when no value repeats."
+        },
+        {
+          "id": "frequency",
+          "type": "number",
+          "required": true,
+          "description": "Frequency shared by the returned modes; NaN when no value repeats."
+        }
+      ]
+    },
+    {
+      "id": "cor-method",
+      "kind": "semantic",
+      "description": "Association measure used by covariance and correlation functions.",
+      "acceptedValues": [
+        "pearson",
+        "kendall",
+        "spearman"
+      ]
+    },
+    {
+      "id": "cor-use",
+      "kind": "semantic",
+      "description": "Missing-observation policy for covariance and correlation.",
+      "acceptedValues": [
+        "everything",
+        "all.obs",
+        "complete.obs",
+        "na.or.complete",
+        "pairwise.complete.obs"
+      ]
+    },
+    {
+      "id": "cor-options",
+      "kind": "record",
+      "description": "Options shared by covariance and correlation.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": false,
+          "description": "Pearson, Kendall, or Spearman method; unambiguous prefixes are accepted."
+        },
+        {
+          "id": "use",
+          "type": "string",
+          "required": false,
+          "description": "Policy for missing observations; unambiguous prefixes are accepted."
+        }
+      ]
+    },
+    {
+      "id": "number-or-matrix",
+      "kind": "semantic",
+      "description": "A scalar numeric result for two-vector input or a numeric matrix result for matrix-like input.",
+      "variants": [
+        "number",
+        "matrix"
+      ]
+    },
+    {
+      "id": "normal-options",
+      "kind": "record",
+      "description": "Location, scale, tail, and log-probability options shared by the normal distribution function and quantile function.",
+      "fields": [
+        {
+          "id": "mean",
+          "type": "number",
+          "required": false,
+          "description": "Normal distribution mean; default 0."
+        },
+        {
+          "id": "sd",
+          "type": "number",
+          "required": false,
+          "description": "Normal distribution standard deviation; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true and the upper tail when false; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return probabilities on the natural-log scale; default false."
+        }
+      ]
+    },
+    {
+      "id": "t-tail-options",
+      "kind": "record",
+      "description": "Tail, log-probability, and optional noncentrality parameter for Student t distribution probability and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; use the upper tail when false."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret input or return output probabilities on the natural-log scale."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted or zero selects the central Student t distribution."
+        }
+      ]
+    },
+    {
+      "id": "t-density-options",
+      "kind": "record",
+      "description": "Density output scale and optional noncentrality parameter for the Student t density function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return the log density when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted or zero selects the central distribution."
+        }
+      ]
+    },
+    {
+      "id": "gamma-density-options",
+      "kind": "record",
+      "description": "Rate/scale parameterization and log-density output for the gamma density function.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Rate parameter; default 1 when neither rate nor scale is supplied."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Scale parameter; defaults to the reciprocal of rate."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "gamma-tail-options",
+      "kind": "record",
+      "description": "Rate/scale parameterization, tail selection, and log-probability scale for gamma probability and quantile functions.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Rate parameter; default 1 when neither rate nor scale is supplied."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Scale parameter; defaults to the reciprocal of rate."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "exponential-density-options",
+      "kind": "record",
+      "description": "Rate parameter and log-density output for the exponential density function.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Exponential rate parameter; default 1."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "exponential-tail-options",
+      "kind": "record",
+      "description": "Rate parameter, tail selection, and log-probability scale for exponential probability and quantile functions.",
+      "fields": [
+        {
+          "id": "rate",
+          "type": "number",
+          "required": false,
+          "description": "Exponential rate parameter; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "uniform-density-options",
+      "kind": "record",
+      "description": "Interval endpoints and log-density output for the uniform density function.",
+      "fields": [
+        {
+          "id": "min",
+          "type": "number",
+          "required": false,
+          "description": "Lower endpoint; default 0."
+        },
+        {
+          "id": "max",
+          "type": "number",
+          "required": false,
+          "description": "Upper endpoint; default 1."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "uniform-tail-options",
+      "kind": "record",
+      "description": "Interval endpoints, tail selection, and log-probability scale for uniform probability and quantile functions.",
+      "fields": [
+        {
+          "id": "min",
+          "type": "number",
+          "required": false,
+          "description": "Lower endpoint; default 0."
+        },
+        {
+          "id": "max",
+          "type": "number",
+          "required": false,
+          "description": "Upper endpoint; default 1."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "binomial-density-options",
+      "kind": "record",
+      "description": "Log-probability output option for the binomial probability mass function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log probability mass when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "binomial-tail-options",
+      "kind": "record",
+      "description": "Tail selection and log-probability scale for binomial cumulative and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "poisson-density-options",
+      "kind": "record",
+      "description": "Log-probability output option for the Poisson probability mass function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log probability mass when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "poisson-tail-options",
+      "kind": "record",
+      "description": "Tail selection and log-probability scale for Poisson cumulative and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        }
+      ]
+    },
+    {
+      "id": "beta-density-options",
+      "kind": "record",
+      "description": "Log-density output and optional noncentrality parameter for beta density.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omitted selects the central beta distribution."
+        }
+      ]
+    },
+    {
+      "id": "beta-tail-options",
+      "kind": "record",
+      "description": "Tail selection, log-probability scale, and optional noncentrality parameter for beta CDF and quantile.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omitted selects the central beta distribution."
+        }
+      ]
+    },
+    {
+      "id": "chisq-density-options",
+      "kind": "record",
+      "description": "Log-density output and optional noncentrality parameter for the chi-squared density function.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return the log density when true; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted selects the central chi-squared distribution."
+        }
+      ]
+    },
+    {
+      "id": "chisq-tail-options",
+      "kind": "record",
+      "description": "Tail selection, log-probability scale, and optional noncentrality parameter for chi-squared CDF and quantile functions.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the lower tail when true; default true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret input or return probabilities on the natural-log scale; default false."
+        },
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Noncentrality parameter; omitted selects the central chi-squared distribution."
+        }
+      ]
+    },
+    {
+      "id": "cauchy-density-options",
+      "kind": "record",
+      "description": "Cauchy density options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "cauchy-tail-options",
+      "kind": "record",
+      "description": "Cauchy probability and quantile options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "lognormal-density-options",
+      "kind": "record",
+      "description": "Log-normal density options.",
+      "fields": [
+        {
+          "id": "meanlog",
+          "type": "number",
+          "required": false,
+          "description": "Mean of the logarithm."
+        },
+        {
+          "id": "sdlog",
+          "type": "number",
+          "required": false,
+          "description": "Standard deviation of the logarithm."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "lognormal-tail-options",
+      "kind": "record",
+      "description": "Log-normal probability and quantile options.",
+      "fields": [
+        {
+          "id": "meanlog",
+          "type": "number",
+          "required": false,
+          "description": "Mean of the logarithm."
+        },
+        {
+          "id": "sdlog",
+          "type": "number",
+          "required": false,
+          "description": "Standard deviation of the logarithm."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "weibull-density-options",
+      "kind": "record",
+      "description": "Weibull density options.",
+      "fields": [
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "weibull-tail-options",
+      "kind": "record",
+      "description": "Weibull probability and quantile options.",
+      "fields": [
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "pareto-density-options",
+      "kind": "record",
+      "description": "Pareto density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Positive shape parameter."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite lower support bound."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "pareto-tail-options",
+      "kind": "record",
+      "description": "Pareto probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Positive shape parameter."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite lower support bound."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "triang-density-options",
+      "kind": "record",
+      "description": "Triangular density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower support bound."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper support bound."
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "required": false,
+          "description": "Finite mode in [a,b]; defaults to midpoint when omitted."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "triang-tail-options",
+      "kind": "record",
+      "description": "Triangular probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower support bound."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper support bound."
+        },
+        {
+          "id": "c",
+          "type": "number",
+          "required": false,
+          "description": "Finite mode in [a,b]; defaults to midpoint when omitted."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "laplace-density-options",
+      "kind": "record",
+      "description": "Laplace density options.",
+      "fields": [
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "sigma",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "laplace-tail-options",
+      "kind": "record",
+      "description": "Laplace probability and quantile options.",
+      "fields": [
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "sigma",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "f-density-options",
+      "kind": "record",
+      "description": "F distribution density options.",
+      "fields": [
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omission selects the central F distribution."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "f-tail-options",
+      "kind": "record",
+      "description": "F distribution probability and quantile options.",
+      "fields": [
+        {
+          "id": "ncp",
+          "type": "number",
+          "required": false,
+          "description": "Optional noncentrality parameter; omission selects the central F distribution."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "logistic-density-options",
+      "kind": "record",
+      "description": "Logistic density options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "logistic-tail-options",
+      "kind": "record",
+      "description": "Logistic probability and quantile options.",
+      "fields": [
+        {
+          "id": "location",
+          "type": "number",
+          "required": false,
+          "description": "Location parameter."
+        },
+        {
+          "id": "scale",
+          "type": "number",
+          "required": false,
+          "description": "Positive scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "arcsine-density-options",
+      "kind": "record",
+      "description": "Arcsine density options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower endpoint."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper endpoint."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "arcsine-tail-options",
+      "kind": "record",
+      "description": "Arcsine probability and quantile options.",
+      "fields": [
+        {
+          "id": "a",
+          "type": "number",
+          "required": false,
+          "description": "Finite lower endpoint."
+        },
+        {
+          "id": "b",
+          "type": "number",
+          "required": false,
+          "description": "Finite upper endpoint."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "invgamma-density-options",
+      "kind": "record",
+      "description": "Inverse-gamma density options.",
+      "fields": [
+        {
+          "id": "beta",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite scale parameter."
+        },
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "invgamma-tail-options",
+      "kind": "record",
+      "description": "Inverse-gamma probability and quantile options.",
+      "fields": [
+        {
+          "id": "beta",
+          "type": "number",
+          "required": false,
+          "description": "Positive finite scale parameter."
+        },
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "kumar-density-options",
+      "kind": "record",
+      "description": "Kumaraswamy density options.",
+      "fields": [
+        {
+          "id": "log",
+          "type": "boolean",
+          "required": false,
+          "description": "Return log density."
+        }
+      ]
+    },
+    {
+      "id": "kumar-tail-options",
+      "kind": "record",
+      "description": "Kumaraswamy probability and quantile options.",
+      "fields": [
+        {
+          "id": "lowerTail",
+          "type": "boolean",
+          "required": false,
+          "description": "Select lower tail when true."
+        },
+        {
+          "id": "logP",
+          "type": "boolean",
+          "required": false,
+          "description": "Interpret or return log probabilities."
+        }
+      ]
+    },
+    {
+      "id": "nullable-numeric-vector",
+      "kind": "vector",
+      "description": "Ordered numeric vector whose elements may be null missing-value markers.",
+      "itemType": "number-or-null"
+    },
+    {
+      "id": "numeric-vector-with-missing-or-column-name",
+      "kind": "semantic",
+      "description": "A numeric vector with null missing-value markers or a string naming a numeric data-frame column.",
+      "variants": [
+        "nullable-numeric-vector",
+        "string"
+      ]
+    },
+    {
+      "id": "contrast-name",
+      "kind": "semantic",
+      "description": "Named contrast accepted by the public model-matrix options.",
+      "acceptedValues": [
+        "contr.treatment",
+        "contr.sum",
+        "contr.helmert"
+      ]
+    },
+    {
+      "id": "factor-contrast-name-map",
+      "kind": "map",
+      "description": "Map of factor column names to public contrast names.",
+      "valueType": "contrast-name"
+    },
+    {
+      "id": "cor-test-options",
+      "kind": "record",
+      "description": "Options for the correlation hypothesis test.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": false,
+          "description": "Correlation coefficient method."
+        },
+        {
+          "id": "alternative",
+          "type": "string",
+          "required": false,
+          "description": "Alternative hypothesis, including supported abbreviations."
+        },
+        {
+          "id": "exact",
+          "type": "boolean",
+          "required": false,
+          "description": "Request an exact p-value where available."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level for the Pearson interval."
+        },
+        {
+          "id": "continuity",
+          "type": "boolean",
+          "required": false,
+          "description": "Apply a continuity correction to rank approximations."
+        },
+        {
+          "id": "naAction",
+          "type": "string",
+          "required": false,
+          "description": "Formula-form missing-row action."
+        }
+      ]
+    },
+    {
+      "id": "cor-test-result",
+      "kind": "record",
+      "description": "Correlation hypothesis-test result, extending the common test result with required correlation estimate and null-value labels.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Description of the test."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis in full form."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed test statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the test statistic."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Parameter of the null distribution, when present."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Name of the distribution parameter, when present."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Confidence interval endpoints, when present."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level of the interval, when present."
+        },
+        {
+          "id": "estimate",
+          "type": "number",
+          "required": true,
+          "description": "Sample correlation coefficient."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string",
+          "required": true,
+          "description": "Name of the correlation estimate."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": true,
+          "description": "Correlation under the null hypothesis (zero)."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": true,
+          "description": "Name of the null-hypothesis correlation parameter."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test, in order."
+        }
+      ]
+    },
+    {
+      "id": "factor-value",
+      "kind": "semantic",
+      "description": "A factor level string or a nullish missing-value marker.",
+      "variants": [
+        "string",
+        "null",
+        "undefined"
+      ]
+    },
+    {
+      "id": "factor-vector",
+      "kind": "vector",
+      "description": "Ordered factor labels, with null or undefined representing missing values.",
+      "itemType": "factor-value"
+    },
+    {
+      "id": "fisher-test-options",
+      "kind": "record",
+      "description": "Options for Fisher's exact test.",
+      "fields": [
+        {
+          "id": "alternative",
+          "type": "string",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "confInt",
+          "type": "boolean",
+          "required": false,
+          "description": "Compute the 2 x 2 odds-ratio confidence interval."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level for the interval."
+        },
+        {
+          "id": "or",
+          "type": "number",
+          "required": false,
+          "description": "Null odds ratio."
+        },
+        {
+          "id": "simulatePValue",
+          "type": "boolean",
+          "required": false,
+          "description": "Use Monte Carlo p-value for tables larger than 2 x 2."
+        },
+        {
+          "id": "B",
+          "type": "number",
+          "required": false,
+          "description": "Number of Monte Carlo replicates."
+        },
+        {
+          "id": "midp",
+          "type": "boolean",
+          "required": false,
+          "description": "Use the mid-p 2 x 2 test."
+        }
+      ]
+    },
+    {
+      "id": "fisher-test-result",
+      "kind": "record",
+      "description": "Fisher exact test result; statistic fields are intentionally absent.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Test method."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "estimate",
+          "type": "number",
+          "required": false,
+          "description": "Conditional maximum-likelihood odds ratio for 2 x 2 tables."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string",
+          "required": false,
+          "description": "Odds-ratio estimate label."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Odds-ratio confidence interval."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level when an interval is returned."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Null odds ratio."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Null odds-ratio label."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Optional distribution parameter field inherited from HTest; not populated by fisherTest."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Optional distribution parameter label inherited from HTest; not populated by fisherTest."
+        }
+      ]
+    },
+    {
+      "id": "chisq-test-options",
+      "kind": "record",
+      "description": "Options for Pearson chi-squared tests.",
+      "fields": [
+        {
+          "id": "correct",
+          "type": "boolean",
+          "required": false,
+          "description": "Apply Yates continuity correction to 2 x 2 tables."
+        },
+        {
+          "id": "p",
+          "type": "numeric-vector",
+          "required": false,
+          "description": "Expected probabilities for goodness-of-fit tests."
+        },
+        {
+          "id": "rescaleP",
+          "type": "boolean",
+          "required": false,
+          "description": "Rescale p to sum to one."
+        },
+        {
+          "id": "simulatePValue",
+          "type": "boolean",
+          "required": false,
+          "description": "Use Monte Carlo simulation for the p-value."
+        },
+        {
+          "id": "B",
+          "type": "number",
+          "required": false,
+          "description": "Number of Monte Carlo replicates."
+        },
+        {
+          "id": "nMinus1",
+          "type": "boolean",
+          "required": false,
+          "description": "Use Campbell's N-1 chi-squared statistic for contingency tables."
+        }
+      ]
+    },
+    {
+      "id": "chisq-test-result",
+      "kind": "record",
+      "description": "Pearson chi-squared test result for count vectors or contingency tables.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Test method."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed chi-squared statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Statistic label."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": true,
+          "description": "Degrees of freedom."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Parameter label, df."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "observed",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Observed counts."
+        },
+        {
+          "id": "expected",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Expected counts."
+        },
+        {
+          "id": "residuals",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Pearson residuals."
+        },
+        {
+          "id": "stdres",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Standardized residuals."
+        },
+        {
+          "id": "ftResiduals",
+          "type": "numeric-vector-or-matrix",
+          "required": true,
+          "description": "Freeman-Tukey deviates."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Confidence interval field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Estimate field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Estimate label field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Null-value field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Null-value label field inherited from the shared test result type; not populated by chisqTest."
+        }
+      ]
+    },
+    {
+      "id": "chisq-test-factors-result",
+      "kind": "record",
+      "description": "Chi-squared test result for two factor vectors, with row and column labels.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Test method."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed chi-squared statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Statistic label."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": true,
+          "description": "Degrees of freedom."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Parameter label, df."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "observed",
+          "type": "matrix",
+          "required": true,
+          "description": "Observed contingency table."
+        },
+        {
+          "id": "expected",
+          "type": "matrix",
+          "required": true,
+          "description": "Expected counts."
+        },
+        {
+          "id": "residuals",
+          "type": "matrix",
+          "required": true,
+          "description": "Pearson residuals."
+        },
+        {
+          "id": "stdres",
+          "type": "matrix",
+          "required": true,
+          "description": "Standardized residuals."
+        },
+        {
+          "id": "ftResiduals",
+          "type": "matrix",
+          "required": true,
+          "description": "Freeman-Tukey deviates."
+        },
+        {
+          "id": "rowLevels",
+          "type": "string-vector",
+          "required": true,
+          "description": "Sorted row factor levels."
+        },
+        {
+          "id": "colLevels",
+          "type": "string-vector",
+          "required": true,
+          "description": "Sorted column factor levels."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Confidence interval field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Estimate field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Estimate label field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Null-value field inherited from the shared test result type; not populated by chisqTest."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Null-value label field inherited from the shared test result type; not populated by chisqTest."
+        }
+      ]
+    },
+    {
+      "id": "distribution-cdf",
+      "kind": "semantic",
+      "description": "A callable cumulative distribution function from real numbers to probabilities; its continuity and validity are documented by the consuming function."
+    },
+    {
+      "id": "sample-or-cdf",
+      "kind": "semantic",
+      "description": "Either a numeric sample or a callable cumulative distribution function.",
+      "variants": [
+        "numeric-vector",
+        "distribution-cdf"
+      ]
+    },
+    {
+      "id": "boolean-or-null",
+      "kind": "semantic",
+      "description": "A boolean value or null.",
+      "variants": [
+        "boolean",
+        "null"
+      ]
+    },
+    {
+      "id": "boolean-or-number",
+      "kind": "semantic",
+      "description": "A boolean or numeric value.",
+      "variants": [
+        "boolean",
+        "number"
+      ]
+    },
+    {
+      "id": "numeric-vector-or-wilcox-test-options",
+      "kind": "semantic",
+      "description": "A numeric sample or a Wilcoxon test options record.",
+      "variants": [
+        "numeric-vector",
+        "wilcox-test-options"
+      ]
+    },
+    {
+      "id": "ks-test-options",
+      "kind": "record",
+      "description": "Options for the one- and two-sample Kolmogorov-Smirnov test.",
+      "fields": [
+        {
+          "id": "naAction",
+          "type": "string",
+          "required": false,
+          "description": "Formula-form missing-row action."
+        },
+        {
+          "id": "alternative",
+          "type": "string",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "exact",
+          "type": "boolean",
+          "required": false,
+          "description": "Request an exact p-value."
+        }
+      ]
+    },
+    {
+      "id": "ks-test-result",
+      "kind": "record",
+      "description": "Kolmogorov-Smirnov test result, including the reported alternative and exactness flag.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Test method."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Kolmogorov-Smirnov D statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "Statistic label."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Optional distribution parameter inherited from HTest."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Optional distribution parameter label."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Optional interval inherited from HTest."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Optional interval confidence level."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Optional estimate inherited from HTest."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Optional estimate label."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": false,
+          "description": "Optional null value inherited from HTest."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Optional null value label."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test."
+        },
+        {
+          "id": "alternative",
+          "type": "string",
+          "required": true,
+          "description": "Human-readable alternative description."
+        },
+        {
+          "id": "exact",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the p-value was computed exactly."
+        }
+      ]
+    },
+    {
+      "id": "wilcox-test-options",
+      "kind": "record",
+      "description": "Options for Wilcoxon signed-rank and rank-sum tests.",
+      "fields": [
+        {
+          "id": "naAction",
+          "type": "string",
+          "required": false,
+          "description": "Formula-form missing-row action."
+        },
+        {
+          "id": "alternative",
+          "type": "string",
+          "required": false,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "mu",
+          "type": "number",
+          "required": false,
+          "description": "Null location or shift."
+        },
+        {
+          "id": "paired",
+          "type": "boolean",
+          "required": false,
+          "description": "Use paired signed-rank test."
+        },
+        {
+          "id": "exact",
+          "type": "boolean-or-null",
+          "required": false,
+          "description": "Request exact calculation, or null for automatic selection."
+        },
+        {
+          "id": "correct",
+          "type": "boolean-or-number",
+          "required": false,
+          "description": "Continuity correction and optional Edgeworth terms."
+        },
+        {
+          "id": "confInt",
+          "type": "boolean",
+          "required": false,
+          "description": "Compute Hodges-Lehmann estimate and interval."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Confidence level."
+        },
+        {
+          "id": "tolRoot",
+          "type": "number",
+          "required": false,
+          "description": "Root-search tolerance."
+        }
+      ]
+    },
+    {
+      "id": "wilcox-test-result",
+      "kind": "record",
+      "description": "Wilcoxon signed-rank or rank-sum test result; the null value is always reported.",
+      "fields": [
+        {
+          "id": "method",
+          "type": "string",
+          "required": true,
+          "description": "Test method."
+        },
+        {
+          "id": "alternative",
+          "type": "alternative-hypothesis",
+          "required": true,
+          "description": "Alternative hypothesis."
+        },
+        {
+          "id": "statistic",
+          "type": "number",
+          "required": true,
+          "description": "Observed rank statistic."
+        },
+        {
+          "id": "statisticName",
+          "type": "string",
+          "required": true,
+          "description": "V for signed-rank or W for rank-sum."
+        },
+        {
+          "id": "parameter",
+          "type": "number",
+          "required": false,
+          "description": "Optional distribution parameter inherited from HTest; not set by this function."
+        },
+        {
+          "id": "parameterName",
+          "type": "string",
+          "required": false,
+          "description": "Optional distribution parameter label."
+        },
+        {
+          "id": "pValue",
+          "type": "number",
+          "required": true,
+          "description": "P-value."
+        },
+        {
+          "id": "confInt",
+          "type": "number-pair",
+          "required": false,
+          "description": "Hodges-Lehmann confidence interval when requested."
+        },
+        {
+          "id": "confLevel",
+          "type": "number",
+          "required": false,
+          "description": "Achieved confidence level when an interval is returned."
+        },
+        {
+          "id": "estimate",
+          "type": "number-or-numeric-vector",
+          "required": false,
+          "description": "Hodges-Lehmann estimate when requested."
+        },
+        {
+          "id": "estimateNames",
+          "type": "string-or-string-vector",
+          "required": false,
+          "description": "Estimate label."
+        },
+        {
+          "id": "nullValue",
+          "type": "number",
+          "required": true,
+          "description": "Null location or shift mu."
+        },
+        {
+          "id": "nullValueName",
+          "type": "string",
+          "required": false,
+          "description": "Null-value label."
+        },
+        {
+          "id": "warnings",
+          "type": "string-vector",
+          "required": true,
+          "description": "Warnings generated by the test."
+        }
+      ]
+    }
+  ]
+}

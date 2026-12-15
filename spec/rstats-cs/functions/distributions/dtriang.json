@@ -1,0 +1,158 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dtriang",
+    "name": "dtriang",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized density evaluation.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s) at which to calculate the density.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "triang-density-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and density output option.",
+            "options": [
+              {
+                "id": "a",
+                "type": "number",
+                "required": false,
+                "default": -1,
+                "description": "Finite lower support bound."
+              },
+              {
+                "id": "b",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Finite upper support bound."
+              },
+              {
+                "id": "c",
+                "type": "number",
+                "required": false,
+                "description": "Finite mode in [a,b]; omitted c defaults to the midpoint."
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the natural logarithm of the density."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the triangular probability density.",
+    "details": [
+      "The density is linear from 0 at a to 2/(b−a) at c, then linear down to 0 at b; if c is an endpoint, the mode value is attained at that endpoint.",
+      "The support is [a,b]. Parameters must be finite with a < b and a ≤ c ≤ b; otherwise the result is NaN.",
+      "When log is true, the natural logarithm of the density is returned.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The defaults are a = −1 and b = 1. If c is omitted, the mode is the midpoint of a and b. A supplied null is treated as missing numeric input and produces NaN.",
+      "NaN in the evaluation point or any parameter produces NaN."
+    ],
+    "statisticalNotes": [
+      "A density value is not the probability mass at a single point for a continuous distribution."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving the input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for dtriang.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "order": 1
+      },
+      {
+        "argument": "options.a",
+        "widget": "number-input",
+        "label": "a",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.b",
+        "widget": "number-input",
+        "label": "b",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.c",
+        "widget": "number-input",
+        "label": "c",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "log",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dtriang",
+      "source": "src/distributions/triangular.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

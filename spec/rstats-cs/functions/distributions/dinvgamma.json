@@ -1,0 +1,145 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dinvgamma",
+    "name": "dinvgamma",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized density evaluation.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true
+          },
+          {
+            "id": "alpha",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Shape parameter."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "invgamma-density-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "beta",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Positive finite scale parameter."
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the natural logarithm of the density."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the density of the inverse-gamma distribution.",
+    "details": [
+      "For x > 0, f(x) = β^α x^(−α−1) exp(−β/x) / Γ(α).",
+      "The support is x > 0. alpha and beta must be positive, and beta must be finite.",
+      "When log is true, the natural logarithm of the density is returned.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The positional alpha parameter is required; beta defaults to 1.",
+      "The implementation computes inverse-gamma tails through the corresponding gamma-tail relation."
+    ],
+    "statisticalNotes": [
+      "For continuous distributions, density is not probability mass at a single point."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for dinvgamma.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "order": 1
+      },
+      {
+        "argument": "alpha",
+        "widget": "number-input",
+        "label": "alpha",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.beta",
+        "widget": "number-input",
+        "label": "beta",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "log",
+        "group": "output",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dinvgamma",
+      "source": "src/distributions/invgamma.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

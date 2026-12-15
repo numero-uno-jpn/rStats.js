@@ -45,6 +45,8 @@ export interface TabulateOptions {
  * tabulate([1, 2, 2, 5], 3); // [1, 2, 0]
  * ```
  *
+ * @param bin Values whose integer frequencies are counted.
+ * @param nbins Optional number of bins; values outside 1..nbins are not counted.
  * @category Descriptive statistics
  */
 export function tabulate(bin: Sample, nbins?: number): number[];
@@ -55,7 +57,9 @@ export function tabulate(bin: Sample, nbins?: number): number[];
  * ```ts
  * tabulate([1, 2, 2, 5], { nbins: 3 }); // [1, 2, 0]
  * ```
- */
+  * @param bin Values whose integer frequencies are counted.
+ * @param options See {@link TabulateOptions}; sets the number of bins.
+*/
 export function tabulate(bin: Sample, options: TabulateOptions): number[];
 export function tabulate(bin: Sample, ...args: unknown[]): number[]
  {
@@ -101,6 +105,8 @@ export interface TableOptions {
  * table([3, 1, 3, 2, 3]); // { values: [1, 2, 3], counts: [1, 1, 3] }
  * ```
  *
+ * @param x Numeric values whose frequencies are tabulated.
+ * @param options See {@link TableOptions}; controls whether missing values are counted.
  * @category Descriptive statistics
  */
 export function table(
@@ -142,6 +148,7 @@ export function table(
  * unique([3, 1, 3, 2, 1]); // [3, 1, 2]
  * ```
  *
+ * @param x Numeric values whose distinct values are returned in first-occurrence order.
  * @category Descriptive statistics
  */
 export function unique(x: Sample): number[]
@@ -279,6 +286,9 @@ export interface FindIntervalOptions {
  * findInterval([0, 1.5, 3, 5], [1, 2, 3]); // [0, 1, 3, 3]
  * ```
  *
+ * @param x Numeric values to locate in the intervals.
+ * @param vec Non-decreasing numeric interval boundaries.
+ * @param options See {@link FindIntervalOptions}; controls interval closure and handling of out-of-range values.
  * @category Descriptive statistics
  */
 export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[]

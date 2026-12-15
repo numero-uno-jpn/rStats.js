@@ -1,0 +1,401 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.t-test",
+    "name": "tTest",
+    "area": "hypothesis-tests",
+    "aliases": [
+      "Student's t-test"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "samples",
+        "description": "Sample-vector form. The second argument may be omitted, may contain the second sample, or may contain the options object.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First sample; NaN observations are omitted.",
+            "allowNaN": true
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-t-test-options",
+            "required": false,
+            "description": "Second sample for a two-sample or paired test, with NaN observations omitted; alternatively the options object.",
+            "allowNaN": true
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "t-test-options",
+            "required": false,
+            "description": "Test options.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "required": false,
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "default": 0,
+                "required": false,
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "default": false,
+                "requires": "y",
+                "required": false,
+                "description": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required."
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "default": false,
+                "description": "When true, use the pooled-variance procedure.",
+                "required": false
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "default": 0.95,
+                "minimum": 0,
+                "maximum": 1,
+                "minimumInclusive": true,
+                "maximumInclusive": true,
+                "required": false,
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "default": "omit",
+                "appliesTo": "formula overload only",
+                "required": false,
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formula",
+        "description": "Formula and data-frame form.",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "formula",
+            "required": true,
+            "description": "Supported forms are y ~ g, y ~ 1, and Pair(a, b) ~ 1."
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "description": "Object containing the columns referenced by the formula."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "t-test-options",
+            "required": false,
+            "description": "Test options; paired is not allowed in formula form.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "required": false,
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "default": 0,
+                "required": false,
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "default": false,
+                "required": false,
+                "description": "When true, use the pooled-variance two-sample procedure instead of Welch's default procedure."
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "default": 0.95,
+                "minimum": 0,
+                "maximum": 1,
+                "minimumInclusive": true,
+                "maximumInclusive": true,
+                "required": false,
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "default": "omit",
+                "required": false,
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Student's t-test for one sample, two independent samples, or paired observations.",
+    "details": [
+      "With one sample, tests the sample mean against mu.",
+      "With two samples, tests the difference between the sample means against mu.",
+      "With paired=true, tests the mean of paired differences x - y.",
+      "Welch's two-sample procedure is the default; varEqual=true requests the pooled-variance procedure.",
+      "alternative selects the lower-tailed, upper-tailed, or two-sided alternative.",
+      "NaN observations are omitted. In paired mode, pairs with a missing value are omitted together.",
+      "The alternative option accepts unambiguous abbreviations; the result always reports the full alternative name.",
+      "For formula input, naAction accepts omit (default) or fail; naAction is not used with vector input."
+    ],
+    "hypotheses": [
+      "One sample: H0: mean(x) = mu.",
+      "Two samples: H0: mean(x) - mean(y) = mu.",
+      "Paired: H0: mean(x - y) = mu."
+    ],
+    "statisticalNotes": [
+      "The returned degrees of freedom are those used by the selected t distribution.",
+      "The confidence interval is one-sided for one-sided alternatives and two-sided otherwise.",
+      "The formula form selects only variables referenced by the formula; rows missing any selected variable are omitted according to the function's missing-data behavior."
+    ]
+  },
+  "result": {
+    "type": "t-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "description": "Human-readable test method."
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "description": "Alternative hypothesis used."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "description": "Observed t statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "description": "Name of the test statistic; t."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "description": "Degrees of freedom."
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "description": "Name of the parameter; df.",
+        "required": false
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "description": "P-value."
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "description": "Two endpoints of the confidence interval."
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "description": "Confidence level of the interval."
+      },
+      {
+        "id": "estimate",
+        "type": "number-or-numeric-vector",
+        "description": "Estimated mean or means."
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-or-string-vector",
+        "description": "Labels corresponding to the estimate.",
+        "required": false
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "description": "Null-hypothesis value mu."
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "description": "Label for the null-hypothesis value.",
+        "required": false
+      },
+      {
+        "id": "stdErr",
+        "type": "number",
+        "description": "Standard error."
+      },
+      {
+        "id": "stdError",
+        "type": "number",
+        "description": "Alias of stdErr; same value."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "description": "Warnings emitted by the procedure; currently an empty array in the implementation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "paired is true and y is absent",
+        "message": "y is required when paired is true",
+        "kind": "TypeError"
+      },
+      {
+        "when": "mu is NaN or not a number",
+        "message": "mu must be a number",
+        "kind": "RangeError"
+      },
+      {
+        "when": "confLevel is not finite or is outside the closed interval [0, 1]",
+        "message": "confLevel must be a number between 0 and 1",
+        "kind": "RangeError"
+      },
+      {
+        "when": "A required sample has too few usable observations for the selected procedure",
+        "message": "An insufficient-observations error is raised.",
+        "kind": "Error"
+      },
+      {
+        "when": "The data are essentially constant under the procedure's numerical threshold",
+        "message": "data are essentially constant",
+        "kind": "Error"
+      },
+      {
+        "when": "paired is specified in formula form",
+        "message": "cannot use 'paired' in formula method",
+        "kind": "Error"
+      },
+      {
+        "when": "alternative is null, empty, or does not uniquely abbreviate one supported alternative",
+        "message": "A RangeError describing the invalid alternative is raised.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "naAction is not omit or fail in formula form",
+        "message": "A RangeError describing the allowed naAction values is raised.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "label": "Alternative hypothesis",
+        "help": "Choose the direction of the alternative hypothesis.",
+        "order": 1,
+        "options": [
+          "two.sided",
+          "less",
+          "greater"
+        ]
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "label": "Null-hypothesis mean or difference",
+        "help": "The value tested under the null hypothesis.",
+        "order": 2
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "label": "Paired test",
+        "help": "Test the mean of x - y. Requires a second sample.",
+        "order": 3
+      },
+      {
+        "argument": "options.varEqual",
+        "widget": "checkbox",
+        "label": "Assume equal variances",
+        "help": "Use the pooled-variance two-sample procedure instead of Welch's procedure.",
+        "order": 4
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "label": "Confidence level",
+        "help": "Confidence level for the interval; the allowed range includes both 0 and 1.",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "tTest",
+      "source": "src/htest/tTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ttest.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/tTest.json"
+    ],
+    "oracle": [
+      "oracle/ttest.R",
+      "oracle/_htest.R"
+    ]
+  }
+}

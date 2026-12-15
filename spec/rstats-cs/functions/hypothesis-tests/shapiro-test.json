@@ -1,0 +1,178 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.shapiro-test",
+    "name": "shapiroTest",
+    "area": "hypothesis-tests",
+    "aliases": [
+      "Shapiro-Wilk normality test",
+      "shapiro.test"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sample",
+        "description": "Perform the Shapiro-Wilk normality test on a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Sample observations. NaN values are omitted before the sample-size check.",
+            "allowNaN": true
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Performs the Shapiro-Wilk test of the null hypothesis that the sample was drawn from a normally distributed population.",
+    "details": [
+      "NaN observations are removed before the sample size is determined.",
+      "The number of remaining observations must be between 3 and 5000, inclusive.",
+      "All retained observations must be finite.",
+      "A sample in which all retained observations are identical is rejected.",
+      "The returned statistic is the Shapiro-Wilk W statistic; the p-value is computed using the implementation's Royston AS R94 approximation.",
+      "The result contains the method description, W statistic, statistic name, p-value, and an empty warnings array."
+    ],
+    "hypotheses": [
+      "H0: the sample is drawn from a normally distributed population.",
+      "H1: the sample is not drawn from a normally distributed population."
+    ],
+    "statisticalNotes": [
+      "The test is a test of normality, not a measure of effect size or a proof that the population is normal when the null hypothesis is not rejected.",
+      "The supported sample-size range is an implementation constraint of this function."
+    ]
+  },
+  "result": {
+    "type": "shapiro-test-result",
+    "fields": [
+      {
+        "id": "method",
+        "type": "string",
+        "description": "Human-readable test method."
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "description": "Observed Shapiro-Wilk W statistic."
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "description": "Name of the test statistic; W."
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "description": "P-value for the Shapiro-Wilk test."
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "description": "Warnings emitted by the procedure; currently an empty array."
+      },
+      {
+        "id": "parameter",
+        "type": "number",
+        "description": "Optional null-distribution parameter; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "parameterName",
+        "type": "string",
+        "description": "Optional parameter label; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "description": "Optional confidence interval; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "description": "Optional confidence level; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "estimate",
+        "type": "number-or-numeric-vector",
+        "description": "Optional estimate; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-or-string-vector",
+        "description": "Optional estimate labels; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "description": "Optional null value; not returned by this function.",
+        "required": false
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "description": "Optional null-value label; not returned by this function.",
+        "required": false
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "The number of non-NaN observations is less than 3 or greater than 5000",
+        "message": "A RangeError states that the sample size must be between 3 and 5000.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "Any retained observation is infinite",
+        "message": "A RangeError states that x must be finite.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "All retained observations are identical",
+        "message": "A RangeError states that all x values are identical.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Sample",
+        "help": "Enter 3 to 5000 finite observations after missing values are omitted.",
+        "order": 1
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "shapiroTest",
+      "source": "src/htest/onewayTest.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/htest-basic.test.ts",
+      "test/htest-core/shapiro.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/shapiroTest.json",
+      "test/fixtures/htest_shapiroTest.scipy.json"
+    ],
+    "oracle": [
+      "oracle/_degenerate134-htest.R"
+    ]
+  }
+}

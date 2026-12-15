@@ -1,0 +1,153 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qt",
+    "name": "qt",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the Student t quantile function.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s), or log probabilities when logP is true."
+          },
+          {
+            "id": "df",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Degrees of freedom; must be positive for a defined result."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "t-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Tail convention and optional noncentrality parameter.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true."
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return log probabilities."
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Noncentrality parameter; omitted or zero selects the central distribution."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse Student t cumulative distribution function.",
+    "details": [
+      "For lowerTail true, returns the quantile corresponding to cumulative probability p; when lowerTail is false, it uses the upper-tail probability.",
+      "The default lowerTail is true and logP is false.",
+      "When ncp is omitted or zero, the central Student t distribution is used; a nonzero ncp selects the noncentral Student t distribution.",
+      "When logP is true, p is interpreted as a natural-log probability.",
+      "Probability endpoints map to negative or positive infinity according to the requested tail; invalid probability inputs produce NaN.",
+      "NaN in p, df, or ncp produces NaN. A non-positive df produces NaN.",
+      "When df is infinite, the result follows the corresponding normal quantile limit.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability or quantile result, with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key other than lowerTail, logP, or ncp",
+        "message": "An unknown-option TypeError is raised for qt.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s), or log probabilities when logP is true.",
+        "order": 1
+      },
+      {
+        "argument": "df",
+        "widget": "number-input",
+        "label": "Degrees of freedom",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Noncentrality parameter",
+        "group": "distribution-parameters",
+        "order": 3,
+        "advanced": true
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qt",
+      "source": "src/distributions/t.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

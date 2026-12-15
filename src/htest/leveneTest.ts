@@ -52,6 +52,7 @@ export interface LeveneTestResult {
  *
  * @param y The values.
  * @param g Group labels, parallel to `y`.
+ * @param options See {@link LeveneTestOptions}.
  *
  * @example
  * ```ts

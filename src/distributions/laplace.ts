@@ -136,6 +136,8 @@ export function dlaplace<T extends Vectorizable>(x: T, options: LaplaceParams & 
  * plaplace(-1, { mu: 1, sigma: 2 });   // 0.18393972058572117
  * ```
  *
+ * @param q Quantiles at which to evaluate the Laplace distribution function.
+ * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
  * @category Distributions
  */
 export function plaplace<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
@@ -155,6 +157,8 @@ export function plaplace<T extends Vectorizable>(q: T, options: LaplaceParams & 
  * qlaplace(0.9, { mu: 1, sigma: 2 });  // 4.218875824868201
  * ```
  *
+ * @param p Probabilities at which to evaluate the Laplace quantile function.
+ * @param options See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.
  * @category Distributions
  */
 export function qlaplace<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {

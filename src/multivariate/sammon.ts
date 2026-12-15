@@ -211,6 +211,8 @@ function derivatives(d: number[], y: number[][], n: number, k: number): { gradie
 /**
  * Maps dissimilarities into a lower-dimensional configuration by minimizing Sammon stress.
  * Equivalent to R's `MASS::sammon()`.
+ * @param input Dissimilarity result, distance matrix, or labeled observation table.
+ * @param options See {@link SammonOptions}; controls target dimension, initialization, and stress minimization.
  * @category Multivariate analysis
  */
 export function sammon(

@@ -510,6 +510,10 @@ export interface MoodTestOptions extends TestNaActionOptions {
  *
  * There is also a formula form, `moodTest("y ~ g", data, options)` (next overload).
  *
+ * @param x First numeric sample; `NaN` values are omitted.
+ * @param y Second numeric sample; `NaN` values are omitted.
+ * @param options See {@link MoodTestOptions}.
+ *
  * @example
  * ```ts
  * const r = moodTest([0.8, 1.9, 2.4, 3.1, 4.6, 5.0], [2.6, 2.9, 3.0, 3.3, 3.5]);
@@ -527,6 +531,7 @@ export function moodTest(x: Sample, y: Sample, options?: MoodTestOptions): HTest
  *
  * @param formula `"y ~ g"`.
  * @param data The data frame: an object of columns (`null` or `NaN` for a missing value).
+ * @param options See {@link MoodTestOptions}.
  */
 export function moodTest(formula: string, data: DataFrame, options?: MoodTestOptions): HTest;
 export function moodTest(x: Sample | string, y: Sample | DataFrame, options: MoodTestOptions = {}): HTest {

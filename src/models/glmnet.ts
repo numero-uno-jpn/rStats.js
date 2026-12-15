@@ -1129,10 +1129,29 @@ function glmnetMultinomial(
 /**
  * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
  *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
  * @category Regression
  */
 export function glmnet(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: "gaussian" | "binomial" | "poisson" }): GlmnetScalarResult;
+/**
+ * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
+ *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
+ * @category Regression
+ */
 export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "binomial" }): GlmnetScalarResult;
+/**
+ * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
+ *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
+ * @category Regression
+ */
 export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
 export function glmnet(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions = {}): GlmnetResult {
   checkOptions(options, GLMNET_KEYS, "glmnet"); // generated: option-keys.mjs
@@ -1185,9 +1204,17 @@ function interpolateMultinomial(fit: GlmnetMultinomialResult, s: number): { a0: 
 
 /** Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.
  *
+ * @param fit Fitted glmnet result containing the coefficient path.
+ * @param s Penalty value(s) at which to extract coefficients; omitted selects the fit's default penalty values.
  * @category Regression
  */
 export function glmnetCoef(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][];
+/**
+ * Extract coefficients for each class of a multinomial glmnet fit.
+ *
+ * @param fit Fitted multinomial glmnet result.
+ * @param s Penalty value(s) at which to extract coefficients.
+ */
 export function glmnetCoef(fit: GlmnetMultinomialResult, s?: number | readonly number[]): Record<string, number[][]>;
 export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): number[][] | Record<string, number[][]> {
   s = naNumbers(naNumber(s)); // generated: na-normalize.mjs
@@ -1210,14 +1237,33 @@ export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): n
 
 /** Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
  *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
  * @category Regression
  */
 export function glmnetPredict(
   fit: GlmnetScalarResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions,
 ): number[][];
+/**
+ * Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
+ *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
+ * @category Regression
+ */
 export function glmnetPredict(
   fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions & { type: "class" },
 ): string[][];
+/**
+ * Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
+ *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
+ * @category Regression
+ */
 export function glmnetPredict(
   fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions & { type?: "link" | "response" | "nonzero" },
 ): number[][][];
@@ -1283,6 +1329,9 @@ export function glmnetPredict(
 
 /** Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.
  *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response vector; use numeric values for gaussian/poisson and class labels for binomial/multinomial families.
+ * @param options Model family, penalty path, fold assignment, loss measure, weights, offsets, and fitting controls.
  * @category Regression
  */
 function cvGlmnetMultinomial(
@@ -1400,6 +1449,12 @@ function cvGlmnetMultinomial(
  * @category Regression
  */
 export function cvGlmnet(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult;
+/** Cross-validate a binomial or multinomial penalized model.
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Class labels for the binomial or multinomial response.
+ * @param options Model family, penalty path, fold assignment, loss measure, weights, offsets, and fitting controls.
+ * @category Regression
+ */
 export function cvGlmnet(x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions & { family: "binomial" | "multinomial" }): CvGlmnetResult;
 export function cvGlmnet(
   x: readonly (readonly number[])[], y: readonly (number | string)[], options: CvGlmnetOptions,

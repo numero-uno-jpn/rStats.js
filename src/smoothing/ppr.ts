@@ -121,6 +121,10 @@ function solve(A: number[][], b: number[]): number[] | null {
  * per cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data
  * frame.
  *
+ * @param x Predictor matrix, with one row per observation.
+ * @param y Numeric response for each observation.
+ * @param options See {@link PprOptions}; `nterms` is required.
+ *
  * @example
  * ```ts
  * const x = [[0.1, 0.4], [0.5, 0.2], [0.9, 0.8], [0.3, 0.9], [0.7, 0.1], [0.2, 0.6], [0.8, 0.5], [0.6, 0.3], [0.4, 0.7], [1, 0.9]];
@@ -134,6 +138,9 @@ function solve(A: number[][], b: number[]): number[] | null {
 export function ppr(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult;
 /**
  * Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).
+ * @param formula Formula with the numeric response on the left and predictors on the right.
+ * @param data Data frame containing the formula variables.
+ * @param options See {@link PprOptions}; `nterms` is required.
  */
 export function ppr(formula: string, data: DataFrame, options: PprOptions): PprResult;
 export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly number[] | DataFrame, options: PprOptions): PprResult {

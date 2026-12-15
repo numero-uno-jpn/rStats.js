@@ -53,6 +53,7 @@ function influenceRows(fit: LmResult): { h: number[]; r: number[]; e: number[] }
  * lmHatvalues(fit); // the last point has the largest leverage
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmHatvalues(fit: LmResult): number[] {
@@ -87,6 +88,8 @@ export interface LmRstandardOptions {
  * ```
  *
  * @throws RangeError for an unknown `type`.
+ * @param fit Result returned by {@link lm}.
+ * @param options See {@link LmRstandardOptions}; selects the standardized-residual type.
  * @category Linear models and ANOVA
  */
 export function lmRstandard(fit: LmResult, options: LmRstandardOptions = {}): number[] {
@@ -113,6 +116,7 @@ export function lmRstandardRows(fit: LmResult, options: LmRstandardOptions = {})
  * lmRstudent(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmRstudent(fit: LmResult): number[] {
@@ -145,6 +149,7 @@ export function lmRstudentRows(fit: LmResult): number[] {
  * lmCooksDistance(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmCooksDistance(fit: LmResult): number[] {

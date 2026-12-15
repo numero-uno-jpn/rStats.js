@@ -7,3 +7,4 @@ test/fixtures/*.mismatch.json
 /reports/
 docs/api/
 __pycache__/
+spec/rstats-cs/generated/

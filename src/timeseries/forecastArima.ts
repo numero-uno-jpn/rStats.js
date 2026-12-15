@@ -32,6 +32,8 @@ const NDIFFS_KEYS = ["alpha", "test", "type", "maxD"] as const;
  * The Box-Cox transformation: log(x) for lambda = 0, (sign(x) |x|^lambda - 1) / lambda otherwise. Equivalent to
  * `forecast::BoxCox()` in R.
  *
+ * @param x Numeric values to transform.
+ * @param lambda Box-Cox power parameter; zero selects the logarithm.
  * @category Time series
  */
 export function boxCox(x: readonly number[], lambda: number): number[] {
@@ -48,9 +50,12 @@ export function boxCox(x: readonly number[], lambda: number): number[] {
  * lambda z + 1 < 0: R's adjustment there divides by b^(2 lambda), whose sign (or NaN) is wrong.
  * Equivalent to `forecast::InvBoxCox()` in R.
  *
+ * @param z Values on the Box-Cox transformed scale.
+ * @param lambda Box-Cox transformation parameter.
+ * @param options See {@link InvBoxCoxOptions}.
  * @category Time series
  */
-export function invBoxCox(z: readonly number[], lambda: number, options: { biasadj?: boolean; fvar?: number | readonly number[] } = {}): number[] {
+export function invBoxCox(z: readonly number[], lambda: number, options: InvBoxCoxOptions = {}): number[] {
   checkOptions(options, INV_BOX_COX_KEYS, "invBoxCox"); // generated: option-keys.mjs
   z = naNumbers(z); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
@@ -72,6 +77,18 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
   });
 }
 
+/** Options for choosing a Box-Cox transformation parameter. */
+interface BoxCoxLambdaOptions {
+  /** Selection method: Guerrero's coefficient-of-variation criterion or profile log-likelihood. */
+  method?: "guerrero" | "loglik";
+  /** Lower bound of the lambda search interval. */
+  lower?: number;
+  /** Upper bound of the lambda search interval. */
+  upper?: number;
+  /** Seasonal frequency used to form subseries for Guerrero's method. */
+  frequency?: number;
+}
+
 /**
  * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data
  * that are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two
@@ -79,9 +96,11 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
  * a value there), as is a frequency of 0 or below.
  * Equivalent to `forecast::BoxCox.lambda()` in R.
  *
+ * @param x Positive time-series observations to transform or use for lambda selection.
+ * @param options Selection method, lambda search bounds, and seasonal frequency.
  * @category Time series
  */
-export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero" | "loglik"; lower?: number; upper?: number; frequency?: number } = {}): number {
+export function boxCoxLambda(x: readonly number[], options: BoxCoxLambdaOptions = {}): number {
   checkOptions(options, BOX_COX_LAMBDA_KEYS, "boxCoxLambda"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const lower = options.lower ?? -1, upper = options.upper ?? 2; const m = options.frequency ?? 1;
@@ -209,6 +228,8 @@ export interface ForecastArimaResult extends ArimaResult {
  * forecast's innovations variance, AICc and BIC.
  * Equivalent to `forecast::Arima()` in R.
  *
+ * @param y Numeric time series to fit.
+ * @param options See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.
  * @category Time series
  */
 export function forecastArima(y: readonly number[], options: ForecastArimaOptions = {}): ForecastArimaResult {
@@ -292,14 +313,28 @@ export interface ForecastResult {
   warnings: string[];
 }
 
+/** Options for forecasts from an ARIMA fit. */
+interface ForecastFromArimaOptions {
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Future values for each external regressor used when fitting the model. */
+  xreg?: readonly (readonly number[])[];
+  /** Whether to bias-adjust the inverse Box-Cox transformation of the point forecast. */
+  biasadj?: boolean;
+}
+
 /**
  * Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon
  * `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param fit Fitted ARIMA result returned by {@link forecastArima}.
+ * @param options Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.
  * @category Time series
  */
-export function forecastFromArima(fit: ForecastArimaResult, options: { h?: number; level?: readonly number[]; xreg?: readonly (readonly number[])[]; biasadj?: boolean } = {}): ForecastResult {
+export function forecastFromArima(fit: ForecastArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
@@ -346,6 +381,9 @@ const KPSS_P = [0.1, 0.05, 0.025, 0.01];
 /**
  * The KPSS statistic with a given truncation lag (residuals on 1, or on 1 and t). Not an R function.
  *
+ * @param x Time-series observations.
+ * @param type Deterministic component in the KPSS regression: level or level plus trend.
+ * @param lag Truncation lag used in the long-run variance estimate.
  * @category Time series
  */
 export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag: number): number {
@@ -367,6 +405,8 @@ export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag
 /**
  * The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. Not an R function.
  *
+ * @param stat KPSS test statistic.
+ * @param type Deterministic component used for the level or trend critical-value table.
  * @category Time series
  */
 export function kpssPValue(stat: number, type: "level" | "trend"): number {
@@ -443,13 +483,37 @@ export function ppStatisticConst(y: readonly number[], type: "level" | "trend"):
   return Math.sqrt(su2 / lam) * tr - ((lam - su2) * nn) / (2 * Math.sqrt(lam) * Math.sqrt(sxx));
 }
 
+
+/** Options of {@link ndiffs}. */
+interface NdiffsOptions {
+  /** Significance level for the unit-root test. Default 0.05 (clamped to the supported table range). */
+  alpha?: number;
+  /** Unit-root test: KPSS (default), ADF or Phillips-Perron. */
+  test?: "kpss" | "adf" | "pp";
+  /** Deterministic component used by the KPSS test: level (default) or trend. */
+  type?: "level" | "trend";
+  /** Maximum number of differences. Default 2. */
+  maxD?: number;
+}
+
+/** Options of {@link invBoxCox}. */
+interface InvBoxCoxOptions {
+  /** Apply forecast bias adjustment. Default false; requires fvar when true. */
+  biasadj?: boolean;
+  /** Forecast variance on the transformed scale, as one value or one per observation.
+ */
+  fvar?: number | readonly number[];
+}
+
 /**
  * The number of first differences needed for stationarity by a unit root test. Equivalent to `forecast::ndiffs()` in R.
  * As forecast, alpha is limited to [0.01, 0.1] (the tables' range) with a warning.
  *
+ * @param x Numeric time series to difference until the selected stationarity test no longer rejects.
+ * @param options See {@link NdiffsOptions}.
  * @category Time series
  */
-export function ndiffs(x: readonly number[], options: { alpha?: number; test?: "kpss" | "adf" | "pp"; type?: "level" | "trend"; maxD?: number } = {}): number {
+export function ndiffs(x: readonly number[], options: NdiffsOptions = {}): number {
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let alpha = options.alpha ?? 0.05; const test = options.test ?? "kpss"; const type = options.type ?? "level"; const maxD = options.maxD ?? 2;

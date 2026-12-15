@@ -1,0 +1,74 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.fivenum",
+    "name": "fivenum",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "Tukey five-number summary"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Return Tukey's five-number summary.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Numeric observations; NaN values are always omitted."
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes Tukey's five-number summary: minimum, lower hinge, median, upper hinge, and maximum.",
+    "details": [
+      "NaN observations are always removed; there is no naRm option.",
+      "The lower and upper hinges follow Tukey's hinge-depth convention, which can differ from the 0.25 and 0.75 quantiles for some sample sizes.",
+      "The five output positions are minimum, lower hinge, median, upper hinge, and maximum.",
+      "An empty sample after removing NaN values returns five NaN values."
+    ],
+    "statisticalNotes": [
+      "Tukey hinges are not interchangeable with quartiles computed using an arbitrary Hyndman-Fan quantile definition."
+    ]
+  },
+  "result": {
+    "type": "five-number-summary",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "fivenum",
+      "source": "src/descriptive/quantile.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

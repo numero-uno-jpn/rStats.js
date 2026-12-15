@@ -1,0 +1,68 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.modes",
+    "name": "modes",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute modes from a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Numeric observations."
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns all most-frequent values and their common frequency.",
+    "details": [
+      "NaN observations are always omitted.",
+      "All values tied for the greatest observed frequency are returned in ascending order.",
+      "If every observed value occurs once, value is [NaN] and frequency is NaN.",
+      "For an empty input, no value repeats, so value is [NaN] and frequency is NaN."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "modes-result",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "modes",
+      "source": "src/descriptive/moments.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}

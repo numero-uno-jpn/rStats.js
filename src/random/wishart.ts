@@ -24,6 +24,9 @@ import { rnorm1 } from "./continuous.js";
  * ```
  *
  * @throws RangeError for a Sigma that is not positive definite or df < p ("inconsistent degrees of freedom and dimension").
+ * @param n Number of Wishart random matrices to generate.
+ * @param df Degrees of freedom of the Wishart distribution; must be at least the matrix dimension.
+ * @param sigma Positive-definite scale matrix.
  * @category Random numbers
  */
 export function rWishart(n: number, df: number, sigma: MatrixInput): number[][][] {

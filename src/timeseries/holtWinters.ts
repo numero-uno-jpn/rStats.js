@@ -83,6 +83,8 @@ export interface HoltWintersResult {
  * seasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.
  * Equivalent to R's `HoltWinters()`.
  *
+ * @param x Numeric time series to smooth.
+ * @param options See {@link HoltWintersOptions}; controls trend and seasonal components, initialization, and smoothing parameters.
  * @category Time series
  */
 export function holtWinters(x: readonly number[], options: HoltWintersOptions = {}): HoltWintersResult {
@@ -178,6 +180,18 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     start: startT, seasonal, frequency: f, x: xs.slice(), warnings: [] };
 }
 
+
+/** Options of {@link predictHoltWinters}. */
+interface PredictHoltWintersOptions {
+  /** Number of future observations to predict. Default 1. */
+  nAhead?: number;
+  /** Include prediction intervals. Default false. */
+  predictionInterval?: boolean;
+  /** Confidence level of the prediction intervals. Default 0.95.
+ */
+  level?: number;
+}
+
 /**
  * Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and
  * non-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f
@@ -186,9 +200,11 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
  * a trend).
  * Equivalent to R's `predict()`.
  *
+ * @param fit A fitted Holt-Winters model returned by {@link holtWinters}.
+ * @param options See {@link PredictHoltWintersOptions}.
  * @category Time series
  */
-export function predictHoltWinters(fit: HoltWintersResult, options: { nAhead?: number; predictionInterval?: boolean; level?: number } = {}): {
+export function predictHoltWinters(fit: HoltWintersResult, options: PredictHoltWintersOptions = {}): {
   /** The point predictions. */
   fit: number[];
   /** The upper limits of the prediction intervals (with `predictionInterval`). */

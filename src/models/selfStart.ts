@@ -39,6 +39,11 @@ function logisticParts(t: number): { s: number; s1s: number } {
 /**
  * The logistic model Asym / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's `SSlogis()`.
  *
+ * @param input Predictor values.
+ * @param Asym Upper asymptote of the response.
+ * @param xmid Midpoint of the logistic transition.
+ * @param scal Scale parameter controlling the transition width.
+ *
  * @example
  * ```ts
  * SSlogis([4, 5, 6], 10, 5, 1.2).value; // [3.0294, 5, 6.9706]
@@ -64,6 +69,12 @@ export function SSlogis(input: number | readonly number[], Asym: number, xmid: n
 /**
  * The four-parameter logistic model A + (B - A) / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's
  * `SSfpl()`.
+ *
+ * @param input Predictor values.
+ * @param A Lower asymptote.
+ * @param B Upper asymptote.
+ * @param xmid Midpoint of the transition.
+ * @param scal Scale parameter controlling the transition width.
  *
  * @example
  * ```ts
@@ -96,6 +107,9 @@ export function SSfpl(input: number | readonly number[], A: number, B: number, x
  * SSmicmen([0.02, 0.1, 1], 200, 0.06).value; // [50, 125, 188.68]
  * ```
  *
+ * @param input Predictor values at which the Michaelis–Menten curve is evaluated.
+ * @param Vm Maximum response (asymptote).
+ * @param K Michaelis constant.
  * @category Regression
  */
 export function SSmicmen(input: number | readonly number[], Vm: number, K: number): SelfStartValue {
@@ -113,6 +127,11 @@ export function SSmicmen(input: number | readonly number[], Vm: number, K: numbe
 /**
  * The asymptotic regression model Asym + (R0 - Asym) exp(-exp(lrc) input) with its gradient. Equivalent to R's
  * `SSasymp()`.
+ *
+ * @param input Predictor values.
+ * @param Asym Horizontal asymptote as the predictor increases.
+ * @param R0 Model response at input equal to zero.
+ * @param lrc Log rate constant controlling the approach to the asymptote.
  *
  * @example
  * ```ts
@@ -139,6 +158,11 @@ export function SSasymp(input: number | readonly number[], Asym: number, R0: num
 /**
  * The asymptotic regression model with an offset, Asym (1 - exp(-exp(lrc) (input - c0))), with its gradient. Equivalent
  * to R's `SSasympOff()`.
+ *
+ * @param input Predictor values.
+ * @param Asym Horizontal asymptote as the predictor increases.
+ * @param lrc Log rate constant controlling the approach to the asymptote.
+ * @param c0 Horizontal offset of the predictor.
  *
  * @example
  * ```ts
@@ -171,6 +195,9 @@ export function SSasympOff(input: number | readonly number[], Asym: number, lrc:
  * SSasympOrig([0, 1, 10], 6, -1).value; // [0, 1.8468, 5.8485]
  * ```
  *
+ * @param input Predictor values at which the original asymptotic curve is evaluated.
+ * @param Asym Horizontal asymptote.
+ * @param lrc Natural logarithm of the rate constant.
  * @category Regression
  */
 export function SSasympOrig(input: number | readonly number[], Asym: number, lrc: number): SelfStartValue {
@@ -190,6 +217,12 @@ export function SSasympOrig(input: number | readonly number[], Asym: number, lrc
 /**
  * The biexponential model A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input) with its gradient. Equivalent to R's
  * `SSbiexp()`.
+ *
+ * @param input Predictor values, typically time.
+ * @param A1 Amplitude of the first exponential component.
+ * @param lrc1 Log rate constant of the first exponential component.
+ * @param A2 Amplitude of the second exponential component.
+ * @param lrc2 Log rate constant of the second exponential component.
  *
  * @example
  * ```ts
@@ -217,6 +250,12 @@ export function SSbiexp(input: number | readonly number[], A1: number, lrc1: num
 /**
  * The first-order compartment model Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) /
  * (exp(lKa) - exp(lKe)) with its gradient with respect to lKe, lKa and lCl. Equivalent to R's `SSfol()`.
+ *
+ * @param Dose Administered dose, as a scalar or one value per observation.
+ * @param input Time since dose for each observation.
+ * @param lKe Log elimination rate constant.
+ * @param lKa Log absorption rate constant.
+ * @param lCl Log clearance parameter.
  *
  * @example
  * ```ts
@@ -249,6 +288,11 @@ export function SSfol(Dose: number | readonly number[], input: number | readonly
 /**
  * The Gompertz model Asym exp(-b2 b3^input) with its gradient. Equivalent to R's `SSgompertz()`.
  *
+ * @param input Predictor values.
+ * @param Asym Upper asymptote of the response.
+ * @param b2 Scale parameter inside the outer exponential.
+ * @param b3 Base parameter raised to the predictor; controls the growth shape.
+ *
  * @example
  * ```ts
  * SSgompertz([0, 1, 5], 10, 2, 0.7).value; // [1.3534, 2.4660, 7.1452]
@@ -275,6 +319,12 @@ export function SSgompertz(input: number | readonly number[], Asym: number, b2: 
 
 /**
  * The Weibull growth model Asym - Drop exp(-exp(lrc) input^pwr) with its gradient. Equivalent to R's `SSweibull()`.
+ *
+ * @param input Predictor values, typically time or dose.
+ * @param Asym Upper asymptote of the response.
+ * @param Drop Difference between the upper asymptote and the lower starting level.
+ * @param lrc Log rate parameter in the exponential term.
+ * @param pwr Power applied to the predictor.
  *
  * @example
  * ```ts
@@ -316,6 +366,8 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
  * ```
  *
  * @throws RangeError when the model does not converge or the formula has no self-starting model.
+ * @param formula Nonlinear-model formula containing a self-starting model.
+ * @param data Data frame supplying the variables used by the formula.
  * @category Regression
  */
 export function getInitial(formula: string, data: DataFrame): Record<string, number> {

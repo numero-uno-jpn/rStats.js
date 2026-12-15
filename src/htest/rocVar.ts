@@ -514,6 +514,8 @@ function checkProb(v: number, name: string): void {
  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
  *
+ * @param options Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.
+ *
  * @example
  * ```ts
  * powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855
@@ -524,10 +526,20 @@ function checkProb(v: number, name: string): void {
  */
 export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
 /** One curve from {@link roc}: its AUC and sizes. */
+/** Use an observed ROC curve; its AUC and case/control counts define the one-curve design.
+ * @param curve Observed ROC curve returned by {@link roc}.
+ * @param options Power, significance level, and optional target AUC for the one-curve calculation.
+ * @category Hypothesis tests
+ */
 export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
 /** Two paired curves from {@link roc}. */
 export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
 /** Two curves from their binormal parameters. */
+/** Calculate power from the binormal parameters of two ROC curves.
+ * @param parameters Binormal parameter sets for the paired curves.
+ * @param options Power, sample sizes, significance level, and target-AUC settings for the calculation.
+ * @category Hypothesis tests
+ */
 export function powerRocTest(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult;
 export function powerRocTest(
   a: PowerRocTestOptions | RocResult | BinormalPairParameters,

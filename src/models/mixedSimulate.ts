@@ -428,6 +428,8 @@ function drawEffects(
  * simulateLmer(fit, { seed: 1, newdata: { g: ["a", "d"] }, allowNewLevels: true, reForm: null })[0].length; // 2
  * ```
  *
+ * @param fit Result returned by {@link lmer}.
+ * @param options See {@link MixedSimulateOptions}; controls simulation count, random seed, new data, and conditional random effects.
  * @category Mixed models
  */
 export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}): MixedSimulations {
@@ -472,6 +474,8 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
  * simulateGlmer(fit, { seed: 1, newparams: { theta: [0.5], beta: [0] } }).warnings; // []
  * ```
  *
+ * @param fit Result returned by {@link glmer}.
+ * @param options See {@link MixedSimulateOptions}; controls simulation count, random seed, new data, and conditional random effects.
  * @category Mixed models
  */
 export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = {}): MixedSimulations {

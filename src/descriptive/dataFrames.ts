@@ -215,6 +215,9 @@ function keyColumns(frame: DataFrame, names: readonly string[]): Column[] {
  * merge(x, y, { all: true });   // also id 3 (w missing) and id 4 (v missing)
  * ```
  *
+ * @param x First data frame.
+ * @param y Second data frame.
+ * @param options See {@link MergeOptions}; specifies join keys and join type.
  * @category Data frames
  */
 export function merge(x: DataFrame, y: DataFrame, options: MergeOptions = {}): DataFrame {
@@ -355,6 +358,9 @@ export interface SubsetOptions {
  * subset(d, [true, true, false, false], { select: ["g"] }); // { g: ["a", "b"] }
  * ```
  *
+ * @param data Source data frame.
+ * @param keep Row-selection mask or predicate applied to each row.
+ * @param options See {@link SubsetOptions}; selects columns to retain.
  * @category Data frames
  */
 export function subset(
@@ -455,6 +461,8 @@ export interface FromRowsOptions {
  * fromRows([{ id: "a", score: 5 }, { id: "b" }]);   // { id: ["a", "b"], score: [5, null] }
  * ```
  *
+ * @param rows Records to convert into column-oriented data-frame storage.
+ * @param options See {@link FromRowsOptions}; controls column discovery and missing-value filling.
  * @category Data frames
  */
 export function fromRows(rows: readonly Readonly<Record<string, unknown>>[], options: FromRowsOptions = {}): DataFrame {
@@ -493,6 +501,7 @@ export function fromRows(rows: readonly Readonly<Record<string, unknown>>[], opt
  * toRows({ id: ["a", "b"], score: [5, null] });   // [{ id: "a", score: 5 }, { id: "b", score: null }]
  * ```
  *
+ * @param data Column-oriented data frame to convert into row records.
  * @category Data frames
  */
 export function toRows(data: DataFrame): DataRow[] {

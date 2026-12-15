@@ -56,6 +56,10 @@ function checkAlternative(a: string | undefined, fn: string): SmirnovAlternative
  * with `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`
  * when there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.
  *
+ * @param q Observed two-sample Smirnov statistic, as a scalar or vector of values.
+ * @param sizes The two sample sizes, in the order m and n.
+ * @param options See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.
+ *
  * @example
  * ```ts
  * psmirnov(0.5, [5, 7]); // P(D < 0.5) = 0.67172
@@ -119,6 +123,10 @@ export interface QsmirnovOptions {
  * The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R
  * defines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1
  * the largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).
+ *
+ * @param p Cumulative probability, as a scalar or vector of values.
+ * @param sizes The two sample sizes, in the order m and n.
+ * @param options See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.
  *
  * @example
  * ```ts
@@ -203,6 +211,9 @@ export interface RsmirnovOptions {
  * rsmirnov(3, [5, 7]); // [0.65714, 0.42857, 0.31429]
  * ```
  *
+ * @param n Number of random statistics to generate.
+ * @param sizes Sample sizes of the groups in the two-sample Smirnov statistic.
+ * @param options See {@link RsmirnovOptions}; controls the sampling method and related settings.
  * @category Random numbers
  */
 export function rsmirnov(n: number, sizes: readonly number[], options: RsmirnovOptions = {}): number[] {

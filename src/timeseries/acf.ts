@@ -311,6 +311,8 @@ function build(x: number[], y: number[], options: { type: "correlation" | "covar
 /**
  * Computes autocorrelation, autocovariance or partial autocorrelation of a univariate series.
  * Equivalent to R's `stats::acf()`.
+ * @param input Numeric time series (a vector or the matrix form accepted by the API).
+ * @param options See {@link AcfOptions}; selects autocorrelation, autocovariance, lag, and missing-value handling.
  * @category Time series
  */
 export function acf(input: readonly number[] | readonly (readonly number[])[], options: AcfOptions = {}): AcfResult {
@@ -326,6 +328,8 @@ export function acf(input: readonly number[] | readonly (readonly number[])[], o
 /**
  * Computes partial autocorrelation of a univariate series with the Durbin–Levinson recursion.
  * Equivalent to R's `stats::pacf()`.
+ * @param input Numeric time series (a vector or the matrix form accepted by the API).
+ * @param options See {@link PacfOptions}; controls the lag range and missing-value handling.
  * @category Time series
  */
 export function pacf(input: readonly number[] | readonly (readonly number[])[], options: PacfOptions = {}): AcfResult {
@@ -337,6 +341,9 @@ export function pacf(input: readonly number[] | readonly (readonly number[])[], 
 /**
  * Computes cross-correlation or cross-covariance of two equal-length series. Lag k pairs x[t+k] with y[t].
  * Equivalent to R's `stats::ccf()`.
+ * @param xInput First numeric time series.
+ * @param yInput Second numeric time series, paired by observation index with `xInput`.
+ * @param options See {@link CcfOptions}; controls the lag range and missing-value handling.
  * @category Time series
  */
 export function ccf(xInput: readonly number[] | readonly (readonly number[])[], yInput: readonly number[] | readonly (readonly number[])[], options: CcfOptions = {}): AcfResult {

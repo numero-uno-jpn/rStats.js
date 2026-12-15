@@ -1,0 +1,255 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.cov",
+    "name": "cov",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "two-vectors",
+        "description": "Compute a scalar covariance or correlation between two numeric vectors.",
+        "resultType": "number",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First numeric vector."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Second numeric vector; must have the same length as x."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-options",
+            "required": false,
+            "default": {},
+            "description": "Association method and missing-value policy.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Association method."
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "default": "everything",
+                "acceptedValues": [
+                  "everything",
+                  "all.obs",
+                  "complete.obs",
+                  "na.or.complete",
+                  "pairwise.complete.obs"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Missing-observation policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "matrix-or-mixed",
+        "description": "Compute a matrix between columns of matrix-like inputs, or between the columns of x and y. When y is omitted, x must be matrix-like.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-matrix",
+            "required": true,
+            "description": "First vector or matrix-like input; matrix rows are observations and columns are variables."
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-matrix",
+            "required": false,
+            "description": "Optional second vector or matrix-like input."
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-options",
+            "required": false,
+            "default": {},
+            "description": "Association method and missing-value policy.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Association method."
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "default": "everything",
+                "acceptedValues": [
+                  "everything",
+                  "all.obs",
+                  "complete.obs",
+                  "na.or.complete",
+                  "pairwise.complete.obs"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Missing-observation policy."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes covariance between two vectors or a covariance matrix among matrix columns.",
+    "details": [
+      "The default method is Pearson and the default missing-value policy is everything.",
+      "Pearson covariance is the sample covariance with denominator n − 1.",
+      "Spearman covariance is the Pearson covariance of the ranks.",
+      "Kendall covariance returns twice the Kendall S statistic used by the implementation.",
+      "For vector inputs x and y, the result is one scalar. For matrix-like inputs, the result is a matrix whose rows correspond to columns of x and whose columns correspond to columns of y; with y omitted, the covariance matrix is computed among columns of x.",
+      "With use everything, missing values propagate to affected entries. all.obs raises an error if any missing observation is present.",
+      "complete.obs removes every row with a missing value across all variables and errors if no complete rows remain. na.or.complete uses the same row deletion but returns NaN entries when no complete rows remain.",
+      "pairwise.complete.obs uses the rows complete for each pair separately and is supported only with Pearson covariance.",
+      "Unambiguous prefixes of method and use values are accepted."
+    ],
+    "statisticalNotes": [
+      "Pearson and Spearman covariance use the sample covariance convention with denominator n − 1.",
+      "Correlation is dimensionless and is undefined when either variable has zero variance.",
+      "Pairwise-complete estimates can be based on different observation subsets for different matrix entries; the resulting covariance or correlation matrix need not be positive semidefinite."
+    ]
+  },
+  "result": {
+    "type": "number-or-matrix",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and y have incompatible numbers of observations",
+        "message": "A RangeError reports incompatible dimensions.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "a matrix-like input has rows with different lengths",
+        "message": "A TypeError reports that all matrix rows must have the same length.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "method or use is invalid or an ambiguous abbreviation",
+        "message": "A RangeError reports an invalid method or use argument.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "use is all.obs and any input contains NaN",
+        "message": "A RangeError reports missing observations.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "use is complete.obs and no complete observations remain",
+        "message": "A RangeError reports that no complete element pairs remain.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than method or use",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "x is a vector and y is omitted",
+        "message": "A TypeError requires both x and y, or a matrix-like x.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "use is pairwise.complete.obs and method is not pearson",
+        "message": "A RangeError states that pairwise.complete.obs is unsupported for this covariance method.",
+        "kind": "RangeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "data-vector-or-matrix-input",
+        "label": "First data input",
+        "order": 1
+      },
+      {
+        "argument": "y",
+        "widget": "data-vector-or-matrix-input",
+        "label": "Second data input",
+        "help": "Optional for matrix input; otherwise supply a second vector.",
+        "order": 2
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "label": "Method",
+        "group": "method",
+        "order": 3,
+        "options": [
+          "pearson",
+          "kendall",
+          "spearman"
+        ]
+      },
+      {
+        "argument": "options.use",
+        "widget": "select",
+        "label": "Missing-value policy",
+        "group": "method",
+        "order": 4,
+        "options": [
+          "everything",
+          "all.obs",
+          "complete.obs",
+          "na.or.complete",
+          "pairwise.complete.obs"
+        ]
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "cov",
+      "source": "src/descriptive/cov.ts"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cor.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": []
+  }
+}
