@@ -452,6 +452,10 @@ function limitsAt(type: QccType, center: number | number[], sd: number | number[
  * puts NA into them) and ends a run.
  *
  * Equivalent to `qcc::shewhart.rules()` in R.
+ * @param statistics Statistics plotted in time order.
+ * @param center Center line, as one value or one value per statistic.
+ * @param limits Lower and upper control limits, each as one value per statistic.
+ * @param options See {@link ShewhartRulesOptions}; `runLength` sets the length of a run on one side of the center.
  * @category Descriptive statistics
  */
 export function shewhartRules(
@@ -855,6 +859,9 @@ export interface EwmaSmoothResult {
  * A lambda outside [0, 1] is an error, as in qcc.
  *
  * Equivalent to `qcc::ewmaSmooth()` in R.
+ * @param x Time or observation-order values.
+ * @param y Measurements to smooth, parallel to `x`.
+ * @param options See {@link EwmaSmoothOptions}; controls the smoothing weight and initial value.
  * @category Descriptive statistics
  */
 export function ewmaSmooth(x: readonly number[], y: readonly number[], options: EwmaSmoothOptions = {}): EwmaSmoothResult {
