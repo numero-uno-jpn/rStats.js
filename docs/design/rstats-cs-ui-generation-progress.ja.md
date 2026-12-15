@@ -938,3 +938,20 @@ main への統合、merge、PR 作成は行わない。
 2. P1 model-result-picker 150 controls のうち主要な consumer groups をサンプル UI / adapter registry に結び、generic object input に無制限な fit 候補を出さない。
 3. analysis role の missing-help 1,271 件を優先度と再利用可能な型・パラメータ説明で段階的に削減する。根拠のない文言は追加しない。
 4. 各段階で metadata gap report と CI を再確認し、main / PR / merge は変更しない。
+
+
+## 2026-12-15 — Consumer allowlists and high-use analysis help batch
+
+- Completed the 10 broad-object model-result consumer contracts. The six consumer groups now cover the 10 metadata controls: `emmeans` (3 overloads), `emtrends` (3), `jointTests`, `refGrid`, `emmipData`, and `naResid`. Added `emmipData` to the emmeans-family allowlist and a fit-only `NA_RESID_FIT_KINDS` list; grids, prepared emmeans objects, forecast outputs, and plot-only results are excluded from `naResid`.
+- Added `test/ui-model-result-consumers.test.ts` and included it in the UI CI workflow. It guards the emmeans-family allowlists, `naResid` exclusions, and the distinction between named result aliases and broad `object` types. README documents the consumer contracts.
+- CI run `49435288055` (commit `4a12a7f`) passed end-to-end, including type check, tests, metadata generation, package/prepack verification, example build, and Chromium LMM/GLMM browser tests.
+- Its generated artifact `16830323110` reports 923 functions, 400 adapter-required controls, and 166 model-result-picker controls. Missing-help gaps fell from 1,396 to 1,307 overall and from 1,219 to 1,130 for analysis controls (89 fewer), after documenting `glmnet`, `glmnetPredict`, `rqAnova`, `netmeta`, `discomb`, `metabias`, `metacont`, `stlm`, `hw`, `whiteTest`, `forecastEts`, `holt`, `tsFilter`, and `accuracy`.
+- Overload-level documentation is important: one TSDoc block on the first overload does not populate help for the later signatures. Added per-overload tags for `glmnet`, `glmnetPredict`, `rqAnova`, `powerRocTest`, `split`, and `kernapply`; added help for the second/third `emmeans` and `emtrends` overloads.
+- Additional help batch now in progress: `cov`/`cor`, `cvGlmnet`, `dmTest`, `boxCoxLambda`, and `forecastFromArima`, with parameter descriptions and internal option interfaces where nested controls need property-level help. These option interfaces are deliberately non-exported to avoid widening the public API.
+- Current CI run `49435908721` (commit `6d579cd`) is validating the latest help batch. Do not change `main`, create a PR, or merge.
+
+### 次の段階
+
+1. Complete CI for the current TSDoc batch and inspect the new metadata gap report; verify that every overload's parameter help is actually populated.
+2. Continue with the highest-count analysis `missing-help` functions from the report, prioritizing statistical tests, model fitting/prediction, and time-series/meta-analysis APIs. Add property-level documentation only where source types support it; keep option helper interfaces internal.
+3. Re-run metadata generation after each batch and compare the counts. Do not add speculative help text or weaken the independent public API coverage gate.
