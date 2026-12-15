@@ -14,9 +14,11 @@ A debugging release: no new functions. The event indicator of the survival funct
 2) or true/false (true an event), with one shared reader (`src/internal/eventCode.ts`) for the formulas, `survSplit`
 and the array forms of `survfit`, `survdiff`, `coxph` (with and without `start`), `survfitCoxph`, `clogit` (its `y`),
 `survivalROC`, `survreg` (right and left censoring) and `rmst2` (per arm). A value no coding defines stays an error in
-the array forms and names the values found (R makes it NA with a warning; D1481). The audit behind it is
-briefs/levels/audit.md, the R comparisons experiments/levels/ and experiments/levels-log.md; reliability/bugs.json
-EV1-EV7, differences D1481-D1483.
+the array forms and names the values found (R makes it NA with a warning; D1481). A second audit, of the order of
+categories (briefs/levels/order-audit.md), found four faults, each checked against R first; and `format` and `print`
+show the missing cells of analysis-of-variance and model-comparison tables empty, as R's `print.anova`. The audits are
+briefs/levels/audit.md and order-audit.md, the R comparisons experiments/levels/ and experiments/levels-log.md;
+reliability/bugs.json EV1-EV7, OR1-OR4, PF1, differences D1481-D1487.
 
 ### Changed
 
@@ -29,6 +31,14 @@ EV1-EV7, differences D1481-D1483.
   dropped such rows with R's warning before; `clogit`'s message no longer names the element.
 - **Survival formulas:** `Surv()` chooses the 1/2 coding when the largest value is 2, as R (before: only when every
   value was 1 or 2), so a status of 0, 1 and 2 makes the 0s missing, with R's warning, as R.
+- **`format` and `print` of analysis-of-variance and model-comparison tables:** missing cells are empty, as R's
+  `print.anova` (the first model's test of `lmerAnova` and `glmerAnova` of several fits, `nlsAnova`, `polrAnova`,
+  `drop1`, `add1`, `step`, `glmNbAnova`, `multinomAnova`, `clmAnova`, `anovaLoess`, `coxmeAnova`, `loglmAnova`; NaN or
+  NA before; the anova of lm and glm already were). Recognised by their columns: a degrees-of-freedom column beside a
+  p-value or AIC column, two rows or more, no estimate column (PF1).
+- **Unchanged, as R (checked):** `qccGroups` sorts the sample IDs ("S1", "S10", "S2"; D1485), `rmaMv`'s AR and HAR take
+  the sorted levels of a text inner variable as the times (D1486), `jonckheereTest` with an empty listed level gives
+  the test without it (DescTools, PMCMRplus; clinfun stops, D1487).
 
 ### Fixed
 
@@ -46,6 +56,13 @@ EV1-EV7, differences D1481-D1483.
 - **`Surv()` in the formulas** with a status of 0, 1 and 2 made the 2s missing where R makes the 0s missing (EV6).
 - **`survreg`'s array form** made a string event silently missing and chose the 1/2 coding whenever a 2 was present
   (EV7).
+- **`lda` with `groupLevels`** that leave out an observed class kept those rows out of the class means but in n (a
+  wrong fit, silently); they are now missing, dropped as R's `lda` with `factor(g, levels =)` in a formula drops them
+  (an error with `naAction: "fail"`; R's `lda` on a matrix stops, D1484) (OR1).
+- **`naiveBayes`, `glmnet` and `cvGlmnet` (multinomial)** sorted numeric classes as text (1, 10, 2); they are in
+  numeric order (1, 2, 10), as e1071 and glmnet (OR2, OR3).
+- **`contrast`** ignored `ref` with `trt.vs.ctrl1` and `trt.vs.ctrlk`; a given `ref` now overrides their first or last
+  level, as emmeans, also with `exclude` and `include` (OR4).
 
 ## 1.45.0 - 2026-12-15
 

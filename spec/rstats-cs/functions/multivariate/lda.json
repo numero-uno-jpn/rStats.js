@@ -191,7 +191,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -452,7 +452,7 @@
                 "type": "label-vector",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -713,7 +713,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -974,7 +974,7 @@
                 "type": "label-vector",
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
-                "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "description": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -1448,11 +1448,11 @@
         "widget": "union-input",
         "order": 8,
         "label": "Declared class levels",
-        "help": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+        "help": "Declared class levels, in their order; unused levels remain in `lev` and produce warnings. An observation whose\nclass is not among them is missing (its row is dropped, or an error with `naAction: \"fail\"`), as R's\n`factor(g, levels =)` makes it NA.",
         "localized": {
           "ja": {
             "label": "宣言するクラス水準",
-            "help": "宣言するクラス水準です。未使用の水準も `lev` に残り、警告が発生します。"
+            "help": "宣言するクラス水準で、この順に並べます。未使用の水準も `lev` に残り、警告が発生します。クラスがこれらにない観測は\n欠測とし (その行を落とします。`naAction: \"fail\"` ではエラー)、R の\n`factor(g, levels =)` が NA にするのと同じです。"
           }
         },
         "provenance": {
@@ -1635,6 +1635,7 @@
       "test/fuzz1351-multivariate-models.test.ts",
       "test/glm1443-multivariate.test.ts",
       "test/lda.test.ts",
+      "test/levelsOrder1451.test.ts",
       "test/naaction143review.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

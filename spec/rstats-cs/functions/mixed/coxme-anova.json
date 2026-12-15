@@ -212,6 +212,7 @@
   "verification": {
     "tests": [
       "test/degenerate134b-followups.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-mixed-coxme.test.ts",
       "test/guide04.test.ts",
       "test/resultWarnings134b.test.ts",

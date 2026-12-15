@@ -21,10 +21,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (120)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (391)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (393)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
 - [意図的な違い](#design-choice) (633)
-- [R に合わせた挙動](#matched) (49)
+- [R に合わせた挙動](#matched) (51)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
@@ -501,6 +501,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1366 | 1.35.1 | R が停止または収束しない場合の TOSTER のブートストラップ検定と Wilcoxon 検定 | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER は停止します (eqbound_type が SMD のとき "'mu' must be a single number"、その分位点で "'partial' index 0 outside bounds"、"missing values and NaN's not allowed"、"missing value where TRUE/FALSE needed")。また 0 と同順位を含む 1e300 程度のデータでは、R の正規近似の区間の根探索 (絶対許容誤差 1e-4) が 1000 回の反復で収束せず、0 での跳びの付近のどこかで停止します (限界が −2.46e58 になります。尺度 1 では 8.8e-5 です)。rStats.js は結果を返します。 | R: TOSTER |
 | D1426 | 1.35.1 | TOSTER の log_TOST と pracma の barylag は欠測で止まる | (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が1 つでもあると止まります ("missing value where TRUE/FALSE needed")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。`barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。experiments/fuzz1351-na-vec.R (1.43.0)。 | 数値計算; R: TOSTER, pracma |
 | D1470 | 1.44.3 | x か y が定数の対応のある `tTOST` | (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)警告 "the standard deviation is zero" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し("object 'Best.Low' not found")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は根の探索の "lower < upper is not fulfilled")。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: TOSTER |
+| D1487 | 1.45.1 | 空の水準がある clinfun の jonckheere.test | (`variant: "clinfun"` の `jonckheereTest`、1.45.1 の点検): `levels` に挙げた観測のない水準は除きます。DescTools の JonckheereTerpstraTest や PMCMRplus の jonckheereTest と同じです (その水準のないデータと同じ統計量と p 値)。clinfun の `jonckheere.test` は、空の水準を持つ順序因子で止まります (dwilcox の "NaNs produced" の後に "NA/NaN/Inf in foreign function call") (experiments/levels/06-order.txt・07-order-more.txt)。 | R: DescTools, PMCMRplus, clinfun |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -758,6 +759,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1396 | 1.38.0 | 1e300 や 1e-300 付近での Ckmeans.1d.dp | (`ckmeans`、1.38.0): 2 乗が溢れるか 0 になり、BIC は NaN・Inf・-Inf になります。1e300 付近では、尺度をかける前のデータで 2〜5 個のクラスターがある所で 1 個を選びます。rStats.js は中央値からの差を 2 の冪で割って計算し、選択は尺度をかける前のデータと同じ、BIC はその BIC から 2 (重みの和) log(尺度) を引いた値になります (データを2^1000 倍した R と照合)。 | R: Ckmeans.1d.dp |
 | D1397 | 1.38.0 | 1e154 を超える値での classInt の jenks | (`classIntervals`、1.38.0): 平方和が溢れ、"missing value where TRUE/FALSE needed" で止まります。rStats.js は区切りを返します。 | R: classInt |
 | D1399 | 1.38.0 | 1e-300 や 1e300 付近での classInt の dpih | (`classIntervals`、1.38.0): 1e-300 付近では KernSmooth の尺度の推定が 0 になって止まり("scale estimate is zero for input data")、1e300 付近では帯域幅が変わります (143 個の区切りに対して 106 個)。rStats.js の区切りは、尺度をかける前のデータの区切りに尺度をかけたものです。 | R: classInt |
+| D1484 | 1.45.1 | 観測されたクラスを除いた `groupLevels` での lda | (`lda`、1.45.1): クラスが `groupLevels` にない観測は欠測とし、その行を落とします (`naAction: "fail"` ではエラー)。R の `lda(g ~ ., data)` で `g = factor(g, levels =)` とした場合と同じです。R の行列の `lda(x, grouping)` にそのような因子を渡すと止まります ("missing value where TRUE/FALSE needed")。1.45.1 より前の rStats.js は、その行をクラスの平均から除きながら n には数えていました (experiments/levels/06-order.txt・07-order-more.txt)。 | R: MASS |
 
 <a id="r-fails-time-series"></a>
 
@@ -2075,6 +2077,14 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0606 |  | `trigamma(-Inf)` と `psigamma(-Inf, deriv)` | R は -Inf を極と同じに扱い、deriv が奇数ならInf、偶数なら NaN を返します (`rCompatible: false` では常に NaN)。 |  |
 | D0607 |  | `choose` | `choose` の k と `psigamma` の deriv は偶数への丸めです (`psigamma(x, 2.5)` は `psigamma(x, 2)`)。 |  |
 
+<a id="matched-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1485 | 1.45.1 | qccGroups の標本の順序 | (`qccGroups`、1.45.1 の点検): R の `qcc.groups` と同じく、標本は出現順ではなく並べ替えます (数は数値の順、文字はコードポイント順: "S1"、"S10"、"S2")。そのため管理図の連の規則もこの順序で見ます。時間の順を保つには、数か、ゼロで桁をそろえたラベル ("S01"、…、"S10") を渡してください (experiments/levels/06-order.txt)。 | R: qcc |
+
 <a id="matched-hypothesis-tests"></a>
 
 ### 検定
@@ -2145,6 +2155,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0667 |  | EB・PM・PMM の `se.tau2` | metafor と同じく、推定値での wᵢ = 1 / (vᵢ + τ²) から sqrt(2) k / (Σ wᵢ · sqrt(k − p)) (k は当てはめに入った研究の数、p は係数の数) です (1.35.0 から。それまでの rStats.js は Q-profile の一次のデルタ法で、乱数のデータでは R の値の最大 36 倍でした)。R との違いは τ² の違いだけで、R の EB と PM は根の手前で止まります (D0666)。 | R: metafor |
 | D0965 | 1.34.0 | R と同じく、`rmaGlmm` は内部の glm の当てはめ (等効果・飽和モデル) の警告を返しません | metafor の rma.glmm も出しません (データ・モデル・方法の 46 通りで確認)。内部の glm は、精度のための厳しい収束の設定のために警告しうる ("fitted probabilities numerically 0 or 1 occurred" と、分離したデータへの rStats.js 独自の警告) もので、同じ設定なら R の glm も前者を出しますが、既定の設定の R の glm は出しません。glmer の当てはめと escalc の警告は返します。 | R: metafor |
 | D1030 | 1.34.1 | Q-profile の信頼集合が空のときの `confintRma` | (tau2 = 0 の Q が下側の分位点より小さい): R と同じく [0, 0] (I2 0、H2 1)、`ci.null` true、符号 "<" です (?confint.rma「空集合 ... または限界 [0,0] の区間」)。1.34.1 より前は上限が NaN でした。 | R: metafor |
+| D1486 | 1.45.1 | 文字の inner 変数での AR と HAR | (`rmaMv`、1.45.1 の点検): metafor と同じく、inner の水準を並べ替え (コードポイント順)、その位置を時点とします。そのため "early"、"mid"、"late" は時点 1、3、2 になります (R の `rma.mv` は、その文字とその符号で同じ tau2 と rho を返し、水準を時間の順にした因子では時間の順の当てはめを返します)。時点は数で渡してください (experiments/levels/06-order.txt)。 | R: metafor |
 
 <a id="matched-multivariate-analysis"></a>
 

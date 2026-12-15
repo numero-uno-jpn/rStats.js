@@ -190,7 +190,11 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
   if (!(typeof laplace === "number" && laplace >= 0 && Number.isFinite(laplace))) throw new RangeError("laplace must be a nonnegative number");
   const levelsOpt = rest.levels ?? {};
   const yl = Array.from(yCol, asLevel);
-  const classes = levelsOpt[response] ? [...levelsOpt[response]!] : [...new Set(yl.filter((v): v is string => v !== null))].sort();
+  // numeric classes in numeric order, as R's factor of a numeric class vector (1, 2, 10; experiments/levels/06-order.txt;
+  // before 1.45.1 they were sorted as text, 1, 10, 2); others in code-point order
+  const numericClasses = Array.from(yCol).every((v) => v === null || v === undefined || typeof v === "number");
+  const classes = levelsOpt[response] ? [...levelsOpt[response]!]
+    : [...new Set(yl.filter((v): v is string => v !== null))].sort(numericClasses ? (a, b) => Number(a) - Number(b) : undefined);
   const ci = new Map(classes.map((c, i) => [c, i]));
   const apriori = classes.map(() => 0);
   for (const v of yl) if (v !== null && ci.has(v)) apriori[ci.get(v)!]!++;

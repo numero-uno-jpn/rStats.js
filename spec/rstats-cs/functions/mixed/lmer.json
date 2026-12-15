@@ -673,6 +673,7 @@
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/format.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",

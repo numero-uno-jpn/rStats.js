@@ -713,6 +713,7 @@
   },
   "verification": {
     "tests": [
+      "test/formatAnova1451.test.ts",
       "test/issue08.test.ts",
       "test/issue10.test.ts",
       "test/issue300.test.ts",

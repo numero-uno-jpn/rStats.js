@@ -2009,6 +2009,52 @@
         "topic:convergence",
         "topic:intervals"
       ]
+    },
+    {
+      "id": "D1486",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.45.1",
+      "text": {
+        "en": "- **AR and HAR with an inner variable of text** (`rmaMv`, 1.45.1 check): as metafor, the inner levels are sorted (code-point order) and their positions are the times, so \"early\", \"mid\", \"late\" are the times 1, 3, 2 (R's `rma.mv` gives the same tau2 and rho with the text and with those codes; a factor with the levels in time order gives the fit in time order). Give the times as numbers (experiments/levels/06-order.txt).",
+        "ja": "- **文字の inner 変数での AR と HAR** (`rmaMv`、1.45.1 の点検): metafor と同じく、inner の水準を並べ替え (コードポイント順)、その位置を時点とします。そのため \"early\"、\"mid\"、\"late\" は時点 1、3、2 になります (R の `rma.mv` は、その文字とその符号で同じ tau2 と rho を返し、水準を時間の順にした因子では時間の順の当てはめを返します)。時点は数で渡してください (experiments/levels/06-order.txt)。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/levels/06-order.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-16"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor"
+      ]
     }
   ]
 }

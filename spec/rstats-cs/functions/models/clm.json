@@ -1153,6 +1153,7 @@
       "test/degenerate134b-followups.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/fitState.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",
       "test/guide03.test.ts",
       "test/mixed1443.test.ts",

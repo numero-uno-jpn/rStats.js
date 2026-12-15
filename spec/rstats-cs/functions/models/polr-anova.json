@@ -298,6 +298,7 @@
   },
   "verification": {
     "tests": [
+      "test/formatAnova1451.test.ts",
       "test/polr.test.ts",
       "test/regression1443b.test.ts"
     ],

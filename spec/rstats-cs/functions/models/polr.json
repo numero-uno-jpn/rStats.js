@@ -1090,6 +1090,7 @@
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/fitState.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/ordinal125.test.ts",

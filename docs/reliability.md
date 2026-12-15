@@ -178,13 +178,13 @@ where R is at fault, the report sent to R's maintainers.
 | Classification | Entries |
 |---|---:|
 | design choice | 633 |
-| R fails | 391 |
+| R fails | 393 |
 | R inaccurate | 223 |
 | R bug | 120 |
-| matched to R | 49 |
+| matched to R | 51 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1483 |
+| **total** | 1487 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,11 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| PF1 | format and print showed the missing cells of analysis-of-variance and model-comparison tables as NaN or NA (lmerAnova and glmerAnova of several fits, nlsAnova, polrAnova, drop1, add1, step, glmNbAnova, multinomAnova, clmAnova, anovaLoess, coxmeAnova, loglmAnova), where R's print.anova leaves them empty, as rStats.js already did for anova of lm and glm; they are now empty | low | 1.39.0 | 1.45.1 | machine check |
+| OR4 | contrast ignored ref with trt.vs.ctrl1 and trt.vs.ctrlk (silently the first or the last level as the control), where emmeans uses the given ref; it now does, also with exclude and include | medium | 1.23.0 | 1.45.1 | machine check |
+| OR3 | glmnet and cvGlmnet with the multinomial family sorted the classes of a numeric y as text (1, 10, 2), where glmnet orders them as numbers (1, 2, 10): the classes and the rows of the intercepts and the degrees of freedom were in another order than R's | low | 1.8.0 | 1.45.1 | machine check |
+| OR2 | naiveBayes sorted numeric classes as text (1, 10, 2), where e1071 orders them as numbers (1, 2, 10): the levels, the prior counts, the tables and the columns of the raw predictions were in another order than R's (the values of each class right) | low | 1.38.0 | 1.45.1 | machine check |
+| OR1 | lda with groupLevels that left out an observed class kept those rows: out of the class means but counted in n, so the within-class covariance and the discriminants were wrong (silently); such a row is now missing, dropped as R's lda with factor(g, levels =) in a formula drops it (an error with naAction "fail"; D1484) | medium | 1.9.0 | 1.45.1 | machine check |
 | EV7 | survreg's array form read the event with Number(): a string "dead" was silently missing, and the 1/2 coding was chosen whenever a 2 was present (R: when the largest value is 2); right and left censoring now read Surv()'s codings, other values an error (the interval codes 0-3 are unchanged) | low | 1.4.0 | 1.45.1 | machine check |
 | EV6 | Surv() in the formulas (survfit, coxph, survreg, coxme) chose the 1/2 coding only when every value was 1 or 2, where R's Surv() chooses it when the largest value is 2: with a status of 0, 1 and 2 rStats.js kept 0/1 and made the 2s missing, R reads 1/2 and makes the 0s missing (other estimates, with the same warning); found by the R comparisons of 1.45.1 (experiments/levels/02-surv-rule.txt) | medium | 1.22.0 | 1.45.1 | machine check |
 | EV5 | rmst2's default tau counted a raw 1 as an event also in a 1/2-coded arm, where 1 is a censoring (as survRM2): when both arms end with a censoring the default tau was the larger largest time, beyond the other arm's follow-up; it now reads the arm's coding (D1482). The arm's 1/2 coding is now chosen as Surv() chooses it (the largest value 2, not any 2) | medium | 1.4.0 | 1.45.1 | machine check |

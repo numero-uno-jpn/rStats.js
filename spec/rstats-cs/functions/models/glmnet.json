@@ -1361,9 +1361,9 @@
           {
             "id": "y",
             "position": 2,
-            "type": "string-vector",
+            "type": "label-vector",
             "required": true,
-            "tsType": "readonly string[]",
+            "tsType": "readonly (number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -1986,7 +1986,7 @@
             ]
           }
         ],
-        "tsSignature": "(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
+        "tsSignature": "(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -2897,6 +2897,7 @@
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
       "test/glmnet.test.ts",
+      "test/levelsOrder1451.test.ts",
       "test/regression1443b.test.ts",
       "test/regression18-edge.test.ts",
       "test/regression18-oracle-all.test.ts",

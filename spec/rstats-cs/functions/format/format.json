@@ -540,6 +540,7 @@
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatAll.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/formatData.test.ts",
       "test/formatLocales.test.ts",
       "test/guide.test.ts",

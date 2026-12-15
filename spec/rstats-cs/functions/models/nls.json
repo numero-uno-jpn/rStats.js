@@ -1149,6 +1149,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/guide09.test.ts",
       "test/naaction143review.test.ts",

@@ -59,3 +59,53 @@ R は公開の関数を呼んで出力を見るだけ (クリーンルーム)。
 - Linux x86_64 (Node 24・22) の関係する 19 ファイル: 405 通過、2 件が時間切れ (survival126 の coxme nested eortc、timeROC の
   4 次元の格子則。どちらも試験自身の 60 秒の制限)。origin/main でも同じ 2 件が同じく時間切れ (エミュレーションの遅さ、この
   変更とは無関係)。
+
+## 2026-12-16 — 続き: 順序の監査 (A) と /format の分散分析表 (B)
+
+コーディネーターの指示 (ユーザーの決定)。先の 3 つの判断 (coxph の start つきと survreg の配列はエラー、数と論理値の混在は
+TypeError、clogit の文から要素の番号を外す) は了承済み。監査は briefs/levels/order-audit.md。
+
+### A. 順序の候補 6 件 (probe 06・07・08)
+
+1. lda の groupLevels で観測されたクラスを除く: R の行列の lda(x, factor(g, levels = c("a","b"))) は "missing value where
+   TRUE/FALSE needed" で止まり、式の lda(g ~ x1 + x2) は (na.omit で) その行を落とす (N 10)。na.fail なら "missing values in
+   object"。rStats.js は N 15 のまま、その行をクラスの平均から除き n に数えていた (別の当てはめ、黙って)。→ **誤り (OR1)**。
+   groupLevels にない群を欠測 (null) にして、式と同じく落とす (naAction "fail" はエラー)。R の値 (svd 1.01693602110764、
+   scaling の絶対値) と、その行を除いたデータでの当てはめに一致。行列の形は R が止まるので r-fails (D1484)。
+2. 数のクラスの順序: e1071 の naiveBayes は levels 1, 2, 10、glmnet の classnames も 1, 2, 10。rStats.js は 1, 10, 2。→
+   **誤り (OR2・OR3)**。すべて数のときだけ数値の順 (文字は今までどおりコードポイント順)。glmnet の切片は R と定数だけずれる
+   (R は和が 0、rStats.js は -0.327。確率は変わらない) うえ、係数も約 1e-3 違う (lambda 0.05 の 1 点、R の thresh 1e-7)。
+   順序とは別の話なので記録だけ (試験は中心化した切片を 0.02 で比べる)。
+3. qcc.groups: R も並べ替える (文字 S1, S10, S2、数 1, 2, 10)。rStats.js と同じ。→ **変えない**、matched (D1485)。
+4. rma.mv の AR: 文字の inner ("early"・"mid"・"late") は、並べ替えた位置 (early 1、late 2、mid 3) の数と同じ tau2・rho
+   (0.00777、-0.99999999917)。時間の順の数・水準の因子は 0.00182、-0.0211。rStats.js も同じ。→ **変えない**、matched (D1486)。
+5. contrast の ref: emmeans は trt.vs.ctrl1 でも trt.vs.ctrlk でも与えた ref を使う (ctrl1 ref=3 → A - C …、ctrlk ref=1 →
+   B - A …、ref=2 → A - B …、exclude とともにでも)。rStats.js は無視していた。→ **誤り (OR4)**。直して推定値と名前は一致。
+   p 値の小さな違い (dunnettx) は既知の D0836 (rStats.js は厳密)。
+6. jonckheere の空の水準: DescTools と PMCMRplus は空の水準があってもなくても同じ統計量と p 値。clinfun は順序因子に空の
+   水準があると "NA/NaN/Inf in foreign function call" で止まる (順序因子でない因子は "group should be numeric or ordered
+   factor")。rStats.js は両方の variant で空の水準を除いた値。→ **変えない**、clinfun の停止は r-fails (D1487)。DescTools の
+   負の p 値 (-0.5995) は既知の D0263 (R015)。
+- 誤りの試験 (test/levelsOrder1451.test.ts) は、src を戻すと OR1〜OR4 の 4 件が落ち、R と同じで変えない 2 件は通る。
+
+### B. /format の分散分析表の欠けたセル
+
+- R の print.anova は NA を空欄にする。rStats.js は anova(lm)・glmAnova (colNames と table の形) ではすでに空欄だったが、
+  列の形・行の配列・名前つき行列の表では NaN か "NA" を出していた: lmerAnova・glmerAnova (複数の当てはめ)、nlsAnova、
+  polrAnova、drop1、add1、step、glmNbAnova、multinomAnova、clmAnova、anovaLoess、coxmeAnova、loglmAnova (PF1)。
+- 結果に印をつけない方針 (walk.ts) なので、列で見分ける: 自由度の列 (Df・df・Res.Df・Resid. Df・residDf・dfResidual・npar・
+  no.par・enp) と p 値か AIC の列があり、2 行以上で、推定値の列 (estimate・TE・stdError など) がない表。
+- **外れ**: 最初の規則 (自由度と p 値か AIC だけ) では、例の値の走査で lmerTest の係数表 (estimate・df・pValue)、1 行の
+  当てはめの要約 (AIC・BIC・logLik・df)、forestPlotData (TE・pval・df) も当たった。2 行以上と推定値の列なしを足して、
+  当たるのは分散分析の表だけになった (Anova・anova・aov・aovSummary・glmAnova・glmerAnova・lmerAnova・nlsAnova・polrAnova・step)。
+- manovaSummary は {rows, cols, values} の形で、/format はそもそも表にしていない (別の問題、触らない)。
+- 試験 test/formatAnova1451.test.ts (英・日・独の文に NaN・NA がない、最初の行のセルが空、係数表などは NaN のまま)。変更前は
+  4 件とも落ちる。
+- glmnet の多項の overload の y を `readonly (string | number)[]` に (数の y は実装では受けていたが型が文字だけだった; 型だけ)。
+
+### 試験 (A・B の後)
+
+- Node 24 の全体: 13081 通過 (0 失敗)。Node 22 の全体: 既知の precleanroomBits の 4 件だけ。typecheck、spec:validate、
+  scaffold --check、differences check (1487 項目)、api-ja-extract (stale 0)。
+- Linux x86_64 (Node 24・22) の関係する 13 ファイル (levelsOrder1451・formatAnova1451・levels1451・lda・glmnet・cluster138・
+  naiveBayes・emmeans123/124・format・format1442・lmerCompare・nls): 461 通過、どちらも失敗なし。

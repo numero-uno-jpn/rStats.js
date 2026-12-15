@@ -1840,6 +1840,56 @@
    "area": "survival",
    "en": "survreg's array form read the event with Number(): a string \"dead\" was silently missing, and the 1/2 coding was chosen whenever a 2 was present (R: when the largest value is 2); right and left censoring now read Surv()'s codings, other values an error (the interval codes 0-3 are unchanged)",
    "ja": "survreg の配列の形がイベントを Number() で読んだ: 文字 \"dead\" は黙って欠測になり、2 が 1 つでもあれば 1/2 の符号化を選んだ (R は最大の値が 2 のとき)。今は右と左の打ち切りで Surv() の符号化を読み、ほかの値はエラー (区間の符号 0〜3 は変えない)"
+  },
+  {
+   "id": "OR1",
+   "since": "1.9.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "multivariate",
+   "en": "lda with groupLevels that left out an observed class kept those rows: out of the class means but counted in n, so the within-class covariance and the discriminants were wrong (silently); such a row is now missing, dropped as R's lda with factor(g, levels =) in a formula drops it (an error with naAction \"fail\"; D1484)",
+   "ja": "観測されたクラスを除いた groupLevels での lda が、その行を残した: クラスの平均からは除き n には数えたので、クラス内の共分散と判別関数が誤った (黙って)。今はその行を欠測とし、R の式で factor(g, levels =) とした lda と同じく落とす (naAction \"fail\" ではエラー。D1484)"
+  },
+  {
+   "id": "OR2",
+   "since": "1.38.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "multivariate",
+   "en": "naiveBayes sorted numeric classes as text (1, 10, 2), where e1071 orders them as numbers (1, 2, 10): the levels, the prior counts, the tables and the columns of the raw predictions were in another order than R's (the values of each class right)",
+   "ja": "naiveBayes が数のクラスを文字として並べた (1、10、2) が、e1071 は数として並べる (1、2、10): 水準・事前の度数・表・raw の予測の列が R と違う順序だった (各クラスの値は正しい)"
+  },
+  {
+   "id": "OR3",
+   "since": "1.8.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "glmnet and cvGlmnet with the multinomial family sorted the classes of a numeric y as text (1, 10, 2), where glmnet orders them as numbers (1, 2, 10): the classes and the rows of the intercepts and the degrees of freedom were in another order than R's",
+   "ja": "多項の family の glmnet と cvGlmnet が、数の y のクラスを文字として並べた (1、10、2) が、glmnet は数として並べる (1、2、10): クラスと、切片・自由度の行が R と違う順序だった"
+  },
+  {
+   "id": "OR4",
+   "since": "1.23.0",
+   "fixed": "1.45.1",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "emmeans",
+   "en": "contrast ignored ref with trt.vs.ctrl1 and trt.vs.ctrlk (silently the first or the last level as the control), where emmeans uses the given ref; it now does, also with exclude and include",
+   "ja": "contrast が trt.vs.ctrl1 と trt.vs.ctrlk で ref を無視した (黙って最初か最後の水準を対照にした) が、emmeans は与えた ref を使う。今は使う (exclude・include とともにでも)"
+  },
+  {
+   "id": "PF1",
+   "since": "1.39.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "format",
+   "en": "format and print showed the missing cells of analysis-of-variance and model-comparison tables as NaN or NA (lmerAnova and glmerAnova of several fits, nlsAnova, polrAnova, drop1, add1, step, glmNbAnova, multinomAnova, clmAnova, anovaLoess, coxmeAnova, loglmAnova), where R's print.anova leaves them empty, as rStats.js already did for anova of lm and glm; they are now empty",
+   "ja": "format と print が、分散分析と模型の比較の表の欠けたセルを NaN や NA と表示した (複数の当てはめの lmerAnova・glmerAnova、nlsAnova、polrAnova、drop1、add1、step、glmNbAnova、multinomAnova、clmAnova、anovaLoess、coxmeAnova、loglmAnova)が、R の print.anova は空欄にする (lm と glm の anova では rStats.js もすでにそうしていた)。今は空欄"
   }
  ]
 }

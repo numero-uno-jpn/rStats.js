@@ -784,6 +784,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-bsel.test.ts",
+      "test/formatAnova1451.test.ts",
       "test/fuzz1351-tests-Bsel.test.ts",
       "test/glmnb142generics.test.ts",
       "test/guide13.test.ts",

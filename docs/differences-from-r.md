@@ -20,10 +20,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (120)
-- [Where R fails and rStats.js returns a value](#r-fails) (391)
+- [Where R fails and rStats.js returns a value](#r-fails) (393)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
 - [Deliberate differences](#design-choice) (633)
-- [Behaviour matched to R](#matched) (49)
+- [Behaviour matched to R](#matched) (51)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
@@ -500,6 +500,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1366 | 1.35.1 | TOSTER's bootstrap and Wilcoxon tests where R stops or does not converge | (`bootTTOST`, `wilcoxTOST`; 1.35.1): TOSTER stops ("'mu' must be a single number" with eqbound_type SMD, "'partial' index 0 outside bounds" in its quantiles, "missing values and NaN's not allowed", "missing value where TRUE/FALSE needed"), and on data of about 1e300 with zeros and ties the root search of R's normal-approximation interval (absolute tolerance 1e-4) does not converge in 1000 iterations and stops anywhere near the jump at 0 (a limit −2.46e58 where at scale 1 it is 8.8e-5); rStats.js gives the results. | R: TOSTER |
 | D1426 | 1.35.1 | TOSTER's log_TOST and pracma's barylag stop on a missing value | (`logTOST`, `barylag`; 1.43.0): `log_TOST` stops ("missing value where TRUE/FALSE needed") for any NA in x or y, where TOSTER's `t_TOST` and `wilcox_TOST` leave it out; `barylag` stops for a missing node. rStats.js's `logTOST` leaves the missing values out as its `tTOST` does, and `barylag` returns NaN. experiments/fuzz1351-na-vec.R (1.43.0). | Numerical methods; R: TOSTER, pracma |
 | D1470 | 1.44.3 | Paired `tTOST` where x or y is constant | (`tTOST`, `logTOST`, 1.44.3): the correlation of the pairs is undefined. TOSTER warns "the standard deviation is zero" (from cor) and then stops ("object 'Best.Low' not found") for the default interval, with SMD bounds and with the repeated-measures correction, and gives NA for the whole row of the standardised difference with the goulet and t intervals. rStats.js gives the same warning with the tests and the standardised difference that does not need the correlation (Hedges's g(z) with its nct interval); with the goulet, t and z intervals the estimate is kept and its standard error and interval are NaN, with a warning that says why; the repeated-measures correction (`rmCorrection`) is an error that names the cause (before 1.44.3, the root finder's "lower < upper is not fulfilled"). experiments/review1443-tests6-fix1.R (1.44.3). | R: TOSTER |
+| D1487 | 1.45.1 | clinfun's jonckheere.test with an empty level | (`jonckheereTest` with `variant: "clinfun"`, 1.45.1 check): a level listed in `levels` without observations is left out, as DescTools' JonckheereTerpstraTest and PMCMRplus' jonckheereTest do (the statistic and p-value of the data without it). clinfun's `jonckheere.test` on an ordered factor with an empty level stops ("NA/NaN/Inf in foreign function call", after "NaNs produced" in dwilcox) (experiments/levels/06-order.txt, 07-order-more.txt). | R: DescTools, PMCMRplus, clinfun |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -757,6 +758,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1396 | 1.38.0 | Ckmeans.1d.dp near 1e300 and 1e-300 | (`ckmeans`, 1.38.0): the squares overflow or underflow, so its BIC is NaN, Inf or -Inf, and near 1e300 it chooses one cluster where the unscaled data have two to five. rStats.js computes on the differences from the median divided by a power of 2: its choice is that of the unscaled data and its BIC that BIC less 2 (sum of weights) log(scale) (checked against R on the data times 2^1000). | R: Ckmeans.1d.dp |
 | D1397 | 1.38.0 | classInt's jenks beyond 1e154 | (`classIntervals`, 1.38.0): its sums of squares overflow and it stops with "missing value where TRUE/FALSE needed". rStats.js returns the breaks. | R: classInt |
 | D1399 | 1.38.0 | classInt's dpih near 1e-300 and 1e300 | (`classIntervals`, 1.38.0): near 1e-300 KernSmooth's scale estimate underflows to 0 and it stops ("scale estimate is zero for input data"); near 1e300 the bandwidth differs (106 breaks for 143). rStats.js's breaks are those of the unscaled data, scaled. | R: classInt |
+| D1484 | 1.45.1 | lda with `groupLevels` that leave out an observed class | (`lda`, 1.45.1): an observation whose class is not among `groupLevels` is missing, its row dropped (with `naAction: "fail"` an error), as R's `lda(g ~ ., data)` with `g = factor(g, levels =)` drops it. R's `lda(x, grouping)` on a matrix with such a factor stops ("missing value where TRUE/FALSE needed"). Before 1.45.1 rStats.js left those rows out of the class means but counted them in n (experiments/levels/06-order.txt, 07-order-more.txt). | R: MASS |
 
 <a id="r-fails-time-series"></a>
 
@@ -2074,6 +2076,14 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0606 |  | `trigamma(-Inf)` and `psigamma(-Inf, deriv)` | R treats -Inf like the poles, giving Inf for odd deriv and NaN for even (always NaN with `rCompatible: false`). |  |
 | D0607 |  | `choose` | k in `choose` and deriv in `psigamma` are rounded half to even (`psigamma(x, 2.5)` is `psigamma(x, 2)`). |  |
 
+<a id="matched-descriptive-statistics"></a>
+
+### Descriptive statistics
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1485 | 1.45.1 | The order of qccGroups' samples | (`qccGroups`, 1.45.1 check): as R's `qcc.groups`, the samples are sorted (numbers numerically, text in code-point order: "S1", "S10", "S2"), not taken in order of appearance, so a chart's run rules see that order. Give numbers or zero-padded labels ("S01", ..., "S10") to keep the time order (experiments/levels/06-order.txt). | R: qcc |
+
 <a id="matched-hypothesis-tests"></a>
 
 ### Hypothesis tests
@@ -2144,6 +2154,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0667 |  | EB, PM and PMM `se.tau2` | metafor's sqrt(2) k / (Σ wᵢ · sqrt(k − p)) with wᵢ = 1 / (vᵢ + τ²) at the estimate, k the studies in the fit and p the coefficients (since 1.35.0; before, rStats.js gave a first-order Q-profile delta method, up to 36 times R's value on random data). The values differ from R's only through τ², which R's EB and PM stop short of the root (D0666). | R: metafor |
 | D0965 | 1.34.0 | As R: `rmaGlmm` does not return the warnings of its inner glm fits | (the equal-effects and saturated models), as metafor's rma.glmm gives none (46 combinations of data, models and methods checked). The inner glm would warn ("fitted probabilities numerically 0 or 1 occurred", and rStats.js's own warning on separated data) because of the tighter convergence settings used for precise values, which make R's glm give the first too; with its default settings R's glm gives none. The warnings of the glmer fits and of escalc are returned. | R: metafor |
 | D1030 | 1.34.1 | `confintRma` with an empty Q-profile set | (Q at tau2 = 0 below the lower quantile): [0, 0] (I2 0, H2 1), `ci.null` true and the signs "<", as R (?confint.rma: "the null/empty set ... or a confidence interval with bounds [0,0]"); before 1.34.1 the upper bound was NaN. | R: metafor |
+| D1486 | 1.45.1 | AR and HAR with an inner variable of text | (`rmaMv`, 1.45.1 check): as metafor, the inner levels are sorted (code-point order) and their positions are the times, so "early", "mid", "late" are the times 1, 3, 2 (R's `rma.mv` gives the same tau2 and rho with the text and with those codes; a factor with the levels in time order gives the fit in time order). Give the times as numbers (experiments/levels/06-order.txt). | R: metafor |
 
 <a id="matched-multivariate-analysis"></a>
 

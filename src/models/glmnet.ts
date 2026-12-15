@@ -986,14 +986,16 @@ function fitMultinomialOne(
 }
 
 function glmnetMultinomial(
-  x: readonly (readonly number[])[], labels: readonly string[], options: GlmnetOptions,
+  x: readonly (readonly number[])[], labels: readonly string[], options: GlmnetOptions, numericClasses = false,
 ): GlmnetMultinomialResult {
   const n = labels.length, p = x[0]?.length ?? 0;
   const multiType = options.typeMultinomial ?? "ungrouped";
   if (multiType !== "ungrouped" && multiType !== "grouped") throw new RangeError("typeMultinomial must be ungrouped or grouped");
   if (n < 2 || p < 2 || x.length !== n || x.some(row => row.length !== p)) throw new RangeError("x must be a rectangular matrix with at least two columns and two rows");
   if (x.some(row => row.some(v => !Number.isFinite(v)))) throw new RangeError("x must contain only finite values");
-  const classes = Array.from(new Set(labels)).sort();
+  // numeric classes in numeric order, as R's factor of a numeric y (1, 2, 10; experiments/levels/06-order.txt; before
+  // 1.45.1 they were sorted as text, 1, 10, 2); others in code-point order
+  const classes = Array.from(new Set(labels)).sort(numericClasses ? (a, b) => Number(a) - Number(b) : undefined);
   if (classes.length < 2) throw new RangeError("multinomial y must contain at least two classes");
   const classIndex = new Map(classes.map((value, index) => [value, index]));
   const y = labels.map(value => classIndex.get(value)!);
@@ -1133,7 +1135,7 @@ function glmnetMultinomial(
  */
 export function glmnet(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: "gaussian" | "binomial" | "poisson" }): GlmnetScalarResult;
 export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "binomial" }): GlmnetScalarResult;
-export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
+export function glmnet(x: readonly (readonly number[])[], y: readonly (string | number)[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
 export function glmnet(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions = {}): GlmnetResult {
   checkOptions(options, GLMNET_KEYS, "glmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -1141,7 +1143,7 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (number | 
   const family = options.family ?? "gaussian";
   // (a missing label is an error, as R's; 1.44.3: String() made null, undefined and NaN a class of their own)
   if ((family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
-  if (family === "multinomial") return reported("glmnet", glmnetMultinomial(x, y.map(String), options));
+  if (family === "multinomial") return reported("glmnet", glmnetMultinomial(x, y.map(String), options, y.every((v) => typeof v === "number")));
   if (y.some(v => typeof v !== "number")) {
     if (family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
     const classes = Array.from(new Set(y.map(String))).sort();
@@ -1286,13 +1288,13 @@ export function glmnetPredict(
  * @category Regression
  */
 function cvGlmnetMultinomial(
-  x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions,
+  x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions, numericClasses = false,
 ): CvGlmnetResult {
   if (!options.foldid || options.foldid.length !== y.length) throw new RangeError("foldid is required and must match y");
   const foldid = Array.from(options.foldid), folds = Array.from(new Set(foldid)).sort((a, b) => a - b);
   if (foldid.some(Number.isNaN)) throw new RangeError(MISSING_FOLD); // (1.44.3, as cvGlmnet)
   if (folds.length < 3) throw new RangeError("at least three folds are required");
-  const fit = glmnetMultinomial(x, y, options), classes = fit.model.classes;
+  const fit = glmnetMultinomial(x, y, options, numericClasses), classes = fit.model.classes;
   // the warnings of the fit, of the folds' fits, then of the cross-validation (R's order)
   const warnings: string[] = fit.warnings.slice();
   // "auc": R's warning (after the fit's, before the folds') and the deviance instead (1.35.1 P3, p3p: an error;
@@ -1312,7 +1314,7 @@ function cvGlmnetMultinomial(
     const test = y.map((_, i) => i).filter(i => foldid[i] === fold);
     const subOptions: GlmnetOptions = { ...options,
       ...(options.weights === undefined ? {} : { weights: train.map(i => options.weights![i]!) }) };
-    const sub = glmnetMultinomial(train.map(i => x[i]!), train.map(i => y[i]!), subOptions);
+    const sub = glmnetMultinomial(train.map(i => x[i]!), train.map(i => y[i]!), subOptions, numericClasses);
     for (const w of sub.warnings) if (!warnings.includes(w)) warnings.push(w);
     foldFits.push({ test, fit: sub });
   }
@@ -1409,7 +1411,7 @@ export function cvGlmnet(
   options = naOptions(options, ["foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
   // (a missing label is an error, as glmnet's; 1.44.3)
   if ((options.family === "multinomial" || y.some(v => typeof v !== "number")) && hasMissingLabel(y)) throw new RangeError(MISSING_Y);
-  if (options.family === "multinomial") return reported("cvGlmnet", cvGlmnetMultinomial(x, y.map(String), options));
+  if (options.family === "multinomial") return reported("cvGlmnet", cvGlmnetMultinomial(x, y.map(String), options, y.every((v) => typeof v === "number")));
   if (y.some(v => typeof v !== "number")) {
     if (options.family !== "binomial") throw new TypeError("non-numeric y is supported only for binomial or multinomial families");
     const classes = Array.from(new Set(y.map(String))).sort();
