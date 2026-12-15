@@ -1174,3 +1174,15 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run 49440967074 passed on 57247dd (artifact 16834700093): 1,061 controls without help overall and 884 analysis-role controls, down from 1,070 / 893.
 - The generated inventory grew by 10 controls because the newly explicit internal option interfaces expose their nested controls to metadata extraction; the missing-help total still fell by 9. The package's exported API inventory was not expanded.
 - TypeScript typecheck, UI tests, localization and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interaction tests passed.
+
+
+## 2026-12-15 — additional analysis overload and time-series help
+
+- src/models/lmerTest.ts and src/multivariate/lda.ts: documented the remaining contrast-test and LDA cross-validation overloads with the correct fitted-model, contrast, predictor, grouping, formula, data-frame, and options inputs. Commits f785fca and 7a95279.
+- src/data/grouping.ts: documented formula and data-frame forms of aggregate (8bcdd53).
+- src/smoothing/loess.ts and src/smoothing/ppr.ts: documented matrix and formula/data-frame overloads using the existing LoessOptions and PprOptions contracts (918d800, 8973333).
+- src/timeseries/statsTs.ts: added property help and parameter documentation for diffinv (b85542f).
+- src/timeseries/forecastSimple.ts: added property help and parameter documentation for thetaf and tslm (3017d01).
+- src/timeseries/forecastUtils.ts: added property help and parameter documentation for tsclean (39e6456).
+- src/timeseries/forecastDispatch.ts: added property help and parameter documentation for forecastStlm (1ec5f29).
+- Documentation / type metadata only; no fitting or forecast algorithms changed. CI / generated counts for this batch are pending.
