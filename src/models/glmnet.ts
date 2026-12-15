@@ -1135,7 +1135,23 @@ function glmnetMultinomial(
  * @category Regression
  */
 export function glmnet(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: "gaussian" | "binomial" | "poisson" }): GlmnetScalarResult;
+/**
+ * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
+ *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
+ * @category Regression
+ */
 export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "binomial" }): GlmnetScalarResult;
+/**
+ * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
+ *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
+ * @category Regression
+ */
 export function glmnet(x: readonly (readonly number[])[], y: readonly string[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
 export function glmnet(x: readonly (readonly number[])[], y: readonly (number | string)[], options: GlmnetOptions = {}): GlmnetResult {
   checkOptions(options, GLMNET_KEYS, "glmnet"); // generated: option-keys.mjs
