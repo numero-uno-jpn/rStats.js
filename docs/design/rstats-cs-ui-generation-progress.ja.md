@@ -1016,7 +1016,7 @@ main への統合、merge、PR 作成は行わない。
 ## 2026-12-15 — power analysis and conventional effect-size help
 
 - `src/htest/power.ts`: documented the options contract for `powerTTest`, `powerPropTest`, and `powerAnovaTest`, including the solve-for-one-quantity usage already described by their option interfaces.
-- `src/htest/pwr.ts`: documented the options inputs for the pwr-style power functions (`pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwrPTest`, `pwrNormTest`, `pwr2p2nTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test)); documented the test / size overloads of `cohenES` and the numeric inputs of `esH`, `esW1`, and `esW2`.
+- `src/htest/pwr.ts`: documented the options inputs for the pwr-style power functions (`pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwrPTest`, `pwrNormTest`, `pwr2p2nTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test`; documented the test / size overloads of `cohenES` and the numeric inputs of `esH`, `esW1`, and `esW2`.
 - Commits: `7d30ca8`, `c0af369`, `3334091`. Documentation-only; no power calculations or public APIs changed.
 - These changes are awaiting the latest metadata workflow. The prior verified baseline remains 1,262 controls without help overall / 1,085 analysis controls until a fresh completed run reports otherwise.
 
