@@ -1284,3 +1284,10 @@ main への統合、merge、PR 作成は行わない。
 
 - src/timeseries/tseries.ts: added x help for jarqueBeraTest and x/options help for runsTest, including the two-valued sequence requirement and alternative-hypothesis choices.
 - Commit: 9d8b6f9. Test statistics unchanged; CI / metadata counts pending.
+
+
+## 2026-12-15 — random generators and control-chart inputs
+
+- src/random/extra.ts: documented sample count and distribution parameters for rtriang, rarcsine, rlaplace, and rpareto.
+- src/descriptive/qcc.ts: documented statistics, center line, control limits, and run-length options for shewhartRules; documented time/order, measurements, and EwmaSmoothOptions for ewmaSmooth.
+- Commits: bb26074, 9a0a3de, eeed0bf. No random-generation or control-chart calculations changed. CI / metadata counts pending.
