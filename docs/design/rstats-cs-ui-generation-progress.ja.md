@@ -1499,3 +1499,13 @@ main への統合、merge、PR 作成は行わない。
 - The second Chromium attempt confirmed that the NLS sample rendered four textareas and that index-based selection wrote the formula and starting-value JSON into the wrong controls.
 - Updated the browser test to address the generated controls by their accessible labels (`Formula` and `Start`) and to print the actual form labels on failure.
 - This is a test-selector correction; the NLS data, validated nested formulas, and model-result registry behavior are unchanged.
+
+
+## 2026-12-15 — NLS browser-fixture and optional-option correction
+
+- Browser runs 787–791 isolated the remaining NLS sample failure. The mixed-model browser checks passed throughout.
+- Run 787 stopped before browser execution because a TypeScript-only cast had accidentally been used in the JavaScript test file; the test was corrected to plain JavaScript.
+- Run 788 exposed that the second NLS fit had not produced a second registered model. Runs 789–790 narrowed the selector issue; run 791 scoped the controls to the NLS form and confirmed the first fit itself was rejected by argument validation.
+- The actual validation error was `options.weights`: the generated optional-union placeholder was not a valid `Sample | string`. The sample now removes flattened generated `options.*` placeholders and supplies only its explicit, valid `options.start` record. This is a sample-value normalization fix; the NLS algorithm and public API contract are unchanged.
+- A visible single-fit NLS summary panel was added to demonstrate the NLS consumer-specific `model-result-picker` path and `nlsSummary`; its browser acceptance remains pending.
+- The latest browser workflow for the scoped textarea correction failed at this argument-validation boundary; the optional-option correction and NLS summary panel are being checked by the next workflow. No browser pass is claimed yet.

@@ -344,6 +344,11 @@ async function main(): Promise<void> {
     data: nlsData,
     options: { start: { Vm: 200, K: 0.05 } },
   };
+  // The generated optional-union defaults for NlsOptions can contain null sentinels.
+  // Remove flattened option placeholders so only the explicit, type-valid start record is passed.
+  for (const key of Object.keys(nlsValues)) {
+    if (key.startsWith("options.")) delete nlsValues[key];
+  }
   let nlsAnovaValues: Record<string, unknown> = { ...nlsAnovaDefinition.initialValues, fits: [] };
   let nlsSummaryValues: Record<string, unknown> = { ...nlsSummaryDefinition.initialValues };
   let lmerValues: Record<string, unknown> = {
