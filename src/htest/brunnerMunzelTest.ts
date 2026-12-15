@@ -46,6 +46,10 @@ export interface BrunnerMunzelTestOptions {
  * example completely separated samples), the statistic, degrees of freedom and p-value are `NaN` or ±Infinity, as in
  * lawstat.
  *
+ * @param x First numeric sample; `NaN` values are omitted. At least two observations are required.
+ * @param y Second numeric sample; `NaN` values are omitted. At least two observations are required.
+ * @param options See {@link BrunnerMunzelTestOptions}.
+ *
  * @example
  * ```ts
  * const r = brunnerMunzelTest([1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1], [3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4]);
