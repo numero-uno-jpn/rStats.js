@@ -76,6 +76,19 @@ NAN_OPTIONS と briefs/debug/nan-handled.json)。契約の監査の性質 option
 - 注意: 同じ repo の別の枝 docs/rstats-common-spec-plan で「rStats-CS UI metadata generation」の失敗が続いていた (別の作業、触っていない)。
   `gh run list` は `--workflow CI --branch main` で絞る。
 
+**サンプルデータの取り込み (2026-12-15、セッション 82)**: ユーザーが別の作業で用意した枝 origin/docs/dataset-catalog-initial
+(1.44.3 の上の 89 コミット) を点検し、手元のブランチ dev/datasets に 1 コミットで取り込んだ。datasets/ (実データ 7・合成 5、
+約 8.9 MB、npm の files には入らない)、docs/datasets.md・docs/ja/datasets.md・docs/ja/dataset-catalog-research.md、scripts の
+Python 3 本、test/synthetic-air-quality.test.ts、README 英日の末尾の節。
+- 確かめたこと: 実データ 6 本は UCI の元ファイルと SHA-256 一致・内容同一、ペンギンは上流の固定コミットと同一、合成 5 本は
+  再生成でバイト単位まで同一・検証スクリプト通過、readCsv で 12 本とも警告なし、main と衝突なし。
+- 直したこと: 文書の文字の \n・重複行・合成の数 (4・11)・Metro の列数 15 と -200・9,358 (除外した Air Quality の値の残り)、
+  試験の console.log。注意点を足した: Metro の重複した時刻・temp 0 K・rain_1h 9831.3、Bank の `NaN` (元の unknown) と
+  day_of_week (月の中の日)、Iris の UCI 版と R の iris の違い (35・38 行の 3 値、R 4.6.2 で確認)。
+- ユーザーの決定: 枝の workflow (curate-uci-datasets.yml、その枝への push だけで動き自動コミット) は main に入れない。
+  datasets/ は Pages に含める (_config.yml の exclude に足さない)。
+- README の枝の版は 1.44.3 の時点なので丸ごと持ってこない (追加の節だけを当てた)。元の枝を消すかはユーザーに聞く。
+
 **次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
 

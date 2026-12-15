@@ -430,3 +430,9 @@ MIT です。数値計算の部品は、SciPy の xsf・scipy.stats・QUADPACK �
 (BSL-1.0)、statsmodels (BSD-3)、LAPACK の参照実装 (修正 BSD) から移植しています。パブリックドメインの
 LINPACK・EISPACK・Cephes・QUADPACK・netlib のコードも使っています。詳しくは
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (英語) を見てください。
+
+## サンプルデータセット
+
+> **ライセンスに関する重要事項：** リポジトリの MIT ライセンスは rStats.js のソフトウェア本体に適用されます。データファイルに MIT ライセンスが自動的に適用されるわけではありません。各データセットは個別のライセンスと出典情報に従います。データの利用・コピー・改変・再配布は、それぞれの条件を確認してください。[データ収録方針](datasets/README.md) と[データセット・カタログ](docs/ja/datasets.md)を参照してください。
+
+rStats.js を試すためのサンプルデータを、ソフトウェア本体とは別のライセンス条件で収録しています。

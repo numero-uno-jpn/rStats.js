@@ -1,0 +1,51 @@
+{
+  "id": "bank-marketing",
+  "name": "Bank Marketing",
+  "description": "Portuguese bank direct-marketing campaign records and term-deposit subscription outcomes.",
+  "format": "csv",
+  "file": "real/bank-marketing/data.csv",
+  "rows": 45211,
+  "columns": 17,
+  "columnNames": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day_of_week",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "y"
+  ],
+  "missingValues": 52124,
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "origin": "real",
+  "sourceRepository": "https://archive.ics.uci.edu/",
+  "sourceDatasetUrl": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+  "sourceDoi": "10.24432/C5K306",
+  "sourceFile": "data.csv",
+  "sourceDownloadUrl": "https://archive.ics.uci.edu/static/public/222/data.csv",
+  "sourceFileSha256": "94a5cb4b7d461dab12f7f6123723054911fbdd28d84a2c4ec92378af019be686",
+  "localFileSha256": "47e5ab9a5f937cde63970f5d4edfce8d29754707ed62e6d7c8e60d0588b88cdf",
+  "missingValueCodes": [],
+  "transformations": [
+    "Re-serialized the official UCI data.csv as UTF-8 comma-separated CSV; column names, observations, and row order are retained. UCI missing-value tokens such as NaN are preserved."
+  ],
+  "suggestedAnalyses": [
+    "frequency tables",
+    "chi-square tests",
+    "logistic regression",
+    "ROC/AUC",
+    "class-imbalance analysis"
+  ],
+  "retrievedAt": "2026-12-13T15:07:38+00:00"
+}
