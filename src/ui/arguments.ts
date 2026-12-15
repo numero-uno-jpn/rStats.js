@@ -235,10 +235,10 @@ function validateParameter(
 
 
 function omitPath(target: Record<string, unknown>, path: string): void {
-  if (Object.hasOwn(target, path)) {
-    delete target[path];
-    return;
-  }
+  // Values may contain both a flat control key and its nested-object form.
+  // Remove both representations so a hidden stale value cannot leak through
+  // after the flat key is deleted.
+  if (Object.hasOwn(target, path)) delete target[path];
   const parts = path.split(".");
   let current = target;
   for (const part of parts.slice(0, -1)) {
