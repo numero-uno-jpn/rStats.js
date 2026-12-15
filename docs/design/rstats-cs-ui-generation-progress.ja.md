@@ -1582,3 +1582,7 @@ main への統合、merge、PR 作成は行わない。
 - This is diagnostic hardening, not a claim that the emmeans numerical path now succeeds. The underlying exception still needs to be identified from browser output and corrected if it is caused by sample wiring or input configuration.
 - No GitHub Actions workflow was started, preserving the exhausted Actions quota. TypeScript / Vitest / browser execution remain unverified. No statistical implementation, public API, package export, or `main` branch was changed.
 - Commit: `bf1c0bbe1dd076c648fa2134d2229608cc209bd5`.
+
+
+- Follow-up regression coverage: the existing generated-invocation unit test already fits an LMM and calls `emmeans`; extended it to run the same returned grid through `emmSummary` and assert a non-empty summary schema plus at least one finite numeric result. This isolates the sample's full emmeans → summary pipeline from browser event wiring.
+- The new assertion is committed but unexecuted; no Actions run was started because the free quota is exhausted. Commit: `7d32a48f0cdcc035d29587c7f1b359e9545dbf66`.
