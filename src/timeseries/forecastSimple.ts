@@ -377,7 +377,29 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
  *
  * @category Time series
  */
-export function thetaf(y: readonly number[], options: { frequency?: number; h?: number; level?: readonly number[] } = {}): SimpleForecast {
+/** Options of {@link thetaf}. */
+interface ThetafOptions {
+  /** Seasonal period. Default 1 (non-seasonal). */
+  frequency?: number;
+  /** Number of future observations to forecast. Defaults to twice the period when seasonal, otherwise 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link tslm}. */
+interface TslmOptions {
+  /** Seasonal period. Default 1. */
+  frequency?: number;
+  /** Include a linear time trend. Default true. */
+  trend?: boolean;
+  /** Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data. * @param y Numeric time-series observations.
+ * @param options See {@link ThetafOptions}.
+ */
+  season?: boolean;
+}
+
+export function thetaf(y: readonly number[], options: ThetafOptions = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -528,9 +550,11 @@ export interface TslmResult {
  * factor"). The frequency must be positive.
  * Equivalent to `forecast::tslm()` in R.
  *
+ * @param y Numeric time-series observations; missing values are omitted from the regression fit.
+ * @param options See {@link TslmOptions}.
  * @category Time series
  */
-export function tslm(y: readonly number[], options: { frequency?: number; trend?: boolean; season?: boolean } = {}): TslmResult {
+export function tslm(y: readonly number[], options: TslmOptions = {}): TslmResult {
   checkOptions(options, TSLM_KEYS, "tslm"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;
