@@ -1038,3 +1038,18 @@ main への統合、merge、PR 作成は行わない。
 1. Complete and inspect the latest UI metadata workflow for the power-analysis and linear-model prediction help batches.
 2. Compare generated help-gap counts to the last verified baseline (1,202 overall; 1,025 analysis-role) and preserve all independent public API coverage diagnostics.
 3. Continue only with high-use analysis controls whose parameter meanings are grounded in public types and implementation documentation.
+
+
+## 2026-12-15 — CI verification checkpoint: statistical help batches
+
+- UI metadata run `49438309898` passed on `2f12a1c` (artifact `16832775651`): 1,209 controls without help overall; 1,032 in the analysis role. This run includes the normality / scale / variance, effect-size, LM / GLM, Cox, ARIMA, and ETS TSDoc batches.
+- UI metadata run `49438360215` passed on `0d51cdd` (artifact `16832472065`): 1,202 controls without help overall; 1,025 in the analysis role. This includes the meta-analysis inference / prediction help.
+- UI metadata run `49438627327` passed on `3334091` (artifact `16832128018`): 1,180 controls without help overall; 1,003 in the analysis role. It includes the power-analysis and conventional effect-size batch. The UI suite passed 69 tests across 6 files; TypeScript typecheck, locale validation, metadata/schema validation, package/prepack verification, generated sample build, and Chromium LMM / GLMM comparison interaction all passed.
+- Compared with the immediately preceding baseline of 1,262 overall / 1,085 analysis, the verified reduction is 82 controls overall and 82 analysis-role controls. This is cumulative across the listed batches; no help text was added by relaxing the independent public API coverage gate.
+- Separate public API inventory run `49438360226` remains red solely at the existing coverage threshold: 176 covered function export paths, 1,339 uncovered paths; 88 covered unique function symbols, 850 uncovered. The inventory generation and 88-function API check passed before the threshold exit. Keep this gate unchanged.
+
+### 次の段階
+
+1. Verify the current linear-model prediction documentation batch (`lm.predict`, `lm.confint`, `glmPredict`) and record its generated counts.
+2. Continue with other high-use analysis prediction / inference functions only where the public signature and option type establish the semantics.
+3. Maintain the separate public API coverage backlog and do not merge or create a PR.
