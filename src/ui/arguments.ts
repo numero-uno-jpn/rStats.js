@@ -121,6 +121,64 @@ function matchesShape(
   }
 }
 
+function shapeMismatchPath(
+  shape: UiTypeShape,
+  value: unknown,
+  path: string,
+  hiddenPaths: ReadonlySet<string>,
+): string | undefined {
+  if (matchesShape(shape, value, path, hiddenPaths)) return undefined;
+  if (hiddenPaths.has(path)) return undefined;
+  switch (shape.kind) {
+    case "array": {
+      if (!Array.isArray(value) && !(shape.typedArray && isTypedArray(value)) &&
+          !(shape.arrayLike && value !== null && typeof value === "object" &&
+            typeof (value as { length?: unknown }).length === "number")) return path;
+      if (!shape.element) return path;
+      for (let index = 0; index < (value as ArrayLike<unknown>).length; index++) {
+        const itemPath = path + "[" + index + "]";
+        const mismatch = shapeMismatchPath(shape.element, (value as ArrayLike<unknown>)[index], itemPath, hiddenPaths);
+        if (mismatch) return mismatch;
+      }
+      return path;
+    }
+    case "object": {
+      if (value === null || typeof value !== "object" || Array.isArray(value)) return path;
+      for (const property of shape.properties ?? []) {
+        const propertyPath = path ? path + "." + property.name : property.name;
+        if (hiddenPaths.has(propertyPath)) continue;
+        const present = Object.hasOwn(value, property.name);
+        if (!present) {
+          if (property.optional || Object.hasOwn(property, "defaultValue") ||
+              Object.hasOwn(property, "documentedDefaultValue")) continue;
+          return propertyPath;
+        }
+        const propertyValue = (value as Record<string, unknown>)[property.name];
+        if (property.optional && propertyValue === undefined) continue;
+        const mismatch = shapeMismatchPath(property.type, propertyValue, propertyPath, hiddenPaths);
+        if (mismatch) return mismatch;
+      }
+      return path;
+    }
+    case "union": {
+      const variants = shape.variants ?? [];
+      const mismatches = variants.map((variant) => shapeMismatchPath(variant, value, path, hiddenPaths));
+      return mismatches.find((item) => item !== undefined) ?? path;
+    }
+    case "intersection": {
+      for (const member of shape.members ?? []) {
+        const mismatch = shapeMismatchPath(member, value, path, hiddenPaths);
+        if (mismatch) return mismatch;
+      }
+      return path;
+    }
+    case "tuple":
+    case "record":
+    default:
+      return path;
+  }
+}
+
 function validateParameter(
   parameter: UiParameterMetadata,
   value: unknown,
@@ -142,10 +200,12 @@ function validateParameter(
     return;
   }
   if (!matchesShape(parameter.shape, value, parameter.name, hiddenPaths)) {
+    const mismatch = shapeMismatchPath(parameter.shape, value, parameter.name, hiddenPaths);
     errors.push({
       path: parameter.name,
       code: "type",
-      message: "The value does not match the TypeScript input shape " + parameter.typeText + ".",
+      message: "The value does not match the TypeScript input shape " + parameter.typeText +
+        (mismatch && mismatch !== parameter.name ? " at " + mismatch : "") + ".",
     });
   }
 }
