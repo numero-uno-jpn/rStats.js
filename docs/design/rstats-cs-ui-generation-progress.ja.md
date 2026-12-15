@@ -1198,3 +1198,10 @@ main への統合、merge、PR 作成は行わない。
 
 - src/distributions/smirnov.ts: documented scalar/vector statistic and probability inputs, the two sample sizes, and the existing PsmirnovOptions / QsmirnovOptions contracts for psmirnov and qsmirnov.
 - Commit: 75093b2. Documentation-only; no distribution or quantile calculations changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — forecastStlm option-interface correction
+
+- The first UI workflow for the forecast utility batch (run 49441625573) failed at TypeScript typecheck: the forecastStlm signature referenced ForecastStlmOptions but its declaration was absent.
+- Added the missing non-exported ForecastStlmOptions interface with property help in src/timeseries/forecastDispatch.ts (commit 160e49e). Audited the other recently introduced time-series option interfaces; all expected declarations are present.
+- The failed run did not reach metadata generation or browser tests. Re-run validation on the corrected branch head before treating the forecastStlm batch as complete.
