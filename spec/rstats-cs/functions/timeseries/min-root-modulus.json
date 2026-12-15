@@ -1,0 +1,158 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.min-root-modulus",
+    "name": "minRootModulus",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "c",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(c: readonly number[]): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's\n`min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which\nis accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count\nas one, as in R. Not an R function.",
+    "details": [
+      "The polynomial is 1 + c[0] z + c[1] z² + ... with c[0] the coefficient of z, so c lists the coefficients after the constant term.",
+      "For a constant polynomial the result is Infinity, since there are no roots.",
+      "A multiple root, to working precision, is counted once with the modulus of its centre, so a double root whose computed roots scatter by about 1e-8 still gives an accurate value.",
+      "Two roots closer than about 1e-7 are treated as one root, as in R's min(Mod(polyroot(c(1, c)))).",
+      "The function is not an R function; it reproduces the R expression's results."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "c",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Polynomial coefficients",
+        "help": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
+        "localized": {
+          "ja": {
+            "label": "多項式の係数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "minRootModulus",
+      "source": "src/timeseries/arima.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/helpers134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/helpers134.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/helpers134.test.ts",
+        "fixture": "test/fixtures/helpers134.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

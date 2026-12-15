@@ -1,0 +1,283 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-summary",
+    "name": "glmSummary",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "given",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "The fitted generalized linear model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmSummaryOptions",
+            "default": {},
+            "description": "See {@link GlmSummaryOptions}; `dispersion` overrides the estimated (or fixed) dispersion.",
+            "options": [
+              {
+                "id": "dispersion",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Dispersion to use instead of the estimate (or 1 for binomial and poisson).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(given: GlmResult, options?: GlmSummaryOptions): GlmSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Summary of a generalized linear model: the dispersion, the coefficient table and the covariance of the estimates,\nfor a `glm` fit. Equivalent to R's `summary()`.",
+    "details": [
+      "When options.dispersion is omitted, the dispersion is the estimate from the fit, except that 1 is used for binomial and poisson families.",
+      "The result reports the dispersion, the coefficient table (estimate, standard error and test statistic) and the covariance matrix of the estimates.",
+      "For a binomial fit the test statistic is labelled \"z value\" in statisticName, as in the example."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "an option name other than those known for glmSummary is given",
+        "message": "unknown option 'foo' for glmSummary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for glmSummary (known: dispersion)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "given",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The fitted generalized linear model.",
+        "localized": {
+          "ja": {
+            "label": "当てはめたモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dispersion",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Dispersion",
+        "help": "Dispersion to use instead of the estimate (or 1 for binomial and poisson).",
+        "localized": {
+          "ja": {
+            "label": "分散パラメータ",
+            "help": "推定値の代わりに使う分散パラメータです (または二項分布とポアソン分布では 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmSummary",
+      "source": "src/models/glm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nconst s = glmSummary(fit);\ns.estimate; // [-4.2491, 1.214]\ns.stdError; // [3.3878, 0.91258]\ns.statisticName; // \"z value\"\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models.test.ts",
+      "test/fix135-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/fuzz1351-regression-glmfam.test.ts",
+      "test/fuzz1351-regression-glmnb.test.ts",
+      "test/glm.test.ts",
+      "test/glmConfint.test.ts",
+      "test/glmformula.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142edge.test.ts",
+      "test/guide13.test.ts",
+      "test/issue176.test.ts",
+      "test/issue349.test.ts",
+      "test/review32.test.ts",
+      "test/review63.test.ts",
+      "test/review64.test.ts",
+      "test/sandwich.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glmformula.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmformula.test.ts",
+        "fixture": "test/fixtures/glmformula.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -68,6 +68,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Validate the rStats-CS specification (schemas and agreement with the TypeScript declarations)
+        run: npm run spec:validate
       - name: Choose the suite (full or light)
         id: scope
         env:

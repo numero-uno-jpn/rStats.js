@@ -1,0 +1,386 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.predict-crr",
+    "name": "predictCrr",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CrrResult",
+            "description": "Result of {@link crr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "cov1",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | undefined",
+            "description": "New baseline covariate matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "cov2",
+            "position": 3,
+            "type": "matrix",
+            "required": false,
+            "tsType": "readonly (readonly number[])[] | undefined",
+            "description": "New time-varying covariate matrix, when the fit used cov2.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: CrrResult, cov1: readonly (readonly number[])[] | undefined, cov2?: readonly (readonly number[])[]): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predict cumulative incidence from a Fine-Gray fit. Equivalent to `cmprsk::predict.crr()` in R.",
+    "details": [
+      "The first column of the result holds the failure times of the fit, and the remaining columns hold the predicted cumulative incidences.",
+      "cov1 is required when the fit has baseline covariates (more than zero columns in cov1 of the fit), and each of its rows must have the same number of columns as those covariates.",
+      "cov2 is required when the fit used cov2, and each of its rows must have the same number of columns as the fit's cov2 covariates.",
+      "When both cov1 and cov2 are used, they must have the same number of rows.",
+      "Entries of cov1 and cov2 are passed through naNumbers before the checks are made."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the fit has baseline covariates but cov1 is undefined",
+        "message": "'cov1' is required by this fit",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "crr",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "$undefined": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'cov1' is required by this fit"
+      },
+      {
+        "when": "a row of cov1 has a different number of columns from the fit's baseline covariates",
+        "message": "'cov1' has the wrong number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "crr",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'cov1' has the wrong number of columns"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fine-Gray fit",
+        "help": "Result of {@link crr}.",
+        "localized": {
+          "ja": {
+            "label": "Fine-Gray 当てはめ結果",
+            "help": "{@link crr} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov1",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Baseline covariates",
+        "help": "New baseline covariate matrix.",
+        "localized": {
+          "ja": {
+            "label": "ベースライン共変量",
+            "help": "新しいベースライン共変量の行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov2",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Time-varying covariates",
+        "help": "New time-varying covariate matrix, when the fit used cov2.",
+        "localized": {
+          "ja": {
+            "label": "時間依存性共変量",
+            "help": "当てはめで cov2 を使った場合の、新しい時間依存性共変量の行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "predictCrr",
+      "source": "src/models/competingRisks.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = crr([1, 2, 3, 4, 5, 6], [1, 0, 1, 2, 0, 1], [[0], [1], [2], [1], [0], [2]]);\npredictCrr(fit, [[0], [1]]);\n```"
+      ],
+      "returns": [
+        "A matrix whose first column is failure time and remaining columns are predicted incidences."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/competingRisks.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/survival-numerical-audit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/crr.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/competingRisks.test.ts",
+        "fixture": "test/fixtures/crr.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "predict.crr",
+        "cases": 50
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.inv-box-cox",
+    "name": "invBoxCox",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "z",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Values on the Box-Cox transformed scale.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "lambda",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Box-Cox transformation parameter.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "InvBoxCoxOptions",
+            "default": {},
+            "description": "See {@link InvBoxCoxOptions}.",
+            "options": [
+              {
+                "id": "biasadj",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Apply forecast bias adjustment. Default false; requires fvar when true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "fvar",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Forecast variance on the transformed scale, as one value or one per observation.",
+                "conditional": "biasadj == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(z: readonly number[], lambda: number, options?: InvBoxCoxOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The inverse Box-Cox transformation, with forecast's bias adjustment when `biasadj` is true (`fvar`, the forecast\nvariances on the transformed scale, is then required, as R's). Where lambda z + 1 < 0 the transformation is\nsign-preserving for lambda > 0 and NaN for lambda < 0 (R's NA). The bias adjustment is\nb (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) for the back-transformed value b; it departs from R where\nlambda z + 1 < 0: R's adjustment there divides by b^(2 lambda), whose sign (or NaN) is wrong.\nEquivalent to `forecast::InvBoxCox()` in R.",
+    "details": [
+      "The bias adjustment multiplies the back-transformed value b by (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)).",
+      "Where lambda z + 1 < 0, the transformation is sign-preserving for lambda > 0 and returns NaN for lambda < 0.",
+      "Where lambda z + 1 < 0, the bias adjustment differs from R, which divides by b^(2 lambda) and gives a wrong sign or NaN.",
+      "fvar is required only when biasadj is true, and may be a single value or one value per observation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "biasadj is true and fvar is not provided",
+        "message": "fvar must be provided when biasadj=TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            0.5,
+            {
+              "biasadj": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "fvar must be provided when biasadj=TRUE"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "z",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Transformed values",
+        "help": "Values on the Box-Cox transformed scale.",
+        "localized": {
+          "ja": {
+            "label": "変換後の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lambda",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Lambda",
+        "help": "Box-Cox transformation parameter.",
+        "localized": {
+          "ja": {
+            "label": "ラムダ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasadj",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Bias adjustment",
+        "help": "Apply forecast bias adjustment. Default false; requires fvar when true.",
+        "localized": {
+          "ja": {
+            "label": "バイアス調整"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fvar",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Forecast variance",
+        "help": "Forecast variance on the transformed scale, as one value or one per observation.",
+        "localized": {
+          "ja": {
+            "label": "予測分散"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "invBoxCox",
+      "source": "src/timeseries/forecastArima.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/degenerate134c-ts2.test.ts",
+      "test/forecastArima.test.ts",
+      "test/fuzz1351-timeseries-fcutil.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastArima.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastArima.test.ts",
+        "fixture": "test/fixtures/forecastArima.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcutil",
+        "rFunction": "InvBoxCox",
+        "cases": 271
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

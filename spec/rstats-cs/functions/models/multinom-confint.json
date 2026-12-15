@@ -1,0 +1,395 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.multinom-confint",
+    "name": "multinomConfint",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MultinomResult",
+            "description": "Result returned by {@link multinom}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MultinomConfintOptions",
+            "default": {},
+            "description": "See {@link MultinomConfintOptions}; sets the confidence level.",
+            "options": [
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: MultinomResult, options?: MultinomConfintOptions): MultinomConfintResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Wald confidence intervals of the coefficients of a multinomial logistic regression. Equivalent to\n`nnet::confint.multinom()` in R. The limits are coefficient ± qnorm((1 + level) / 2) se.",
+    "details": [
+      "The intervals are Wald intervals: each limit is the coefficient plus or minus qnorm((1 + level) / 2) times its standard error.",
+      "When options.level is undefined, the default 0.95 is used.",
+      "The level applies to every coefficient of the fitted multinomial model."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.level is not strictly between 0 and 1",
+        "message": "'level' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "level": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'level' must be between 0 and 1"
+      },
+      {
+        "when": "options.level is NaN",
+        "message": "'level' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "level": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that is not a known option of multinomConfint",
+        "message": "unknown option 'lvl' for multinomConfint",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "lvl": 0.9
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'lvl' for multinomConfint (known: level)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link multinom}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Confidence level",
+        "help": "Confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "multinomConfint",
+      "source": "src/models/multinom.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-followups.test.ts",
+      "test/multinomreg.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/multinomreg.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/multinomreg.test.ts",
+        "fixture": "test/fixtures/multinomreg.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

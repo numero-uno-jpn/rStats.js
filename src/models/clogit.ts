@@ -159,6 +159,10 @@ function test(statistic: number, df: number): CoxphTest {
  * set with as many members as it has cases; `"approximate"` is Breslow's approximation, the same as {@link coxph}
  * with equal times, `ties: "breslow"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`
  * or NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.
+ * @param y Binary case/control outcome, with 1 for cases and 0 for controls.
+ * @param x Numeric covariate matrix, one row per observation.
+ * @param strata Matched-set label for each observation.
+ * @param options See {@link ClogitOptions}; selects exact or approximate conditional likelihood.
  * @category Survival analysis
  * @example
  * ```ts

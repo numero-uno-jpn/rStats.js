@@ -1,0 +1,501 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.regrid",
+    "name": "regrid",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "grid",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EmmGrid",
+            "description": "An estimated-marginal-means grid to re-express on another scale.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RegridOptions",
+            "default": {},
+            "description": "See {@link RegridOptions}.",
+            "options": [
+              {
+                "id": "transform",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "default": "response",
+                "description": "The new scale: \"response\" (default), \"log\", \"logit\", \"probit\", \"cloglog\", \"sqrt\" or \"identity\".",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any\nnew scale. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigma",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The error SD σ of the bias adjustment (default the grid's), one value or one per row.",
+                "conditional": "biasAdjust == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(grid: EmmGrid, options?: RegridOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A grid re-expressed on a new scale, as R's `regrid(emm, transform)`: the estimates are back-transformed (the link\nand the response transformation) and become the new linear scale, their covariance by the delta method, so that\nlater means and contrasts are of the back-transformed values (differences of probabilities, for instance).\n`transform: \"log\"` puts them on the log scale (then ratios with `type: \"response\"`), \"logit\" on the logit scale. Equivalent to `emmeans::regrid()` in R.",
+    "details": [
+      "The back-transformed estimates become the new linear scale, and their covariance is obtained by the delta method, so later means and contrasts are computed on the back-transformed values (for example, differences of probabilities).",
+      "With transform \"log\", ratios can be requested afterwards with type \"response\".",
+      "The default transform is \"response\", which keeps the response scale.",
+      "With biasAdjust, the back-transformed estimates are corrected by h(η) + h''(η) σ²/2 and its derivative before being moved to the new scale.",
+      "When sigma is omitted, the grid's own error SD is used; sigma may be one value or one value per row of the grid."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the first argument is not an EmmGrid",
+        "message": "the first argument must be a grid",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "regrid: the first argument must be a grid"
+      },
+      {
+        "when": "transform is not one of the listed scale names",
+        "message": "unknown transform 'foo'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b"
+                      ]
+                    }
+                  ]
+                },
+                "~g"
+              ]
+            },
+            {
+              "transform": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "regrid: unknown transform 'foo'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "grid",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Grid",
+        "help": "An estimated-marginal-means grid to re-express on another scale.",
+        "localized": {
+          "ja": {
+            "label": "グリッド"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.transform",
+        "widget": "select",
+        "order": 2,
+        "label": "New scale",
+        "help": "The new scale: \"response\" (default), \"log\", \"logit\", \"probit\", \"cloglog\", \"sqrt\" or \"identity\".",
+        "localized": {
+          "ja": {
+            "label": "新しい尺度",
+            "help": "新しい尺度です: \"response\" (既定)、\"log\"、\"logit\"、\"probit\"、\"cloglog\"、\"sqrt\"、または \"identity\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "identity",
+            "help": "Back-transformed values with no further transform",
+            "localized": {
+              "ja": {
+                "help": "さらなる変換のない逆変換後の値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log",
+            "help": "Put estimates on the log scale",
+            "localized": {
+              "ja": {
+                "help": "推定値を対数の尺度にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logit",
+            "help": "Put estimates on the logit scale",
+            "localized": {
+              "ja": {
+                "help": "推定値を logit の尺度にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Put estimates on the probit scale",
+            "localized": {
+              "ja": {
+                "help": "推定値を probit の尺度にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Put estimates on the complementary log-log scale",
+            "localized": {
+              "ja": {
+                "help": "推定値を complementary log-log の尺度にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sqrt",
+            "help": "Put estimates on the square-root scale",
+            "localized": {
+              "ja": {
+                "help": "推定値を平方根の尺度にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Keep the response scale (default)",
+            "localized": {
+              "ja": {
+                "help": "応答の尺度を保ちます (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasAdjust",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Bias adjustment",
+        "help": "Bias-adjust the back-transformed estimates (R's `bias.adjust`): h(η) + h''(η) σ²/2 and its derivative, before any\nnew scale. Default false.",
+        "localized": {
+          "ja": {
+            "label": "偏り補正",
+            "help": "逆変換した推定値の偏りを補正します (R の `bias.adjust`): h(η) + h''(η) σ²/2 とその導関数を、新しい尺度に移す\n前に使います。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Error SD",
+        "help": "The error SD σ of the bias adjustment (default the grid's), one value or one per row.",
+        "localized": {
+          "ja": {
+            "label": "誤差の SD",
+            "help": "偏りの補正に使う誤差の SD σ です (既定はグリッドのもの)。1 つの値、または行ごとの値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "regrid",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/guide02.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans123edge.json",
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/emmeans123edge.test.ts",
+        "fixture": "test/fixtures/emmeans123edge.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "regrid.new",
+        "cases": 143
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

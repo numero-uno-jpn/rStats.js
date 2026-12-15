@@ -1029,6 +1029,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "balTab#@param covariates": {
+    "hash": "b4f8bfc2dc6c",
+    "en": "named numeric or categorical covariate columns to assess.",
+    "ja": "評価する、名前付きの数値またはカテゴリの共変量列。"
+  },
+  "balTab#@param options": {
+    "hash": "80b0339f1020",
+    "en": "an optional matching or weighting result and balance-display settings.",
+    "ja": "省略可能なマッチングまたは重み付けの結果と、バランス表示の設定。"
+  },
+  "balTab#@param tr": {
+    "hash": "fab7c4623f07",
+    "en": "the binary treatment assignment, one value per unit.",
+    "ja": "二値の処理割り付けです。単位ごとに 1 つの値を持ちます。"
+  },
   "balTab#summary": {
     "hash": "bde0b740d0c4",
     "en": "Covariate balance of two groups before and after matching or weighting: standardised mean differences and variance\nratios. Equivalent to `cobalt::bal.tab()` in R. The calls followed are\n`bal.tab(m, formula = tr ~ ..., data, un = TRUE, disp.v.ratio = TRUE, binary)` for a `Match` object `m` and\n`bal.tab(w, stats = c(\"mean.diffs\", \"variance.ratios\"), un = TRUE, binary)` for a `weightit` object `w`.\n\nThe difference is `(mean treated − mean control) / s`, with means weighted after adjustment. The SD `s` is the same\nbefore and after: of the unadjusted treated for ATT, of the unadjusted controls for ATC, `sqrt((s1² + s0²) / 2)` for\nATE; for ATO that of the whole sample weighted by the (overlap) weights (weighted variance with divisor\n`sum w − sum w² / sum w`). For a binary covariate (with `binary: \"std\"`) `p(1 − p)` takes the place of the variance.\nAs cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (in the covariate's units) is replaced by that of the whole sample.\nVariance ratios are treated / control. A string covariate is a factor: one binary row per level.",
@@ -1278,6 +1293,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "tableOneSmd#@param group": {
+    "hash": "a2d8a95002af",
+    "en": "the two group labels, one per observation.",
+    "ja": "2 つの群のラベルです。観測値ごとに 1 つあります。"
+  },
+  "tableOneSmd#@param options": {
+    "hash": "009266443fb2",
+    "en": "set `factor: true` when the variable is categorical.",
+    "ja": "変数がカテゴリ変数の場合は `factor: true` を設定します。"
+  },
+  "tableOneSmd#@param x": {
+    "hash": "357973d1da4c",
+    "en": "the variable values for the two groups.",
+    "ja": "2 つの群に対する変数の値。"
   },
   "tableOneSmd#summary": {
     "hash": "d782f9bc2c64",

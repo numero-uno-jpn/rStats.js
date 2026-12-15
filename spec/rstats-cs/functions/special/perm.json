@@ -1,0 +1,205 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.perm",
+    "name": "perm",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of available items.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "k",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of items selected in order.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: number, k: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Number of ordered selections of k items from n: n! / (n - k)!, defined for real n >= 0 as\nGamma(n + 1) / Gamma(n - k + 1) (0 for an integer n < k). Negative arguments give NaN.\nNot an R function. It is jStat's `permutation`; R has only `choose()` (unordered selections).",
+    "details": [
+      "Computes n! / (n - k)! as Gamma(n + 1) / Gamma(n - k + 1), so n may be any real number >= 0.",
+      "For an integer n with n < k the result is 0.",
+      "Negative arguments give NaN rather than throwing an error.",
+      "This is not an R function; R's choose() counts unordered selections, while perm() counts ordered ones.",
+      "The result matches jStat's permutation function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of items",
+        "help": "Number of available items.",
+        "localized": {
+          "ja": {
+            "label": "項目数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Items selected in order",
+        "help": "Number of items selected in order.",
+        "localized": {
+          "ja": {
+            "label": "順序付きで選ぶ数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "perm",
+      "source": "src/special/extra.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\nperm(5, 2); // 20\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/issue149.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/specialextra.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/perm.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/specialextra.test.ts",
+        "fixture": "test/fixtures/perm.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

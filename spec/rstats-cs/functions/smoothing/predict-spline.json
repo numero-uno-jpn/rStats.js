@@ -1,0 +1,400 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.predict-spline",
+    "name": "predictSpline",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "s",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SplineObject",
+            "description": "Spline object to evaluate.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "x",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Predictor values at which to evaluate the spline.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ deriv?: number; }",
+            "default": {},
+            "description": "Optional derivative order (`deriv`), default 0 for the function itself.",
+            "options": [
+              {
+                "id": "deriv",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 3",
+                    "message": "options.deriv must be >= 0 and <= 3",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.deriv must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(s: SplineObject, x: readonly number[], options?: { deriv?: number; }): { x: number[]; y: number[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates a spline object (or a derivative, 0 to 3) at x. Natural splines extrapolate linearly; periodic ones wrap x\ninto a period; backSpline's result is NaN outside its knots. Equivalent to R's `predict()`. For spline objects.",
+    "details": [
+      "The result is an object with x and y arrays; y holds the spline (or its derivative of order deriv) evaluated at each element of x.",
+      "options.deriv defaults to 0, which evaluates the spline itself; it must be an integer from 0 to 3.",
+      "Missing values (NaN) in x are rejected; the spline's extrapolation behaviour (linear for natural splines, periodic wrapping, NaN outside knots for backSpline) applies to the remaining values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.deriv is not an integer or lies outside 0..3",
+        "message": "'deriv' must be between 0 and 3",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "interpSpline",
+              "args": [
+                [
+                  1,
+                  2,
+                  4,
+                  5,
+                  7,
+                  8,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  6,
+                  5,
+                  8,
+                  9
+                ]
+              ]
+            },
+            [
+              0,
+              1.5
+            ],
+            {
+              "deriv": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'deriv' must be between 0 and 3"
+      },
+      {
+        "when": "x contains a missing value (NaN)",
+        "message": "missing values in 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "interpSpline",
+              "args": [
+                [
+                  1,
+                  2,
+                  4,
+                  5,
+                  7,
+                  8,
+                  10
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  6,
+                  5,
+                  8,
+                  9
+                ]
+              ]
+            },
+            [
+              0,
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in 'x'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "s",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Spline object",
+        "help": "Spline object to evaluate.",
+        "localized": {
+          "ja": {
+            "label": "スプラインオブジェクト"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Evaluation points",
+        "help": "Predictor values at which to evaluate the spline.",
+        "localized": {
+          "ja": {
+            "label": "評価点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deriv",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Derivative order",
+        "localized": {
+          "ja": {
+            "label": "微分次数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "predictSpline",
+      "source": "src/models/splines.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\npredictSpline(interpSpline([1, 2, 4, 5, 7, 8, 10], [1, 3, 2, 6, 5, 8, 9]), [0, 1.5]).y; // [-1.8334, 2.3125]\n```"
+      ],
+      "throws": [
+        "RangeError for a derivative outside 0..3 or a missing x."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-splines.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133edge.test.ts",
+      "test/rest133splines.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-splines",
+        "rFunction": "predict.spline",
+        "cases": 38
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

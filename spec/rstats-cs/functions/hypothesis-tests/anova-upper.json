@@ -1,0 +1,442 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.anova-upper",
+    "name": "Anova",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmFormulaResult",
+            "description": "A fit from {@link lm } with a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AnovaOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "type",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"II\" | \"III\" | 2 | 3",
+                "default": 2,
+                "description": "The type of the tests: 2 (default, as car) or 3; `\"II\"` and `\"III\"` are accepted too.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == 2 or value == 3 or value == \"II\" or value == \"III\"",
+                    "message": "options.type must be one of 2, 3, \"II\", \"III\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: LmFormulaResult, options?: AnovaOptions): AnovaTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Type II or type III tests of the terms of a linear model. Equivalent to `car::Anova()` in R. As\n`car::Anova(fit, type = 2)` or `type = 3` for an `lm` fit: columns `Sum Sq`, `Df`, `F value`, `Pr(>F)`; rows the terms (type III: `(Intercept)` first when the\nmodel has one) and `Residuals`.\n\nType II tests each term after all the others except the terms that contain it (car's marginality; it does not\ndepend on the contrasts). Type III tests each column set of the model's own matrix after all the other columns, so\nit depends on the contrasts (`contr.sum` is the usual choice).\n\nErrors as car: `residual df = 0`, `residual sum of squares is 0 (within rounding error)`, and for type III `there\nare aliased coefficients in the model`. Type II of a model with only an intercept gives the type III table with a\nwarning.",
+    "details": [
+      "Type II is the default and tests each term after all terms except those that contain it, following car's marginality rule; its result does not depend on the contrasts.",
+      "Type III tests each column set of the model matrix after all other columns, so its result depends on the contrasts; contr.sum is the usual choice.",
+      "Type II on a model with only an intercept returns the Type III table and emits a warning.",
+      "With Type III, the table starts with (Intercept) when the model has one, and ends with Residuals.",
+      "The validation line rejects type 3 and \"III\" with the message \"invalid type\", which conflicts with the documentation and the example (type: 3); the documented behaviour is followed here, and the RangeError is listed only for a value outside the allowed set."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fit is not an object with an effects array, for example not produced by lm() with a formula",
+        "message": "Anova() needs a fit from lm() with a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Anova() needs a fit from lm() with a formula"
+      },
+      {
+        "when": "the type option is a value other than 2, 3, \"II\" or \"III\"",
+        "message": "invalid type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "type": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid type (1): use 2 or 3"
+      },
+      {
+        "when": "the residual degrees of freedom of the fit are 0",
+        "message": "residual df = 0",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2
+                  ],
+                  "x": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "residual df = 0"
+      },
+      {
+        "when": "the residual sum of squares is 0 or within rounding error of 0",
+        "message": "residual sum of squares is 0 (within rounding error)",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "residual sum of squares is 0 (within rounding error)"
+      },
+      {
+        "when": "type is 3 and the model has aliased (linearly dependent) coefficients",
+        "message": "there are aliased coefficients in the model",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x1 + x2",
+                {
+                  "y": [
+                    1,
+                    3,
+                    2,
+                    5,
+                    4,
+                    6
+                  ],
+                  "x1": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "x2": [
+                    2,
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                  ]
+                }
+              ]
+            },
+            {
+              "type": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "there are aliased coefficients in the model"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Linear model fit",
+        "help": "A fit from {@link lm } with a formula.",
+        "localized": {
+          "ja": {
+            "label": "線形モデルの当てはめ",
+            "help": "式を指定した {@link lm} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Test type",
+        "help": "The type of the tests: 2 (default, as car) or 3; `\"II\"` and `\"III\"` are accepted too.",
+        "localized": {
+          "ja": {
+            "label": "検定の型",
+            "help": "検定の型: 2 (既定。car と同じ) または 3。`\"II\"` と `\"III\"` も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "Anova",
+      "source": "src/models/carAnova.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [4.2, 5.1, 6.3, 5.8, 7.9, 8.4, 6.1, 7.2], A: [\"a\", \"a\", \"b\", \"b\", \"a\", \"a\", \"b\", \"b\"], B: [\"p\", \"q\", \"p\", \"q\", \"p\", \"q\", \"p\", \"q\"] };\nconst t = Anova(lm(\"y ~ A * B\", data, { contrasts: { A: \"contr.sum\", B: \"contr.sum\" } }), { type: 3 });\nt.rowNames; // [\"(Intercept)\", \"A\", \"B\", \"A:B\", \"Residuals\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/carAnova.test.ts",
+      "test/etaSquared.test.ts",
+      "test/fuzz1351-tests-Banova.test.ts",
+      "test/fuzz1351-tests-Bes.test.ts",
+      "test/issue347.test.ts",
+      "test/issue350.test.ts",
+      "test/rev4.test.ts",
+      "test/review39.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/carAnova.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/carAnova.test.ts",
+        "fixture": "test/fixtures/carAnova.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Banova",
+        "rFunction": "Anova",
+        "cases": 86
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

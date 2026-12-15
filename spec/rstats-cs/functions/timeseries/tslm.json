@@ -1,0 +1,381 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.tslm",
+    "name": "tslm",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric time-series observations; missing values are omitted from the regression fit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TslmOptions",
+            "default": {},
+            "description": "See {@link TslmOptions}.",
+            "options": [
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Seasonal period. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "trend",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Include a linear time trend. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "season",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], options?: TslmOptions): TslmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season\nthe baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:\ntrue` with a frequency of 1 or below is an error, as R's (\"Non-seasonal data cannot be modelled using a seasonal\nfactor\"). The frequency must be positive.\nEquivalent to `forecast::tslm()` in R.",
+    "details": [
+      "The model is a linear regression of y on a trend index 1..n and, when seasonal, on season indicator variables; the first season is the baseline.",
+      "The season option defaults to true when frequency is above 1 and to false otherwise; season true with frequency 1 or below is rejected.",
+      "Missing values in y are omitted from the regression fit.",
+      "frequency defaults to 1 and trend defaults to true."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "frequency is zero or negative",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'frequency' must be positive"
+      },
+      {
+        "when": "season is true while frequency is 1 or below",
+        "message": "Non-seasonal data cannot be modelled using a seasonal factor",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "season": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Non-seasonal data cannot be modelled using a seasonal factor"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observations",
+        "help": "Numeric time-series observations; missing values are omitted from the regression fit.",
+        "localized": {
+          "ja": {
+            "label": "観測値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Seasonal period",
+        "help": "Seasonal period. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "季節周期"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.trend",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Linear trend",
+        "help": "Include a linear time trend. Default true.",
+        "localized": {
+          "ja": {
+            "label": "線形トレンド"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.season",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Seasonal dummies",
+        "help": "Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.",
+        "localized": {
+          "ja": {
+            "label": "季節ダミー"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "tslm",
+      "source": "src/timeseries/forecastSimple.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/forecastSimple.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastSimple.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "tslm",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcstl",
+        "rFunction": "tslm",
+        "cases": 125
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

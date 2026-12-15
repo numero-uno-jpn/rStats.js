@@ -1,0 +1,251 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.bw-nrd0",
+    "name": "bwNrd0",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numeric sample used to estimate the normal-reference bandwidth.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Silverman's rule-of-thumb bandwidth for a Gaussian kernel: 0.9 times the smaller of the standard deviation and the\ninterquartile range divided by 1.34, times n^(-1/5). Equivalent to R's `bw.nrd0()`. When that spread is 0, the\nstandard deviation is used, then |x[0]|, then 1 (so that the bandwidth is positive, as R).",
+    "details": [
+      "The bandwidth is 0.9 * min(sd, IQR / 1.34) * n^(-1/5), where n is the number of values in x.",
+      "If that spread is 0, the standard deviation is used instead; if that is also 0, |x[0]| is used; if that is 0 too, the bandwidth is 1.",
+      "The fallback chain keeps the returned bandwidth positive, as in R's bw.nrd0().",
+      "The sample is passed through naNumbers before the calculation, so its values must be finite numbers."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x has fewer than 2 values",
+        "message": "2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "need at least 2 data points"
+      },
+      {
+        "when": "x contains a missing value",
+        "message": "missing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              null,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values and NaN's not allowed if 'na.rm' is FALSE"
+      },
+      {
+        "when": "x contains an infinite value",
+        "message": "infinite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "bwNrd0: infinite values are not allowed"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Sample data",
+        "help": "Numeric sample used to estimate the normal-reference bandwidth.",
+        "localized": {
+          "ja": {
+            "label": "標本データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bwNrd0",
+      "source": "src/descriptive/density.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nbwNrd0([1, 2, 3, 4, 10]); // 0.9735846228506357 (0.9 times IQR / 1.34, smaller than the sd, times 5^(-1/5))\n```"
+      ],
+      "throws": [
+        "RangeError for fewer than 2 values, a missing value or an infinite value."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-descriptive.test.ts",
+      "test/fuzz135-descdist.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/plotstats.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/plotstats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plotstats.test.ts",
+        "fixture": "test/fixtures/plotstats.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "bw.nrd0",
+        "cases": 29
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "bw.nrd0",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm-anova",
+    "name": "clmmAnova",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "OrdinalLikelihoodFit[]",
+            "description": "Two or more fits of {@link clmm} or clm.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fits must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(...fits: OrdinalLikelihoodFit[]): ClmAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to\nR's `ordinal::anova.clmm()`.",
+    "details": [
+      "The minimum of 2 applies to the number of fits passed, not to each fit; each fit must be a clmm or clm result.",
+      "The fits are sorted by their number of parameters before the likelihood-ratio tests are computed, so they can be passed in any order.",
+      "The fits are expected to be nested models; the test compares each model with the next one in the sorted order.",
+      "The returned table has the columns no.par, AIC, logLik, LR.stat, df and Pr(>Chisq)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fewer than two fits are passed",
+        "message": "clmmAnova needs two or more fits",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clmm",
+              "args": [
+                "y ~ 1 + (1 | s)",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi"
+                  ],
+                  "s": [
+                    "s1",
+                    "s2",
+                    "s1",
+                    "s2",
+                    "s1",
+                    "s2"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "clmmAnova needs two or more fits"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Fitted models",
+        "help": "Two or more fits of {@link clmm} or clm.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clmm} または clm の 2 つ以上の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmmAnova",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmmAnova(clmm(\"y ~ 1 + (1 | s)\", d, { levels }), clmm(\"y ~ x + (1 | s)\", d, { levels })).values[1]; // [4, 46.820, -19.410, 11.947, 1, 0.00054725]\n```"
+      ],
+      "returns": [
+        "The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/ordinal125.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ordinal125.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ordinal125.test.ts",
+        "fixture": "test/fixtures/ordinal125.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

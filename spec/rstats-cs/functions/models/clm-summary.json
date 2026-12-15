@@ -1,0 +1,171 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.clm-summary",
+    "name": "clmSummary",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmResult",
+            "description": "A fit returned by {@link clm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: ClmResult): ClmSummaryResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Summary of a cumulative link model: estimates, standard errors (observed information), Wald z statistics and\np-values (R's `coef(summary(fit))`). Equivalent to R's `ordinal::summary.clm()`.",
+    "details": [
+      "The result is a coefficient table with one row per estimated parameter (regression coefficients and threshold parameters), giving the estimate, standard error, Wald z statistic and two-sided p-value.",
+      "Standard errors are based on the observed information matrix.",
+      "The argument must be a ClmResult returned by clm; the source states no further input validation for this function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link clm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果",
+            "help": "{@link clm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmSummary",
+      "source": "src/models/clm.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: [\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmSummary(clm(\"y ~ x + g\", d, { levels })).values[2]; // [0.76687, 0.23532, 3.2589, 0.0011185]\n```"
+      ],
+      "returns": [
+        "The coefficient table."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models2.test.ts",
+      "test/degenerate134b-models.test.ts",
+      "test/fitState.test.ts",
+      "test/guide03.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

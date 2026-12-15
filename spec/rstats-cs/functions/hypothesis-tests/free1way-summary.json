@@ -1,0 +1,521 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.free1way-summary",
+    "name": "free1waySummary",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Free1wayResult",
+            "description": "Result returned by {@link free1way}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ test?: Free1wayTest; alternative?: \"greater\" | \"less\" | \"two.sided\"; }",
+            "default": {},
+            "description": "Selects the test statistic and alternative hypothesis for the summary.",
+            "options": [
+              {
+                "id": "test",
+                "type": "string",
+                "required": false,
+                "tsType": "Free1wayTest",
+                "acceptedValues": [
+                  "LRT",
+                  "Rao",
+                  "Permutation",
+                  "Wald"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "description"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "required": false,
+                "tsType": "\"greater\" | \"less\" | \"two.sided\"",
+                "default": "two.sided",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "conditional": "test != \"LRT\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: Free1wayResult, options?: { test?: Free1wayTest; alternative?: \"greater\" | \"less\" | \"two.sided\"; }): Free1waySummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to\nR's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics\nz (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the\nlikelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the\npermutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found\nfrom its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of\n{@link free1wayConfint}.",
+    "details": [
+      "For one coefficient the permutation statistic is z, and the Wald and Rao statistics are z for a one-sided alternative and chi-squared otherwise.",
+      "The Rao statistic for a one-sided alternative is the signed square root, with the sign of the score at mu.",
+      "The likelihood ratio statistic is chi-squared and is available for two-sided alternatives only, as in R.",
+      "With mu other than 0 the permutation statistic is that of the null model's residuals with the offset mu, which differs from R's (see experiments/rest133-free1way-mu.json); free1wayConfint's permutation interval differs in the same way.",
+      "A fit penalised by Jeffreys's prior accepts only the Wald test."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a one-sided alternative is requested for a fit with several coefficients",
+        "message": "one-sided alternatives are only available for one coefficient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "free1way",
+              "args": [
+                [
+                  1.1,
+                  2.3,
+                  2.9,
+                  3.4,
+                  4.8,
+                  5.2,
+                  6.7,
+                  7.1,
+                  2.2,
+                  3.8,
+                  5.9,
+                  6.4,
+                  8,
+                  8.8,
+                  9.5
+                ],
+                [
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "c",
+                  "c",
+                  "c",
+                  "c",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "test": "Wald",
+              "alternative": "greater"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "one-sided alternatives are only available for one coefficient"
+      },
+      {
+        "when": "a one-sided alternative is requested with the likelihood ratio test",
+        "message": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "free1way",
+              "args": [
+                [
+                  1.1,
+                  2.3,
+                  2.9,
+                  3.4,
+                  4.8,
+                  5.2,
+                  6.7,
+                  7.1,
+                  2.2,
+                  3.8,
+                  5.9,
+                  6.4,
+                  8,
+                  8.8,
+                  9.5
+                ],
+                [
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "test": "LRT",
+              "alternative": "less"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "cannot compute one-sided p-values in free1way (the likelihood ratio test is two-sided)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link free1way}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 2,
+        "label": "Test",
+        "localized": {
+          "ja": {
+            "label": "検定"
+          }
+        },
+        "choices": [
+          {
+            "value": "LRT",
+            "help": "Likelihood ratio chi-squared test, two-sided only",
+            "localized": {
+              "ja": {
+                "help": "尤度比のカイ二乗検定 (両側のみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Rao",
+            "help": "Rao score test; signed root for one coefficient",
+            "localized": {
+              "ja": {
+                "help": "Rao のスコア検定 (1 係数では符号付きの平方根)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Permutation",
+            "help": "Permutation test of delta = mu",
+            "localized": {
+              "ja": {
+                "help": "delta = mu の並べ替え検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Wald",
+            "help": "Wald test; z for one-sided alternatives",
+            "localized": {
+              "ja": {
+                "help": "Wald 検定 (片側では z)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 3,
+        "label": "Alternative hypothesis",
+        "localized": {
+          "ja": {
+            "label": "対立仮説"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Two-sided alternative (default)",
+            "localized": {
+              "ja": {
+                "help": "両側対立仮説 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "One-sided: delta less than mu; one coefficient only",
+            "localized": {
+              "ja": {
+                "help": "片側: delta が mu より小さい (係数 1 つのみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "One-sided: delta greater than mu; one coefficient only",
+            "localized": {
+              "ja": {
+                "help": "片側: delta が mu より大きい (係数 1 つのみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "free1waySummary",
+      "source": "src/htest/free1way.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst v = [1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5];\nfree1waySummary(free1way(v, [...\"aaaaaaaabbbbbbb\"]), { test: \"Permutation\" }).test!.statistic; // 1.5045\n```"
+      ],
+      "throws": [
+        "RangeError for a one-sided alternative with several coefficients or with the likelihood ratio test."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3t.test.ts",
+      "test/fuzz1351-tests-htestA2fw.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133free1way.test.ts",
+      "test/rest133free1way2.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2fw",
+        "rFunction": "free1way",
+        "cases": 344
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2fw",
+        "rFunction": "summary.free1way",
+        "cases": 146
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

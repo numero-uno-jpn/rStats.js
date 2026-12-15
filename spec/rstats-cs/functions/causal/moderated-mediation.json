@@ -1,0 +1,1382 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.moderated-mediation",
+    "name": "moderatedMediation",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "modelM",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MediationModel",
+            "description": "The mediator model (with W, and the treatment × W interaction if any).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "modelY",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MediationModel",
+            "description": "The outcome model (with W, and the mediator × W and treatment × W interactions if any).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "data",
+            "position": 3,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data both models were fitted on.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ModeratedMediationOptions",
+            "description": "See {@link ModeratedMediationOptions}.",
+            "options": [
+              {
+                "id": "moderator",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The moderator W (a numeric variable of both models).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "treatValue",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The treated value (default: the larger value of a binary treatment, else its mean + SD).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "controlValue",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The control value (default: the smaller value of a binary treatment, else its mean − SD).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "wLow",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "wHigh",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The moderator's high value (default: the larger value of a binary moderator, else its mean + SD).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"mediate\" | \"monteCarlo\"",
+                "default": "monteCarlo",
+                "description": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linear, else `\"mediate\"`, as\nReactiveStat.",
+                "acceptedValues": [
+                  "monteCarlo",
+                  "mediate"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nmc",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 20000,
+                "description": "Number of Monte Carlo draws (default 20000).",
+                "conditional": "method == \"monteCarlo\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.nmc must be >= 2",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sims",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1000,
+                "description": "Number of simulations of {@link mediate} (default 1000).",
+                "conditional": "method == \"mediate\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level (default 0.95).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "robustSE",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "HC3 covariances in {@link mediate} (default `false`).",
+                "conditional": "method == \"mediate\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "treat",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The treatment (a coefficient of both models).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mediator",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The mediator (the mediator model's response, a coefficient of the outcome model).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: ModeratedMediationOptions): ModeratedMediationResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed }. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
+    "details": [
+      "The index of moderated mediation is the difference of the average causal mediation effect (ACME) at wHigh and at wLow, and its interval is taken at confLevel.",
+      "The default method is \"monteCarlo\" when both models are linear and \"mediate\" otherwise; nmc and sims apply only to their own method, and robustSE applies only to the \"mediate\" method.",
+      "Default treatValue and controlValue are the larger and smaller values of a binary treatment, otherwise the mean plus and minus one SD; wLow and wHigh follow the same rule for the moderator.",
+      "The Monte Carlo draws use four or more dimensions, so eigenvector signs may differ from R, and intervals agree with R only statistically; with method \"mediate\" the draws equal R's under the same setSeed state."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "treat, mediator or moderator is not a string",
+        "message": "'treat', 'mediator' and 'moderator' are required",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W + M * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              "W": [
+                3.1,
+                2.2,
+                4,
+                2.8,
+                3.5,
+                2.9
+              ],
+              "M": [
+                1.1,
+                0.4,
+                0.9,
+                1.6,
+                0.2,
+                1.9
+              ],
+              "Y": [
+                2,
+                1.1,
+                1.5,
+                2.4,
+                0.8,
+                3.1
+              ]
+            },
+            {
+              "treat": 1,
+              "mediator": "M",
+              "moderator": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'treat', 'mediator' and 'moderator' are required"
+      },
+      {
+        "when": "confLevel is not strictly between 0 and 1",
+        "message": "confLevel must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W + M * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              "W": [
+                3.1,
+                2.2,
+                4,
+                2.8,
+                3.5,
+                2.9
+              ],
+              "M": [
+                1.1,
+                0.4,
+                0.9,
+                1.6,
+                0.2,
+                1.9
+              ],
+              "Y": [
+                2,
+                1.1,
+                1.5,
+                2.4,
+                0.8,
+                3.1
+              ]
+            },
+            {
+              "treat": "X",
+              "mediator": "M",
+              "moderator": "W",
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "confLevel must be in (0, 1)"
+      },
+      {
+        "when": "method is neither \"monteCarlo\" nor \"mediate\"",
+        "message": "method must be \"monteCarlo\" or \"mediate\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W + M * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              "W": [
+                3.1,
+                2.2,
+                4,
+                2.8,
+                3.5,
+                2.9
+              ],
+              "M": [
+                1.1,
+                0.4,
+                0.9,
+                1.6,
+                0.2,
+                1.9
+              ],
+              "Y": [
+                2,
+                1.1,
+                1.5,
+                2.4,
+                0.8,
+                3.1
+              ]
+            },
+            {
+              "treat": "X",
+              "mediator": "M",
+              "moderator": "W",
+              "method": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "method must be \"monteCarlo\" or \"mediate\""
+      },
+      {
+        "when": "nmc is less than 2 (or NaN)",
+        "message": "nmc must be at least 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W + M * W",
+                {
+                  "X": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "W": [
+                    3.1,
+                    2.2,
+                    4,
+                    2.8,
+                    3.5,
+                    2.9
+                  ],
+                  "M": [
+                    1.1,
+                    0.4,
+                    0.9,
+                    1.6,
+                    0.2,
+                    1.9
+                  ],
+                  "Y": [
+                    2,
+                    1.1,
+                    1.5,
+                    2.4,
+                    0.8,
+                    3.1
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1
+              ],
+              "W": [
+                3.1,
+                2.2,
+                4,
+                2.8,
+                3.5,
+                2.9
+              ],
+              "M": [
+                1.1,
+                0.4,
+                0.9,
+                1.6,
+                0.2,
+                1.9
+              ],
+              "Y": [
+                2,
+                1.1,
+                1.5,
+                2.4,
+                0.8,
+                3.1
+              ]
+            },
+            {
+              "treat": "X",
+              "mediator": "M",
+              "moderator": "W",
+              "method": "monteCarlo",
+              "nmc": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "nmc must be at least 2"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "modelM",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Mediator model",
+        "help": "The mediator model (with W, and the treatment × W interaction if any).",
+        "localized": {
+          "ja": {
+            "label": "媒介変数モデル",
+            "help": "媒介変数モデルです (W と、あれば処置 × W の交互作用を含みます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "modelY",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Outcome model",
+        "help": "The outcome model (with W, and the mediator × W and treatment × W interactions if any).",
+        "localized": {
+          "ja": {
+            "label": "結果モデル",
+            "help": "結果モデルです (W と、あれば媒介変数 × W と処置 × W の交互作用を含みます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 3,
+        "label": "Data",
+        "help": "The data both models were fitted on.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "両方のモデルの当てはめに使ったデータです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.moderator",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Moderator",
+        "help": "The moderator W (a numeric variable of both models).",
+        "localized": {
+          "ja": {
+            "label": "調整変数",
+            "help": "調整変数 W です (両方のモデルの数値変数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.treatValue",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Treated value",
+        "help": "The treated value (default: the larger value of a binary treatment, else its mean + SD).",
+        "localized": {
+          "ja": {
+            "label": "処置条件の値",
+            "help": "処置条件の値です (既定: 2 値の処置なら大きいほうの値、そうでなければ平均 + SD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlValue",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Control value",
+        "help": "The control value (default: the smaller value of a binary treatment, else its mean − SD).",
+        "localized": {
+          "ja": {
+            "label": "対照条件の値",
+            "help": "対照条件の値です (既定: 2 値の処置なら小さいほうの値、そうでなければ平均 − SD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.wLow",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Moderator low value",
+        "help": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
+        "localized": {
+          "ja": {
+            "label": "調整変数の低い値",
+            "help": "調整変数の低い値です (既定: 2 値の調整変数なら小さいほうの値、そうでなければ平均 − SD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.wHigh",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Moderator high value",
+        "help": "The moderator's high value (default: the larger value of a binary moderator, else its mean + SD).",
+        "localized": {
+          "ja": {
+            "label": "調整変数の高い値",
+            "help": "調整変数の高い値です (既定: 2 値の調整変数なら大きいほうの値、そうでなければ平均 + SD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 9,
+        "label": "Estimation method",
+        "help": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linear, else `\"mediate\"`, as\nReactiveStat.",
+        "localized": {
+          "ja": {
+            "label": "推定方法",
+            "help": "`\"monteCarlo\"` (両方のモデルのすべての係数を抽出) または `\"mediate\"` (同じ乱数ストリーム上で、調整変数の 2 つの値それぞれに {@link mediate} を実行)。既定: ReactiveStat と同じく、両方のモデルが線形なら `\"monteCarlo\"`、そうでなければ `\"mediate\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "monteCarlo",
+            "help": "Draws all coefficients of both models",
+            "localized": {
+              "ja": {
+                "help": "両方のモデルの係数をすべて抽出"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "mediate",
+            "help": "Runs mediate at both moderator values",
+            "localized": {
+              "ja": {
+                "help": "2 つの調整変数の値で mediate を実行"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nmc",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Monte Carlo draws",
+        "help": "Number of Monte Carlo draws (default 20000).",
+        "localized": {
+          "ja": {
+            "label": "モンテカルロ抽出回数",
+            "help": "モンテカルロ抽出の回数です (既定は 20000)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sims",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Simulations",
+        "help": "Number of simulations of {@link mediate} (default 1000).",
+        "localized": {
+          "ja": {
+            "label": "シミュレーション回数",
+            "help": "{@link mediate} のシミュレーション回数です (既定は 1000)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Confidence level",
+        "help": "Confidence level (default 0.95).",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です (既定は 0.95)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robustSE",
+        "widget": "checkbox",
+        "order": 13,
+        "label": "Robust standard errors",
+        "help": "HC3 covariances in {@link mediate} (default `false`).",
+        "localized": {
+          "ja": {
+            "label": "頑健標準誤差",
+            "help": "{@link mediate} で HC3 共分散を使います (既定は `false`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.treat",
+        "widget": "text-input",
+        "order": 14,
+        "label": "Treatment",
+        "help": "The treatment (a coefficient of both models).",
+        "localized": {
+          "ja": {
+            "label": "処置",
+            "help": "処置です (両方のモデルの係数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mediator",
+        "widget": "text-input",
+        "order": 15,
+        "label": "Mediator",
+        "help": "The mediator (the mediator model's response, a coefficient of the outcome model).",
+        "localized": {
+          "ja": {
+            "label": "媒介変数",
+            "help": "媒介変数です (媒介変数モデルの応答であり、結果モデルの係数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "moderatedMediation",
+      "source": "src/causal/mediationProcedures.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\nconst data = {\n  X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1],\n  M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8],\n  W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2],\n};\nconst m = lm(\"M ~ X * W\", data), y = lm(\"Y ~ X * W + M * W\", data);\nsetSeed(1234);\nconst r = moderatedMediation(m, y, data, { treat: \"X\", mediator: \"M\", moderator: \"W\" });\nr.index.estimate; r.index.ci;\n```"
+      ],
+      "returns": [
+        "See {@link ModeratedMediationResult}."
+      ],
+      "throws": [
+        "RangeError if a model lacks the coefficients, or for the errors of {@link mediate}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/edge116117Third.test.ts",
+      "test/mediationProcedures.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/mediation.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mediationProcedures.test.ts",
+        "fixture": "test/fixtures/mediation.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

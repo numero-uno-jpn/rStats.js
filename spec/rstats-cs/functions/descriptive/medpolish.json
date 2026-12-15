@@ -1,0 +1,479 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.medpolish",
+    "name": "medpolish",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "Numeric two-way table to decompose into row effects, column effects, and residuals.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MedpolishOptions",
+            "default": {},
+            "description": "See {@link MedpolishOptions}; controls missing-value handling and the iteration limit.",
+            "options": [
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.01,
+                "description": "The relative tolerance on the sum of absolute residuals. Default `0.01`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxiter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "The largest number of iterations. Default `10`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.maxiter must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxiter must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Ignore missing values in the medians (their residuals stay NaN). Default `false`: an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly (readonly number[])[], options?: MedpolishOptions): MedpolishResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tukey's median polish of a two-way table: x[i][j] = overall + row[i] + col[j] + residual. Equivalent to R's\n`medpolish()`.",
+    "details": [
+      "Every row of x must have the same length; the number of columns is taken from the first row.",
+      "Unless naRm is true, every entry of x must be finite; NaN and infinite values are rejected.",
+      "With naRm true, missing values are ignored when computing the medians, and their residuals remain NaN.",
+      "maxiter must be a non-negative integer; a value of 0 is accepted by validation.",
+      "The default eps is 0.01, the relative tolerance on the sum of absolute residuals."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the rows of x do not all have the same length",
+        "message": "the rows of 'x' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the rows of 'x' must have the same length"
+      },
+      {
+        "when": "maxiter is negative",
+        "message": "'maxiter' must be a non-negative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "maxiter": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'maxiter' must be a non-negative integer"
+      },
+      {
+        "when": "x contains a missing value and naRm is false",
+        "message": "missing or infinite values in 'x' (use naRm: true)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing or infinite values in 'x' (use naRm: true)"
+      },
+      {
+        "when": "x contains an infinite value and naRm is false",
+        "message": "missing or infinite values in 'x' (use naRm: true)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "Infinity"
+                }
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing or infinite values in 'x' (use naRm: true)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Two-way table",
+        "help": "Numeric two-way table to decompose into row effects, column effects, and residuals.",
+        "localized": {
+          "ja": {
+            "label": "2 元表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Tolerance",
+        "help": "The relative tolerance on the sum of absolute residuals. Default `0.01`.",
+        "localized": {
+          "ja": {
+            "label": "許容誤差",
+            "help": "残差の絶対値の和に対する相対許容誤差です。既定は `0.01` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxiter",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Maximum iterations",
+        "help": "The largest number of iterations. Default `10`.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。既定は `10` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Ignore missing values",
+        "help": "Ignore missing values in the medians (their residuals stay NaN). Default `false`: an error.",
+        "localized": {
+          "ja": {
+            "label": "欠測値を無視",
+            "help": "中央値の計算で欠測値を無視します (その残差は NaN のままです)。既定は `false` で、エラーになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "medpolish",
+      "source": "src/models/tukeyEda.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nconst deaths = [[14, 15, 14], [7, 4, 7], [8, 2, 10], [15, 9, 10], [0, 2, 0]];\nconst m = medpolish(deaths);\n[m.overall, ...m.row, ...m.col]; // [8, 6, -1, 0, 2, -8, 0, -1, 0]\n```"
+      ],
+      "throws": [
+        "RangeError for a ragged table, a missing value with naRm false, or a negative maxiter."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3a.test.ts",
+      "test/format1442.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133edge.test.ts",
+      "test/rest133tukey.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "medpolish",
+        "cases": 58
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "medpolish",
+        "cases": 12
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

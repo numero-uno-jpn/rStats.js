@@ -1,0 +1,949 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.rmst2",
+    "name": "rmst2",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Follow-up times.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "time must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "arm",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | number)[]",
+            "description": "Treatment indicator (0 or 1; booleans are also accepted).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "arm must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "arm must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "arm must be one of 0, 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Rmst2Options",
+            "default": {},
+            "description": "Restriction time, covariates, optional matrix column names and confidence level.",
+            "options": [
+              {
+                "id": "tau",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Restriction time. Defaults to the largest follow-up time allowed by both arms.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covariates",
+                "type": "numeric-vector-or-rows",
+                "required": false,
+                "tsType": "readonly (readonly number[])[] | readonly number[]",
+                "description": "Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covariateNames",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Optional names of matrix columns; a vector is named \"covariates\", an unnamed matrix has empty names.",
+                "conditional": "covariates != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly number[], arm: readonly (boolean | number)[], options?: Rmst2Options): Rmst2Result",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Restricted mean survival time (RMST), restricted mean time lost (RMTL), and their between-arm contrasts.\nImplements the unadjusted Kaplan-Meier estimators and Tian, Zhao & Wei's adjusted estimating equations.\nEquivalent to `survRM2::rmst2()` in R.",
+    "details": [
+      "Without covariates, the per-arm RMST and RMTL come from unadjusted Kaplan-Meier estimators, and the between-arm contrasts are computed from them.",
+      "When tau is omitted, it defaults to the largest follow-up time allowed by both arms; an explicit tau must lie between the first retained observation and that upper bound.",
+      "Status values other than the accepted codes are dropped with a warning, and rows with missing time, status, arm, or covariates are omitted before analysis.",
+      "Covariate adjustment uses Tian, Zhao and Wei's estimating equations; adjusted contrasts and coefficient tables are added to the result only when covariates are supplied.",
+      "The arm indicator must contain only 0 and 1 at times up to tau, so observations in other arm levels beyond tau are tolerated only if they do not reach tau."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "time, status and arm have different lengths",
+        "message": "'time', 'status' and 'arm' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time', 'status' and 'arm' must have the same length"
+      },
+      {
+        "when": "tau is zero or negative",
+        "message": "'tau' must be greater than zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            {
+              "tau": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tau' must be greater than zero"
+      },
+      {
+        "when": "tau exceeds the default upper bound",
+        "message": "'tau' must be at most",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            {
+              "tau": 100
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tau' must be at most 8: the minimum of the largest times allowed by both arms"
+      },
+      {
+        "when": "tau is below the first observed time",
+        "message": "'tau' must not be below the first observed time",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            {
+              "tau": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tau' must not be below the first observed time"
+      },
+      {
+        "when": "a follow-up time is negative",
+        "message": "negative follow-up times are not supported",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              -1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "negative follow-up times are not supported"
+      },
+      {
+        "when": "the arm indicator contains only one level",
+        "message": "both arms 0 and 1 are required",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "both arms 0 and 1 are required"
+      },
+      {
+        "when": "covariates have a different number of rows than observations",
+        "message": "'covariates' must have one row per observation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            {
+              "covariates": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'covariates' must have one row per observation"
+      },
+      {
+        "when": "confLevel is not strictly between 0 and 1",
+        "message": "'confLevel' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1.5,
+              2.5,
+              3.5,
+              4.5,
+              7,
+              8
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'confLevel' must be between 0 and 1"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up time",
+        "help": "Follow-up times.",
+        "localized": {
+          "ja": {
+            "label": "追跡時間",
+            "help": "追跡時間です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event indicator",
+        "help": "Event indicator (1 event, 0 censored; 1/2 coding is also accepted). Invalid values are omitted with a warning.",
+        "localized": {
+          "ja": {
+            "label": "イベント指標",
+            "help": "イベント指標です (イベントは 1、打ち切りは 0。1/2 の符号化も受け付けます)。無効な値は警告を伴って除外します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "arm",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Treatment arm",
+        "help": "Treatment indicator (0 or 1; booleans are also accepted).",
+        "localized": {
+          "ja": {
+            "label": "治療群指標",
+            "help": "治療群の指標です (0 または 1。真偽値も受け付けます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tau",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Restriction time",
+        "help": "Restriction time. Defaults to the largest follow-up time allowed by both arms.",
+        "localized": {
+          "ja": {
+            "label": "制限時間",
+            "help": "制限時間です。既定では、両群で許される追跡時間の最大値になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covariates",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Covariates",
+        "help": "Numeric covariates, one row per observation. A vector is treated as one column; rows with missing values are omitted.",
+        "localized": {
+          "ja": {
+            "label": "共変量",
+            "help": "観測値ごとに 1 行を持つ数値共変量です。ベクトルは 1 列として扱います。欠測値を含む行は除外します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covariateNames",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Covariate names",
+        "help": "Optional names of matrix columns; a vector is named \"covariates\", an unnamed matrix has empty names.",
+        "localized": {
+          "ja": {
+            "label": "共変量名",
+            "help": "行列の列名を指定できます。ベクトルの場合の名前は \"covariates\"、名前のない行列の場合は空の名前になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Confidence level",
+        "help": "Confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rmst2",
+      "source": "src/models/rmst2.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst r = rmst2([1,2,3,4,5,6,1.5,2.5,3.5,4.5,7,8],\n  [1,0,1,1,0,1,1,1,0,1,1,0], [1,1,1,1,1,1,0,0,0,0,0,0]);\nr.tau; // 8\nr.arm1?.rmst.estimate; // 4.125\nr.arm0?.rmst.estimate; // 5\nr.difference.estimate; // -0.875\n```"
+      ],
+      "returns": [
+        "Per-arm RMST/RMTL estimates and between-arm contrasts; adjusted contrasts and coefficient tables are added\nwhen covariates are supplied.\n\nRows with missing time, status, arm, or covariates are omitted. Negative follow-up times, non-positive tau, tau below\nthe first retained observation, and tau above its default upper bound are errors."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/fuzz1351-tests-Crmst.test.ts",
+      "test/survival-numerical-audit.test.ts",
+      "test/survival2.fixture.test.ts",
+      "test/survival2.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/rmst2.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survival2.fixture.test.ts",
+        "fixture": "test/fixtures/rmst2.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Crmst",
+        "rFunction": "rmst2",
+        "cases": 132
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

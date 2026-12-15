@@ -1,0 +1,325 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.quantile",
+    "name": "quantile",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "sample quantile",
+      "Hyndman-Fan quantile"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "single-probability",
+        "description": "Return one sample quantile for a scalar probability.",
+        "resultType": "number",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "probs",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Probability in [0, 1].",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "quantile-options",
+            "required": false,
+            "default": {},
+            "description": "Quantile definition and missing-value handling.",
+            "options": [
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "default": 7,
+                "description": "Hyndman-Fan quantile definition (integer 1 through 9).",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 9",
+                    "message": "Quantile type must be an integer from 1 through 9."
+                  }
+                ],
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN observations before computing.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "QuantileOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, probs: number, options?: QuantileOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "probability-vector",
+        "description": "Return sample quantiles for a vector of probabilities; defaults to the five-number probability grid.",
+        "resultType": "numeric-vector",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "probs",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "default": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ],
+            "description": "Probabilities in [0, 1].",
+            "tsType": "readonly number[] | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "quantile-options",
+            "required": false,
+            "default": {},
+            "description": "Quantile definition and missing-value handling.",
+            "options": [
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "default": 7,
+                "description": "Hyndman-Fan quantile definition (integer 1 through 9).",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 9",
+                    "message": "Quantile type must be an integer from 1 through 9."
+                  }
+                ],
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN observations before computing.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "QuantileOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, probs?: readonly number[], options?: QuantileOptions): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes sample quantiles using one of the nine Hyndman-Fan definitions.",
+    "details": [
+      "The default quantile definition is type 7. The supported definitions are the nine sample-quantile algorithms numbered by Hyndman and Fan.",
+      "For type 7, the one-based interpolation position is 1 + (n − 1)p.",
+      "For the other types, the interpolation position follows the corresponding Hyndman-Fan (m, gamma) definition, with endpoint extension to the smallest and largest observations.",
+      "Probabilities slightly outside [0, 1] by no more than 100 machine epsilons are clamped to the nearest endpoint; values farther outside the interval raise RangeError.",
+      "A scalar probability returns a scalar. A probability vector returns a vector of the same length and order.",
+      "The default probability vector is [0, 0.25, 0.5, 0.75, 1].",
+      "NaN observations raise RangeError unless naRm is true, in which case they are removed. An empty retained sample yields NaN for each requested probability.",
+      "NaN probabilities produce NaN at the corresponding output position."
+    ],
+    "statisticalNotes": [
+      "Quantile definitions 1 through 9 can produce different estimates in finite samples; the selected type is part of the statistical contract and should be reported."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is not an integer in 1..9",
+        "message": "A RangeError states that type must be an integer in 1..9.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "a probability is outside [0, 1] by more than 100 machine epsilons",
+        "message": "A RangeError states that probs is outside [0,1].",
+        "kind": "RangeError"
+      },
+      {
+        "when": "x contains NaN and naRm is false",
+        "message": "A RangeError states that missing values and NaN values are not allowed when naRm is false.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than type or naRm",
+        "message": "An unknown-option TypeError is raised for quantile.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "probs",
+        "widget": "numeric-vector-input",
+        "label": "Quantile probabilities",
+        "help": "Values from 0 to 1; defaults to minimum, quartiles, median, and maximum.",
+        "order": 2
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "label": "Quantile definition",
+        "help": "Hyndman-Fan definition, 1 through 9; default 7.",
+        "group": "advanced",
+        "order": 3,
+        "advanced": true,
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "group": "advanced",
+        "order": 4,
+        "advanced": true
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "quantile",
+      "source": "src/descriptive/quantile.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/quantile.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "quantile",
+        "cases": 54
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "quantile",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nquantile([1, 2, 3, 4, 5, 6], 0.25);              // 2.25 (type 7)\nquantile([1, 2, 3, 4, 5, 6], 0.25, { type: 9 }); // 1.9375 (jStat's quantiles)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

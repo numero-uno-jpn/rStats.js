@@ -1,0 +1,1076 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.survival-roc",
+    "name": "survivalROC",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "observed times",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "1 event, 0 censored",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "status must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "status must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "status must be one of 0, 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "marker",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the marker",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SurvivalROCOptions",
+            "description": "`predictTime` (required), `cutValues`, `method`, `span`, `lambda` and `window`",
+            "options": [
+              {
+                "id": "predictTime",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The time of the prediction (required).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cutValues",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Thresholds of the marker, sorted (R prepends −Inf; from two thresholds on, the last one's point is (0, 0), as R).\nDefault: the sorted distinct marker values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"KM\" | \"NNE\"",
+                "default": "NNE",
+                "description": "The estimator: `\"KM\"` (Kaplan-Meier) or `\"NNE\"` (Akritas' nearest-neighbour estimator of the conditional survival,\nR's default). Default: `\"NNE\"` when `span` or `lambda` is given, otherwise `\"KM\"` (R stops when neither is given).",
+                "acceptedValues": [
+                  "KM",
+                  "NNE"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "span",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The NNE's span: the fraction of the subjects in each neighbourhood on each side (see {@link survivalROC}); a finite\nnumber at least 0 (from 1 on, the reach above is the largest marker). Used instead of `lambda` when both are given,\nas R.",
+                "conditional": "method == \"NNE\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.span must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lambda",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The NNE's smoothing parameter on the marker's scale: the neighbours of a subject with marker x are the subjects\nwith exp(−((y − x) / lambda)²) > 0 in double precision, i.e. |y − x| < about 27.3 lambda, as R. A positive finite\nnumber.",
+                "conditional": "method == \"NNE\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "window",
+                "type": "string",
+                "required": false,
+                "tsType": "\"asymmetric\" | \"symmetric\"",
+                "default": "symmetric",
+                "description": "The NNE's window with `span`: `\"symmetric\"` (default) or `\"asymmetric\"` (the subject and those above it); ignored\nwith `lambda`, as R.",
+                "acceptedValues": [
+                  "symmetric",
+                  "asymmetric"
+                ],
+                "conditional": "method == \"NNE\" and span != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly number[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Time-dependent ROC curve at a prediction time by Heagerty, Lumley and Pepe's estimators. With the Kaplan-Meier\nestimator (`method: \"KM\"`), S(c, t) = KM_{marker > c}(t) P(marker > c), S(t) the Kaplan-Meier survival; with the\nnearest-neighbour estimator (`\"NNE\"`, Akritas 1994), S(c, t) = (1/n) Σ_{marker_i > c} S_i(t) and S(t) = S(−∞, t),\nS_i(t) the Kaplan-Meier survival of subject i's neighbours. Then TP(c) = (P(marker > c) − S(c, t)) / (1 − S(t)),\nFP(c) = S(c, t) / S(t) (with KM neither is forced to be monotone or below 1, as R), and the AUC by the trapezoid over\nthe thresholds in order.\n\nThe neighbourhoods are survivalROC's (read from its output on designed inputs; experiments/feat135-diag3-log.md). With\n`span`, let r be the rank of x = marker_i among the sorted markers (ties: the lowest rank) and U the sorted marker at\nrank min(r + h, n): with `window: \"asymmetric\"`, h = ⌊n span⌋ and the neighbours are the subjects with x ≤ y ≤ U;\nwith `\"symmetric\"`, h = ⌊n span + 1/2⌋ and the neighbours are those with x − y ≤ U − x and y ≤ U (symmetric about x\non the marker's scale, the reach below given by the reach above, so near the top the window narrows on both sides\nwhile near the bottom it is cut). With `lambda`, the neighbours are the subjects with exp(−((y − x) / lambda)²) > 0.\nThe result's `survival` is the Kaplan-Meier survival at the prediction time in both cases, as R.\n\nDifferences from R: where no neighbourhood has an event by the prediction time (S(t) = 1), TP is NaN (R stops with\n\"missing value where TRUE/FALSE needed\"; with KM both give NaN). A negative span, a lambda that is not positive and\na window other than the two are errors (R returns curves from a negative span, stops on lambda 0 and on other\nwindows).\n\nEquivalent to `survivalROC::survivalROC()` in R.",
+    "details": [
+      "The default method is \"NNE\" when span or lambda is given and \"KM\" otherwise; giving method \"NNE\" without span or lambda is an error.",
+      "When both span and lambda are given, span is used and lambda is ignored; window is ignored when lambda is used.",
+      "With the KM estimator, the TP and FP values are not forced to be monotone or below 1, as in R.",
+      "Where no neighbourhood has an event by the prediction time so that S(t) = 1, TP is NaN for that threshold.",
+      "With two or more cut values, the point of the last threshold is (0, 0), as in R; the default cut values are the sorted distinct marker values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "predictTime is omitted from options",
+        "message": "'predictTime' must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "method": "KM"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'predictTime' must be a finite number"
+      },
+      {
+        "when": "method is \"NNE\" and neither span nor lambda is given",
+        "message": "method \"NNE\" requires 'span' or 'lambda'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "method": "NNE"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "method \"NNE\" requires 'span' or 'lambda'"
+      },
+      {
+        "when": "span is negative",
+        "message": "'span' must be a finite number at least 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "span": -0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'span' must be a finite number at least 0"
+      },
+      {
+        "when": "lambda is zero and span is not given",
+        "message": "'lambda' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "lambda": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'lambda' must be a positive finite number"
+      },
+      {
+        "when": "window is neither \"symmetric\" nor \"asymmetric\"",
+        "message": "'window' must be \"symmetric\" or \"asymmetric\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "span": 0.25,
+              "window": "both"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'window' must be \"symmetric\" or \"asymmetric\""
+      },
+      {
+        "when": "a status value is neither 0 nor 1",
+        "message": "'status' must be 0 or 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              2
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "method": "KM"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'status' must be 0 or 1"
+      },
+      {
+        "when": "method is neither \"KM\" nor \"NNE\"",
+        "message": "'method' must be \"KM\" or \"NNE\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              5,
+              3,
+              8,
+              1,
+              9,
+              4,
+              7,
+              6,
+              10
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0.9,
+              0.4,
+              0.7,
+              0.2,
+              1.1,
+              0.1,
+              0.8,
+              0.3,
+              0.5,
+              0.6
+            ],
+            {
+              "predictTime": 5,
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'method' must be \"KM\" or \"NNE\""
+      },
+      {
+        "when": "no subjects remain after removing NA",
+        "message": "no subjects (without NA)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [],
+            [],
+            {
+              "predictTime": 5,
+              "method": "KM"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no subjects (without NA)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observed times",
+        "help": "observed times",
+        "localized": {
+          "ja": {
+            "label": "観測時間",
+            "help": "観測時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event status",
+        "help": "1 event, 0 censored",
+        "localized": {
+          "ja": {
+            "label": "事象の指標",
+            "help": "1 は事象、0 は打ち切り"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "marker",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Marker",
+        "help": "the marker",
+        "localized": {
+          "ja": {
+            "label": "マーカー",
+            "help": "マーカー"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.predictTime",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Prediction time",
+        "help": "The time of the prediction (required).",
+        "localized": {
+          "ja": {
+            "label": "予測時点",
+            "help": "予測の時点です (必須)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cutValues",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Threshold values",
+        "help": "Thresholds of the marker, sorted (R prepends −Inf; from two thresholds on, the last one's point is (0, 0), as R).\nDefault: the sorted distinct marker values.",
+        "localized": {
+          "ja": {
+            "label": "閾値",
+            "help": "マーカーの閾値です。昇順に並べます (R は −Inf を先頭に加えます。閾値が 2 つ以上のとき、最後の閾値の点は R と同じく (0, 0) になります)。\n既定値: マーカーの異なる値を昇順に並べたものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 6,
+        "label": "Estimator",
+        "help": "The estimator: `\"KM\"` (Kaplan-Meier) or `\"NNE\"` (Akritas' nearest-neighbour estimator of the conditional survival,\nR's default). Default: `\"NNE\"` when `span` or `lambda` is given, otherwise `\"KM\"` (R stops when neither is given).",
+        "localized": {
+          "ja": {
+            "label": "推定量",
+            "help": "推定量です。`\"KM\"` (Kaplan-Meier) または `\"NNE\"` (条件付き生存の Akritas の最近傍推定量、R の既定) です。既定値: `span` か `lambda` を与えたときは `\"NNE\"`、そうでなければ `\"KM\"` です (R はどちらも与えないと停止します)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "KM",
+            "help": "Kaplan-Meier estimator of the joint survival",
+            "localized": {
+              "ja": {
+                "help": "Kaplan-Meier 推定量による同時生存の推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "NNE",
+            "help": "Akritas nearest-neighbour estimator of conditional survival",
+            "localized": {
+              "ja": {
+                "help": "条件付き生存の Akritas 最近傍推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.span",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Neighbourhood span",
+        "help": "The NNE's span: the fraction of the subjects in each neighbourhood on each side (see {@link survivalROC}); a finite\nnumber at least 0 (from 1 on, the reach above is the largest marker). Used instead of `lambda` when both are given,\nas R.",
+        "localized": {
+          "ja": {
+            "label": "近傍の割合",
+            "help": "NNE の span で、各近傍に片側で含める対象者の割合です ({@link survivalROC} を参照)。0 以上の有限な数です (1 以上では、上側の届く先は最大のマーカーです)。両方を与えたときは、R と同じく `lambda` の代わりにこちらを使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Smoothing parameter",
+        "help": "The NNE's smoothing parameter on the marker's scale: the neighbours of a subject with marker x are the subjects\nwith exp(−((y − x) / lambda)²) > 0 in double precision, i.e. |y − x| < about 27.3 lambda, as R. A positive finite\nnumber.",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ",
+            "help": "NNE の平滑化パラメータで、マーカーの尺度で与えます。マーカー x の対象者の近傍は、倍精度で exp(−((y − x) / lambda)²) > 0 となる対象者、すなわち |y − x| < 約 27.3 lambda の対象者です (R と同じ)。正の有限な数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.window",
+        "widget": "select",
+        "order": 9,
+        "label": "Window shape",
+        "help": "The NNE's window with `span`: `\"symmetric\"` (default) or `\"asymmetric\"` (the subject and those above it); ignored\nwith `lambda`, as R.",
+        "localized": {
+          "ja": {
+            "label": "窓の形",
+            "help": "`span` を使うときの NNE の窓です。`\"symmetric\"` (既定) または `\"asymmetric\"` (その対象者とそれより上の対象者) です。R と同じく、`lambda` では無視します。"
+          }
+        },
+        "choices": [
+          {
+            "value": "symmetric",
+            "help": "Window symmetric about the marker, reach below set by reach above",
+            "localized": {
+              "ja": {
+                "help": "マーカーについて対称な窓 (下側の届く範囲は上側で決まる)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "asymmetric",
+            "help": "Window covers the subject and those with higher markers",
+            "localized": {
+              "ja": {
+                "help": "その対象者とそれより大きいマーカーの対象者を含む窓"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survivalROC",
+      "source": "src/htest/timeROC.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst time = [2, 5, 3, 8, 1, 9, 4, 7, 6, 10];\nconst status = [1, 1, 0, 1, 1, 0, 1, 1, 0, 1];\nconst marker = [0.9, 0.4, 0.7, 0.2, 1.1, 0.1, 0.8, 0.3, 0.5, 0.6];\nsurvivalROC(time, status, marker, { predictTime: 5, span: 0.25 }).auc; // the NNE\nsurvivalROC(time, status, marker, { predictTime: 5, method: \"KM\" }).auc;\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-surv.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survivalRocNne.test.ts",
+      "test/survivalRocNneEdge.test.ts",
+      "test/tdroc119Edge.test.ts",
+      "test/timeROC.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/survivalRocNne.json",
+      "test/fixtures/timeroc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/timeROC.test.ts",
+        "fixture": "test/fixtures/timeroc.json"
+      },
+      {
+        "test": "test/survivalRocNne.test.ts",
+        "fixture": "test/fixtures/survivalRocNne.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "survivalROC",
+        "cases": 88
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

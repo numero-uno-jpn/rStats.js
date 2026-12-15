@@ -1,0 +1,278 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.rbind",
+    "name": "rbind",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "args",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "Operand[]",
+            "description": "Numeric vectors, matrices, or data frames to combine as rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(...args: Operand[]): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "frames",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "DataFrame[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "resultType": "data-frame",
+        "tsSignature": "(...frames: DataFrame[]): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).",
+    "details": [
+      "The overload is chosen by the argument types: numeric vectors and matrices give number[][] (sig-01), and data frames give a DataFrame (sig-02).",
+      "Each vector is added as one row, and each matrix contributes its rows in order.",
+      "For data frames, rows are stacked and columns are matched by name, so the column order of the result is that of the first frame.",
+      "Every data frame after the first must have the same number of columns as the first frame, and each column name of the first frame must be present in it."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a data frame after the first does not have the same column names as the first frame",
+        "message": "names do not match previous names",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "a": [
+                1,
+                2
+              ],
+              "b": [
+                3,
+                4
+              ]
+            },
+            {
+              "a": [
+                5
+              ],
+              "c": [
+                6
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "names do not match previous names"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "args",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Vectors or matrices",
+        "help": "Numeric vectors, matrices, or data frames to combine as rows.",
+        "localized": {
+          "ja": {
+            "label": "ベクトルまたは行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "frames",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Data frames",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rbind",
+      "source": "src/linalg/ops.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nrbind([1, 2], [3, 4]);           // [[1, 2], [3, 4]]\nrbind([[1, 2], [3, 4]], [5, 6]); // [[1, 2], [3, 4], [5, 6]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/argumentErrorTypes.test.ts",
+      "test/check1351Fixes-p2.test.ts",
+      "test/dataFrames.test.ts",
+      "test/formatData.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue55.test.ts",
+      "test/matrix-ops.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/rbind.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/matrix-ops.test.ts",
+        "fixture": "test/fixtures/rbind.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "rbind",
+        "cases": 34
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

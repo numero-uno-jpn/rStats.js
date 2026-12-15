@@ -1,0 +1,469 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.bizdays",
+    "name": "bizdays",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "BizdaysOptions",
+            "description": "See {@link BizdaysOptions}.",
+            "options": [
+              {
+                "id": "startYear",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "First calendar year; required.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "startPeriod",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "First month (monthly data) or quarter (quarterly data). Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "Number of months or quarters to return; required.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "12 | 4",
+                "default": 12,
+                "description": "Calendar frequency: 12 (monthly, default) or 4 (quarterly).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == 12 or value == 4",
+                    "message": "options.frequency must be one of 12, 4",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "finCenter",
+                "type": "string",
+                "required": false,
+                "tsType": "\"London\" | \"NERC\" | \"New York\" | \"Toronto\" | \"Zurich\"",
+                "default": "New York",
+                "description": "Financial centre whose public holidays are excluded. Default \"New York\".",
+                "acceptedValues": [
+                  "New York",
+                  "London",
+                  "NERC",
+                  "Toronto",
+                  "Zurich"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options: BizdaysOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre\n(\"New York\" (NYSE, default), \"London\", \"NERC\", \"Toronto\", \"Zurich\"; the rules of log 30-32).\nEquivalent to `forecast::bizdays()` in R.",
+    "details": [
+      "Each returned value is the number of weekdays in a month (frequency 12, the default) or quarter (frequency 4) minus the holidays of the chosen financial centre.",
+      "The series starts at startYear and startPeriod and runs for n periods.",
+      "finCenter defaults to \"New York\"; startPeriod defaults to 1 and frequency defaults to 12.",
+      "The holiday rules are those described in the source material (log 30-32) and are not restated here."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "An option name is not one of the known options for bizdays",
+        "message": "unknown option 'foo' for bizdays",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "startYear": 2024,
+              "n": 3,
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for bizdays (known: startYear, startPeriod, n, frequency, finCenter)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "options.startYear",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Start year",
+        "help": "First calendar year; required.",
+        "localized": {
+          "ja": {
+            "label": "開始年"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startPeriod",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Start period",
+        "help": "First month (monthly data) or quarter (quarterly data). Default 1.",
+        "localized": {
+          "ja": {
+            "label": "開始期間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of periods",
+        "help": "Number of months or quarters to return; required.",
+        "localized": {
+          "ja": {
+            "label": "期間数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "select",
+        "order": 4,
+        "label": "Frequency",
+        "help": "Calendar frequency: 12 (monthly, default) or 4 (quarterly).",
+        "localized": {
+          "ja": {
+            "label": "頻度"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.finCenter",
+        "widget": "select",
+        "order": 5,
+        "label": "Financial centre",
+        "help": "Financial centre whose public holidays are excluded. Default \"New York\".",
+        "localized": {
+          "ja": {
+            "label": "金融センター"
+          }
+        },
+        "choices": [
+          {
+            "value": "New York",
+            "help": "Excludes New York Stock Exchange holidays (default)",
+            "localized": {
+              "ja": {
+                "help": "ニューヨーク (NYSE) の祝日を除外します (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "London",
+            "help": "Excludes London public holidays",
+            "localized": {
+              "ja": {
+                "help": "ロンドンの公休日を除外します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "NERC",
+            "help": "Excludes NERC holiday rules",
+            "localized": {
+              "ja": {
+                "help": "NERC の祝日規則で除外します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Toronto",
+            "help": "Excludes Toronto public holidays",
+            "localized": {
+              "ja": {
+                "help": "トロントの公休日を除外します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Zurich",
+            "help": "Excludes Zurich public holidays",
+            "localized": {
+              "ja": {
+                "help": "チューリッヒの公休日を除外します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bizdays",
+      "source": "src/timeseries/forecastUtils.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/cs145Lib.test.ts",
+      "test/forecastSimple.test.ts",
+      "test/fuzz1351-timeseries-fcutil.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastSimple.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcutil",
+        "rFunction": "bizdays",
+        "cases": 96
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

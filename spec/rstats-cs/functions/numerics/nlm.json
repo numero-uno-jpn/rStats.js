@@ -1,0 +1,741 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.nlm",
+    "name": "nlm",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "f",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(x: number[]) => FnValue",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "p",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "NlmOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "hessian",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also the hessian at the minimum (forward second differences). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "typsize",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The typical size of each parameter. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "fscale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ndigit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 12,
+                "description": "The number of significant digits of f. Default `12`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "gradtol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "The tolerance of the scaled gradient. Default `1e-6`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.gradtol must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stepmax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "steptol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "The smallest relative step. Default `1e-6`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "iterlim",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 100,
+                "description": "The largest number of iterations. Default `100`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.iterlim must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(f: (x: number[]) => FnValue, p: readonly number[], options?: NlmOptions): NlmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or\nan object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the\nsame tolerance); the iteration counts are rStats.js's own.",
+    "details": [
+      "f may return a number, or an object holding the value and its analytic gradient; the gradient is used in place of finite differences.",
+      "The estimate agrees with R's nlm() to about gradtol; the iteration count is specific to rStats.js and need not match R.",
+      "When hessian is true, the Hessian at the minimum is computed with forward second differences.",
+      "fscale defaults to 1, or to |f| at the starting point when that is smaller.",
+      "Options default to typsize 1, ndigit 12, gradtol 1e-6, steptol 1e-6, iterlim 100, and stepmax max(1000 sqrt(sum((p / typsize)^2)), 1000)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the parameter vector p is empty",
+        "message": "invalid parameter length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$fn": "(x) => (x[0] - 1) ** 2"
+            },
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid parameter length"
+      },
+      {
+        "when": "a starting value in p is NaN",
+        "message": "missing value in parameter",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$fn": "(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2"
+            },
+            [
+              {
+                "$num": "NaN"
+              },
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing value in parameter"
+      },
+      {
+        "when": "the function value at the starting point is not finite",
+        "message": "function value is not finite at the starting point",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$fn": "(x) => Infinity"
+            },
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "iterlim is less than 1",
+        "message": "invalid iteration limit in nlm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$fn": "(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2"
+            },
+            [
+              10,
+              10
+            ],
+            {
+              "iterlim": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid iteration limit in nlm"
+      },
+      {
+        "when": "gradtol is negative",
+        "message": "invalid gradient tolerance in nlm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$fn": "(x) => (x[0] - 1) ** 2 + (x[1] - 2) ** 2"
+            },
+            [
+              10,
+              10
+            ],
+            {
+              "gradtol": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid gradient tolerance in nlm"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "f",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Objective function",
+        "localized": {
+          "ja": {
+            "label": "目的関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "p",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Starting values",
+        "localized": {
+          "ja": {
+            "label": "初期値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hessian",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Hessian at minimum",
+        "help": "Also the hessian at the minimum (forward second differences). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "最小点のヘッセ行列",
+            "help": "最小点におけるヘッセ行列も返します (前進 2 階差分)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.typsize",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Typical parameter size",
+        "help": "The typical size of each parameter. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "パラメータの典型的な大きさ",
+            "help": "各パラメータの典型的な大きさです。既定は `1` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fscale",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Typical function size",
+        "help": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
+        "localized": {
+          "ja": {
+            "label": "関数の典型的な大きさ",
+            "help": "最小点における f の典型的な大きさです。既定は 1、または開始点の |f| がそれより小さければその値です (R: 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ndigit",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Significant digits of f",
+        "help": "The number of significant digits of f. Default `12`.",
+        "localized": {
+          "ja": {
+            "label": "f の有効桁数",
+            "help": "f の有効数字の桁数です。既定は `12` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gradtol",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Gradient tolerance",
+        "help": "The tolerance of the scaled gradient. Default `1e-6`.",
+        "localized": {
+          "ja": {
+            "label": "勾配の許容誤差",
+            "help": "尺度化した勾配の許容誤差です。既定は `1e-6` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stepmax",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Maximum step",
+        "help": "The largest scaled step. Default max(1000 sqrt(sum((p / typsize)^2)), 1000).",
+        "localized": {
+          "ja": {
+            "label": "最大ステップ",
+            "help": "尺度化したステップの最大値です。既定は max(1000 sqrt(sum((p / typsize)^2)), 1000) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.steptol",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Minimum relative step",
+        "help": "The smallest relative step. Default `1e-6`.",
+        "localized": {
+          "ja": {
+            "label": "最小相対ステップ",
+            "help": "相対ステップの最小値です。既定は `1e-6` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.iterlim",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Iteration limit",
+        "help": "The largest number of iterations. Default `100`.",
+        "localized": {
+          "ja": {
+            "label": "反復上限",
+            "help": "反復の最大回数です。既定は `100` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "nlm",
+      "source": "src/optim/nlm.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\nnlm((x) => (x[0]! - 1) ** 2 + (x[1]! - 2) ** 2, [10, 10]).estimate; // [1, 2]\n```"
+      ],
+      "throws": [
+        "RangeError for an empty or missing parameter, a non-finite value at the start, or invalid limits."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-numerics-nlm.test.ts",
+      "test/guide09.test.ts",
+      "test/optim131edge.test.ts",
+      "test/optim131nlm.test.ts",
+      "test/options134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/guide09.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide09.test.ts",
+        "fixture": "test/fixtures/guide09.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "nlm",
+        "cases": 8
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-nlm",
+        "rFunction": "nlm",
+        "cases": 462
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

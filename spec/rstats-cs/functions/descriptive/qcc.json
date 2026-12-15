@@ -1,0 +1,1179 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.qcc",
+    "name": "qcc",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QccData",
+            "description": "one value per group, or one row per group",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "QccOptions",
+            "default": {},
+            "description": "the chart `type` and the options of qcc",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "QccType",
+                "description": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
+                "acceptedValues": [
+                  "g",
+                  "p",
+                  "xbar",
+                  "R",
+                  "S",
+                  "xbar.one",
+                  "np",
+                  "c",
+                  "u"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sizes",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are used in their place in the\ncenter, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "center",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The center (target) of the statistic; estimated from the data when not given.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stdDev",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "QccStdDevMethod | number",
+                "default": "UWAVE-R",
+                "description": "The process standard deviation, or the method that estimates it. Defaults: `\"UWAVE-R\"` for xbar (`\"RMSDF\"` when a\ngroup is larger than 25, as qcc) and R, `\"UWAVE-SD\"` for S, `\"MR\"` for xbar.one.",
+                "conditional": "type == \"xbar\" or type == \"R\" or type == \"S\" or type == \"xbar.one\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "limits",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Control limits `[LCL, UCL]` to use instead of computing them.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newdata",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "QccData",
+                "description": "Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newsizes",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "labels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels of the groups (and of the groups of `newdata`, `newlabels`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newlabels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels of the groups of `newdata`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nsigmas",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confidenceLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A probability in (0, 1): probability limits at this level instead of `nsigmas`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confidenceLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "runLength",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 7,
+                "description": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.runLength must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.runLength must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`).",
+                "conditional": "type == \"xbar.one\" and stdDev == \"MR\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.k must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.k must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(data: QccData, options?: QccOptions): QccResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A Shewhart control chart without the plot: the charted statistics, the center, the process standard deviation, the\ncontrol limits and the points out of control. The charts:\n\n- xbar, R, S: data one row per group; sigma by UWAVE-R (default), MVLUE-R, UWAVE-SD, MVLUE-SD or RMSDF, the\n  centers weighted by the group sizes; R limits `center +- k d3(n) sigma`, S limits `center +- k sigma\n  sqrt(1 - c4(n)^2)`; probability limits from the range distribution (qtukey) and from chi-square.\n- xbar.one: individual values, sigma from moving ranges (MR) or the standard deviation (SD).\n- p, np, c, u, g: counts; limits from the binomial, Poisson and geometric models.\n\nAs qcc: a group of size 1 is an error when sigma is estimated; groups larger than 25 switch the default of the xbar\nchart to RMSDF and give NA limits for the R chart (no d2 / d3 there); unequal sizes are an error for the c chart.\nUnlike qcc, NA statistics are left out of the violation indices.\n\nEquivalent to `qcc::qcc()` in R.",
+    "details": [
+      "Without options.type the chart is an xbar chart and a warning \"chart 'type' not specified, assuming \"xbar\"\" is issued.",
+      "The default stdDev is UWAVE-R for xbar and R, UWAVE-SD for S, and MR for xbar.one; for xbar with groups larger than 25 the default becomes RMSDF, and R-chart limits are NA because d2 and d3 are not defined there.",
+      "Unlike qcc, statistics that are NA are left out of the out-of-control indices.",
+      "When confidenceLevel is given, or limits is given, nsigmas is ignored; limits given explicitly replace the computed limits.",
+      "For matrix input, the statistics are computed from the rows' values, and sizes given explicitly replace the row counts in the center, standard deviation and limits."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the chart type is not one of the listed types",
+        "message": "unknown chart type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "type": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown chart type \"foo\""
+      },
+      {
+        "when": "an xbar, R or S chart is given data that is not a matrix (one row per group)",
+        "message": "needs one row per group",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "type": "xbar"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "a \"xbar\" chart needs one row per group"
+      },
+      {
+        "when": "sizes are not given for a p chart",
+        "message": "sample 'sizes' must be given for a p chart",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "type": "p"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "sample 'sizes' must be given for a p chart"
+      },
+      {
+        "when": "a c chart is given group sizes that are not all equal",
+        "message": "all sizes must be be equal for a c chart",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "type": "c",
+              "sizes": [
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all sizes must be be equal for a c chart"
+      },
+      {
+        "when": "newdata does not have the same form (matrix or vector) as data",
+        "message": "newdata must have the form of data",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "type": "xbar.one",
+              "newdata": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newdata must have the form of data"
+      },
+      {
+        "when": "newdata is given for a p chart without newsizes",
+        "message": "'newsizes' must be given for newdata",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "type": "p",
+              "sizes": [
+                10,
+                10
+              ],
+              "newdata": [
+                0.3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'newsizes' must be given for newdata"
+      },
+      {
+        "when": "confidenceLevel is not in the open interval (0, 1)",
+        "message": "confidenceLevel must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "type": "xbar.one",
+              "confidenceLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "confidenceLevel must be in (0, 1)"
+      },
+      {
+        "when": "nsigmas is not positive and neither confidenceLevel nor limits is given",
+        "message": "nsigmas must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "type": "xbar.one",
+              "nsigmas": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "nsigmas must be positive"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data",
+        "help": "one value per group, or one row per group",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "群ごとに 1 つの値、または群ごとに 1 行"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Chart type",
+        "help": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
+        "localized": {
+          "ja": {
+            "label": "管理図の種類",
+            "help": "管理図の種類です。指定しないと xbar 管理図になり、qcc の警告 \"chart 'type' not specified, assuming \"xbar\"\" が出ます。"
+          }
+        },
+        "choices": [
+          {
+            "value": "g",
+            "help": "Count between events, geometric model limits.",
+            "localized": {
+              "ja": {
+                "help": "事象の間の計数。幾何分布モデルによる管理限界。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "p",
+            "help": "Proportion defective per group, binomial limits.",
+            "localized": {
+              "ja": {
+                "help": "群ごとの不良率。二項分布による管理限界。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "xbar",
+            "help": "Group means, limits from sigma and group sizes.",
+            "localized": {
+              "ja": {
+                "help": "群の平均。管理限界は標準偏差と群の大きさから求めます。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "R",
+            "help": "Range of each group, monitoring within-group variation.",
+            "localized": {
+              "ja": {
+                "help": "各群の範囲。群内のばらつきを監視します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "S",
+            "help": "Standard deviation of each group.",
+            "localized": {
+              "ja": {
+                "help": "各群の標準偏差。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "xbar.one",
+            "help": "Individual values, limits from moving ranges or SD.",
+            "localized": {
+              "ja": {
+                "help": "個別値。管理限界は移動範囲または標準偏差から求めます。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "np",
+            "help": "Number defective per group, binomial limits.",
+            "localized": {
+              "ja": {
+                "help": "群ごとの不良数。二項分布による管理限界。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "c",
+            "help": "Defect count per unit, equal sizes, Poisson limits.",
+            "localized": {
+              "ja": {
+                "help": "単位ごとの欠点数。群の大きさは等しく、ポアソン分布による管理限界。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "u",
+            "help": "Defects per unit with unequal sizes, Poisson limits.",
+            "localized": {
+              "ja": {
+                "help": "群の大きさが異なる単位ごとの欠点数。ポアソン分布による管理限界。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sizes",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Group sizes",
+        "help": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are used in their place in the\ncenter, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.",
+        "localized": {
+          "ja": {
+            "label": "群の大きさ",
+            "help": "群の大きさです: すべての群で 1 つの数、または群ごとに 1 つです。`\"p\"`、`\"np\"`、`\"u\"` では必須です。行列では、行の欠測でない値の数が既定の大きさになります。そこで大きさを与えた場合は、qcc と同じく、中心、標準偏差、管理限界ではそれが代わりに使われます (統計量は行の値のものです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.center",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Center line",
+        "help": "The center (target) of the statistic; estimated from the data when not given.",
+        "localized": {
+          "ja": {
+            "label": "中心線",
+            "help": "統計量の中心線 (目標値) です。与えられないときはデータから推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stdDev",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Standard deviation method",
+        "help": "The process standard deviation, or the method that estimates it. Defaults: `\"UWAVE-R\"` for xbar (`\"RMSDF\"` when a\ngroup is larger than 25, as qcc) and R, `\"UWAVE-SD\"` for S, `\"MR\"` for xbar.one.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差の方法",
+            "help": "工程の標準偏差、またはそれを推定する方法です。既定は、xbar と R では `\"UWAVE-R\"` (xbar で群が 25 より大きいときは qcc と同じく `\"RMSDF\"`)、S では `\"UWAVE-SD\"`、xbar.one では `\"MR\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.limits",
+        "widget": "tuple-input",
+        "order": 6,
+        "label": "Fixed control limits",
+        "help": "Control limits `[LCL, UCL]` to use instead of computing them.",
+        "localized": {
+          "ja": {
+            "label": "固定の管理限界",
+            "help": "計算する代わりに用いる管理限界 `[LCL, UCL]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "union-input",
+        "order": 7,
+        "label": "New data",
+        "help": "Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`).",
+        "localized": {
+          "ja": {
+            "label": "追加データ",
+            "help": "`data` の中心線、標準偏差、管理限界で描く追加の群です (qcc の `newdata`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newsizes",
+        "widget": "union-input",
+        "order": 8,
+        "label": "New group sizes",
+        "help": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows).",
+        "localized": {
+          "ja": {
+            "label": "追加群の大きさ",
+            "help": "`newdata` の群の大きさです (既定は、`sizes` が 1 つの数のときそれと同じ。行列では行の欠測でない値の数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.labels",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Group labels",
+        "help": "Labels of the groups (and of the groups of `newdata`, `newlabels`).",
+        "localized": {
+          "ja": {
+            "label": "群のラベル",
+            "help": "群のラベルです (`newdata` の群のラベルは `newlabels`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newlabels",
+        "widget": "array-input",
+        "order": 10,
+        "label": "New group labels",
+        "help": "Labels of the groups of `newdata`.",
+        "localized": {
+          "ja": {
+            "label": "追加群のラベル",
+            "help": "`newdata` の群のラベルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsigmas",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Sigma multiplier",
+        "help": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven.",
+        "localized": {
+          "ja": {
+            "label": "シグマの倍数",
+            "help": "管理限界の標準偏差の数です: 正の数 (既定は 3)。`confidenceLevel` または `limits` が与えられたときは無視されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confidenceLevel",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Confidence level",
+        "help": "A probability in (0, 1): probability limits at this level instead of `nsigmas`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "(0, 1) の確率です: `nsigmas` の代わりに、この水準の確率限界を用います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.runLength",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Run length",
+        "help": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption).",
+        "localized": {
+          "ja": {
+            "label": "連の長さ",
+            "help": "中心線の片側の連が管理外れを知らせる長さです: 正の整数 (既定は 7、qcc の `run.length` オプション)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Moving range points",
+        "help": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`).",
+        "localized": {
+          "ja": {
+            "label": "移動範囲の点数",
+            "help": "`\"MR\"` を用いる xbar.one の移動範囲の点の数です: 2 以上の整数 (既定は 2、qcc の `k`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qcc",
+      "source": "src/descriptive/qcc.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3a.test.ts",
+      "test/check1351Fixes-p3n.test.ts",
+      "test/compare134.test.ts",
+      "test/degenerate134-descriptive.test.ts",
+      "test/fuzz1351-descriptive-qcc.test.ts",
+      "test/guide06.test.ts",
+      "test/qcc.test.ts",
+      "test/qccbt118Edge.test.ts",
+      "test/quality128.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qcc.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "oc.curves",
+        "cases": 343
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "process.capability",
+        "cases": 303
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "qcc",
+        "cases": 6578
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "qcc",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

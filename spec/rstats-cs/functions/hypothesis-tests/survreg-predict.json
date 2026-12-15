@@ -1,0 +1,862 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.survreg-predict",
+    "name": "survregPredict",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SurvregResult",
+            "description": "A fit returned by {@link survreg}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvregPredictOptions",
+            "default": {},
+            "description": "Prediction type, quantile probabilities and optional new covariates.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"linear\" | \"link\" | \"lp\" | \"quantile\" | \"response\" | \"uquantile\"",
+                "default": "lp",
+                "description": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`:\nquantiles of the time; `\"uquantile\"`: quantiles on the model's scale. R's default is `\"response\"`; rStats.js keeps\n`\"lp\"` so that existing code does not change (see the differences from R).",
+                "acceptedValues": [
+                  "link",
+                  "response",
+                  "quantile",
+                  "lp",
+                  "linear",
+                  "uquantile"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "p",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": [
+                  0.1,
+                  0.9
+                ],
+                "description": "The probabilities of the quantile types. Default `[0.1, 0.9]`.",
+                "conditional": "type == \"quantile\" or type == \"uquantile\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newX",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "New covariates, one row per case, without the intercept column. Default: the fit's own rows.",
+                "conditional": "newdata == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newStrata",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (boolean | number | string)[]",
+                "description": "The stratum of each new case; needed for a fit with several strata when `newX` is given.",
+                "conditional": "newdata == null and newX != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newOffset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The offset of each new case (used when the fit had an offset).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "seFit",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also return the standard errors of the predictions. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "For a fit from a formula: new data with the formula's variables (instead of newX and newStrata).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: SurvregResult, options?: SurvregPredictOptions): SurvregPredictionResult | number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions from a parametric survival regression fit. Equivalent to R's `predict.survreg()`.",
+    "details": [
+      "The default type is \"lp\" in rStats.js, whereas R's default is \"response\"; the \"link\" and \"linear\" names are aliases of \"lp\".",
+      "For a matrix result with several quantiles, the function returns a matrix with one column per probability in options.p.",
+      "newX holds covariates without an intercept column, one row per case; when the fit has several strata and newX is given, newStrata must be supplied.",
+      "newdata can only be used with a fit that was made from a formula; newdata replaces newX and newStrata.",
+      "seFit = true returns the standard errors together with the predictions in a SurvregPredictionResult."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is not one of the listed prediction types",
+        "message": "invalid prediction type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survreg",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ],
+                {
+                  "dist": "weibull"
+                }
+              ]
+            },
+            {
+              "type": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid prediction type"
+      },
+      {
+        "when": "newX rows do not have the number of columns of the fitted coefficients",
+        "message": "newX has the wrong number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survreg",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ],
+                {
+                  "dist": "weibull"
+                }
+              ]
+            },
+            {
+              "newX": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newX has the wrong number of columns"
+      },
+      {
+        "when": "newStrata has a different length from newX",
+        "message": "variable lengths differ (found for 'newStrata')",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survreg",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ],
+                {
+                  "dist": "weibull"
+                }
+              ]
+            },
+            {
+              "newX": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              "newStrata": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ (found for 'newStrata')"
+      },
+      {
+        "when": "newdata is given but the fit was not made from a formula",
+        "message": "newdata needs a fit from survreg with a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survreg",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ],
+                {
+                  "dist": "weibull"
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "x": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newdata needs a fit from survreg with a formula"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Survival regression fit",
+        "help": "A fit returned by {@link survreg}.",
+        "localized": {
+          "ja": {
+            "label": "生存時間回帰の当てはめ結果",
+            "help": "{@link survreg} が返した当てはめ結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Prediction type",
+        "help": "`\"lp\"` (default, also `\"linear\"` and `\"link\"`): the linear predictor; `\"response\"`: the predicted time; `\"quantile\"`:\nquantiles of the time; `\"uquantile\"`: quantiles on the model's scale. R's default is `\"response\"`; rStats.js keeps\n`\"lp\"` so that existing code does not change (see the differences from R).",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"lp\"` (既定。`\"linear\"` と `\"link\"` も同じ): 線形予測子、`\"response\"`: 予測された時間、`\"quantile\"`: 時間の分位点、`\"uquantile\"`: モデルの尺度での分位点です。R の既定は `\"response\"` ですが、rStats.js は既存のコードが変わらないように `\"lp\"` を保ちます (R との違いを参照)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Linear predictor, same as lp",
+            "localized": {
+              "ja": {
+                "help": "線形予測子 (lp と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Predicted survival time",
+            "localized": {
+              "ja": {
+                "help": "予測された生存時間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "quantile",
+            "help": "Quantiles of the predicted time",
+            "localized": {
+              "ja": {
+                "help": "予測時間の分位点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "lp",
+            "help": "Linear predictor (default)",
+            "localized": {
+              "ja": {
+                "help": "線形予測子 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "linear",
+            "help": "Linear predictor, same as lp",
+            "localized": {
+              "ja": {
+                "help": "線形予測子 (lp と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "uquantile",
+            "help": "Quantiles on the model scale",
+            "localized": {
+              "ja": {
+                "help": "モデル尺度での分位点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.p",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Quantile probabilities",
+        "help": "The probabilities of the quantile types. Default `[0.1, 0.9]`.",
+        "localized": {
+          "ja": {
+            "label": "分位点の確率",
+            "help": "分位点の種類で使う確率です。既定は `[0.1, 0.9]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newX",
+        "widget": "array-input",
+        "order": 4,
+        "label": "New covariates",
+        "help": "New covariates, one row per case, without the intercept column. Default: the fit's own rows.",
+        "localized": {
+          "ja": {
+            "label": "新しい共変量",
+            "help": "新しい共変量です。観測値ごとに 1 行で、切片の列は含めません。既定: 当てはめに使った行です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newStrata",
+        "widget": "array-input",
+        "order": 5,
+        "label": "New strata",
+        "help": "The stratum of each new case; needed for a fit with several strata when `newX` is given.",
+        "localized": {
+          "ja": {
+            "label": "新しい層",
+            "help": "新しい各観測値の層です。複数の層がある当てはめで `newX` を指定するときに必要です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newOffset",
+        "widget": "array-input",
+        "order": 6,
+        "label": "New offset",
+        "help": "The offset of each new case (used when the fit had an offset).",
+        "localized": {
+          "ja": {
+            "label": "新しいオフセット",
+            "help": "新しい各観測値のオフセットです (当てはめにオフセットがあったときに使います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seFit",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Return standard errors",
+        "help": "Also return the standard errors of the predictions. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "標準誤差を返す",
+            "help": "予測の標準誤差も返します。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 8,
+        "label": "New data",
+        "help": "For a fit from a formula: new data with the formula's variables (instead of newX and newStrata).",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "式で当てはめた fit のとき: 式の変数を持つ新しいデータです (newX と newStrata の代わり)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survregPredict",
+      "source": "src/models/survreg.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = survreg([1, 2, 3, 4, 5], [1, 1, 0, 1, 0], [[0], [1], [0], [1], [0]]);\nsurvregPredict(fit, { type: \"response\" });\n```"
+      ],
+      "returns": [
+        "Predictions; a matrix is returned for multiple quantiles."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-survival.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/fuzz135-survival.test.ts",
+      "test/survreg.predict-residual.fixture.test.ts",
+      "test/survreg.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/survregPredict.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survreg.predict-residual.fixture.test.ts",
+        "fixture": "test/fixtures/survregPredict.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

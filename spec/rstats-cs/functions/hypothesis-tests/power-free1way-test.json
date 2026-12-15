@@ -1,0 +1,898 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.power-free1way-test",
+    "name": "powerFree1wayTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number-or-null",
+            "required": true,
+            "tsType": "null | number",
+            "description": "Sample size to evaluate, or `null` when sample size is the quantity to solve for.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PowerFree1wayOptions",
+            "default": {},
+            "description": "See {@link PowerFree1wayOptions}; supplies the effect, design, and target power or significance level.",
+            "options": [
+              {
+                "id": "mu",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The shifts under the null hypothesis. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.sigLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "power",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The power to reach: give it without `n` (or without `delta`) to solve for that.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "required": false,
+                "tsType": "\"greater\" | \"less\" | \"two.sided\"",
+                "default": "two.sided",
+                "description": "\"two.sided\" (default), \"less\" or \"greater\" (one shift only).",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "prob",
+                "type": "numeric-vector-or-rows",
+                "required": false,
+                "tsType": "readonly (readonly number[])[] | readonly number[]",
+                "description": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allocRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "blocks",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "strataRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "delta",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "Free1wayLink",
+                "default": "logit",
+                "description": "The link. Default `\"logit\"`.",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "loglog"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: null | number, options?: PowerFree1wayOptions): { n: number; delta: number[]; mu: number[]; sigLevel: number; power: number; alternative: string; link: Free1wayLink; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power.\nEquivalent to R's `power.free1way.test()`. The power comes from the expected (Fisher) information at the true shifts,\ncomputed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates\nthat information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as\nnsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral\nchi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n reaching the power.",
+    "details": [
+      "The power is computed exactly from the expected (Fisher) information at the true shifts, so it does not vary with a seed as R's simulated value does; R's value at nsim = 100 may differ by about 1 %.",
+      "n is the size of the control group; each group after the first has size n times its allocRatio entry, and each block after the first has size n times its strataRatio entry relative to the first block.",
+      "With default prob, the control distribution of each block is n equally likely classes, as R's rep(1 / n, n).",
+      "Solving for n returns the smallest integer whose power reaches the target; solving for the power or the shift uses the same design.",
+      "The one-sided alternatives are meaningful only for a single shift; with two or more groups the statistic is the noncentral chi-squared Wald test."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "n is a number that is not a positive safe integer",
+        "message": "powerFree1wayTest: 'n' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "powerFree1wayTest: 'n' must be a positive integer"
+      },
+      {
+        "when": "n is NaN",
+        "message": "argument 'n' is NaN (R's NA)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "argument 'n' is NaN (R's NA)"
+      },
+      {
+        "when": "sigLevel is not strictly between 0 and 1",
+        "message": "'sig.level' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15,
+            {
+              "sigLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'sig.level' must be in (0, 1)"
+      },
+      {
+        "when": "n, delta and power are all given",
+        "message": "exactly one of 'n', 'delta' and 'power' must be missing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15,
+            {
+              "delta": 0.5,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "exactly one of 'n', 'delta' and 'power' must be missing"
+      },
+      {
+        "when": "n is null and power is missing (or delta is missing)",
+        "message": "give n, or power and delta",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "delta": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "give n, or power and delta"
+      },
+      {
+        "when": "power is not strictly between sigLevel and 1",
+        "message": "'power' must be in (sig.level, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "power": 1.2,
+              "delta": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'power' must be in (sig.level, 1)"
+      },
+      {
+        "when": "the target power cannot be reached (for example, a zero shift)",
+        "message": "the power cannot be reached",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "power": 0.8,
+              "delta": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Control group size",
+        "help": "Sample size to evaluate, or `null` when sample size is the quantity to solve for.",
+        "localized": {
+          "ja": {
+            "label": "対照群の大きさ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Null shifts",
+        "help": "The shifts under the null hypothesis. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "帰無仮説のずれ",
+            "help": "帰無仮説のずれです。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigLevel",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Significance level",
+        "help": "The significance level. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準です。既定は `0.05` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Target power",
+        "help": "The power to reach: give it without `n` (or without `delta`) to solve for that.",
+        "localized": {
+          "ja": {
+            "label": "目標検出力",
+            "help": "達成したい検出力です。`n` を (または `delta` を) 与えずに指定すると、それを解きます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 5,
+        "label": "Alternative hypothesis",
+        "help": "\"two.sided\" (default), \"less\" or \"greater\" (one shift only).",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "\"two.sided\" (既定)、\"less\"、\"greater\" (ずれが 1 つのときだけ) のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Two-sided test (default)",
+            "localized": {
+              "ja": {
+                "help": "両側検定 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "One-sided test for smaller shifts (one shift only)",
+            "localized": {
+              "ja": {
+                "help": "小さいずれに対する片側検定 (ずれが 1 つのとき)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "One-sided test for larger shifts (one shift only)",
+            "localized": {
+              "ja": {
+                "help": "大きいずれに対する片側検定 (ずれが 1 つのとき)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Class probabilities",
+        "help": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+        "localized": {
+          "ja": {
+            "label": "区分の確率",
+            "help": "各ブロックの対照群の分布で、順序のある区分の確率です (1 つの配列、またはブロックごとに 1 つ)。既定は連続の対照群で (0, 1) の一様分布 (rfree1way)、または等確率の n 個の区分 (powerFree1wayTest、R の rep(1 / n, n))。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allocRatio",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Group size ratio",
+        "help": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "群の大きさの比",
+            "help": "最初の群を除く各群の、対照群に対する大きさです: 1 つの値、または最初の群の後の群ごとに 1 つ (R と同じ)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.blocks",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Number of blocks",
+        "help": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+        "localized": {
+          "ja": {
+            "label": "ブロック数",
+            "help": "ブロックの数です。既定は `prob` の配列の数、または 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.strataRatio",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Block size ratio",
+        "help": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "ブロックの大きさの比",
+            "help": "最初のブロックの後の各ブロックの、最初のブロックに対する大きさです: 1 つの値 (最初のブロックの後のブロックに循環して使います)、または最初のブロックの後のブロックごとに 1 つ (R と同じ)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.delta",
+        "widget": "union-input",
+        "order": 10,
+        "label": "True shift",
+        "help": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+        "localized": {
+          "ja": {
+            "label": "真のずれ",
+            "help": "最初より後の群の真のずれです (群ごとに 1 つ)。既定は `0` (2 群)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "select",
+        "order": 11,
+        "label": "Link function",
+        "help": "The link. Default `\"logit\"`.",
+        "localized": {
+          "ja": {
+            "label": "リンク関数",
+            "help": "リンクです。既定は `\"logit\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "logit",
+            "help": "Logistic link (default)",
+            "localized": {
+              "ja": {
+                "help": "ロジスティックリンク (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Normal quantile link",
+            "localized": {
+              "ja": {
+                "help": "正規分位点リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log link",
+            "localized": {
+              "ja": {
+                "help": "補対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglog",
+            "help": "Log-log link",
+            "localized": {
+              "ja": {
+                "help": "対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "powerFree1wayTest",
+      "source": "src/htest/free1way.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\npowerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power; // 0.4884 (R, nsim = 100: 0.4881)\npowerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n; // the control group's size for 80 %\n```"
+      ],
+      "throws": [
+        "RangeError for a design that is not valid (also a `mu` of another length than 1 or the number of shifts), n\nand power both missing, or n, delta and power all given (as R)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3v.test.ts",
+      "test/fuzz1351-tests-Bpf.test.ts",
+      "test/guide11.test.ts",
+      "test/posnan1446.test.ts",
+      "test/rest133powerfree1way.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bpf",
+        "rFunction": "power.free1way.test",
+        "cases": 200
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

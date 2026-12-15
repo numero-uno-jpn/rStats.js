@@ -1,0 +1,120 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.locale-ja",
+    "name": "localeJa",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [],
+        "tsSignature": "(): FormatLocale",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The Japanese words of {@link format } and {@link print}: pass `{ locale: localeJa() }`.\nNot an R function.",
+    "details": [
+      "localeJa() takes no arguments and returns a FormatLocale holding the Japanese words used by format and print.",
+      "It is used by passing the result as the locale option, as in { locale: localeJa() }.",
+      "It is a helper for presentation only, not an R function, so it has no statistical counterpart.",
+      "The validation lines in src/format/ja.ts state no conditions, so the function throws nothing of its own."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "localeJa",
+      "source": "src/format/ja.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nformat(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: localeJa() });\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/formatAll.test.ts",
+      "test/formatData.test.ts",
+      "test/formatDictionaries.test.ts",
+      "test/formatLocales.test.ts",
+      "test/guide12.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "The Japanese dictionaries of format; checked in test/format.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

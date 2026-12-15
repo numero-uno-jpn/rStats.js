@@ -1,0 +1,343 @@
+{
+ "name": "lmer",
+ "spec": "functions/mixed/lmer.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 8305,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 4067,
+  "completion_tokens": 6177,
+  "total_tokens": 10244,
+  "cost": 0.00094306,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00094306,
+   "upstream_inference_prompt_cost": 0.00032536,
+   "upstream_inference_completions_cost": 0.0006177
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4795,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00094306,
+ "ms": 22423,
+ "written": {
+  "labels": 6,
+  "applies": 4,
+  "constraints": 1,
+  "choices": 3,
+  "details": 3,
+  "errors": 7
+ },
+ "rejected": [],
+ "testValues": {
+  "options.REML": false,
+  "options.contrasts": {
+   "x": "contr.sum"
+  },
+  "options.levels": {
+   "g": [
+    "b",
+    "a"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.REML",
+    "label": {
+     "en": "REML estimation",
+     "ja": "REML 推定"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": false
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "contr.treatment",
+      "contr.sum",
+      "contr.helmert",
+      "contr.poly"
+     ]
+    },
+    "testValue": {
+     "x": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "g": [
+      "b",
+      "a"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "fail",
+      "en": "Throw on missing values",
+      "ja": "欠測値でエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop and pad outputs with NaN",
+      "ja": "除いて出力を NaN で埋める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "options.REML accepts booleans and numbers: 0 is false and any other number is true; the result's REML field is boolean.",
+   "options.contrasts applies to fixed-effect factors only; random-effects terms always use treatment contrasts, and names not in the fixed-effects part produce a warning.",
+   "options.levels sets factor level order; options.naAction defaults to \"omit\", with \"exclude\" padding per-row extractor outputs with NaN and \"fail\" throwing \"missing values in object\"."
+  ],
+  "errors": [
+   {
+    "when": "the formula contains an offset() term",
+    "message": "offset() terms are not supported by lmer",
+    "kind": "RangeError",
+    "call": [
+     "y ~ offset(x) + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the response contains a non-finite value",
+    "message": "NA/NaN/Inf in 'y'",
+    "kind": "RangeError",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       {
+        "$num": "Infinity"
+       },
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is \"fail\" and a model variable has a missing value",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       null,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   },
+   {
+    "when": "options is not an object",
+    "message": "options must be an object",
+    "kind": "TypeError",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     },
+     []
+    ]
+   },
+   {
+    "when": "the fixed and random effects fit the response exactly and the response has no variation",
+    "message": "EXACT_FIT_ERROR",
+    "kind": "Error",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the criterion decreases without bound as the residual variance tends to zero",
+    "message": "UNBOUNDED_ERROR",
+    "kind": "Error",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       1,
+       2,
+       2
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a random-effects column is beyond 2^±500 in size and its estimate overflows",
+    "message": "Z_SCALE_ERROR",
+    "kind": "RangeError",
+    "call": [
+     "y ~ 1 + (x | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1e+200,
+       2e+200,
+       3e+200,
+       4e+200
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

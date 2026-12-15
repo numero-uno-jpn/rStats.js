@@ -1,0 +1,329 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.qr-qty",
+    "name": "qrQty",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+            "description": "A vector with as many elements as the decomposed matrix has rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A matrix (array of rows) with as many rows as the decomposed matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "matrix",
+        "tsSignature": "(q: QR, y: MatrixInput): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "VectorOrMatrix",
+            "description": "A vector or a matrix with as many rows as the decomposed matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "numeric-vector-or-rows",
+        "tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes `t(Q) %*% y` for a vector `y`. Equivalent to R's `qr.qty()`.\nComputes `t(Q) %*% y` for a matrix `y`.\nComputes `t(Q) %*% y`.",
+    "details": [
+      "The result is t(Q) %*% y, computed from the QR decomposition q returned by qr.",
+      "Whether the result is a vector or an array of rows depends on the shape of y, as stated in the return description.",
+      "The vector y is passed through naNumbers before the product is computed."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "QR decomposition",
+        "help": "A QR decomposition from {@link qr}.",
+        "localized": {
+          "ja": {
+            "label": "QR 分解",
+            "help": "{@link qr} が返す QR 分解です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Vector y",
+        "help": "A vector with as many elements as the decomposed matrix has rows.",
+        "localized": {
+          "ja": {
+            "label": "ベクトル y",
+            "help": "ベクトルです。要素数は分解した行列の行数と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qrQty",
+      "source": "src/linalg/qr.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nconst q = qr([[3, 0], [4, 5]]);\nqrQty(q, [3, 4]); // [-5, 0]\n```"
+      ],
+      "returns": [
+        "`t(Q) %*% y` as a vector.",
+        "`t(Q) %*% y` as an array of rows.",
+        "A vector if `y` is a vector, otherwise an array of rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/qr.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/qrFunctions.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qr.test.ts",
+        "fixture": "test/fixtures/qrFunctions.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.qty",
+        "cases": 38
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

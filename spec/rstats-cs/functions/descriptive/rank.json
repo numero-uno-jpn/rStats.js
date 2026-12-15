@@ -1,0 +1,216 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.rank",
+    "name": "rank",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Assign sample ranks while applying a selected tie method and missing-value placement policy.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Numeric observations to rank; NaN values are handled according to naLast.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "rank-options",
+            "required": false,
+            "default": {},
+            "description": "Tie-ranking and NaN-placement options.",
+            "options": [
+              {
+                "id": "tiesMethod",
+                "type": "rank-ties-method",
+                "required": false,
+                "default": "average",
+                "acceptedValues": [
+                  "average",
+                  "first",
+                  "last",
+                  "random",
+                  "max",
+                  "min"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "How equal observations share or receive ranks.",
+                "tsType": "TiesMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naLast",
+                "type": "rank-na-last",
+                "required": false,
+                "default": "last",
+                "acceptedValues": [
+                  "last",
+                  "first",
+                  "keep"
+                ],
+                "description": "Where NaN observations appear in the result.",
+                "tsType": "\"first\" | \"keep\" | \"last\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "RankOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, options?: RankOptions): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns ranks of numeric observations, with configurable handling of ties and NaN values.",
+    "details": [
+      "Ranks are assigned in ascending order, starting at 1.",
+      "The default tiesMethod is average: tied observations receive the mean of the rank positions they occupy.",
+      "first assigns tied observations increasing ranks in their original input order; last assigns those positions in reverse input order.",
+      "min assigns the smallest rank in a tie group to every member; max assigns the largest rank in the tie group to every member.",
+      "random breaks ties using independent uniform random values generated for the non-NaN observations; the result therefore depends on the current random-number generator state.",
+      "The default naLast is last: NaN observations are assigned consecutive ranks after all non-missing observations, in their input order.",
+      "naLast first assigns NaN observations consecutive ranks before all non-missing observations, in their input order; naLast keep leaves their output positions as NaN.",
+      "With naLast first or last, the output length equals the input length. With naLast keep, NaN positions remain in place as NaN.",
+      "Unambiguous prefixes of tiesMethod values are accepted."
+    ],
+    "statisticalNotes": [
+      "Random tie-breaking is stochastic and should be used only when randomized ordering of tied observations is intended.",
+      "Ranks are ordinal positions; average, min, and max tie methods produce different numerical rank vectors for tied data."
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "tiesMethod is not a supported value or an unambiguous prefix",
+        "message": "A RangeError describes the supported tie methods.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than tiesMethod or naLast",
+        "message": "An unknown-option TypeError is raised for rank.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "options.tiesMethod",
+        "widget": "select",
+        "label": "Tie method",
+        "group": "ranking",
+        "order": 2,
+        "options": [
+          "average",
+          "first",
+          "last",
+          "random",
+          "max",
+          "min"
+        ]
+      },
+      {
+        "argument": "options.naLast",
+        "widget": "select",
+        "label": "Missing-value placement",
+        "group": "ranking",
+        "order": 3,
+        "options": [
+          "last",
+          "first",
+          "keep"
+        ]
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rank",
+      "source": "src/descriptive/rank.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/rank.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/rank.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "rank",
+        "cases": 89
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "rank",
+        "cases": 28
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nrank([10, 20, 20, 30]);                         // [1, 2.5, 2.5, 4]\nrank([10, 20, 20, 30], { tiesMethod: \"min\" });  // [1, 2, 2, 4]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

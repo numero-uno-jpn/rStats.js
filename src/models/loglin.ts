@@ -224,6 +224,9 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
   if (!(eps > 0)) throw new RangeError("'eps' must be positive");
   // (R errors for iter = 0: "incorrect specification of 'table' or 'start'")
   if (!Number.isInteger(iter) || iter < 1) throw new RangeError("'iter' must be a positive integer");
+  // 1.45.0 (LB10): a negative start is an error, as R's loglin and loglm ("incorrect specification of 'table' or
+  // 'start'"; a zero is accepted; experiments/cs145-lib/p4, p5); it was fitted, with a negative deviance
+  if (start.some((v) => v < 0)) throw new RangeError("'start' must be non-negative");
   const r = ipf(t.counts, t.dim, margins, start, eps, iter);
   const dimNames = t.dim.map((_, k) => t.names?.[k] ?? String(k + 1));
   const terms = modelTerms(margins);
@@ -254,6 +257,9 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
  * loglin(t, [["A"], ["B"]]).lrt; // 0.80435 (the independence model)
  * ```
+ * @param table Contingency table, as an array or nested table.
+ * @param margin Margins defining the log-linear model, by dimension name or index.
+ * @param options See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.
  * @category Regression
  */
 export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
@@ -329,6 +335,9 @@ export interface LoglmFrequencies {
  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
  * loglm("~ A*B + C", t).deviance; // 0.54958
  * ```
+ * @param formula Log-linear model formula describing the margins to fit.
+ * @param data Contingency table or data frame containing the variables.
+ * @param options See {@link LoglmOptions}; controls fitting and model-matrix construction.
  * @category Regression
  */
 export function loglm(formula: string, data: ArrayTable | NestedTable | DataFrame, options: LoglmOptions = {}): LoglmResult {
@@ -422,6 +431,8 @@ export interface LoglmResidualsOptions {
  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
  * loglmResiduals(loglm("~ A + B", t), { type: "pearson" }); // [-0.57735, 0.4714, 0.37796, -0.30861]
  * ```
+ * @param fit Result returned by {@link loglm}.
+ * @param options See {@link LoglmResidualsOptions}; selects the residual definition.
  * @category Regression
  */
 export function loglmResiduals(fit: LoglmResult, options: LoglmResidualsOptions = {}): number[] {
@@ -470,6 +481,7 @@ export interface LoglmAnovaResult {
  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
  * loglmAnova(loglm("~ A + B + C", t), loglm("~ A*B + C", t)).p; // [NaN, 0.46019, 0.90787]
  * ```
+ * @param fits Two or more nested log-linear model fits to compare.
  * @category Regression
  */
 export function loglmAnova(...fits: LoglmResult[]): LoglmAnovaResult {

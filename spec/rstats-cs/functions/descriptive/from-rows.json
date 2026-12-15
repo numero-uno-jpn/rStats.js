@@ -1,0 +1,297 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.from-rows",
+    "name": "fromRows",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "rows",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly Readonly<Record<string, unknown>>[]",
+            "description": "Records to convert into column-oriented data-frame storage.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FromRowsOptions",
+            "default": {},
+            "description": "See {@link FromRowsOptions}; controls column discovery and missing-value filling.",
+            "options": [
+              {
+                "id": "columns",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(rows: readonly Readonly<Record<string, unknown>>[], options?: FromRowsOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A data frame (an object of columns) from an array of row objects, the usual shape of JSON and of parsed CSV:\n`[{ age: 30, score: 5 }, { age: 41, score: 7 }]` becomes `{ age: [30, 41], score: [5, 7] }`. A key that a row\nlacks, and `undefined`, become `null` (a missing value). Values must be numbers, strings, booleans or `null`, and\none column may not mix numbers, strings and booleans. Not an R function. R reads data as data frames directly.",
+    "details": [
+      "Columns are ordered by first appearance across the rows unless options.columns gives an explicit order, in which case only the listed keys are taken.",
+      "A key that a row lacks, and a value of undefined, are stored as null in that row's position, so every column has one entry per row.",
+      "A value of null is stored as a missing value; the type-consistency check concerns the non-missing values of a column."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for fromRows",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "a": 1
+              }
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for fromRows (known: columns)"
+      },
+      {
+        "when": "a row value is an object, array or other non-scalar value",
+        "message": "values must be numbers, strings, booleans or null",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "a": {
+                  "b": 1
+                }
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "row 0, column 'a': values must be numbers, strings, booleans or null"
+      },
+      {
+        "when": "one column mixes numbers and strings",
+        "message": "column 'x' mixes number and string values",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "x": 1
+              },
+              {
+                "x": "a"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "column 'x' mixes number and string values"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "rows",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Rows",
+        "help": "Records to convert into column-oriented data-frame storage.",
+        "localized": {
+          "ja": {
+            "label": "行"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.columns",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Columns",
+        "help": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
+        "localized": {
+          "ja": {
+            "label": "列",
+            "help": "取り出す列を、この順で指定します。既定: いずれかの行に現れるすべてのキーを、\n最初に現れた順です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "fromRows",
+      "source": "src/descriptive/dataFrames.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\nfromRows([{ id: \"a\", score: 5 }, { id: \"b\" }]);   // { id: [\"a\", \"b\"], score: [5, null] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/dataRows.test.ts",
+      "test/formatData.test.ts",
+      "test/guide.test.ts",
+      "test/plot.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "Turns rows of records into columns (the layout of rStats.js's data arguments); R's data frames have no counterpart to compare with.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

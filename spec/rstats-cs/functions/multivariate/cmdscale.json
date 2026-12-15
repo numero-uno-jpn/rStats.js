@@ -1,0 +1,517 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.cmdscale",
+    "name": "cmdscale",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "input",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CmdscaleInputTable | DistResult | readonly (readonly number[])[]",
+            "description": "Dissimilarity matrix, distance result, or labeled distance-table input.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CmdscaleOptions",
+            "default": {},
+            "description": "See {@link CmdscaleOptions}; controls the target dimension, eigenvalues, additive correction, and returned coordinates.",
+            "options": [
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Number of coordinate dimensions to retain.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.k must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.k must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "add",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether to add the Cailliez constant to make the dissimilarities Euclidean.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "xRet",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether to return the double-centered squared-distance matrix.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(input: CmdscaleInputTable | DistResult | readonly (readonly number[])[], options?: CmdscaleOptions): CmdscaleResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Classical (metric) multidimensional scaling of a dissimilarity structure.\nEquivalent to R's `cmdscale()`.",
+    "details": [
+      "The input may be a square dissimilarity matrix, a DistResult (for example from dist() or asDist()), or a labelled distance table; the number of objects n is taken from the input.",
+      "The default k is 2. The valid range of k is 1 to n - 1, so the upper bound depends on the number of objects and is not a fixed constant.",
+      "The options add and xRet are boolean flags with no stated default beyond being unset."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "k is not an integer in the range 1 to n - 1 (here k equals n, the number of objects)",
+        "message": "'k' must be in {1, 2, ..",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "k": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be in {1, 2, ..  2}"
+      },
+      {
+        "when": "k is a non-integer value",
+        "message": "'k' must be in {1, 2, ..",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "k": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be in {1, 2, ..  2}"
+      },
+      {
+        "when": "k is NaN",
+        "message": "'k' must be in {1, 2, ..",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "k": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the input has fewer than two objects",
+        "message": "'k' must be in {1, 2, .. n - 1}",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0
+              ]
+            ],
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be in {1, 2, ..  n - 1}"
+      },
+      {
+        "when": "an option name is not known to cmdscale",
+        "message": "unknown option 'foo' for cmdscale",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for cmdscale (known: k, add, xRet)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Dissimilarities",
+        "help": "Dissimilarity matrix, distance result, or labeled distance-table input.",
+        "localized": {
+          "ja": {
+            "label": "非類似度入力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of dimensions",
+        "help": "Number of coordinate dimensions to retain.",
+        "localized": {
+          "ja": {
+            "label": "次元数",
+            "help": "保持する座標次元の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.add",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Add Cailliez constant",
+        "help": "Whether to add the Cailliez constant to make the dissimilarities Euclidean.",
+        "localized": {
+          "ja": {
+            "label": "Cailliez 定数を加算",
+            "help": "非類似度をユークリッド距離にするために Cailliez 定数を加算するかどうかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xRet",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Return centred matrix",
+        "help": "Whether to return the double-centered squared-distance matrix.",
+        "localized": {
+          "ja": {
+            "label": "二重中心化行列を返す",
+            "help": "二重中心化した平方距離行列を返すかどうかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "cmdscale",
+      "source": "src/multivariate/cmdscale.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster-mds-numerics.test.ts",
+      "test/cmdscale.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-multivariate-cmdscale.test.ts",
+      "test/isoMDS.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/sammon.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cmdscale.json",
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cmdscale.test.ts",
+        "fixture": "test/fixtures/cmdscale.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-cmdscale",
+        "rFunction": "cmdscale",
+        "cases": 62
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "cmdscale",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

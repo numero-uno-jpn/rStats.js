@@ -1,0 +1,296 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.set-random-seed",
+    "name": "setRandomSeed",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "state",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayLike<number>",
+            "description": "The integers returned by {@link getRandomSeed}, or copied from R's `.Random.seed`.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= -2147483648 and value <= 4294967295",
+                "message": "state must be >= -2147483648 and <= 4294967295",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "state must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(state: ArrayLike<number>): void",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Restores a generator state, including its kinds, as assigning R's `.Random.seed` does.\nEquivalent to R's `.Random.seed`.",
+    "details": [
+      "The first element is the kind code, which selects Mersenne-Twister (10403 or 403) or L'Ecuyer-CMRG (10407 or 407) with Inversion and Rejection or Rounding sampling.",
+      "The array is the one returned by getRandomSeed or copied from R's .Random.seed, so the same random stream can be reproduced after restoring it.",
+      "For L'Ecuyer-CMRG the state must hold exactly 7 integers, and the first three seeds must be below 4294967087, the last three below 4294944443, and the first three must not all be zero.",
+      "Where R would reseed from the clock on an invalid state, this function throws instead."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "undefined",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the kind code is not one of 10403, 403, 10407 or 407",
+        "message": "unsupported RNG kind code",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10404,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unsupported RNG kind code 10404 (supported: 10403, 403, 10407, 407)"
+      },
+      {
+        "when": "the L'Ecuyer-CMRG state does not have 7 integers",
+        "message": "the random seed state of L'Ecuyer-CMRG must have 7 integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10407,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the random seed state of L'Ecuyer-CMRG must have 7 integers"
+      },
+      {
+        "when": "a state element is not a 32-bit integer",
+        "message": "the random seed state must hold 32-bit integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10407,
+              1.5,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the random seed state must hold 32-bit integers"
+      },
+      {
+        "when": "the L'Ecuyer-CMRG seeds are invalid, here the first three are all zero",
+        "message": "invalid L'Ecuyer-CMRG state",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10407,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid L'Ecuyer-CMRG state: the first three seeds must be below 4294967087 and not all zero, the last three below 4294944443"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "state",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Generator state",
+        "help": "The integers returned by {@link getRandomSeed}, or copied from R's `.Random.seed`.",
+        "localized": {
+          "ja": {
+            "label": "乱数生成器の状態",
+            "help": "{@link getRandomSeed} が返す整数、または R の `.Random.seed` からコピーした整数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "setRandomSeed",
+      "source": "src/random/rng.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nconst s = getRandomSeed();\nrunif(2); // [0.2655087, 0.3721239]\nsetRandomSeed(s);\nrunif(2); // [0.2655087, 0.3721239] (the same again)\n```"
+      ],
+      "throws": [
+        "RangeError for a kind code other than those of Mersenne-Twister or L'Ecuyer-CMRG with\nInversion and Rejection or Rounding (`10403`, `403`, `10407`, `407`), a state of the wrong\nlength, or an invalid L'Ecuyer-CMRG state (R reseeds from the clock in these cases)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/issue90.test.ts",
+      "test/mixedSimulate.test.ts",
+      "test/random-kinds.test.ts",
+      "test/random.test.ts",
+      "test/review19.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/rngRounding.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random-kinds.test.ts",
+        "fixture": "test/fixtures/rngRounding.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

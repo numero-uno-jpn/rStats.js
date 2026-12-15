@@ -1,0 +1,1080 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.glmnet-predict",
+    "name": "glmnetPredict",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmnetScalarResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "newx",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmnetPredictOptions | undefined",
+            "options": [
+              {
+                "id": "s",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Penalty value or values at which coefficients or predictions are requested.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.s must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "GlmnetPredictType",
+                "default": "link",
+                "description": "Prediction scale or output representation.",
+                "acceptedValues": [
+                  "link",
+                  "response",
+                  "class",
+                  "nonzero"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Known contribution to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: GlmnetScalarResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmnetMultinomialResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "newx",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmnetPredictOptions & { type: \"class\"; }",
+            "options": [
+              {
+                "id": "s",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Penalty value or values at which coefficients or predictions are requested.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.s must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": true,
+                "tsType": "\"class\"",
+                "description": "Prediction scale or output representation.",
+                "acceptedValues": [
+                  "class"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "default"
+                ]
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Known contribution to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions & { type: \"class\"; }): string[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmnetMultinomialResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "newx",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "(GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }) | undefined",
+            "options": [
+              {
+                "id": "s",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "Penalty value or values at which coefficients or predictions are requested.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.s must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"nonzero\" | \"response\"",
+                "default": "link",
+                "description": "Prediction scale or output representation.",
+                "acceptedValues": [
+                  "link",
+                  "response",
+                  "nonzero"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "offset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Known contribution to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }): number[][][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.",
+    "details": [
+      "Each row of newx must have as many entries as the columns used to fit the model, and all entries must be finite.",
+      "type = \"class\" is accepted only for binomial and multinomial fits; other families throw.",
+      "The offset must have one entry per row of newx.",
+      "For a multinomial fit, the validation throws when any offset entry is nonzero, so offsets must be class-specific rather than a single vector.",
+      "Every value of s must be positive and finite; no default value for s is stated in the validation lines."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a row of newx has a different number of columns than the fitted model",
+        "message": "newx must be finite and have the fitted number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmnet",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                {
+                  "family": "gaussian"
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newx must be finite and have the fitted number of columns"
+      },
+      {
+        "when": "a penalty value s is zero",
+        "message": "s must contain positive finite lambda values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmnet",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                {
+                  "family": "gaussian"
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            {
+              "s": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "s must contain positive finite lambda values"
+      },
+      {
+        "when": "type is \"class\" for a gaussian fit",
+        "message": "type=class is available only for binomial and multinomial models",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmnet",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                {
+                  "family": "gaussian"
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            {
+              "type": "class"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "type=class is available only for binomial and multinomial models"
+      },
+      {
+        "when": "the offset length differs from the number of rows of newx",
+        "message": "offset length must match newx",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmnet",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                {
+                  "family": "gaussian"
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "offset": [
+                0.1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "offset length must match newx"
+      },
+      {
+        "when": "a multinomial fit is given a nonzero offset",
+        "message": "multinomial offsets must be class-specific",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmnet",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  2,
+                  1,
+                  2
+                ],
+                {
+                  "family": "multinomial"
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            {
+              "offset": [
+                0.1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "multinomial offsets must be class-specific"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Original result returned by {@link glmnet}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめたモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "newx",
+        "widget": "array-input",
+        "order": 2,
+        "label": "New predictor matrix",
+        "help": "Predictor matrix whose columns correspond to the columns used to fit the model.",
+        "localized": {
+          "ja": {
+            "label": "新しい説明変数行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.s",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Penalty value",
+        "help": "Penalty value or values at which coefficients or predictions are requested.",
+        "localized": {
+          "ja": {
+            "label": "ペナルティ値",
+            "help": "係数または予測値を要求するペナルティ値です (1 つまたは複数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 4,
+        "label": "Prediction type",
+        "help": "Prediction scale or output representation.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "予測の尺度または出力表現です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Linear predictor on the link scale",
+            "localized": {
+              "ja": {
+                "help": "リンクスケールの線形予測子"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Predictions on the response scale",
+            "localized": {
+              "ja": {
+                "help": "応答スケールでの予測値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "class",
+            "help": "Predicted class labels for classification models",
+            "localized": {
+              "ja": {
+                "help": "分類モデルの予測クラスラベル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "nonzero",
+            "help": "Indices of nonzero coefficients at each penalty",
+            "localized": {
+              "ja": {
+                "help": "各ペナルティでの非ゼロ係数の添字"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Offset",
+        "help": "Known contribution to the linear predictor.",
+        "localized": {
+          "ja": {
+            "label": "オフセット",
+            "help": "線形予測子への既知の寄与です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmnetPredict",
+      "source": "src/models/glmnet.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/glmnet.test.ts",
+      "test/regression18-oracle-all.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glmnet.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmnet.test.ts",
+        "fixture": "test/fixtures/glmnet.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

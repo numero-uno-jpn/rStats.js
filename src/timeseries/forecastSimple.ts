@@ -72,9 +72,12 @@ const horizonOf = (h: number, what: string): number => {
  * below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::meanf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SimpleForecastOptions}.
+ *
  * @category Time series
  */
-export function meanf(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
+export function meanf(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
   checkOptions(options, MEANF_KEYS, "meanf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -88,6 +91,71 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
   return reported("meanf", { mean, ...iv, level, fitted: y.map(() => mu), residuals: y.map((v) => v - mu), method: "Mean", warnings: [] });
 }
 
+
+/** Options of {@link rwf}. */
+interface RwfOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Include a drift estimated from the observed steps. Default false. */
+  drift?: boolean;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Seasonal lag used to find the previous value. Default 1. */
+  lag?: number;
+}
+
+/** Options of {@link ses}. */
+interface SesOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Initialization method: optimize the initial level (default) or start it at the first observation. */
+  initial?: "optimal" | "simple";
+  /** Fixed smoothing parameter; estimated when omitted. */
+  alpha?: number;
+}
+
+/** Options of {@link croston}. */
+interface CrostonOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1. */
+  alpha?: number;
+  /** Forecast variant: "croston" (default), bias-adjusted "sba", or "sbj". */
+  type?: "croston" | "sba" | "sbj";
+}
+
+/** Options of {@link snaive}. */
+interface SnaiveOptions {
+  /** Seasonal period; required. */
+  frequency: number;
+  /** Number of future observations to forecast. Default twice the seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link stlf}. */
+interface StlfOptions {
+  /** Seasonal period; must exceed 1. */
+  frequency: number;
+  /** Number of future observations to forecast. Default twice the seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link meanf} and {@link naive}. */
+interface SimpleForecastOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95].
+ *
+ */
+  level?: readonly number[];
+}
+
 /**
  * Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2))
  * without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). The forecasts start from
@@ -95,9 +163,11 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
  * horizon `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::rwf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link RwfOptions}.
  * @category Time series
  */
-export function rwf(y: readonly number[], options: { h?: number; drift?: boolean; level?: readonly number[]; lag?: number } = {}): SimpleForecast {
+export function rwf(y: readonly number[], options: RwfOptions = {}): SimpleForecast {
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -139,9 +209,12 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
 /**
  * Naive forecasts (forecast's `naive()`): {@link rwf} without a drift. Equivalent to `forecast::naive()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SimpleForecastOptions}.
+ *
  * @category Time series
  */
-export function naive(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
+export function naive(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
   checkOptions(options, NAIVE_KEYS, "naive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -153,9 +226,12 @@ export function naive(y: readonly number[], options: { h?: number; level?: reado
  * `frequency` is required and must be at least 1 (R takes the series' and, below 1, warns and returns NA).
  * Equivalent to `forecast::snaive()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SnaiveOptions}.
+ *
  * @category Time series
  */
-export function snaive(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
+export function snaive(y: readonly number[], options: SnaiveOptions): SimpleForecast {
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -180,9 +256,12 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
  * y_1 and alpha minimising the one-step SSE.
  * Equivalent to `forecast::ses()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SesOptions}.
+ *
  * @category Time series
  */
-export function ses(y: readonly number[], options: { h?: number; level?: readonly number[]; initial?: "optimal" | "simple"; alpha?: number } = {}): SimpleForecast {
+export function ses(y: readonly number[], options: SesOptions = {}): SimpleForecast {
   checkOptions(options, SES_KEYS, "ses"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -194,14 +273,30 @@ export function ses(y: readonly number[], options: { h?: number; level?: readonl
   return reported("ses", fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple"));
 }
 
+/** Options for Holt's linear-trend forecasting method. */
+interface HoltOptions {
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Whether to damp the trend component. */
+  damped?: boolean;
+  /** Whether to use an exponential rather than additive trend. */
+  exponential?: boolean;
+  /** Optimal or simple initialization of the level and trend states. */
+  initial?: "optimal" | "simple";
+}
+
 /**
  * Holt's linear trend method (forecast's `holt()`): ets AAN (AAdN damped, MMN exponential); `initial: "simple"`
  * starts at l = y_1, b = y_2 - y_1.
  * Equivalent to `forecast::holt()` in R.
  *
+ * @param y Time-series observations used to estimate the level and trend components.
+ * @param options Forecast horizon, interval levels, trend damping, trend form, and initialization method.
  * @category Time series
  */
-export function holt(y: readonly number[], options: { h?: number; level?: readonly number[]; damped?: boolean; exponential?: boolean; initial?: "optimal" | "simple" } = {}): SimpleForecast {
+export function holt(y: readonly number[], options: HoltOptions = {}): SimpleForecast {
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -220,13 +315,33 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
 }
 
 /**
+ * Options for Holt-Winters seasonal forecasting.
+ */
+interface HwOptions {
+  /** Seasonal period of the observed series. */
+  frequency: number;
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Additive or multiplicative seasonal component. */
+  seasonal?: "additive" | "multiplicative";
+  /** Whether to damp the trend component. */
+  damped?: boolean;
+  /** Optimal or simple initialization of the level, trend, and seasonal states. */
+  initial?: "optimal" | "simple";
+}
+
+/**
  * Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped: AAdA, MAdM); `initial: "simple"` starts at
  * l = mean(y[1:m]), b = (mean(y[m+1:2m]) - mean(y[1:m]))/m, s = y[1:m] - l (or / l).
  * Equivalent to `forecast::hw()` in R.
  *
+ * @param y Seasonal time-series observations used to estimate the level, trend, and seasonal components.
+ * @param options Seasonal period, forecast horizon, interval levels, seasonal form, trend damping, and initialization method.
  * @category Time series
  */
-export function hw(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[]; seasonal?: "additive" | "multiplicative"; damped?: boolean; initial?: "optimal" | "simple" }): SimpleForecast {
+export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
   checkOptions(options, HW_KEYS, "hw"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -254,6 +369,28 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
   return Array.from({ length: maxLag }, (_, k) => { let s = 0; for (let t = k + 1; t < n; t++) s += (x[t]! - m) * (x[t - k - 1]! - m); return s / n / c0; });
 }
 
+
+/** Options of {@link thetaf}. */
+interface ThetafOptions {
+  /** Seasonal period. Default 1 (non-seasonal). */
+  frequency?: number;
+  /** Number of future observations to forecast. Defaults to twice the period when seasonal, otherwise 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link tslm}. */
+interface TslmOptions {
+  /** Seasonal period. Default 1. */
+  frequency?: number;
+  /** Include a linear time trend. Default true. */
+  trend?: boolean;
+  /** Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.
+ */
+  season?: boolean;
+}
+
 /**
  * The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a
  * multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)
@@ -262,9 +399,11 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
  * adjusted scale); the user's decision, log 91-92.
  * Equivalent to `forecast::thetaf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link ThetafOptions}.
  * @category Time series
  */
-export function thetaf(y: readonly number[], options: { frequency?: number; h?: number; level?: readonly number[] } = {}): SimpleForecast {
+export function thetaf(y: readonly number[], options: ThetafOptions = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -303,9 +442,12 @@ export function thetaf(y: readonly number[], options: { frequency?: number; h?: 
  * forecasts from the state after it.
  * Equivalent to `forecast::croston()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link CrostonOptions}.
+ *
  * @category Time series
  */
-export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): {
+export function croston(y: readonly number[], options: CrostonOptions = {}): {
   /** The point forecast, the same value for every horizon. */
   mean: number[];
   /** The in-sample fitted values (NaN at the first time). */
@@ -347,9 +489,12 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
  * before the ETS fit; the fitted values and residuals stay missing there.
  * Equivalent to `forecast::stlf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link StlfOptions}.
+ *
  * @category Time series
  */
-export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
+export function stlf(y: readonly number[], options: StlfOptions): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -409,9 +554,11 @@ export interface TslmResult {
  * factor"). The frequency must be positive.
  * Equivalent to `forecast::tslm()` in R.
  *
+ * @param y Numeric time-series observations; missing values are omitted from the regression fit.
+ * @param options See {@link TslmOptions}.
  * @category Time series
  */
-export function tslm(y: readonly number[], options: { frequency?: number; trend?: boolean; season?: boolean } = {}): TslmResult {
+export function tslm(y: readonly number[], options: TslmOptions = {}): TslmResult {
   checkOptions(options, TSLM_KEYS, "tslm"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;

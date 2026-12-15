@@ -1,0 +1,592 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.funnel-plot-data",
+    "name": "funnelPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MetaResult | RmaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FunnelPlotDataOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The level of the pseudo confidence region. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "reference",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"common\" | \"random\" | number",
+                "default": "common",
+                "description": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contours",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contourCentre`, such as `[0.9, 0.95,\n0.99]`. Default none.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "contourCentre",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The centre of the contours (the null effect). Default `0`.",
+                "conditional": "contours != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 50,
+                "description": "The number of standard errors of the region's outline. Default `50`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.n must be >= 2",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.n must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: MetaResult | RmaResult, options?: FunnelPlotDataOptions): { layers: { studies: { x: number; y: number; }[]; region: { y: number; xmin: number; xmax: number; }[]; reference: { x: number; y: number; }[]; contours: { level: number; y: number; xmin: number; xmax: number; }[]; }; meta: { xLabel: string; yLabel: string; reference: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a funnel plot from a {@link MetaResult} or an {@link rma} fit: the studies' estimates against their\nstandard errors (plot the y axis reversed, 0 at the top), the reference line and the pseudo confidence region\nreference +- z se for se from 0 to the largest standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x` = estimate, `y` = standard error); `region` (`y`, `xmin`, `xmax`); `reference` (two points\nof the vertical line); `contours` (`level`, `y`, `xmin`, `xmax`).",
+    "details": [
+      "The layers.studies entries hold one point per study, with x the estimate and y the standard error.",
+      "The region layer gives n points of the pseudo confidence region's outline, with standard errors running from 0 to the largest standard error.",
+      "The meta.reference value is the centre of the region, taken from the fit's common or random estimate, or from the numeric option.",
+      "The contours layer is empty unless options.contours is given; each contour level gives its own outline around options.contourCentre.",
+      "The reference layer holds the two points of the vertical reference line at the centre value."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "n is not an integer, or is less than 2",
+        "message": "'n' must be an integer of at least 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metacont",
+              "args": [
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "n": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'n' must be an integer of at least 2"
+      },
+      {
+        "when": "n is a non-integer number",
+        "message": "'n' must be an integer of at least 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metacont",
+              "args": [
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "n": 2.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'n' must be an integer of at least 2"
+      },
+      {
+        "when": "an option name is not a known field of the options",
+        "message": "unknown option 'foo' for funnelPlotData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metacont",
+              "args": [
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  20,
+                  25,
+                  30
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for funnelPlotData (known: level, reference, contours, contourCentre, n)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Confidence level",
+        "help": "The level of the pseudo confidence region. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "擬似信頼領域の水準です。既定は `0.95` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reference",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Region centre",
+        "help": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number.",
+        "localized": {
+          "ja": {
+            "label": "領域の中心",
+            "help": "領域の中心です: `\"common\"` (既定。meta の funnel と同じ)、`\"random\"`、または数値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contours",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Contour levels",
+        "help": "Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contourCentre`, such as `[0.9, 0.95,\n0.99]`. Default none.",
+        "localized": {
+          "ja": {
+            "label": "等高線の水準",
+            "help": "等高線付きファンネルプロット (Peters et al. 2008) の等高線水準です。`contourCentre` の周囲に `[0.9, 0.95,\n0.99]` のように指定します。既定では等高線を表示しません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contourCentre",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Contour centre",
+        "help": "The centre of the contours (the null effect). Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "等高線の中心",
+            "help": "等高線の中心 (帰無効果) です。既定は `0` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Outline points",
+        "help": "The number of standard errors of the region's outline. Default `50`.",
+        "localized": {
+          "ja": {
+            "label": "輪郭の点数",
+            "help": "領域の輪郭を描く標準誤差の数です。既定は `50` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "funnelPlotData",
+      "source": "src/plot/meta.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nfunnelPlotData(metagen([0.2, 0.5, -0.1, 0.3], [0.1, 0.2, 0.15, 0.3])).layers.region.length; // 50\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cs145Lib.test.ts",
+      "test/options134.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/plotdata.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plot.test.ts",
+        "fixture": "test/fixtures/plotdata.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

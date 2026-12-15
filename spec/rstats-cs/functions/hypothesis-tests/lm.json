@@ -1,0 +1,1025 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.lm",
+    "name": "lm",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "A formula such as `\"y ~ A * B + x\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmFormulaOptions | undefined",
+            "description": "See {@link LmFormulaOptions}.",
+            "options": [
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Weights: an array parallel to the rows of `data`, or the name of a numeric column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, ContrastName>",
+                "default": "contr.treatment",
+                "description": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
+                "conditional": "data != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+                "conditional": "data != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "conditional": "data != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): LmFormulaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "MatrixInput | Sample",
+            "description": "Predictors: a matrix (array of rows, one column per predictor) or a vector (one predictor).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Response.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmOptions | undefined",
+            "description": "See {@link LmOptions}.",
+            "options": [
+              {
+                "id": "intercept",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "description": "Weights for weighted least squares (non-negative; rows of weight 0 are left out of the fit).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "conditional": "data != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fit a linear model from a formula. Equivalent to R's `lm(formula, data)`. With `weights` and `contrasts`, and the\nquantities of `summary()`.\n\nThe model matrix is that of {@link modelMatrix } (but the levels given by `levels` that have no row left are\ndropped, as R's `drop.unused.levels`; a boolean column keeps both levels FALSE and TRUE); the fit is that of the matrix form (same pivoting and tolerance), its sums of squares computed\nin double-double so that data with a large mean keep their accuracy. Rows with a missing value in a variable of the\nformula or in the weights are dropped (`rows` lists those used).\nFit a linear model by least squares, the predictors given as a matrix: R's `lm(y ~ x)` (or `y ~ x - 1` without\nintercept, with `weights` for weighted least squares) together with `summary()`. Rows with a missing value in `x`,\n`y` or the weights are dropped.",
+    "details": [
+      "The default for naAction is \"omit\"; rows with NaN (or null in a data frame) in any model variable or in the weights are dropped, and the rows used are reported in rows.",
+      "Levels given in levels that have no row left after dropping are removed, as with drop.unused.levels; a boolean variable keeps both FALSE and TRUE levels.",
+      "In the matrix form, rows with a missing value in x, y or the weights are dropped, and sums of squares are computed in double-double so that data with a large mean keep their accuracy.",
+      "The weights option is also accepted by the matrix form, where the same nonnegativity check applies."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the formula has no response (no left-hand side)",
+        "message": "the formula has no response",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "~ x",
+            {
+              "x": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the formula has no response"
+      },
+      {
+        "when": "the rows of the predictor matrix have different lengths",
+        "message": "all rows of the matrix must have the same length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all rows of the matrix must have the same length"
+      },
+      {
+        "when": "the predictors and the response have different numbers of rows",
+        "message": "variable lengths differ (found for 'x')",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ (found for 'x')"
+      },
+      {
+        "when": "the weights array has a different length from the response",
+        "message": "variable lengths differ (found for '(weights)')",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "weights": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ (found for '(weights)')"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "missing or negative weights not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "weights": [
+                1,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing or negative weights not allowed"
+      },
+      {
+        "when": "naAction is \"fail\" and a model variable has a missing value",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                1,
+                {
+                  "$num": "NaN"
+                },
+                3
+              ],
+              "x": [
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
+      },
+      {
+        "when": "an option name is not known to lm",
+        "message": "unknown option 'bogus' for lm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'bogus' for lm (known: weights, contrasts, levels, naAction, intercept)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "A formula such as `\"y ~ A * B + x\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "`\"y ~ A * B + x\"` などの式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Weights",
+        "help": "Weights: an array parallel to the rows of `data`, or the name of a numeric column.",
+        "localized": {
+          "ja": {
+            "label": "重み",
+            "help": "重み: `data` の行と対応する配列、または数値の列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Contrasts by factor",
+        "help": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
+        "localized": {
+          "ja": {
+            "label": "因子ごとの対比",
+            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。真偽値の変数もこれを受け取ります。式の変数でない名前は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。\n数値の変数 (応答変数を含む) はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Factor level order",
+        "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準の順序",
+            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 6,
+        "label": "Missing value handling",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drops rows with missing values; per-row outputs have no padding",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除きます。行ごとの出力は詰めません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throws an error when any model variable has a missing value",
+            "localized": {
+              "ja": {
+                "help": "モデルの変数に欠測値があるとエラーにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drops rows but pads per-row outputs with NaN at those rows",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力のその行に NaN を詰めます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-picker",
+        "order": 7,
+        "label": "Predictors",
+        "help": "Predictors: a matrix (array of rows, one column per predictor) or a vector (one predictor).",
+        "localized": {
+          "ja": {
+            "label": "説明変数",
+            "help": "説明変数です: 行列 (行の配列。説明変数ごとに 1 列)、またはベクトル (説明変数 1 つ) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 8,
+        "label": "Response",
+        "help": "Response.",
+        "localized": {
+          "ja": {
+            "label": "応答変数",
+            "help": "応答変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Include intercept",
+        "help": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "切片を含める",
+            "help": "切片を含めます (`x` の列の前に 1 の列を加えます)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lm",
+      "source": "src/models/lm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst fit = lm(\"y ~ g\", { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] });\nfit.coefNames;    // [\"(Intercept)\", \"gb\", \"gc\"]\nfit.coefficients; // [3, 4, 7.95]\n```",
+        "```ts\nconst fit = lm([1, 2, 3, 4, 5], [2.1, 3.9, 6.2, 7.8, 10.1]);\nfit.coefficients; // [0.05, 1.99]\nfit.rSquared;     // 0.99731\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/anova.test.ts",
+      "test/anovaLm.test.ts",
+      "test/argumentErrorTypes.test.ts",
+      "test/arrows135.test.ts",
+      "test/arrows135edge.test.ts",
+      "test/carAnova.test.ts",
+      "test/check1351Fixes-bsel.test.ts",
+      "test/check1351Fixes-bsw.test.ts",
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/check1351Fixes-p2c.test.ts",
+      "test/check1351Fixes-p3v.test.ts",
+      "test/compare134.test.ts",
+      "test/core129influence.test.ts",
+      "test/cs145Lib.test.ts",
+      "test/debug144-emmeans.test.ts",
+      "test/debug144.test.ts",
+      "test/degenerate134-models.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/degenerate134b-followups.test.ts",
+      "test/edge116117Third.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/etaSquared.test.ts",
+      "test/fitState.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/fix135-models.test.ts",
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/formatLocales.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/formulasDoc.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/fuzz1351-plot-emmip.test.ts",
+      "test/fuzz1351-regression-aovtools.test.ts",
+      "test/fuzz1351-tests-Banova.test.ts",
+      "test/fuzz1351-tests-Bes.test.ts",
+      "test/fuzz1351-tests-Binf.test.ts",
+      "test/fuzz1351-tests-Bsel.test.ts",
+      "test/fuzz1351-tests-Bsw.test.ts",
+      "test/guide.test.ts",
+      "test/guide01.test.ts",
+      "test/guide02.test.ts",
+      "test/guide07.test.ts",
+      "test/guide11.test.ts",
+      "test/guide12.test.ts",
+      "test/guide14.test.ts",
+      "test/issue130.test.ts",
+      "test/issue193.test.ts",
+      "test/issue194.test.ts",
+      "test/issue195.test.ts",
+      "test/issue196.test.ts",
+      "test/issue199.test.ts",
+      "test/issue260.test.ts",
+      "test/issue302.test.ts",
+      "test/issue347.test.ts",
+      "test/issue350.test.ts",
+      "test/issue388.test.ts",
+      "test/issue395.test.ts",
+      "test/issue453.test.ts",
+      "test/issue455.test.ts",
+      "test/issue461.test.ts",
+      "test/issue462.test.ts",
+      "test/issue463.test.ts",
+      "test/issue509.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/lm.test.ts",
+      "test/mediate.test.ts",
+      "test/mediationEdge.test.ts",
+      "test/mediationProcedures.test.ts",
+      "test/metafor135.test.ts",
+      "test/naaction143review.test.ts",
+      "test/nist.test.ts",
+      "test/options134.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotstats.test.ts",
+      "test/plotting.test.ts",
+      "test/regression1443b.test.ts",
+      "test/rest133aov.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/resultWarnings134c.test.ts",
+      "test/rev4.test.ts",
+      "test/review27.test.ts",
+      "test/review32.test.ts",
+      "test/review34.test.ts",
+      "test/review39.test.ts",
+      "test/review58.test.ts",
+      "test/review60.test.ts",
+      "test/review61.test.ts",
+      "test/review64.test.ts",
+      "test/review66.test.ts",
+      "test/reviewModels14.test.ts",
+      "test/sandwichApi.test.ts",
+      "test/sandwichScale.test.ts",
+      "test/scaleInvarianceAll.test.ts",
+      "test/scaleInvarianceModels.test.ts",
+      "test/simSlopes.test.ts",
+      "test/step.test.ts",
+      "test/stepEdge.test.ts",
+      "test/synthetic-air-quality.test.ts",
+      "test/unknownOptions.test.ts",
+      "test/warningHandler.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/lm.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/lm.test.ts",
+        "fixture": "test/fixtures/lm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "lm",
+        "cases": 28
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-aovtools",
+        "rFunction": "alias",
+        "cases": 54
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-aovtools",
+        "rFunction": "dummy.coef",
+        "cases": 44
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Banova",
+        "rFunction": "Anova",
+        "cases": 86
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

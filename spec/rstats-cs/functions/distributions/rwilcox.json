@@ -1,0 +1,322 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.rwilcox",
+    "name": "rwilcox",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "nn",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of values to generate.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "m",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of observations in the first sample.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of observations in the second sample.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value <= 16777216",
+                "message": "n must be <= 16777216",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(nn: number, m: number, n: number): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Random numbers from the distribution of the Wilcoxon rank sum statistic.\nEquivalent to R's `rwilcox()`.",
+    "details": [
+      "The parameters nn, m and n are converted with naNumber before validation.",
+      "Invalid parameters do not throw in every case; the function returns NaN values as documented in @returns.",
+      "The sum m + n is limited to 2147483647 and the second sample size n is limited to 2^24, because one uniform random number is drawn per value of the second sample.",
+      "The m + n check is applied before the n check."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the sum m + n exceeds 2147483647",
+        "message": "m + n must be at most 2147483647",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            2147483647,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "m + n must be at most 2147483647"
+      },
+      {
+        "when": "the second sample size n exceeds 2^24 (16777216)",
+        "message": "n must be at most 2^24 (16777216)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            1,
+            16777217
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "n must be at most 2^24 (16777216)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "nn",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of values",
+        "help": "Number of values to generate.",
+        "localized": {
+          "ja": {
+            "label": "生成する値の数",
+            "help": "生成する値の個数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "m",
+        "widget": "number-input",
+        "order": 2,
+        "label": "First sample size",
+        "help": "Number of observations in the first sample.",
+        "localized": {
+          "ja": {
+            "label": "第 1 標本の大きさ",
+            "help": "第 1 標本の観測値の数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Second sample size",
+        "help": "Number of observations in the second sample.",
+        "localized": {
+          "ja": {
+            "label": "第 2 標本の大きさ",
+            "help": "第 2 標本の観測値の数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rwilcox",
+      "source": "src/random/rank.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nrwilcox(5, 4, 6); // [7, 5, 12, 17, 10]\n```"
+      ],
+      "returns": [
+        "An array of `nn` values; `NaN` for invalid parameters."
+      ],
+      "throws": [
+        "RangeError if `m + n` exceeds 2147483647 or `n` exceeds 2^24 (one uniform is drawn per value of the second\nsample), before drawing."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/random.test.ts",
+      "test/rev12.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/rlong.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random.test.ts",
+        "fixture": "test/fixtures/rlong.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-random",
+        "rFunction": "rwilcox",
+        "cases": 148
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "rwilcox",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

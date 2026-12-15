@@ -35,6 +35,8 @@ export interface PpointsOptions {
  * ```
  *
  * @throws RangeError for a count that is negative or not finite.
+ * @param n Number of plotting positions, or a sample whose length determines the number of positions.
+ * @param options See {@link PpointsOptions}; controls the offset used in the plotting-position formula.
  * @category Descriptive statistics
  */
 export function ppoints(n: number | Sample, options: PpointsOptions = {}): number[] {
@@ -72,6 +74,7 @@ export interface QqnormResult {
  * ```
  *
  * @throws RangeError when there is no value that is not missing.
+ * @param y Numeric sample whose normal quantiles are compared with theoretical normal scores.
  * @category Descriptive statistics
  */
 export function qqnorm(y: Sample): QqnormResult {
@@ -116,6 +119,8 @@ export interface QqlineOptions {
  * ```
  *
  * @throws RangeError when there is no value that is not missing, or for probabilities outside [0, 1].
+ * @param y Numeric sample used to calculate the reference line.
+ * @param options See {@link QqlineOptions}; selects the quantile pair used to define the line.
  * @category Descriptive statistics
  */
 export function qqline(y: Sample, options: QqlineOptions = {}): {

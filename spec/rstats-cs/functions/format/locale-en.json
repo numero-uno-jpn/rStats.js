@@ -1,0 +1,116 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.locale-en",
+    "name": "localeEn",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [],
+        "tsSignature": "(): FormatLocale",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The English words of {@link format } and {@link print} (their default): for a renderer of one's own with\n{@link toBlocks } and {@link resolveText }, or as the start of a locale of one's own.\nNot an R function.",
+    "details": [
+      "localeEn() takes no arguments and returns the English word set (a FormatLocale) that format and print use by default.",
+      "The returned words are the labels read by toBlocks and resolveText, so a caller can build its own renderer from them.",
+      "The object can also serve as the starting point for a locale of one's own, by copying it and replacing the words.",
+      "The example localeEn().labels.pValue evaluates to \"p-value\".",
+      "This is a rStats.js helper and not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "localeEn",
+      "source": "src/format/locale.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nlocaleEn().labels.pValue; // \"p-value\"\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/format.test.ts",
+      "test/format1442.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "The English dictionaries of format (its default), for renderers of one's own; checked in test/format.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

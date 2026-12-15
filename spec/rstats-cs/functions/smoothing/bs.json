@@ -1,0 +1,530 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.bs",
+    "name": "bs",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric predictor values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SplineBasisOptions",
+            "default": {},
+            "description": "See {@link SplineBasisOptions}; controls degree, degrees of freedom, knots, and boundary knots.",
+            "options": [
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "knots",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The interior knots.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "degree",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.degree must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "intercept",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Include the first B-spline (an intercept column). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "boundaryKnots",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly [number, number] | readonly number[]",
+                "description": "The boundary knots. Default: the range of the non-missing x.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "warnOutside",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "bs only: warn when x is outside the boundary knots. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], options?: SplineBasisOptions): SplineBasis",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The B-spline basis of a piecewise polynomial of the given degree. Equivalent to `splines::bs()` in R.",
+    "details": [
+      "The default for options.df is not stated; when options.knots is given, options.df is ignored and the interior knots are taken from options.knots.",
+      "options.degree is truncated to an integer, as in R, so a non-integer degree such as 2.7 is used as 2.",
+      "options.boundaryKnots defaults to the range of the non-missing values of x.",
+      "options.warnOutside only controls a warning; x values outside the boundary knots do not cause an error.",
+      "Missing values in x are converted by naNumbers before the basis is computed."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the degree is below 1",
+        "message": "degree",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            {
+              "degree": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'degree' must be integer >= 1"
+      },
+      {
+        "when": "x has no non-missing value",
+        "message": "x",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no non-missing values of 'x'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Predictor values",
+        "help": "Numeric predictor values.",
+        "localized": {
+          "ja": {
+            "label": "予測変数の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of columns",
+        "help": "The number of columns (chooses the interior knots at quantiles of x; ignored when `knots` is given).",
+        "localized": {
+          "ja": {
+            "label": "列の数",
+            "help": "列の数です (x の分位点に内部の結び目を選びます。`knots` を与えたときは無視されます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.knots",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Interior knots",
+        "help": "The interior knots.",
+        "localized": {
+          "ja": {
+            "label": "内部の結び目",
+            "help": "内部の結び目です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.degree",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Polynomial degree",
+        "help": "bs only: the degree of the piecewise polynomial (truncated to an integer, as R). Default `3`.",
+        "localized": {
+          "ja": {
+            "label": "多項式の次数",
+            "help": "bs のみ: 区分多項式の次数です (R と同じく整数に切り捨てます)。既定は `3` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Include intercept",
+        "help": "Include the first B-spline (an intercept column). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "切片を含める",
+            "help": "最初の B スプライン (切片の列) を含めます。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.boundaryKnots",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Boundary knots",
+        "help": "The boundary knots. Default: the range of the non-missing x.",
+        "localized": {
+          "ja": {
+            "label": "境界の結び目",
+            "help": "境界の結び目です。既定は、欠測でない x の範囲です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.warnOutside",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Warn outside boundary",
+        "help": "bs only: warn when x is outside the boundary knots. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "境界外で警告",
+            "help": "bs のみ: x が境界の結び目の外にあるときに警告します。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bs",
+      "source": "src/models/splines.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nbs([1, 2, 3, 4, 5], { df: 4 }).knots; // [3]\n```"
+      ],
+      "throws": [
+        "RangeError for a degree below 1 or no non-missing x."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-splines.test.ts",
+      "test/options134.test.ts",
+      "test/rest133edge.test.ts",
+      "test/rest133splines.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/rest133.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rest133splines.test.ts",
+        "fixture": "test/fixtures/rest133.json#rest133-splines"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "bs",
+        "cases": 14
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-splines",
+        "rFunction": "bs",
+        "cases": 95
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-splines",
+        "rFunction": "predict.basis",
+        "cases": 33
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

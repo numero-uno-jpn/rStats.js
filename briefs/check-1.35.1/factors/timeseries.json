@@ -553,7 +553,7 @@
     "monthdays": {
       "axes": [],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["n","startPeriod","startYear"]],
       "factors": {
         "startYear": {"levels":[{"level":"default","absent":true},{"level":"1999","eq":[1999]},{"level":"2000","eq":[2000]},{"level":"2024","eq":[2024]},{"level":"<1000","range":[null,1000],"rep":1}],"edited":true},
         "startPeriod": {"levels":[{"level":"default","absent":true},{"level":"1","eq":[1]},{"level":"2..12","range":[2,13],"rep":3},{"level":">12","range":[13,null],"rep":14}],"edited":true},
@@ -564,7 +564,7 @@
     "easter": {
       "axes": [],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["n","startPeriod","startYear"]],
       "factors": {
         "startYear": {"levels":[{"level":"default","absent":true},{"level":"1999","eq":[1999]},{"level":"2000","eq":[2000]},{"level":"2024","eq":[2024]},{"level":"<1000","range":[null,1000],"rep":1}],"edited":true},
         "startPeriod": {"levels":[{"level":"default","absent":true},{"level":"1","eq":[1]},{"level":"2..12","range":[2,13],"rep":3},{"level":">12","range":[13,null],"rep":14}],"edited":true},
@@ -576,7 +576,7 @@
     "bizdays": {
       "axes": [],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["n","startPeriod","startYear"]],
       "factors": {
         "startYear": {"levels":[{"level":"default","absent":true},{"level":"1999","eq":[1999]},{"level":"2000","eq":[2000]},{"level":"2024","eq":[2024]},{"level":"<1000","range":[null,1000],"rep":1}],"edited":true},
         "startPeriod": {"levels":[{"level":"default","absent":true},{"level":"1","eq":[1]},{"level":"2..12","range":[2,13],"rep":3},{"level":">12","range":[13,null],"rep":14}],"edited":true},

@@ -1,0 +1,617 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-confint",
+    "name": "glmConfint",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "given",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "Result returned by {@link glm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmConfintOptions",
+            "default": {},
+            "description": "See {@link GlmConfintOptions}; selects coefficients, confidence level, and likelihood-ratio or score inference.",
+            "options": [
+              {
+                "id": "parm",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Indices of the coefficients (0-based, intercept first). Default: all.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.parm must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.parm must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "test",
+                "type": "string",
+                "required": false,
+                "tsType": "\"LRT\" | \"Rao\"",
+                "default": "LRT",
+                "description": "`\"LRT\"` (default; the likelihood ratio) or `\"Rao\"` (the score statistic).",
+                "acceptedValues": [
+                  "LRT",
+                  "Rao"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(given: GlmResult, options?: GlmConfintOptions): { lower: number[]; upper: number[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, and for a limit that the profile does not reach), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
+    "details": [
+      "Returns profile likelihood confidence intervals as lower and upper arrays, one entry per requested coefficient, with intercept first.",
+      "Coefficients that are aliased (not estimable) receive NaN limits, and so does any limit that the profile does not reach.",
+      "The profile equations are solved exactly, whereas R interpolates a spline through a grid of profile points; results may differ from R by up to about 5e-4 standard errors.",
+      "When parm is omitted, intervals are computed for all coefficients."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "test is neither \"LRT\" nor \"Rao\"",
+        "message": "invalid 'test'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "test": "Wald"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'test': Wald"
+      },
+      {
+        "when": "level is not strictly between 0 and 1",
+        "message": "'level' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "level": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'level' must be in (0, 1)"
+      },
+      {
+        "when": "a parm index is not an integer or lies outside 0 to p-1, where p is the number of coefficients",
+        "message": "invalid coefficient index 5",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "parm": [
+                5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid coefficient index 5"
+      },
+      {
+        "when": "a parm index is negative",
+        "message": "invalid coefficient index -1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "parm": [
+                -1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid coefficient index -1"
+      },
+      {
+        "when": "level is NaN",
+        "message": "'level' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "level": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "given",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parm",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Coefficients",
+        "help": "Indices of the coefficients (0-based, intercept first). Default: all.",
+        "localized": {
+          "ja": {
+            "label": "係数",
+            "help": "係数の添字です (0 始まり、切片が先頭)。既定: すべて。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 4,
+        "label": "Test statistic",
+        "help": "`\"LRT\"` (default; the likelihood ratio) or `\"Rao\"` (the score statistic).",
+        "localized": {
+          "ja": {
+            "label": "検定統計量",
+            "help": "`\"LRT\"` (既定。尤度比) または `\"Rao\"` (スコア統計量)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "LRT",
+            "help": "Likelihood ratio statistic (default)",
+            "localized": {
+              "ja": {
+                "help": "尤度比統計量 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Rao",
+            "help": "Score statistic",
+            "localized": {
+              "ja": {
+                "help": "スコア統計量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmConfint",
+      "source": "src/models/glmConfint.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nglmConfint(fit); // { lower: [-15.124, -0.065819], upper: [0.57792, 4.1592] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fix135-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/glmConfint.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142edge.test.ts",
+      "test/guide13.test.ts",
+      "test/issue179.test.ts",
+      "test/review64.test.ts",
+      "test/review66.test.ts",
+      "test/review67.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glmConfint.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmConfint.test.ts",
+        "fixture": "test/fixtures/glmConfint.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,738 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.iso-mds",
+    "name": "isoMDS",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "input",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DistResult | readonly (readonly number[])[]",
+            "description": "Dissimilarity result or square dissimilarity matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "IsoMDSOptions",
+            "default": {},
+            "description": "See {@link IsoMDSOptions}; controls the target dimension, initial configuration, and optimization.",
+            "options": [
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Number of output dimensions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "y",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "Initial configuration with one row per object and k columns.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 50,
+                "description": "Maximum number of reported iterations.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.maxit must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxit must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.001,
+                "description": "Relative stress-change tolerance for stopping.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.tol must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "p",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Minkowski power used to measure distances between configuration points.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.p must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(input: DistResult | readonly (readonly number[])[], options?: IsoMDSOptions): IsoMDSResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Kruskal's non-metric multidimensional scaling.\nEquivalent to R's `MASS::isoMDS()`.",
+    "details": [
+      "The input may be a DistResult or a square dissimilarity matrix; NA and infinite values are converted before the checks run.",
+      "The upper bound on k is n - 1, where n is the number of objects, so it cannot be stated as a fixed number.",
+      "Missing or infinite dissimilarities require an initial configuration in options.y.",
+      "options.y must have n rows of k columns, and all of its values must be finite.",
+      "maxit counts the reported iterations, and tol is the relative change in stress used for stopping."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "k is not an integer, is below 1, or is not less than the number of objects n",
+        "message": "'k' must be in {1, 2, ..",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "k": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be in {1, 2, ..  2}"
+      },
+      {
+        "when": "p is not finite or is not positive",
+        "message": "'p' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "p": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'p' must be positive"
+      },
+      {
+        "when": "maxit is not an integer or is negative",
+        "message": "'maxit' must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "maxit": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'maxit' must be non-negative"
+      },
+      {
+        "when": "tol is not finite or is not positive",
+        "message": "'tol' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "tol": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tol' must be positive"
+      },
+      {
+        "when": "the dissimilarities contain NA or infinite values and no initial configuration options.y is given",
+        "message": "an initial configuration must be supplied with NA/Infs in 'd'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  0,
+                  {
+                    "$num": "NaN"
+                  },
+                  1
+                ],
+                [
+                  {
+                    "$num": "NaN"
+                  },
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.y does not have n rows each with k columns",
+        "message": "invalid initial configuration",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "y": [
+                [
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.y contains a non-finite value",
+        "message": "initial configuration must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            {
+              "y": [
+                [
+                  0,
+                  {
+                    "$num": "NaN"
+                  }
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Dissimilarities",
+        "help": "Dissimilarity result or square dissimilarity matrix.",
+        "localized": {
+          "ja": {
+            "label": "非類似度"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Output dimensions",
+        "help": "Number of output dimensions.",
+        "localized": {
+          "ja": {
+            "label": "出力次元数",
+            "help": "出力する次元数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.y",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Initial configuration",
+        "help": "Initial configuration with one row per object and k columns.",
+        "localized": {
+          "ja": {
+            "label": "初期配置",
+            "help": "オブジェクトごとに 1 行、k 列を持つ初期配置です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Maximum iterations",
+        "help": "Maximum number of reported iterations.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "報告する反復の最大回数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Stress tolerance",
+        "help": "Relative stress-change tolerance for stopping.",
+        "localized": {
+          "ja": {
+            "label": "ストレス許容誤差",
+            "help": "停止判定に使用するストレス変化の相対許容誤差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.p",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Minkowski power",
+        "help": "Minkowski power used to measure distances between configuration points.",
+        "localized": {
+          "ja": {
+            "label": "Minkowski のべき指数",
+            "help": "配置の点間距離の測定に使用する Minkowski のべき指数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "isoMDS",
+      "source": "src/multivariate/isoMDS.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/check1351Fixes-p2g.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-multivariate-mds.test.ts",
+      "test/isoMDS.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/isomds.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/isoMDS.test.ts",
+        "fixture": "test/fixtures/isomds.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-mds",
+        "rFunction": "isoMDS",
+        "cases": 113
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

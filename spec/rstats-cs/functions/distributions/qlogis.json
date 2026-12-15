@@ -1,0 +1,234 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qlogis",
+    "name": "qlogis",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized quantile evaluation.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "logistic-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "location",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Location parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Positive scale parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "LocationScaleParams & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, options?: LocationScaleParams & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the quantile of the logistic distribution.",
+    "details": [
+      "Q(p) = location + scale log(p / (1 − p)).",
+      "The support is the real line. scale must be strictly positive; invalid scale values produce NaN.",
+      "lowerTail defaults to true; false selects the upper tail. logP defaults to false; true uses natural-log probability input or output.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The defaults are location = 0 and scale = 1.",
+      "NaN in the input or parameters propagates to the result."
+    ],
+    "statisticalNotes": [
+      "The lower- and upper-tail conventions are selected independently of the probability log scale."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for qlogis.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "options.location",
+        "widget": "number-input",
+        "label": "location",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "label": "scale",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qlogis",
+      "source": "src/distributions/logistic.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simple.test.ts",
+        "fixture": "test/fixtures/qlogis.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "qlogis",
+        "cases": 633
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qlogis",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqlogis(0.75);                            // 1.0986122886681096\nqlogis(0.9, { location: 1, scale: 2 });  // 5.394449154672439\n```"
+      ],
+      "returns": [
+        "The quantile(s)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

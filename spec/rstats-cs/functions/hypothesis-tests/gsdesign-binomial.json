@@ -1,0 +1,831 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.gsdesign-binomial",
+    "name": "gsdesignBinomial",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "ifrac",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The information fractions of the looks, increasing in (0, 1], the last 1.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "pC",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "The probability of success of the control (standard) therapy, in (0, 1).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "pC must be > 0 and < 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "pE",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "The probability of success of the experimental therapy, in (0, 1), not pC.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "pE must be > 0 and < 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GsdesignBinomialOptions",
+            "default": {},
+            "description": "See {@link GsdesignBinomialOptions}.",
+            "options": [
+              {
+                "id": "pooledVariance",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Standardise by the pooled variance p̄(1 − p̄)(1 + 1/r) instead of pC(1 − pC) + pE(1 − pE)/r. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "CPS",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Casagrande, Pike and Smith's continuity correction of the sample size. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "r",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.r must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sigLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level (type I error), in (0, 1). Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.sigLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "power",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.8,
+                "description": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "deltaEb",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "deltaFb",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"one.sided\" | \"two.sided\" | (string & {})",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"one.sided\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"one.sided\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(ifrac: readonly number[], pC: number, pE: number, options?: GsdesignBinomialOptions): GsdesignResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Group sequential design for comparing two proportions, as {@link gsdesignNormal} with the variance of the difference\nof the proportions. Equivalent to `clinfun::gsdesign.binomial()` in R.\n\nThe control arm's size is θ² v/(pE − pC)² with v = pC(1 − pC) + pE(1 − pE)/r, or p̄(1 − p̄)(1 + 1/r) with the pooled\np̄ = (pC + r pE)/(1 + r) (`pooledVariance`); with `CPS` it is corrected as Casagrande, Pike and Smith (Fleiss, Tytun\nand Ury for r ≠ 1), n/4 (1 + sqrt(1 + 2(r + 1)/(r n |pE − pC|)))². The total of both arms is (1 + r) times it.",
+    "details": [
+      "The control arm size is θ² v/(pE − pC)², where v is the pC(1 − pC) + pE(1 − pE)/r variance by default, or the pooled variance when pooledVariance is true; the total over both arms is (1 + r) times the control arm size.",
+      "With CPS true (the default) the sample size is corrected by the Casagrande, Pike and Smith formula (Fleiss, Tytun and Ury for r ≠ 1); CPS false gives the uncorrected size.",
+      "With alternative \"two.sided\" (the default) the test level is sigLevel / 2 one-sided; with \"one.sided\" it is sigLevel. The power must exceed this one-sided level, which the function checks against sigLevel.",
+      "Omitting deltaFb gives no futility boundary; deltaEb has no default stated in the signature beyond the O'Brien-Fleming value 0.5 used for the efficacy boundary.",
+      "Example: gsdesignBinomial([0.5, 1], 0.3, 0.5).sampleSize is about 201.43."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "ifrac is not an array",
+        "message": "ifrac",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            0.3,
+            0.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "gsdesignBinomial: 'ifrac' must be an array of numbers"
+      },
+      {
+        "when": "pC and pE are equal",
+        "message": "'pC' and 'pE' must differ",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0.3,
+            0.3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "gsdesignBinomial: 'pC' and 'pE' must differ"
+      },
+      {
+        "when": "a probability is outside (0, 1)",
+        "message": "pC",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            1.2,
+            0.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "gsdesignBinomial: 'pC' must be in (0, 1)"
+      },
+      {
+        "when": "the information fractions do not increase to 1",
+        "message": "ifrac",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              0.4
+            ],
+            0.3,
+            0.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "gsdesignBinomial: 'ifrac' must increase in (0, 1]"
+      },
+      {
+        "when": "an option is given as null",
+        "message": "CPS",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0.3,
+            0.5,
+            {
+              "CPS": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing value where TRUE/FALSE needed: 'CPS' is null"
+      },
+      {
+        "when": "an unknown option name is given",
+        "message": "unknown option 'foo' for gsdesignBinomial",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0.3,
+            0.5,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for gsdesignBinomial (known: pooledVariance, CPS, r, sigLevel, power, deltaEb, deltaFb, alternative)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "ifrac",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Information fractions",
+        "help": "The information fractions of the looks, increasing in (0, 1], the last 1.",
+        "localized": {
+          "ja": {
+            "label": "情報分率",
+            "help": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pC",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Control success probability",
+        "help": "The probability of success of the control (standard) therapy, in (0, 1).",
+        "localized": {
+          "ja": {
+            "label": "対照群の成功確率",
+            "help": "対照 (標準) 治療の成功確率で、(0, 1) の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pE",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Experimental success probability",
+        "help": "The probability of success of the experimental therapy, in (0, 1), not pC.",
+        "localized": {
+          "ja": {
+            "label": "実験群の成功確率",
+            "help": "実験治療の成功確率で、(0, 1) の値です。pC と異なるものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pooledVariance",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Pooled variance",
+        "help": "Standardise by the pooled variance p̄(1 − p̄)(1 + 1/r) instead of pC(1 − pC) + pE(1 − pE)/r. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "合併分散",
+            "help": "pC(1 − pC) + pE(1 − pE)/r の代わりに、合併分散 p̄(1 − p̄)(1 + 1/r) で標準化します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.CPS",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Continuity correction",
+        "help": "Casagrande, Pike and Smith's continuity correction of the sample size. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "連続修正",
+            "help": "標本サイズに Casagrande、Pike、Smith の連続修正を行います。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Allocation ratio",
+        "help": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "割り付け比",
+            "help": "割り付けの比です: 対照 1 に対して実験群 r で、正の数です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigLevel",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Significance level",
+        "help": "The significance level (type I error), in (0, 1). Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準 (第 1 種の過誤) で、(0, 1) の値です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Power",
+        "help": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検出力で、(0, 1) の値かつ検定の片側の水準 (両側なら `sigLevel / 2`、片側なら `sigLevel`) より大きい値です。片側の水準は\n効果がないときの検出力です。既定は `0.8`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deltaEb",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Efficacy boundary exponent",
+        "help": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+        "localized": {
+          "ja": {
+            "label": "有効性境界の指数",
+            "help": "有効性の境界 C t^(-deltaEb) の指数です: `0` は Pocock、`0.5` は O'Brien-Fleming (既定) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deltaFb",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Futility boundary exponent",
+        "help": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+        "localized": {
+          "ja": {
+            "label": "無益性境界の指数",
+            "help": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 11,
+        "label": "Alternative hypothesis",
+        "help": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "gsdesignBinomial",
+      "source": "src/htest/gsdesign.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\ngsdesignBinomial([0.5, 1], 0.3, 0.5).sampleSize; // 201.43339963489768\n```"
+      ],
+      "returns": [
+        "See {@link GsdesignResult}."
+      ],
+      "throws": [
+        "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1,\nprobabilities outside (0, 1) or equal, or an invalid option."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-power.test.ts",
+      "test/gsdesign.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/gsdesign.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/gsdesign.test.ts",
+        "fixture": "test/fixtures/gsdesign.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-power",
+        "rFunction": "gsdesign.binomial",
+        "cases": 105
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

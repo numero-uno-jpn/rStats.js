@@ -1,0 +1,306 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.lm-rstandard",
+    "name": "lmRstandard",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmResult",
+            "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmRstandardOptions",
+            "default": {},
+            "description": "See {@link LmRstandardOptions}; selects the standardized-residual type.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"predictive\" | \"sd.1\"",
+                "default": "sd.1",
+                "description": "`\"sd.1\"` (default): the internally studentized residuals r / (s sqrt(1 - h)); `\"predictive\"`: the leave-one-out\nprediction errors r / (1 - h) (r the residual times the square root of the weight) (as R's `type`).",
+                "acceptedValues": [
+                  "sd.1",
+                  "predictive"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmResult, options?: LmRstandardOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The standardized residuals of a linear model, one per row of non-zero weight. Equivalent to R's `rstandard()`. For\nan `lm` fit; NaN for a row of leverage 1.",
+    "details": [
+      "The result has one value per row of non-zero weight, in row order; rows of zero weight are omitted.",
+      "Rows with leverage equal to 1 give NaN, because the internal scale term 1 - h is zero.",
+      "The default type is \"sd.1\"; \"predictive\" uses the residual times the square root of the weight, divided by 1 - h."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.type is neither \"sd.1\" nor \"predictive\"",
+        "message": "'type' must be \"sd.1\" or \"predictive\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  10
+                ],
+                [
+                  1.1,
+                  1.9,
+                  3.2,
+                  3.9,
+                  7
+                ]
+              ]
+            },
+            {
+              "type": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' must be \"sd.1\" or \"predictive\""
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Residual type",
+        "help": "`\"sd.1\"` (default): the internally studentized residuals r / (s sqrt(1 - h)); `\"predictive\"`: the leave-one-out\nprediction errors r / (1 - h) (r the residual times the square root of the weight) (as R's `type`).",
+        "localized": {
+          "ja": {
+            "label": "残差の種類",
+            "help": "`\"sd.1\"` (既定): 内部スチューデント化残差 r / (s sqrt(1 - h)) です。`\"predictive\"`: その行を除いた予測誤差 r / (1 - h) です (r は残差に重みの平方根を掛けた値。R の `type` と同じ)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "sd.1",
+            "help": "Internally studentized residuals, r / (s sqrt(1 - h))",
+            "localized": {
+              "ja": {
+                "help": "内部スチューデント化残差 r / (s sqrt(1 - h))"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "predictive",
+            "help": "Leave-one-out prediction errors, r / (1 - h)",
+            "localized": {
+              "ja": {
+                "help": "予測誤差 r / (1 - h)（除外後の予測誤差）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lmRstandard",
+      "source": "src/models/lmInfluence.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nlmRstandard(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));\n```"
+      ],
+      "throws": [
+        "RangeError for an unknown `type`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/guide14.test.ts",
+      "test/naaction143review.test.ts",
+      "test/plot.test.ts",
+      "test/plotstats.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/plotstats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plotstats.test.ts",
+        "fixture": "test/fixtures/plotstats.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

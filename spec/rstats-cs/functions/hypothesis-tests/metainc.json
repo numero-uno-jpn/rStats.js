@@ -1,0 +1,1100 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.metainc",
+    "name": "metainc",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "e1",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Number of events in the first group for each study.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "e1 must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "t1",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Person-time at risk in the first group for each study.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "e2",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Number of events in the second group for each study.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "e2 must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "t2",
+            "position": 4,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Person-time at risk in the second group for each study.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 5,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MetaincOptions",
+            "default": {},
+            "description": "See {@link MetaincOptions} and {@link MetaCommonOptions}.",
+            "options": [
+              {
+                "id": "sm",
+                "type": "string",
+                "required": false,
+                "tsType": "\"IRD\" | \"IRR\"",
+                "default": "IRR",
+                "description": "Effect measure: incidence-rate ratio (default) or incidence-rate difference.",
+                "acceptedValues": [
+                  "IRR",
+                  "IRD"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Inverse\" | \"MH\"",
+                "default": "MH",
+                "description": "Pooling method: Mantel-Haenszel (default) or inverse variance.",
+                "acceptedValues": [
+                  "MH",
+                  "Inverse"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "incr",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.5,
+                "description": "Continuity correction for zero-event studies. Default 0.5.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "methodTau",
+                "type": "string",
+                "required": false,
+                "tsType": "MetaTauMethod",
+                "default": "REML",
+                "description": "The between-study variance estimator (default \"REML\").",
+                "acceptedValues": [
+                  "DL",
+                  "HE",
+                  "HS",
+                  "SJ",
+                  "ML",
+                  "REML",
+                  "EB",
+                  "PM"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "methodRandomCi",
+                "type": "string",
+                "required": false,
+                "tsType": "\"HK\" | \"classic\"",
+                "description": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
+                "acceptedValues": [
+                  "classic",
+                  "HK"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "methodTauCi",
+                "type": "string",
+                "required": false,
+                "tsType": "\"BJ\" | \"J\" | \"QP\"",
+                "default": "J",
+                "description": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
+                "acceptedValues": [
+                  "QP",
+                  "J",
+                  "BJ"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levelMa",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levelPredict",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levelHetstat",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(e1: readonly number[], t1: readonly number[], e2: readonly number[], t2: readonly number[], options?: MetaincOptions): MetaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67). {@link metacum } and {@link metainf } pool the steps of an MH fit with MH,\nas meta.\nEquivalent to `meta::metainc()` in R.",
+    "details": [
+      "The default pooling is Mantel-Haenszel without continuity increments (Greenland and Robins 1985); method \"Inverse\" pools study estimates by inverse variance.",
+      "For study-level values, zero events in a study are increased by incr (default 0.5) before computing the study estimate and its variance.",
+      "level changes only the study intervals; levelMa, levelPredict and levelHetstat keep their own defaults of 0.95 whatever level is.",
+      "metacum and metainf pool the steps of a Mantel-Haenszel fit with Mantel-Haenszel pooling, as in meta.",
+      "The function is equivalent to meta::metainc() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "an event count in e1 or e2 is negative",
+        "message": "metainc: events must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              -2
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              20
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "metainc: events must be finite and non-negative"
+      },
+      {
+        "when": "an event count in e1 or e2 is infinite or NaN",
+        "message": "metainc: events must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "Infinity"
+              }
+            ],
+            [
+              10
+            ],
+            [
+              1
+            ],
+            [
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "metainc: events must be finite and non-negative"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "e1",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Events, group 1",
+        "help": "Number of events in the first group for each study.",
+        "localized": {
+          "ja": {
+            "label": "群1のイベント数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "t1",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Person-time, group 1",
+        "help": "Person-time at risk in the first group for each study.",
+        "localized": {
+          "ja": {
+            "label": "群1の人時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "e2",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Events, group 2",
+        "help": "Number of events in the second group for each study.",
+        "localized": {
+          "ja": {
+            "label": "群2のイベント数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "t2",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Person-time, group 2",
+        "help": "Person-time at risk in the second group for each study.",
+        "localized": {
+          "ja": {
+            "label": "群2の人時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sm",
+        "widget": "select",
+        "order": 5,
+        "label": "Effect measure",
+        "help": "Effect measure: incidence-rate ratio (default) or incidence-rate difference.",
+        "localized": {
+          "ja": {
+            "label": "効果指標"
+          }
+        },
+        "choices": [
+          {
+            "value": "IRR",
+            "help": "Incidence-rate ratio (default)",
+            "localized": {
+              "ja": {
+                "help": "発生率比 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "IRD",
+            "help": "Incidence-rate difference",
+            "localized": {
+              "ja": {
+                "help": "発生率差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 6,
+        "label": "Pooling method",
+        "help": "Pooling method: Mantel-Haenszel (default) or inverse variance.",
+        "localized": {
+          "ja": {
+            "label": "統合方法"
+          }
+        },
+        "choices": [
+          {
+            "value": "MH",
+            "help": "Mantel-Haenszel pooling (default)",
+            "localized": {
+              "ja": {
+                "help": "Mantel-Haenszel 法 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Inverse",
+            "help": "Inverse-variance pooling",
+            "localized": {
+              "ja": {
+                "help": "逆分散法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.incr",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Continuity correction",
+        "help": "Continuity correction for zero-event studies. Default 0.5.",
+        "localized": {
+          "ja": {
+            "label": "連続性補正"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodTau",
+        "widget": "select",
+        "order": 8,
+        "label": "Between-study variance estimator",
+        "help": "The between-study variance estimator (default \"REML\").",
+        "localized": {
+          "ja": {
+            "label": "研究間分散の推定法",
+            "help": "研究間分散の推定量です (既定 \"REML\")。"
+          }
+        },
+        "choices": [
+          {
+            "value": "DL",
+            "help": "DerSimonian-Laird estimator",
+            "localized": {
+              "ja": {
+                "help": "DerSimonian-Laird 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HE",
+            "help": "Hedges estimator",
+            "localized": {
+              "ja": {
+                "help": "Hedges 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HS",
+            "help": "Hunter-Schmidt estimator",
+            "localized": {
+              "ja": {
+                "help": "Hunter-Schmidt 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "SJ",
+            "help": "Sidik-Jonkman estimator",
+            "localized": {
+              "ja": {
+                "help": "Sidik-Jonkman 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ML",
+            "help": "Maximum-likelihood estimator",
+            "localized": {
+              "ja": {
+                "help": "最尤推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "REML",
+            "help": "Restricted maximum likelihood (default)",
+            "localized": {
+              "ja": {
+                "help": "制限付き最尤推定量 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "EB",
+            "help": "Empirical Bayes estimator",
+            "localized": {
+              "ja": {
+                "help": "経験ベイズ推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PM",
+            "help": "Paule-Mandel estimator",
+            "localized": {
+              "ja": {
+                "help": "Paule-Mandel 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodRandomCi",
+        "widget": "select",
+        "order": 9,
+        "label": "Random-effects CI method",
+        "help": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
+        "localized": {
+          "ja": {
+            "label": "ランダム効果の区間法",
+            "help": "\"classic\" (正規分布、既定) または \"HK\" (Hartung-Knapp、k - 1 の t 分布) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "classic",
+            "help": "Normal distribution (default)",
+            "localized": {
+              "ja": {
+                "help": "正規分布 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HK",
+            "help": "Hartung-Knapp t distribution on k - 1",
+            "localized": {
+              "ja": {
+                "help": "Hartung-Knapp 法、k - 1 の t 分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodTauCi",
+        "widget": "select",
+        "order": 10,
+        "label": "Tau2 interval method",
+        "help": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
+        "localized": {
+          "ja": {
+            "label": "tau2 区間の方法",
+            "help": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "QP",
+            "help": "Q-profile interval (default unless DL)",
+            "localized": {
+              "ja": {
+                "help": "Q プロファイル区間 (DL 以外の既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "J",
+            "help": "Jackson interval (default for DL)",
+            "localized": {
+              "ja": {
+                "help": "Jackson 区間 (DL の既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "BJ",
+            "help": "Biggerstaff-Jackson interval",
+            "localized": {
+              "ja": {
+                "help": "Biggerstaff-Jackson 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Study confidence level",
+        "help": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+        "localized": {
+          "ja": {
+            "label": "研究の信頼水準",
+            "help": "研究ごとの区間の信頼水準です (既定は 0.95)。meta と同じく、統合区間には影響しません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelMa",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Pooled confidence level",
+        "help": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
+        "localized": {
+          "ja": {
+            "label": "統合区間の信頼水準",
+            "help": "統合区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.ma と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelPredict",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Prediction interval level",
+        "help": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
+        "localized": {
+          "ja": {
+            "label": "予測区間の水準",
+            "help": "予測区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.predict と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelHetstat",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Heterogeneity interval level",
+        "help": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
+        "localized": {
+          "ja": {
+            "label": "異質性区間の水準",
+            "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "metainc",
+      "source": "src/meta/metaother.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz135-meta.test.ts",
+      "test/meta.test.ts",
+      "test/meta134.test.ts",
+      "test/metaEdge120.test.ts",
+      "test/metaLevel121.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/meta.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/meta.test.ts",
+        "fixture": "test/fixtures/meta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "metainc",
+        "cases": 12
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

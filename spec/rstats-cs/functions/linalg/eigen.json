@@ -1,0 +1,409 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.eigen",
+    "name": "eigen",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EigenOptions",
+            "default": {},
+            "description": "See {@link EigenOptions}.",
+            "options": [
+              {
+                "id": "symmetric",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Treat the matrix as symmetric (only its lower triangle is then used). Default: detected automatically,\nlike R's `isSymmetric()` (relative difference between the matrix and its transpose at most `100 * eps`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "onlyValues",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute only the eigenvalues. Default: `false`. R's `only.values`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: EigenOptions): EigenResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Eigenvalues and eigenvectors of a square matrix. Equivalent to R's `eigen()`.\n\nSymmetric matrices use tridiagonalization and the implicit QL method; other matrices use Hessenberg reduction\nand the Francis double-shift QR method, after balancing the matrix as LAPACK's `dgebal` does. R uses LAPACK, so eigenvalues agree up to rounding, but\neigenvector signs may differ from R (both are correct); for repeated eigenvalues the basis may differ.\nComplex eigenvalues and eigenvectors are returned as separate real and imaginary parts (`valuesIm`,\n`vectorsIm`). Each complex eigenvector is scaled to unit length with its largest component real and positive.\nThrows on `NaN` or infinite values.",
+    "details": [
+      "When options.symmetric is true, only the lower triangle of the matrix is used; when it is not given, symmetry is detected as in R's isSymmetric().",
+      "Eigenvalues of a non-symmetric matrix may be complex; they are returned as values (real parts) and valuesIm (imaginary parts), and complex eigenvectors as vectors and vectorsIm.",
+      "Each complex eigenvector is scaled to unit length with its largest component real and positive.",
+      "Every entry of x must be finite; NaN and infinite entries are rejected, so the matrix must be finite before the decomposition runs.",
+      "Eigenvector signs and bases for repeated eigenvalues may differ from R, although the decomposition is equally correct."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x is not square (rows and columns differ)",
+        "message": "must be square",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix must be square (got 2 x 3)"
+      },
+      {
+        "when": "x has zero dimension (an empty matrix)",
+        "message": "the matrix has zero dimension",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix has zero dimension"
+      },
+      {
+        "when": "x contains a NaN entry",
+        "message": "the matrix contains NaN or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                {
+                  "$num": "NaN"
+                },
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix contains NaN or infinite values"
+      },
+      {
+        "when": "x contains an infinite entry",
+        "message": "the matrix contains NaN or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                {
+                  "$num": "Infinity"
+                },
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix contains NaN or infinite values"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Square matrix",
+        "help": "A square matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "正方行列",
+            "help": "正方行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.symmetric",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Symmetric matrix",
+        "help": "Treat the matrix as symmetric (only its lower triangle is then used). Default: detected automatically,\nlike R's `isSymmetric()` (relative difference between the matrix and its transpose at most `100 * eps`).",
+        "localized": {
+          "ja": {
+            "label": "対称行列",
+            "help": "行列を対称として扱います (その場合は下三角だけを使います)。既定: 自動的に判定されます。\nR の `isSymmetric()` と同じです (行列とその転置の相対差が最大でも `100 * eps` です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.onlyValues",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Eigenvalues only",
+        "help": "Compute only the eigenvalues. Default: `false`. R's `only.values`.",
+        "localized": {
+          "ja": {
+            "label": "固有値のみ",
+            "help": "固有値だけを計算します。既定: `false` です。R の `only.values` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "eigen",
+      "source": "src/linalg/eigen.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nconst e = eigen([[2, 1], [1, 2]]);\ne.values;  // [3, 1]\ne.vectors; // [[0.7071, 0.7071], [0.7071, -0.7071]] (signs may differ from R)\n\neigen([[0, -1], [1, 0]]); // { values: [0, 0], valuesIm: [1, -1] }\n```"
+      ],
+      "returns": [
+        "The eigenvalues and eigenvectors. See {@link EigenResult}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/eigen.test.ts",
+      "test/eigenScaling.test.ts",
+      "test/errors.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue131.test.ts",
+      "test/issue267.test.ts",
+      "test/issue99.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/linalg-invariants.test.ts",
+      "test/review29.test.ts",
+      "test/sandwichApi.test.ts",
+      "test/symmetricLeading.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/eigenGeneral.json",
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/eigen.test.ts",
+        "fixture": "test/fixtures/eigenGeneral.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "eigen",
+        "cases": 43
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "eigen",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

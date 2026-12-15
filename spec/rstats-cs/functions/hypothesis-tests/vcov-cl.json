@@ -1,0 +1,813 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.vcov-cl",
+    "name": "vcovCL",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RobustFit",
+            "description": "The result of {@link lm } or {@link glm }.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == \"lm\" or value == \"glm\"",
+                "message": "fit must be one of \"lm\", \"glm\"",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "VcovCLOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "cluster",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | Int32Array<ArrayBufferLike> | readonly (Float64Array<ArrayBufferLike> | Int32Array<ArrayBufferLike> | readonly ClusterLabel[])[] | readonly ClusterLabel[]",
+                "description": "The clusters: one label per input row of the fit (the rows the fit dropped for a missing value are dropped here\ntoo), an array or a typed array, or for multi-way clustering an array of such arrays, one per clustering\ndimension. Default: every observation its own cluster.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "VcovCLType",
+                "default": "HC1",
+                "description": "`\"HC0\"` (alias `\"HC\"`), `\"HC1\"`, `\"HC2\"` or `\"HC3\"`. Default `\"HC1\"` for an lm fit and `\"HC0\"` for a glm fit, as sandwich.",
+                "acceptedValues": [
+                  "HC",
+                  "HC0",
+                  "HC1",
+                  "HC2",
+                  "HC3"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cadjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Multiply each clustering term by G / (G - 1), G its number of clusters. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "multi0",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Multi-way clustering: use clusters of one observation for the intersection of all dimensions, without the\nadjustments G / (G - 1) and HC1's (n - 1) / (n - k); with one dimension (as R) its clusters without those\nadjustments. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "fix",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Set negative eigenvalues of the result to 0. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sandwich",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Return the sandwich (default `true`) or the meat only (`false`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: RobustFit, options?: VcovCLOptions): VcovResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. Equivalent to R's\n`sandwich::vcovCL()`.\n\nThe meat sums the estimating functions within each cluster (Zeileis, Köll and Graham 2020), times G / (G - 1) with\n`cadjust`; HC1 multiplies by (n - 1) / (n - k). Several clustering dimensions are combined by inclusion and exclusion\nover all their intersections, each term with its own G (Cameron, Gelbach and Miller 2011); `multi0` uses clusters of\none observation for the full intersection, without the adjustments G / (G - 1) and (n - 1) / (n - k) (with one\ndimension, as R, the clusters are kept and only the adjustments are dropped). HC2 and HC3 adjust each cluster's residuals by (I - H_gg)^-1/2 or\n(I - H_gg)^-1 in the symmetric form of Bell and McCaffrey (2002) (for HC3 the leave-one-cluster-out jackknife),\nwhich is sandwich's for an unweighted lm; sandwich transposes the adjustment for a weighted lm or a glm. A singular\nblock (cluster fixed effects) is an error. `fix` sets negative eigenvalues to 0.\n\nThe default type is HC1 for an lm and HC0 for a glm, as sandwich. Without `cluster` each observation is its own\ncluster. G is the number of distinct labels among the rows used (labels are compared as text, numbers with 15\nsignificant digits as R's `as.character`: 1 and 1 + 2^-52, or 0.1 + 0.2 and 0.3, are one label); intersections of\ndimensions are tuples of labels; at least two clusters are needed. Rows of prior weight 0 are left out. HC1 needs\nmore observations than coefficients. Data far from 1 as {@link vcovHC} (the same record of the units, lost by a copy\nof the matrix); with `fix`, a negative eigenvalue is set to 0 in the units of the largest coefficient's variance, so\nthat coefficients whose scale is about 2^537 or more below it then get variance 0. See docs/differences-from-r.md.",
+    "details": [
+      "The default type is HC1 for an lm fit and HC0 for a glm fit; without cluster each observation is its own cluster.",
+      "G counts the distinct labels among the rows used, compared as text with numbers taken to 15 significant digits; rows of prior weight 0 are left out.",
+      "Multi-way clustering combines the dimensions by inclusion and exclusion over their intersections, each term with its own G; the intersections are tuples of labels.",
+      "For HC2 and HC3 with a weighted lm or a glm, the adjustment is transposed relative to the unweighted lm case, as in sandwich.",
+      "With fix, a negative eigenvalue is set to 0 in the units of the largest coefficient's variance, so very small-scaled coefficients may get variance 0."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fit is not the result of lm or glm",
+        "message": "'fit' must be the result of lm or glm",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "not a fit"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'fit' must be the result of lm or glm"
+      },
+      {
+        "when": "cluster has a different number of labels than the observations used by the fit",
+        "message": "number of observations in 'cluster' and 'estfun()' do not match",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "cluster": [
+                "a",
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "number of observations in 'cluster' and 'estfun()' do not match"
+      },
+      {
+        "when": "the clustering has fewer than two distinct clusters",
+        "message": "at least two clusters are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "cluster": [
+                "a",
+                "a",
+                "a",
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least two clusters are needed"
+      },
+      {
+        "when": "type is HC1 and there are not more observations than coefficients",
+        "message": "HC1 covariances need more observations than coefficients",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2
+                  ],
+                  "x": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "HC1"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "HC1 covariances need more observations than coefficients"
+      },
+      {
+        "when": "type is not one of the listed choices",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "HC4"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “HC”, “HC0”, “HC1”, “HC2”, “HC3”"
+      },
+      {
+        "when": "cadjust is not true or false",
+        "message": "'cadjust' must be true or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "cadjust": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'cadjust' must be true or false"
+      },
+      {
+        "when": "cluster is neither an array of labels nor an array of such arrays",
+        "message": "'cluster' must be an array of labels or an array of such arrays",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "cluster": "abcd"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'cluster' must be an array of labels or an array of such arrays"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The result of {@link lm } or {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link lm} または {@link glm} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cluster",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Clusters",
+        "help": "The clusters: one label per input row of the fit (the rows the fit dropped for a missing value are dropped here\ntoo), an array or a typed array, or for multi-way clustering an array of such arrays, one per clustering\ndimension. Default: every observation its own cluster.",
+        "localized": {
+          "ja": {
+            "label": "クラスター",
+            "help": "クラスターです。当てはめの入力の行ごとに 1 つのラベルを指定します (当てはめが欠測値のために除いた行は、ここでも除きます)。\n配列または型付き配列です。多元のクラスター化の場合は、そのような配列の配列で、クラスター化の次元ごとに 1 つです。\n既定: 観測値ごとに、それぞれ単独のクラスター。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Covariance type",
+        "help": "`\"HC0\"` (alias `\"HC\"`), `\"HC1\"`, `\"HC2\"` or `\"HC3\"`. Default `\"HC1\"` for an lm fit and `\"HC0\"` for a glm fit, as sandwich.",
+        "localized": {
+          "ja": {
+            "label": "共分散の型",
+            "help": "型です: `\"HC0\"` (別名 `\"HC\"`)、`\"HC1\"`、`\"HC2\"`、または `\"HC3\"`。既定は、lm の当てはめでは `\"HC1\"`、glm の当てはめでは `\"HC0\"` です (sandwich と同じ)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "HC",
+            "help": "Alias of HC0, the basic sandwich",
+            "localized": {
+              "ja": {
+                "help": "HC0 の別名です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC0",
+            "help": "Basic sandwich without small-sample adjustment",
+            "localized": {
+              "ja": {
+                "help": "小標本調整のない基本的なサンドイッチです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC1",
+            "help": "HC0 scaled by (n - 1) / (n - k)",
+            "localized": {
+              "ja": {
+                "help": "(n - 1) / (n - k) を掛けた HC0 です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC2",
+            "help": "Leverage-adjusted residuals, symmetric Bell-McCaffrey form",
+            "localized": {
+              "ja": {
+                "help": "レバレッジで調整した残差による、対称な Bell-McCaffrey 形です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC3",
+            "help": "Leave-one-cluster-out jackknife residuals",
+            "localized": {
+              "ja": {
+                "help": "1 クラスターを除いたジャックナイフの残差です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cadjust",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Cluster adjustment",
+        "help": "Multiply each clustering term by G / (G - 1), G its number of clusters. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "クラスター調整",
+            "help": "クラスター化の各項に G / (G - 1) を掛けます。G はそのクラスターの数です。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.multi0",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Zero-cluster intersection",
+        "help": "Multi-way clustering: use clusters of one observation for the intersection of all dimensions, without the\nadjustments G / (G - 1) and HC1's (n - 1) / (n - k); with one dimension (as R) its clusters without those\nadjustments. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "多元の 0 クラスター",
+            "help": "多元のクラスター化: すべての次元の交わりには、観測値 1 つからなるクラスターを使い、G / (G - 1) と HC1 の (n - 1) / (n - k) の調整は行いません。次元が 1 つのときは (R と同じく) そのクラスターを使い、それらの調整は行いません。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fix",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Fix negative eigenvalues",
+        "help": "Set negative eigenvalues of the result to 0. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "負の固有値を修正",
+            "help": "結果の負の固有値を 0 にします。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sandwich",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Return full sandwich",
+        "help": "Return the sandwich (default `true`) or the meat only (`false`).",
+        "localized": {
+          "ja": {
+            "label": "サンドイッチ全体を返す",
+            "help": "サンドイッチ全体 (既定は `true`) か、meat (中央の行列) のみ (`false`) を返します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "vcovCL",
+      "source": "src/models/sandwich.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst fit = lm([1, 2, 3, 4, 5, 6, 7, 8], [1.2, 1.9, 3.2, 3.8, 5.3, 5.9, 7.1, 8.2]);\nvcovCL(fit, { cluster: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"d\", \"d\"] }).vcov;\n// [[0.002257, -0.00053463], [-0.00053463, 0.00016363]] (HC1)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-bsw.test.ts",
+      "test/coeftest.test.ts",
+      "test/fitState.test.ts",
+      "test/fuzz1351-tests-Bsw.test.ts",
+      "test/metafor135.test.ts",
+      "test/sandwich.test.ts",
+      "test/sandwichApi.test.ts",
+      "test/sandwichScale.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/vcovCL.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/sandwich.test.ts",
+        "fixture": "test/fixtures/vcovCL.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bsw",
+        "rFunction": "vcovCL",
+        "cases": 191
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

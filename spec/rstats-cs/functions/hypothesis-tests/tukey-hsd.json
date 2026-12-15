@@ -1,0 +1,479 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.tukey-hsd",
+    "name": "TukeyHSD",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "Sample | readonly Sample[]",
+            "description": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "g",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TukeyHSDOptions | readonly GroupLabel[] | undefined",
+            "options": [
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "g.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TukeyHSDOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: Sample | readonly Sample[], g?: TukeyHSDOptions | readonly GroupLabel[], options?: TukeyHSDOptions): TukeyHSDResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tukey's honest significant differences between the group means of a one-way ANOVA (Tukey-Kramer for unequal\nsizes). Equivalent to R's `TukeyHSD(aov(y ~ g))`.",
+    "details": [
+      "Computes Tukey's honest significant differences for all pairs of group means of a one-way ANOVA, using Tukey-Kramer adjustment when group sizes differ.",
+      "Either pass an array of samples (one per group), or one numeric sample together with a group label array g; in the latter case the options object is the third argument.",
+      "The default confLevel is 0.95 and applies to the family of all pairwise comparisons.",
+      "Returns names of the form 'b-a' for each contrast, with the mean differences diff and family-wise adjusted p-values pAdj.",
+      "The residual degrees of freedom are N minus the number of groups; at least 2 are required for the studentized range distribution."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "confLevel is outside [0, 1] or not finite",
+        "message": "confLevel must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9
+              ]
+            ],
+            {
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "confLevel must be a number between 0 and 1"
+      },
+      {
+        "when": "residual degrees of freedom are zero (N equals the number of groups)",
+        "message": "no residual degrees of freedom",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no residual degrees of freedom"
+      },
+      {
+        "when": "residual degrees of freedom are exactly one",
+        "message": "the studentized range needs at least 2 residual degrees of freedom",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the studentized range needs at least 2 residual degrees of freedom"
+      },
+      {
+        "when": "fewer than two groups are supplied",
+        "message": "contrasts can be applied only to factors with 2 or more levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "contrasts can be applied only to factors with 2 or more levels"
+      },
+      {
+        "when": "the options object contains an unknown field",
+        "message": "unknown option 'foo' for TukeyHSD",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for TukeyHSD (known: confLevel)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Samples",
+        "help": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
+        "localized": {
+          "ja": {
+            "label": "標本",
+            "help": "群ごとの標本の配列です。または、群のラベル `g` を付けた 1 つの標本です (その場合、`options` は 3 番目の引数になります)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Group labels",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Family-wise confidence level in [0, 1] (a RangeError otherwise). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "族単位の信頼水準です ([0, 1] の範囲内。範囲外では RangeError の例外を投げます)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "TukeyHSD",
+      "source": "src/htest/aov.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst x = [1.2, 2.3, 1.8, 2.9, 3.1, 3.6, 4.0, 4.4, 5.2];\nconst g = [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"];\nconst r = TukeyHSD(x, g);\nr.names; // [\"b-a\", \"c-a\", \"c-b\"]\nr.diff;  // [1.4333333333333336, 2.7666666666666666, 1.333333333333333]\nr.pAdj;  // [0.03403130149294014, 0.001492661804896774, 0.04527523376597547]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/anova.test.ts",
+      "test/degenerate134-models2.test.ts",
+      "test/format.test.ts",
+      "test/guide01.test.ts",
+      "test/guide12.test.ts",
+      "test/issue203.test.ts",
+      "test/issue315.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/numberLevels.test.ts",
+      "test/resultAliases.test.ts",
+      "test/scaleInvarianceAll.test.ts",
+      "test/tests1443.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/TukeyHSD.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/anova.test.ts",
+        "fixture": "test/fixtures/TukeyHSD.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "TukeyHSD",
+        "cases": 18
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

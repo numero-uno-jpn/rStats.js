@@ -1,0 +1,556 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dmultinom",
+    "name": "dmultinom",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "- Counts, a vector of K non-negative integers.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "prob",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "- Category weights, K finite non-negative numbers, not all 0 (divided by their sum).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "prob must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MultinomialOptions",
+            "default": {},
+            "description": "- `size` and `log` (see {@link MultinomialOptions}).",
+            "options": [
+              {
+                "id": "size",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Total number of objects; defaults to the sum of `x` (it must equal it, as in R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return the log probability. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], prob: readonly number[], options?: MultinomialOptions): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Probability function of the multinomial distribution. Equivalent to R's\n`dmultinom(x, size = NULL, prob, log = FALSE)`.",
+    "details": [
+      "The probabilities in prob are divided by their sum, so they need not add up to 1.",
+      "At least one element of prob must be positive; an all-zero prob throws.",
+      "options.size is not a free parameter: it is only checked for equality with the sum of x and must match it exactly, so omitting it is the usual choice.",
+      "x and prob must have the same length; the length check happens before the value checks."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and prob have different lengths",
+        "message": "x and prob must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              0.2,
+              0.5,
+              0.3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "x and prob must have the same length"
+      },
+      {
+        "when": "a prob element is negative",
+        "message": "probabilities must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              -0.5,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "probabilities must be finite and non-negative"
+      },
+      {
+        "when": "a prob element is non-finite",
+        "message": "probabilities must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              {
+                "$num": "NaN"
+              },
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "probabilities must be finite and non-negative"
+      },
+      {
+        "when": "all prob elements are 0",
+        "message": "probabilities must not all be 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "probabilities must not all be 0"
+      },
+      {
+        "when": "an x element is negative",
+        "message": "x must be non-negative integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              -1,
+              2
+            ],
+            [
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "x must be non-negative integers"
+      },
+      {
+        "when": "an x element is not an integer",
+        "message": "x must be non-negative integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.5,
+              2
+            ],
+            [
+              0.5,
+              0.5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "x must be non-negative integers"
+      },
+      {
+        "when": "options.size differs from the sum of x",
+        "message": "size must equal the sum of x",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              0.2,
+              0.5,
+              0.3
+            ],
+            {
+              "size": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "size must equal the sum of x"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Counts",
+        "help": "- Counts, a vector of K non-negative integers.",
+        "localized": {
+          "ja": {
+            "label": "度数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "prob",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Category weights",
+        "help": "- Category weights, K finite non-negative numbers, not all 0 (divided by their sum).",
+        "localized": {
+          "ja": {
+            "label": "カテゴリの重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.size",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Total count",
+        "help": "Total number of objects; defaults to the sum of `x` (it must equal it, as in R).",
+        "localized": {
+          "ja": {
+            "label": "総数",
+            "help": "総数。既定値は `x` の和です (R と同じく、この値は和と一致していなければなりません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Return log probability",
+        "help": "If `true`, return the log probability. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対数確率を返す",
+            "help": "`true` の場合は、対数確率を返します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dmultinom",
+      "source": "src/distributions/multinomial.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndmultinom([1, 2, 1], [0.2, 0.5, 0.3]);  // 0.18000000000000002\n```"
+      ],
+      "returns": [
+        "The probability `N! / (x_1! ... x_K!) prod p_j^x_j` with `N = sum(x)`, or its log."
+      ],
+      "throws": [
+        "RangeError if `x` and `prob` differ in length, `x` has a negative or non-integer value, `prob` has a\nnegative or non-finite value or no positive value, or `size` differs from the sum of `x`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-na-options.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/fuzz135-descdist.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/issue152.test.ts",
+      "test/issue24.test.ts",
+      "test/issue68.test.ts",
+      "test/multinom.test.ts",
+      "test/review23.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/dmultinom.json",
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/multinom.test.ts",
+        "fixture": "test/fixtures/dmultinom.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-misc",
+        "rFunction": "dmultinom",
+        "cases": 187
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dmultinom",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

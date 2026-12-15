@@ -1,0 +1,576 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.binom-ci",
+    "name": "binomCI",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of successes.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of trials.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BinomCIOptions",
+            "default": {},
+            "description": "See {@link BinomCIOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | BinomCIMethod",
+                "defaultExpression": "wilson",
+                "description": "The interval: `\"wilson\"` (default), `\"wald\"`, `\"wilsoncc\"`, `\"agresti-coull\"`, `\"jeffreys\"`,\n`\"clopper-pearson\"` or `\"midp\"`. Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"wilson\" or value == \"wald\" or value == \"wilsoncc\" or value == \"agresti-coull\" or value == \"jeffreys\" or value == \"clopper-pearson\" or value == \"midp\"",
+                    "message": "options.method must be one of \"wilson\", \"wald\", \"wilsoncc\", \"agresti-coull\", \"jeffreys\", \"clopper-pearson\", \"midp\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sides",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CISides",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"left\" or value == \"right\"",
+                    "message": "options.sides must be one of \"two.sided\", \"left\", \"right\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number, n: number, options?: BinomCIOptions): BinomCIResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Confidence interval for a binomial proportion x/n. Equivalent to `DescTools::BinomCI()` in R.\n\nMethods (`method`): `\"wilson\"` (the default, Wilson's score interval), `\"wald\"`, `\"wilsoncc\"` (with continuity\ncorrection), `\"agresti-coull\"`, `\"jeffreys\"`, `\"clopper-pearson\"` (the exact interval) and `\"midp\"` (the mid-p exact\ninterval). With `sides: \"left\"` or `\"right\"` only the lower or the upper limit is kept, at the one-sided level\n`confLevel` (the two-sided interval at `1 - 2 (1 - confLevel)`), and the other end is 0 or 1. Limits are clipped to\n[0, 1].\n\nThe mid-p limits are the roots of their equations to the precision of the doubles; DescTools stops its search at\nan absolute 1.22e-4, which leaves its limits up to 1e-4 off and gives 0 for lower limits below that. Unlike\nDescTools, which returns NaN or numbers, x > n, a negative or non-integer count, n = 0 and a level outside (0, 1)\nare errors.",
+    "details": [
+      "The defaults are method \"wilson\", confLevel 0.95 and sides \"two.sided\"; abbreviations of method and sides are accepted when unambiguous.",
+      "With sides \"left\" or \"right\", confLevel is the one-sided level and the interval is the two-sided one at 1 - 2 (1 - confLevel); the other limit is 0 or 1.",
+      "Limits are clipped to [0, 1].",
+      "Mid-p limits are roots found to double precision; DescTools stops its search early, so its limits can differ by up to 1e-4 and its lower limits below that are 0.",
+      "x must satisfy 0 <= x <= n, and n must be at most 2^53; a one-sided call requires confLevel of at least 0.5."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "n is zero",
+        "message": "must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'n' must be positive"
+      },
+      {
+        "when": "x is greater than n",
+        "message": "must not be greater than",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must not be greater than 'n'"
+      },
+      {
+        "when": "x is not an integer",
+        "message": "must be a nonnegative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be a nonnegative integer"
+      },
+      {
+        "when": "x is not a number",
+        "message": "must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "1",
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be a number"
+      },
+      {
+        "when": "n is greater than 2^53",
+        "message": "must be at most 2^53",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            9007199254740994
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'n' must be at most 2^53"
+      },
+      {
+        "when": "method is not one of the listed methods",
+        "message": "should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            10,
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “wilson”, “wald”, “wilsoncc”, “agresti-coull”, “jeffreys”, “clopper-pearson”, “midp”"
+      },
+      {
+        "when": "confLevel is outside (0, 1)",
+        "message": "confLevel",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            10,
+            {
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'confLevel' must be a single number in (0, 1)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Successes",
+        "help": "Number of successes.",
+        "localized": {
+          "ja": {
+            "label": "成功数",
+            "help": "成功数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Trials",
+        "help": "Number of trials.",
+        "localized": {
+          "ja": {
+            "label": "試行回数",
+            "help": "試行回数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Interval method",
+        "help": "The interval: `\"wilson\"` (default), `\"wald\"`, `\"wilsoncc\"`, `\"agresti-coull\"`, `\"jeffreys\"`,\n`\"clopper-pearson\"` or `\"midp\"`. Unambiguous abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "区間の方法です: `\"wilson\"` (既定)、`\"wald\"`、`\"wilsoncc\"`、`\"agresti-coull\"`、`\"jeffreys\"`、\n `\"clopper-pearson\"`、または `\"midp\"` です。曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Confidence level",
+        "help": "Confidence level, in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sides",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Sides",
+        "help": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
+        "localized": {
+          "ja": {
+            "label": "側",
+            "help": "`\"two.sided\"` (既定)、`\"left\"` (下側の限界のみ)、または `\"right\"` (上側の限界のみ)。省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "binomCI",
+      "source": "src/htest/binomCI.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nbinomCI(37, 100).confInt; // [0.28182360534324535, 0.4677947041905709]\nbinomCI(37, 100, { method: \"clopper-pearson\" }).confInt; // [0.27556657961455155, 0.4723516405516831]\nbinomCI(1, 1000, { method: \"midp\", sides: \"right\" }).confInt; // [0, 0.004106205924199768]\n```"
+      ],
+      "returns": [
+        "The estimate x/n and the interval; see {@link BinomCIResult}."
+      ],
+      "throws": [
+        "RangeError for counts that are not integers with 0 <= x <= n, n > 0, a level outside (0, 1) (at least 0.5\none-sided), or an unknown method or sides."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/binomCI.test.ts",
+      "test/diagnosticTests.test.ts",
+      "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/tests1443b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/binomCI.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/binomCI.test.ts",
+        "fixture": "test/fixtures/binomCI.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAprop",
+        "rFunction": "BinomCI",
+        "cases": 193
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

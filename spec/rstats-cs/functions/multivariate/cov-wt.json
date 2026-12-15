@@ -1,0 +1,636 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.cov-wt",
+    "name": "covWt",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "Rows of observations used to calculate the weighted covariance matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CovWtOptions",
+            "default": {},
+            "description": "Optional weights, correlation output, centring choice, and covariance estimator method.",
+            "options": [
+              {
+                "id": "wt",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "description": "Non-negative weights of the rows (scaled to sum 1). Default: equal weights.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.wt must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cor",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also return the correlation matrix. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "center",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | boolean",
+                "default": true,
+                "description": "`true` (default): centre at the weighted means; `false`: no centring; or the centre to use.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"ML\" | \"unbiased\"",
+                "default": "unbiased",
+                "description": "`\"unbiased\"` (default): divide by 1 - sum(w^2) (w the scaled weights); `\"ML\"`: the maximum-likelihood estimate.",
+                "acceptedValues": [
+                  "ML",
+                  "unbiased"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: CovWtOptions): CovWtResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Weighted covariance (and correlation) matrix of the rows of `x`. Equivalent to R's `cov.wt()`. The weights are\nscaled to sum 1; the unbiased estimate divides the weighted cross-products by 1 - sum(w^2).",
+    "details": [
+      "Default weights are equal; supplied weights are scaled to sum to 1 before use.",
+      "With centre = true the weighted means are subtracted; a numeric array gives the centre to subtract, and its length must equal the number of columns of x.",
+      "The weights vector must have one entry per row of x, and at least one weight must be positive with none negative.",
+      "Every value of x must be finite; NaN and infinite entries are rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a value of x is NaN or infinite",
+        "message": "'x' must contain finite values only",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must contain finite values only"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "weights must be non-negative and not all zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            {
+              "wt": [
+                1,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "weights must be non-negative and not all zero"
+      },
+      {
+        "when": "all weights are zero so their sum is not positive",
+        "message": "weights must be non-negative and not all zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            {
+              "wt": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "weights must be non-negative and not all zero"
+      },
+      {
+        "when": "the number of weights differs from the number of rows of x",
+        "message": "length of 'wt' must equal the number of rows in 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            {
+              "wt": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "length of 'wt' must equal the number of rows in 'x'"
+      },
+      {
+        "when": "method is neither \"unbiased\" nor \"ML\"",
+        "message": "covWt: 'method' must be \"unbiased\" or \"ML\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "covWt: 'method' must be \"unbiased\" or \"ML\""
+      },
+      {
+        "when": "the centre vector length differs from the number of columns of x",
+        "message": "length of 'center' must equal the number of columns in 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            {
+              "center": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "length of 'center' must equal the number of columns in 'x'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "Rows of observations used to calculate the weighted covariance matrix.",
+        "localized": {
+          "ja": {
+            "label": "データ行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.wt",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Row weights",
+        "help": "Non-negative weights of the rows (scaled to sum 1). Default: equal weights.",
+        "localized": {
+          "ja": {
+            "label": "行の重み",
+            "help": "各行の非負の重みです (和が 1 になるよう規格化されます)。既定は等しい重みです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cor",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Return correlation",
+        "help": "Also return the correlation matrix. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "相関行列を返す",
+            "help": "相関行列も返します。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.center",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Centring",
+        "help": "`true` (default): centre at the weighted means; `false`: no centring; or the centre to use.",
+        "localized": {
+          "ja": {
+            "label": "中心化",
+            "help": "`true` (既定): 重み付き平均で中心化します。`false`: 中心化しません。または、使う中心を指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 5,
+        "label": "Estimator",
+        "help": "`\"unbiased\"` (default): divide by 1 - sum(w^2) (w the scaled weights); `\"ML\"`: the maximum-likelihood estimate.",
+        "localized": {
+          "ja": {
+            "label": "推定法",
+            "help": "`\"unbiased\"` (既定): 1 - sum(w^2) で割ります (w は規格化した重み)。`\"ML\"`: 最尤推定値です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ML",
+            "help": "Maximum-likelihood estimate.",
+            "localized": {
+              "ja": {
+                "help": "最尤推定値です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "unbiased",
+            "help": "Divides weighted cross-products by 1 - sum(w^2).",
+            "localized": {
+              "ja": {
+                "help": "重み付き積和を 1 - sum(w^2) で割ります"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "covWt",
+      "source": "src/multivariate/princomp.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\ncovWt([[1, 2], [2, 3], [4, 3]], { wt: [1, 2, 1] }).cov;\n```"
+      ],
+      "throws": [
+        "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\nonly\"), negative weights or weights that do not sum to a positive number."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/core129multivariate.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/guide07.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/core129.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/core129multivariate.test.ts",
+        "fixture": "test/fixtures/core129.json#core129-multivariate"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "cov.wt",
+        "cases": 69
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

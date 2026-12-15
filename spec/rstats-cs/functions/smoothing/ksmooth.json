@@ -1,0 +1,637 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.ksmooth",
+    "name": "ksmooth",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KsmoothOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "kernel",
+                "type": "string",
+                "required": false,
+                "tsType": "\"box\" | \"normal\"",
+                "default": "box",
+                "description": "`\"box\"` (default) or `\"normal\"`.",
+                "acceptedValues": [
+                  "box",
+                  "normal"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bandwidth",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.5,
+                "description": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rangeX",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "The range of the evaluation points. Default: the range of `x`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nPoints",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.nPoints must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "xPoints",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: KsmoothOptions): { x: number[]; y: number[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's\nvalues are NA from some evaluation point on when a value is missing: D1429).",
+    "details": [
+      "The default evaluation points are max(100, n) values evenly spaced over the range of x, unless rangeX is given.",
+      "A fractional nPoints is rounded up, as in R.",
+      "If xPoints is given, it is sorted and missing values are dropped, and nPoints and rangeX are ignored; infinite points give NaN.",
+      "Points where no observation has weight give NaN, and pairs with a missing x or y are left out."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and y have different lengths",
+        "message": "'x' and 'y' lengths differ",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'y' lengths differ"
+      },
+      {
+        "when": "rangeX is decreasing",
+        "message": "'rangeX' must be increasing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "rangeX": [
+                5,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'rangeX' must be increasing"
+      },
+      {
+        "when": "nPoints is negative",
+        "message": "'length.out' must be a non-negative number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "nPoints": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'length.out' must be a non-negative number"
+      },
+      {
+        "when": "kernel is neither \"box\" nor \"normal\"",
+        "message": "'kernel' must be \"box\" or \"normal\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "kernel": "triangle"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'kernel' must be \"box\" or \"normal\""
+      },
+      {
+        "when": "x is empty and neither rangeX nor xPoints is given, so there are no evaluation points",
+        "message": "ksmooth: no data: give 'rangeX' or 'xPoints'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [],
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ksmooth: no data: give 'rangeX' or 'xPoints'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "X values",
+        "localized": {
+          "ja": {
+            "label": "X の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Y values",
+        "localized": {
+          "ja": {
+            "label": "Y の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.kernel",
+        "widget": "select",
+        "order": 3,
+        "label": "Kernel",
+        "help": "`\"box\"` (default) or `\"normal\"`.",
+        "localized": {
+          "ja": {
+            "label": "核",
+            "help": "`\"box\"` (既定) または `\"normal\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "box",
+            "help": "Equal weights for observations within half a bandwidth",
+            "localized": {
+              "ja": {
+                "help": "半バンド幅以内の観測値に等しい重みを与える"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "normal",
+            "help": "Gaussian weights, cut off at 4 standard deviations",
+            "localized": {
+              "ja": {
+                "help": "標準偏差の4倍で打ち切るガウス型の重みを与える"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bandwidth",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Bandwidth",
+        "help": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`.",
+        "localized": {
+          "ja": {
+            "label": "バンド幅",
+            "help": "バンド幅です。核の四分位点は ±0.25 バンド幅の位置にあります。既定は `0.5` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rangeX",
+        "widget": "tuple-input",
+        "order": 5,
+        "label": "Evaluation range",
+        "help": "The range of the evaluation points. Default: the range of `x`.",
+        "localized": {
+          "ja": {
+            "label": "評価点の範囲",
+            "help": "評価点の範囲です。既定は `x` の範囲です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nPoints",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Number of points",
+        "help": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
+        "localized": {
+          "ja": {
+            "label": "評価点の数",
+            "help": "評価点の数です。`rangeX` の範囲に等間隔に置きます (小数は R と同じく切り上げ。負の値はエラー)。既定は max(100, n) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xPoints",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Evaluation points",
+        "help": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored.",
+        "localized": {
+          "ja": {
+            "label": "評価点",
+            "help": "評価点です (ソートされ、欠測値は除かれ、無限大の点は NaN になります)。これを指定すると `nPoints` と `rangeX` は無視されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ksmooth",
+      "source": "src/smoothing/ksmooth.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nksmooth([1, 2, 4, 7, 8, 11], [3, 1, 4, 1, 5, 9], { kernel: \"normal\", bandwidth: 3, nPoints: 3 });\n// { x: [1, 6, 11], y: [2.2274, 2.3031, 8.8857] }\n```"
+      ],
+      "throws": [
+        "RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-smoothing-fns.test.ts",
+      "test/guide08.test.ts",
+      "test/nan1445.test.ts",
+      "test/smooth130ksmooth.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "ksmooth",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-fns",
+        "rFunction": "ksmooth",
+        "cases": 118
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

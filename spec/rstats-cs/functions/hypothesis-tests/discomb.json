@@ -1,0 +1,459 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.discomb",
+    "name": "discomb",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "TE",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Direct treatment-effect estimates for each comparison.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "seTE",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Standard errors corresponding to the treatment-effect estimates.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "treat1",
+            "position": 3,
+            "type": "string-vector",
+            "required": true,
+            "tsType": "readonly string[]",
+            "description": "First treatment label for each comparison; combination labels are split into components.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "treat2",
+            "position": 4,
+            "type": "string-vector",
+            "required": true,
+            "tsType": "readonly string[]",
+            "description": "Second treatment label for each comparison; combination labels are split into components.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "studlab",
+            "position": 5,
+            "type": "string-vector",
+            "required": true,
+            "tsType": "readonly string[]",
+            "description": "Study identifier for each direct comparison.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 6,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "DiscombOptions",
+            "default": {},
+            "description": "Inactive component and separator used in combination-treatment labels.",
+            "options": [
+              {
+                "id": "inactive",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "Treatment label whose component is treated as inactive and omitted from the component estimates.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sep",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "+",
+                "description": "Separator used to split combination-treatment labels into component names.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options?: DiscombOptions): NetcombResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network\nmay be disconnected): treatments are \"+\"-joined components; the components' effects by weighted least squares on\nX = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares\non comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix (two-arm studies; log 77).\nEquivalent to `netmeta::discomb()` in R.",
+    "details": [
+      "Treatment labels are split into components with the separator (default \"+\"); each component's effect is estimated by weighted least squares on the design matrix X = B C.",
+      "The treatment given as inactive is left out of the component matrix, so its component is omitted from the component estimates.",
+      "The network may be disconnected; Q.additive has the number of comparisons minus rank(X) degrees of freedom.",
+      "tau2 is estimated by a DL-type generalisation using the additive hat matrix, and the method applies to two-arm studies only."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "no direct comparisons are supplied, so TE is empty",
+        "message": "comparisons",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "TE",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Treatment effects",
+        "help": "Direct treatment-effect estimates for each comparison.",
+        "localized": {
+          "ja": {
+            "label": "治療効果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "seTE",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Standard errors",
+        "help": "Standard errors corresponding to the treatment-effect estimates.",
+        "localized": {
+          "ja": {
+            "label": "標準誤差"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "treat1",
+        "widget": "array-input",
+        "order": 3,
+        "label": "First treatment",
+        "help": "First treatment label for each comparison; combination labels are split into components.",
+        "localized": {
+          "ja": {
+            "label": "第1治療"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "treat2",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Second treatment",
+        "help": "Second treatment label for each comparison; combination labels are split into components.",
+        "localized": {
+          "ja": {
+            "label": "第2治療"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "studlab",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Study label",
+        "help": "Study identifier for each direct comparison.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.inactive",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Inactive treatment",
+        "help": "Treatment label whose component is treated as inactive and omitted from the component estimates.",
+        "localized": {
+          "ja": {
+            "label": "非活性治療"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sep",
+        "widget": "text-input",
+        "order": 7,
+        "label": "Component separator",
+        "help": "Separator used to split combination-treatment labels into component names.",
+        "localized": {
+          "ja": {
+            "label": "成分の区切り文字"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "discomb",
+      "source": "src/meta/netmeta.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/fuzz1351-tests-Cnet.test.ts",
+      "test/netmeta.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/netmeta.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/netmeta.test.ts",
+        "fixture": "test/fixtures/netmeta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Cnet",
+        "rFunction": "discomb",
+        "cases": 40
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

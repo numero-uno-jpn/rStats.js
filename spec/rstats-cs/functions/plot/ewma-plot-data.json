@@ -1,0 +1,164 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.ewma-plot-data",
+    "name": "ewmaPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EwmaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: EwmaResult): { layers: { points: { x: number; y: number; phase: string; }[]; smooth: { x: number; y: number; lcl: number; ucl: number; violation: boolean; }[]; center: { y: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; lambda: number; nsigmas: number; stdDev: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for an EWMA chart from {@link ewma } (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).",
+    "details": [
+      "The function is not an R function. R's plots draw these values without returning them, so this function exposes the plotted data as a result object.",
+      "The points layer holds the group statistics, each tagged with its phase.",
+      "The smooth layer holds the exponentially weighted moving average at each point, with its lower and upper control limits and a violation flag that is true where the smoothed value lies outside its limits.",
+      "The center layer holds the center line.",
+      "The meta object gives the title, axis labels, calibration end, lambda, number of sigmas and standard deviation of the EWMA chart."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "EWMA result",
+        "localized": {
+          "ja": {
+            "label": "EWMA 結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ewmaPlotData",
+      "source": "src/plot/quality.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst e = ewma([[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48]]);\newmaPlotData(e).layers.smooth.length; // 5\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/quality128.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.survreg-residuals",
+    "name": "survregResiduals",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SurvregResult",
+            "description": "A fit returned by {@link survreg}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvregResidualsOptions",
+            "default": {},
+            "description": "Residual type and whether to multiply by case weights.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"deviance\" | \"dfbeta\" | \"dfbetas\" | \"ldcase\" | \"ldresp\" | \"ldshape\" | \"matrix\" | \"response\" | \"working\"",
+                "default": "response",
+                "description": "The kind of residual. Default `\"response\"`.",
+                "acceptedValues": [
+                  "deviance",
+                  "working",
+                  "response",
+                  "dfbeta",
+                  "dfbetas",
+                  "ldcase",
+                  "ldresp",
+                  "ldshape",
+                  "matrix"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weighted",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Multiply the residuals by the case weights. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: SurvregResult, options?: SurvregResidualsOptions): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Residuals from a parametric survival regression fit. Equivalent to R's `residuals.survreg()`.",
+    "details": [
+      "The default residual type is \"response\", and residuals are not weighted unless options.weighted is true.",
+      "When weighted is true, each residual is multiplied by the case weight of its observation.",
+      "The return value is a vector for single-valued residual types and a matrix for the multi-column types, as the overload union number[] | number[][] indicates."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector-or-rows",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.type is not one of the listed residual types",
+        "message": "invalid residual type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survreg",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "type": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid residual type"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Survival fit",
+        "help": "A fit returned by {@link survreg}.",
+        "localized": {
+          "ja": {
+            "label": "生存回帰の当てはめ",
+            "help": "{@link survreg} が返した当てはめ結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Residual type",
+        "help": "The kind of residual. Default `\"response\"`.",
+        "localized": {
+          "ja": {
+            "label": "残差の種類",
+            "help": "残差の種類です。既定は `\"response\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "deviance",
+            "help": "Deviance residuals of each observation",
+            "localized": {
+              "ja": {
+                "help": "各観測値の逸脱度残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "working",
+            "help": "Working residuals of each observation",
+            "localized": {
+              "ja": {
+                "help": "各観測値の作業残差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Response residuals (default)",
+            "localized": {
+              "ja": {
+                "help": "応答残差（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "dfbeta",
+            "help": "Influence of each case on the coefficients",
+            "localized": {
+              "ja": {
+                "help": "各ケースが係数に与える影響"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "dfbetas",
+            "help": "Standardised influence of each case on the coefficients",
+            "localized": {
+              "ja": {
+                "help": "各ケースが係数に与える標準化された影響"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ldcase",
+            "help": "Likelihood displacement for each case",
+            "localized": {
+              "ja": {
+                "help": "各ケースの尤度変位"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ldresp",
+            "help": "Likelihood displacement for each response",
+            "localized": {
+              "ja": {
+                "help": "各応答の尤度変位"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ldshape",
+            "help": "Likelihood displacement for the shape parameter",
+            "localized": {
+              "ja": {
+                "help": "形状パラメータの尤度変位"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "matrix",
+            "help": "Matrix of residual diagnostics",
+            "localized": {
+              "ja": {
+                "help": "残差診断の行列"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weighted",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Weight residuals",
+        "help": "Multiply the residuals by the case weights. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "残差に重みを掛ける",
+            "help": "残差に観測値の重みを掛けます。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survregResiduals",
+      "source": "src/models/survreg.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = survreg([1, 2, 3, 4, 5], [1, 1, 0, 1, 0]);\nsurvregResiduals(fit, { type: \"working\" });\n```"
+      ],
+      "returns": [
+        "A vector or matrix of residual diagnostics."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz135-survival.test.ts",
+      "test/survreg.predict-residual.fixture.test.ts",
+      "test/survreg.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/survregResiduals.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survreg.predict-residual.fixture.test.ts",
+        "fixture": "test/fixtures/survregResiduals.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

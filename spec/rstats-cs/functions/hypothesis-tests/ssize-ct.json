@@ -1,0 +1,876 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ssize-ct",
+    "name": "ssizeCT",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "power",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Target power.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "power must be > 0 and < 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "k",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Experimental/control allocation ratio.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "k must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "pE",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Experimental-group event probability.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "pE must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "pC",
+            "position": 4,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Control-group event probability.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "pC must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "RR",
+            "position": 5,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Experimental/control hazard ratio.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "RR must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 6,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvivalOptions | undefined",
+            "description": "Significance level.",
+            "options": [
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level (two-sided). Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alpha must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(power: number, k: number, pE: number, pC: number, RR: number, options?: SurvivalOptions): SSizeCTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "pilot",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CTPilot",
+            "description": "The pilot data: `time`, `status` and `group` (`\"C\"` or `\"E\"`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "power",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Target power.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "power must be > 0 and < 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "k",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Experimental/control allocation ratio.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "k must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "RR",
+            "position": 4,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Experimental/control hazard ratio.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "RR must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 5,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvivalOptions | undefined",
+            "description": "Significance level.",
+            "options": [
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level (two-sided). Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alpha must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(pilot: CTPilot, power: number, k: number, RR: number, options?: SurvivalOptions): SSizeCTPilotResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Freedman clinical-trial sample size. Equivalent to `powerSurvEpi::ssizeCT.default()` and `powerSurvEpi::ssizeCT()` in R.\nFreedman clinical-trial sample size with pE and pC estimated from a pilot data set (as {@link powerCT} with a pilot\ndata set, including its difference from R at the first time).\n\nThe pilot-data form of powerSurvEpi's ssizeCT (R's counterparts are named on the other form).",
+    "details": [
+      "The first overload takes the event probabilities pE and pC directly; the second (pilot) overload estimates them from the pilot data set, whose group values are \"C\" (control) and \"E\" (experimental).",
+      "The significance level alpha is two-sided and defaults to 0.05; a null alpha is not accepted, and only alpha is an option field of this function.",
+      "RR is the experimental/control hazard ratio and must be positive and finite in both overloads.",
+      "The returned sample sizes in the two groups are integers."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "power is not strictly between 0 and 1",
+        "message": "'power' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            1,
+            0.3,
+            0.5,
+            0.7
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'power' must be strictly between 0 and 1"
+      },
+      {
+        "when": "k is zero or negative",
+        "message": "'k' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            0,
+            0.3,
+            0.5,
+            0.7
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be positive and finite"
+      },
+      {
+        "when": "pE is outside [0, 1]",
+        "message": "'pE' must be in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            1,
+            1.5,
+            0.5,
+            0.7
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'pE' must be in [0, 1]"
+      },
+      {
+        "when": "pC is outside [0, 1]",
+        "message": "'pC' must be in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            1,
+            0.3,
+            -0.1,
+            0.7
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'pC' must be in [0, 1]"
+      },
+      {
+        "when": "RR is zero or negative",
+        "message": "'RR' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            1,
+            0.3,
+            0.5,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'RR' must be positive and finite"
+      },
+      {
+        "when": "options.alpha is outside [0, 1]",
+        "message": "'alpha' must be a probability in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            1,
+            0.3,
+            0.5,
+            0.7,
+            {
+              "alpha": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'alpha' must be a probability in [0, 1]"
+      },
+      {
+        "when": "power is not a number",
+        "message": "'power' must be numeric",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "0.8",
+            1,
+            0.3,
+            0.5,
+            0.7
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'power' must be numeric"
+      },
+      {
+        "when": "options contains a key that is not known to ssizeCT",
+        "message": "unknown option 'beta' for ssizeCT",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            1,
+            0.3,
+            0.5,
+            0.7,
+            {
+              "beta": 0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'beta' for ssizeCT (known: alpha)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "power",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Target power",
+        "help": "Target power.",
+        "localized": {
+          "ja": {
+            "label": "目標検出力",
+            "help": "目標検出力です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Allocation ratio",
+        "help": "Experimental/control allocation ratio.",
+        "localized": {
+          "ja": {
+            "label": "割付比",
+            "help": "実験群/対照群の割付比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pE",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Experimental event probability",
+        "help": "Experimental-group event probability.",
+        "localized": {
+          "ja": {
+            "label": "実験群の事象確率",
+            "help": "実験群の事象確率です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pC",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Control event probability",
+        "help": "Control-group event probability.",
+        "localized": {
+          "ja": {
+            "label": "対照群の事象確率",
+            "help": "対照群の事象確率です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "RR",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Hazard ratio",
+        "help": "Experimental/control hazard ratio.",
+        "localized": {
+          "ja": {
+            "label": "ハザード比",
+            "help": "実験群/対照群のハザード比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Significance level",
+        "help": "The significance level (two-sided). Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準です (両側)。既定は `0.05` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pilot",
+        "widget": "object-editor",
+        "order": 7,
+        "label": "Pilot data",
+        "help": "The pilot data: `time`, `status` and `group` (`\"C\"` or `\"E\"`).",
+        "localized": {
+          "ja": {
+            "label": "パイロットデータ",
+            "help": "パイロットデータ: `time`、`status`、`group` (`\"C\"` または `\"E\"`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ssizeCT",
+      "source": "src/htest/sampleSize.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nssizeCT(0.8, 1, 0.3707, 0.489, 0.7);\n```",
+        "```ts\nconst pilot = { time: [1, 2, 2, 3, 4, 1, 3, 4, 5, 6], status: [1, 1, 0, 1, 1, 1, 0, 1, 1, 0],\n  group: [\"C\", \"C\", \"C\", \"C\", \"C\", \"E\", \"E\", \"E\", \"E\", \"E\"] };\nssizeCT(pilot, 0.8, 1, 0.7);\n```"
+      ],
+      "returns": [
+        "The integer sample sizes in the two groups.",
+        "The integer sample sizes, pC, pE and the tables."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-pilot.test.ts",
+      "test/numerics15.test.ts",
+      "test/power135Edge.test.ts",
+      "test/powerSurvEpi2.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/sampleSize.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/powerSurvEpi2.json",
+      "test/fixtures/samplesizeSurvival.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/sampleSize.test.ts",
+        "fixture": "test/fixtures/samplesizeSurvival.json"
+      },
+      {
+        "test": "test/powerSurvEpi2.test.ts",
+        "fixture": "test/fixtures/powerSurvEpi2.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-pilot",
+        "rFunction": "ssizeCT",
+        "cases": 51
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

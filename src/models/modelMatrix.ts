@@ -325,6 +325,13 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
   // the contrasts given: a warning for each name that is not a variable of the formula (in the order of the object),
   // an error for a numeric variable
   const contrastWarnings: string[] = [];
+  // 1.45.0 (LB12): contrasts that are not an object are an error (a string's characters were read as names); R's lm
+  // and multinom ignore them with the warning "non-list contrasts argument ignored", polr fails ("variable lengths
+  // differ"; experiments/cs145-lib/p4-models-numerics-ts.txt; D1477)
+  const givenContrasts: unknown = options.contrasts;
+  if (givenContrasts !== undefined && (typeof givenContrasts !== "object" || !givenContrasts || Array.isArray(givenContrasts))) {
+    throw new TypeError("'contrasts' must be an object naming a contrast for each factor");
+  }
   const present = options.contrastVariables ?? terms.variables;
   for (const name of Object.keys(options.contrasts ?? {})) {
     if (!present.includes(name)) contrastWarnings.push(`variable '${name}' is absent, its contrast will be ignored`);

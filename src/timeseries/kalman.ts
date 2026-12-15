@@ -155,6 +155,10 @@ export interface KalmanLikeResult {
  * The likelihood of a series under a state-space model by the Kalman filter (missing values skipped). Equivalent to
  * R's `KalmanLike()`.
  *
+ * @param y Observed time series; missing values are skipped by the filter.
+ * @param mod State-space model containing transition, observation, and covariance matrices.
+ * @param options See {@link KalmanOptions}; controls the diffuse-initialization mode.
+ *
  * @example
  * ```ts
  * const mod = { T: [[1]], Z: [1], h: 0.5, V: [[0.3]], a: [1.2], P: [[2]], Pn: [[2]] };
@@ -191,6 +195,10 @@ export interface KalmanRunResult {
 /**
  * Runs the Kalman filter: the likelihood, the standardised innovations and the filtered states. Equivalent to R's
  * `KalmanRun()`.
+ *
+ * @param y Observed time series; missing values are skipped by the filter.
+ * @param mod State-space model containing transition, observation, and covariance matrices.
+ * @param options See {@link KalmanOptions}; controls the diffuse-initialization mode.
  *
  * @example
  * ```ts
@@ -232,6 +240,9 @@ export interface KalmanSmoothResult {
  * ```
  *
  * @throws RangeError for a model of inconsistent shapes or nit other than -1 and 0.
+ * @param y Observed time series to smooth.
+ * @param mod State-space model with transition, observation, and covariance matrices.
+ * @param options `nit` selects the initialization / iteration mode (-1 or 0).
  * @category Time series
  */
 export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options: { nit?: -1 | 0 } = {}): KalmanSmoothResult {
@@ -290,6 +301,9 @@ export interface KalmanForecastResult {
  * ```
  *
  * @throws RangeError for a negative nAhead or a model of inconsistent shapes.
+ * @param nAhead Number of future observations to forecast.
+ * @param mod State-space model containing the current filtered state and covariance.
+ * @param options Set `update` to write the forecasted state back into the model.
  * @category Time series
  */
 export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { update?: boolean } = {}): KalmanForecastResult {
@@ -335,6 +349,10 @@ export interface MakeArimaOptions {
  * ```
  *
  * @throws RangeError for a non-stationary AR part, missing coefficients or an unknown ssInit.
+ * @param phi Autoregressive coefficients.
+ * @param theta Moving-average coefficients.
+ * @param delta Differencing polynomial coefficients.
+ * @param options See {@link MakeArimaOptions}; includes the state initialization method and diffuse variance.
  * @category Time series
  */
 export function makeArima(phi: readonly number[], theta: readonly number[], delta: readonly number[], options: MakeArimaOptions = {}): StateSpaceModel {

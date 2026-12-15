@@ -2554,10 +2554,30 @@
     "en": "Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.",
     "ja": "推定値の共分散です (−logLik の数値的なヘッセ行列の逆行列)。R の `ordinal::vcov.clmm()` と同等です。"
   },
+  "confintGlmer#@param fit": {
+    "hash": "ccd3837497c2",
+    "en": "Result returned by {@link glmer}.",
+    "ja": "{@link glmer} が返す結果です。"
+  },
+  "confintGlmer#@param options": {
+    "hash": "c817dcfaa4a0",
+    "en": "See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.",
+    "ja": "{@link MixedConfintOptions} を参照してください。信頼水準、方法、ブートストラップの設定を選びます。"
+  },
   "confintGlmer#summary": {
     "hash": "b60646734fcc",
     "en": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.\n\nThe profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the\nadaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: \"boot\"` they are\nthose of the parametric bootstrap (as {@link bootMerGlmer}).",
     "ja": "一般化線形混合モデルの当てはめの信頼区間です。R の `lme4::confint.merMod()` と同等です。\n\nプロファイル区間は、当てはめが最小化した逸脱度のものです: ラプラス近似 (`nAGQ = 1`) または\n適応的ガウス・エルミート求積 (`nAGQ > 1`)。`nAGQ = 0` の当てはめにはありません。`method: \"boot\"` では\nパラメトリック・ブートストラップの区間です ({@link bootMerGlmer} と同じ)。"
+  },
+  "confintLmer#@param fit": {
+    "hash": "8b6468442663",
+    "en": "Result returned by {@link lmer}.",
+    "ja": "{@link lmer} が返す結果です。"
+  },
+  "confintLmer#@param options": {
+    "hash": "c817dcfaa4a0",
+    "en": "See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.",
+    "ja": "{@link MixedConfintOptions} を参照してください。信頼水準、方法、ブートストラップの設定を選びます。"
   },
   "confintLmer#summary": {
     "hash": "17459fdf924b",
@@ -2674,6 +2694,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmerAnova(1)#@param fits": {
+    "hash": "018ee652d983",
+    "en": "An array of at least two original results of glmer, lmer and glm, including at least one glmer or lmer fit. Mixed-model fits must share the data object, rows and response; all fits must share prior weights. A likelihood-ratio test is given only for nested models.",
+    "ja": "glmer、lmer、glm の元の結果からなる配列で、2 つ以上必要です。少なくとも 1 つは glmer または lmer の当てはめを含みます。混合モデルの当てはめは、データオブジェクト、行、応答を共有している必要があります。すべての当てはめは事前の重みを共有している必要があります。尤度比検定は、ネストしたモデルの場合にのみ行われます。"
+  },
   "glmerAnova(1)#@param options": {
     "hash": "73783cde1b36",
     "en": "For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).",
@@ -2774,6 +2799,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmerAnova(1)#@param fits": {
+    "hash": "fa03f244b2b1",
+    "en": "An array of at least two original results of {@link lmer}, fitted to the same data object and rows. Fixed effects and random-effects terms must be nested for the likelihood-ratio test.",
+    "ja": "同じデータオブジェクトと行に当てはめた、{@link lmer} の元の結果からなる配列で、2 つ以上必要です。尤度比検定では、固定効果と変量効果の項がネストしている必要があります。"
+  },
   "lmerAnova(1)#@param options": {
     "hash": "8c8adc64295f",
     "en": "For one fit `type`; for several `refit` and `names`.",
@@ -2809,15 +2839,10 @@
     "en": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
     "ja": "{@link lmer} で当てはめた線形混合モデルの固定効果について、対比 L β = rhs を検定します。\n自由度は Satterthwaite のものです。R の `lmerTest::contest()` と同等です。\n\n`L` は 1 つの対比 (ベクトル。固定効果ごとに 1 つの値) か、複数 (行の配列) です。既定では、\n行は同時に検定されます。これは、仮説の F 検定を固有ベクトルに回転したものです (線形従属な行は 1 回として数えます。\nランクが 0 の行の集合は空の表になります)。`joint: false` の場合は、\n行ごとに自身の t 検定を行い、`confint` が false でない限り、`level` の信頼区間を付けます。\n自由度は、厳密な最適点での解析的な導関数から求めます ({@link lmerSummary} を参照)。"
   },
-  "lmerContest(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "lmerContest(1)#@param L": {
-    "hash": "334765230036",
-    "en": "A contrast, or an array of contrasts (rows).",
-    "ja": "対比 1 つ、または対比の配列 (行) です。"
+    "hash": "7150a5de7a06",
+    "en": "A contrast vector, or a matrix whose rows are contrasts over the fixed effects.",
+    "ja": "対比ベクトル、または行が固定効果に対する対比である行列です。"
   },
   "lmerContest(1)#@param fit": {
     "hash": "3d029ca65b0f",
@@ -2825,24 +2850,14 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerContest(1)#@param options": {
-    "hash": "3ab4f10205c2",
-    "en": "`rhs`, `joint`, `confint`, `level`.",
-    "ja": "`rhs`、`joint`、`confint`、`level`。"
-  },
-  "lmerContest(1)#summary": {
-    "hash": "6740d99277a6",
-    "en": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの固定効果について、対比 L β = rhs を検定します。\n自由度は Satterthwaite のものです。R の `lmerTest::contest()` と同等です。\n\n`L` は 1 つの対比 (ベクトル。固定効果ごとに 1 つの値) か、複数 (行の配列) です。既定では、\n行は同時に検定されます。これは、仮説の F 検定を固有ベクトルに回転したものです (線形従属な行は 1 回として数えます。\nランクが 0 の行の集合は空の表になります)。`joint: false` の場合は、\n行ごとに自身の t 検定を行い、`confint` が false でない限り、`level` の信頼区間を付けます。\n自由度は、厳密な最適点での解析的な導関数から求めます ({@link lmerSummary} を参照)。"
-  },
-  "lmerContest(2)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "e744e6ef8301",
+    "en": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
+    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。"
   },
   "lmerContest(2)#@param L": {
-    "hash": "334765230036",
-    "en": "A contrast, or an array of contrasts (rows).",
-    "ja": "対比 1 つ、または対比の配列 (行) です。"
+    "hash": "7150a5de7a06",
+    "en": "A contrast vector, or a matrix whose rows are contrasts over the fixed effects.",
+    "ja": "対比ベクトル、または行が固定効果に対する対比である行列です。"
   },
   "lmerContest(2)#@param fit": {
     "hash": "3d029ca65b0f",
@@ -2850,14 +2865,9 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerContest(2)#@param options": {
-    "hash": "3ab4f10205c2",
-    "en": "`rhs`, `joint`, `confint`, `level`.",
-    "ja": "`rhs`、`joint`、`confint`、`level`。"
-  },
-  "lmerContest(2)#summary": {
-    "hash": "6740d99277a6",
-    "en": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの固定効果について、対比 L β = rhs を検定します。\n自由度は Satterthwaite のものです。R の `lmerTest::contest()` と同等です。\n\n`L` は 1 つの対比 (ベクトル。固定効果ごとに 1 つの値) か、複数 (行の配列) です。既定では、\n行は同時に検定されます。これは、仮説の F 検定を固有ベクトルに回転したものです (線形従属な行は 1 回として数えます。\nランクが 0 の行の集合は空の表になります)。`joint: false` の場合は、\n行ごとに自身の t 検定を行い、`confint` が false でない限り、`level` の信頼区間を付けます。\n自由度は、厳密な最適点での解析的な導関数から求めます ({@link lmerSummary} を参照)。"
+    "hash": "e744e6ef8301",
+    "en": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
+    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。"
   },
   "lmerPredict#@example": {
     "hash": "f2167be5edf2",
@@ -2904,6 +2914,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "simulateGlmer#@param fit": {
+    "hash": "ccd3837497c2",
+    "en": "Result returned by {@link glmer}.",
+    "ja": "{@link glmer} が返す結果です。"
+  },
+  "simulateGlmer#@param options": {
+    "hash": "6b95ee179ead",
+    "en": "See {@link MixedSimulateOptions}; controls simulation count, random seed, new data, and conditional random effects.",
+    "ja": "{@link MixedSimulateOptions} を参照してください。シミュレーションの回数、乱数の種 (シード)、新しいデータ、条件付きの変量効果を制御します。"
+  },
   "simulateGlmer#summary": {
     "hash": "86ea524757a0",
     "en": "Simulations from a generalized linear mixed-model fit. Equivalent to R's `lme4::simulate.merMod()`.",
@@ -2913,6 +2933,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "simulateLmer#@param fit": {
+    "hash": "8b6468442663",
+    "en": "Result returned by {@link lmer}.",
+    "ja": "{@link lmer} が返す結果です。"
+  },
+  "simulateLmer#@param options": {
+    "hash": "6b95ee179ead",
+    "en": "See {@link MixedSimulateOptions}; controls simulation count, random seed, new data, and conditional random effects.",
+    "ja": "{@link MixedSimulateOptions} を参照してください。シミュレーションの回数、乱数の種、新しいデータ、条件付きの変量効果を制御します。"
   },
   "simulateLmer#summary": {
     "hash": "f04e17330bf6",

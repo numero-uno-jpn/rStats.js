@@ -29,6 +29,12 @@ against R and are not a priority.
 
 ## Status
 
+1.45.0: rStats-CS, a language-neutral specification of every public function (spec/rstats-cs, in the repository only:
+923 JSON contracts checked against the TypeScript declarations; labels, option applicability, value ranges and error
+conditions drafted by an LLM and checked by running the library), and 19 faults that those checks found (crashes of
+pretty and tabulate, unchecked choices and ranges; reliability/bugs.json SI1, LB1-LB18). A settings-UI package built on
+it comes separately. experiments/cs145-log.md.
+
 1.44.7: a debugging release (no new functions): Obuchowski's variance of a ROC curve is the paper's equation 4
 again, as pROC (the A-B covariance term left out on purpose for conservative sample sizes; Choice 16 of 1.28.0
 withdrawn after the report R005 and a reading of the paper). experiments/r005-obuchowski-paper.md.

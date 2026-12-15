@@ -1,0 +1,1034 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rstats.js/spec/rstats-cs/schema/function.schema.json",
+  "title": "rStats-CS function contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "function",
+    "contract",
+    "semantics",
+    "result",
+    "errors",
+    "interface",
+    "implementations"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": "0.1.0"
+    },
+    "function": {
+      "$ref": "#/$defs/functionIdentity"
+    },
+    "contract": {
+      "$ref": "#/$defs/contract"
+    },
+    "semantics": {
+      "$ref": "#/$defs/semantics"
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    },
+    "errors": {
+      "$ref": "#/$defs/errors"
+    },
+    "interface": {
+      "$ref": "#/$defs/interface"
+    },
+    "implementations": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/implementation"
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tsdoc": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "TSDoc block tags of the declaration, verbatim, in source order (duplicates across overloads removed).",
+          "properties": {
+            "category": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "returns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "throws": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "see": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Links to repository-owned tests, fixtures, and R oracle scripts used when reviewing this contract.",
+      "properties": {
+        "tests": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fixtures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "oracle": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "comparisons": {
+          "type": "array",
+          "description": "Entries of test/comparisons.json (compared) for this function, verbatim.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test",
+              "fixture"
+            ],
+            "properties": {
+              "test": {
+                "type": "string",
+                "pattern": "^test/"
+              },
+              "fixture": {
+                "type": "string",
+                "pattern": "^test/fixtures/"
+              },
+              "via": {
+                "type": "string",
+                "pattern": "^test/"
+              }
+            }
+          }
+        },
+        "comparisonExempt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reason test/comparisons.json (exempt) gives for having no comparison with R."
+        },
+        "fuzz": {
+          "type": "array",
+          "description": "Cases of the fuzz1351 covering-array fixtures that exercise this function.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fixture",
+              "experiment",
+              "rFunction",
+              "cases"
+            ],
+            "properties": {
+              "fixture": {
+                "type": "string",
+                "pattern": "^test/fixtures/fuzz1351/"
+              },
+              "experiment": {
+                "type": "string",
+                "pattern": "^fuzz1351-"
+              },
+              "rFunction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The value of the cases fn field (the R function the experiment called)."
+              },
+              "cases": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of cases, including those of the -large.json.gz companion."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "functionIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "area"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^rstats\\.[a-z0-9.-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overloads"
+      ],
+      "properties": {
+        "overloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "arguments"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/argument"
+                }
+              },
+              "constraints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/constraint"
+                }
+              },
+              "resultType": {
+                "type": "string",
+                "description": "Optional shared result type override for this overload; defaults to result.type."
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "pending": {
+                "$ref": "#/$defs/pending"
+              },
+              "tsSignature": {
+                "type": "string",
+                "description": "TypeScript call signature text of this overload (checked by check-exports.mjs)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "argument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {},
+        "description": {
+          "type": "string"
+        },
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "conditional": {
+          "type": "string",
+          "description": "When the value is meaningful. Hand-written values are prose-like; values written by llm or verified are \"always\" (no condition: the value applies in every call) or an applicability expression over overload, fitClass and the function's argument and option IDs (scripts/rstats-cs/lib/expressions.mjs)."
+        },
+        "defaultExpression": {
+          "type": "string"
+        },
+        "valueShape": {
+          "type": "string"
+        },
+        "acceptedTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "allowNull": {
+          "type": "boolean"
+        },
+        "allowNaN": {
+          "type": "boolean"
+        },
+        "allowInfinity": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "rest": {
+          "type": "boolean",
+          "description": "A TypeScript rest parameter (...name); absent means false."
+        },
+        "tsType": {
+          "type": "string",
+          "description": "TypeScript type text of the parameter (checked by check-exports.mjs). Carries the type when type is the fallback typescript-type."
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "details"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "statisticalNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "fields"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "conditional": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "pending": {
+                "$ref": "#/$defs/pending"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        }
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conditions",
+        "warnings"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "message"
+            ],
+            "properties": {
+              "when": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "Error",
+                  "TypeError",
+                  "RangeError",
+                  "SyntaxError"
+                ]
+              },
+              "trigger": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "arguments"
+                ],
+                "description": "A call that meets the condition: the positional arguments as JSON, with {\"$num\": \"NaN\" | \"Infinity\" | \"-Infinity\"}, {\"$undefined\": true} and {\"$call\": name, \"args\": [...]} (a call of another public function) for values JSON cannot write.",
+                "properties": {
+                  "arguments": {
+                    "type": "array"
+                  },
+                  "overload": {
+                    "type": "string"
+                  }
+                }
+              },
+              "observedMessage": {
+                "type": "string",
+                "description": "The message the trigger call threw when it was verified."
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "llmModel": {
+                "$ref": "#/$defs/llmModel"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "message"
+            ],
+            "properties": {
+              "when": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controls"
+      ],
+      "properties": {
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "argument",
+              "widget"
+            ],
+            "properties": {
+              "argument": {
+                "type": "string"
+              },
+              "widget": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "order": {
+                "type": "integer"
+              },
+              "visibleWhen": {
+                "type": "string"
+              },
+              "advanced": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "enabledWhen": {
+                "type": "string"
+              },
+              "labelMessageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "helpMessageId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string"
+                    },
+                    "labelMessageId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "helpMessageId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "localized": {
+                      "type": "object",
+                      "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
+                      "propertyNames": {
+                        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "help": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "provenance": {
+                      "$ref": "#/$defs/provenance"
+                    },
+                    "llmModel": {
+                      "$ref": "#/$defs/llmModel"
+                    }
+                  }
+                },
+                "uniqueItems": true
+              },
+              "localized": {
+                "type": "object",
+                "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
+                "propertyNames": {
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "llmModel": {
+                "$ref": "#/$defs/llmModel"
+              }
+            }
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "implemented",
+            "planned",
+            "not-available"
+          ]
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "subpaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\.(/[a-z0-9-]+)?$"
+          },
+          "uniqueItems": true,
+          "description": "Package export subpaths that expose the function."
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {},
+        "description": {
+          "type": "string"
+        },
+        "acceptedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "conditional": {
+          "type": "string",
+          "description": "When the value is meaningful. Hand-written values are prose-like; values written by llm or verified are \"always\" (no condition: the value applies in every call) or an applicability expression over overload, fitClass and the function's argument and option IDs (scripts/rstats-cs/lib/expressions.mjs)."
+        },
+        "gui": {
+          "type": "object"
+        },
+        "allowNull": {
+          "type": "boolean"
+        },
+        "allowNaN": {
+          "type": "boolean"
+        },
+        "allowInfinity": {
+          "type": "boolean"
+        },
+        "valueShape": {
+          "type": "string"
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "allowedValuesBy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptsUnambiguousAbbreviations": {
+          "type": "boolean"
+        },
+        "requires": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "minimumInclusive": {
+          "type": "boolean"
+        },
+        "maximumInclusive": {
+          "type": "boolean"
+        },
+        "appliesTo": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "tsType": {
+          "type": "string",
+          "description": "TypeScript type text of the property."
+        },
+        "defaultExpression": {
+          "type": "string",
+          "description": "A default described in TSDoc that is not a static literal, verbatim."
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "expression",
+        "message"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "range",
+            "enum",
+            "length",
+            "shape",
+            "relationship",
+            "domain",
+            "missingness",
+            "custom"
+          ]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "appliesTo": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
+        }
+      }
+    },
+    "overload": {},
+    "source": {
+      "enum": [
+        "typescript",
+        "tsdoc",
+        "scaffold",
+        "human",
+        "llm",
+        "verified"
+      ],
+      "description": "Where a value came from. typescript: the TypeScript declarations (types, names, positions, literal initializers, implementation literal defaults); tsdoc: verbatim TSDoc text; scaffold: a convention of scripts/rstats-cs/scaffold.mjs (IDs, areas, discovered test references). These three are regenerated on every scaffold run. human, llm and verified values are preserved by the scaffold; verified means checked by running the function."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source of each sibling field, keyed by field name. A field that is present but has no entry was written by a person (human). An entry must name a field that is present.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "pending": {
+      "type": "array",
+      "description": "Sibling fields that need judgement and have not been filled yet (for example details, conditions, constraints, conditional, controls, description). A later step removes a name when it writes the field and records its provenance.",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+      },
+      "uniqueItems": true
+    },
+    "llmModel": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
+      "description": "The OpenRouter model ID that wrote the fields of this object whose provenance is llm (or verified after an llm write)."
+    }
+  }
+}

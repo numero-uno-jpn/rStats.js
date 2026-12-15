@@ -1,0 +1,171 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.weight-summary",
+    "name": "weightSummary",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "w",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "WeightitResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(w: WeightitResult): WeightSummaryResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Summary of balancing weights by group: range, largest weights, coefficient of variation, scaled MAD, negative\nentropy, zeros and Kish's effective sample size. Equivalent to `WeightIt::summary.weightit()` in R.",
+    "details": [
+      "The only argument is w, a WeightitResult, typically produced by weightit() or trimWeights(). The TSDoc does not state any further bounds or allowed values for it.",
+      "The summary statistics listed in the description (range, largest weights, coefficient of variation, scaled MAD, negative entropy, number of zeros, and Kish's effective sample size) are described as reported by group, but the signature takes no group argument, so the grouping is taken from the WeightitResult itself.",
+      "The source file src/causal/weightit.ts has no validation lines for this function, so no input checks are specified beyond the type of w."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "w",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Balancing weights",
+        "localized": {
+          "ja": {
+            "label": "釣り合いの重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "weightSummary",
+      "source": "src/causal/weightit.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/weightit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/causal.json",
+      "test/fixtures/weightit.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/weightit.test.ts",
+        "fixture": "test/fixtures/weightit.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "summary.weightit",
+        "cases": 463
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

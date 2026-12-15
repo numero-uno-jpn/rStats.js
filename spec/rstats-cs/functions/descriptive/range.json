@@ -1,0 +1,164 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.range",
+    "name": "range",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "minimum and maximum"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute range for a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations. NaN is treated as the missing-value marker.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "na-rm-options",
+            "required": false,
+            "default": {},
+            "description": "Optional summary settings.",
+            "options": [
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN values before computation.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "NaRmOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, options?: NaRmOptions): [number, number]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns the minimum and maximum of a numeric sample as a two-element pair.",
+    "details": [
+      "The first element is the minimum and the second element is the maximum among retained observations.",
+      "NaN observations propagate as [NaN, NaN] unless naRm is true, in which case they are removed.",
+      "For an empty retained sample, the result is [Infinity, -Infinity].",
+      "Positive and negative infinities are valid observations and can be returned as endpoints."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "number-pair",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for range.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "help": "Enter an ordered numeric sample.",
+        "order": 1
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "help": "Remove NaN values before computation.",
+        "group": "options",
+        "order": 2
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "range",
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/range.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "range",
+        "cases": 35
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "range",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nrange([3, 1, 4, 1, 5]);             // [1, 5]\nrange([3, NaN, 4], { naRm: true }); // [3, 4]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

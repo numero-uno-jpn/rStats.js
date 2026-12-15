@@ -1,0 +1,262 @@
+{
+ "name": "mvrnorm",
+ "spec": "functions/distributions/mvrnorm.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 3572,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2185,
+  "completion_tokens": 1052,
+  "total_tokens": 3237,
+  "cost": 0.00085375,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00085375,
+   "upstream_inference_prompt_cost": 0.00032775,
+   "upstream_inference_completions_cost": 0.000526
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 149,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00085375,
+ "ms": 4450,
+ "written": {
+  "labels": 4,
+  "applies": 1,
+  "constraints": 2,
+  "choices": 0,
+  "details": 4,
+  "errors": 7
+ },
+ "rejected": [],
+ "testValues": {
+  "options.tol": 0.0001
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "n",
+    "label": {
+     "en": "Number of draws",
+     "ja": "抽出数"
+    },
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    }
+   },
+   {
+    "path": "mu",
+    "label": {
+     "en": "Mean vector",
+     "ja": "平均ベクトル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "Sigma",
+    "label": {
+     "en": "Covariance matrix",
+     "ja": "共分散行列"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.tol",
+    "label": {
+     "en": "Positive-definiteness tolerance",
+     "ja": "正定値性の許容値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 0.0001
+   }
+  ],
+  "details": [
+   "Sigma is decomposed as V diag(lambda) V' and each draw is mu + V diag(sqrt(lambda)) z, with z drawn from rnorm(n * p) column by column (all n draws of the first component, then the second, ...), as in R.",
+   "For 1 or 2 dimensions the draws equal R's under the same setSeed (LAPACK's closed form is used for 2 x 2); for 3 or more dimensions eigenvector signs may differ from LAPACK's, so the draws have R's distribution but not necessarily R's values.",
+   "Unlike R, which returns a vector when n is 1, the result always has one row per draw. MASS's empirical argument is not offered.",
+   "Fractions in n are truncated, as in R. For a 2 x 2 Sigma only the lower triangle is read, as in R."
+  ],
+  "errors": [
+   {
+    "when": "Sigma is not p x p for the length p of mu",
+    "message": "incompatible arguments",
+    "kind": "RangeError",
+    "call": [
+     2,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "Sigma is not positive semi-definite within tol",
+    "message": "'Sigma' is not positive definite",
+    "kind": "RangeError",
+    "call": [
+     2,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "a row of Sigma has a different length from the first row",
+    "message": "all rows of the matrix must have the same length",
+    "kind": "TypeError",
+    "call": [
+     2,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "an entry of Sigma is not finite",
+    "message": "'Sigma' must be finite",
+    "kind": "RangeError",
+    "call": [
+     2,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       {
+        "$num": "Infinity"
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "options.tol is given as null or NaN",
+    "message": "missing value where TRUE/FALSE needed",
+    "kind": "RangeError",
+    "call": [
+     2,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     {
+      "tol": null
+     }
+    ]
+   },
+   {
+    "when": "n truncates to 0",
+    "message": "non-conformable arguments",
+    "kind": "RangeError",
+    "call": [
+     0,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "n truncates to a value below 1 other than 0 (e.g. negative)",
+    "message": "invalid arguments",
+    "kind": "RangeError",
+    "call": [
+     -1,
+     [
+      0,
+      0
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}

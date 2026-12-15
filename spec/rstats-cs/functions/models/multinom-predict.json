@@ -1,0 +1,465 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.multinom-predict",
+    "name": "multinomPredict",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MultinomResult",
+            "description": "Result returned by {@link multinom}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MultinomPredictOptions",
+            "default": {},
+            "description": "See {@link MultinomPredictOptions}; may supply new data and choose class or probability output.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "New values of the predictors (default: the rows of the fit).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"class\" | \"probs\"",
+                "default": "class",
+                "description": "`\"class\"` (default): the most probable level; `\"probs\"`: the probabilities.",
+                "acceptedValues": [
+                  "class",
+                  "probs"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: MultinomResult, options?: MultinomPredictOptions): (null | string)[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a multinomial logistic regression: probabilities of the levels, or the most probable level. Equivalent\nto `nnet::predict.multinom()` in R.\n\nTies are broken as R's `max.col`: probabilities within 1e-5 (relative) of the row's largest are tied, and the k-th\ntied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the\nclasses are R's after the same `setSeed`. A row of `newdata` with a missing value gives NaN probabilities and the\nclass `null` (R's NA).",
+    "details": [
+      "With type \"class\" the result is one level name per row of newdata, or null where the row has a missing value; with type \"probs\" it is one row per observation holding the probabilities of the fitted levels in the fit's level order.",
+      "A row with a missing predictor gets NaN probabilities, and its class is null.",
+      "Ties are resolved with runif draws only when a row has tied largest probabilities, so the random stream is used only in that case.",
+      "When newdata is omitted, the rows of the fitted model are predicted."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is neither \"class\" nor \"probs\"",
+        "message": "unknown prediction type 'response'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "response"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown prediction type 'response'"
+      },
+      {
+        "when": "newdata is not a data frame whose number of rows can be determined",
+        "message": "cannot determine the number of rows in newdata",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "cannot determine the number of rows in newdata"
+      },
+      {
+        "when": "newdata lacks a predictor variable of the fitted model",
+        "message": "object 'x' not found",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "multinom",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "a",
+                    "b",
+                    "c",
+                    "b",
+                    "a",
+                    "c",
+                    "c",
+                    "a",
+                    "b",
+                    "a"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1.5,
+                    2.2,
+                    2.8,
+                    1.9,
+                    1.2,
+                    3.1,
+                    2.5
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "z": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "object 'x' not found"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link multinom}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "New data",
+        "help": "New values of the predictors (default: the rows of the fit).",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "説明変数の新しい値です (既定は当てはめの行)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Prediction type",
+        "help": "`\"class\"` (default): the most probable level; `\"probs\"`: the probabilities.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"class\"` (既定): 最も確率の高い水準、`\"probs\"`: 確率です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "class",
+            "help": "Most probable level for each row",
+            "localized": {
+              "ja": {
+                "help": "各行で最も確率の高い水準"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probs",
+            "help": "Probability of each level for each row",
+            "localized": {
+              "ja": {
+                "help": "各行の水準ごとの確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "multinomPredict",
+      "source": "src/models/multinom.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-followups.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/multinomreg.test.ts",
+      "test/regression1443.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/multinomreg.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/multinomreg.test.ts",
+        "fixture": "test/fixtures/multinomreg.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.time-roc",
+    "name": "timeROC",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "observed times",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "delta",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "0 censored, otherwise the kind of event",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "marker",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the marker (larger values: the event sooner)",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TimeROCOptions",
+            "description": "`times` (required) and the options of timeROC",
+            "options": [
+              {
+                "id": "times",
+                "type": "numeric-vector",
+                "required": true,
+                "tsType": "readonly number[]",
+                "description": "Evaluation times (required; used as given: R adds 0 to a single time).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cause",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The event of interest among the values of `delta`. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weighting",
+                "type": "string",
+                "required": false,
+                "tsType": "TimeROCWeighting",
+                "default": "marginal",
+                "description": "Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates).",
+                "acceptedValues": [
+                  "marginal",
+                  "cox",
+                  "aalen"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "otherMarkers",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional"
+                ]
+              },
+              {
+                "id": "iid",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute the iid representation and the standard errors (marginal weights only). Default false.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional"
+                ]
+              },
+              {
+                "id": "roc",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Return the TP and FP curves. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], delta: readonly number[], marker: readonly number[], options: TimeROCOptions): TimeROCResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Time-dependent ROC curves and AUC for censored event times, with a single event or competing risks: the\ncumulative/dynamic definition (cases T < t with the cause, controls T > t, and for competing risks definition (ii)\nalso the subjects with another event before t), inverse probability of censoring weights from the Kaplan-Meier of\nthe censoring (`\"marginal\"`), a Cox model (`\"cox\"`, Efron ties) or Aalen's additive model (`\"aalen\"`) with the marker\nand `otherMarkers`; ties in the marker count 1/2. With `iid` (marginal weights), the iid representation of the AUC and\nits standard error.\n\nDifferences from R: the times are used as given (R adds 0 to a single time); the iid handles tied times correctly\n(independent of the data order; equal to R's without ties) and definition (ii)'s is centred on the reported AUC_2;\nthe Cox weights use the maximum of the partial likelihood (R's cph stops about 5e-7 short); Aalen's increments take\ntied censorings together (R breaks ties at random); a time with a single survivor works (R's competing-risks iid\nfails there).\n\nEquivalent to `timeROC::timeROC()` in R.",
+    "details": [
+      "The times in options.times are used as given; R adds 0 when a single time is supplied.",
+      "Ties in the marker count as one half in the comparisons that define the AUC.",
+      "The iid representation and standard errors are available only with marginal weights; tied times are handled independently of the data order.",
+      "The Cox weights use the maximum of the partial likelihood, and Aalen increments treat tied censorings together.",
+      "The defaults are cause 1, weighting \"marginal\", iid false and roc true; iid and roc must not be null."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "iid is true while weighting is not \"marginal\"",
+        "message": "weighting must be marginal for computing the iid representation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0.5,
+              0.2,
+              0.9,
+              0.4
+            ],
+            {
+              "times": [
+                2
+              ],
+              "weighting": "cox",
+              "iid": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "weighting must be marginal for computing the iid representation (as R)"
+      },
+      {
+        "when": "an option name is not one of the known timeROC options",
+        "message": "unknown option 'foo' for timeROC",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0.5,
+              0.2,
+              0.9,
+              0.4
+            ],
+            {
+              "times": [
+                2
+              ],
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for timeROC (known: times, cause, weighting, otherMarkers, iid, roc)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observed times",
+        "help": "observed times",
+        "localized": {
+          "ja": {
+            "label": "観測時間",
+            "help": "観測時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "delta",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event indicator",
+        "help": "0 censored, otherwise the kind of event",
+        "localized": {
+          "ja": {
+            "label": "事象指標",
+            "help": "0 は打ち切り、それ以外は事象の種類"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "marker",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Marker",
+        "help": "the marker (larger values: the event sooner)",
+        "localized": {
+          "ja": {
+            "label": "マーカー",
+            "help": "マーカー (値が大きいほど事象が早い)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.times",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Evaluation times",
+        "help": "Evaluation times (required; used as given: R adds 0 to a single time).",
+        "localized": {
+          "ja": {
+            "label": "評価時点",
+            "help": "評価時点です (必須。与えた値をそのまま使います。R は時点が 1 つのとき 0 を加えます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cause",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Event of interest",
+        "help": "The event of interest among the values of `delta`. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "対象の事象",
+            "help": "`delta` の値のうち、対象とする事象です。既定値は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weighting",
+        "widget": "select",
+        "order": 6,
+        "label": "Censoring weights",
+        "help": "Censoring weights: `\"marginal\"` (default, Kaplan-Meier), `\"cox\"` or `\"aalen\"` (models of the censoring with the\nmarker and `otherMarkers` as covariates).",
+        "localized": {
+          "ja": {
+            "label": "打ち切りの重み",
+            "help": "打ち切りの重みです。`\"marginal\"` (既定値、Kaplan-Meier)、`\"cox\"`、`\"aalen\"` (マーカーと `otherMarkers` を共変量とする打ち切りのモデル) から選びます。"
+          }
+        },
+        "choices": [
+          {
+            "value": "marginal",
+            "help": "Kaplan-Meier weights of the censoring (default)",
+            "localized": {
+              "ja": {
+                "help": "打ち切りの Kaplan-Meier による重み (既定値)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cox",
+            "help": "Cox model of censoring with marker covariates",
+            "localized": {
+              "ja": {
+                "help": "マーカーを共変量とする打ち切りの Cox モデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "aalen",
+            "help": "Aalen additive model of censoring with marker covariates",
+            "localized": {
+              "ja": {
+                "help": "マーカーを共変量とする打ち切りの Aalen 加法モデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.otherMarkers",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Other censoring covariates",
+        "help": "Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`.",
+        "localized": {
+          "ja": {
+            "label": "打ち切りの追加共変量",
+            "help": "打ち切りモデルの追加の共変量です (対象者ごとに 1 行)。`\"cox\"` と `\"aalen\"` で使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.iid",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "iid representation and standard errors",
+        "help": "Compute the iid representation and the standard errors (marginal weights only). Default false.",
+        "localized": {
+          "ja": {
+            "label": "iid 表現と標準誤差",
+            "help": "iid 表現と標準誤差を計算します (周辺の重みのみ)。既定値は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.roc",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Return TP and FP curves",
+        "help": "Return the TP and FP curves. Default true.",
+        "localized": {
+          "ja": {
+            "label": "TP と FP の曲線を返す",
+            "help": "TP と FP の曲線を返します。既定値は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "timeROC",
+      "source": "src/htest/timeROC.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-Ctdroc.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/tdroc119Edge.test.ts",
+      "test/tests1443d.test.ts",
+      "test/timeROC.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/timeroc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/timeROC.test.ts",
+        "fixture": "test/fixtures/timeroc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Ctdroc",
+        "rFunction": "timeROC",
+        "cases": 105
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

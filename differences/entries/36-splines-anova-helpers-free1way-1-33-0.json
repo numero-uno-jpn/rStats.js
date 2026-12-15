@@ -873,6 +873,73 @@
       ]
     },
     {
+      "id": "D1477",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **Arguments R ignores that rStats.js checks** (1.45.0): `contrasts` that is not an object (a string or an array) is\n  an error in every model with a formula (`lm`, `glm`, `multinom`, `polr`, ...): R's lm and multinom ignore it with the\n  warning \"non-list contrasts argument ignored\" and polr fails (\"variable lengths differ\"); rStats.js read the\n  characters of a string as variable names. An unknown `focus` of `powerRocTest` is an error in every form: pROC\n  ignores it where no partial AUC is computed (`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = \"bad\")`\n  is 0.98785; experiments/cs145-lib/p3-tests-power.txt, p4-models-numerics-ts.txt).",
+        "ja": "- **R が無視し rStats.js が検査する引数** (1.45.0): オブジェクトでない `contrasts` (文字列や配列) は、式をとるどのモデル\n  (`lm`・`glm`・`multinom`・`polr` など) でもエラーです。R の lm と multinom は \"non-list contrasts argument ignored\" と警告して\n  無視し、polr は失敗します (\"variable lengths differ\")。rStats.js は文字列の文字を変数名として読んでいました。`powerRocTest`\n  の未知の `focus` はどの形でもエラーです。pROC は部分 AUC を計算しないところでは無視します\n  (`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = \"bad\")` は 0.98785; experiments/cs145-lib/p3-tests-power.txt、\n  p4-models-numerics-ts.txt)。"
+      },
+      "functions": [
+        "glm",
+        "lm",
+        "multinom",
+        "polr",
+        "powerRocTest"
+      ],
+      "rFunctions": [
+        "power.roc.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p3-tests-power.txt",
+        "experiments/cs145-lib/p4-models-numerics-ts.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:hypothesis-tests",
+        "area:linear-models-and-anova",
+        "area:regression",
+        "pkg:MASS",
+        "pkg:nnet",
+        "pkg:pROC",
+        "topic:interface",
+        "topic:output",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:MASS",
+          "pkg:nnet"
+        ]
+      }
+    },
+    {
       "id": "D1322",
       "kind": "item",
       "section": {

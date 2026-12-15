@@ -1,0 +1,431 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.as-dist",
+    "name": "asDist",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DistResult | readonly (readonly number[])[]",
+            "description": "Distance result or square numeric dissimilarity matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AsDistOptions",
+            "default": {},
+            "description": "See {@link AsDistOptions}; controls diagonal and upper-triangle handling.",
+            "options": [
+              {
+                "id": "labels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels for the rows and columns of the square matrix.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "diag",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Store the diagonal display flag in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "upper",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Store the upper-triangle display flag in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: DistResult | readonly (readonly number[])[], options?: AsDistOptions): DistResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Convert a square matrix using only its lower triangle. Equivalent to R's `as.dist()`.\nAn existing DistResult is returned unchanged.",
+    "details": [
+      "Only the lower triangle of the square matrix is used; values above the diagonal are ignored.",
+      "A DistResult passed as x is returned unchanged, and the options are not applied to it.",
+      "The matrix must be square and non-empty; each row must have as many entries as there are rows.",
+      "The diag and upper options are stored as display flags in the returned DistResult.",
+      "Matrix entries are passed through naNumbers before validation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the matrix is not square (a row length differs from the number of rows)",
+        "message": "matrix must be square",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "matrix must be square"
+      },
+      {
+        "when": "the matrix is empty",
+        "message": "matrix must be square",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "matrix must be square"
+      },
+      {
+        "when": "labels is given with a length different from the number of rows",
+        "message": "labels must have one entry per row",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            {
+              "labels": [
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "labels must have one entry per row"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for asDist",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for asDist (known: labels, diag, upper)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Distance matrix",
+        "help": "Distance result or square numeric dissimilarity matrix.",
+        "localized": {
+          "ja": {
+            "label": "距離行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.labels",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Row and column labels",
+        "help": "Labels for the rows and columns of the square matrix.",
+        "localized": {
+          "ja": {
+            "label": "行と列のラベル",
+            "help": "正方行列の行と列のラベルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.diag",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Store diagonal flag",
+        "help": "Store the diagonal display flag in the result.",
+        "localized": {
+          "ja": {
+            "label": "対角表示フラグ",
+            "help": "結果に対角表示フラグを保存します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.upper",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Store upper-triangle flag",
+        "help": "Store the upper-triangle display flag in the result.",
+        "localized": {
+          "ja": {
+            "label": "上三角表示フラグ",
+            "help": "結果に上三角表示フラグを保存します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "asDist",
+      "source": "src/multivariate/dist.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster-mds-numerics.test.ts",
+      "test/cmdscale.test.ts",
+      "test/dist.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/hclust.test.ts",
+      "test/isoMDS.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cmdscale.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cmdscale.test.ts",
+        "fixture": "test/fixtures/cmdscale.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "as.dist",
+        "cases": 55
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

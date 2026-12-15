@@ -1,0 +1,582 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.pairs",
+    "name": "pairs",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "grid",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EmmGrid",
+            "description": "An estimated-marginal-means grid.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Omit<ContrastOptions, \"interaction\">",
+            "default": {},
+            "description": "See {@link ContrastOptions} (without `interaction`).",
+            "options": [
+              {
+                "id": "exclude",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[] | string",
+                "description": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+                "conditional": "include == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.exclude must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.exclude must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default adjustment of the summaries (default: the method's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "by",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | readonly string[] | string",
+                "description": "The `by` variables (default: those of the grid).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "simple",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "reverse",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Reverse the order of pairwise differences (pairs and pairwise only).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ref",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "number | string",
+                "default": 1,
+                "description": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+                "conditional": "false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.ref must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ref must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "include",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[] | string",
+                "description": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.include must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.include must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(grid: EmmGrid, options?: Omit<ContrastOptions, \"interaction\">): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Pairwise comparisons of estimated marginal means: {@link contrast} with \"pairwise\" (\"revpairwise\" with `reverse`),\nas R's `pairs(emm)`. Default adjustment tukey. Equivalent to `emmeans::pairs.emmGrid()` in R.",
+    "details": [
+      "pairs(grid, options) is the contrast function with the \"pairwise\" method; setting reverse gives \"revpairwise\" instead.",
+      "The default adjustment is tukey; options.adjust overrides it for the summaries.",
+      "options.exclude and options.include are complements; a level left out gets weight 0 in every contrast.",
+      "options.ref applies only to trt.vs.ctrl contrasts and has no effect in pairs; it is accepted but not used here.",
+      "options.interaction is not accepted, because the options type omits it."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "grid",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "EMMeans grid",
+        "help": "An estimated-marginal-means grid.",
+        "localized": {
+          "ja": {
+            "label": "推定周辺平均のグリッド"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exclude",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Exclude levels",
+        "help": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+        "localized": {
+          "ja": {
+            "label": "除外する水準",
+            "help": "対比から外す水準 (どの対比でも重み 0): `by` の群の中の平均の 1 から数えた位置、\nまたはそのラベル (R の `exclude`)。`include`、\"poly\"、与えた係数、`interaction` とは使えません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "text-input",
+        "order": 3,
+        "label": "P-value adjustment",
+        "help": "The default adjustment of the summaries (default: the method's).",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整",
+            "help": "要約の既定の調整です (既定は対比の方法に従います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.by",
+        "widget": "union-input",
+        "order": 4,
+        "label": "By variables",
+        "help": "The `by` variables (default: those of the grid).",
+        "localized": {
+          "ja": {
+            "label": "by 変数",
+            "help": "`by` の変数です (既定は参照グリッドのもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.simple",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Simple contrasts",
+        "help": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+        "localized": {
+          "ja": {
+            "label": "単純な対比",
+            "help": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reverse",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Reverse differences",
+        "help": "Reverse the order of pairwise differences (pairs and pairwise only).",
+        "localized": {
+          "ja": {
+            "label": "差の順序を逆にする",
+            "help": "対比較の差の順序を逆にします (pairs と pairwise のみ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ref",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Reference level",
+        "help": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+        "localized": {
+          "ja": {
+            "label": "参照水準",
+            "help": "trt.vs.ctrl の参照水準です (1 始まりの位置または水準の名前)。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.include",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Include levels",
+        "help": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+        "localized": {
+          "ja": {
+            "label": "対象の水準",
+            "help": "対比に使う水準で、ほかは外します (R の `include`、`exclude` の補集合)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pairs",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nemmSummary(pairs(emmeans(lm(\"y ~ g\", d), \"g\"))).data[\"p.value\"];\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/debug144-emmeans.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/guide02.test.ts",
+      "test/guide03.test.ts",
+      "test/guide04.test.ts",
+      "test/guide13.test.ts",
+      "test/meta127.test.ts",
+      "test/ordinal125.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survival126.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans123edge.json",
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/emmeans123edge.test.ts",
+        "fixture": "test/fixtures/emmeans123edge.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "regrid.new",
+        "cases": 143
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "summary.emmGrid",
+        "cases": 172
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

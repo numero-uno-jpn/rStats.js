@@ -1,0 +1,226 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pnorm",
+    "name": "pnorm",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the normal cumulative distribution function for a scalar or vector input.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "normal-options",
+            "required": false,
+            "default": {},
+            "description": "Normal distribution parameters and tail conventions.",
+            "options": [
+              {
+                "id": "mean",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Normal distribution mean.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "sd",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Normal distribution standard deviation.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "NormalOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, options?: NormalOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the normal cumulative distribution function or its upper-tail complement.",
+    "details": [
+      "For a normal random variable X with mean μ and standard deviation σ, the lower-tail result is P(X ≤ q); when lowerTail is false, the upper-tail result P(X > q) is returned.",
+      "The defaults are mean 0, sd 1, lowerTail true, and logP false.",
+      "When logP is true, the returned probability is its natural logarithm.",
+      "NaN in q, mean, or sd produces NaN element-wise.",
+      "A negative sd produces NaN. When sd is zero, the function returns the corresponding step-function endpoint: the lower tail is zero below the mean and one at or above the mean, with upper-tail and log-scale conventions applied.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Probability or quantile result, with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key other than mean, sd, lowerTail, or logP",
+        "message": "An unknown-option TypeError is raised for pnorm.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s).",
+        "order": 1
+      },
+      {
+        "argument": "options.mean",
+        "widget": "number-input",
+        "label": "Mean",
+        "group": "parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.sd",
+        "widget": "number-input",
+        "label": "Standard deviation",
+        "group": "parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pnorm",
+      "source": "src/distributions/normal.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/pnorm.test.ts",
+        "fixture": "test/fixtures/pnorm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pnorm",
+        "cases": 375
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npnorm(1.96);                          // 0.9750021048517795\npnorm(1.96, { lowerTail: false });    // 0.024997895148220435\npnorm(new Float64Array([-1, 0, 1]));  // Float64Array [0.15865525393145707, 0.5, 0.8413447460685429]\npnorm(-40, { logP: true });           // -804.6084420137538\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

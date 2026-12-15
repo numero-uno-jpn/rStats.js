@@ -1,6 +1,6 @@
 {
   "name": "@numero-uno-jpn/rstats",
-  "version": "1.44.7",
+  "version": "1.45.0",
   "description": "R-compatible statistics for JavaScript and the browser: distributions, random numbers that match set.seed(), hypothesis tests, linear and mixed models, estimated marginal means, regression, survival, meta-analysis, multivariate analysis, time series, smoothing and splines, causal inference and plot data, tested against R.",
   "keywords": [
     "statistics",
@@ -139,7 +139,13 @@
     "docs": "npx --yes typedoc@0.28.20",
     "prepack": "npm run build",
     "size": "npm run build && node scripts/size.mjs",
-    "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs"
+    "test:browser": "npm run build && node test/browser/run.mjs && node test/browser/demo.mjs",
+    "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/catalog.schema.json spec/rstats-cs/catalog.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/common-types.schema.json spec/rstats-cs/common-types.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/function.schema.json \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
+    "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs",
+    "spec:coverage": "npm run spec:inventory && node scripts/rstats-cs/report-public-api-coverage.mjs",
+    "spec:scaffold": "npm run spec:ui-metadata && node scripts/rstats-cs/scaffold.mjs",
+    "spec:ui-metadata": "npm run spec:inventory && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-presets.schema.json spec/rstats-cs/ui-presets.json && node scripts/rstats-cs/build-ui-metadata.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-api-metadata.schema.json spec/rstats-cs/generated/ui-api-metadata.json",
+    "spec:ui-gaps": "npm run spec:ui-metadata && node scripts/rstats-cs/report-ui-metadata-gaps.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -152,6 +158,8 @@
     "@highlightjs/cdn-assets": "11.12.0",
     "@observablehq/plot": "0.6.19",
     "@types/node": "^26.6.5",
+    "@typescript/typescript6": "^6.0.2",
+    "ajv": "^8.20.0",
     "d3": "7.9.0",
     "esbuild": "^0.28.2",
     "jstat": "1.9.6",

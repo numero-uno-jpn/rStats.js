@@ -924,6 +924,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "backSpline#@param s": {
+    "hash": "c188bbcd992e",
+    "en": "Strictly monotone spline object to invert.",
+    "ja": "逆関数を求める、厳密に単調なスプラインオブジェクトです。"
+  },
   "backSpline#@throws": {
     "hash": "c24b37921674",
     "en": "RangeError for a periodic spline, fewer than 4 knots, or a spline that is not strictly monotone.",
@@ -939,6 +944,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "bs#@param options": {
+    "hash": "2b1c7dc625a0",
+    "en": "See {@link SplineBasisOptions}; controls degree, degrees of freedom, knots, and boundary knots.",
+    "ja": "{@link SplineBasisOptions} を参照してください。次数、自由度、節点、境界の節点を制御します。"
+  },
+  "bs#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
   "bs#@throws": {
     "hash": "d0c75fa2762e",
     "en": "RangeError for a degree below 1 or no non-missing x.",
@@ -953,6 +968,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "interpSpline#@param options": {
+    "hash": "c8470d183d48",
+    "en": "See {@link InterpSplineOptions}; controls boundary conditions and whether a B-spline representation is returned.",
+    "ja": "{@link InterpSplineOptions} を参照してください。境界条件と、B-スプラインによる表現を返すかどうかを制御します。"
+  },
+  "interpSpline#@param x": {
+    "hash": "ebaf5a2436c8",
+    "en": "Numeric predictor values, strictly increasing and without duplicates.",
+    "ja": "数値の説明変数の値です。厳密に増加し、重複があってはいけません。"
+  },
+  "interpSpline#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
   },
   "interpSpline#@throws": {
     "hash": "ff0b39e570b5",
@@ -1009,6 +1039,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "loess(0)#@param options": {
+    "hash": "608a33beba74",
+    "en": "See {@link LoessOptions}.",
+    "ja": "{@link LoessOptions} を参照してください。"
+  },
+  "loess(0)#@param x": {
+    "hash": "6a4ccfc9b0dc",
+    "en": "Predictor vector or matrix, with one row per observation.",
+    "ja": "観測値ごとに 1 行をもつ説明変数のベクトルまたは行列です。"
+  },
+  "loess(0)#@param y": {
+    "hash": "a75ca6ca1b97",
+    "en": "Numeric response for each observation.",
+    "ja": "各観測値の数値の応答です。"
+  },
   "loess(0)#@throws": {
     "hash": "96847d3e9e8d",
     "en": "RangeError for a span that is too small, a degree other than 0, 1 or 2, more than four predictors, or\n  missing or infinite values.",
@@ -1023,6 +1068,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "loess(1)#@param data": {
+    "hash": "47b37bd24342",
+    "en": "Data frame containing the formula variables.",
+    "ja": "式の変数を含むデータフレームです。"
+  },
+  "loess(1)#@param formula": {
+    "hash": "3cb1aceef9b2",
+    "en": "Formula with the numeric response on the left and predictors on the right.",
+    "ja": "左辺に数値の応答、右辺に説明変数をもつ式です。"
+  },
+  "loess(1)#@param options": {
+    "hash": "608a33beba74",
+    "en": "See {@link LoessOptions}.",
+    "ja": "{@link LoessOptions} を参照してください。"
   },
   "loess(1)#summary": {
     "hash": "86edbf1d3df7",
@@ -1064,6 +1124,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "ns#@param options": {
+    "hash": "bf52e49180f8",
+    "en": "See {@link SplineBasisOptions}; controls degrees of freedom, knots, and boundary knots for the natural spline.",
+    "ja": "{@link SplineBasisOptions} を参照してください。自然スプラインの自由度、節点、境界の節点を制御します。"
+  },
+  "ns#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
   "ns#@throws": {
     "hash": "1a19affa1cf6",
     "en": "RangeError for no non-missing x, all interior knots on a boundary knot, or knots outside the boundary.",
@@ -1078,6 +1148,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "periodicSpline#@param options": {
+    "hash": "c9aec439913b",
+    "en": "See {@link PeriodicSplineOptions}; controls the period and spline order.",
+    "ja": "{@link PeriodicSplineOptions} を参照してください。周期とスプラインの次数を制御します。"
+  },
+  "periodicSpline#@param x": {
+    "hash": "e104616547e3",
+    "en": "Numeric predictor values spanning less than one period.",
+    "ja": "1 周期未満にわたる数値の説明変数の値です。"
+  },
+  "periodicSpline#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
   },
   "periodicSpline#@throws": {
     "hash": "6d2c00029089",
@@ -1094,6 +1179,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "polySpline#@param s": {
+    "hash": "04514e1f95ef",
+    "en": "Spline object to convert to its piecewise-polynomial representation.",
+    "ja": "区分多項式表現に変換するスプラインオブジェクトです。"
+  },
   "polySpline#summary": {
     "hash": "3ed790d440fd",
     "en": "The polynomial form of a spline (npolySpline from nbSpline, ppolySpline from pbSpline). Equivalent to\n`splines::polySpline()` in R.",
@@ -1104,6 +1194,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "ppr(0)#@param options": {
+    "hash": "25cf12a4d223",
+    "en": "See {@link PprOptions}; `nterms` is required.",
+    "ja": "{@link PprOptions} を参照してください。`nterms` は必須です。"
+  },
+  "ppr(0)#@param x": {
+    "hash": "7b7e14e2d682",
+    "en": "Predictor matrix, with one row per observation.",
+    "ja": "1 観測値につき 1 行をもつ説明変数の行列です。"
+  },
+  "ppr(0)#@param y": {
+    "hash": "a75ca6ca1b97",
+    "en": "Numeric response for each observation.",
+    "ja": "各観測値の数値の応答です。"
+  },
   "ppr(0)#@throws": {
     "hash": "1b4a93fa488d",
     "en": "RangeError for missing values, weights of the wrong length or negative, nterms < 1 or nterms > maxTerms.",
@@ -1113,6 +1218,21 @@
     "hash": "b3b65fc41d99",
     "en": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
     "ja": "1 つの応答の射影追跡回帰 y = yb + ys sum_m beta_m f_m(alpha_m' x) です。R の `ppr()` と同等です。Friedman の SMART の手順を rStats.js の平滑化で組んでいます。R の当てはめは SMART の Fortran の探索から得られ、データの順序・同順位・コンパイラに左右されるので、rStats.js の方向と gof は R とおおまかにしか一致しません (同順位のない滑らかなデータで数パーセント以内)。予測変数の行列と応答、または式とデータフレームで与えます。"
+  },
+  "ppr(1)#@param data": {
+    "hash": "47b37bd24342",
+    "en": "Data frame containing the formula variables.",
+    "ja": "式の変数を含むデータフレームです。"
+  },
+  "ppr(1)#@param formula": {
+    "hash": "3cb1aceef9b2",
+    "en": "Formula with the numeric response on the left and predictors on the right.",
+    "ja": "左辺に数値の応答、右辺に説明変数をもつ式です。"
+  },
+  "ppr(1)#@param options": {
+    "hash": "25cf12a4d223",
+    "en": "See {@link PprOptions}; `nterms` is required.",
+    "ja": "{@link PprOptions} を参照してください。`nterms` は必須です。"
   },
   "ppr(1)#summary": {
     "hash": "1266308e006c",
@@ -1133,6 +1253,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "predictBasis#@param fit": {
+    "hash": "2717a9c36711",
+    "en": "Spline basis specification returned by {@link bs} or {@link ns}.",
+    "ja": "{@link bs} または {@link ns} が返す、スプラインの基底の指定です。"
+  },
+  "predictBasis#@param newx": {
+    "hash": "38b9ab781f88",
+    "en": "New predictor values at which to evaluate the stored basis.",
+    "ja": "保存された基底を評価する新しい説明変数の値です。"
   },
   "predictBasis#summary": {
     "hash": "161ec3b060eb",
@@ -1188,6 +1318,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "predictSpline#@param options": {
+    "hash": "28f62bfd811e",
+    "en": "Optional derivative order (`deriv`), default 0 for the function itself.",
+    "ja": "省略可能な導関数の階数 (`deriv`) です。既定は 0 で、関数そのものを表します。"
+  },
+  "predictSpline#@param s": {
+    "hash": "4d62aa26e80b",
+    "en": "Spline object to evaluate.",
+    "ja": "評価するスプラインオブジェクトです。"
+  },
+  "predictSpline#@param x": {
+    "hash": "78141e7d2180",
+    "en": "Predictor values at which to evaluate the spline.",
+    "ja": "スプラインを評価する説明変数の値です。"
   },
   "predictSpline#@throws": {
     "hash": "4016039059a7",
@@ -1259,6 +1404,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "splineDesign#@param knots": {
+    "hash": "9fef018c3742",
+    "en": "Non-decreasing knot sequence defining the B-spline basis.",
+    "ja": "B-スプラインの基底を定める、非減少の節点列です。"
+  },
+  "splineDesign#@param options": {
+    "hash": "9e8d2c194155",
+    "en": "See {@link SplineDesignOptions}; controls spline order, derivatives, and boundary behavior.",
+    "ja": "{@link SplineDesignOptions} を参照してください。スプラインの次数、導関数、境界での振る舞いを制御します。"
+  },
+  "splineDesign#@param x": {
+    "hash": "a1fab51466f5",
+    "en": "Evaluation points for the basis functions.",
+    "ja": "基底関数を評価する点です。"
+  },
   "splineDesign#@throws": {
     "hash": "8377bcdccb4e",
     "en": "RangeError for missing values, too few knots, knots all equal (no interval: the B-splines are not defined;\n  R returns a row), an invalid ord or derivs, or x outside the inner knots without outerOk.",
@@ -1274,6 +1434,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "splineKnots#@param s": {
+    "hash": "223361e95210",
+    "en": "Spline object whose knot sequence is returned.",
+    "ja": "節点列を返すスプラインオブジェクトです。"
+  },
   "splineKnots#summary": {
     "hash": "1703f6cfdee6",
     "en": "The knots of a spline object. Equivalent to `splines::splineKnots()` in R.",
@@ -1284,6 +1449,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "splineOrder#@param s": {
+    "hash": "848a2faee7d8",
+    "en": "Spline object whose order is returned.",
+    "ja": "次数を返すスプラインオブジェクトです。"
+  },
   "splineOrder#summary": {
     "hash": "ff987fa898cc",
     "en": "The order of a spline object (4 for the cubic polynomial forms). Equivalent to `splines::splineOrder()` in R.",
@@ -1293,6 +1463,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "supsmu#@param options": {
+    "hash": "c51915113fb0",
+    "en": "See {@link SupsmuOptions}; controls the smoothing span and periodicity.",
+    "ja": "{@link SupsmuOptions} を参照してください。平滑化のスパンと周期性を制御します。"
+  },
+  "supsmu#@param x": {
+    "hash": "a7c7f12e8483",
+    "en": "Numeric predictor or time values.",
+    "ja": "数値の説明変数または時刻の値です。"
+  },
+  "supsmu#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答値です。"
   },
   "supsmu#@throws": {
     "hash": "92e690623a86",

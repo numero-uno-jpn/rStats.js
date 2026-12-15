@@ -1,0 +1,468 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.croston",
+    "name": "croston",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric time-series observations.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CrostonOptions",
+            "default": {},
+            "description": "See {@link CrostonOptions}.",
+            "options": [
+              {
+                "id": "h",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "Number of future observations to forecast. Default 10.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.alpha must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"croston\" | \"sba\" | \"sbj\"",
+                "default": "croston",
+                "description": "Forecast variant: \"croston\" (default), bias-adjusted \"sba\", or \"sbj\".",
+                "acceptedValues": [
+                  "croston",
+                  "sba",
+                  "sbj"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], options?: CrostonOptions): { mean: number[]; fitted: number[]; method: string; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Croston's method for intermittent demand (forecast's `croston()`): SES with alpha on the non-zero demands and on the\nintervals between them (counted from time 0), each started at its first value; forecast k z / p with k = 1 (croston),\n1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. Departs from R when the last observation is a\ndemand: R's forecast is the state before it (the last fitted value, the last observation unused; log 91), rStats.js\nforecasts from the state after it.\nEquivalent to `forecast::croston()` in R.",
+    "details": [
+      "The forecast is k z / p, where z is the smoothed non-zero demand size, p is the smoothed inter-demand interval, and k is 1 for \"croston\", 1 - alpha/2 for \"sba\", and 1 - alpha/(2 - alpha) for \"sbj\".",
+      "The same alpha smooths both the non-zero demand sizes and the inter-demand intervals. Each smoothed series starts at its first value.",
+      "Inter-demand intervals are counted from time 0, and no intervals are returned in the result.",
+      "When the last observation is a demand, rStats.js forecasts from the state after that observation, whereas R's forecast::croston() uses the state before it. The results therefore differ in this case.",
+      "The check that at least two non-zero values exist is applied after naNumbers has processed y."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is not one of \"croston\", \"sba\", \"sbj\"",
+        "message": "'arg' should be one of \"croston\", \"sba\", \"sbj\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              2,
+              0,
+              3
+            ],
+            {
+              "type": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of \"croston\", \"sba\", \"sbj\""
+      },
+      {
+        "when": "alpha is outside the closed interval [0, 1]",
+        "message": "alpha must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              2,
+              0,
+              3
+            ],
+            {
+              "alpha": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "alpha must be between 0 and 1"
+      },
+      {
+        "when": "y has fewer than two non-zero values",
+        "message": "croston: at least two non-zero values are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "croston: at least two non-zero values are needed"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Demand series",
+        "help": "Numeric time-series observations.",
+        "localized": {
+          "ja": {
+            "label": "需要系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.h",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Forecast horizon",
+        "help": "Number of future observations to forecast. Default 10.",
+        "localized": {
+          "ja": {
+            "label": "予測期間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Smoothing parameter",
+        "help": "Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1.",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 4,
+        "label": "Method variant",
+        "help": "Forecast variant: \"croston\" (default), bias-adjusted \"sba\", or \"sbj\".",
+        "localized": {
+          "ja": {
+            "label": "手法の種類"
+          }
+        },
+        "choices": [
+          {
+            "value": "croston",
+            "help": "Classic Croston forecast, no bias adjustment",
+            "localized": {
+              "ja": {
+                "help": "バイアス調整なしの従来の Croston 予測"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sba",
+            "help": "Syntetos-Boylan approximation, factor 1 - alpha/2",
+            "localized": {
+              "ja": {
+                "help": "Syntetos-Boylan 近似、係数 1 - alpha/2"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sbj",
+            "help": "Shale-Boylan-Johnston, factor 1 - alpha/(2 - alpha)",
+            "localized": {
+              "ja": {
+                "help": "Shale-Boylan-Johnston、係数 1 - alpha/(2 - alpha)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "croston",
+      "source": "src/timeseries/forecastSimple.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/degenerate134-ts.test.ts",
+      "test/forecastSimple.test.ts",
+      "test/fuzz1351-timeseries-expsmooth.test.ts",
+      "test/glm1443-timeseries2.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastSimple.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "croston",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-expsmooth",
+        "rFunction": "croston",
+        "cases": 61
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

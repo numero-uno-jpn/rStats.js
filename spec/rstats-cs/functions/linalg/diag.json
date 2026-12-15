@@ -1,0 +1,381 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.diag",
+    "name": "diag",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Operand",
+            "description": "Vector or matrix used to construct or extract a diagonal.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "DiagOptions",
+            "default": {},
+            "description": "See {@link DiagOptions}; controls matrix dimensions when constructing a diagonal matrix.",
+            "options": [
+              {
+                "id": "nrow",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector. An\nerror with a matrix, as in R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ncol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "nrow",
+                "description": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`. An error with a matrix.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Operand, options?: DiagOptions): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Matrix diagonals, diagonal matrices and identity matrices. Equivalent to R's `diag()`. It has three meanings: the\ndiagonal of a matrix (as a vector); the diagonal matrix of a vector of length 2 or more (its values recycled along the diagonal of an `nrow` x `ncol` matrix when given); and for a single\nnumber n, the n x n identity matrix (with `nrow`/`ncol`, a matrix with that number on the diagonal).",
+    "details": [
+      "A matrix x is returned as its diagonal vector; a vector of length 2 or more gives a diagonal matrix; a single number n gives the n x n identity matrix.",
+      "For a matrix x, options.nrow and options.ncol are rejected, so they apply only when x is a vector or a number; the applicability grammar cannot express this, hence 'always'.",
+      "options.nrow defaults to the length of x and options.ncol defaults to nrow.",
+      "A non-empty vector x with options.nrow of 0 or less than the length is handled as in R; only negative nrow and an empty x with positive nrow are rejected by the validation.",
+      "The rows of a matrix x must all have the same length."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector-or-rows",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x is a matrix and options.nrow or options.ncol is given",
+        "message": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "nrow": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nrow' or 'ncol' cannot be specified when 'x' is a matrix"
+      },
+      {
+        "when": "options.nrow is negative",
+        "message": "invalid 'nrow' value (< 0)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            3,
+            {
+              "nrow": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'nrow' value"
+      },
+      {
+        "when": "x is an empty vector and options.nrow is positive",
+        "message": "'x' must have positive length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            {
+              "nrow": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must have positive length"
+      },
+      {
+        "when": "x is a matrix whose rows have different lengths",
+        "message": "all rows of the matrix must have the same length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all rows of the matrix must have the same length"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Vector or matrix",
+        "help": "Vector or matrix used to construct or extract a diagonal.",
+        "localized": {
+          "ja": {
+            "label": "ベクトルまたは行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nrow",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of rows",
+        "help": "Number of rows of the matrix built from a vector or a number (R's `nrow`). Default: the length of the vector. An\nerror with a matrix, as in R.",
+        "localized": {
+          "ja": {
+            "label": "行数",
+            "help": "ベクトルまたは数から作る行列の行数です (R の `nrow`)。既定: ベクトルの長さです。行列を与えると、R と同じくエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ncol",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of columns",
+        "help": "Number of columns of the matrix built from a vector or a number (R's `ncol`). Default: `nrow`. An error with a matrix.",
+        "localized": {
+          "ja": {
+            "label": "列数",
+            "help": "ベクトルまたは数から作る行列の列数です (R の `ncol`)。既定: `nrow` です。行列を与えるとエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "diag",
+      "source": "src/linalg/ops.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\ndiag([[1, 2], [3, 4]]); // [1, 4]\ndiag([2, 3]);           // [[2, 0], [0, 3]]\ndiag(3);                // [[1, 0, 0], [0, 1, 0], [0, 0, 1]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue55.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/matrix-ops.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/diag.json",
+      "test/fixtures/fuzz1351/linalg.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/matrix-ops.test.ts",
+        "fixture": "test/fixtures/diag.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "diag",
+        "cases": 303
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

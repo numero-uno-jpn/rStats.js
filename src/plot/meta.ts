@@ -9,6 +9,7 @@ import { qnorm } from "../distributions/normal.js";
 import type { MetaResult } from "../meta/metagen.js";
 import { rma, type RmaResult } from "../models/metaAnalysis.js";
 import { levelCheck } from "./types.js";
+import { matchChoice } from "../htest/power.js";
 import { rmaMh, rmaPeto, rmaTablesOf, type RmaMhOptions, type RmaMhResult } from "../meta/rmaMh.js";
 import { rmaMvModel, type RmaMvResult } from "../meta/rmaMv.js";
 import type { RmaGlmmResult } from "../meta/rmaGlmm.js";
@@ -285,10 +286,13 @@ export function funnelPlotData(
   const te = rma ? fit.yi : fit.TE;
   const se = rma ? fit.vi.map(Math.sqrt) : fit.seTE;
   const refOpt = options.reference ?? "common";
+  // 1.45.0 (LB14): an unknown reference is an error (it was the common effect; an rma fit's estimate whatever the text)
+  // 1.45.0 (review R1): the matched choice is used, so an abbreviation ("ran") selects what it matches
+  const refChoice = typeof refOpt === "number" ? undefined : matchChoice(refOpt, ["common", "random"] as const, "reference");
   let ref: number;
   if (typeof refOpt === "number") ref = refOpt;
   else if (rma) ref = fit.beta.rows[0]![0]!;
-  else ref = refOpt === "random" ? fit["TE.random"] : fit["TE.common"];
+  else ref = refChoice === "random" ? fit["TE.random"] : fit["TE.common"];
   const n = options.n ?? 50;
   if (!(Number.isInteger(n) && n >= 2)) throw new RangeError("'n' must be an integer of at least 2");
   const maxSe = maxOf(se.filter(Number.isFinite));

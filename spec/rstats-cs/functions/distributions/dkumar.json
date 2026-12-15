@@ -1,0 +1,213 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dkumar",
+    "name": "dkumar",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized density evaluation.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "a",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "First shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "b",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Second shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "kumar-density-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the natural logarithm of the density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "DensityOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the density of the Kumaraswamy distribution.",
+    "details": [
+      "For 0 < x < 1, f(x) = a b x^(a−1) (1 − x^a)^(b−1).",
+      "The support is [0,1]. a and b must be positive and b must be finite; invalid parameters produce NaN.",
+      "When log is true, the natural logarithm of the density is returned.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The positional a and b shape parameters are required.",
+      "The density, CDF, and quantile have explicit endpoint behavior at 0 and 1."
+    ],
+    "statisticalNotes": [
+      "For continuous distributions, density is not probability mass at a single point."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for dkumar.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "order": 1
+      },
+      {
+        "argument": "a",
+        "widget": "number-input",
+        "label": "a",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "b",
+        "widget": "number-input",
+        "label": "b",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "log",
+        "group": "output",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dkumar",
+      "source": "src/distributions/kumaraswamy.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/dkumar.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "dkumar",
+        "cases": 257
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dkumar",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndkumar(0.5, 2, 3);        // 1.6875\ndkumar([0.25, 0.75], 2, 3); // [1.318359375, 0.861328125]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

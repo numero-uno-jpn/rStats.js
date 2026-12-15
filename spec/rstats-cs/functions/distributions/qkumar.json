@@ -1,0 +1,231 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qkumar",
+    "name": "qkumar",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized quantile evaluation.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s).",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "a",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "First shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "b",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Second shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "kumar-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and output-tail options.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret or return probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, a: number, b: number, options?: TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the quantile of the Kumaraswamy distribution.",
+    "details": [
+      "Q(p) = (1 − (1 − p)^(1/b))^(1/a).",
+      "The support is [0,1]. a and b must be positive and b must be finite; invalid parameters produce NaN.",
+      "lowerTail defaults to true; false selects the upper tail. logP defaults to false; true uses natural-log probability input or output.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The positional a and b shape parameters are required.",
+      "The density, CDF, and quantile have explicit endpoint behavior at 0 and 1."
+    ],
+    "statisticalNotes": [
+      "The lower- and upper-tail conventions are selected independently of the probability log scale."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for qkumar.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "a",
+        "widget": "number-input",
+        "label": "a",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "b",
+        "widget": "number-input",
+        "label": "b",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 4
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qkumar",
+      "source": "src/distributions/kumaraswamy.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/qkumar.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "qkumar",
+        "cases": 390
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qkumar",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqkumar(0.5, 2, 3);        // 0.4542020189474066\nqkumar([0.1, 0.9], 2, 3); // [0.18577032969333462, 0.7320116915997463]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

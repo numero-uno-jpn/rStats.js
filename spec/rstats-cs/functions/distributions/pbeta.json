@@ -1,0 +1,245 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pbeta",
+    "name": "pbeta",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the beta cumulative distribution function.",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "shape1",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "First beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "shape2",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Second beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "beta-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Output options and optional noncentrality parameter.",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use lower-tail probability.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Use log probabilities.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "NoncentralOption & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, shape1: number, shape2: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the beta cumulative distribution function or its upper-tail complement.",
+    "details": [
+      "For a beta random variable X with shape parameters a and b, the lower-tail result is P(X ≤ q); when lowerTail is false, the upper-tail result P(X > q) is returned.",
+      "The default lowerTail is true and logP is false.",
+      "When ncp is omitted, the central beta distribution is used; when ncp is supplied, the noncentral beta distribution is used.",
+      "When logP is true, the returned probability is its natural logarithm.",
+      "NaN in q, either shape parameter, or ncp produces NaN. Negative shape parameters produce NaN.",
+      "The support is [0, 1]; values below and above the support return the corresponding endpoint probabilities. Zero or infinite shape parameters use point-mass boundary conventions.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for pbeta.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s).",
+        "order": 1
+      },
+      {
+        "argument": "shape1",
+        "widget": "number-input",
+        "label": "Shape 1",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "shape2",
+        "widget": "number-input",
+        "label": "Shape 2",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Noncentrality parameter",
+        "group": "distribution-parameters",
+        "order": 4,
+        "advanced": true
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "Lower tail",
+        "group": "probability",
+        "order": 5
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "Log probability",
+        "group": "probability",
+        "order": 6
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pbeta",
+      "source": "src/distributions/beta.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/pbeta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pbeta",
+        "cases": 191
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pbeta",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npbeta(0.5, 2, 3); // 0.6875 (up to rounding)\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

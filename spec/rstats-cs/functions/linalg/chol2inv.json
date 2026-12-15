@@ -1,0 +1,350 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.chol2inv",
+    "name": "chol2inv",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | MatrixInput | readonly number[]",
+            "description": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Chol2InvOptions",
+            "default": {},
+            "description": "See {@link Chol2InvOptions}.",
+            "options": [
+              {
+                "id": "size",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.size must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.size must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Float64Array | MatrixInput | readonly number[], options?: Chol2InvOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Inverse of a matrix from its Cholesky factor: computes `(t(R) R)^-1`. Equivalent to R's `chol2inv()`.\n\nOnly the upper triangle of the top-left `size` x `size` block of `x` is used. Throws if a diagonal element is zero.",
+    "details": [
+      "Only the upper triangle of the top-left size x size block of x is read; the lower triangle is ignored.",
+      "A vector x is treated as a one-column matrix.",
+      "When size is omitted it defaults to the number of columns of x.",
+      "The result is the symmetric inverse of t(R) R, returned as an array of rows.",
+      "A zero diagonal element of the used block makes the computation throw, as stated in the summary."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "size is zero, negative, or not an integer",
+        "message": "size must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "size": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "size must be a positive integer (got 0)"
+      },
+      {
+        "when": "size exceeds the number of columns of x",
+        "message": "size cannot exceed the number of columns (2)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "size": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "size cannot exceed the number of columns (2)"
+      },
+      {
+        "when": "size exceeds the number of rows of x while not exceeding its columns",
+        "message": "size cannot exceed the number of rows (1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ]
+            ],
+            {
+              "size": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "size cannot exceed the number of rows (1)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Cholesky factor",
+        "help": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
+        "localized": {
+          "ja": {
+            "label": "コレスキー因子",
+            "help": "上三角の Cholesky 因子 `R` です (行の配列です)。例: {@link chol} から得たもの。ベクトルは 1 列の行列として扱われます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Matrix size",
+        "help": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`.",
+        "localized": {
+          "ja": {
+            "label": "行列のサイズ",
+            "help": "使う `x` の行数と列数です (左上の `size` x `size` の上三角)。既定: `x` の列数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "chol2inv",
+      "source": "src/linalg/chol.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nchol2inv([[2, 1], [0, 1]]); // [[0.5, -0.5], [-0.5, 1]]\n```"
+      ],
+      "returns": [
+        "The symmetric inverse matrix (`size` x `size`) as an array of rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/chol.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/chol2inv.json",
+      "test/fixtures/fuzz1351/linalg.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/chol.test.ts",
+        "fixture": "test/fixtures/chol2inv.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "chol2inv",
+        "cases": 51
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

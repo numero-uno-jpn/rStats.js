@@ -110,6 +110,9 @@ export interface TobitCounts {
  * const fit = tobit("y ~ x", { y: [0, 0, 1.2, 0.4, 2.5, 0, 3.1, 1.8], x: [1, 2, 3, 2, 5, 1, 6, 4] });
  * fit.counts; // { total: 8, left: 3, uncensored: 5, right: 0 }
  * ```
+ * @param formula Regression formula for the latent response and predictors.
+ * @param data Data frame containing the response and predictor columns.
+ * @param options See {@link TobitOptions}; specifies censoring limits, error distribution, weights, contrasts, and fit controls.
  * @category Regression
  */
 export function tobit(formula: string, data: DataFrame, options: TobitOptions = {}): TobitResult {
@@ -233,6 +236,7 @@ export interface TobitWald {
  * const fit = tobit("y ~ x", { y: [0, 0, 1.2, 0.4, 2.5, 0, 3.1, 1.8], x: [1, 2, 3, 2, 5, 1, 6, 4] });
  * tobitSummary(fit).wald; // { statistic: 215.5, df: 1, p: 8.598e-49 }
  * ```
+ * @param fit Result returned by {@link tobit}.
  * @category Regression
  */
 export function tobitSummary(fit: TobitResult): TobitSummaryResult {

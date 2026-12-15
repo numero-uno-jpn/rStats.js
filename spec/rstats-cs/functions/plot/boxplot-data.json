@@ -1,0 +1,347 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.boxplot-data",
+    "name": "boxplotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "groups",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Readonly<Record<string, Sample>> | Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BoxplotStatsOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "coef",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1.5,
+                "description": "How far the whiskers reach, in hinge spreads. Default `1.5`; `0` puts them at the extremes (no outliers).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "doConf",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Compute the notch interval `conf`. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "doOut",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Return the outliers `out`. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(groups: Readonly<Record<string, Sample>> | Sample, options?: BoxplotStatsOptions): { layers: { boxes: { group: string; lower: number; q1: number; median: number; q3: number; upper: number; n: number; notchLower: number; notchUpper: number; }[]; outliers: { group: string; y: number; }[]; }; meta: {}; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for box plots of one or more groups, from {@link boxplotStats} (as R's `boxplot()`): a sample, or an\nobject of named samples (one box each, in the object's order).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notchLower`,\n`notchUpper`); `outliers` (`group`, `y`).",
+    "details": [
+      "A bare sample is treated as one group; an object of named samples gives one box per entry, in the object's order.",
+      "Each box row carries the group name, the five-number summary (lower whisker, q1, median, q3, upper whisker) and the sample size n.",
+      "Each outlier row names its group and gives the value y, so outliers can be matched to their box.",
+      "With coef set to 0 the whiskers reach the extremes and no outliers are reported.",
+      "The meta object is empty."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "an option name is not one of the known boxplotData options",
+        "message": "unknown option 'foo' for boxplotData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "coef": 1,
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for boxplotData (known: coef, doConf, doOut)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "groups",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Samples",
+        "localized": {
+          "ja": {
+            "label": "標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.coef",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Whisker reach",
+        "help": "How far the whiskers reach, in hinge spreads. Default `1.5`; `0` puts them at the extremes (no outliers).",
+        "localized": {
+          "ja": {
+            "label": "ひげの長さ",
+            "help": "ひげをヒンジ間隔の何倍まで伸ばすかです。既定は `1.5` です。`0` では両端まで伸ばし (外れ値なし) ます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.doConf",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Notch intervals",
+        "help": "Compute the notch interval `conf`. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "ノッチ区間の計算",
+            "help": "ノッチ区間 `conf` を計算します。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.doOut",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Return outliers",
+        "help": "Return the outliers `out`. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "外れ値の出力",
+            "help": "外れ値 `out` を返します。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "boxplotData",
+      "source": "src/plot/distribution.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nboxplotData({ a: [1, 2, 3, 4, 40], b: [2, 3, 3, 5] }).layers.outliers; // [{ group: \"a\", y: 40 }]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/degenerate134c-plot.test.ts",
+      "test/options134.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/plotstats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/plotstats.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

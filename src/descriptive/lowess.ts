@@ -46,6 +46,9 @@ export interface LowessOptions {
  *
  * @throws RangeError for arrays of different lengths, no points, a missing value, a span that is not positive, a
  *   negative `iter` or `delta`.
+ * @param x Numeric predictor values.
+ * @param y Numeric response values corresponding to `x`.
+ * @param options See {@link LowessOptions}; controls span, robustness iterations, and interpolation step.
  * @category Descriptive statistics
  */
 export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {

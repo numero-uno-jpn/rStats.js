@@ -1,0 +1,297 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.aov-summary",
+    "name": "aovSummary",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AovStrataFit",
+            "description": "A fit from {@link aov } (or {@link lm }) with a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: AovStrataFit): AovStrataSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmFormulaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: LmFormulaResult): AnovaTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AovStrataFit | LmFormulaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: AovStrataFit | LmFormulaResult): AnovaTable | AovStrataSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The table of an analysis of variance fitted by {@link aov }. Equivalent to R's `summary()`. As R's\n`summary(aov(formula, data))` for a fit without `Error()`: the rows of {@link anova}'s\nsequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and\n`Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has \"essentially perfect\nfit for ‘1’: summary may be unreliable\" where the residual variance of the fit (or of a stratum) is below 1e-30\ntimes the mean square of its fitted values.",
+    "details": [
+      "For a fit without an Error() term the result is the sequential ANOVA table; without residual degrees of freedom the Residuals row and the F value and Pr(>F) columns are omitted.",
+      "For a fit with an Error() term the result contains one table per error stratum, and the intercept stratum is excluded.",
+      "When the residual variance of the fit or of a stratum is below 1e-30 times the mean square of its fitted values, the result's warnings include \"essentially perfect fit for ‘1’: summary may be unreliable\"; this is a warning, not a thrown error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fit is null",
+        "message": "aovSummary() needs a fit from aov() with a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "aovSummary() needs a fit from aov() with a formula"
+      },
+      {
+        "when": "fit is an object without an effects array, such as a plain object that is not a fit from aov() with a formula",
+        "message": "aovSummary() needs a fit from aov() with a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "aovSummary() needs a fit from aov() with a formula"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit from {@link aov } (or {@link lm }) with a formula.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果",
+            "help": "式を指定した {@link aov} (または {@link lm}) の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "aovSummary",
+      "source": "src/models/anovaSequential.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst fit = aov(\"y ~ g\", { y: [4.2, 5.1, 6.3, 5.8, 7.9, 8.4], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] });\nconst t = aovSummary(fit);\nt.colNames; // [\"Df\", \"Sum Sq\", \"Mean Sq\", \"F value\", \"Pr(>F)\"]\nt.table[0]; // [2, 12.413, 6.2067, 28.427, 0.011221]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/anova.test.ts",
+      "test/anovaLm.test.ts",
+      "test/aovStrata.test.ts",
+      "test/etaSquaredRm.test.ts",
+      "test/fuzz1351-tests-Banova.test.ts",
+      "test/fuzz1351-tests-Bes.test.ts",
+      "test/guide01.test.ts",
+      "test/issue457.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/review34.test.ts",
+      "test/review35.test.ts",
+      "test/review36.test.ts",
+      "test/review39.test.ts",
+      "test/scaleInvarianceAll.test.ts",
+      "test/tests1443.test.ts",
+      "test/warningHandler.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/aovStrata.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/aovStrata.test.ts",
+        "fixture": "test/fixtures/aovStrata.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Banova",
+        "rFunction": "summary.aov",
+        "cases": 47
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

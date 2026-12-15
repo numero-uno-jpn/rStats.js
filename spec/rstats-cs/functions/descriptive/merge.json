@@ -1,0 +1,636 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.merge",
+    "name": "merge",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "First data frame.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Second data frame.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MergeOptions",
+            "default": {},
+            "description": "See {@link MergeOptions}; specifies join keys and join type.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The key columns, in both frames. Default: the column names common to both, in x's order.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "byX",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "defaultExpression": "by",
+                "description": "The key columns of x. Default `by`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "byY",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "defaultExpression": "by",
+                "description": "The key columns of y (as many as `byX`, matched in order). Default `by`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "all",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Keep the rows of both frames that have no match. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allX",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "defaultExpression": "all",
+                "description": "Keep the rows of x that have no match in y (y's columns missing). Default `all`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allY",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "defaultExpression": "all",
+                "description": "Keep the rows of y that have no match in x (x's columns missing). Default `all`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sort",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Order the rows by the key. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "suffixes",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly [string, string]",
+                "default": [
+                  ".x",
+                  ".y"
+                ],
+                "description": "Appended to the names of the non-key columns that occur in both frames. Default `[\".x\", \".y\"]`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: DataFrame, y: DataFrame, options?: MergeOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Join two data frames on key columns. Equivalent to R's `merge()`. For data frames: every pair of rows of x and y\nwith equal keys (missing keys match each other; key columns of different types are compared in their common type,\nas R's match: text, or numbers with TRUE as 1), and with `allX` / `allY` the rows without a match. Columns: the\nkeys (named as in x; in the common type when rows only in y are kept), x's other columns, y's other columns; a\nnon-key name present in both gets the suffixes. Rows are\nordered by the key unless `sort` is false (several keys: as text joined with \"\\r\" unless `allX` or `allY`, as R\ndoes); without key columns, the cross join (x varying fastest).",
+    "details": [
+      "Without key columns (an empty by, byX or byY), the result is the cross join of x and y, with x's rows varying fastest.",
+      "Missing keys match each other. Key columns of different types are compared in their common type, as R's match does: text, or numbers with TRUE counted as 1.",
+      "With allX or allY, the unmatched rows keep their own key values; for rows present only in y, the key columns take the common type.",
+      "Rows are sorted by the key when sort is true. With several keys and neither allX nor allY, the keys are compared as text joined with \"\\r\"; otherwise they are compared as in R.",
+      "Default by is the set of column names common to both frames, in x's order; default byX and byY are by; default allX and allY are all; default suffixes are [\".x\", \".y\"]."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "byX and byY have different lengths",
+        "message": "'by.x' and 'by.y' specify different numbers of columns",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1,
+                2
+              ],
+              "v": [
+                10,
+                20
+              ]
+            },
+            {
+              "id": [
+                1,
+                2
+              ],
+              "w": [
+                0.5,
+                1.5
+              ]
+            },
+            {
+              "byX": [
+                "id"
+              ],
+              "byY": [
+                "id",
+                "w"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'by.x' and 'by.y' specify different numbers of columns"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "First data frame",
+        "help": "First data frame.",
+        "localized": {
+          "ja": {
+            "label": "第1データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Second data frame",
+        "help": "Second data frame.",
+        "localized": {
+          "ja": {
+            "label": "第2データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.by",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Key columns",
+        "help": "The key columns, in both frames. Default: the column names common to both, in x's order.",
+        "localized": {
+          "ja": {
+            "label": "キー列",
+            "help": "両方のデータフレームのキー列です。既定: 両方に共通する列名です (x の順)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.byX",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Key columns of x",
+        "help": "The key columns of x. Default `by`.",
+        "localized": {
+          "ja": {
+            "label": "x のキー列",
+            "help": "x のキー列です。既定は `by`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.byY",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Key columns of y",
+        "help": "The key columns of y (as many as `byX`, matched in order). Default `by`.",
+        "localized": {
+          "ja": {
+            "label": "y のキー列",
+            "help": "y のキー列です (`byX` と同じ数で、順に対応させます)。既定は `by`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.all",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Keep unmatched rows",
+        "help": "Keep the rows of both frames that have no match. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応しない行を残す",
+            "help": "両方のデータフレームで、対応する行がない行を残します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allX",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Keep unmatched x rows",
+        "help": "Keep the rows of x that have no match in y (y's columns missing). Default `all`.",
+        "localized": {
+          "ja": {
+            "label": "x の未対応行を残す",
+            "help": "y に対応する行がない x の行を残します (y の列は欠測になります)。既定は `all`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allY",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Keep unmatched y rows",
+        "help": "Keep the rows of y that have no match in x (x's columns missing). Default `all`.",
+        "localized": {
+          "ja": {
+            "label": "y の未対応行を残す",
+            "help": "x に対応する行がない y の行を残します (x の列は欠測になります)。既定は `all`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sort",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Sort by key",
+        "help": "Order the rows by the key. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "キーで並べ替え",
+            "help": "キーの順に行を並べます。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.suffixes",
+        "widget": "tuple-input",
+        "order": 10,
+        "label": "Name suffixes",
+        "help": "Appended to the names of the non-key columns that occur in both frames. Default `[\".x\", \".y\"]`.",
+        "localized": {
+          "ja": {
+            "label": "列名の接尾辞",
+            "help": "両方のデータフレームに現れる、キー以外の列名の末尾に付ける接尾辞です。既定は `[\".x\", \".y\"]`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "merge",
+      "source": "src/descriptive/dataFrames.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\nconst x = { id: [3, 1, 2], v: [10, 20, 30] };\nconst y = { id: [1, 2, 2, 4], w: [0.5, 1.5, 2.5, 3.5] };\nmerge(x, y);                  // { id: [1, 2, 2], v: [20, 30, 30], w: [0.5, 1.5, 2.5] }\nmerge(x, y, { all: true });   // also id 3 (w missing) and id 4 (v missing)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/argumentErrorTypes.test.ts",
+      "test/dataFrames.test.ts",
+      "test/formatData.test.ts",
+      "test/fuzz1351-descriptive-tables.test.ts",
+      "test/issue449.test.ts",
+      "test/issue501.test.ts",
+      "test/issue505.test.ts",
+      "test/issue82.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/dataFrames.json",
+      "test/fixtures/fuzz1351/descriptive.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/dataFrames.test.ts",
+        "fixture": "test/fixtures/dataFrames.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-tables",
+        "rFunction": "merge",
+        "cases": 89
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

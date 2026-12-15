@@ -1,0 +1,1514 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.survfit-coxph",
+    "name": "survfitCoxph",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Follow-up times for the Cox model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Event indicator for each observation (1 for event, 0 for censoring).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "status must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "status must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "status must be one of 0, 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "x",
+            "position": 3,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "Numeric covariate matrix, one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvfitCoxphOptions | undefined",
+            "description": "See {@link SurvfitCoxphOptions}; `newdata` supplies covariate profiles for the predicted curves.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "Covariate profiles (rows of the columns of `x`), one curve each. Default: one curve at the means of the fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confType",
+                "type": "string",
+                "required": false,
+                "tsType": "\"log\" | \"log-log\" | \"none\" | \"plain\"",
+                "default": "log",
+                "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
+                "acceptedValues": [
+                  "none",
+                  "log",
+                  "log-log",
+                  "plain"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confInt",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the curves. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confInt must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "times",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Times at which to read the curves, as R's `summary(fit, times)`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the intervals of exp(coef). Default 0.95.",
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`).",
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.weights must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ties",
+                "type": "string",
+                "required": false,
+                "tsType": "\"breslow\" | \"efron\"",
+                "default": "efron",
+                "description": "Handling of tied event times. Default `\"efron\"`.",
+                "acceptedValues": [
+                  "efron",
+                  "breslow"
+                ],
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "init",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "default": 0,
+                "description": "Starting coefficients. Default 0.",
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CoxphControl",
+                "description": "See {@link CoxphControl}.",
+                "options": [
+                  {
+                    "id": "eps",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1e-9,
+                    "description": "Convergence tolerance on the relative change of the log partial likelihood. Default 1e-9.",
+                    "conditional": "fitClass == null",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "verified",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "iterMax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 20,
+                    "description": "Maximum number of iterations. Default 20.",
+                    "conditional": "fitClass == null",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "verified",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "tolerChol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 2,
+                    "description": "Tolerance of the pivots of the Cholesky factorisation. Default 2^-39 (eps^0.75 for the machine eps 2^-52).",
+                    "conditional": "fitClass == null",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "verified",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "tolerInf",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Tolerance of the check for infinite coefficients. Default sqrt(`eps`).",
+                    "conditional": "fitClass == null",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "verified",
+                      "constraints": "llm",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "timefix",
+                    "type": "boolean",
+                    "required": false,
+                    "tsType": "boolean",
+                    "default": true,
+                    "description": "Whether to merge event times (and start/stop times for counting-process data) within the tolerance of aeqSurv. Default true.",
+                    "conditional": "fitClass == null",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "verified",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  }
+                ],
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nocenter",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "default": [
+                  -1,
+                  0,
+                  1
+                ],
+                "description": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`.",
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "robust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
+                "conditional": "fitClass == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly number[], x: readonly (readonly number[])[], options?: SurvfitCoxphOptions): SurvfitCoxphResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphFormulaResult",
+            "description": "A Cox model fitted from a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvfitCoxphFitOptions | undefined",
+            "description": "See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confType",
+                "type": "string",
+                "required": false,
+                "tsType": "\"log\" | \"log-log\" | \"none\" | \"plain\"",
+                "default": "log",
+                "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
+                "acceptedValues": [
+                  "none",
+                  "log",
+                  "log-log",
+                  "plain"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confInt",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the curves. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confInt must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "times",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Times at which to read the curves.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.\nPredicted survival curves of a Cox model fitted from a formula (R's `survfit(fit, newdata)`): `newdata` is a data\nframe with the formula's variables (its calls reuse what they learned in the fit); without it, one curve at the\nmeans. The fit's own options (ties, weights) are used. Strata, clusters and counting-process data are not supported.",
+    "details": [
+      "The curve of a profile z is exp(-exp((z - means) b) Λ0(t)), where b are the fitted coefficients and Λ0 is the baseline cumulative hazard (Breslow or Efron form, with case weights).",
+      "The standard error is that of the cumulative hazard (Tsiatis), using the coefficient variance of the fit, robust when the fit uses the robust variance.",
+      "With a fitted model and no newdata, one curve is returned at the covariate means of the fit; with newdata, each row is a profile of the formula's variables.",
+      "The fitted model's own ties and weights settings are used for the fitted-model overload; strata, clusters and counting-process data are not supported."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "confType is not one of the four allowed names",
+        "message": "invalid 'confType'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5,
+              3,
+              8,
+              1,
+              9,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            {
+              "confType": "bad"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'confType': bad"
+      },
+      {
+        "when": "confInt is not strictly between 0 and 1",
+        "message": "'confInt' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5,
+              3,
+              8,
+              1,
+              9,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            {
+              "confInt": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'confInt' must be between 0 and 1"
+      },
+      {
+        "when": "times contains a missing value",
+        "message": "missing values are not allowed in times",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5,
+              3,
+              8,
+              1,
+              9,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            {
+              "times": [
+                null,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values are not allowed in times"
+      },
+      {
+        "when": "a row of newdata does not have one value per column of x",
+        "message": "each row of 'newdata' must have one value per column of 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5,
+              3,
+              8,
+              1,
+              9,
+              4
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            {
+              "newdata": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "each row of 'newdata' must have one value per column of 'x'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up times",
+        "help": "Follow-up times for the Cox model.",
+        "localized": {
+          "ja": {
+            "label": "追跡時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event indicator",
+        "help": "Event indicator for each observation (1 for event, 0 for censoring).",
+        "localized": {
+          "ja": {
+            "label": "イベント指示変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Covariate matrix",
+        "help": "Numeric covariate matrix, one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "共変量行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Covariate profiles",
+        "help": "Covariate profiles (rows of the columns of `x`), one curve each. Default: one curve at the means of the fit.",
+        "localized": {
+          "ja": {
+            "label": "共変量の組",
+            "help": "共変量の値の組 (`x` の列に対応する行) で、1 つにつき曲線 1 本です。既定は当てはめの平均での曲線 1 本です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confType",
+        "widget": "select",
+        "order": 5,
+        "label": "Interval transformation",
+        "help": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
+        "localized": {
+          "ja": {
+            "label": "信頼区間の変換",
+            "help": "各点の信頼区間の変換です: `\"log\"` (既定)、`\"log-log\"`、`\"plain\"`、`\"none\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "No transformation; no confidence intervals are computed",
+            "localized": {
+              "ja": {
+                "help": "変換なし (信頼区間は計算しない)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log",
+            "help": "Log transformation of the cumulative hazard (default)",
+            "localized": {
+              "ja": {
+                "help": "累積ハザードの対数変換 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log-log",
+            "help": "Log-log transformation of the survival curve",
+            "localized": {
+              "ja": {
+                "help": "生存曲線の対数対数変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "plain",
+            "help": "Untransformed (linear) confidence intervals",
+            "localized": {
+              "ja": {
+                "help": "変換なし (線形) の信頼区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confInt",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level of the curves. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "曲線の信頼水準です。既定は 0.95。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.times",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Reading times",
+        "help": "Times at which to read the curves, as R's `summary(fit, times)`.",
+        "localized": {
+          "ja": {
+            "label": "読み取り時点",
+            "help": "曲線を読み取る時点です。R の `summary(fit, times)` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Confidence level (exp(coef))",
+        "help": "Confidence level of the intervals of exp(coef). Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "exp(coef) の信頼水準",
+            "help": "exp(coef) の信頼区間の信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Case weights",
+        "help": "Case weights (positive). A weight that is not an integer switches the robust variance on (see `robust`).",
+        "localized": {
+          "ja": {
+            "label": "観測値の重み",
+            "help": "観測値の重み (正の値) です。整数でない重みがあると、ロバスト分散が有効になります (`robust` を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ties",
+        "widget": "select",
+        "order": 10,
+        "label": "Tied event handling",
+        "help": "Handling of tied event times. Default `\"efron\"`.",
+        "localized": {
+          "ja": {
+            "label": "同時刻イベントの扱い",
+            "help": "同じ時刻に起きたイベントの扱いです。既定は `\"efron\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "efron",
+            "help": "Efron approximation for tied event times (default)",
+            "localized": {
+              "ja": {
+                "help": "同時刻イベントに対する Efron 近似 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "breslow",
+            "help": "Breslow approximation for tied event times",
+            "localized": {
+              "ja": {
+                "help": "同時刻イベントに対する Breslow 近似"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.init",
+        "widget": "array-input",
+        "order": 11,
+        "label": "Starting coefficients",
+        "help": "Starting coefficients. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "開始係数",
+            "help": "開始時の係数。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 12,
+        "label": "Fitting control",
+        "help": "See {@link CoxphControl}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめの制御",
+            "help": "{@link CoxphControl} を参照してください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.eps",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Convergence tolerance",
+        "help": "Convergence tolerance on the relative change of the log partial likelihood. Default 1e-9.",
+        "localized": {
+          "ja": {
+            "label": "収束の許容誤差",
+            "help": "対数部分尤度の相対変化に対する収束の許容誤差。既定は 1e-9。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.iterMax",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations. Default 20.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数。既定は 20。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.tolerChol",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Cholesky pivot tolerance",
+        "help": "Tolerance of the pivots of the Cholesky factorisation. Default 2^-39 (eps^0.75 for the machine eps 2^-52).",
+        "localized": {
+          "ja": {
+            "label": "Cholesky のピボット許容誤差",
+            "help": "Cholesky 分解のピボットに対する許容誤差。既定は 2^-39 (機械イプシロン 2^-52 に対する eps^0.75)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.tolerInf",
+        "widget": "number-input",
+        "order": 16,
+        "label": "Infinity check tolerance",
+        "help": "Tolerance of the check for infinite coefficients. Default sqrt(`eps`).",
+        "localized": {
+          "ja": {
+            "label": "無限大判定の許容誤差",
+            "help": "係数が無限大かどうかを判定する際の許容誤差。既定は sqrt(`eps`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.timefix",
+        "widget": "checkbox",
+        "order": 17,
+        "label": "Merge close event times",
+        "help": "Whether to merge event times (and start/stop times for counting-process data) within the tolerance of aeqSurv. Default true.",
+        "localized": {
+          "ja": {
+            "label": "近接するイベント時刻の統合",
+            "help": "イベント時刻 (計数過程データでは開始時刻と終了時刻も) を、aeqSurv の許容誤差内で統合するかどうかです。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nocenter",
+        "widget": "array-input",
+        "order": 18,
+        "label": "Unscaled covariate values",
+        "help": "Covariates whose values all lie in this set are neither centred nor scaled. Default `[-1, 0, 1]`.",
+        "localized": {
+          "ja": {
+            "label": "スケーリングしない値",
+            "help": "値がすべてこの集合に含まれる共変量は、中心化もスケーリングもされません。既定は `[-1, 0, 1]`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robust",
+        "widget": "checkbox",
+        "order": 19,
+        "label": "Robust variance",
+        "help": "Whether to use the robust (Lin-Wei sandwich) variance. Default as R: `true` when `cluster` is given, a counting\nprocess `id` has repeated event rows, or some case weight is not an integer, else `false`. With `false` a\n`cluster` is ignored (with R's warning).",
+        "localized": {
+          "ja": {
+            "label": "ロバスト分散",
+            "help": "ロバスト (Lin-Wei のサンドイッチ) 分散を使うかどうかです。既定は R と同じく、`cluster` を指定した場合、計数過程データで `id` が同じイベント行が複数ある場合、またはケース重みに整数でないものがある場合は `true`、それ以外は `false` です。`false` の場合、`cluster` は R の警告を伴って無視されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 20,
+        "label": "Fitted Cox model",
+        "help": "A Cox model fitted from a formula.",
+        "localized": {
+          "ja": {
+            "label": "当てはめた Cox モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survfitCoxph",
+      "source": "src/models/survfitCoxph.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst s = survfitCoxph([5, 3, 8, 1, 9, 4], [1, 1, 0, 1, 0, 1], [[0], [1], [0], [1], [0], [1]], { newdata: [[0], [1]] });\ns.surv[1]; // [0.7165313106444244, 0.43459820864631604, 0.15987974627276413, 0, 0, 0] (the profile x = 1)\n```",
+        "```ts\nconst fit = coxph(\"Surv(time, status) ~ x\", { time: [5, 3, 8, 1, 9, 4], status: [1, 1, 0, 1, 0, 1], x: [0, 1, 0, 1, 0, 1] });\nsurvfitCoxph(fit, { newdata: { x: [0, 1] } }).surv[1]; // the profile x = 1\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-survival.test.ts",
+      "test/fix135-survival.test.ts",
+      "test/formula122.test.ts",
+      "test/fuzz135-survival.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/survfitCoxph.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/formula122.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/formula122.test.ts",
+        "fixture": "test/fixtures/formula122.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

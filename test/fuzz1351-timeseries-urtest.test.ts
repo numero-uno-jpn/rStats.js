@@ -89,8 +89,9 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1243 (NEW-ts-27, r-inaccurate): R's nsdiffs takes a series whose first value is below 1.5e-8 in size as constant when its mean absolute difference from that value is below 1.5e-8 (all.equal compares absolutely there): 0 for any series near 1e-305, also at frequency 1; rStats.js compares relatively (the decision does not depend on the scale)",
   },
   // (after the specific ones: the generic causes of the scale and the common value)
-  ...(["adf.test", "kpss.test", "pp.test", "po.test", "jarque.bera.test", "terasvirta.test", "ocsb.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c), reason: D0808 })),
-  ...(["pp.test", "jarque.bera.test", "ocsb.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset"), reason: D0810 })),
+  // (ocsb.test left both lists in 1.45.0: its differing cases there had maxlag -1, now an error as R's; LB16)
+  ...(["adf.test", "kpss.test", "pp.test", "po.test", "jarque.bera.test", "terasvirta.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => extreme(c), reason: D0808 })),
+  ...(["pp.test", "jarque.bera.test", "dm.test"] as const).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset"), reason: D0810 })),
 ];
 
 describe("fuzz1351-timeseries-urtest: the tests of tseries and forecast on covering arrays", () => {

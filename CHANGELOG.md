@@ -7,6 +7,59 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.45.0 - 2026-12-15
+
+rStats-CS, a language-neutral, machine-readable specification of every public function, now lives in the repository
+(`spec/rstats-cs/`, not in the npm package), and the checks of the library that built it found and fixed 19 faults.
+The calculations of valid inputs are unchanged apart from the fixes below.
+
+### Added
+
+- **rStats-CS** (`spec/rstats-cs/`): one JSON contract per public function (923 functions, 1036 overloads), checked by
+  JSON Schemas (draft 2020-12) and against the TypeScript declarations (`npm run spec:validate`, also in CI). Each
+  contract gives the arguments and options with their types, defaults and the shared types of `common-types.json`, the
+  result type, the implementation and the tests, R comparisons and random-input cases that check it; and, for user
+  interfaces, labels (English and Japanese), help texts, option applicability, value ranges and the error conditions.
+  Every field records where it came from (`typescript`, `tsdoc`, `scaffold`, `human`, `llm`, `verified`): the
+  judgement fields were drafted by an LLM (anthropic/claude-haiku-5.5) and every claim that can be run was checked by
+  running the library (`scripts/rstats-cs/verify-claims.mjs`): verified claims are marked so, refuted ones removed,
+  the rest stays marked `llm`. Tools: `npm run spec:scaffold` (regenerates the machine fields, keeps the others),
+  `spec:inventory`, `spec:coverage`, `spec:ui-metadata`, `spec:ui-gaps`. A package that builds settings screens from
+  these contracts is planned separately.
+- Parameter descriptions (`@param`) for many functions, and named options interfaces in place of inline object types
+  (no change to what they accept), with their Japanese translations.
+
+### Fixed
+
+- `sampleInt` (and `sample`) without weights and without replacement: a size of 2^32 or more now fails with rStats.js's
+  message "n must be less than 2^31 to sample without replacement with size above n / 2"; the output was allocated
+  before that check, so the engine's "Invalid array length" came first. No draw is taken before the error, and every
+  other sample is the same as before (reliability/bugs.json SI1).
+- `pretty` with an `n` near 2^31 and `tabulate` with `nbins` (or a bin) near 2^31 killed the whole process (V8's
+  "invalid table size", heap out of memory); a result of more than 2^27 values is now a RangeError before it is
+  allocated (R stops on its memory there; D1475; LB1, LB2).
+- `smoothSpline` with a fractional `nknots` is the error "'nknots' must be an integer" (it failed with the engine's
+  "Invalid array length"; R fits nonsense with "should never happen!": D1476); `diffinv` truncates a fractional `lag`
+  or `differences`, as R (it failed the same way) (LB3, LB4).
+- `contrast` with `trt.vs.ctrl` or `dunnett` and a fractional `ref` is an error, as emmeans' (it gave contrasts
+  against an undefined level, "a - undefined") (LB5).
+- `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc` check `type` (an unknown one was ignored), and the epiR
+  sample sizes and powers refuse `alpha` 0 or 1, as D1314 says (`epiSssupb` gave the power 2 at `alpha: 1`) (LB6, LB7).
+- metafor's `level` outside [0, 100] is an error in `confintRma`, `predictRma`, `regtest`, `predictRmaMv`,
+  `confintRmaMv` and `rmaGlmm`, as metafor's (a negative level swapped the interval's ends); `rmaMv` checks `Rscale`
+  also without `R` (LB8, LB9).
+- `loglin` and `loglm` refuse a negative `start` (it gave a negative deviance), as R; `mleProfile` refuses an `alpha`
+  above 1 without `zmax`, as R (LB10, LB11).
+- `contrasts` that is not an object is a TypeError in every formula model (`lm`, `glm`, `multinom`, `polr`, ...): the
+  characters of a string were read as variable names (R ignores it with a warning; D1477) (LB12).
+- `lmDiagnosticsData`'s `idN` is truncated and must be from 0 to the number of points, as plot.lm's `id.n`;
+  `funnelPlotData` refuses an unknown `reference` (and an abbreviation selects the reference it matches);
+  `powerRocTest` refuses an unknown `focus` in every form (D1477) (LB13-LB15). The default `idN` (3) is cut to the
+  number of points, so a fit of one or two points still works.
+- `ocsbTest` refuses a negative or fractional `maxlag`, as forecast's (-1 gave a statistic); `monthdays`, `bizdays`
+  and `easter` refuse a fractional `startYear`, `startPeriod` or `n` (a year 2000.5 counted a leap February); `ppr`
+  truncates a fractional `optlevel`, as R (it rounded 0.5 to 1) (LB16-LB18).
+
 ## 1.44.7 - 2026-12-15
 
 A debugging release: no new functions. Obuchowski's variance of a ROC curve (`varRoc` with `method: "obuchowski"`, and

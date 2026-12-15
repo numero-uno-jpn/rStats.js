@@ -1,0 +1,263 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.resolve-text",
+    "name": "resolveText",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "text",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Text",
+            "description": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "locale",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FormatLocale | undefined",
+            "description": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn }).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(text: Text, locale?: FormatLocale): string",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message\nwith its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.\nNot an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.",
+    "details": [
+      "The default locale is English (localeEn()); a word the chosen locale lacks is taken from English.",
+      "The text is one block text from toBlocks, given as a string, { label }, { term }, { msg, params }, { join, sep } or { explain, family }.",
+      "The result has the wording that format writes for the same text in the given locale.",
+      "Option names in a text object are checked against the known keys; an unknown key throws a RangeError."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "string",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "locale is null",
+        "message": "'locale' must be a locale object such as localeJa()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "p-value",
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "resolveText: 'locale' must be a locale object such as localeJa(), not null"
+      },
+      {
+        "when": "locale is a value that is not an object, such as a number",
+        "message": "'locale' must be a locale object such as localeJa()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "p-value",
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "resolveText: 'locale' must be a locale object such as localeJa(), not 3"
+      },
+      {
+        "when": "text is an object with a key that resolveText does not know",
+        "message": "unknown option 'foo' for resolveText",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "label": "pValue",
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for resolveText (known: msg, params, label, term, join, sep, explain, family)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "text",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Block text",
+        "help": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).",
+        "localized": {
+          "ja": {
+            "label": "ブロックの文字",
+            "help": "ブロックの文字 (文字列、`{ label }`、`{ term }`、`{ msg, params }`、`{ join, sep }`、`{ explain, family }`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "locale",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Locale",
+        "help": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn }).",
+        "localized": {
+          "ja": {
+            "label": "ロケール",
+            "help": "言葉: `localeJa()`、`/locales` の言語、または独自のもの。既定は英語 ({@link localeEn})。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "resolveText",
+      "source": "src/format/index.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nconst blocks = toBlocks(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]));\nresolveText(blocks[0].type === \"title\" ? blocks[0].text : \"\", localeJa()); // \"Welch の 2 標本 t 検定\"\nresolveText({ label: \"pValue\" }); // \"p-value\"\n```"
+      ],
+      "returns": [
+        "The text in words."
+      ],
+      "throws": [
+        "TypeError if `locale` is not a locale object."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/guide12.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "A text of toBlocks' blocks in a locale's words, as format writes it; checked in test/format.test.ts and the analysis guide's chapter 12 (test/guide12.test.ts).",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

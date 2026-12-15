@@ -1,0 +1,456 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.qr",
+    "name": "qr",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "QROptions",
+            "default": {},
+            "description": "See {@link QROptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1e-7,
+                "description": "Tolerance for detecting linear dependence: a column whose remaining norm falls below `tol` times its\noriginal norm is moved to the right end and reduces the rank. Default: `1e-7`. Used only when `lapack` is `false`.",
+                "conditional": "lapack == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.tol must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lapack",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Use LAPACK-style full column pivoting (R's `LAPACK = TRUE`). The rank is then always `min(nrow, ncol)`\nand is not detected. Default: `false` (R's LINPACK-style limited pivoting with `tol`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: QROptions): QR",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "QR decomposition. Equivalent to R's `qr()`.\n\nBy default this uses Householder transformations with R's LINPACK-style limited column pivoting: columns that\nare (nearly) linearly dependent on earlier ones, as judged by `tol`, are moved to the right end and the rank is\nreduced. With `lapack: true` it uses LAPACK-style column pivoting (R's `LAPACK = TRUE`).\n\nThe default method throws on `NaN` or infinite values. With `lapack: true`, such input does not throw and the\nresult may differ from R's (which is not meaningful either).",
+    "details": [
+      "By default the LINPACK-style limited pivoting is used: a column whose remaining norm falls below tol times its original norm is moved to the right end, and the rank is the number of columns not moved.",
+      "With lapack: true, full column pivoting is used, the rank is always min(nrow, ncol), and tol is not used.",
+      "Input entries are passed through naNumbers before the finiteness check on the default path.",
+      "The result is returned in compact form; see the QR type."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the default method (lapack not true) is given a matrix containing NaN or infinite values",
+        "message": "the matrix contains NaN or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix contains NaN or infinite values"
+      },
+      {
+        "when": "tol is negative",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "tol": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tol' must be a non-negative finite number"
+      },
+      {
+        "when": "tol is infinite",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "tol": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tol' must be a non-negative finite number"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Matrix",
+        "help": "A matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "行列",
+            "help": "行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Tolerance",
+        "help": "Tolerance for detecting linear dependence: a column whose remaining norm falls below `tol` times its\noriginal norm is moved to the right end and reduces the rank. Default: `1e-7`. Used only when `lapack` is `false`.",
+        "localized": {
+          "ja": {
+            "label": "許容誤差",
+            "help": "線形従属を検出するための許容誤差です。残りのノルムが元のノルムの `tol` 倍を下回る列は、\n右端へ移され、ランクが減ります。既定: `1e-7` です。`lapack` が `false` の場合にだけ使われます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lapack",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "LAPACK pivoting",
+        "help": "Use LAPACK-style full column pivoting (R's `LAPACK = TRUE`). The rank is then always `min(nrow, ncol)`\nand is not detected. Default: `false` (R's LINPACK-style limited pivoting with `tol`).",
+        "localized": {
+          "ja": {
+            "label": "LAPACK 形式のピボット",
+            "help": "LAPACK 形式の完全な列ピボットを使います (R の `LAPACK = TRUE` です)。この場合、ランクは常に `min(nrow, ncol)` になり、\n検出されません。既定: `false` です (R の LINPACK 形式の制限付きピボットと `tol` を使います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qr",
+      "source": "src/linalg/qr.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\n// Least-squares fit of y on an intercept and x\nconst q = qr([[1, 1], [1, 2], [1, 3], [1, 4]]);\nq.rank; // 2\nqrCoef(q, [2.1, 3.9, 6.2, 7.8]); // [0.15, 1.94] (up to rounding)\n```"
+      ],
+      "returns": [
+        "The decomposition in compact form. See {@link QR}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/errors.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue130.test.ts",
+      "test/issue260.test.ts",
+      "test/issue458.test.ts",
+      "test/issue57.test.ts",
+      "test/issue71.test.ts",
+      "test/linalg-invariants.test.ts",
+      "test/qr.test.ts",
+      "test/rev13.test.ts",
+      "test/review31.test.ts",
+      "test/reviewModels14.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/qr.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qr.test.ts",
+        "fixture": "test/fixtures/qr.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr",
+        "cases": 44
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.coef",
+        "cases": 36
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.fitted",
+        "cases": 54
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.Q",
+        "cases": 41
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.qty",
+        "cases": 38
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.qy",
+        "cases": 37
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.R",
+        "cases": 41
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.resid",
+        "cases": 38
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.X",
+        "cases": 57
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "qr",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

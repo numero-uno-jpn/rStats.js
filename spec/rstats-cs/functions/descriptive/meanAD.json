@@ -1,0 +1,150 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.mean-ad",
+    "name": "meanAD",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute meanAD from a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "mean-ad-options",
+            "required": false,
+            "default": {},
+            "description": "Center used for the absolute deviations.",
+            "options": [
+              {
+                "id": "center",
+                "type": "mean-ad-center",
+                "required": false,
+                "default": "mean",
+                "description": "Use the mean, median, or an explicit numeric center.",
+                "tsType": "\"mean\" | \"median\" | number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "MeanADOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, options?: MeanADOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns the mean absolute deviation from a selected center.",
+    "details": [
+      "NaN observations are always omitted.",
+      "The default center is the arithmetic mean; the center may instead be the median or an explicit numeric value.",
+      "The result is the arithmetic mean of the absolute differences between retained observations and the selected center.",
+      "An empty retained sample returns NaN."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "number",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "order": 1
+      },
+      {
+        "argument": "options.center",
+        "widget": "select-or-number-input",
+        "label": "Center",
+        "help": "Choose mean, median, or enter a numeric value.",
+        "order": 2,
+        "options": [
+          "mean",
+          "median"
+        ]
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "meanAD",
+      "source": "src/descriptive/moments.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/meanAD.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "MeanAD",
+        "cases": 68
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nmeanAD([1, 2, 3, 10]);                       // 3\nmeanAD([1, 2, 3, 10], { center: \"median\" }); // 2.5\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

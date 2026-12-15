@@ -1,0 +1,116 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.locales.locale-zh",
+    "name": "localeZh",
+    "area": "locales",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [],
+        "tsSignature": "(): FormatLocale",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The Chinese (Simplified) words of {@link format } and {@link print}: pass `{ locale: localeZh() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "details": [
+      "The overload takes no arguments and returns a FormatLocale object for use as the `locale` option of format and print.",
+      "Any word the Chinese (Simplified) table lacks is taken from the English locale, so partial coverage does not break output.",
+      "The words are machine-translated and reviewed against jamovi's Chinese translation; the review does not guarantee each word matches jamovi exactly.",
+      "Unlike the R functions it accompanies, this is a rStats.js helper with no R counterpart, so R output is not the reference for its wording."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "localeZh",
+      "source": "src/format/zh.ts",
+      "subpaths": [
+        "./locales"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nformat(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: localeZh() });\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/formatAll.test.ts",
+      "test/formatDictionaries.test.ts",
+      "test/formatLocales.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "The Chinese (Simplified) dictionaries of format (/locales): keyed as the Japanese, checked in test/formatLocales.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

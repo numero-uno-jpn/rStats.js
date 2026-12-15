@@ -83,6 +83,8 @@ function cmp(a: number, b: number): number {
  * rank([10, 20, 20, 30], { tiesMethod: "min" });  // [1, 2, 2, 4]
  * ```
  *
+ * @param x Numeric sample to rank.
+ * @param options See {@link RankOptions}; controls tie handling and missing-value placement.
  * @category Descriptive statistics
  */
 export function rank(x: Sample, options: RankOptions = {}): number[]

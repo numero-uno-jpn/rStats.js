@@ -1,0 +1,857 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.wilcox-tost",
+    "name": "wilcoxTOST",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "Sample | undefined",
+            "description": "Second sample (omit for one sample).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "WilcoxTOSTOptions",
+            "default": {},
+            "description": "See {@link WilcoxTOSTOptions}; the bounds are required.",
+            "options": [
+              {
+                "id": "eqb",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The bounds of the location shift: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "highEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "hypothesis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"EQU\" | \"MET\" | (string & {})",
+                "defaultExpression": "EQU",
+                "description": "`\"EQU\"` (default): equivalence, the shift lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"EQU\" or value == \"MET\"",
+                    "message": "options.hypothesis must be one of \"EQU\", \"MET\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples (the signed rank test of x - y). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ses",
+                "type": "string",
+                "required": false,
+                "tsType": "\"cstat\" | \"logodds\" | \"odds\" | \"rb\" | (string & {})",
+                "description": "The standardised effect size: `\"rb\"` (rank-biserial correlation, the default), `\"odds\"` (the Wilcoxon-Mann-Whitney\nodds), `\"logodds\"` (their log) or `\"cstat\"` (the concordance probability).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"cstat\" or value == \"logodds\" or value == \"odds\" or value == \"rb\"",
+                    "message": "options.ses must be one of \"cstat\", \"logodds\", \"odds\", \"rb\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 0.5",
+                    "message": "options.alpha must be > 0 and < 0.5",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The shift (two samples) or centre of symmetry (one or paired samples) of the two-sided test. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y?: Sample, options?: WilcoxTOSTOptions): WilcoxTOSTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Two one-sided Wilcoxon-Mann-Whitney tests (TOST) of equivalence, or minimal-effect tests, of a location shift (two\nsamples) or a centre of symmetry (one or paired samples), with the Hodges-Lehmann estimate and a rank-based\nstandardised effect size. Equivalent to `TOSTER::wilcox_TOST()` in R.\n\nThe three tests are wilcoxTest's normal approximation with continuity correction (as TOSTER, also without ties): the\ntwo-sided test of `mu`, the test of `mu` + low with alternative \"greater\" and that of `mu` + high with \"less\" (EQU;\nreversed for MET). The p-value is the larger (EQU) or smaller (MET) of the two one-sided ones. The location estimate\nand its 1 − 2 alpha interval are wilcoxTest's Hodges-Lehmann ones, minus `mu` (their roots are found to R's\nabsolute tolerance 1e-4, as wilcox.test's: rescale data of magnitude near or below 1e-4 first). The effect size is\nthe rank-biserial correlation of x - `mu` against y (two samples) or of the signed ranks of x - y - `mu` (or x -\n`mu`), with its interval by Fisher's z (normal quantile of 1 - alpha), or the concordance probability (rb + 1)/2,\nthe WMW odds c/(1 - c) or their log, with the interval transformed the same way.\n\nDifferences from TOSTER, which agree with it for `mu` 0 and two samples: `mu` is applied as in {@link tTOST} (the\nbound tests are of `mu` + low and `mu` + high, the estimate and interval minus `mu`; TOSTER tests low and high\nthemselves and reports the location itself); the signed-rank effect sizes are positive where x exceeds y (or `mu`),\nas for two samples (TOSTER takes y - x - mu for paired samples and -x for one sample: the opposite sign, and `mu`\nwith the wrong sign or not at all); `\"logodds\"` is offered (TOSTER fails); TOSTER's notes are warnings; alpha must\nbe in (0, 0.5).",
+    "details": [
+      "The three tests are normal approximations with continuity correction and no tie correction, as in TOSTER; the p-value is the larger of the two one-sided p-values for EQU and the smaller for MET.",
+      "The bound tests are of mu + low (alternative greater) and mu + high (alternative less), so mu is applied as in tTOST, and the Hodges-Lehmann estimate and its 1 - 2 alpha interval are reported minus mu.",
+      "The estimate and interval roots are found to an absolute tolerance of 1e-4, so data of magnitude near or below 1e-4 should be rescaled first.",
+      "Signed-rank effect sizes are positive where x exceeds y (or mu); the intervals are transformed in the same way as the estimate, using Fisher's z with the normal quantile of 1 - alpha for rb.",
+      "The option \"logodds\" is offered, which TOSTER does not support, and TOSTER's notes correspond to warnings here."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "alpha is not in (0, 0.5)",
+        "message": "'alpha' must be a single number in (0, 0.5)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "alpha": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+      },
+      {
+        "when": "mu is not finite",
+        "message": "'mu' must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "mu": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'mu' must be a finite number"
+      },
+      {
+        "when": "paired is true but y is omitted",
+        "message": "'y' is required when paired is true",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            {
+              "$undefined": true
+            },
+            {
+              "eqb": 0.5,
+              "paired": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' is required when paired is true"
+      },
+      {
+        "when": "paired is not true or false",
+        "message": "'paired' must be true or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "paired": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'paired' must be true or false"
+      },
+      {
+        "when": "hypothesis is not one of the listed choices",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "hypothesis": "XYZ"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “EQU”, “MET”"
+      },
+      {
+        "when": "ses is not one of the listed choices",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "ses": "d"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “rb”, “odds”, “logodds”, “cstat”"
+      },
+      {
+        "when": "hypothesis is null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0.5,
+              "hypothesis": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "First sample",
+        "help": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
+        "localized": {
+          "ja": {
+            "label": "第 1 標本",
+            "help": "標本です (NaN の値は除かれます。対応のある標本では、NaN を含む対を除きます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Second sample",
+        "help": "Second sample (omit for one sample).",
+        "localized": {
+          "ja": {
+            "label": "第 2 標本",
+            "help": "2 つ目の標本です (1 標本の場合は省略します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eqb",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Equivalence bound",
+        "help": "The bounds of the location shift: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+        "localized": {
+          "ja": {
+            "label": "同等性の限界",
+            "help": "位置のずれの限界です。数 `e` 1 つで `(-|e|, |e|)`、または数 2 つで `[low, high]` (順不同) を指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lowEqbound",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Lower bound",
+        "help": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+        "localized": {
+          "ja": {
+            "label": "下限",
+            "help": "下限の限界です (`eqb` を指定しないときに `highEqbound` と組み合わせます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.highEqbound",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Upper bound",
+        "help": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+        "localized": {
+          "ja": {
+            "label": "上限",
+            "help": "上限の限界です (`eqb` を指定しないときに `lowEqbound` と組み合わせます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hypothesis",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Test type",
+        "help": "`\"EQU\"` (default): equivalence, the shift lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+        "localized": {
+          "ja": {
+            "label": "検定の種類",
+            "help": "`\"EQU\"` (既定): 同等性。ずれが限界の内側にあります。`\"MET\"`: 最小効果。ずれが限界の外側にあります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Paired samples",
+        "help": "Paired samples (the signed rank test of x - y). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある標本",
+            "help": "対応のある標本です (x - y の符号付き順位検定)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ses",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Effect size",
+        "help": "The standardised effect size: `\"rb\"` (rank-biserial correlation, the default), `\"odds\"` (the Wilcoxon-Mann-Whitney\nodds), `\"logodds\"` (their log) or `\"cstat\"` (the concordance probability).",
+        "localized": {
+          "ja": {
+            "label": "効果量",
+            "help": "標準化効果量です: `\"rb\"` (順位双列相関、既定)、`\"odds\"` (Wilcoxon-Mann-Whitney の\nオッズ)、`\"logodds\"` (その対数) または `\"cstat\"` (一致確率)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Significance level",
+        "help": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Shift or centre",
+        "help": "The shift (two samples) or centre of symmetry (one or paired samples) of the two-sided test. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "ずれまたは中心",
+            "help": "両側検定のずれ (2 標本) または対称の中心 (1 標本、対応のある標本) です。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "wilcoxTOST",
+      "source": "src/htest/tostExtra.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = wilcoxTOST([5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1], [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0], { eqb: 0.5 });\nr.pValue;        // 0.07395876659275491\nr.ses.estimate;  // 0.25 (rank-biserial correlation)\nr.ses.confInt;   // [-0.21596092129993794, 0.62321286292649003]\n```"
+      ],
+      "returns": [
+        "See {@link WilcoxTOSTResult}."
+      ],
+      "throws": [
+        "TypeError without bounds, for samples that are not arrays of numbers, or `paired` without `y`; RangeError\nfor alpha outside (0, 0.5), bounds that are not finite or in the wrong order, an unknown choice, or the errors of\n{@link wilcoxTest}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/fuzz1351-tests-toster.test.ts",
+      "test/tests1443f.test.ts",
+      "test/tosterExtra.test.ts",
+      "test/tosterExtraEdge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/tosterExtra.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tosterExtra.test.ts",
+        "fixture": "test/fixtures/tosterExtra.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "wilcox_TOST",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-toster",
+        "rFunction": "wilcox_TOST",
+        "cases": 382
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

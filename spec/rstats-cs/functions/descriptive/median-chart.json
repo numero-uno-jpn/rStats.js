@@ -1,0 +1,333 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.median-chart",
+    "name": "medianChart",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "values",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the observations",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "groups",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly (number | string)[]",
+            "description": "the subgroup of each observation (groups in order of first appearance)",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(values: readonly number[], groups: readonly (number | string)[]): MedianChartResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The median chart (Me-R chart) of subgroups of equal size 2 to 10, with the JIS factors A4, D3, D4: medians charted\naround the mean median with limits `+- A4 Rbar`, ranges around Rbar with limits `D3 Rbar`, `D4 Rbar` (the procedure of\nReactiveStat; not in qcc). Unequal group sizes are an error.\n\nNot an R function. qcc has no median chart; this is the procedure of ReactiveStat with the JIS factors.",
+    "details": [
+      "Medians of the subgroups are charted around their mean with limits ± A4 Rbar, and subgroup ranges are charted around Rbar with limits D3 Rbar and D4 Rbar.",
+      "Every subgroup must have the same size n, and n must lie between 2 and 10, because the JIS factors A4, D3 and D4 are tabulated only for that range.",
+      "Subgroups are taken in the order of their first appearance in groups.",
+      "This is the ReactiveStat procedure with JIS factors and is not an R function; qcc has no median chart."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "values and groups have different lengths",
+        "message": "values and groups must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              "a",
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "values and groups must have the same length"
+      },
+      {
+        "when": "subgroups have unequal sizes",
+        "message": "the groups must all have the same size",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the groups must all have the same size"
+      },
+      {
+        "when": "the subgroup size is 1 (below 2)",
+        "message": "the group size must be between 2 and 10",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the group size must be between 2 and 10"
+      },
+      {
+        "when": "the subgroup size is 11 (above 10)",
+        "message": "the group size must be between 2 and 10",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the group size must be between 2 and 10"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "values",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observations",
+        "help": "the observations",
+        "localized": {
+          "ja": {
+            "label": "観測値",
+            "help": "観測値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "groups",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Subgroup labels",
+        "help": "the subgroup of each observation (groups in order of first appearance)",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "各観測値の群 (現れた順の群)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "medianChart",
+      "source": "src/descriptive/qccTools.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/qccbt118Edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qccbt118Edge.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

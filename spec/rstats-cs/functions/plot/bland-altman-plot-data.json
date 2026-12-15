@@ -1,0 +1,164 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.bland-altman-plot-data",
+    "name": "blandAltmanPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "BlandAltmanResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: BlandAltmanResult): { layers: { points: { x: number; y: number; }[]; lines: { y: number; kind: string; }[]; intervals: { kind: string; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; n: number; confLevel: number; two: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a Bland-Altman plot from {@link blandAltman }: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).",
+    "details": [
+      "The `points` layer holds one entry per pair, with `x` the mean of the pair and `y` the difference.",
+      "The `lines` layer holds the lower limit of agreement, the mean difference and the upper limit of agreement, identified by `kind`; the example lists them in that order.",
+      "The `intervals` layer gives the confidence interval (`lower`, `upper`) for each line, identified by `kind`, and it is returned without any further computation beyond the input fit.",
+      "The function does not validate its argument beyond what the result type provides, and no validation lines are defined for it."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Bland-Altman result",
+        "localized": {
+          "ja": {
+            "label": "Bland-Altman 結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "blandAltmanPlotData",
+      "source": "src/plot/quality.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst x = [10.1, 12.3, 9.8, 15.2, 11.1, 13.4, 14.8, 9.9, 12.0, 16.3];\nconst y = [10.6, 12.0, 10.4, 15.9, 11.0, 14.1, 15.3, 10.3, 12.9, 16.8];\nblandAltmanPlotData(blandAltman(x, y)).layers.lines.map((l) => l.y); // [-1.1628122854517629, -0.44000000000000006, 0.2828122854517626]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/degenerate134c-plot.test.ts",
+      "test/quality128.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/blandAltman.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/blandAltman.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

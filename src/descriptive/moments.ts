@@ -90,6 +90,8 @@ function checkType(type: number): void
  * skewness([1, 2, 3, 10], { type: 2 }); // 1.7636
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link MomentOptions}; selects the skewness estimator and missing-value handling.
  * @category Descriptive statistics
  */
 export function skewness(x: Sample, options: MomentOptions = {}): number
@@ -122,6 +124,8 @@ export function skewness(x: Sample, options: MomentOptions = {}): number
  * kurtosis([1, 2, 3, 10], { type: 1 }); // -0.7696
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link MomentOptions}; selects the kurtosis estimator and missing-value handling.
  * @category Descriptive statistics
  */
 export function kurtosis(x: Sample, options: MomentOptions = {}): number
@@ -156,6 +160,8 @@ export function kurtosis(x: Sample, options: MomentOptions = {}): number
  * geometricMean([1, 2, 4, 8]); // 2.82842712474619
  * ```
  *
+ * @param x Numeric sample; values must be non-negative.
+ * @param options See {@link NaRmOptions}; controls removal of missing values.
  * @category Descriptive statistics
  */
 export function geometricMean(x: Sample, options: NaRmOptions = {}): number
@@ -187,6 +193,7 @@ export function geometricMean(x: Sample, options: NaRmOptions = {}): number
  * modes([1, 2, 2, 3, 3, 4]); // { value: [2, 3], frequency: 2 }
  * ```
  *
+ * @param x Numeric sample for which the most frequent value or values are returned.
  * @category Descriptive statistics
  */
 export function modes(x: Sample):
@@ -230,6 +237,8 @@ export interface MeanADOptions {
  * meanAD([1, 2, 3, 10], { center: "median" }); // 2.5
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link MeanADOptions}; selects the center and missing-value handling.
  * @category Descriptive statistics
  */
 export function meanAD(x: Sample, options: MeanADOptions = {}): number
@@ -263,6 +272,8 @@ export interface CvOptions extends NaRmOptions {
  * cv([2, 4, 4, 4, 5, 5, 7, 9]); // 0.4276
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link CvOptions}; controls the coefficient-of-variation definition and missing values.
  * @category Descriptive statistics
  */
 export function cv(x: Sample, options: CvOptions = {}): number
@@ -319,6 +330,8 @@ function rootMeanSquare(v: readonly number[]): number {
  * scale([1, 2, 3]); // { scaled: [[-1], [0], [1]], center: [2], scale: [1] }
  * ```
  *
+ * @param x Numeric vector or matrix to center and / or scale.
+ * @param options See {@link ScaleOptions}; controls centering, scaling, and returned transformation parameters.
  * @category Descriptive statistics
  */
 export function scale(

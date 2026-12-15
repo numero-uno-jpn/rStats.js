@@ -1,0 +1,55 @@
+{
+ "name": "getRandomSeed",
+ "spec": "functions/distributions/get-random-seed.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 922,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1302,
+  "completion_tokens": 274,
+  "total_tokens": 1576,
+  "cost": 0.00017985,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00017985,
+   "upstream_inference_prompt_cost": 0.00009765,
+   "upstream_inference_completions_cost": 0.0000822
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 121,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00017985,
+ "ms": 2370,
+ "written": {
+  "labels": 0,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 5,
+  "errors": 0
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "details": [
+   "Returns a copy of the current generator state, so mutating the returned array does not alter the generator state.",
+   "The first element is the kind code: 10403 for the default Mersenne-Twister, 403 with sampleKind \"Rounding\", or 10407 for L'Ecuyer-CMRG.",
+   "The array then contains 625 integers for Mersenne-Twister (626 total) or 6 integers for L'Ecuyer-CMRG (7 total).",
+   "Unsigned seeds of 2^31 or more are represented as negative numbers, matching R's .Random.seed.",
+   "The returned array can be passed to setRandomSeed to restore the state."
+  ],
+  "errors": []
+ }
+}

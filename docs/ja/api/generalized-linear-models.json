@@ -844,6 +844,11 @@
     "en": "A formula such as `\"y ~ x1 * f\"` or `\"cbind(s, f) ~ dose\"`.",
     "ja": "`\"y ~ x1 * f\"` や `\"cbind(s, f) ~ dose\"` のような式です。"
   },
+  "glm(0)#@param options": {
+    "hash": "76d67175ef89",
+    "en": "See {@link GlmFormulaOptions}.",
+    "ja": "{@link GlmFormulaOptions} を参照してください。"
+  },
   "glm(0)#summary": {
     "hash": "8179fa053649",
     "en": "Fit a generalized linear model by iteratively reweighted least squares, from a formula and a data frame. Equivalent\nto R's `glm(formula, family, data, weights, offset)`.\nThe model matrix is that of {@link lm} with a formula (factors, interactions, contrasts, levels). The response\nis numeric; for the binomial families also `cbind(successes, failures)` with two column names, proportions with\nthe numbers of trials as `weights`, a boolean column (FALSE 0, TRUE 1) or strings (the first level is failure,\nthe others success). The weights and the offset are arrays or column names. Rows with a missing value in a\nvariable of the formula, the weights or the offset are dropped (`model.rows` lists those used). The result is the\nmatrix form's with the formula's terms, and the methods of {@link glm} apply to it.",
@@ -853,6 +858,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glm(1)#@param options": {
+    "hash": "06608e2f3455",
+    "en": "See {@link GlmOptions}.",
+    "ja": "{@link GlmOptions} を参照してください。"
   },
   "glm(1)#@param x": {
     "hash": "a3f10d9c922f",
@@ -889,6 +899,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmConfint#@param given": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
+  },
+  "glmConfint#@param options": {
+    "hash": "f7927bfaa494",
+    "en": "See {@link GlmConfintOptions}; selects coefficients, confidence level, and likelihood-ratio or score inference.",
+    "ja": "{@link GlmConfintOptions} を参照してください。係数、信頼水準、尤度比に基づく推論かスコアに基づく推論かを選びます。"
+  },
   "glmConfint#summary": {
     "hash": "d138236a37a4",
     "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, and for a limit that the profile does not reach), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
@@ -909,6 +929,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmCooksDistance#@param given": {
+    "hash": "906143654549",
+    "en": "A fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmCooksDistance#@param options": {
+    "hash": "3bc72b4c4888",
+    "en": "See {@link GlmSummaryOptions}.",
+    "ja": "{@link GlmSummaryOptions} を参照してください。"
+  },
   "glmCooksDistance#summary": {
     "hash": "ec6110b668d2",
     "en": "Cook's distances, for the rows of non-zero prior weight, for a `glm` fit. Equivalent to R's `cooks.distance()`.",
@@ -918,6 +948,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmCovratio#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
   },
   "glmCovratio#summary": {
     "hash": "9ada5d8c4826",
@@ -929,6 +964,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmDfbeta#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
+  },
   "glmDfbeta#summary": {
     "hash": "a71cd6258cd4",
     "en": "The approximate change of each coefficient when each row is left out (one step of the weighted least squares), for\na `glm` fit. Equivalent to R's `dfbeta()`. As R 4.6, from the working residuals and weights.",
@@ -938,6 +978,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmDfbetas#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
   },
   "glmDfbetas#summary": {
     "hash": "b7e5a17ec0a5",
@@ -949,6 +994,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmDffits#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
+  },
   "glmDffits#summary": {
     "hash": "c9eb1209801e",
     "en": "DFFITS of a generalized linear model, from the weighted working residuals. Equivalent to R's `dffits()`. As R 4.6,\nfor a `glm` fit.",
@@ -958,6 +1008,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmHatvalues#@param fit": {
+    "hash": "906143654549",
+    "en": "A fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
   },
   "glmHatvalues#summary": {
     "hash": "bc0d681dcfa7",
@@ -969,6 +1024,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmInfluence#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
+  },
   "glmInfluence#summary": {
     "hash": "215fdf55bf8e",
     "en": "The basic quantities of the influence diagnostics of a generalized linear model (from its last weighted least\nsquares step): the leverages, the change of the coefficients when each row is left out, the residual standard error\nwithout each row (from the weighted working residuals) and the weighted working residuals, one entry per row of\nnon-zero prior weight. Equivalent to R's `lm.influence()` and `influence()`. For a `glm` fit, with R 4.6's definitions.",
@@ -978,6 +1038,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmInfluenceMeasures#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
   },
   "glmInfluenceMeasures#summary": {
     "hash": "fbd5da59843d",
@@ -1059,6 +1124,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmPredict#@param given": {
+    "hash": "54126252ee3c",
+    "en": "The fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmPredict#@param options": {
+    "hash": "2190bef80cde",
+    "en": "See {@link GlmPredictOptions}; includes new predictor values and the prediction scale.",
+    "ja": "{@link GlmPredictOptions} を参照してください。新しい説明変数の値と予測の尺度を含みます。"
+  },
   "glmPredict#summary": {
     "hash": "bcf1afcd9b4a",
     "en": "Predictions of a generalized linear model with their standard errors, for a `glm` fit. Equivalent to R's\n`predict(fit, newdata, type, se.fit = TRUE)`. Aliased columns are left out, as R does.",
@@ -1089,6 +1164,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmResiduals(0)#@param fit": {
+    "hash": "906143654549",
+    "en": "A fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmResiduals(0)#@param type": {
+    "hash": "06d72af7012d",
+    "en": "Residual kind: deviance (default), Pearson, working, or response.",
+    "ja": "残差の種類です。deviance (既定)、Pearson、working、response のいずれかです。"
+  },
   "glmResiduals(0)#summary": {
     "hash": "c4e16e960092",
     "en": "Residuals of a generalized linear model, one per row, for a `glm` fit (default `\"deviance\"`). Equivalent to R's\n`residuals(fit, type)`. The kind is the second argument or the option `type` (giving both is a RangeError).",
@@ -1098,6 +1183,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmResiduals(1)#@param fit": {
+    "hash": "906143654549",
+    "en": "A fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmResiduals(1)#@param options": {
+    "hash": "77647054aa2e",
+    "en": "See {@link GlmResidualsOptions}.",
+    "ja": "{@link GlmResidualsOptions} を参照してください。"
   },
   "glmResiduals(1)#summary": {
     "hash": "74432b2e010a",
@@ -1119,6 +1214,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmRstudent#@param fit": {
+    "hash": "e557fd225330",
+    "en": "Result returned by {@link glm}.",
+    "ja": "{@link glm} が返す結果です。"
+  },
   "glmRstudent#summary": {
     "hash": "39b966e15c03",
     "en": "The studentized residuals of a generalized linear model: the Pearson residuals over sigma(i) sqrt(1 - h) (sigma(i)\nfrom the fit's weighted working residuals without the row; 1 for binomial and poisson), one per row of non-zero\nprior weight. Equivalent to R's `rstudent()`. As R 4.6, for a `glm` fit; NaN for a row of leverage 1.",
@@ -1128,6 +1228,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmSummary#@param given": {
+    "hash": "54126252ee3c",
+    "en": "The fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmSummary#@param options": {
+    "hash": "9a55945ebbaa",
+    "en": "See {@link GlmSummaryOptions}; `dispersion` overrides the estimated (or fixed) dispersion.",
+    "ja": "{@link GlmSummaryOptions} を参照してください。`dispersion` は、推定された (または固定された) 分散パラメータを上書きします。"
   },
   "glmSummary#summary": {
     "hash": "c5512c6e5e40",
@@ -1168,6 +1278,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "svyglm#@param options": {
+    "hash": "7102a7c667e9",
+    "en": "See {@link SvyglmOptions}; includes positive observation weights and the GLM family / link.",
+    "ja": "{@link SvyglmOptions} を参照してください。正の観測値の重みと、GLM の分布族・リンクを含みます。"
+  },
+  "svyglm#@param x": {
+    "hash": "b0cad2494561",
+    "en": "Predictor vector or numeric design matrix, with one row per observation.",
+    "ja": "説明変数のベクトル、または数値の計画行列です。観測値ごとに 1 行です。"
+  },
+  "svyglm#@param y": {
+    "hash": "4a5cb30f6c55",
+    "en": "Numeric response vector, parallel to the rows of `x`.",
+    "ja": "数値の応答ベクトルです。`x` の行に対応します。"
   },
   "svyglm#summary": {
     "hash": "fc273091b583",

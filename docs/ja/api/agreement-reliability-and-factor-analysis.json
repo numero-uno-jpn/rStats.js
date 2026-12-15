@@ -1605,9 +1605,9 @@
     "ja": "⟦code1⟧"
   },
   "polychor(0)#@param options": {
-    "hash": "b148a017be36",
-    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
-    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+    "hash": "34c99c1a6deb",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求し、`stdErr` は不確実性の推定値を追加します。"
   },
   "polychor(0)#@param table": {
     "hash": "391e0a95a9fb",
@@ -1619,15 +1619,10 @@
     "en": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
     "ja": "2 つの順序変数の多分相関です。既定は 2 段階の推定です。まず周辺度数から閾値を求め、次にそれを与えたうえで最尤法により相関を求めます。R の `polycor::polychor()` と同等です。`x` と `y`、または分割表を受け付けます (`polychor(x, y)` または `polychor(table)` と書きます)。\n\n`x` と `y` を与えた場合、分割表は `x` の相異なる値を昇順に並べたものを行、`y` の相異なる値を昇順に並べたものを列とします (欠測値を含む組は数えません)。周辺度数が 0 の行と列は、警告を出して取り除かれます。残った行の数または列の数が 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
   },
-  "polychor(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "polychor(1)#@param options": {
-    "hash": "b148a017be36",
-    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
-    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+    "hash": "c39f409a9f41",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求します。"
   },
   "polychor(1)#@param table": {
     "hash": "391e0a95a9fb",
@@ -1635,44 +1630,49 @@
     "ja": "分割表 (度数の行の配列) です。"
   },
   "polychor(1)#summary": {
-    "hash": "4914a3c3a56f",
-    "en": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
-    "ja": "2 つの順序変数の多分相関です。既定は 2 段階の推定です。まず周辺度数から閾値を求め、次にそれを与えたうえで最尤法により相関を求めます。R の `polycor::polychor()` と同等です。`x` と `y`、または分割表を受け付けます (`polychor(x, y)` または `polychor(table)` と書きます)。\n\n`x` と `y` を与えた場合、分割表は `x` の相異なる値を昇順に並べたものを行、`y` の相異なる値を昇順に並べたものを列とします (欠測値を含む組は数えません)。周辺度数が 0 の行と列は、警告を出して取り除かれます。残った行の数または列の数が 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+    "hash": "4e6857005da4",
+    "en": "Polychoric correlation from a contingency table without requesting standard errors.",
+    "ja": "標準誤差を要求せずに、分割表から多分相関を計算します。"
   },
   "polychor(2)#@param options": {
-    "hash": "b148a017be36",
-    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
-    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+    "hash": "34c99c1a6deb",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求し、`stdErr` は不確実性の推定値を追加します。"
   },
   "polychor(2)#@param x": {
-    "hash": "9d9a30a0c355",
-    "en": "Categories of the first variable.",
-    "ja": "1 つ目の変数のカテゴリです。"
+    "hash": "ced0795b4dd6",
+    "en": "Category codes of the first ordinal variable.",
+    "ja": "1 つ目の順序変数のカテゴリコード。"
   },
   "polychor(2)#@param y": {
-    "hash": "91951d979641",
-    "en": "Categories of the second variable, the same length.",
-    "ja": "2 つ目の変数のカテゴリです。長さは同じです。"
+    "hash": "65972139d7c3",
+    "en": "Category codes of the second ordinal variable, with the same length as `x`.",
+    "ja": "2 つ目の順序変数のカテゴリコード。`x` と同じ長さです。"
   },
   "polychor(2)#summary": {
     "hash": "7053f588e15e",
     "en": "Polychoric correlation of two ordinal variables given as vectors of category codes (see the table form).",
     "ja": "カテゴリの符号のベクトルで与えた 2 つの順序変数の多分相関です (分割表の形の説明を参照)。"
   },
-  "polychor(3)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "polychor(3)#@param options": {
-    "hash": "b148a017be36",
-    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
-    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+    "hash": "c39f409a9f41",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` は同時最尤法を要求します。"
+  },
+  "polychor(3)#@param x": {
+    "hash": "ced0795b4dd6",
+    "en": "Category codes of the first ordinal variable.",
+    "ja": "1 つ目の順序変数のカテゴリコード。"
+  },
+  "polychor(3)#@param y": {
+    "hash": "65972139d7c3",
+    "en": "Category codes of the second ordinal variable, with the same length as `x`.",
+    "ja": "2 つ目の順序変数のカテゴリコード。`x` と同じ長さです。"
   },
   "polychor(3)#summary": {
-    "hash": "4914a3c3a56f",
-    "en": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
-    "ja": "2 つの順序変数の多分相関です。既定は 2 段階の推定です。まず周辺度数から閾値を求め、次にそれを与えたうえで最尤法により相関を求めます。R の `polycor::polychor()` と同等です。`x` と `y`、または分割表を受け付けます (`polychor(x, y)` または `polychor(table)` と書きます)。\n\n`x` と `y` を与えた場合、分割表は `x` の相異なる値を昇順に並べたものを行、`y` の相異なる値を昇順に並べたものを列とします (欠測値を含む組は数えません)。周辺度数が 0 の行と列は、警告を出して取り除かれます。残った行の数または列の数が 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+    "hash": "6e432b5dd20b",
+    "en": "Polychoric correlation from two vectors of ordinal category codes without requesting standard errors.",
+    "ja": "標準誤差を要求せずに、2 つの順序変数のカテゴリコードのベクトルから多分相関を計算します。"
   },
   "polyserial(0)#@example": {
     "hash": "f2167be5edf2",

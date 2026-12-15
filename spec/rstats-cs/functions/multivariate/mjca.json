@@ -1,0 +1,707 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.mjca",
+    "name": "mjca",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "input",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MjcaInputTable",
+            "description": "Categorical data table with one column per variable.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MjcaOptions",
+            "default": {},
+            "description": "See {@link MjcaOptions}; controls dimensions, category scaling, and supplementary categories.",
+            "options": [
+              {
+                "id": "lambda",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Burt\" | \"JCA\" | \"adjusted\" | \"indicator\"",
+                "default": "adjusted",
+                "description": "Analysis variant: adjusted (default), indicator or Burt; JCA is explicitly unsupported.",
+                "acceptedValues": [
+                  "adjusted",
+                  "indicator",
+                  "Burt",
+                  "JCA"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"adjusted\" or value == \"indicator\" or value == \"Burt\"",
+                    "message": "options.lambda must be one of \"adjusted\", \"indicator\", \"Burt\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nd",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Number of dimensions requested in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nd must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nd must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "supcol",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "One-based variable indices treated as supplementary.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.supcol must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.supcol must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "subsetcat",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "One-based category indices in variable/level order to include in the active analysis.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.subsetcat must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.subsetcat must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "reti",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether to include the indicator matrix in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ps",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": ":",
+                "description": "Separator used when constructing category labels.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(input: MjcaInputTable, options?: MjcaOptions): MjcaFit",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes multiple correspondence analysis for categorical columns.\nEquivalent to R's `ca::mjca()`.",
+    "details": [
+      "The default lambda is adjusted, nd defaults to 2, reti defaults to not including the indicator matrix, and ps defaults to \":\".",
+      "Category labels are built by joining the variable name and the level label with ps.",
+      "Supplementary variables (supcol) and active categories (subsetcat) are given as one-based indices; the active analysis requires at least two active variables, each with active categories.",
+      "The lambda value JCA is listed as a choice only to document that it is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "lambda is JCA",
+        "message": "lambda 'JCA' is not supported",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "a": [
+                "x",
+                "y",
+                "x"
+              ],
+              "b": [
+                "p",
+                "q",
+                "p"
+              ]
+            },
+            {
+              "lambda": "JCA"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "lambda 'JCA' is not supported"
+      },
+      {
+        "when": "lambda is neither adjusted, indicator nor Burt",
+        "message": "invalid lambda",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "a": [
+                "x",
+                "y",
+                "x"
+              ],
+              "b": [
+                "p",
+                "q",
+                "p"
+              ]
+            },
+            {
+              "lambda": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid lambda"
+      },
+      {
+        "when": "nd is not a positive integer",
+        "message": "'nd' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "a": [
+                "x",
+                "y",
+                "x"
+              ],
+              "b": [
+                "p",
+                "q",
+                "p"
+              ]
+            },
+            {
+              "nd": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the table has fewer than two categorical variables",
+        "message": "at least two active categorical variables are required",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "a": [
+                "x",
+                "y"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Categorical data",
+        "help": "Categorical data table with one column per variable.",
+        "localized": {
+          "ja": {
+            "label": "カテゴリデータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "select",
+        "order": 2,
+        "label": "Analysis variant",
+        "help": "Analysis variant: adjusted (default), indicator or Burt; JCA is explicitly unsupported.",
+        "localized": {
+          "ja": {
+            "label": "分析方式",
+            "help": "分析方式です: adjusted (既定)、indicator、または Burt。JCA は明示的にサポートされていません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "adjusted",
+            "help": "Adjusted multiple correspondence analysis (default)",
+            "localized": {
+              "ja": {
+                "help": "調整済み分析 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "indicator",
+            "help": "Analysis of the indicator matrix",
+            "localized": {
+              "ja": {
+                "help": "指示行列に基づく分析"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Burt",
+            "help": "Analysis of the Burt matrix",
+            "localized": {
+              "ja": {
+                "help": "Burt 行列に基づく分析"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "JCA",
+            "help": "Unsupported; throws a RangeError",
+            "localized": {
+              "ja": {
+                "help": "サポート外のため RangeError を投げます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nd",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of dimensions",
+        "help": "Number of dimensions requested in the result.",
+        "localized": {
+          "ja": {
+            "label": "次元数",
+            "help": "結果に要求する次元数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.supcol",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Supplementary variables",
+        "help": "One-based variable indices treated as supplementary.",
+        "localized": {
+          "ja": {
+            "label": "補助変数",
+            "help": "補助として扱う変数の 1 始まりのインデックスです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.subsetcat",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Active categories",
+        "help": "One-based category indices in variable/level order to include in the active analysis.",
+        "localized": {
+          "ja": {
+            "label": "有効なカテゴリ",
+            "help": "有効な分析に含める、変数と水準の順序におけるカテゴリの 1 始まりのインデックスです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reti",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Include indicator matrix",
+        "help": "Whether to include the indicator matrix in the result.",
+        "localized": {
+          "ja": {
+            "label": "指示行列を含める",
+            "help": "結果に指示行列を含めるかどうかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ps",
+        "widget": "text-input",
+        "order": 7,
+        "label": "Label separator",
+        "help": "Separator used when constructing category labels.",
+        "localized": {
+          "ja": {
+            "label": "ラベル区切り文字",
+            "help": "カテゴリラベルの作成に使用する区切り文字です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mjca",
+      "source": "src/multivariate/mjca.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/fuzz1351-multivariate-ca.test.ts",
+      "test/mjca.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/mjca.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mjca.test.ts",
+        "fixture": "test/fixtures/mjca.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-ca",
+        "rFunction": "mjca",
+        "cases": 109
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

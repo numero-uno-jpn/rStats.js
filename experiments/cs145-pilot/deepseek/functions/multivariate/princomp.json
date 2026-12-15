@@ -1,0 +1,488 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.princomp",
+    "name": "princomp",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MatrixInput | null",
+            "description": "Rows of observations; pass `null` when supplying `options.covmat`.",
+            "constraints": [],
+            "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PrincompOptions",
+            "default": {},
+            "description": "Whether to use the correlation matrix, supply a covariance matrix, and compute scores.",
+            "options": [
+              {
+                "id": "cor",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Use the correlation matrix (the variables scaled to unit variance). Default `false`.",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covmat",
+                "type": "matrix",
+                "required": false,
+                "tsType": "MatrixInput",
+                "description": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores).",
+                "conditional": "always",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "scores",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Return the scores. Default `true`.",
+                "conditional": "covmat == null",
+                "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput | null, options?: PrincompOptions): PrincompResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Principal components analysis by the eigenvectors of the covariance (divisor n) or correlation matrix. Equivalent\nto R's `princomp()`. The loadings' signs are fixed by making each column's largest absolute element positive (R's\nare LAPACK's, so they can differ by sign).",
+    "details": [
+      "By default cor is false and scores is true.",
+      "Supplying covmat allows x to be null and suppresses scores.",
+      "With cor = true, any constant variable is rejected.",
+      "A covariance matrix must be square and non-negative definite, and the data must have more rows than columns."
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "The data has fewer rows than columns.",
+        "message": "'princomp' can only be used with more units than variables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "'princomp' can only be used with more units than variables"
+      },
+      {
+        "when": "The supplied covariance matrix has rows of unequal length.",
+        "message": "'covmat' is not a valid covariance matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "'covmat' is not a valid covariance matrix"
+      },
+      {
+        "when": "Neither x nor covmat is supplied.",
+        "message": "princomp: give 'x' or 'covmat'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "princomp: give 'x' or 'covmat'"
+      },
+      {
+        "when": "cor = true is used with a constant variable.",
+        "message": "cannot use 'cor = TRUE' with a constant variable",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            {
+              "cor": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "cannot use 'cor = TRUE' with a constant variable"
+      },
+      {
+        "when": "The supplied covariance matrix is not non-negative definite.",
+        "message": "covariance matrix is not non-negative definite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+        "observedMessage": "covariance matrix is not non-negative definite"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "Rows of observations; pass `null` when supplying `options.covmat`.",
+        "localized": {
+          "ja": {
+            "label": "データ行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.cor",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Use correlation matrix",
+        "help": "Use the correlation matrix (the variables scaled to unit variance). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "相関行列を使用",
+            "help": "相関行列を使います (変数を単位分散にスケーリングします)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.covmat",
+        "widget": "matrix-picker",
+        "order": 3,
+        "label": "Covariance matrix",
+        "help": "A covariance matrix to use instead of the data's (then `x` may be `null` and there are no scores).",
+        "localized": {
+          "ja": {
+            "label": "共分散行列",
+            "help": "データの代わりに使う共分散行列です (この場合 `x` は `null` でもよく、得点は返りません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      {
+        "argument": "options.scores",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Return scores",
+        "help": "Return the scores. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "得点を返す",
+            "help": "得点を返します。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "deepseek/deepseek-v4.1-flash-1214"
+      }
+    ],
+    "llmModel": "deepseek/deepseek-v4.1-flash-1214",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "princomp",
+      "source": "src/multivariate/princomp.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nconst pc = princomp([[2.1, 1.0], [3.4, 0.7], [1.9, 1.5], [5.2, 2.2], [4.4, 1.9]]);\npc.sdev; // the components' standard deviations\n```"
+      ],
+      "throws": [
+        "RangeError for fewer rows than columns, or a covariance matrix that is not non-negative definite."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/core129multivariate.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/guide07.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/core129.json",
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/core129multivariate.test.ts",
+        "fixture": "test/fixtures/core129.json#core129-multivariate"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "predict.princomp",
+        "cases": 42
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "princomp",
+        "cases": 83
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "summary.princomp",
+        "cases": 37
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "princomp",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

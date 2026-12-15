@@ -66,6 +66,30 @@ export interface AccuracyRow {
   TheilU?: number;
 }
 
+/** Training observations and their corresponding in-sample fitted values. */
+interface AccuracyTraining {
+  /** Observed values in the training series. */
+  y: readonly number[];
+  /** Fitted values aligned with the training observations. */
+  fitted: readonly number[];
+}
+
+/** Observations and forecasts for an optional held-out test set. */
+interface AccuracyTestSet {
+  /** Observed values in the test period. */
+  y: readonly number[];
+  /** Forecasts aligned with the test observations. */
+  forecast: readonly number[];
+}
+
+/** Options for forecast accuracy calculations. */
+interface AccuracyOptions {
+  /** Seasonal period used when scaling the mean absolute scaled error (MASE). */
+  frequency?: number;
+  /** Optional held-out observations and their forecasts. */
+  test?: AccuracyTestSet;
+}
+
 /**
  * Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean
  * |y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded
@@ -73,9 +97,11 @@ export interface AccuracyRow {
  * as is a row without an observed error (R stops).
  * Equivalent to `forecast::accuracy()` in R.
  *
+ * @param training Training observations and fitted values used to calculate in-sample accuracy measures.
+ * @param options Seasonal period for MASE and an optional test set for out-of-sample accuracy.
  * @category Time series
  */
-export function accuracy(training: { y: readonly number[]; fitted: readonly number[] }, options: { frequency?: number; test?: { y: readonly number[]; forecast: readonly number[] } } = {}): {
+export function accuracy(training: AccuracyTraining, options: AccuracyOptions = {}): {
   /** The measures on the training data. */
   training: AccuracyRow;
   /** The measures on the test set (when `test` is given). */
@@ -118,6 +144,9 @@ export function accuracy(training: { y: readonly number[]; fitted: readonly numb
 /**
  * Moving-average smoother (forecast's `ma()`): order k, centred (a 2 x k average) for even k when `centre`. Equivalent to `forecast::ma()` in R.
  *
+ * @param x Numeric time series to smooth.
+ * @param order Moving-average window length.
+ * @param options Set `centre` to use a centered 2-by-order average for even orders.
  * @category Time series
  */
 export function ma(x: readonly number[], order: number, options: { centre?: boolean } = {}): number[] {
@@ -144,6 +173,71 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
   });
 }
 
+
+/** Options of {@link fourier}. */
+interface FourierOptions {
+  /** Seasonal period; required and must be positive. */
+  frequency: number;
+  /** Number of Fourier harmonics; required and between 1 and frequency / 2. */
+  K: number;
+  /** Number of rows in the historical series; required. */
+  n: number;
+  /** Number of future rows to generate instead of historical rows. */
+  h?: number;
+}
+
+/** Options of {@link seasonaldummy}. */
+interface SeasonalDummyOptions {
+  /** Seasonal period; required and must exceed 1. */
+  frequency: number;
+  /** Number of historical rows; required. */
+  n: number;
+  /** Cycle position of the first row (1-based). Default 1. */
+  start?: number;
+  /** Number of future rows to generate instead of historical rows. */
+  h?: number;
+}
+
+/** Options of {@link bizdays}. */
+interface BizdaysOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+  /** Financial centre whose public holidays are excluded. Default "New York". */
+  finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich";
+}
+
+/** Options of {@link easter}. */
+interface EasterOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+  /** Include Easter Monday in addition to Good Friday through Easter Sunday. Default false. */
+  easterMon?: boolean;
+}
+
+/** Options of {@link monthdays}. */
+interface MonthdaysOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+}
+
 /**
  * Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or
  * n + 1..n + h), the sine dropped at k = m / 2; columns named "S1-12", "C1-12", ... `K` is required and must be at
@@ -151,9 +245,10 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
  * below 1 its rows n + 1, n, ... count down); a frequency of 0 or below is an error (R's ts() stops).
  * Equivalent to `forecast::fourier()` in R.
  *
+ * @param options See {@link FourierOptions}.
  * @category Time series
  */
-export function fourier(options: { frequency: number; K: number; n: number; h?: number }): {
+export function fourier(options: FourierOptions): {
   /** The column names, "S1-12", "C1-12", ... */
   names: string[];
   /** The columns, one array of values per name. */
@@ -183,9 +278,10 @@ export function fourier(options: { frequency: number; K: number; n: number; h?: 
  * above 1 ("Non-seasonal time series"), `n` at least 1 and `h` (when given) at least 1, as R's.
  * Equivalent to `forecast::seasonaldummy()` in R.
  *
+ * @param options See {@link SeasonalDummyOptions}.
  * @category Time series
  */
-export function seasonaldummy(options: { frequency: number; n: number; start?: number; h?: number }): number[][] {
+export function seasonaldummy(options: SeasonalDummyOptions): number[][] {
   checkOptions(options, SEASONALDUMMY_KEYS, "seasonaldummy"); // generated: option-keys.mjs
   const m = options.frequency; const s0 = (options.start ?? 1) - 1 + (options.h !== undefined ? options.n : 0); const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
@@ -203,6 +299,15 @@ const utc = (Y: number, mo0: number, d: number): number => { const t = new Date(
 const daysInMonth = (Y: number, mo: number): number => new Date(utc(Y, mo, 0)).getUTCDate();
 /** The periods of a calendar function: n at least 1 (R's ts() stops) */
 const calendarLength = (n: number): void => { if (!(n >= 1)) throw new RangeError("'ts' object must have one or more observations"); };
+/**
+ * 1.45.0 (LB17): the start and the length are whole numbers (a year of 2000.5 was read as a leap year for February, a
+ * period of 1.5 as a month of its own; R's ts reads a fractional start as a time, July for 2000.5, and its monthdays
+ * is then NA; experiments/cs145-lib/p4); then n at least 1
+ */
+const calendarArgs = (o: { startYear: number; startPeriod?: number; n: number }): void => {
+  if (![o.startYear, o.startPeriod ?? 1, o.n].every((v) => Number.isInteger(v))) throw new RangeError("'startYear', 'startPeriod' and 'n' must be integers");
+  calendarLength(o.n);
+};
 const periodsOf = (startYear: number, startPeriod: number, n: number, frequency: 12 | 4): { Y: number; p: number }[] =>
   Array.from({ length: n }, (_, i) => { const k = startPeriod - 1 + i; return { Y: startYear + Math.floor(k / frequency), p: (k % frequency) + 1 }; });
 const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ? [p] : [3 * p - 2, 3 * p - 1, 3 * p]);
@@ -210,17 +315,19 @@ const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ?
 /**
  * Days in each month or quarter (forecast's `monthdays()`). Equivalent to `forecast::monthdays()` in R.
  *
+ * @param options See {@link MonthdaysOptions}.
  * @category Time series
  */
-export function monthdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4 }): number[] {
+export function monthdays(options: MonthdaysOptions): number[] {
   checkOptions(options, MONTHDAYS_KEYS, "monthdays"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; calendarLength(options.n);
+  const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => monthsOf(p, f).reduce((a, mo) => a + daysInMonth(Y, mo), 0));
 }
 
 /**
  * Easter Sunday of year Y (anonymous Gregorian algorithm) as [month, day]. Not an R function.
  *
+ * @param Y Gregorian calendar year.
  * @category Time series
  */
 export function easterSunday(Y: number): [number, number] {
@@ -238,11 +345,12 @@ export function easterSunday(Y: number): [number, number] {
  * length; log 91), rStats.js gives each quarter its share.
  * Equivalent to `forecast::easter()` in R.
  *
+ * @param options See {@link EasterOptions}.
  * @category Time series
  */
-export function easter(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; easterMon?: boolean }): number[] {
+export function easter(options: EasterOptions): number[] {
   checkOptions(options, EASTER_KEYS, "easter"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; calendarLength(options.n);
+  const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
     const [mo, d] = easterSunday(Y); const sun = utc(Y, mo - 1, d);
     const days = Array.from({ length: options.easterMon ? 4 : 3 }, (_, i) => new Date(sun + (i - 2) * 86400000));
@@ -300,11 +408,12 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
  * ("New York" (NYSE, default), "London", "NERC", "Toronto", "Zurich"; the rules of log 30-32).
  * Equivalent to `forecast::bizdays()` in R.
  *
+ * @param options See {@link BizdaysOptions}.
  * @category Time series
  */
-export function bizdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich" }): number[] {
+export function bizdays(options: BizdaysOptions): number[] {
   checkOptions(options, BIZDAYS_KEYS, "bizdays"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarLength(options.n);
+  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarArgs(options);
   const cache = new Map<number, Set<Ymd>>();
   const isHol = (x: Ymd): boolean => { const Y = new Date(x * 86400000).getUTCFullYear(); if (!cache.has(Y)) cache.set(Y, new Set(hol(Y))); return cache.get(Y)!.has(x); };
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
@@ -317,6 +426,16 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
 // ---------------------------------------------------------------------------------------------------------------
 // dm.test, CV, checkresiduals, tsCV, arimaorder
 
+/** Options for the Diebold-Mariano forecast-accuracy comparison. */
+interface DmTestOptions {
+  /** Alternative hypothesis for the mean loss differential. */
+  alternative?: "two.sided" | "less" | "greater";
+  /** Forecast horizon used in the long-run variance estimate. */
+  h?: number;
+  /** Power applied to absolute forecast errors before comparing losses. */
+  power?: number;
+}
+
 /**
  * The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -
  * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the
@@ -326,9 +445,12 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
  * of freedom.
  * Equivalent to `forecast::dm.test()` in R.
  *
+ * @param e1 Forecast errors from the first forecasting method, aligned by observation.
+ * @param e2 Forecast errors from the second forecasting method, aligned with `e1`.
+ * @param options Alternative hypothesis, forecast horizon, and absolute-error power.
  * @category Time series
  */
-export function dmTest(e1: readonly number[], e2: readonly number[], options: { alternative?: "two.sided" | "less" | "greater"; h?: number; power?: number } = {}): {
+export function dmTest(e1: readonly number[], e2: readonly number[], options: DmTestOptions = {}): {
   /** The test statistic. */
   statistic: number;
   /** The degrees of freedom of the t distribution (n - 1). */
@@ -387,6 +509,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: { 
  * coefficients as rows, and the adjusted R^2 NaN without residual degrees of freedom.
  * Equivalent to `forecast::CV()` in R.
  *
+ * @param x Numeric predictor matrix, one row per observation and one column per predictor.
+ * @param y0 Numeric response vector, one value per row of `x`.
  * @category Time series
  */
 export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): {
@@ -448,6 +572,8 @@ function invertSmall(A: number[][]): number[][] {
  * ends are dropped and those inside interpolated ({@link naInterp}), as R's. A frequency of 0 or below and a negative `df` are errors.
  * Equivalent to `forecast::checkresiduals()` in R.
  *
+ * @param residuals Model residuals or a numeric residual series.
+ * @param options Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.
  * @category Time series
  */
 export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): {
@@ -491,6 +617,9 @@ export function armaCoefficients(fit: ArimaResult): number { return fit.arma[0] 
  * to y_1..y_t, stored in row t (NaN where unavailable).
  * Equivalent to `forecast::tsCV()` in R.
  *
+ * @param y Numeric time series to cross-validate.
+ * @param forecastFun Function that fits to a training prefix and returns the next h forecasts.
+ * @param options Set `h` to the forecast horizon (default 1).
  * @category Time series
  */
 export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { h?: number } = {}): number[][] {
@@ -575,6 +704,8 @@ export interface SpecArResult {
  *
  * @throws RangeError for a negative order or one not below the length, nFreq below 1, a frequency of 0 or below, or the
  *   errors of {@link ar}.
+ * @param x Numeric series or an autoregressive fit returned by {@link ar}.
+ * @param options See {@link SpecArOptions}; controls the spectral frequency grid and related settings.
  * @category Time series
  */
 export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
@@ -610,6 +741,7 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
  * the largest value after the spectrum first rises (1 if that is the last frequency).
  * Equivalent to `forecast::findfrequency()` in R.
  *
+ * @param x Numeric time series, with missing observations allowed.
  * @category Time series
  */
 export function findfrequency(x: readonly number[]): number {
@@ -661,6 +793,8 @@ function approxRule2(x: readonly number[]): number[] {
  * linearly.
  * Equivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).
  *
+ * @param x Numeric time series in which missing values are to be interpolated.
+ * @param options Optional seasonal frequency used for the seasonal adjustment before interpolation.
  * @category Time series
  */
 export function naInterp(x: readonly number[], options: { frequency?: number } = {}): number[] {
@@ -730,6 +864,8 @@ function outlierPass(x: readonly number[], m: number): number[] {
  * Equivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,
  * as is a frequency of 0 or below (R's ts()).
  *
+ * @param x Numeric time series to inspect for outliers.
+ * @param options Seasonal frequency and number of detection passes; `iterate` defaults to 2.
  * @category Time series
  */
 export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): {
@@ -760,13 +896,27 @@ export function tsoutliers(x: readonly number[], options: { frequency?: number; 
   return { index, replacements: index.map((i) => filled[i]!) };
 }
 
+
+/** Options of {@link tsclean}. */
+interface TscleanOptions {
+  /** Seasonal period used for outlier detection and interpolation. Default 1. */
+  frequency?: number;
+  /** Interpolate remaining missing values after replacing outliers. Default true. */
+  replaceMissing?: boolean;
+  /** Number of outlier-detection iterations.
+ */
+  iterate?: number;
+}
+
 /**
  * The series with missing values interpolated and outliers replaced (forecast's `tsclean()`).
  * Equivalent to `forecast::tsclean()` in R.
  *
+ * @param x Numeric time series to clean.
+ * @param options See {@link TscleanOptions}.
  * @category Time series
  */
-export function tsclean(x: readonly number[], options: { frequency?: number; replaceMissing?: boolean; iterate?: number } = {}): number[] {
+export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;
@@ -779,6 +929,7 @@ export function tsclean(x: readonly number[], options: { frequency?: number; rep
 /**
  * The seasonal component of an {@link mstl} decomposition (forecast's `seasonal()`; zeros without one). Equivalent to `forecast::seasonal()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function seasonalComponent(dec: MstlResult): number[] {
@@ -788,6 +939,7 @@ export function seasonalComponent(dec: MstlResult): number[] {
 /**
  * The trend-cycle component of an {@link mstl} decomposition (forecast's `trendcycle()`). Equivalent to `forecast::trendcycle()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function trendcycle(dec: MstlResult): number[] {
@@ -797,6 +949,7 @@ export function trendcycle(dec: MstlResult): number[] {
 /**
  * The remainder component of an {@link mstl} decomposition (forecast's `remainder()`). Equivalent to `forecast::remainder()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function remainder(dec: MstlResult): number[] {

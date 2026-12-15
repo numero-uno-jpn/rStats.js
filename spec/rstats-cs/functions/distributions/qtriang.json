@@ -1,0 +1,249 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.qtriang",
+    "name": "qtriang",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Vectorized quantile evaluation.",
+        "arguments": [
+          {
+            "id": "p",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Probability value(s) for which to calculate the quantile.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "triang-tail-options",
+            "required": false,
+            "default": {},
+            "description": "Distribution parameters and tail/probability-scale options.",
+            "options": [
+              {
+                "id": "a",
+                "type": "number",
+                "required": false,
+                "default": -1,
+                "description": "Finite lower support bound.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "b",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Finite upper support bound.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "c",
+                "type": "number",
+                "required": false,
+                "description": "Finite mode in [a,b]; omitted c defaults to the midpoint.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "default": true,
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "TailOptions & TriangParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, options?: TailOptions & TriangParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the inverse cumulative probability (quantile) of the triangular distribution.",
+    "details": [
+      "The quantile is the inverse of the piecewise quadratic CDF, using the lower or upper tail selected by lowerTail.",
+      "The support is [a,b]. Parameters must be finite with a < b and a ≤ c ≤ b; otherwise the result is NaN.",
+      "lowerTail defaults to true. When false, the upper tail P(X > q) is used for the distribution function and the corresponding upper-tail probability is inverted for the quantile.",
+      "logP defaults to false. When true, the input probability for the quantile is interpreted on the natural-log scale, or the returned cumulative probability is reported on the natural-log scale.",
+      "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
+      "The defaults are a = −1 and b = 1. If c is omitted or nullish, the mode is the midpoint of a and b.",
+      "NaN in the evaluation point or any parameter produces NaN."
+    ],
+    "statisticalNotes": [
+      "The distribution function and quantile are generalized inverses; endpoint conventions follow the implementation and are reviewed separately."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Numeric scalar or vector result preserving the input shape and container representation."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains an unknown key",
+        "message": "An unknown-option TypeError is raised for qtriang.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "numeric-vector-input",
+        "label": "Probability value(s)",
+        "order": 1
+      },
+      {
+        "argument": "options.a",
+        "widget": "number-input",
+        "label": "a",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.b",
+        "widget": "number-input",
+        "label": "b",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.c",
+        "widget": "number-input",
+        "label": "c",
+        "group": "distribution-parameters",
+        "order": 4
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "label": "lowerTail",
+        "group": "output",
+        "order": 5
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "label": "logP",
+        "group": "output",
+        "order": 6
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qtriang",
+      "source": "src/distributions/triangular.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/distributionProperties.test.ts",
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/qtriang.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "qtriang",
+        "cases": 218
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qtriang",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqtriang(0.5);                          // 0\nqtriang(0.9, { a: 0, b: 4, c: 1 });    // 2.904554884989668\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

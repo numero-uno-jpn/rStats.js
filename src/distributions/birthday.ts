@@ -112,6 +112,8 @@ function pOne(n: number, c: number, k: number, exact: boolean): number {
  * pbirthday(23, { coincident: 3 }); // 0.014415 (R's approximation)
  * ```
  *
+ * @param n Number of people in the birthday problem.
+ * @param options See {@link BirthdayOptions}; sets the number of coincident birthdays required.
  * @category Distributions
  */
 export function pbirthday(n: number, options: BirthdayOptions = {}): number {
@@ -133,6 +135,8 @@ export function pbirthday(n: number, options: BirthdayOptions = {}): number {
  * ```
  *
  * @throws RangeError for a probability outside [0, 1].
+ * @param prob Target probability for the birthday coincidence event.
+ * @param options See {@link BirthdayOptions}; sets the number of coincident birthdays required.
  * @category Distributions
  */
 export function qbirthday(prob = 0.5, options: BirthdayOptions = {}): number {

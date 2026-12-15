@@ -1,0 +1,38 @@
+plot.lm id.n 0 : drawn 
+plot.lm id.n -0.5 : drawn 
+plot.lm id.n 5 : drawn 
+plot.lm id.n 5.5 : drawn 
+plot.lm id.n 6 : ERROR 'id.n' must be in {1,..,5} 
+plot.lm id.n 2.5 : drawn 
+loglm start first 0 : -12.06944704 
+loglm start first 2 : 5.015728314 
+loglm start first 0.5 : 0.6803961075 
+loglm start first -1 : ERROR incorrect specification of 'table' or 'start' 
+loglm start all 2 : 0.5495765287 
+ppr nterms 1 optlevel 0 :  0.01829586165  0.00000000000 -0.71593358469 -0.69816839109 
+ppr nterms 1 optlevel 1 :  0.01829586165  0.01829586165 -0.71593358469 -0.69816839109 
+ppr nterms 1 optlevel 2 :  0.01829586165  0.01829586165 -0.71593358469 -0.69816839109 
+ppr nterms 1 optlevel 3 :  0.01829586165  0.01829586165 -0.71593358469 -0.69816839109 
+ppr nterms 1 optlevel 0.5 :  0.01829586165  0.00000000000 -0.71593358469 -0.69816839109 
+ppr nterms 1 optlevel -1 :  0.01829586165  0.00000000000 -0.71593358469 -0.69816839109 
+ppr nterms 2 max 3 optlevel 0 : 0.001156362025 0.000000000000 0.000000000000 0.000000000000 
+ppr nterms 2 max 3 optlevel 1 : 0.001587671089 0.000000000000 0.001587671089 0.001156362025 
+ppr nterms 2 max 3 optlevel 2 : 0.001587671089 0.000000000000 0.001587671089 0.001156362025 
+ppr nterms 2 max 3 optlevel 0.5 : 0.001156362025 0.000000000000 0.000000000000 0.000000000000 
+ppr nterms 2 max 3 optlevel 1.5 : 0.001587671089 0.000000000000 0.001587671089 0.001156362025 
+ppr nterms 2 max 3 optlevel -1 : 0.001156362025 0.000000000000 0.000000000000 0.000000000000 
+profile.mle alpha 1e-300 : ERROR missing value where TRUE/FALSE needed [warnings: NaNs produced ] 
+profile.mle alpha 0.5 : 12 
+profile.mle alpha 0.999999 : 12 
+profile.mle alpha -0.1 : ERROR missing value where TRUE/FALSE needed [warnings: NaNs produced ] 
+confint.rma level 100 : 5.920665768e-03 0.000000000e+00 1.000000000e+02 
+confint.rma level 100.0001 : ERROR Argument 'level' must be between 0 and 100. 
+confint.rma level 150 : ERROR Argument 'level' must be between 0 and 100. 
+confint.rma level 99 : 0.005920665768 0.000000000000 0.255817297089 
+confint.rma level 1 : 0.005920665768 0.011983440602 0.012623372101 
+confint.rma level 0.5 : 0.0059206657679 0.0001459857405 0.0335376499171 
+confint.rma level NA : ERROR missing value where TRUE/FALSE needed 
+rma level -1e-06 : ERROR Argument 'level' must be between 0 and 100. 
+rma level 150 : ERROR Argument 'level' must be between 0 and 100. 
+predict.rma level 150 : ERROR Argument 'level' must be between 0 and 100. 
+predict.rma level 100 : 0.179867416514863  0.0632893083696998 -Inf               Inf                

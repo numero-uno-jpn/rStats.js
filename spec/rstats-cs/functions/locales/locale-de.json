@@ -1,0 +1,119 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.locales.locale-de",
+    "name": "localeDe",
+    "area": "locales",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [],
+        "tsSignature": "(): FormatLocale",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The German words of {@link format } and {@link print}: pass `{ locale: localeDe() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
+    "details": [
+      "Takes no arguments and returns a FormatLocale holding the German words used by format and print; pass it as { locale: localeDe() }.",
+      "The words were machine-translated and checked against jamovi's German translation.",
+      "A word missing from the German table is taken from the English words, so output can mix languages.",
+      "This is an area locale helper, not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "localeDe",
+      "source": "src/format/de.ts",
+      "subpaths": [
+        "./locales"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nformat(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]), { locale: localeDe() });\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/format1442.test.ts",
+      "test/formatAll.test.ts",
+      "test/formatData.test.ts",
+      "test/formatDictionaries.test.ts",
+      "test/formatLocales.test.ts",
+      "test/guide12.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "The German dictionaries of format (/locales): keyed as the Japanese, checked in test/formatLocales.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

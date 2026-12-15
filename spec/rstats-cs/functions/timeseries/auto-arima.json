@@ -1,0 +1,1726 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.auto-arima",
+    "name": "autoArima",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric time series to model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AutoArimaOptions",
+            "default": {},
+            "description": "See {@link AutoArimaOptions}; controls differencing, seasonal terms, candidate search, and approximation.",
+            "options": [
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The seasonal period. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "d",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The order of non-seasonal differencing. Default: chosen by a unit-root test. A fraction above 1 is truncated (as\nR's differences); below 0, or between 0 and 1, it is an error (as R's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.d must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "D",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The order of seasonal differencing. Default: chosen by a seasonal test. A fraction above 1 is truncated; between 0\nand 1 it is an error (as R's) unless the model is not seasonal (D is then ignored), and below 0 always (R ignores\nit, fits a model without the seasonal difference and without a mean, or fails).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.D must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxP",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 5,
+                "description": "The largest non-seasonal AR order p (a negative one is 0, as in R). Default 5.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxQ",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 5,
+                "description": "The largest non-seasonal MA order q (a negative one is 0, as in R). Default 5.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxSeasonalP",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The largest seasonal AR order P (a negative one is 0, as in R). Default 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxSeasonalQ",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The largest seasonal MA order Q (a negative one is 0, as in R). Default 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxOrder",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 5,
+                "description": "The largest p + q + P + Q of the models tried. Default 5.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxD",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The largest order of non-seasonal differencing. Default 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxSeasonalD",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The largest order of seasonal differencing. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "startP",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The p of the model where the stepwise search starts. Default 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "startQ",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The q of the model where the stepwise search starts. Default 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "startSeasonalP",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The P of the model where the stepwise search starts. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "startSeasonalQ",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The Q of the model where the stepwise search starts. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stationary",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Restrict the search to stationary models (no differencing, also where `d` or `D` is given, as R's). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "seasonal",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Allow seasonal models (needs a frequency above 1). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ic",
+                "type": "string",
+                "required": false,
+                "tsType": "\"aic\" | \"aicc\" | \"bic\"",
+                "default": "aicc",
+                "description": "The information criterion used to choose the model. Default `\"aicc\"`.",
+                "acceptedValues": [
+                  "aic",
+                  "aicc",
+                  "bic"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stepwise",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Search stepwise rather than over all models. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nmodels",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 94,
+                "description": "The largest number of models fitted in the stepwise search (not negative). Default 94. Below the number of its\nstarting models (4 or 5) rStats.js fits the first `nmodels` of them; R fails there (\"subscript out of bounds\").",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.nmodels must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "approximation",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allowdrift",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Allow models with a drift term. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allowmean",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Allow models with a mean. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lambda",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"auto\" | number",
+                "description": "A Box-Cox lambda, or \"auto\" to choose it (`boxCoxLambda` between -0.9 and 2, as R's). Default: no transformation.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasadj",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+                "conditional": "lambda != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "test",
+                "type": "string",
+                "required": false,
+                "tsType": "\"adf\" | \"kpss\" | \"pp\"",
+                "default": "kpss",
+                "description": "The unit-root test used to choose `d`. Default `\"kpss\"`.",
+                "acceptedValues": [
+                  "kpss",
+                  "adf",
+                  "pp"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "seasonalTest",
+                "type": "string",
+                "required": false,
+                "tsType": "\"ocsb\" | \"seas\"",
+                "default": "seas",
+                "description": "The test used to choose `D`. Default `\"seas\"`.",
+                "acceptedValues": [
+                  "seas",
+                  "ocsb"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level of the unit-root test, limited to [0.01, 0.1] with R's warning. Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0.01 and value <= 0.1",
+                    "message": "options.alpha must be >= 0.01 and <= 0.1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "xreg",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "The external regressors, one array per column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "xregNames",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The names of the regressors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], options?: AutoArimaOptions): AutoArimaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal\ndifferences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with\n`stepwise: false`). A constant series is ARIMA(0,0,0) with the constant as its mean (sigma2 0), whatever the options,\nas R's.\nEquivalent to `forecast::auto.arima()` in R.\n\nWith approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin\nis not known (it does not change the choice), so the trace values here are the CSS AICc themselves.",
+    "details": [
+      "A constant series is fitted as ARIMA(0,0,0) with the constant as its mean and sigma2 of 0, whatever the options are.",
+      "d is truncated from a fraction above 1, and D likewise; a value between 0 and 1 for d (or for D when the model is seasonal) is an error, as in R.",
+      "With approximation, models are ranked by the CSS fits' AICc, and the trace values are the CSS AICc themselves; the R trace constant per series is not included.",
+      "The alpha value is limited to [0.01, 0.1] with a warning rather than an error.",
+      "Negative values of maxP, maxQ, maxSeasonalP and maxSeasonalQ are treated as 0, and a negative maxSeasonalD is not an error here."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the series has fewer than two observations",
+        "message": "Not enough data to proceed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Not enough data to proceed"
+      },
+      {
+        "when": "D is negative",
+        "message": "'D' must not be negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            {
+              "D": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'D' must not be negative"
+      },
+      {
+        "when": "nmodels is negative",
+        "message": "invalid 'nrow' value (< 0)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            {
+              "nmodels": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'nrow' value (< 0)"
+      },
+      {
+        "when": "no observation of the series or the regressors is finite",
+        "message": "0 (non-NA) cases",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time series to model.",
+        "localized": {
+          "ja": {
+            "label": "時系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Seasonal period",
+        "help": "The seasonal period. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "季節周期",
+            "help": "季節の周期です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.d",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Differencing order",
+        "help": "The order of non-seasonal differencing. Default: chosen by a unit-root test. A fraction above 1 is truncated (as\nR's differences); below 0, or between 0 and 1, it is an error (as R's).",
+        "localized": {
+          "ja": {
+            "label": "差分の次数",
+            "help": "季節でない差分の次数です。既定: 単位根検定で選びます。1 を超える小数は切り捨てられます (R の差分と同じ)。0 未満、または 0 と 1 の間はエラーです (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.D",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Seasonal differencing order",
+        "help": "The order of seasonal differencing. Default: chosen by a seasonal test. A fraction above 1 is truncated; between 0\nand 1 it is an error (as R's) unless the model is not seasonal (D is then ignored), and below 0 always (R ignores\nit, fits a model without the seasonal difference and without a mean, or fails).",
+        "localized": {
+          "ja": {
+            "label": "季節差分の次数",
+            "help": "季節差分の次数です。既定: 季節性の検定で選びます。1 を超える小数は切り捨てられます。0 と 1 の間は (R と同じく) エラーですが、モデルが季節でなければ (そのとき D は無視されます) エラーではありません。0 未満は常にエラーです (R は無視する、季節差分と平均なしでモデルを当てはめる、または失敗します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxP",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Max AR order",
+        "help": "The largest non-seasonal AR order p (a negative one is 0, as in R). Default 5.",
+        "localized": {
+          "ja": {
+            "label": "AR 次数の最大値",
+            "help": "季節でない AR 次数 p の最大値です (負の値は、R と同じく 0)。既定は 5。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxQ",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Max MA order",
+        "help": "The largest non-seasonal MA order q (a negative one is 0, as in R). Default 5.",
+        "localized": {
+          "ja": {
+            "label": "MA 次数の最大値",
+            "help": "季節でない MA 次数 q の最大値です (負の値は、R と同じく 0)。既定は 5。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxSeasonalP",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Max seasonal AR order",
+        "help": "The largest seasonal AR order P (a negative one is 0, as in R). Default 2.",
+        "localized": {
+          "ja": {
+            "label": "季節 AR 次数の最大値",
+            "help": "季節の AR 次数 P の最大値です (負の値は、R と同じく 0)。既定は 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxSeasonalQ",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Max seasonal MA order",
+        "help": "The largest seasonal MA order Q (a negative one is 0, as in R). Default 2.",
+        "localized": {
+          "ja": {
+            "label": "季節 MA 次数の最大値",
+            "help": "季節の MA 次数 Q の最大値です (負の値は、R と同じく 0)。既定は 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxOrder",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Max total order",
+        "help": "The largest p + q + P + Q of the models tried. Default 5.",
+        "localized": {
+          "ja": {
+            "label": "次数の合計の最大値",
+            "help": "試すモデルの p + q + P + Q の最大値です。既定は 5。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxD",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Max differencing order",
+        "help": "The largest order of non-seasonal differencing. Default 2.",
+        "localized": {
+          "ja": {
+            "label": "差分の次数の最大値",
+            "help": "季節でない差分の最大の次数です。既定は 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxSeasonalD",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Max seasonal differencing",
+        "help": "The largest order of seasonal differencing. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "季節差分の次数の最大値",
+            "help": "季節差分の最大の次数です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startP",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Starting AR order",
+        "help": "The p of the model where the stepwise search starts. Default 2.",
+        "localized": {
+          "ja": {
+            "label": "開始 AR 次数",
+            "help": "ステップワイズ探索を始めるモデルの p です。既定は 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startQ",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Starting MA order",
+        "help": "The q of the model where the stepwise search starts. Default 2.",
+        "localized": {
+          "ja": {
+            "label": "開始 MA 次数",
+            "help": "ステップワイズ探索を始めるモデルの q です。既定は 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startSeasonalP",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Starting seasonal AR order",
+        "help": "The P of the model where the stepwise search starts. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "開始季節 AR 次数",
+            "help": "ステップワイズ探索を始めるモデルの P です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startSeasonalQ",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Starting seasonal MA order",
+        "help": "The Q of the model where the stepwise search starts. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "開始季節 MA 次数",
+            "help": "ステップワイズ探索を始めるモデルの Q です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stationary",
+        "widget": "checkbox",
+        "order": 16,
+        "label": "Stationary models only",
+        "help": "Restrict the search to stationary models (no differencing, also where `d` or `D` is given, as R's). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "定常モデルのみ",
+            "help": "探索を定常なモデル (差分なし) に限ります (R と同じく、`d` または `D` を与えた場合も同じ)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seasonal",
+        "widget": "checkbox",
+        "order": 17,
+        "label": "Allow seasonal models",
+        "help": "Allow seasonal models (needs a frequency above 1). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "季節モデルを許可",
+            "help": "季節モデルを許可します (frequency が 1 より大きい必要があります)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ic",
+        "widget": "select",
+        "order": 18,
+        "label": "Information criterion",
+        "help": "The information criterion used to choose the model. Default `\"aicc\"`.",
+        "localized": {
+          "ja": {
+            "label": "情報量規準",
+            "help": "モデルの選択に使う情報量規準です。既定は `\"aicc\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "aic",
+            "help": "Akaike information criterion",
+            "localized": {
+              "ja": {
+                "help": "赤池情報量規準"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "aicc",
+            "help": "AIC corrected for small samples",
+            "localized": {
+              "ja": {
+                "help": "小標本補正した AIC"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "bic",
+            "help": "Bayesian information criterion",
+            "localized": {
+              "ja": {
+                "help": "ベイズ情報量規準"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stepwise",
+        "widget": "checkbox",
+        "order": 19,
+        "label": "Stepwise search",
+        "help": "Search stepwise rather than over all models. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "ステップワイズ探索",
+            "help": "すべてのモデルではなく、ステップワイズで探索します。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nmodels",
+        "widget": "number-input",
+        "order": 20,
+        "label": "Max models fitted",
+        "help": "The largest number of models fitted in the stepwise search (not negative). Default 94. Below the number of its\nstarting models (4 or 5) rStats.js fits the first `nmodels` of them; R fails there (\"subscript out of bounds\").",
+        "localized": {
+          "ja": {
+            "label": "当てはめるモデル数の最大値",
+            "help": "ステップワイズ探索で当てはめるモデル数の最大値です (負でない値)。既定は 94。開始モデルの数 (4 または 5) より小さいとき、rStats.js はそのうち最初の `nmodels` 個を当てはめますが、R はそこで失敗します (\"subscript out of bounds\")。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.approximation",
+        "widget": "checkbox",
+        "order": 21,
+        "label": "Approximate CSS ranking",
+        "help": "Rank the models by their CSS fits (default: n > 150 or frequency > 12), then refit the best without it.",
+        "localized": {
+          "ja": {
+            "label": "CSS による近似",
+            "help": "CSS による当てはめでモデルを順位付けします (既定: n > 150 または frequency > 12)。その後、最良のモデルを近似なしで再当てはめします。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowdrift",
+        "widget": "checkbox",
+        "order": 22,
+        "label": "Allow drift",
+        "help": "Allow models with a drift term. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "ドリフトを許可",
+            "help": "ドリフト項を持つモデルを許可します。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowmean",
+        "widget": "checkbox",
+        "order": 23,
+        "label": "Allow mean",
+        "help": "Allow models with a mean. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "平均を許可",
+            "help": "平均を持つモデルを許可します。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "union-input",
+        "order": 24,
+        "label": "Box-Cox lambda",
+        "help": "A Box-Cox lambda, or \"auto\" to choose it (`boxCoxLambda` between -0.9 and 2, as R's). Default: no transformation.",
+        "localized": {
+          "ja": {
+            "label": "Box-Cox の lambda",
+            "help": "Box-Cox の lambda です。\"auto\" を指定すると自動で選びます (`boxCoxLambda`、-0.9 から 2。R と同じ)。既定: 変換なし。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasadj",
+        "widget": "checkbox",
+        "order": 25,
+        "label": "Bias-adjusted back-transform",
+        "help": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "バイアス調整した逆変換",
+            "help": "(`lambda` を使う場合に) 逆変換した値のバイアスを調整します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 26,
+        "label": "Unit-root test",
+        "help": "The unit-root test used to choose `d`. Default `\"kpss\"`.",
+        "localized": {
+          "ja": {
+            "label": "単位根検定",
+            "help": "`d` を選ぶのに使う単位根検定です。既定は `\"kpss\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "kpss",
+            "help": "KPSS stationarity test",
+            "localized": {
+              "ja": {
+                "help": "KPSS 定常性検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "adf",
+            "help": "Augmented Dickey-Fuller test",
+            "localized": {
+              "ja": {
+                "help": "拡張 Dickey-Fuller 検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "pp",
+            "help": "Phillips-Perron test",
+            "localized": {
+              "ja": {
+                "help": "Phillips-Perron 検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seasonalTest",
+        "widget": "select",
+        "order": 27,
+        "label": "Seasonal test",
+        "help": "The test used to choose `D`. Default `\"seas\"`.",
+        "localized": {
+          "ja": {
+            "label": "季節性検定",
+            "help": "`D` を選ぶのに使う検定です。既定は `\"seas\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "seas",
+            "help": "Seasonal test used by seas",
+            "localized": {
+              "ja": {
+                "help": "seas による季節性検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ocsb",
+            "help": "Osborn-Chui-Smith-Birchenhall test",
+            "localized": {
+              "ja": {
+                "help": "OCSB 検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 28,
+        "label": "Significance level",
+        "help": "The significance level of the unit-root test, limited to [0.01, 0.1] with R's warning. Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "単位根検定の有意水準で、R の警告とともに [0.01, 0.1] に制限されます。既定は 0.05 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xreg",
+        "widget": "array-input",
+        "order": 29,
+        "label": "External regressors",
+        "help": "The external regressors, one array per column.",
+        "localized": {
+          "ja": {
+            "label": "外部回帰変数",
+            "help": "外部の回帰変数です。1 列ごとに 1 つの配列で指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xregNames",
+        "widget": "array-input",
+        "order": 30,
+        "label": "Regressor names",
+        "help": "The names of the regressors.",
+        "localized": {
+          "ja": {
+            "label": "回帰変数の名前",
+            "help": "回帰変数の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "autoArima",
+      "source": "src/timeseries/autoArima.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/autoArima.test.ts",
+      "test/check1351Fixes-p2f.test.ts",
+      "test/sizeedge.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/autoArima.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/autoArima.test.ts",
+        "fixture": "test/fixtures/autoArima.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcarima",
+        "rFunction": "auto.arima",
+        "cases": 650
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

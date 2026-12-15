@@ -1,0 +1,828 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.log-tost",
+    "name": "logTOST",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "First sample (positive values; NaN values are dropped, for paired samples the pairs with a NaN).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "x must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Second sample (positive values), paired with `x` for `paired`.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "y must be > 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LogTOSTOptions",
+            "default": {},
+            "description": "See {@link LogTOSTOptions}.",
+            "options": [
+              {
+                "id": "eqb",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1.25,
+                "description": "The bounds of the ratio of means: a positive number `e` for `(min(e, 1/e), max(e, 1/e))`, or two positive numbers\n`[low, high]` (in either order). Default `1.25` (the bounds 0.8 and 1.25 of bioequivalence).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.eqb must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "hypothesis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"EQU\" | \"MET\" | (string & {})",
+                "defaultExpression": "EQU",
+                "description": "`\"EQU\"` (default): equivalence, the ratio lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"EQU\" or value == \"MET\"",
+                    "message": "options.hypothesis must be one of \"EQU\", \"MET\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples (the ratios x/y). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two samples: pooled variance of the logs (Student's t) instead of Welch's. Default `false`.",
+                "conditional": "paired == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 0.5",
+                    "message": "options.alpha must be > 0 and < 0.5",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "null",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The ratio of the two-sided test (the `tTest` row), positive. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.null must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: LogTOSTOptions): LogTOSTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Two one-sided t tests (TOST) of equivalence, or minimal-effect tests, for the ratio of the (geometric) means of two\nsamples or of paired samples, on the log scale. Equivalent to `TOSTER::log_TOST()` in R.\n\nThe t tests (Welch's, pooled with `varEqual`, or paired) are those of log(x) and log(y), with the bounds log(low)\nand log(high): equivalence (`\"EQU\"`, the default) when both one-sided tests reject, the p-value being the larger of\nthe two; `\"MET\"` reverses the alternatives and takes the smaller. The `tTest` row tests the log ratio against\nlog(`null`); the bound tests, the estimate and the 1 − 2 alpha interval do not depend on `null` (as TOSTER). The\nratio of means and its interval are exp of the log estimate and interval. One sample is not offered (as TOSTER).\n\nDifferences from TOSTER: values of 0 (log 0) are errors, as are negative ones; `NaN` values are dropped (TOSTER\nfails on missing values); TOSTER's notes are warnings; alpha must be in (0, 0.5).",
+    "details": [
+      "The t tests are those of log(x) and log(y) against the log bounds, so the ratio of means and its 1 − 2 alpha interval are the exponentials of the log estimate and interval.",
+      "A single number e gives bounds (min(e, 1/e), max(e, 1/e)); two numbers give the bounds in either order. The default 1.25 gives bounds 0.8 and 1.25.",
+      "For \"EQU\" the p-value is the larger of the two one-sided p-values; for \"MET\" it is the smaller. The null ratio affects only the tTest row, not the bound tests, the estimate or the interval.",
+      "NaN values are dropped from each sample; for paired samples, any pair containing a NaN is removed.",
+      "Only two-sample and paired designs are offered; a missing y is an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "y is missing",
+        "message": "'y' is required",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            {
+              "$undefined": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' is required: one-sample tests are not offered (as TOSTER)"
+      },
+      {
+        "when": "a value of x is zero or negative",
+        "message": "positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              0,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be positive (a ratio scale with a true zero)"
+      },
+      {
+        "when": "an equivalence bound is zero or negative",
+        "message": "the equivalence bounds of the ratio must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the equivalence bounds of the ratio must be positive and finite"
+      },
+      {
+        "when": "eqb is an array of other than 1 or 2 numbers",
+        "message": "'eqb' must be a number or an array of 1 or 2 numbers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "eqb": [
+                0.8,
+                1,
+                1.25
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'eqb' must be a number or an array of 1 or 2 numbers"
+      },
+      {
+        "when": "null is zero or negative",
+        "message": "'null' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "null": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'null' must be a positive finite number"
+      },
+      {
+        "when": "alpha is outside (0, 0.5)",
+        "message": "alpha",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "alpha": 0.6
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+      },
+      {
+        "when": "hypothesis is not a known choice",
+        "message": "hypothesis",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "hypothesis": "XYZ"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the t test has too few observations",
+        "message": "observations",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              5.1
+            ],
+            [
+              5.3,
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "not enough 'x' observations"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "First sample",
+        "help": "First sample (positive values; NaN values are dropped, for paired samples the pairs with a NaN).",
+        "localized": {
+          "ja": {
+            "label": "1 つ目の標本",
+            "help": "1 つ目の標本です (正の値。NaN の値は除かれます。対応のある標本では、NaN を含む対を除きます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Second sample",
+        "help": "Second sample (positive values), paired with `x` for `paired`.",
+        "localized": {
+          "ja": {
+            "label": "2 つ目の標本",
+            "help": "2 つ目の標本です (正の値)。`paired` のときは `x` と対応します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eqb",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Equivalence bounds",
+        "help": "The bounds of the ratio of means: a positive number `e` for `(min(e, 1/e), max(e, 1/e))`, or two positive numbers\n`[low, high]` (in either order). Default `1.25` (the bounds 0.8 and 1.25 of bioequivalence).",
+        "localized": {
+          "ja": {
+            "label": "同等性の限界",
+            "help": "平均の比の限界です。正の数 `e` 1 つで `(min(e, 1/e), max(e, 1/e))`、または正の数 2 つで\n`[low, high]` (順不同) を指定します。既定は `1.25` (生物学的同等性の限界 0.8 と 1.25)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hypothesis",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Hypothesis type",
+        "help": "`\"EQU\"` (default): equivalence, the ratio lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+        "localized": {
+          "ja": {
+            "label": "仮説の種類",
+            "help": "`\"EQU\"` (既定): 同等性。比が限界の内側にあります。`\"MET\"`: 最小効果。比が限界の外側にあります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Paired samples",
+        "help": "Paired samples (the ratios x/y). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある標本",
+            "help": "対応のある標本です (比 x/y)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.varEqual",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Pooled variance",
+        "help": "Two samples: pooled variance of the logs (Student's t) instead of Welch's. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "合併分散を使う",
+            "help": "2 標本: Welch の代わりに、対数の合併分散 (Student の t) を使います。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Significance level",
+        "help": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.null",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Null ratio",
+        "help": "The ratio of the two-sided test (the `tTest` row), positive. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "帰無仮説の比",
+            "help": "両側検定 (`tTest` の行) の比で、正の数です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "logTOST",
+      "source": "src/htest/tostExtra.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = logTOST([5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1], [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0]);\nr.pValue;          // 5.949982095622466e-05\nr.ratio.estimate;  // 1.0329410889750141\nr.ratio.confInt;   // [0.9690848614051772, 1.1010050159547233] (90%)\n```"
+      ],
+      "returns": [
+        "See {@link LogTOSTResult}."
+      ],
+      "throws": [
+        "TypeError for samples that are not arrays of numbers or a missing `y`; RangeError for values that are not\npositive or infinite, bounds that are not positive, alpha outside (0, 0.5), a `null` that is not positive, or an\nunknown choice; Error where the t test has too few observations or the data are essentially constant."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/fuzz1351-tests-toster.test.ts",
+      "test/tests1443f.test.ts",
+      "test/tosterExtra.test.ts",
+      "test/tosterExtraEdge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/tosterExtra.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tosterExtra.test.ts",
+        "fixture": "test/fixtures/tosterExtra.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "log_TOST",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-toster",
+        "rFunction": "log_TOST",
+        "cases": 63
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

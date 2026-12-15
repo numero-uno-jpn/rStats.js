@@ -1,0 +1,328 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ranktest",
+    "name": "ranktest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaResult | readonly number[]",
+            "description": "The estimates, or an {@link rma } fit without moderators.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RanktestOptions",
+            "default": {},
+            "description": "The variances or standard errors (when x is a vector).",
+            "options": [
+              {
+                "id": "vi",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The sampling variances (or give `sei`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "sei",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The standard errors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: RmaResult | readonly number[], options?: RanktestOptions): RanktestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The rank correlation test of funnel plot asymmetry of Begg and Mazumdar: Kendall's tau between the deviations of\nthe estimates from the equal-effects estimate, standardized by sqrt(v_i - 1 / sum(1/v)), and the variances.\nEquivalent to `metafor::ranktest()` in R. It does not depend on a fitted model (a fit only gives its yi and vi).",
+    "details": [
+      "The test uses only the estimates and their sampling variances; a fitted model is used only to supply yi and vi.",
+      "A fitted model passed as x must be an intercept-only fit (no moderators), otherwise the test is not applicable.",
+      "The validation line for sei is written so that any non-undefined sei throws; the sei path is therefore not confirmed by the supplied source and should be checked against the implementation before use.",
+      "The returned object carries Kendall's tau and its p-value."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the number of estimates differs from the number of variances",
+        "message": "Length of 'yi' and 'vi' (or 'sei') is not the same.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.4,
+              -0.2
+            ],
+            {
+              "vi": [
+                0.01,
+                0.04
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Length of 'yi' and 'vi' (or 'sei') is not the same."
+      },
+      {
+        "when": "fewer than two estimates are supplied",
+        "message": "Need at least 2 estimates for the test.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1
+            ],
+            {
+              "vi": [
+                0.01
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Need at least 2 estimates for the test."
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Estimates",
+        "help": "The estimates, or an {@link rma } fit without moderators.",
+        "localized": {
+          "ja": {
+            "label": "推定値",
+            "help": "推定値、またはモデレーターのない {@link rma} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.vi",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Sampling variances",
+        "help": "The sampling variances (or give `sei`).",
+        "localized": {
+          "ja": {
+            "label": "サンプリング分散",
+            "help": "推定値の分散です (または `sei` を与えます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sei",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Standard errors",
+        "help": "The standard errors.",
+        "localized": {
+          "ja": {
+            "label": "標準誤差",
+            "help": "標準誤差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ranktest",
+      "source": "src/meta/ranktest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ],
+      "examples": [
+        "ranktest([0.1, 0.4, -0.2, 0.5, 0.3], { vi: [0.01, 0.04, 0.02, 0.09, 0.05] }).tau;"
+      ],
+      "returns": [
+        "Kendall's tau and its p-value."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz135-meta.test.ts",
+      "test/guide05.test.ts",
+      "test/meta127.test.ts",
+      "test/meta127edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/meta127.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/meta127edge.test.ts",
+        "fixture": "test/fixtures/meta127.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

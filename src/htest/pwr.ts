@@ -85,6 +85,9 @@ export interface CohenESOptions {
  * Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument
  * or the option `size` (giving both is a RangeError).
  *
+ * @param test Test family (`"p"`, `"t"`, `"r"`, `"anov"`, `"chisq"` or `"f2"`); defaults to `"p"`.
+ * @param size Conventional effect-size category: `"small"`, `"medium"` or `"large"` (default `"small"`).
+ *
  * @example
  * ```ts
  * cohenES("anov", "medium").effectSize; // 0.25
@@ -95,6 +98,9 @@ export interface CohenESOptions {
 export function cohenES(test?: CohenTest | (string & {}), size?: "small" | "medium" | "large" | (string & {})): CohenESResult;
 /**
  * Cohen's conventional effect sizes, with the size in the options: `cohenES("anov", { size: "medium" })`.
+ *
+ * @param test Test family; defaults to `"p"` when omitted.
+ * @param options See {@link CohenESOptions}.
  *
  * @example
  * ```ts
@@ -113,6 +119,9 @@ export function cohenES(test: CohenTest | (string & {}) = "p", ...args: unknown[
 /**
  * Effect size h of two proportions: `2 asin(sqrt(p1)) - 2 asin(sqrt(p2))`. Equivalent to `pwr::ES.h()` in R.
  *
+ * @param p1 Probability in the first group, in [0, 1].
+ * @param p2 Probability in the second group, in [0, 1].
+ *
  * @example
  * ```ts
  * esH(0.65, 0.45); // 0.40486007517695755
@@ -130,6 +139,9 @@ export function esH(p1: number, p2: number): number {
 
 /**
  * Effect size w of a goodness-of-fit test, `sqrt(sum((p1 - p0)^2 / p0))`. Equivalent to `pwr::ES.w1()` in R.
+ *
+ * @param p0 Expected category probabilities.
+ * @param p1 Observed or alternative category probabilities, parallel to `p0`.
  *
  * @example
  * ```ts
@@ -153,6 +165,8 @@ export function esW1(p0: readonly number[], p1: readonly number[]): number {
 /**
  * Effect size w of a test of association, for a matrix of cell probabilities (an array of rows): with the row sums
  * r and column sums c, `p0 = r c'` and `sqrt(sum((p - p0)^2 / p0))`. Equivalent to `pwr::ES.w2()` in R.
+ *
+ * @param p Joint cell-probability matrix, with rows and columns representing the two classifications.
  *
  * @example
  * ```ts
@@ -332,6 +346,8 @@ export interface PwrTTestResult {
  * Power of a t test of means, or the sample size, effect size or significance level for a given power.
  * Equivalent to `pwr::pwr.t.test()` in R.
  *
+ * @param options See {@link PwrTTestOptions}; provide all but one quantity to solve for the remaining one.
+ *
  * @example
  * ```ts
  * pwrTTest({ n: 20, d: 0.5 }).power;          // 0.3379390289250411
@@ -406,6 +422,8 @@ export interface PwrT2nTestResult {
 /**
  * Power of a two-sample t test with unequal sample sizes, or a sample size, the effect size or the significance
  * level for a given power. Equivalent to `pwr::pwr.t2n.test()` in R.
+ *
+ * @param options See {@link PwrT2nTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -507,6 +525,8 @@ function normalTest(
  * Power of the test of two proportions with equal sample sizes (arcsine transformation), or the effect size, sample
  * size or significance level for a given power. Equivalent to `pwr::pwr.2p.test()` in R.
  *
+ * @param options See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.
+ *
  * @example
  * ```ts
  * pwr2pTest({ h: 0.3, n: 80 }).power; // 0.47510087057263806
@@ -533,6 +553,8 @@ export function pwr2pTest(options: Pwr2pTestOptions = {}): Pwr2pTestResult {
 /**
  * Power of the test of one proportion (arcsine transformation), or the effect size, sample size or significance
  * level for a given power. Equivalent to `pwr::pwr.p.test()` in R.
+ *
+ * @param options See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -593,6 +615,8 @@ export interface PwrNormTestResult {
 /**
  * Power of the test of a mean of a normal distribution with known variance, or the effect size, sample size or
  * significance level for a given power. Equivalent to `pwr::pwr.norm.test()` in R.
+ *
+ * @param options See {@link PwrNormTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -659,6 +683,8 @@ export interface Pwr2p2nTestResult {
 /**
  * Power of the test of two proportions with unequal sample sizes (arcsine transformation), or the effect size, a
  * sample size or the significance level for a given power. Equivalent to `pwr::pwr.2p2n.test()` in R.
+ *
+ * @param options See {@link Pwr2p2nTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -747,6 +773,8 @@ export interface PwrRTestResult {
  * Power of the test of a correlation (Fisher's z transformation), or the sample size, correlation or significance
  * level for a given power. Equivalent to `pwr::pwr.r.test()` in R. As in pwr, the power computed for `"less"` reports
  * `r` negated.
+ *
+ * @param options See {@link PwrRTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -845,6 +873,8 @@ export interface PwrChisqTestResult {
  * Power of a chi-squared test, or the effect size, number of observations or significance level for a given power.
  * Equivalent to `pwr::pwr.chisq.test()` in R.
  *
+ * @param options See {@link PwrChisqTestOptions}; provide all but one quantity to solve for the remaining one.
+ *
  * @example
  * ```ts
  * pwrChisqTest({ w: 0.3, N: 100, df: 3 }).power; // 0.7112535997950422
@@ -921,6 +951,8 @@ export interface PwrAnovaTestResult {
 /**
  * Power of the F test of a balanced one-way analysis of variance, or the number of groups, sample size, effect size
  * or significance level for a given power. Equivalent to `pwr::pwr.anova.test()` in R.
+ *
+ * @param options See {@link PwrAnovaTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -1015,6 +1047,8 @@ export interface PwrF2TestResult {
 /**
  * Power of the F test of a general linear model, or the degrees of freedom, effect size or significance level for a
  * given power. Equivalent to `pwr::pwr.f2.test()` in R.
+ *
+ * @param options See {@link PwrF2TestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts

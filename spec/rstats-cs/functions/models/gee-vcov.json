@@ -1,0 +1,315 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.gee-vcov",
+    "name": "geeVcov",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GeeResult",
+            "description": "Result returned by {@link geeglm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GeeVcovOptions",
+            "default": {},
+            "description": "Selects robust or model-based coefficient covariance.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"naive\" | \"robust\"",
+                "description": "Covariance matrix to return: robust sandwich or model-based.",
+                "acceptedValues": [
+                  "robust",
+                  "naive"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: GeeResult, options?: GeeVcovOptions): GeeVcovResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Return robust or model-based coefficient covariance.\nEquivalent to R's `vcov()`.",
+    "details": [
+      "The function returns the covariance matrix of the coefficients of a model fitted by geeglm.",
+      "The type option selects between the robust sandwich estimate and the model-based (naive) estimate.",
+      "Option names are checked against the known geeVcov keys, so any other option name is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "an option name is not a known geeVcov option",
+        "message": "unknown option 'bogus' for geeVcov",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ],
+                  "id": [
+                    1,
+                    1,
+                    2,
+                    2
+                  ]
+                },
+                {}
+              ]
+            },
+            {
+              "bogus": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted GEE model",
+        "help": "Result returned by {@link geeglm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめたGEEモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Covariance type",
+        "help": "Covariance matrix to return: robust sandwich or model-based.",
+        "localized": {
+          "ja": {
+            "label": "共分散の種類",
+            "help": "返す共分散行列です。ロバストなサンドイッチ型またはモデルベースです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "robust",
+            "help": "Robust sandwich covariance estimate.",
+            "localized": {
+              "ja": {
+                "help": "ロバストなサンドイッチ型の共分散推定です。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "naive",
+            "help": "Model-based covariance from the working model.",
+            "localized": {
+              "ja": {
+                "help": "作業モデルに基づくモデルベースの共分散です。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "geeVcov",
+      "source": "src/models/gee.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-followups.test.ts",
+      "test/fuzz1351-regression-gee.test.ts",
+      "test/gee.test.ts",
+      "test/regression18-oracle-all.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/gee.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/regression18-oracle-all.test.ts",
+        "fixture": "test/fixtures/gee.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-gee",
+        "rFunction": "vcov.geeglm",
+        "cases": 57
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

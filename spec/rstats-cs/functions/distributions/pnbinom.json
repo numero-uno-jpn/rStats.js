@@ -1,0 +1,466 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pnbinom",
+    "name": "pnbinom",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "size",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Target number of successes (need not be an integer).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "NegBinomialParams & TailOptions",
+            "description": "- `prob` or `mu` (see {@link NegBinomialParams}; exactly one is required), `lowerTail` and `logP` (see {@link TailOptions}).",
+            "options": [
+              {
+                "id": "prob",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, size: number, options: NegBinomialParams & TailOptions): VectorResult<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Distribution function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `pnbinom(q, size, prob, mu, lower.tail = TRUE, log.p = FALSE)`.\n\nThe distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.",
+    "details": [
+      "Exactly one of options.prob and options.mu must be given; supplying both or neither is an error.",
+      "With options.mu, size = Infinity gives the Poisson distribution with mean mu.",
+      "size need not be an integer.",
+      "With lowerTail = false the result is P[X > q] rather than P[X <= q].",
+      "With logP = true the returned value is log(p)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "neither options.prob nor options.mu is given",
+        "message": "exactly one of",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            3,
+            5,
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "specify exactly one of prob and mu"
+      },
+      {
+        "when": "both options.prob and options.mu are given",
+        "message": "exactly one of",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            3,
+            5,
+            {
+              "prob": 0.5,
+              "mu": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "specify exactly one of prob and mu"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Quantile",
+        "help": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+        "localized": {
+          "ja": {
+            "label": "分位点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Size (successes)",
+        "help": "- Target number of successes (need not be an integer).",
+        "localized": {
+          "ja": {
+            "label": "成功回数 (size)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Success probability",
+        "help": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
+        "localized": {
+          "ja": {
+            "label": "成功確率",
+            "help": "各試行での成功確率 (`0 < prob <= 1`)。`mu` と併用しないでください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Mean",
+        "help": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
+        "localized": {
+          "ja": {
+            "label": "平均",
+            "help": "平均 (`mu = size * (1 - prob) / prob`)。`prob` と併用しないでください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lowerTail",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Lower tail",
+        "help": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "下側確率",
+            "help": "`true` の場合は確率が P[X <= x]、`false` の場合は P[X > x] です。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.logP",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Log probability",
+        "help": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対数確率",
+            "help": "`true` の場合、確率は (`q*` に対しては) 与えられ、(`p*` からは) log(p) として返されます。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pnbinom",
+      "source": "src/distributions/negbinomial.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npnbinom(3, 5, { prob: 0.5 }); // 0.36328125\npnbinom(3, 5, { mu: 4 });     // 0.4899473063232853\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ],
+      "throws": [
+        "TypeError unless exactly one of `prob` and `mu` is given."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/audit.test.ts",
+      "test/debug144-na-options.test.ts",
+      "test/extremeAccuracy.test.ts",
+      "test/extremeParameters.test.ts",
+      "test/issue103.test.ts",
+      "test/issue145.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/nbinom.test.ts",
+      "test/review55.test.ts",
+      "test/thresholds.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/pnbinom.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/nbinom.test.ts",
+        "fixture": "test/fixtures/pnbinom.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pnbinom",
+        "cases": 192
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pnbinom",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

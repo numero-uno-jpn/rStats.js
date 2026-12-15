@@ -3689,6 +3689,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "adTest#@param x": {
+    "hash": "4b9b4ac4b805",
+    "en": "Numeric sample; `NaN` values are omitted. At least 8 observations are required.",
+    "ja": "数値の標本です。`NaN` の値は除かれます。少なくとも 8 個の観測値が必要です。"
+  },
   "adTest#summary": {
     "hash": "90245a798d5c",
     "en": "Anderson-Darling test for normality. Equivalent to `nortest::ad.test()` in R. `NaN` values are dropped; at least 8\nvalues are needed.",
@@ -3698,6 +3703,21 @@
     "hash": "3ca8cd40131d",
     "en": "⟦code1⟧\n\nThere is also a formula form, `ansariTest(\"y ~ g\", data, options)` (next overload).",
     "ja": "⟦code1⟧\n\n式を使う形式もあります: `ansariTest(\"y ~ g\", data, options)` (次のオーバーロード)。"
+  },
+  "ansariTest(0)#@param options": {
+    "hash": "f7cda5055348",
+    "en": "See {@link AnsariTestOptions}.",
+    "ja": "{@link AnsariTestOptions} を参照してください。"
+  },
+  "ansariTest(0)#@param x": {
+    "hash": "096bd98fa668",
+    "en": "First numeric sample; `NaN` values are omitted.",
+    "ja": "1 つ目の数値標本です。`NaN` の値は除かれます。"
+  },
+  "ansariTest(0)#@param y": {
+    "hash": "0adf5399cdf0",
+    "en": "Second numeric sample; `NaN` values are omitted.",
+    "ja": "2 つ目の数値標本です。`NaN` の値は除かれます。"
   },
   "ansariTest(0)#summary": {
     "hash": "e90031076d63",
@@ -3713,6 +3733,11 @@
     "hash": "1c904a61d23c",
     "en": "`\"y ~ g\"`.",
     "ja": "`\"y ~ g\"`。"
+  },
+  "ansariTest(1)#@param options": {
+    "hash": "f7cda5055348",
+    "en": "See {@link AnsariTestOptions}.",
+    "ja": "{@link AnsariTestOptions} を参照してください。"
   },
   "ansariTest(1)#summary": {
     "hash": "3bd254a06013",
@@ -4034,6 +4059,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "brunnerMunzelTest#@param options": {
+    "hash": "a133e644e159",
+    "en": "See {@link BrunnerMunzelTestOptions}.",
+    "ja": "{@link BrunnerMunzelTestOptions} を参照してください。"
+  },
+  "brunnerMunzelTest#@param x": {
+    "hash": "e3e7c8e6e879",
+    "en": "First numeric sample; `NaN` values are omitted. At least two observations are required.",
+    "ja": "1 つ目の数値標本です。`NaN` の値は除かれます。少なくとも 2 個の観測値が必要です。"
+  },
+  "brunnerMunzelTest#@param y": {
+    "hash": "fd4ab3ef9dfb",
+    "en": "Second numeric sample; `NaN` values are omitted. At least two observations are required.",
+    "ja": "2 つ目の数値標本です。`NaN` の値は除かれます。少なくとも 2 個の観測値が必要です。"
+  },
   "brunnerMunzelTest#summary": {
     "hash": "7d4dd4dc254a",
     "en": "Brunner-Munzel test that two samples have the relative effect P(X < Y) + P(X = Y)/2 = 1/2, without assuming equal\nvariances or shapes. Equivalent to `lawstat::brunner.munzel.test()` in R. `NaN` values are dropped.\n\n`estimate` is the estimated relative effect and `confInt` its two-sided interval (not clipped to [0, 1]). Each\nsample needs at least 2 values (lawstat returns NaN for a sample of one). When the variance estimates are 0 (for\nexample completely separated samples), the statistic, degrees of freedom and p-value are `NaN` or ±Infinity, as in\nlawstat.",
@@ -4259,6 +4299,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cvmTest#@param x": {
+    "hash": "4b9b4ac4b805",
+    "en": "Numeric sample; `NaN` values are omitted. At least 8 observations are required.",
+    "ja": "数値の標本です。`NaN` の値は除かれます。少なくとも 8 個の観測値が必要です。"
+  },
   "cvmTest#summary": {
     "hash": "804f2f7b9108",
     "en": "Cramer-von Mises test for normality. Equivalent to `nortest::cvm.test()` in R. `NaN` values are dropped; at least 8\nvalues are needed.",
@@ -4354,6 +4399,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "free1way#@param groups": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値に対応する群のラベルです。"
+  },
+  "free1way#@param options": {
+    "hash": "5f25329e65f0",
+    "en": "See {@link Free1wayOptions}; controls the model, link, and fitting procedure.",
+    "ja": "{@link Free1wayOptions} を参照してください。モデル、リンク、当てはめの手順を指定します。"
+  },
+  "free1way#@param yIn": {
+    "hash": "074c07da6bba",
+    "en": "Numeric response values, one per observation.",
+    "ja": "数値の応答値です。観測値ごとに 1 つです。"
+  },
   "free1way#@throws": {
     "hash": "71dda305d992",
     "en": "RangeError for fewer than two groups or two response values, lengths that differ, negative weights, or\n  infinite or missing values in the response.",
@@ -4369,6 +4429,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "free1wayConfint#@param fit": {
+    "hash": "f5a8b1148ec4",
+    "en": "Result returned by {@link free1way}.",
+    "ja": "{@link free1way} が返す結果です。"
+  },
+  "free1wayConfint#@param options": {
+    "hash": "09a1bad1ff91",
+    "en": "See {@link Free1wayConfintOptions}; controls the confidence level and interval method.",
+    "ja": "{@link Free1wayConfintOptions} を参照してください。信頼水準と区間の方法を指定します。"
+  },
   "free1wayConfint#@throws": {
     "hash": "0bacfbc8ff44",
     "en": "RangeError for the permutation interval with more than two groups.",
@@ -4383,6 +4453,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "free1waySummary#@param fit": {
+    "hash": "f5a8b1148ec4",
+    "en": "Result returned by {@link free1way}.",
+    "ja": "{@link free1way} が返す結果です。"
+  },
+  "free1waySummary#@param options": {
+    "hash": "6c3f04cc5349",
+    "en": "Selects the test statistic and alternative hypothesis for the summary.",
+    "ja": "要約に用いる検定統計量と対立仮説を選びます。"
   },
   "free1waySummary#@throws": {
     "hash": "7ae5323980ca",
@@ -4649,6 +4729,11 @@
     "en": "Group labels, parallel to `y`.",
     "ja": "`y` と対応する群のラベルです。"
   },
+  "leveneTest#@param options": {
+    "hash": "a4d37c3255e7",
+    "en": "See {@link LeveneTestOptions}.",
+    "ja": "{@link LeveneTestOptions} を参照してください。"
+  },
   "leveneTest#@param y": {
     "hash": "9d001da736e7",
     "en": "The values.",
@@ -4663,6 +4748,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lillieTest#@param x": {
+    "hash": "18212dd33696",
+    "en": "Numeric sample; `NaN` values are omitted. At least 5 observations are required.",
+    "ja": "数値の標本です。`NaN` の値は除かれます。少なくとも 5 個の観測値が必要です。"
   },
   "lillieTest#summary": {
     "hash": "8cf9a7019e0e",
@@ -4754,6 +4844,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "moodTest(0)#@param options": {
+    "hash": "e8d319a10fbd",
+    "en": "See {@link MoodTestOptions}.",
+    "ja": "{@link MoodTestOptions} を参照してください。"
+  },
+  "moodTest(0)#@param x": {
+    "hash": "096bd98fa668",
+    "en": "First numeric sample; `NaN` values are omitted.",
+    "ja": "1 つ目の数値標本です。`NaN` の値は除かれます。"
+  },
+  "moodTest(0)#@param y": {
+    "hash": "0adf5399cdf0",
+    "en": "Second numeric sample; `NaN` values are omitted.",
+    "ja": "2 つ目の数値標本です。`NaN` の値は除かれます。"
+  },
   "moodTest(0)#summary": {
     "hash": "99849faec82f",
     "en": "Mood's two-sample test of scale. Equivalent to R's `mood.test()`. `NaN` values are dropped; ties get the average\nof the scores of their positions.\n\nThere is also a formula form, `moodTest(\"y ~ g\", data, options)` (next overload).",
@@ -4768,6 +4873,11 @@
     "hash": "1c904a61d23c",
     "en": "`\"y ~ g\"`.",
     "ja": "`\"y ~ g\"`。"
+  },
+  "moodTest(1)#@param options": {
+    "hash": "e8d319a10fbd",
+    "en": "See {@link MoodTestOptions}.",
+    "ja": "{@link MoodTestOptions} を参照してください。"
   },
   "moodTest(1)#summary": {
     "hash": "2c6cb773522c",
@@ -4939,6 +5049,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pearsonTest#@param options": {
+    "hash": "55d3acee09c4",
+    "en": "See {@link PearsonTestOptions}.",
+    "ja": "{@link PearsonTestOptions} を参照してください。"
+  },
+  "pearsonTest#@param x": {
+    "hash": "0e99bf7f91db",
+    "en": "Numeric sample; `NaN` values are omitted.",
+    "ja": "数値の標本です。`NaN` の値は除かれます。"
+  },
   "pearsonTest#summary": {
     "hash": "3422bfc16536",
     "en": "Pearson chi-square test for normality, with classes of equal probability under the fitted normal distribution.\nEquivalent to `nortest::pearson.test()` in R. `NaN` values are dropped.",
@@ -4968,6 +5088,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "powerFree1wayTest#@param n": {
+    "hash": "09bd7d5dc385",
+    "en": "Sample size to evaluate, or `null` when sample size is the quantity to solve for.",
+    "ja": "評価する標本サイズです。標本サイズを求めたい場合は `null` を指定します。"
+  },
+  "powerFree1wayTest#@param options": {
+    "hash": "4b09f058a569",
+    "en": "See {@link PowerFree1wayOptions}; supplies the effect, design, and target power or significance level.",
+    "ja": "{@link PowerFree1wayOptions} を参照してください。効果量、計画、目標とする検出力または有意水準を指定します。"
   },
   "powerFree1wayTest#@throws": {
     "hash": "26e63518d07e",
@@ -5023,6 +5153,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "powerRocTest(0)#@param options": {
+    "hash": "39f588bfab0a",
+    "en": "Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.",
+    "ja": "求める計算に用いる検出力、標本サイズ、有意水準、目標とする AUC、分散と対立仮説の設定です。"
   },
   "powerRocTest(0)#summary": {
     "hash": "99bf5781f513",
@@ -5095,9 +5230,24 @@
     "ja": "比率の傾向についてのカイ二乗検定です。R の `prop.trend.test(x, n, score)` と同等です。\n得点は、第 3 引数か、オプション `score` で与えます (両方を与えると RangeError になります)。"
   },
   "propTrendTest(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "f9f0470955e8",
+    "en": "⟦code1⟧\n *",
+    "ja": "⟦code1⟧\n *"
+  },
+  "propTrendTest(1)#@param n": {
+    "hash": "c7a718591f6c",
+    "en": "Numbers of trials in the groups, corresponding to `x`.",
+    "ja": "`x` に対応する、各群の試行回数です。"
+  },
+  "propTrendTest(1)#@param options": {
+    "hash": "8de05b02a041",
+    "en": "See {@link PropTrendTestOptions}; `score` supplies the group scores.",
+    "ja": "{@link PropTrendTestOptions} を参照してください。`score` は群の得点を指定します。"
+  },
+  "propTrendTest(1)#@param x": {
+    "hash": "85b96382afcd",
+    "en": "Numbers of events in the groups.",
+    "ja": "各群の事象数。"
   },
   "propTrendTest(1)#summary": {
     "hash": "d11bc1807633",
@@ -5143,6 +5293,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "rfree1way#@param n": {
+    "hash": "b05797ad03ef",
+    "en": "Number of observations to generate.",
+    "ja": "生成する観測値の数。"
+  },
+  "rfree1way#@param options": {
+    "hash": "0c49326a879b",
+    "en": "See {@link Free1wayDesign}; specifies the group sizes and simulation design.",
+    "ja": "{@link Free1wayDesign} を参照。群のサイズとシミュレーションの設計を指定します。"
   },
   "rfree1way#@throws": {
     "hash": "2ad012cd75e9",
@@ -5309,6 +5469,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "sfTest#@param x": {
+    "hash": "31d712067e19",
+    "en": "Numeric sample; `NaN` values are omitted. Between 5 and 5000 observations are required.",
+    "ja": "数値の標本。`NaN` の値は除外されます。5 以上 5000 以下の観測値が必要です。"
+  },
   "sfTest#summary": {
     "hash": "9ff5e9e22c7a",
     "en": "Shapiro-Francia test for normality. Equivalent to `nortest::sf.test()` in R. `NaN` values are dropped; the sample\nsize must be between 5 and 5000.",
@@ -5318,6 +5483,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "shapiroTest#@param x": {
+    "hash": "7b907f2354f6",
+    "en": "Numeric sample to test for normality.",
+    "ja": "正規性を検定する数値の標本。"
   },
   "shapiroTest#summary": {
     "hash": "5ddf5d6366f6",
@@ -5554,6 +5724,21 @@
     "en": "⟦code1⟧\n\nThere is also a formula form, `varTest(\"y ~ g\", data, options)` (next overload).",
     "ja": "⟦code1⟧\n\n式を使う形式もあります: `varTest(\"y ~ g\", data, options)` (次のオーバーロード)。"
   },
+  "varTest(0)#@param options": {
+    "hash": "958deb56834b",
+    "en": "See {@link VarTestOptions}.",
+    "ja": "{@link VarTestOptions} を参照してください。"
+  },
+  "varTest(0)#@param x": {
+    "hash": "096bd98fa668",
+    "en": "First numeric sample; `NaN` values are omitted.",
+    "ja": "1 つ目の数値の標本。`NaN` の値は除外されます。"
+  },
+  "varTest(0)#@param y": {
+    "hash": "0adf5399cdf0",
+    "en": "Second numeric sample; `NaN` values are omitted.",
+    "ja": "2 つ目の数値の標本。`NaN` の値は除外されます。"
+  },
   "varTest(0)#summary": {
     "hash": "2283f0b4194f",
     "en": "F test that the variances of two normal samples have a given ratio. Equivalent to R's `var.test()`. `NaN` values\nare dropped.",
@@ -5568,6 +5753,11 @@
     "hash": "1c904a61d23c",
     "en": "`\"y ~ g\"`.",
     "ja": "`\"y ~ g\"`。"
+  },
+  "varTest(1)#@param options": {
+    "hash": "958deb56834b",
+    "en": "See {@link VarTestOptions}.",
+    "ja": "{@link VarTestOptions} を参照してください。"
   },
   "varTest(1)#summary": {
     "hash": "b2fd5b18ae71",
@@ -5663,6 +5853,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "zTest#@param options": {
+    "hash": "14348a41e75f",
+    "en": "See {@link ZTestOptions}; supplies the null mean, known standard deviation, and alternative.",
+    "ja": "{@link ZTestOptions} を参照。帰無仮説の平均、既知の標準偏差、対立仮説を指定します。"
+  },
+  "zTest#@param x": {
+    "hash": "ce136e7e0403",
+    "en": "First sample, or the response values for a one-sample / paired test.",
+    "ja": "1 つ目の標本。1 標本または対応のある検定の場合は応答値。"
+  },
+  "zTest#@param y": {
+    "hash": "fee1dfa64790",
+    "en": "Second sample for a two-sample test, or the options object for a one-sample test.",
+    "ja": "2 標本検定の 2 つ目の標本。1 標本検定の場合はオプションのオブジェクト。"
   },
   "zTest#summary": {
     "hash": "238025ce2c8b",

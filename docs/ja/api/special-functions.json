@@ -274,6 +274,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "erfcinv#@param z": {
+    "hash": "ca4c1c645604",
+    "en": "Value in [0, 2] whose complementary-error-function inverse is returned.",
+    "ja": "その相補誤差関数の逆関数が返される、[0, 2] の範囲の値です。"
+  },
   "erfcinv#summary": {
     "hash": "7531ef999022",
     "en": "Inverse of the complementary error function: the x with erfc(x) = z, for 0 <= z <= 2 (NaN outside).\nEquivalent to `pracma::erfcinv()` in R.",
@@ -283,6 +288,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "erfinv#@param y": {
+    "hash": "1e5ac76aab2d",
+    "en": "Value in [-1, 1] whose error-function inverse is returned.",
+    "ja": "その誤差関数の逆関数が返される、[-1, 1] の範囲の値です。"
   },
   "erfinv#summary": {
     "hash": "bb5da6436929",
@@ -333,6 +343,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "gammainc#@param a": {
+    "hash": "5acf2175fde5",
+    "en": "Positive shape parameter of the gamma function.",
+    "ja": "ガンマ関数の正の形状パラメータです。"
+  },
+  "gammainc#@param x": {
+    "hash": "0569d4d6b7f3",
+    "en": "Nonnegative argument at which to evaluate the incomplete gamma function.",
+    "ja": "不完全ガンマ関数を評価する、非負の引数です。"
   },
   "gammainc#summary": {
     "hash": "0d9cd327ed00",
@@ -518,6 +538,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "perm#@param k": {
+    "hash": "33c7f8f634d4",
+    "en": "Number of items selected in order.",
+    "ja": "順序付きで選ぶ項目の数です。"
+  },
+  "perm#@param n": {
+    "hash": "dd6de941f7f8",
+    "en": "Number of available items.",
+    "ja": "利用できる項目の数。"
   },
   "perm#summary": {
     "hash": "c00fbcb2621f",

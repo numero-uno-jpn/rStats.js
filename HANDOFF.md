@@ -5,16 +5,21 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-15、セッション 83: 1.44.7 を公開、1.45.0 = 共通仕様 (rStats-CS) を全関数に を作業中)
+## 今の状態 (2026-12-15、セッション 83: 1.45.0 = 共通仕様 (rStats-CS) を全関数に、公開の途中)
 
-**再開したら最初に: 1.45.0 の作業の続き。** 計画 ~/.claude/plans/expressive-splashing-quilt.md (ユーザーの承認 2026-12-15)、
-作業ブランチ dev/cs-1.45 (手元だけ、worktree `.claude/worktrees/cs145`)、記録 **experiments/cs145-log.md** (まずここの末尾)。
-- 元は外部のエージェントのブランチ docs/rstats-common-spec-plan (1543 コミット、UI の自動生成と共通仕様)。ユーザーの決定:
-  全関数の中身まで埋める・使い手は外部の開発者・共通仕様も全関数に・中身の作成は OpenRouter の安価なモデル (GLM に限らず、
-  20 関数の試走で 3 つを比べてユーザーが選ぶ)・**仕様と抽出は rStats.js、UI の実行部分は別の repo・別のパッケージ (rstats-ui、
-  名前と作成は作る前に確認)**。機能追加の段階 (1.44.0 で終了) をこの件に限って再開。
-- A1 (取り込み) は済み (e7a46aee)。次は A2 (骨組みを機械で) と A3 の試走。
-- 元のブランチを archive のタグにして消すかは未定 (ユーザーに聞く)。
+**再開したら最初に: 1.45.0 の公開の続き** (下の「公開の手順」の 3 の後半から: main の CI → タグ → npm の承認 → 確認)。
+計画 ~/.claude/plans/expressive-splashing-quilt.md、作業ブランチ dev/cs-1.45 (手元だけ、worktree `.claude/worktrees/cs145`)、
+記録 **experiments/cs145-log.md** (A1〜A4・候補の仕分け・独立レビュー・訳) と experiments/cs145-lib-log.md (R の実験)。
+- 元は外部のエージェントのブランチ docs/rstats-common-spec-plan (1543 コミット)。ユーザーの決定: 全関数の中身まで・使い手は
+  外部の開発者・共通仕様も全関数に・**仕様と抽出は rStats.js、UI の実行部分は別の repo・別のパッケージ (B: rstats-ui、名前と
+  作成は作る前に確認)**。機能追加の段階をこの件に限って再開。中身は claude-haiku-5.5 (試走で 3 つを比べてユーザーが選んだ)、
+  全件 $1.30、訳 $0.074。独立レビューは Sonnet のエージェント (ユーザーの決定)、確認 2 件を修正。
+- 1.45.0 の中身: spec/rstats-cs (923 関数、repo だけ)、修正 19 件 (SI1・LB1〜LB18)、差異 D1475〜D1480。試験: 全体 Node 24 通過、
+  Node 22 は既知の precleanroomBits 4 件だけ、Linux (Node 24・22) は関係する 4 ファイル通過。
+- **次 (公開の後): B = UI のパッケージ。** repo の名前・場所・npm の名前をユーザーに確かめてから。UI のメタデータの残り
+  (入れ物の欄の表示名 約 700・overload の対応の取れない欄 約 500) は B で。用語集への新しい訳語 94 件 (experiments/
+  cs145-translate-ja-report.json) は未決。範囲外で残したもの: experiments/cs145-lib-log.md の末尾 (survivalROC の負の lambda など)。
+- 元のブランチ docs/rstats-common-spec-plan を archive のタグにして消すかは未定 (ユーザーに聞く)。
 
 **1.44.7 を 2026-12-15 に公開** (main 43f1e484、タグ v1.44.7、npm 承認済み (staged 0746d604)): Obuchowski の分散を式 4 に (R005)。
 タグの push はユーザーが `!` で。公開後の確認: npm の latest 1.44.7、jsDelivr の入口 18 (ESM) と browser の 19 + chunk 78 すべて 200、

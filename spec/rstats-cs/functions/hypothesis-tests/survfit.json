@@ -1,0 +1,1981 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.survfit",
+    "name": "survfit",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Follow-up times, or stop times when `options.start` is supplied.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "1 for an event, 0 for a censored time.",
+            "constraints": [
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "status must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "status must be one of 0, 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvfitOptions | undefined",
+            "description": "See {@link SurvfitOptions}.",
+            "options": [
+              {
+                "id": "group",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly GroupLabel[]",
+                "description": "Group labels, one per observation: one curve per group. Omitted: a single curve.",
+                "conditional": "formula == null and fit == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Start times for counting-process data; `time` contains the stop times.",
+                "conditional": "formula == null and fit == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "id",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[]",
+                "description": "Subject identifiers for counting-process data; requires `start`; adjacent split rows are not censorings.",
+                "conditional": "fit == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Case weights, non-negative (inverse probability weights need not be integers; not with `stype: 2` and the robust\nvariance).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ctype",
+                "type": "number",
+                "required": false,
+                "tsType": "1 | 2",
+                "default": 1,
+                "description": "Cumulative hazard estimator: 1 Nelson-Aalen, 2 Fleming-Harrington. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ctype must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.ctype must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stype",
+                "type": "number",
+                "required": false,
+                "tsType": "1 | 2",
+                "default": 1,
+                "description": "Survival estimator: 1 Kaplan-Meier, 2 exponential of cumulative hazard. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.stype must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.stype must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "robust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rmean",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"common\" | \"individual\" | \"none\" | number",
+                "defaultExpression": "common",
+                "description": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confType",
+                "type": "string",
+                "required": false,
+                "tsType": "SurvfitConfType",
+                "default": "log",
+                "description": "Transformation of the pointwise confidence intervals. Default \"log\".",
+                "acceptedValues": [
+                  "none",
+                  "log",
+                  "logit",
+                  "log-log",
+                  "plain",
+                  "p",
+                  "arcsin",
+                  "a",
+                  "n",
+                  "log-",
+                  "logi"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"none\" or value == \"log\" or value == \"logit\" or value == \"log-log\" or value == \"plain\" or value == \"arcsin\"",
+                    "message": "options.confType must be one of \"none\", \"log\", \"logit\", \"log-log\", \"plain\", \"arcsin\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confInt",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confInt must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly number[], options?: SurvfitOptions): SurvfitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "A formula such as `\"Surv(time, status) ~ sex\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvfitFormulaOptions | undefined",
+            "description": "The options of the matrix form other than `group` and `start`; weights as an array parallel to the\nrows of `data` or a column name.",
+            "options": [
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "description": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "id",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[] | string",
+                "description": "Subject identifiers (counting-process data): an array parallel to the rows of `data`, or the name of a column.",
+                "conditional": "fit == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confInt",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confInt must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "robust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ctype",
+                "type": "number",
+                "required": false,
+                "tsType": "1 | 2",
+                "default": 1,
+                "description": "Cumulative hazard estimator: 1 Nelson-Aalen, 2 Fleming-Harrington. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ctype must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.ctype must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stype",
+                "type": "number",
+                "required": false,
+                "tsType": "1 | 2",
+                "default": 1,
+                "description": "Survival estimator: 1 Kaplan-Meier, 2 exponential of cumulative hazard. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.stype must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.stype must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rmean",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"common\" | \"individual\" | \"none\" | number",
+                "defaultExpression": "common",
+                "description": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confType",
+                "type": "string",
+                "required": false,
+                "tsType": "SurvfitConfType",
+                "default": "log",
+                "description": "Transformation of the pointwise confidence intervals. Default \"log\".",
+                "acceptedValues": [
+                  "none",
+                  "log",
+                  "logit",
+                  "log-log",
+                  "plain",
+                  "p",
+                  "arcsin",
+                  "a",
+                  "n",
+                  "log-",
+                  "logi"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"none\" or value == \"log\" or value == \"logit\" or value == \"log-log\" or value == \"plain\" or value == \"arcsin\"",
+                    "message": "options.confType must be one of \"none\", \"log\", \"logit\", \"log-log\", \"plain\", \"arcsin\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "scale",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: SurvfitFormulaOptions): SurvfitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphFormulaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvfitCoxphFitOptions | undefined",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
+                "conditional": "fitClass == \"coxph\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confType",
+                "type": "string",
+                "required": false,
+                "tsType": "\"log\" | \"log-log\" | \"none\" | \"plain\"",
+                "default": "log",
+                "description": "Transformation of the pointwise confidence intervals: `\"log\"` (default), `\"log-log\"`, `\"plain\"` or `\"none\"`.",
+                "acceptedValues": [
+                  "none",
+                  "log",
+                  "log-log",
+                  "plain"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"none\" or value == \"log\" or value == \"logit\" or value == \"log-log\" or value == \"plain\" or value == \"arcsin\"",
+                    "message": "options.confType must be one of \"none\", \"log\", \"logit\", \"log-log\", \"plain\", \"arcsin\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confInt",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the curves. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confInt must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "times",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Times at which to read the curves.",
+                "conditional": "fitClass == \"coxph\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means.\nEquivalent to R's `survival::survfit()`. Supports right-censored and counting-process data, Nelson-Aalen and Fleming-Harrington cumulative hazards,\ninteger case weights, infinitesimal-jackknife standard errors and all six confidence transformations.\n\nRows with a missing time, status, group, id or weight are dropped. With `start`, the risk set at t is\n`start < t <= time`; without `id`, each split row ending without an event is a censoring. With `id`, a row\nfollowed by another row for the same subject at the same boundary is not a censoring.\nKaplan-Meier curves from a formula. The call followed is `survfit(Surv(time, status) ~ g, data)`: one curve per\ncombination of the right-hand side's variables present (columns or calls such as `factor(g)`, `strata(g)`), named\nas R (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`, `\"factor(sex)=1\"`, `\"strata(sex)=sex=1\"`), in the order of the first\nvariable, then the next; `~ 1` gives one curve. The response is `Surv(time, status)` or `Surv(start, stop, status)`.\nPredicted survival curves of a Cox model fitted from a formula: the same as {@link survfitCoxph} on the fit (R's\n`survfit(coxph(...), newdata)`).",
+    "details": [
+      "Rows with a missing time, status, group, id or weight are dropped. With start, the risk set at t is start < t <= time, and without id each split row ending without an event counts as a censoring; with id, a row followed by another row for the same subject at the same boundary is not a censoring.",
+      "ctype selects the Nelson-Aalen (1) or Fleming-Harrington (2) cumulative hazard, and stype selects Kaplan-Meier (1) or the exponential transform of the cumulative hazard (2). The confidence transformations are validated against the six full names in the constraint, and the abbreviations listed in the choices are not separately validated.",
+      "robust defaults to true when some weight is not an integer. scale divides time, rmean, seRmean, median and the table's rmean, median and limits, while a numeric rmean stays in the units of time. rmean must be finite and greater than the integration origin.",
+      "The formula overload names curves as R does, for example \"sex=1, ph.ecog=0\", in the order of the first variable. The fit overload returns predicted curves of a coxph fit, and it rejects strata, clusters, counting-process data and offset terms."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a status value is not 0 (censored) or 1 (event)",
+        "message": "'status' must be 0 (censored) or 1 (event)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'status' must be 0 (censored) or 1 (event)"
+      },
+      {
+        "when": "ctype is a number other than 1 or 2",
+        "message": "ctype must be 1 or 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            {
+              "ctype": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ctype must be 1 or 2"
+      },
+      {
+        "when": "time and status have different lengths",
+        "message": "'time' and 'status' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time' and 'status' must have the same length"
+      },
+      {
+        "when": "confInt is not strictly between 0 and 1",
+        "message": "confidence intervals must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            {
+              "confInt": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "confidence intervals must be between 0 and 1"
+      },
+      {
+        "when": "a case weight is negative",
+        "message": "weights must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            {
+              "weights": [
+                1,
+                -1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "weights must be non-negative"
+      },
+      {
+        "when": "id is given without start",
+        "message": "'id' requires 'start'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            {
+              "id": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'id' requires 'start'"
+      },
+      {
+        "when": "a non-integer weight is used with stype 2 and the robust variance",
+        "message": "non-integer weights with stype 2 and the robust variance are not supported",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            {
+              "stype": 2,
+              "robust": true,
+              "weights": [
+                1,
+                0.5,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "non-integer weights with stype 2 and the robust variance are not supported"
+      },
+      {
+        "when": "the formula's weights name a column absent from the data frame",
+        "message": "object 'w' not found",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time, status) ~ g",
+            {
+              "time": [
+                1,
+                2
+              ],
+              "status": [
+                1,
+                0
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "weights": "w"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "object 'w' not found"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up time",
+        "help": "Follow-up times, or stop times when `options.start` is supplied.",
+        "localized": {
+          "ja": {
+            "label": "追跡時間",
+            "help": "追跡時間です。`options.start` を指定した場合は終了時刻です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event status",
+        "help": "1 for an event, 0 for a censored time.",
+        "localized": {
+          "ja": {
+            "label": "イベント状態",
+            "help": "イベントなら 1、打ち切りなら 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.group",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group",
+        "help": "Group labels, one per observation: one curve per group. Omitted: a single curve.",
+        "localized": {
+          "ja": {
+            "label": "群",
+            "help": "観測値ごとの群ラベル。群ごとに 1 本の曲線を求めます。省略時は曲線が 1 本だけになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Start time",
+        "help": "Start times for counting-process data; `time` contains the stop times.",
+        "localized": {
+          "ja": {
+            "label": "開始時刻",
+            "help": "計数過程データの開始時刻です。`time` には終了時刻を指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.id",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Subject ID",
+        "help": "Subject identifiers for counting-process data; requires `start`; adjacent split rows are not censorings.",
+        "localized": {
+          "ja": {
+            "label": "被験者 ID",
+            "help": "計数過程データの被験者識別子です。`start` が必要です。同じ被験者の隣接する分割行は打ち切りとして扱いません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Case weights",
+        "help": "Case weights, non-negative (inverse probability weights need not be integers; not with `stype: 2` and the robust\nvariance).",
+        "localized": {
+          "ja": {
+            "label": "ケース重み",
+            "help": "ケース重みです。0 以上の値です (逆確率重みは整数でなくてかまいません。ただし `stype: 2` と頑健な分散の組み合わせでは使えません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ctype",
+        "widget": "select",
+        "order": 7,
+        "label": "Cumulative hazard method",
+        "help": "Cumulative hazard estimator: 1 Nelson-Aalen, 2 Fleming-Harrington. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "累積ハザードの方法",
+            "help": "累積ハザードの推定方法です。1 は Nelson-Aalen、2 は Fleming-Harrington です。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stype",
+        "widget": "select",
+        "order": 8,
+        "label": "Survival estimator",
+        "help": "Survival estimator: 1 Kaplan-Meier, 2 exponential of cumulative hazard. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "生存率の推定方法",
+            "help": "生存率の推定方法です。1 は Kaplan-Meier、2 は累積ハザードの指数変換です。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robust",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Robust variance",
+        "help": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+        "localized": {
+          "ja": {
+            "label": "頑健な分散",
+            "help": "無限小ジャックナイフによる分散を使うかどうかです。既定は R と同じく、整数でない重みがあるとき true、それ以外は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rmean",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Restricted-mean limit",
+        "help": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
+        "localized": {
+          "ja": {
+            "label": "制限平均の上限",
+            "help": "制限平均の上限です。\"common\" (既定)、\"individual\"、\"none\"、または有限の数値を指定できます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confType",
+        "widget": "select",
+        "order": 11,
+        "label": "Interval transformation",
+        "help": "Transformation of the pointwise confidence intervals. Default \"log\".",
+        "localized": {
+          "ja": {
+            "label": "信頼区間の変換",
+            "help": "各時点の信頼区間の変換です。既定は \"log\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "No intervals; limits are not computed",
+            "localized": {
+              "ja": {
+                "help": "信頼区間を計算しません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log",
+            "help": "Log-transformed intervals (default)",
+            "localized": {
+              "ja": {
+                "help": "対数変換した区間 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logit",
+            "help": "Logit-transformed intervals",
+            "localized": {
+              "ja": {
+                "help": "ロジット変換した区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log-log",
+            "help": "Log-log transformed intervals",
+            "localized": {
+              "ja": {
+                "help": "対数の対数変換した区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "plain",
+            "help": "Untransformed linear intervals",
+            "localized": {
+              "ja": {
+                "help": "変換なしの線形区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "p",
+            "help": "Abbreviation of plain",
+            "localized": {
+              "ja": {
+                "help": "plain の略記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "arcsin",
+            "help": "Arcsine square-root transformed intervals",
+            "localized": {
+              "ja": {
+                "help": "アークサイン平方根変換した区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "a",
+            "help": "Abbreviation of arcsin",
+            "localized": {
+              "ja": {
+                "help": "arcsin の略記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "n",
+            "help": "Abbreviation of none",
+            "localized": {
+              "ja": {
+                "help": "none の略記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log-",
+            "help": "Abbreviation of log-log",
+            "localized": {
+              "ja": {
+                "help": "log-log の略記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logi",
+            "help": "Abbreviation of logit",
+            "localized": {
+              "ja": {
+                "help": "logit の略記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confInt",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Confidence level",
+        "help": "Confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Time scale divisor",
+        "help": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "時間の単位換算",
+            "help": "結果の時間をこの正の数で割ります (`summary.survfit` と `print.survfit` の R の `scale`。たとえば日を年にするには\n365.25)。対象は `time`、`rmean`、`seRmean`、`median` と、表の rmean、se(rmean)、median と\n信頼限界です。数値の `rmean` は `time` の単位のままです。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 14,
+        "label": "Model formula",
+        "help": "A formula such as `\"Surv(time, status) ~ sex\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "式です。例: `\"Surv(time, status) ~ sex\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 15,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 16,
+        "label": "Missing-value action",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除く"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows and pad per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 17,
+        "label": "Cox model fit",
+        "localized": {
+          "ja": {
+            "label": "Cox モデルの当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 18,
+        "label": "Covariate profiles",
+        "help": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
+        "localized": {
+          "ja": {
+            "label": "共変量のプロファイル",
+            "help": "共変量のプロファイルです: 式の変数を持つデータフレームで、行ごとに 1 本の曲線。既定: 平均での 1 本の曲線。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.times",
+        "widget": "array-input",
+        "order": 19,
+        "label": "Reading times",
+        "help": "Times at which to read the curves.",
+        "localized": {
+          "ja": {
+            "label": "読み取る時点",
+            "help": "曲線を読む時点です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survfit",
+      "source": "src/models/survival.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nsurvfit([1, 2, 2, 3, 4], [1, 1, 0, 1, 0]).surv; // [0.8, 0.6, 0.3, 0.3]\n```",
+        "```ts\nconst d = { time: [1, 2, 2, 3, 4, 5], status: [1, 1, 0, 1, 0, 1], g: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] };\nsurvfit(\"Surv(time, status) ~ g\", d).table.rowNames; // [\"g=a\", \"g=b\"]\n```"
+      ],
+      "returns": [
+        "Time-row estimates, pointwise limits, per-stratum medians and restricted-mean summaries."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-survival.test.ts",
+      "test/degenerate134-survival.test.ts",
+      "test/diag135SurvivalEdge.test.ts",
+      "test/format.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/formulasDoc.test.ts",
+      "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-tests-surv.test.ts",
+      "test/guide04.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/issue253.test.ts",
+      "test/issue254.test.ts",
+      "test/numberLevels.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotting.test.ts",
+      "test/resultAliases.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/review48.test.ts",
+      "test/survfitCounting.test.ts",
+      "test/survival-numerical-audit.test.ts",
+      "test/survival.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts",
+      "test/survival2.fixture.test.ts",
+      "test/survival2.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/survfitCounting.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survfitCounting.test.ts",
+        "fixture": "test/fixtures/survfitCounting.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "survfit",
+        "cases": 24
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "survfit",
+        "cases": 234
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.get-random-seed",
+    "name": "getRandomSeed",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [],
+        "tsSignature": "(): Int32Array",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns a copy of the current generator state, as reading R's `.Random.seed` does.\nEquivalent to R's `.Random.seed`.",
+    "details": [
+      "The function takes no arguments and returns a new Int32Array each time, so changing the returned array does not alter the generator state.",
+      "The call first runs ensureSeeded(), so the generator is initialised before its state is read.",
+      "The array length depends on the active generator: 626 for Mersenne-Twister (kind code plus 625 integers) and 7 for L'Ecuyer-CMRG (kind code plus 6 integers).",
+      "The first element is the kind code, which reflects the current sampleKind setting (10403 by default, 403 for Rounding).",
+      "Passing the returned array to setRandomSeed restores the same state, so the next random draws repeat."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "getRandomSeed",
+      "source": "src/random/rng.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nconst s = getRandomSeed();\ns.length; // 626\ns[0]; // 10403\n```"
+      ],
+      "returns": [
+        "The same integers as R's `.Random.seed`: the kind code (`10403` for R's default,\n`403` with `sampleKind: \"Rounding\"`, `10407` for L'Ecuyer-CMRG), followed by 625 integers\nfor Mersenne-Twister or 6 for L'Ecuyer-CMRG (unsigned seeds of 2^31 or more appear as\nnegative numbers, as in R). Pass it to {@link setRandomSeed} to restore the state."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/issue90.test.ts",
+      "test/mixedInvGauss.test.ts",
+      "test/mixedSimulate.test.ts",
+      "test/mixedSimulateNew.test.ts",
+      "test/random-kinds.test.ts",
+      "test/random.test.ts",
+      "test/review19.test.ts",
+      "test/review20.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/rngRounding.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random-kinds.test.ts",
+        "fixture": "test/fixtures/rngRounding.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

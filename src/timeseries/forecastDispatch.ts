@@ -80,15 +80,38 @@ export interface ForecastOutput {
 }
 
 /**
+ * Options for an STL decomposition with a fitted model for the seasonally adjusted series.
+ * @category Time series
+ */
+interface StlmOptions {
+  /** Seasonal period of the input series; must exceed 1. */
+  frequency: number;
+  /** Model used for the seasonally adjusted series. */
+  method?: "ets" | "arima";
+  /** ETS model specification when `method` is `ets`. */
+  etsModel?: string;
+  /** Seasonal smoothing window, or `"periodic"` for a fixed seasonal pattern. */
+  sWindow?: number | "periodic";
+  /** Whether robust STL decomposition is used. */
+  robust?: boolean;
+  /** Box-Cox transformation parameter; omitted means no transformation. */
+  lambda?: number;
+  /** Whether to apply bias adjustment when back-transforming fitted values. */
+  biasadj?: boolean;
+}
+
+/**
  * STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox
  * transformed with `lambda`), then `ets(adjusted, etsModel)` (default "ZZN") or, with `method: "arima"`,
  * `auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a
  * series of two periods or less, is an error (as R's).
  * Equivalent to `forecast::stlm()` in R.
  *
+ * @param y Seasonal time-series observations to decompose and model.
+ * @param options Seasonal period and STL, ETS/ARIMA, and Box-Cox settings.
  * @category Time series
  */
-export function stlm(y: readonly number[], options: { frequency: number; method?: "ets" | "arima"; etsModel?: string; sWindow?: number | "periodic"; robust?: boolean; lambda?: number; biasadj?: boolean }): StlmResult {
+export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   checkOptions(options, STLM_KEYS, "stlm"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
@@ -117,14 +140,25 @@ export function stlm(y: readonly number[], options: { frequency: number; method?
     warnings: [...new Set([...dec.warnings, ...model.warnings])] });
 }
 
+
+/** Options of {@link forecastStlm}. */
+interface ForecastStlmOptions {
+  /** Number of future observations to forecast. Default twice the fitted seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
 /**
  * Forecasts from an {@link stlm} fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted
  * series plus the last cycle of the seasonal component, back-transformed with the fit's lambda.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param fit An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}.
+ * @param options See {@link ForecastStlmOptions}.
  * @category Time series
  */
-export function forecastStlm(fit: StlmResult, options: { h?: number; level?: readonly number[] } = {}): ForecastOutput {
+export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {}): ForecastOutput {
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = fit.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
@@ -148,6 +182,18 @@ const isHoltWinters = (o: object): o is HoltWintersResult => "SSE" in o && "coef
 const isAr = (o: object): o is ArResult => "varPred" in o && "order" in o;
 const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind === "stlm";
 
+
+/** Options of {@link forecast}. */
+interface ForecastOptions {
+  /** Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Seasonal period when the input is a raw series. Default 1.
+ */
+  frequency?: number;
+}
+
 /**
  * Forecasts from a series or a fitted model (forecast's `forecast()`):
  * - a series (`frequency` in the options): ets, or stlf when the period is 13 or more and the series is longer than
@@ -158,11 +204,13 @@ const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind ===
  * `h` defaults to twice the period for seasonal data, else 10.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param object Numeric time series or a supported fitted time-series model.
+ * @param options See {@link ForecastOptions}.
  * @category Time series
  */
 export function forecast(
   object: readonly number[] | EtsResult | ForecastArimaResult | ArimaResult | StlmResult | HoltWintersResult | ArResult,
-  options: { h?: number; level?: readonly number[]; frequency?: number } = {},
+  options: ForecastOptions = {},
 ): ForecastOutput {
   checkOptions(options, FORECAST_KEYS, "forecast"); // generated: option-keys.mjs
   object = naNumbers(object); // generated: na-normalize.mjs

@@ -1,0 +1,328 @@
+{
+ "name": "lmer",
+ "spec": "functions/mixed/lmer.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 8305,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 5551,
+  "completion_tokens": 4687,
+  "total_tokens": 10238,
+  "cost": 0.00277323,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00277323,
+   "upstream_inference_prompt_cost": 0.00042973,
+   "upstream_inference_completions_cost": 0.0023435
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2963,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00277323,
+ "ms": 18880,
+ "written": {
+  "labels": 6,
+  "applies": 4,
+  "constraints": 1,
+  "choices": 3,
+  "details": 4,
+  "errors": 4
+ },
+ "rejected": [],
+ "testValues": {
+  "options.REML": false,
+  "options.contrasts": {
+   "A": "contr.sum"
+  },
+  "options.levels": {
+   "A": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data",
+     "ja": "データ"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.REML",
+    "label": {
+     "en": "Use REML",
+     "ja": "REML で推定"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": false
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Factor contrasts",
+     "ja": "因子の対比"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "contr.treatment",
+      "contr.sum",
+      "contr.helmert",
+      "contr.poly"
+     ]
+    },
+    "testValue": {
+     "A": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor level order",
+     "ja": "因子の水準の順序"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": {
+     "A": [
+      "c",
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing values",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values; outputs cover used rows only.",
+      "ja": "欠測値のある行を除きます"
+     },
+     {
+      "value": "fail",
+      "en": "Throw an error when any model variable is missing.",
+      "ja": "欠測値があるとエラーにします"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop such rows but pad per-row outputs with NaN.",
+      "ja": "行を除き、行ごとの出力に NaN を詰めます"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "REML is the default criterion; with REML set to false the fit minimises the ML deviance and the result's REML field is false.",
+   "Fixed-effects columns are coded as in lm; contrasts apply only to fixed-effects factors, while random-effects terms always use treatment contrasts.",
+   "The rows field lists the rows used in the fit; with naAction exclude, per-row extractor outputs are padded with NaN at excluded rows.",
+   "Copies of the result (structuredClone, spread, JSON, postMessage) lack internal values and cause a TypeError in lmerSummary, lmerAnova, lmerContest and similar functions; pass the original object."
+  ],
+  "errors": [
+   {
+    "when": "options is not a plain object (it is a non-object, null or an array)",
+    "message": "options must be an object",
+    "kind": "TypeError",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     "x"
+    ]
+   },
+   {
+    "when": "the formula contains an offset() term",
+    "message": "offset() terms are not supported by lmer",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + offset(z) + (1 | g)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "z": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the response contains an infinite value after missing rows are handled",
+    "message": "NA/NaN/Inf in 'y'",
+    "kind": "RangeError",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       {
+        "$num": "Infinity"
+       },
+       3,
+       4,
+       5,
+       6
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is \"fail\" and a model variable has a missing value",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ 1 + (1 | g)",
+     {
+      "y": [
+       1,
+       null,
+       3,
+       4,
+       5,
+       6
+      ],
+      "g": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

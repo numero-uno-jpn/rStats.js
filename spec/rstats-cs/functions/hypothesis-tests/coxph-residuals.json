@@ -1,0 +1,710 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.coxph-residuals",
+    "name": "coxphResiduals",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphResult",
+            "description": "A fit of {@link coxph } (matrix or formula form; not one with a frailty or tt() term).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphResidualsOptions",
+            "description": "See {@link CoxphResidualsOptions}.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": true,
+                "tsType": "CoxphResidualType",
+                "description": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
+                "acceptedValues": [
+                  "score",
+                  "dfbeta",
+                  "dfbetas"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weighted",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "collapse",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | readonly GroupLabel[]",
+                "description": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows used). The rows of\nthe result are then the groups, in sorted order of their labels (as R's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: CoxphResult, options: CoxphResidualsOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).",
+    "details": [
+      "The default for 'weighted' is false for \"score\" and true for \"dfbeta\" and \"dfbetas\", so the case weights are applied to dfbeta and dfbetas residuals unless set otherwise.",
+      "Rows correspond to the observations used in the fit (in data order), or to the 'rows' of a formula fit; an aliased (NaN) coefficient gives a dfbeta of 0 and a dfbetas of NaN.",
+      "With 'collapse: true' the fit's cluster (or the id of a counting-process fit) defines the groups; the summed dfbeta residuals give the robust variance as their cross-product.",
+      "Collapsing by labels returns one row per group, ordered by sorted label value.",
+      "The length check rejects a collapsing vector whose length equals the number of data rows, as the validation line is written."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is not \"score\", \"dfbeta\" or \"dfbetas\"",
+        "message": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\""
+      },
+      {
+        "when": "weighted is not true or false",
+        "message": "'weighted' must be true or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "dfbeta",
+              "weighted": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'weighted' must be true or false"
+      },
+      {
+        "when": "fit is null or not an object returned by coxph",
+        "message": "'fit' must be a fit returned by coxph",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "type": "score"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'fit' must be a fit returned by coxph"
+      },
+      {
+        "when": "collapse is true but the fit has no cluster or id",
+        "message": "'collapse' is true but the fit has no cluster or id",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "score",
+              "collapse": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'collapse' is true but the fit has no cluster or id"
+      },
+      {
+        "when": "collapse is a string, which is neither true, false nor an array",
+        "message": "'collapse' must be true, false or an array of labels",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "score",
+              "collapse": "a"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'collapse' must be true, false or an array of labels"
+      },
+      {
+        "when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
+        "message": "'collapse' contains missing labels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "score",
+              "collapse": [
+                1,
+                null,
+                2,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Cox fit",
+        "help": "A fit of {@link coxph } (matrix or formula form; not one with a frailty or tt() term).",
+        "localized": {
+          "ja": {
+            "label": "Cox 当てはめ",
+            "help": "{@link coxph} の当てはめです (行列の形または式の形。frailty 項や tt() 項を持つものは不可)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Residual type",
+        "help": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
+        "localized": {
+          "ja": {
+            "label": "残差の種類",
+            "help": "残差の種類です (R の `type`)。`\"score\"`、`\"dfbeta\"`、`\"dfbetas\"` のいずれかです。必須です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "score",
+            "help": "Each observation's contribution to the score vector",
+            "localized": {
+              "ja": {
+                "help": "推定値でのスコアベクトルへの各観測値の寄与"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "dfbeta",
+            "help": "Approximate change in coefficients when observation is removed",
+            "localized": {
+              "ja": {
+                "help": "観測値を除いたときの係数の近似的な変化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "dfbetas",
+            "help": "dfbeta residuals divided by model-based standard errors",
+            "localized": {
+              "ja": {
+                "help": "dfbeta 残差をモデルに基づく標準誤差で割ったもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weighted",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Weight residuals",
+        "help": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
+        "localized": {
+          "ja": {
+            "label": "重みを掛ける",
+            "help": "観測値の重みを掛けます (R の `weighted`)。既定は `\"score\"` では `false`、`\"dfbeta\"` と\n`\"dfbetas\"` では `true` です (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.collapse",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Collapse by group",
+        "help": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows used). The rows of\nthe result are then the groups, in sorted order of their labels (as R's).",
+        "localized": {
+          "ja": {
+            "label": "グループごとに合計",
+            "help": "行をグループごとに合計します (R の `collapse`)。`true` は当てはめのクラスター (その `cluster`、または計数過程の当てはめの `id`)、\nあるいはデータの行ごとに 1 つのラベル (当てはめのデータの行、または使われた行だけ) です。結果の行は\nグループになり、ラベルを並べ替えた順です (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxphResiduals",
+      "source": "src/models/coxphResiduals.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = coxph([5, 3, 8, 1, 9, 4], [1, 1, 0, 1, 0, 1], [[1.2], [0.3], [-0.5], [2], [0.7], [0.1]]);\ncoxphResiduals(fit, { type: \"dfbeta\" })[0]; // [-0.18477]\n```"
+      ],
+      "returns": [
+        "The residuals, an array of rows."
+      ],
+      "throws": [
+        "RangeError for an unknown type, a fit not made by coxph or with a frailty or tt() term, `collapse: true`\nwithout clusters, and a collapsing vector of the wrong length."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/coxphResid.test.ts",
+      "test/diag135SurvivalEdge.test.ts",
+      "test/fitState.test.ts",
+      "test/fuzz1351-tests-surv.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/coxphResid.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/coxphResid.test.ts",
+        "fixture": "test/fixtures/coxphResid.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "residuals.coxph",
+        "cases": 63
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

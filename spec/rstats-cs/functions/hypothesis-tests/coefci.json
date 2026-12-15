@@ -1,0 +1,569 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.coefci",
+    "name": "coefci",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RobustFit",
+            "description": "The result of {@link lm } or {@link glm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CoefciOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "parm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly number[] | readonly string[] | string",
+                "description": "The coefficients: 0-based indices into the coefficients kept, in the order given, or names (the coefficients kept\nwhose names are among them, in their order; unknown names give no row). Default: all.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.parm must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.parm must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in [0, 1]. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.level must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "vcov",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "VcovArgument",
+                "description": "See {@link CoeftestOptions}.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "See {@link CoeftestOptions}.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: RobustFit, options?: CoefciOptions): CoefciResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Confidence intervals of the coefficients of an `lm` or `glm` fit with a given covariance matrix. Equivalent to R's\n`lmtest::coefci()`.\n\nThe limits estimate ± q se with the t quantile on `df` degrees of freedom, or the normal quantile (by default for a\nglm of every family, as lmtest). `parm` takes 0-based indices (R: 1-based) or names. The standard errors as in\n{@link coeftest}: from the covariance in units of powers of 2 for a result of {@link vcovHC } or {@link vcovCL } or\nits original matrix, not for a copy of the matrix (which gives intervals of width 0 where it holds 0).",
+    "details": [
+      "Limits are the estimate plus or minus q times the standard error, where q is the t quantile on df degrees of freedom or the normal quantile.",
+      "By default a glm of any family uses the normal quantile, as in lmtest.",
+      "Standard errors are obtained as in coeftest; a copy of a covariance matrix gives zero-width intervals where that matrix has zeros, while a vcovHC or vcovCL result, or its original matrix, is used in units of powers of 2.",
+      "Named parm values select only the kept coefficients whose names are listed, in their order of appearance in the fit; unknown names produce no row.",
+      "The result has colNames such as \"2.5 %\" and \"97.5 %\" for the default level of 0.95."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "level is not a number",
+        "message": "'level' must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1.1,
+                  2.3,
+                  2.8,
+                  4.5,
+                  4.9,
+                  6.4
+                ]
+              ]
+            },
+            {
+              "level": "0.9"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'level' must be a number"
+      },
+      {
+        "when": "level is outside [0, 1]",
+        "message": "'level' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1.1,
+                  2.3,
+                  2.8,
+                  4.5,
+                  4.9,
+                  6.4
+                ]
+              ]
+            },
+            {
+              "level": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'level' must be between 0 and 1"
+      },
+      {
+        "when": "a parm index is not an integer or is negative",
+        "message": "'parm' must hold 0-based indices or names",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1.1,
+                  2.3,
+                  2.8,
+                  4.5,
+                  4.9,
+                  6.4
+                ]
+              ]
+            },
+            {
+              "parm": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'parm' must hold 0-based indices or names"
+      },
+      {
+        "when": "a parm index is at or beyond the number of coefficients",
+        "message": "subscript out of bounds",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1.1,
+                  2.3,
+                  2.8,
+                  4.5,
+                  4.9,
+                  6.4
+                ]
+              ]
+            },
+            {
+              "parm": [
+                5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "subscript out of bounds"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The result of {@link lm } or {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link lm} または {@link glm} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parm",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Coefficients",
+        "help": "The coefficients: 0-based indices into the coefficients kept, in the order given, or names (the coefficients kept\nwhose names are among them, in their order; unknown names give no row). Default: all.",
+        "localized": {
+          "ja": {
+            "label": "係数",
+            "help": "係数です。残した係数に対する 0 始まりの添字 (指定した順に並びます)、または名前です (名前は、残した係数のうちそれに含まれるものを、\nその順で使います。未知の名前は行を作りません)。既定: すべて。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level, in [0, 1]. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.vcov",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Covariance estimator",
+        "help": "See {@link CoeftestOptions}.",
+        "localized": {
+          "ja": {
+            "label": "共分散推定量",
+            "help": "{@link CoeftestOptions} を参照してください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Degrees of freedom",
+        "help": "See {@link CoeftestOptions}.",
+        "localized": {
+          "ja": {
+            "label": "自由度",
+            "help": "{@link CoeftestOptions} を参照してください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coefci",
+      "source": "src/models/coeftest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst fit = lm([1, 2, 3, 4, 5, 6], [1.1, 2.3, 2.8, 4.5, 4.9, 6.4]);\nconst ci = coefci(fit, { vcov: (f) => vcovHC(f) });\nci.colNames; // [\"2.5 %\", \"97.5 %\"]\nci.lower; // [-0.51418, 0.84206]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-bsw.test.ts",
+      "test/coeftest.test.ts",
+      "test/fuzz1351-tests-Bsw.test.ts",
+      "test/sandwichScale.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/coefci.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/coeftest.test.ts",
+        "fixture": "test/fixtures/coefci.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bsw",
+        "rFunction": "coefci",
+        "cases": 129
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

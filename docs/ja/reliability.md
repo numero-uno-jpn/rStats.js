@@ -172,14 +172,14 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:differences -->
 | 分類 | 件数 |
 |---|---:|
-| 設計上の選択 | 629 |
-| R が失敗する入力 | 389 |
+| 設計上の選択 | 631 |
+| R が失敗する入力 | 391 |
 | R が不正確 | 223 |
-| R の誤り | 117 |
+| R の誤り | 119 |
 | R に合わせた | 49 |
 | 未対応 | 34 |
 | 注記 | 33 |
-| **全体** | 1474 |
+| **全体** | 1480 |
 <!-- /reliability:differences -->
 
 ## 公開した版で見つかった誤り
@@ -191,6 +191,25 @@ R の列は R 4.6.2 の **既定の設定** (`nls` の相対の収束判定 1e-5
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| LB18 | ppr が小数の optlevel を丸めた (0.5 を 1、2.5 を 3) が R は切り捨てる (0.5 は 0) ので、0.5 と 1.5 で R と違うバックフィットの段階になった。今は切り捨て | 低 | 1.33.0 | 1.45.0 | 機械の点検 |
+| LB17 | monthdays・bizdays・easter が小数の startYear・startPeriod・n を受けた: 2000.5 年の 2 月をうるう年とし、1.5 期を独自の月とした (黙って誤った日数)。今は整数でなければならない | 中 | 1.20.0 | 1.45.0 | 機械の点検 |
+| LB16 | ocsbTest が負の maxlag を受け (-1 で独自の統計量 -0.301、maxlag 0 は -2.099)、小数では "0 (non-NA) cases" で失敗した。今は forecast と同じくエラー "'maxlag' must be a non-negative integer" | 中 | 1.20.0 | 1.45.0 | 機械の点検 |
+| LB15 | powerRocTest が 1 曲線と binormal のパラメータでは未知の focus を黙って受けた (2 曲線では拒んだ)。今はどの形でもエラー (pROC はそこでは無視; D1477) | 低 | 1.28.0 | 1.45.0 | 機械の点検 |
+| LB14 | funnelPlotData が未知の reference を黙って受けた (共通効果、または rma の推定値)。今は選択肢を示すエラー | 低 | 1.21.0 | 1.45.0 | 機械の点検 |
+| LB13 | lmDiagnosticsData が負の idN や点の数を超える idN を受けた。今は plot.lm の id.n と同じく切り捨てて 0 から n まで ("'id.n' must be in {1,..,n}") | 低 | 1.21.0 | 1.45.0 | 機械の点検 |
+| LB12 | 式をとるモデル (lm・glm・multinom・polr など) がオブジェクトでない contrasts を受け、文字列の文字を変数名として読んだ。今は TypeError (R の lm と multinom は警告して無視、polr は失敗; D1477) | 低 | 0.12.0 | 1.45.0 | 機械の点検 |
+| LB11 | zmax なしで alpha が (1, 2) の mleProfile が推定値だけを返した。今は R の profile と同じくエラー ("missing value where TRUE/FALSE needed")。alpha 1 は R と同じく推定値だけ | 低 | 1.35.1 | 1.45.0 | 機械の点検 |
+| LB10 | loglin と loglm が負の start を受けて当てはめ、逸脱度が負になった (-12.07)。今はエラー "'start' must be non-negative" (R: "incorrect specification of 'table' or 'start'"。0 の start は R と同じく受ける) | 中 | 1.17.0 | 1.45.0 | 機械の点検 |
+| LB9 | R を与えない rmaMv が未知の Rscale を黙って受けた。今は metafor と同じく常に検査する ("'arg' should be one of ...") | 低 | 1.35.0 | 1.45.0 | 機械の点検 |
+| LB8 | confintRma・predictRma・regtest・predictRmaMv・confintRmaMv・rmaGlmm が 0 未満の level (両端が入れ替わった区間) や 100 超 (NaN) を受けた。今は metafor と同じくエラー "level must be between 0 and 100" | 中 | 1.35.1 | 1.45.0 | 機械の点検 |
+| LB7 | epiR の標本サイズ・検出力 (epiSsequb・epiSssupb など) が D1314 に反して alpha 0 や 1 を受けた (alpha 1 で epiSssupb の検出力が epiR と同じく 2)。今は alpha は 0 と 1 の間 (両端を除く) | 中 | 1.5.0 | 1.45.0 | 機械の点検 |
+| LB6 | epiSsninfb・epiSsninfc・epiSssupb・epiSssupc が未知の type を黙って受けた (epiR のこれらに type はない: "unused argument")。今は sidedTest と同じくどの設計でも type を検査する | 低 | 1.5.0 | 1.45.0 | 機械の点検 |
+| LB5 | method が trt.vs.ctrl・dunnett で ref が小数 (1.5) の contrast が、存在しない水準との対比 ("a - undefined"、誤った推定値) を返した。今は emmeans の "'ref' levels are out of range" と同じくエラー "invalid 'ref'" | 中 | 1.23.0 | 1.45.0 | 機械の点検 |
+| LB4 | 小数の lag や differences (1.5、2.5) の diffinv がエンジンの "Invalid array length" で失敗した。今は R と同じく切り捨て、R と同じ値 | 低 | 1.20.0 | 1.45.0 | 機械の点検 |
+| LB3 | 小数の nknots (4.5) の smoothSpline がエンジンの "Invalid array length" で失敗した。今は "'nknots' must be an integer" のエラー (R は "should never happen!" と警告して無意味な当てはめを返す; D1476) | 低 | 1.30.0 | 1.45.0 | 機械の点検 |
+| LB2 | nbins (または最大の bin) が 2^31 近くの tabulate がプロセスごと落ちた (heap out of memory)。2^27 を超える bin の表は確保の前に RangeError になった (R: "cannot allocate vector of size 8.0 Gb"; D1475) | 高 | 0.6.1 | 1.45.0 | 機械の点検 |
+| LB1 | n が 2^31 近く (文書の範囲内) の pretty がプロセスごと落ちた (V8 の "invalid table size")。2^27 個を超える結果は確保の前に RangeError になった (R はメモリで止まる: "cannot allocate vector of size 13.9 Gb"; D1475) | 高 | 0.6.1 | 1.45.0 | 機械の点検 |
+| SI1 | sampleInt の重みなし・非復元の経路が、n < 2^31 の検査より前に出力の配列を確保していて、抽出数 2^32 以上ではエンジンの "Invalid array length" が先に出て rStats.js のエラーの文にならなかった。今は文書どおりのエラー (乱数は引かず、ほかの変化はない) | 低 | 0.8.0 | 1.45.0 | 利用者 |
 | OB1 | varRoc の Obuchowski の分散と powerRocTest の Obuchowski の分散が、Obuchowski と McClish の式 4 が (保守的な標本サイズのため) 意図して外す A-B の共分散の項を入れていて、論文と pROC と違った (全体の AUC で検出力が高すぎ、標本サイズが小さすぎた)。今は式 4 で R と同じ | 中 | 1.28.0 | 1.44.7 | 利用者 |
 | PA3 | kmeans の centers が NaN (R の NA) のとき内部の関数の選択肢 (sampleInt の size) の文で止まった。今は centers を名指すエラー | 低 | ? | 1.44.6 | 機械の点検 |
 | PA2 | powerFree1wayTest の n が NaN (R の NA) か正の整数でないとき配列の長さの誤りで失敗した。今はエラー (R は NA で止まり、10.5 は受ける。D1474) | 低 | ? | 1.44.6 | 機械の点検 |

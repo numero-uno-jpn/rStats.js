@@ -1,0 +1,417 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.pp-test",
+    "name": "ppTest",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric observations of the time series.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PpTestOptions",
+            "default": {},
+            "description": "See {@link PpTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"explosive\" | \"stationary\"",
+                "description": "Alternative hypothesis: stationary (default) or explosive.",
+                "acceptedValues": [
+                  "stationary",
+                  "explosive"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Z(alpha)\" | \"Z(t_alpha)\"",
+                "default": "Z(alpha)",
+                "description": "Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha).",
+                "acceptedValues": [
+                  "Z(alpha)",
+                  "Z(t_alpha)"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lshort",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Use the short truncation-lag rule. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], options?: PpTestOptions): TseriesTest",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p.\nEquivalent to `tseries::pp.test()` in R.",
+    "details": [
+      "The regression is y_t on an intercept, a time trend and y_{t-1}; the Phillips-Perron correction uses the closed forms with det(X'X) and log 8.",
+      "The default truncation lag is trunc(4 (n/100)^0.25) when lshort is true, and trunc(12 (n/100)^0.25) when it is false.",
+      "The p-value is read from Fuller's tables for n(rho - 1) or tau_tau at n - 1; for alternative \"explosive\" the reported p-value is 1 - p.",
+      "The statistic is computed on the series after NA values are handled by naNumbers."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the computed statistic is not finite, because the series has too few values for the regression",
+        "message": "the series is too short",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ppTest: the series is too short (3 values)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric observations of the time series.",
+        "localized": {
+          "ja": {
+            "label": "時系列データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 2,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis: stationary (default) or explosive.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説"
+          }
+        },
+        "choices": [
+          {
+            "value": "stationary",
+            "help": "Tests for stationarity; the default",
+            "localized": {
+              "ja": {
+                "help": "定常性を検定する（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "explosive",
+            "help": "Tests for explosive root; p-value is 1 minus p",
+            "localized": {
+              "ja": {
+                "help": "爆発的な根を検定する。p値は 1 - p"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Test statistic",
+        "help": "Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha).",
+        "localized": {
+          "ja": {
+            "label": "検定統計量"
+          }
+        },
+        "choices": [
+          {
+            "value": "Z(alpha)",
+            "help": "Normalized-coefficient statistic; the default",
+            "localized": {
+              "ja": {
+                "help": "正規化係数に基づく統計量（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Z(t_alpha)",
+            "help": "t-type statistic",
+            "localized": {
+              "ja": {
+                "help": "t 型の統計量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lshort",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Short truncation lag",
+        "help": "Use the short truncation-lag rule. Default true.",
+        "localized": {
+          "ja": {
+            "label": "短い打ち切りラグ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ppTest",
+      "source": "src/timeseries/tseries.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-ts.test.ts",
+      "test/fuzz1351-timeseries-urtest.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/tsEdge120.test.ts",
+      "test/tseries.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/tseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tseries.test.ts",
+        "fixture": "test/fixtures/tseries.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "pp.test",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-urtest",
+        "rFunction": "pp.test",
+        "cases": 45
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

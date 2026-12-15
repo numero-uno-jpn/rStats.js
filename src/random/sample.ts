@@ -103,12 +103,15 @@ function sampleInt1(n: number, options: SampleOptions): number[] {
     }
     return out;
   }
-  const out = new Array<number>(k);
   if (replace || k < 2) {
+    const out = new Array<number>(k);
     for (let i = 0; i < k; i++) out[i] = unifIndex(n) + 1;
     return out;
   }
   if (n >= 2 ** 31) throw new RangeError("n must be less than 2^31 to sample without replacement with size above n / 2");
+  // 1.45.0 (SI1): the output is allocated after the check above; before, a size of 2^32 or more failed in new Array
+  // with the engine's "Invalid array length" instead of this message
+  const out = new Array<number>(k);
   const x = new Int32Array(n);
   for (let i = 0; i < n; i++) x[i] = i;
   let m = n;

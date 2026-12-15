@@ -79,6 +79,8 @@ export interface MedpolishResult {
  * ```
  *
  * @throws RangeError for a ragged table, a missing value with naRm false, or a negative maxiter.
+ * @param x Numeric two-way table to decompose into row effects, column effects, and residuals.
+ * @param options See {@link MedpolishOptions}; controls missing-value handling and the iteration limit.
  * @category Descriptive statistics
  */
 export function medpolish(x: readonly (readonly number[])[], options: MedpolishOptions = {}): MedpolishResult {
@@ -146,6 +148,9 @@ export interface LineResult {
  * ```
  *
  * @throws RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer.
+ * @param x Numeric predictor values.
+ * @param y Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line.
+ * @param options Controls the number of robust fitting iterations (`iter`).
  * @category Regression
  */
 export function line(x: readonly number[], y?: readonly number[], options: { /** The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer. */ iter?: number } = {}): LineResult {

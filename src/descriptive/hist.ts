@@ -61,6 +61,8 @@ export interface PrettyOptions {
  * pretty([0.3, 9.6]); // [0, 2, 4, 6, 8, 10]
  * ```
  *
+ * @param x Numeric values whose range determines the pretty break sequence.
+ * @param options See {@link PrettyOptions}; controls the target number of intervals and endpoint expansion.
  * @category Descriptive statistics
  */
 export function pretty(x: Sample, options: PrettyOptions = {}): number[]
@@ -158,6 +160,10 @@ export function pretty(x: Sample, options: PrettyOptions = {}): number[]
     }
     k = minN;
   }
+  // 1.45.0 (LB1): a result beyond 2^27 values is an error before it is allocated: an n near 2^31 asked for about 2.4e9
+  // values and killed the process (V8's "invalid table size"); R stops there too ("cannot allocate vector of size
+  // 13.9 Gb", experiments/cs145-lib/p1-crash-arraylen.txt), its bound being the memory (D1475)
+  if (k + 1 > 2 ** 27) throw new RangeError(`cannot allocate ${k + 1} values, more than 2^27 (134217728): use a smaller 'n'`);
   const from = Math.min(lo, ns * unit);
   const to = Math.max(up, nu * unit);
   const s = seqLength(from, to, k + 1);
@@ -266,6 +272,8 @@ function fuzz(br: readonly number[], lo: number, hi: number): number {
  * hist([1, 2, 2, 3, 3, 3, 4]).counts; // [3, 3, 1] (for breaks [1, 2, 3, 4])
  * ```
  *
+ * @param x Numeric sample to bin.
+ * @param options See {@link HistOptions}; controls breaks, inclusion rules, labels, and frequency / density output.
  * @category Descriptive statistics
  */
 export function hist(x: Sample, options: HistOptions = {}): HistResult
@@ -375,6 +383,7 @@ function cellOf(v: number, f: readonly number[], right: boolean, includeLowest: 
  * ecdf([3, 1, 2])(2); // 0.6666666666666666
  * ```
  *
+ * @param x Numeric sample defining the empirical distribution function.
  * @category Descriptive statistics
  */
 export function ecdf(x: Sample): (q: number) => number

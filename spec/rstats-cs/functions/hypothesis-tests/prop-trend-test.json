@@ -1,0 +1,658 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.prop-trend-test",
+    "name": "propTrendTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numbers of events.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numbers of trials.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "score",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "Sample | undefined",
+            "defaultExpression": "1, 2, ..., k",
+            "description": "Scores of the groups. Default `1, 2, ..., k`. A group with a NaN score is left out of the regression\n(as R's `lm` omits it), but its counts stay in the pooled proportion and the weights, as in R. Other scores must\nbe finite, with at least two distinct values. With no events or only events (all proportions 0, or all 1) the test is not defined (an error, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "defaultExpression": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, n: Sample, score?: Sample): PropTrendTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numbers of events in the groups.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numbers of trials in the groups, corresponding to `x`.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "PropTrendTestOptions",
+            "description": "See {@link PropTrendTestOptions}; `score` supplies the group scores.",
+            "options": [
+              {
+                "id": "score",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "defaultExpression": "1, 2, ..., k",
+                "description": "Scores of the groups (as the third argument `score`). Default `1, 2, ..., k`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, n: Sample, options: PropTrendTestOptions): PropTrendTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Chi-squared test for trend in proportions. Equivalent to R's `prop.trend.test(x, n, score)`. The scores are the\nthird argument or the option `score` (giving both is a RangeError).\nChi-squared test for trend in proportions, with the scores in the options:\n`propTrendTest(x, n, { score: [0, 1, 2, 4] })`.",
+    "details": [
+      "The scores are given either as the third argument or as options.score; giving both is a RangeError.",
+      "The default scores are 1, 2, ..., k for k groups.",
+      "A group whose score is NaN is left out of the regression, but its counts still enter the pooled proportion and the weights, as in R.",
+      "Every non-missing score must be finite, and at least two distinct non-missing scores are needed.",
+      "The test is not defined when there are no events or only events; this is reported as an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the score vector has a different length from x and n",
+        "message": "'x', 'n' and 'score' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              15,
+              10,
+              8,
+              4
+            ],
+            [
+              30,
+              30,
+              30,
+              30
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x', 'n' and 'score' must have the same length"
+      },
+      {
+        "when": "an element of n is zero",
+        "message": "elements of 'n' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "elements of 'n' must be positive and finite"
+      },
+      {
+        "when": "an element of x is larger than the matching element of n",
+        "message": "elements of 'x' must be between 0 and 'n'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              11,
+              2
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "elements of 'x' must be between 0 and 'n'"
+      },
+      {
+        "when": "all proportions are 0",
+        "message": "all proportions are 0 or all are 1: the test for trend is not defined",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
+      },
+      {
+        "when": "all proportions are 1",
+        "message": "all proportions are 0 or all are 1: the test for trend is not defined",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
+      },
+      {
+        "when": "a non-missing score is infinite",
+        "message": "non-missing scores must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "non-missing scores must be finite"
+      },
+      {
+        "when": "all non-missing scores are equal",
+        "message": "at least 2 distinct non-missing scores are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              10,
+              10,
+              10
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least 2 distinct non-missing scores are needed"
+      },
+      {
+        "when": "every score is NaN, so no group remains for the regression",
+        "message": "no non-missing scores",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no non-missing scores"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Events",
+        "help": "Numbers of events.",
+        "localized": {
+          "ja": {
+            "label": "事象数",
+            "help": "事象の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Trials",
+        "help": "Numbers of trials.",
+        "localized": {
+          "ja": {
+            "label": "試行回数",
+            "help": "試行回数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "score",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "Group scores",
+        "help": "Scores of the groups. Default `1, 2, ..., k`. A group with a NaN score is left out of the regression\n(as R's `lm` omits it), but its counts stay in the pooled proportion and the weights, as in R. Other scores must\nbe finite, with at least two distinct values. With no events or only events (all proportions 0, or all 1) the test is not defined (an error, as in R).",
+        "localized": {
+          "ja": {
+            "label": "群の得点",
+            "help": "群の得点です。既定は `1, 2, ..., k` です。NaN の得点をもつ群は回帰から除かれます (R の `lm` が除くのと同じです)。\nただし、R と同じく、その度数は併合した比率と重みに残ります。ほかの得点は有限でなければならず、相異なる値を少なくとも 2 つもつ必要があります。\n事象がない場合、または事象しかない場合 (すべての比率が 0、またはすべてが 1) は、検定は定義されず、R と同じくエラーになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.score",
+        "widget": "numeric-vector-input",
+        "order": 4,
+        "label": "Group scores",
+        "help": "Scores of the groups (as the third argument `score`). Default `1, 2, ..., k`.",
+        "localized": {
+          "ja": {
+            "label": "群の得点",
+            "help": "群の得点です (3 番目の引数 `score` として)。既定は `1, 2, ..., k`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "propTrendTest",
+      "source": "src/htest/trendTests.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\npropTrendTest([15, 10, 8, 4], [30, 30, 30, 30]).statistic; // 9.573428850537288\n```",
+        "```ts\npropTrendTest([15, 10, 8, 4], [30, 30, 30, 30], { score: [1, 2, 3, 4] }).statistic; // 9.573428850537288\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/issue271.test.ts",
+      "test/issue317.test.ts",
+      "test/issue318.test.ts",
+      "test/issue319.test.ts",
+      "test/issue389.test.ts",
+      "test/issue50.test.ts",
+      "test/moreTests.test.ts",
+      "test/positionalOrOptions.test.ts",
+      "test/tests1443b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/moreTests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/moreTests.test.ts",
+        "fixture": "test/fixtures/moreTests.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "prop.trend.test",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAprop",
+        "rFunction": "prop.trend.test",
+        "cases": 16
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

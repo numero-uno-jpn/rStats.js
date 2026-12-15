@@ -1,0 +1,847 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.multinom",
+    "name": "multinom",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Model formula with a categorical response and predictor terms.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame containing the response and predictor columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MultinomOptions",
+            "default": {},
+            "description": "See {@link MultinomOptions}; includes weights, level order, contrasts, decay, and iteration limit.",
+            "options": [
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "decay",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "Weight decay: `decay` times the sum of squares of all coefficients (intercepts included) is added to −log L, as\nnnet's `decay`. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.decay must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The order of the levels of factors (the response's first level is the reference category).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, \"contr.helmert\" | \"contr.sum\" | \"contr.treatment\">",
+                "default": "contr.treatment",
+                "description": "A contrast per factor predictor (default `\"contr.treatment\"`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 100,
+                "description": "Maximum number of Newton iterations. Default 100.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxit must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxit must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: MultinomOptions): MultinomResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level\nthe reference. Equivalent to `nnet::multinom()` in R. The call followed is\n`multinom(y ~ ..., data, weights, decay, Hess = TRUE)`.\n\nThe coefficients maximise the (weighted) log-likelihood less `decay` times the sum of squares of all coefficients,\nby Newton's method to machine precision; R's BFGS stops earlier (by default about 1e-5 from the maximum). The\nstandard errors come from the Hessian of −log L (without the decay term, as R). A numeric response is made a factor;\nan unused level is dropped with R's warning; rows with missing values are dropped.",
+    "details": [
+      "Each row of the coefficients matrix corresponds to one non-reference level, in level order, and holds the intercept followed by the predictor coefficients.",
+      "The first level of the response is the reference category, so its coefficients are not stored.",
+      "Factor predictors are coded with the chosen contrasts, and a numeric predictor enters as a single column."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "decay is negative",
+        "message": "'decay' must be a non-negative number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                1.5
+              ]
+            },
+            {
+              "decay": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'decay' must be a non-negative number"
+      },
+      {
+        "when": "maxit is not a positive integer",
+        "message": "'maxit' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                1.5
+              ]
+            },
+            {
+              "maxit": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'maxit' must be a positive integer"
+      },
+      {
+        "when": "the formula has no response",
+        "message": "the formula must have a response",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "~ x",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                1.5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the formula must have a response"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "weights must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                1.5
+              ]
+            },
+            {
+              "weights": [
+                1,
+                -1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "naAction is \"fail\" and a model variable has a missing value",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                {
+                  "$num": "NaN"
+                },
+                3,
+                1.5
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
+      },
+      {
+        "when": "the response has fewer than two classes",
+        "message": "need two or more classes to fit a multinom model",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                "a",
+                "a",
+                "a",
+                "a"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "need two or more classes to fit a multinom model"
+      },
+      {
+        "when": "the formula contains an offset() term",
+        "message": "offset() terms are not supported by multinom",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + offset(z)",
+            {
+              "y": [
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                1.5
+              ],
+              "z": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "offset() terms are not supported by multinom"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "Model formula with a categorical response and predictor terms.",
+        "localized": {
+          "ja": {
+            "label": "モデル式"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "Data frame containing the response and predictor columns.",
+        "localized": {
+          "ja": {
+            "label": "データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Case weights",
+        "help": "Case weights, one per row of `data` (non-negative; need not be integers), or the name of a column of `data`.",
+        "localized": {
+          "ja": {
+            "label": "ケース重み",
+            "help": "ケース重みです。`data` の行ごとに 1 つ (0 以上で、整数でなくてかまいません)、または `data` の列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.decay",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Weight decay",
+        "help": "Weight decay: `decay` times the sum of squares of all coefficients (intercepts included) is added to −log L, as\nnnet's `decay`. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "重みの減衰",
+            "help": "重みの減衰です: nnet の `decay` と同じく、全係数 (切片を含む) の 2 乗和の `decay` 倍を −log L に加えます。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Factor level order",
+        "help": "The order of the levels of factors (the response's first level is the reference category).",
+        "localized": {
+          "ja": {
+            "label": "因子の水準の順序",
+            "help": "因子の水準の順序です (応答の最初の水準が基準カテゴリです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Factor contrasts",
+        "help": "A contrast per factor predictor (default `\"contr.treatment\"`).",
+        "localized": {
+          "ja": {
+            "label": "因子の対比",
+            "help": "因子の説明変数ごとの対比です (既定は `\"contr.treatment\"`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum iterations",
+        "help": "Maximum number of Newton iterations. Default 100.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "Newton 法の反復の最大回数です。既定は 100 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 8,
+        "label": "Missing-value action",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values (default)",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除く (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows and pad per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力にNaNを詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "multinom",
+      "source": "src/models/multinom.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [\"a\", \"b\", \"c\", \"b\", \"a\", \"c\", \"c\", \"a\", \"b\", \"a\"], x: [1, 2, 3, 1.5, 2.2, 2.8, 1.9, 1.2, 3.1, 2.5] };\nconst fit = multinom(\"y ~ x\", data);\nfit.coefficients; // [[-2.503002448686904, 1.1313364602572131], [-4.9150873979421785, 2.1386561772142767]] (rows b, c)\nfit.deviance; // 18.97233634263671\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cs145Lib.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/degenerate134-models2.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/multinomEdge.test.ts",
+      "test/multinomreg.test.ts",
+      "test/regression1443.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/formula122edge2.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/formula122edge2.test.ts",
+        "fixture": "test/fixtures/formula122edge2.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "multinom",
+        "cases": 24
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-ordinal",
+        "rFunction": "multinom",
+        "cases": 384
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

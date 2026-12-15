@@ -1,0 +1,314 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.hermite-interp",
+    "name": "hermiteInterp",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "xi",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "yi",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "di",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "x",
+            "position": 4,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(xi: Sample, yi: Sample, di: Sample, x: Sample): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The polynomial of degree 2n - 1 through n points with given values and derivatives (global Hermite\ninterpolation, jStat's hermite), evaluated at `x`. Not an R function. Neither base R nor the recommended packages\nhave it (for piecewise cubic Hermite interpolation, see {@link splinefunH}). Computed by divided differences on\nthe doubled nodes.",
+    "details": [
+      "xi, yi and di must have the same length n, and each node carries one value and one derivative, which gives a polynomial of degree 2n - 1.",
+      "The result is an array with one interpolated value for each element of x, in the same order.",
+      "The polynomial is computed by divided differences on the doubled node sequence, not by a piecewise scheme; for piecewise cubic Hermite interpolation use splinefunH."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the lengths of xi, yi and di differ (yi or di does not have length n = length of xi)",
+        "message": "'xi', 'yi' and 'di' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              0.5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'xi', 'yi' and 'di' must have the same length"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "xi",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Nodes",
+        "localized": {
+          "ja": {
+            "label": "節点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "yi",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Values at nodes",
+        "localized": {
+          "ja": {
+            "label": "節点での値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "di",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "Derivatives at nodes",
+        "localized": {
+          "ja": {
+            "label": "節点での導関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 4,
+        "label": "Evaluation points",
+        "localized": {
+          "ja": {
+            "label": "評価点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "hermiteInterp",
+      "source": "src/numerics/interp.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\nhermiteInterp([0, 1], [0, 1], [0, 0], [0.25, 0.5]); // [0.15625, 0.5]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/issue216.test.ts",
+      "test/issue380.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/numerics.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/hermite.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/numerics.test.ts",
+        "fixture": "test/fixtures/hermite.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

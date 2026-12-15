@@ -1,0 +1,328 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "functions": 20,
+ "wallMs": 117732,
+ "cost": 0.024106913999999997,
+ "items": [
+  {
+   "name": "aov",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00278916,
+   "ms": 14967,
+   "written": {
+    "labels": 8,
+    "applies": 4,
+    "constraints": 0,
+    "choices": 3,
+    "details": 5,
+    "errors": 6
+   },
+   "rejected": 0
+  },
+  {
+   "name": "betaregConfint",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000224958,
+   "ms": 3753,
+   "written": {
+    "labels": 2,
+    "applies": 1,
+    "constraints": 1,
+    "choices": 0,
+    "details": 3,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "boxplotStats",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000612598,
+   "ms": 7685,
+   "written": {
+    "labels": 4,
+    "applies": 3,
+    "constraints": 1,
+    "choices": 0,
+    "details": 3,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "clmm",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00189354,
+   "ms": 29364,
+   "written": {
+    "labels": 10,
+    "applies": 8,
+    "constraints": 2,
+    "choices": 12,
+    "details": 5,
+    "errors": 8
+   },
+   "rejected": 0
+  },
+  {
+   "name": "clmVcov",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00020925,
+   "ms": 1959,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "coxph",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.007011225,
+   "ms": 69081,
+   "written": {
+    "labels": 24,
+    "applies": 19,
+    "constraints": 8,
+    "choices": 5,
+    "details": 4,
+    "errors": 8
+   },
+   "rejected": 0
+  },
+  {
+   "name": "cummax",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000077032,
+   "ms": 1826,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 3,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "discomb",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000448724,
+   "ms": 8467,
+   "written": {
+    "labels": 7,
+    "applies": 2,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "emmeans",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.001908732,
+   "ms": 48760,
+   "written": {
+    "labels": 23,
+    "applies": 21,
+    "constraints": 0,
+    "choices": 21,
+    "details": 5,
+    "errors": 4
+   },
+   "rejected": 0
+  },
+  {
+   "name": "getRandomSeed",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00017985,
+   "ms": 2370,
+   "written": {
+    "labels": 0,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 5,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "glmResiduals",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000410272,
+   "ms": 12667,
+   "written": {
+    "labels": 3,
+    "applies": 1,
+    "constraints": 0,
+    "choices": 8,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "kalmanLike",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.000516256,
+   "ms": 8941,
+   "written": {
+    "labels": 4,
+    "applies": 2,
+    "constraints": 1,
+    "choices": 0,
+    "details": 4,
+    "errors": 2
+   },
+   "rejected": 0
+  },
+  {
+   "name": "kernelCoefficients",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0002814,
+   "ms": 2918,
+   "written": {
+    "labels": 1,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 3,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "lmer",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00094306,
+   "ms": 22423,
+   "written": {
+    "labels": 6,
+    "applies": 4,
+    "constraints": 1,
+    "choices": 3,
+    "details": 3,
+    "errors": 7
+   },
+   "rejected": 0
+  },
+  {
+   "name": "mvrnorm",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00208899,
+   "ms": 8472,
+   "written": {
+    "labels": 4,
+    "applies": 1,
+    "constraints": 1,
+    "choices": 0,
+    "details": 5,
+    "errors": 7
+   },
+   "rejected": 0
+  },
+  {
+   "name": "netcomb",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00148702,
+   "ms": 8177,
+   "written": {
+    "labels": 3,
+    "applies": 2,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "pairs",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00071448,
+   "ms": 20794,
+   "written": {
+    "labels": 8,
+    "applies": 7,
+    "constraints": 6,
+    "choices": 0,
+    "details": 4,
+    "errors": 0
+   },
+   "rejected": 0
+  },
+  {
+   "name": "princomp",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.001392787,
+   "ms": 10801,
+   "written": {
+    "labels": 4,
+    "applies": 3,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 5
+   },
+   "rejected": 0
+  },
+  {
+   "name": "princompPredict",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.0005743,
+   "ms": 8146,
+   "written": {
+    "labels": 2,
+    "applies": 0,
+    "constraints": 0,
+    "choices": 0,
+    "details": 4,
+    "errors": 1
+   },
+   "rejected": 0
+  },
+  {
+   "name": "timeROCConfint",
+   "ok": true,
+   "finish": "stop",
+   "cost": 0.00034328,
+   "ms": 8324,
+   "written": {
+    "labels": 3,
+    "applies": 2,
+    "constraints": 3,
+    "choices": 0,
+    "details": 3,
+    "errors": 2
+   },
+   "rejected": 0
+  }
+ ]
+}

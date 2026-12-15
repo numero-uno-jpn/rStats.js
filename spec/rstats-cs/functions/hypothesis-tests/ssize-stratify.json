@@ -1,0 +1,496 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ssize-stratify",
+    "name": "ssizeStratify",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "power",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the power",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "power must be > 0 and < 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "timeUnit",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the total study length T",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "gVec",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the proportion of the sample size in each stratum",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "PVec",
+            "position": 4,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the proportion of each stratum in treatment group 1",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "HR",
+            "position": 5,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the hazard ratio of group 1 to group 0",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "lambda0Vec",
+            "position": 6,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "the hazard of group 0 in each stratum",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 7,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "StratifyOptions",
+            "default": {},
+            "description": "`alpha`",
+            "options": [
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(power: number, timeUnit: number, gVec: readonly number[], PVec: readonly number[], HR: number, lambda0Vec: readonly number[], options?: StratifyOptions): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Sample size of the stratified log-rank test with a binary predictor and exponential survival: ⌈(z_{1−α} + z_{power})²\n/ μ²⌉ (Palta and Amini 1985; see {@link powerStratify}).\n\nEquivalent to `powerSurvEpi::ssize.stratify()` in R.",
+    "details": [
+      "The result is the ceiling of (z_{1−α} + z_{power})² / μ², so it is returned as an integer sample size.",
+      "The type I error rate alpha is one-sided in Palta and Amini's formula, as in R; the default is 0.05.",
+      "The predictor is binary and survival is exponential; the test is the stratified log-rank test.",
+      "Example: ssizeStratify(0.9, 1.25, [0.5, 0.5], [0.5, 0.5], 1 / 1.91, [2.303, 1.139]) returns 146."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "power is not strictly between 0 and 1",
+        "message": "ssizeStratify: 'power' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            1.25,
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            0.5,
+            [
+              2.303,
+              1.139
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizeStratify: 'power' must be strictly between 0 and 1"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "power",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Power",
+        "help": "the power",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検出力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "timeUnit",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Study length",
+        "help": "the total study length T",
+        "localized": {
+          "ja": {
+            "label": "試験期間",
+            "help": "試験の全期間 T"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "gVec",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Stratum proportions",
+        "help": "the proportion of the sample size in each stratum",
+        "localized": {
+          "ja": {
+            "label": "層の割合",
+            "help": "各層の標本サイズの割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "PVec",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Group 1 proportion per stratum",
+        "help": "the proportion of each stratum in treatment group 1",
+        "localized": {
+          "ja": {
+            "label": "層ごとの群 1 の割合",
+            "help": "各層で処置群 1 に属する割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "HR",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Hazard ratio",
+        "help": "the hazard ratio of group 1 to group 0",
+        "localized": {
+          "ja": {
+            "label": "ハザード比",
+            "help": "群 1 の群 0 に対するハザード比"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lambda0Vec",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Group 0 hazard per stratum",
+        "help": "the hazard of group 0 in each stratum",
+        "localized": {
+          "ja": {
+            "label": "層ごとの群 0 のハザード",
+            "help": "各層の群 0 のハザード"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Type I error rate",
+        "help": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "第 1 種の過誤の確率",
+            "help": "第 1 種の過誤の確率です (Palta と Amini の式では R と同じく片側)。既定値は 0.05 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ssizeStratify",
+      "source": "src/htest/sampleSizeExtra.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nssizeStratify(0.9, 1.25, [0.5, 0.5], [0.5, 0.5], 1 / 1.91, [2.303, 1.139]); // 146\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/fuzz1351-tests-power.test.ts",
+      "test/power135Edge.test.ts",
+      "test/powerSurvEpi2.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/powerSurvEpi2.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/powerSurvEpi2.test.ts",
+        "fixture": "test/fixtures/powerSurvEpi2.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-power",
+        "rFunction": "power.stratify",
+        "cases": 45
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-power",
+        "rFunction": "ssize.stratify",
+        "cases": 45
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

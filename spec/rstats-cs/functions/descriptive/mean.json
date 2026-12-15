@@ -1,0 +1,189 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.mean",
+    "name": "mean",
+    "area": "descriptive-statistics",
+    "aliases": [
+      "arithmetic mean"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vector",
+        "description": "Compute mean for a numeric sample.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Ordered numeric observations. NaN is treated as the missing-value marker.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "mean-options",
+            "required": false,
+            "default": {},
+            "description": "Optional summary settings.",
+            "options": [
+              {
+                "id": "trim",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Fraction trimmed from each tail before computing the mean.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Remove NaN values before computation.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "MeanOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, options?: MeanOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Returns the arithmetic mean, optionally after trimming equal fractions from both tails.",
+    "details": [
+      "For n retained observations, the untrimmed mean is their arithmetic sum divided by n; an empty retained sample returns NaN.",
+      "The default trim is 0. For positive trim below 0.5, floor(n × trim) observations are removed from each tail after sorting, and the remaining observations are averaged.",
+      "A trim of at least 0.5 returns the median. A negative trim behaves like no trimming.",
+      "NaN in trim raises RangeError; if the retained sample is empty, NaN is returned before trim validation.",
+      "NaN observations propagate unless naRm is true, in which case they are removed."
+    ],
+    "statisticalNotes": []
+  },
+  "result": {
+    "type": "number",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "trim is NaN or is not a number",
+        "message": "A RangeError states that trim must be numeric of length one.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than trim or naRm",
+        "message": "An unknown-option TypeError is raised for mean.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Numeric observations",
+        "help": "Enter an ordered numeric sample.",
+        "order": 1
+      },
+      {
+        "argument": "options.trim",
+        "widget": "number-input",
+        "label": "Trim fraction",
+        "help": "Fraction trimmed from each tail before computing the mean.",
+        "group": "options",
+        "order": 2
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "label": "Remove missing values",
+        "help": "Remove NaN values before computation.",
+        "group": "options",
+        "order": 3
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mean",
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/descriptive.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/degenerate134-descriptive.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/mean.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "mean",
+        "cases": 56
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "mean",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nmean([1, 2, 3, 10]);                // 4\nmean([1, 2, 3, 10], { trim: 0.25 }); // 2.5\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

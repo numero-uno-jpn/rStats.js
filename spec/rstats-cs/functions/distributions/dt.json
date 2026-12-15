@@ -1,0 +1,208 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dt",
+    "name": "dt",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the Student t probability density for a scalar or vector input.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "df",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "Degrees of freedom; must be positive for a defined result.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "t-density-options",
+            "required": false,
+            "default": {},
+            "description": "Density scale and optional noncentrality parameter.",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return log density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Noncentrality parameter; omitted or zero selects the central distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "DensityOptions & NoncentralOption",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, df: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the probability density function of the central or noncentral Student t distribution.",
+    "details": [
+      "When ncp is omitted or zero, the central Student t density is used; a nonzero ncp selects the noncentral Student t density.",
+      "The default output is density; when log is true, the natural logarithm of the density is returned.",
+      "NaN in x, df, or ncp produces NaN. A non-positive df produces NaN.",
+      "For an infinite x, the density is zero (negative infinity on the log scale).",
+      "When df is infinite and ncp is omitted or zero, the density follows the standard normal density limit.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The noncentrality parameter changes the distribution shape; ncp = 0 is treated as the central distribution."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density or log density, with the same shape as x."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key other than log or ncp",
+        "message": "An unknown-option TypeError is raised for dt.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "order": 1
+      },
+      {
+        "argument": "df",
+        "widget": "number-input",
+        "label": "Degrees of freedom",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Noncentrality parameter",
+        "group": "distribution-parameters",
+        "order": 3,
+        "advanced": true
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log density",
+        "group": "output",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dt",
+      "source": "src/distributions/t.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/dt.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dt",
+        "cases": 160
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dt",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndt(0, 5);             // 0.37960668982249446\ndt(1, 5, { ncp: 1 }); // 0.36232483923371867\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

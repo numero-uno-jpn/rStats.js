@@ -1,0 +1,1026 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.rma-mh",
+    "name": "rmaMh",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaMhOptions",
+            "description": "The tables (or counts and person-times), the measure, the continuity corrections and the level.",
+            "options": [
+              {
+                "id": "measure",
+                "type": "string",
+                "required": false,
+                "tsType": "RmaMhMeasure",
+                "default": "OR",
+                "description": "The effect-size measure (default \"OR\").",
+                "acceptedValues": [
+                  "RR",
+                  "OR",
+                  "RD",
+                  "IRR",
+                  "IRD"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "x1i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The events of group 1 (IRR, IRD).",
+                "conditional": "measure == \"IRR\" or measure == \"IRD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "t1i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The person-times of group 1 (IRR, IRD).",
+                "conditional": "measure == \"IRR\" or measure == \"IRD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "x2i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The events of group 2 (IRR, IRD).",
+                "conditional": "measure == \"IRR\" or measure == \"IRD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "t2i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The person-times of group 2 (IRR, IRD).",
+                "conditional": "measure == \"IRR\" or measure == \"IRD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default true.",
+                "conditional": "measure == \"OR\" or measure == \"IRR\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ai",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bi",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Non-events of group 1 (or give n1i instead).",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ci",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Events of group 2.",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "di",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Non-events of group 2 (or give n2i instead).",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "n1i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The sizes of group 1 (an alternative to bi).",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "n2i",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The sizes of group 2 (an alternative to di).",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "add",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "to",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "RmaCorrectionTo | readonly RmaCorrectionTo[]",
+                "default": "only0",
+                "description": "When `add` is added, one value or two as `add`. Default \"only0\".",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "drop00",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | readonly boolean[]",
+                "default": true,
+                "description": "Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.",
+                "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true or value == false",
+                    "message": "options.drop00 must be one of true, false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 95,
+                "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 100",
+                    "message": "options.level must be > 0 and < 100",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "slab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Study labels.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options: RmaMhOptions): RmaMhResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Equal-effects meta-analysis by the Mantel-Haenszel method, for odds ratios, risk ratios and risk differences from\n2x2 tables, and for incidence rate ratios and differences from event counts and person-times. Equivalent to\n`metafor::rma.mh()` in R. The variances are those of Robins, Breslow and Greenland (OR), Greenland and Robins (RR,\nIRR, IRD) and Sato, Greenland and Robins (RD); with OR the Cochran-Mantel-Haenszel test and Tarone's test of\nheterogeneity, with IRR the Mantel-Haenszel test for person-time data.",
+    "details": [
+      "The default measure is \"OR\"; the pooled estimate is returned on the log scale for ratios, so Math.exp(beta) gives the pooled odds or risk ratio.",
+      "For measure \"OR\" the Cochran-Mantel-Haenszel test and Tarone's heterogeneity test are reported; for \"IRR\" the Mantel-Haenszel test for person-time data is used, and correct governs the continuity correction of that test.",
+      "The 2x2 tables may be given as bi, ci and di, or as ci, n1i and n2i, where n1i replaces bi and n2i replaces di.",
+      "The options x1i, t1i, x2i and t2i are used only for the rate measures IRR and IRD, and the 2x2 table options only for OR, RR and RD.",
+      "The level option follows the metafor convention: a value in (0.5, 1) is read as a proportion and a value in (0, 0.5] as an alpha, while a value such as 95 is read as a percentage."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "measure is not one of OR, RR, RD, IRR or IRD",
+        "message": "Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "measure": "AOR",
+              "ai": [
+                4,
+                6,
+                3
+              ],
+              "bi": [
+                119,
+                300,
+                228
+              ],
+              "ci": [
+                11,
+                29,
+                11
+              ],
+              "di": [
+                128,
+                274,
+                209
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD."
+      },
+      {
+        "when": "the number of studies k is zero, for example when all input arrays are empty",
+        "message": "Processing terminated since k = 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "measure": "OR",
+              "ai": [],
+              "bi": [],
+              "ci": [],
+              "di": []
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Processing terminated since k = 0."
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "options.measure",
+        "widget": "select",
+        "order": 1,
+        "label": "Effect measure",
+        "help": "The effect-size measure (default \"OR\").",
+        "localized": {
+          "ja": {
+            "label": "効果量の尺度",
+            "help": "効果量の尺度です (既定 \"OR\")。"
+          }
+        },
+        "choices": [
+          {
+            "value": "RR",
+            "help": "Risk ratio from 2x2 tables",
+            "localized": {
+              "ja": {
+                "help": "2x2 表からのリスク比"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "OR",
+            "help": "Odds ratio from 2x2 tables, with Cochran-Mantel-Haenszel test",
+            "localized": {
+              "ja": {
+                "help": "2x2 表からのオッズ比 (Cochran-Mantel-Haenszel 検定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "RD",
+            "help": "Risk difference from 2x2 tables",
+            "localized": {
+              "ja": {
+                "help": "2x2 表からのリスク差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "IRR",
+            "help": "Incidence rate ratio from events and person-times",
+            "localized": {
+              "ja": {
+                "help": "イベント数と人時からの率比"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "IRD",
+            "help": "Incidence rate difference from events and person-times",
+            "localized": {
+              "ja": {
+                "help": "イベント数と人時からの率差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.x1i",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group 1 events",
+        "help": "The events of group 1 (IRR, IRD).",
+        "localized": {
+          "ja": {
+            "label": "群 1 のイベント数",
+            "help": "群 1 のイベント数です (IRR、IRD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.t1i",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group 1 person-time",
+        "help": "The person-times of group 1 (IRR, IRD).",
+        "localized": {
+          "ja": {
+            "label": "群 1 の人時",
+            "help": "群 1 の人時です (IRR、IRD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.x2i",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Group 2 events",
+        "help": "The events of group 2 (IRR, IRD).",
+        "localized": {
+          "ja": {
+            "label": "群 2 のイベント数",
+            "help": "群 2 のイベント数です (IRR、IRD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.t2i",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Group 2 person-time",
+        "help": "The person-times of group 2 (IRR, IRD).",
+        "localized": {
+          "ja": {
+            "label": "群 2 の人時",
+            "help": "群 2 の人時です (IRR、IRD)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Continuity correction",
+        "help": "The continuity correction of the Cochran-Mantel-Haenszel test (OR) and of the Mantel-Haenszel test (IRR). Default true.",
+        "localized": {
+          "ja": {
+            "label": "連続性補正",
+            "help": "Cochran-Mantel-Haenszel 検定 (OR) と Mantel-Haenszel 検定 (IRR) の連続性補正です。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ai",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Group 1 events (tables)",
+        "help": "The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).",
+        "localized": {
+          "ja": {
+            "label": "群 1 のイベント数 (表)",
+            "help": "2x2 表: 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bi",
+        "widget": "array-input",
+        "order": 8,
+        "label": "Group 1 non-events",
+        "help": "Non-events of group 1 (or give n1i instead).",
+        "localized": {
+          "ja": {
+            "label": "群 1 の非イベント数",
+            "help": "群 1 の非イベント数です (代わりに n1i を与えることもできます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ci",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Group 2 events",
+        "help": "Events of group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 のイベント数",
+            "help": "群 2 のイベント数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.di",
+        "widget": "array-input",
+        "order": 10,
+        "label": "Group 2 non-events",
+        "help": "Non-events of group 2 (or give n2i instead).",
+        "localized": {
+          "ja": {
+            "label": "群 2 の非イベント数",
+            "help": "群 2 の非イベント数です (代わりに n2i を与えることもできます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n1i",
+        "widget": "array-input",
+        "order": 11,
+        "label": "Group 1 sizes",
+        "help": "The sizes of group 1 (an alternative to bi).",
+        "localized": {
+          "ja": {
+            "label": "群 1 の大きさ",
+            "help": "群 1 の大きさです (bi の代わり)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n2i",
+        "widget": "array-input",
+        "order": 12,
+        "label": "Group 2 sizes",
+        "help": "The sizes of group 2 (an alternative to di).",
+        "localized": {
+          "ja": {
+            "label": "群 2 の大きさ",
+            "help": "群 2 の大きさです (di の代わり)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.add",
+        "widget": "union-input",
+        "order": 13,
+        "label": "Amount added to cells",
+        "help": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
+        "localized": {
+          "ja": {
+            "label": "セルに加える量",
+            "help": "セルに加える量です: 1 つの値 (研究の推定値のみ)、または 2 つの値 (推定値、次に手法)。既定は 1/2 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.to",
+        "widget": "union-input",
+        "order": 14,
+        "label": "Cells receiving correction",
+        "help": "When `add` is added, one value or two as `add`. Default \"only0\".",
+        "localized": {
+          "ja": {
+            "label": "補正の対象セル",
+            "help": "`add` を加える対象です。1 つの値か 2 つ (`add` と同じ)。既定は \"only0\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.drop00",
+        "widget": "union-input",
+        "order": 15,
+        "label": "Drop empty tables",
+        "help": "Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.",
+        "localized": {
+          "ja": {
+            "label": "空の表を除く",
+            "help": "両群ともイベントがない (またはすべてイベントである) 表を除きます。値は 1 つか 2 つ (`add` と同じ)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 16,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.slab",
+        "widget": "array-input",
+        "order": 17,
+        "label": "Study labels",
+        "help": "Study labels.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル",
+            "help": "研究のラベルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rmaMh",
+      "source": "src/meta/rmaMh.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ],
+      "examples": [
+        "const f = rmaMh({ measure: \"OR\", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // the pooled odds ratio"
+      ],
+      "returns": [
+        "The pooled estimate (on the log scale for ratios), its test and interval, Q, I², H² and the tests."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fix135-meta.test.ts",
+      "test/fuzz135-meta.test.ts",
+      "test/guide05.test.ts",
+      "test/meta127.test.ts",
+      "test/meta127edge.test.ts",
+      "test/options134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide05.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide05.test.ts",
+        "fixture": "test/fixtures/guide05.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

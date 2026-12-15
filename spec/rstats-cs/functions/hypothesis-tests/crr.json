@@ -1,0 +1,1146 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.crr",
+    "name": "crr",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Follow-up times (finite; negative values are allowed).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Event codes.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "cov1",
+            "position": 3,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | undefined",
+            "description": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CrrOptions",
+            "default": {},
+            "description": "See {@link CrrOptions}.",
+            "options": [
+              {
+                "id": "cov2",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "Time-dependent covariate matrix, one row per observation.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "tf",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CrrTimeFunction",
+                "description": "Transform the unique failure times to a matrix with one row per time. Required with cov2.",
+                "conditional": "cov2 != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "failcode",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "GroupLabel",
+                "default": 1,
+                "description": "Cause whose subdistribution hazard is modelled. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cencode",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "GroupLabel",
+                "default": 0,
+                "description": "Censoring code. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "gtol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "Convergence tolerance. Default 1e-6.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.gtol must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "maxiter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "Maximum Newton iterations. Default 10.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.maxiter must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxiter must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "init",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Initial coefficient vector. Default all zero.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "variance",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Whether to compute the sandwich variance and residuals. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level for exponentiated coefficient intervals. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "names",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Coefficient names, in the order of cov1 then cov2 interactions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cengroup",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly GroupLabel[]",
+                "description": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after the group's last time).\nThe variance's censoring term is that of each group, with the failures of every group in its risk-set means\n(cmprsk counts only the group's own failures there, a difference from R). Default: one group.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly GroupLabel[], cov1: readonly (readonly number[])[] | undefined, options?: CrrOptions): CrrResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fine-Gray proportional subdistribution hazards regression. Equivalent to `cmprsk::crr()` in R.\nThe censoring distribution is estimated by the verified {@link survfit}; Newton-Raphson\nsolves the weighted estimating equations and the variance is the subject-level sandwich.",
+    "details": [
+      "Censoring weights come from survfit on the censoring indicator, with the observations coded cencode treated as censored; cengroup estimates a separate censoring curve per group.",
+      "A competing event's weight is 0 after its group's last censoring time, so such observations drop out of the risk sets after that point.",
+      "Newton-Raphson stops when the convergence criterion falls below gtol or after maxiter iterations; the coefficients are returned in both cases.",
+      "The sandwich variance is computed per subject and is skipped when variance is false.",
+      "Confidence intervals are given for the exponentiated coefficients at confLevel."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "time and status have different lengths",
+        "message": "'time' and 'status' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time' and 'status' must have the same length"
+      },
+      {
+        "when": "cov2 is supplied without tf",
+        "message": "'tf' is required when 'cov2' is supplied",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "cov2": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tf' is required when 'cov2' is supplied"
+      },
+      {
+        "when": "failcode equals cencode",
+        "message": "'failcode' and 'cencode' must differ",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "failcode": 1,
+              "cencode": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'failcode' and 'cencode' must differ"
+      },
+      {
+        "when": "gtol is not positive",
+        "message": "'gtol' must be finite and positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "gtol": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'gtol' must be finite and positive"
+      },
+      {
+        "when": "maxiter is not an integer",
+        "message": "'maxiter' must be a non-negative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "maxiter": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'maxiter' must be a non-negative integer"
+      },
+      {
+        "when": "confLevel is not strictly between 0 and 1",
+        "message": "'confLevel' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'confLevel' must be between 0 and 1"
+      },
+      {
+        "when": "init does not have one value per coefficient",
+        "message": "'init' must have one value per coefficient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            {
+              "init": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'init' must have one value per coefficient"
+      },
+      {
+        "when": "a follow-up time is not finite",
+        "message": "'time' must contain only finite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time' must contain only finite values"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up time",
+        "help": "Follow-up times (finite; negative values are allowed).",
+        "localized": {
+          "ja": {
+            "label": "追跡時間",
+            "help": "追跡時間です (有限値。負の値も指定できます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event code",
+        "help": "Event codes.",
+        "localized": {
+          "ja": {
+            "label": "イベントコード",
+            "help": "イベントコードです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov1",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Baseline covariates",
+        "help": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2.",
+        "localized": {
+          "ja": {
+            "label": "ベースライン共変量",
+            "help": "ベースライン共変量の行列です (観測値ごとに 1 行)。cov2 だけを使う場合は undefined を渡します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cov2",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Time-dependent covariates",
+        "help": "Time-dependent covariate matrix, one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "時間依存性共変量",
+            "help": "観測値ごとに 1 行を持つ、時間依存性共変量の行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tf",
+        "widget": "object-editor",
+        "order": 5,
+        "label": "Time transform function",
+        "help": "Transform the unique failure times to a matrix with one row per time. Required with cov2.",
+        "localized": {
+          "ja": {
+            "label": "時間変換関数",
+            "help": "相異なるイベント時刻を、時刻ごとに 1 行を持つ行列に変換する関数です。cov2 を指定する場合は必須です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.failcode",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Failure cause",
+        "help": "Cause whose subdistribution hazard is modelled. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "イベント原因",
+            "help": "部分分布ハザードをモデル化するイベント原因です。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cencode",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Censoring code",
+        "help": "Censoring code. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "打ち切りコード",
+            "help": "打ち切りコードです。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gtol",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Convergence tolerance",
+        "help": "Convergence tolerance. Default 1e-6.",
+        "localized": {
+          "ja": {
+            "label": "収束許容誤差",
+            "help": "収束許容誤差です。既定は 1e-6 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxiter",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Maximum iterations",
+        "help": "Maximum Newton iterations. Default 10.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "Newton 法の最大反復回数です。既定は 10 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.init",
+        "widget": "array-input",
+        "order": 10,
+        "label": "Initial coefficients",
+        "help": "Initial coefficient vector. Default all zero.",
+        "localized": {
+          "ja": {
+            "label": "係数の初期値",
+            "help": "係数の初期値ベクトルです。既定はすべて 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.variance",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Compute variance",
+        "help": "Whether to compute the sandwich variance and residuals. Default true.",
+        "localized": {
+          "ja": {
+            "label": "分散を計算",
+            "help": "サンドイッチ分散と残差を計算するかどうかです。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Confidence level",
+        "help": "Confidence level for exponentiated coefficient intervals. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "指数変換した係数の信頼区間の信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.names",
+        "widget": "array-input",
+        "order": 13,
+        "label": "Coefficient names",
+        "help": "Coefficient names, in the order of cov1 then cov2 interactions.",
+        "localized": {
+          "ja": {
+            "label": "係数名",
+            "help": "cov1 の項、続いて cov2 の交互作用項の順に並ぶ係数名です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cengroup",
+        "widget": "array-input",
+        "order": 14,
+        "label": "Censoring groups",
+        "help": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after the group's last time).\nThe variance's censoring term is that of each group, with the failures of every group in its risk-set means\n(cmprsk counts only the group's own failures there, a difference from R). Default: one group.",
+        "localized": {
+          "ja": {
+            "label": "打ち切りグループ",
+            "help": "打ち切りのグループです。観測値ごとに 1 つのラベルを与えます (R の `cengroup`)。打ち切りの分布はグループごとに別に推定し、\n競合イベントの重みはそのグループの曲線を使います (グループの最後の時点より後は 0)。\n分散の打ち切りの項はグループごとのもので、そのリスク集合の平均にはすべてのグループの失敗を数えます\n(cmprsk はそこでグループ自身の失敗だけを数えます。R との違いです)。既定は 1 つのグループです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "crr",
+      "source": "src/models/competingRisks.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = crr([1, 2, 3, 4, 5, 6], [1, 0, 1, 2, 0, 1], [[0], [1], [2], [1], [0], [2]]);\nfit.coefficients;\n```"
+      ],
+      "returns": [
+        "Coefficients, information, sandwich variance, baseline subdistribution hazard and diagnostics."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/competingRisks.test.ts",
+      "test/crrCengroup.test.ts",
+      "test/diag135SurvivalEdge.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/fuzz1351-tests-surv.test.ts",
+      "test/survival-numerical-audit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/crr.json",
+      "test/fixtures/crrCengroup.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/competingRisks.test.ts",
+        "fixture": "test/fixtures/crr.json"
+      },
+      {
+        "test": "test/crrCengroup.test.ts",
+        "fixture": "test/fixtures/crrCengroup.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "predict.crr",
+        "cases": 50
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "crr",
+        "cases": 83
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

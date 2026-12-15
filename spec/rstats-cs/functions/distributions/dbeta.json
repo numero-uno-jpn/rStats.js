@@ -1,0 +1,226 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dbeta",
+    "name": "dbeta",
+    "area": "distributions"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the beta density function.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "shape1",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "description": "First beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "shape2",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "description": "Second beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "beta-density-options",
+            "required": false,
+            "default": {},
+            "description": "Output options and optional noncentrality parameter.",
+            "options": [
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return log density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "ncp",
+                "type": "number",
+                "required": false,
+                "description": "Optional noncentrality parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "DensityOptions & NoncentralOption",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, shape1: number, shape2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the probability density function of the central or noncentral beta distribution.",
+    "details": [
+      "For positive shape parameters a and b, the central beta density on 0 < x < 1 is x^(a−1)(1−x)^(b−1)/B(a,b).",
+      "When ncp is omitted, the central beta distribution is used; when ncp is supplied, the noncentral beta distribution is used.",
+      "The default output is density; log true returns its natural logarithm.",
+      "Values outside [0, 1] have zero density. NaN in x or either shape parameter produces NaN; negative shape parameters produce NaN.",
+      "Shape parameters equal to zero or positive infinity use the implementation's point-mass boundary conventions.",
+      "Vectorized input preserves scalar, array, or Float64Array representation."
+    ],
+    "statisticalNotes": [
+      "The function is vectorized: scalar input returns a scalar, while array or Float64Array input preserves its length and container representation."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density, probability, or quantile result with the same shape as the input."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key outside the function's documented option set",
+        "message": "An unknown-option TypeError is raised for dbeta.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s).",
+        "order": 1
+      },
+      {
+        "argument": "shape1",
+        "widget": "number-input",
+        "label": "Shape 1",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "shape2",
+        "widget": "number-input",
+        "label": "Shape 2",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.ncp",
+        "widget": "number-input",
+        "label": "Noncentrality parameter",
+        "group": "distribution-parameters",
+        "order": 4,
+        "advanced": true
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log density",
+        "group": "output",
+        "order": 5
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dbeta",
+      "source": "src/distributions/beta.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/distributionProperties.test.ts",
+      "test/core129distributions.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/dbeta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dbeta",
+        "cases": 194
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dbeta",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndbeta(0.5, 2, 3);         // 1.5\ndbeta([0.25, 0.75], 2, 3); // [1.6875, 0.5625]\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

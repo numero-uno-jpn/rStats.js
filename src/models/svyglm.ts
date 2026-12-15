@@ -91,6 +91,9 @@ export interface SvyglmResult {
  * √(N (n − 1) / ((N − 1) n)) times these, √((n² − 1) / n²) for one missing row (slightly smaller); give the complete
  * rows to compare.
  * A weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).
+ * @param x Predictor vector or numeric design matrix, with one row per observation.
+ * @param y Numeric response vector, parallel to the rows of `x`.
+ * @param options See {@link SvyglmOptions}; includes positive observation weights and the GLM family / link.
  * @category Generalized linear models
  * @example
  * ```ts

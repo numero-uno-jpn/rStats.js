@@ -1,0 +1,372 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.surv-plot-data",
+    "name": "survPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SurvfitResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SurvPlotDataOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "fun",
+                "type": "string",
+                "required": false,
+                "tsType": "\"cloglog\" | \"cumhaz\" | \"event\" | \"surv\"",
+                "default": "surv",
+                "description": "What to plot: `\"surv\"` (default) the survival S(t); `\"event\"` the cumulative incidence 1 - S(t); `\"cumhaz\"` the\nfit's cumulative hazard (no band); `\"cloglog\"` log(-log S(t)) against log t (as R's `fun`).",
+                "acceptedValues": [
+                  "cloglog",
+                  "event",
+                  "surv",
+                  "cumhaz"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "riskTimes",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Times of the risk table. Default: R's `pretty()` of 0 and the last time.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: SurvfitResult, options?: SurvPlotDataOptions): { layers: { steps: SurvStepRow[]; censor: Record<string, number | string>[]; riskTable: Record<string, number | string>[]; }; meta: { xLabel: string; yLabel: string; groups: string[]; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit } or {@link survfitCoxph }: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`).",
+    "details": [
+      "Each stratum's steps start at time 0 with S = 1, or at its first time when that time is negative.",
+      "The default riskTimes is R's pretty() of 0 and the last observed time.",
+      "The function returns the layers (steps, censor marks, risk table) and meta labels instead of drawing, since R's plot functions only draw these values.",
+      "With fun = \"cumhaz\" no confidence band is produced."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fun is not one of surv, event, cumhaz or cloglog",
+        "message": "unknown 'fun': hazard",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "survfit",
+              "args": [
+                [
+                  5,
+                  8,
+                  12,
+                  12,
+                  20
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "fun": "hazard"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown 'fun': hazard"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Survival fit",
+        "localized": {
+          "ja": {
+            "label": "生存曲線の当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fun",
+        "widget": "select",
+        "order": 2,
+        "label": "Plotted quantity",
+        "help": "What to plot: `\"surv\"` (default) the survival S(t); `\"event\"` the cumulative incidence 1 - S(t); `\"cumhaz\"` the\nfit's cumulative hazard (no band); `\"cloglog\"` log(-log S(t)) against log t (as R's `fun`).",
+        "localized": {
+          "ja": {
+            "label": "描画する量",
+            "help": "描画する量です: `\"surv\"` (既定) は生存関数 S(t)、`\"event\"` は累積発生率 1 - S(t)、`\"cumhaz\"` は当てはめ結果の累積ハザード (信頼帯なし)、`\"cloglog\"` は log t に対する log(-log S(t)) です (R の `fun` と同じ)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "cloglog",
+            "help": "log(-log S(t)) against log t",
+            "localized": {
+              "ja": {
+                "help": "log t に対する log(-log S(t))"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "event",
+            "help": "Cumulative incidence 1 - S(t)",
+            "localized": {
+              "ja": {
+                "help": "累積発生率 1 - S(t)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "surv",
+            "help": "Survival S(t), with confidence band (default)",
+            "localized": {
+              "ja": {
+                "help": "生存関数 S(t)、信頼帯付き (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cumhaz",
+            "help": "Cumulative hazard of the fit, without band",
+            "localized": {
+              "ja": {
+                "help": "当てはめ結果の累積ハザード (信頼帯なし)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.riskTimes",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Risk table times",
+        "help": "Times of the risk table. Default: R's `pretty()` of 0 and the last time.",
+        "localized": {
+          "ja": {
+            "label": "リスク表の時刻",
+            "help": "リスク表に表示する時刻です。既定は、0 と最終時刻に対する R の `pretty()` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survPlotData",
+      "source": "src/plot/survival.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst fit = survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);\nconst { layers } = survPlotData(fit);\nlayers.steps[0]; // { x: 0, y: 1, ymin: 1, ymax: 1, group: \"all\" }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/plotdata.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plot.test.ts",
+        "fixture": "test/fixtures/plotdata.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

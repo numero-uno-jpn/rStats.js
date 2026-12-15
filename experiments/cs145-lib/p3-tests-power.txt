@@ -1,0 +1,32 @@
+qcc xbar nsigmas -1e-06 : ERROR invalid 'conf' argument. See help. 
+qcc xbar nsigmas 0 : ERROR invalid 'conf' argument. See help. 
+qcc xbar nsigmas -2 : ERROR invalid 'conf' argument. See help. 
+ci.auc boot.n 1.5 (delong) : 0.5272205222 0.7857142857 1.0000000000 
+ci.auc boot.n 1.5 bootstrap : 0.880952381 0.880952381 0.880952381 [warnings: Progress bars are deprecated in pROC 1.19. Ignoring 'progress' argument ] 
+cov boot.n 1.5 (delong) : 0.0036 
+epi.ssequb alpha 1 : 3 
+epi.sssupb alpha 1 : ERROR argument "sided.test" is missing, with no default 
+epi.ssninfb type bad : ERROR unused argument (type = "bad") 
+epi.ssninfc type bad : ERROR unused argument (type = "bad") 
+epi.sssupb type bad : ERROR unused argument (type = "bad") 
+epi.sssupc type bad : ERROR unused argument (type = "bad") 
+epi.ssequb type bad : ERROR object 'rval' not found 
+poisson.test conf.level 1 : 0.000000000e+00             Inf 2.845227264e-56 
+power.roc.test focus bad : 0.9878518423 
+power.roc.test 2 curves focus bad : 0.02377879925 
+pwr.anova.test sig 1 : 1 
+pwr.f2.test sig 1 : 1 
+pwr.t.test sig 1 : 1 
+pwr.t2n.test sig 1 : 1 
+pwr.2p2n.test sig 1 : 1 
+powerPaired2x2 sig 1 n 11 : 0.8056218658 
+roc.test delong specificity 1.5 : 0.4795001222 
+roc.test delong sensitivity -0.5 : 0.4795001222 
+survivalROC KM lambda -1e-6 : 0.9402222222 
+survivalROC NNE lambda -1e-6 : 0.875 
+Surv status 3 : 4 3 [warnings: Invalid status value, converted to NA ] 
+Surv status 0.5 : 4 3 [warnings: Invalid status value, converted to NA ] 
+Surv status -1 : 4 3 [warnings: Invalid status value, converted to NA ] 
+survreg event 4 :  9.417922899 -7.910036656 [warnings: Invalid status value, converted to NA ] 
+survreg event 0.5 :  9.417922899 -7.910036656 [warnings: Invalid status value, converted to NA ] 
+survreg event -1 :  9.417922899 -7.910036656 [warnings: Invalid status value, converted to NA ] 

@@ -1,0 +1,230 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.bessel-y",
+    "name": "besselY",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Argument, `x >= 0` (`NaN` for negative `x`; `-Infinity` at 0).",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "nu",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Order, any real number. For `nu < 0`, `Y(x, -nu) = sin(pi nu) J(x, nu) + cos(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number, nu: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Bessel function of the second kind. Equivalent to R's `besselY(x, nu)`. Takes single numbers.",
+    "details": [
+      "For x = 0 the result is -Infinity, and for negative x the result is NaN.",
+      "For nu < 0 the function uses the reflection Y(x, -nu) = sin(pi nu) J(x, nu) + cos(pi nu) Y(x, nu), as in R.",
+      "For orders above 1000, results far outside the range of doubles are returned immediately as Infinity or 0, decided by bounds on their logarithm.",
+      "Otherwise the running time grows with the order, since a recurrence of about nu steps is used; besselY(0.9e8, 1e8) takes about 2.4 s."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Argument",
+        "help": "- Argument, `x >= 0` (`NaN` for negative `x`; `-Infinity` at 0).",
+        "localized": {
+          "ja": {
+            "label": "引数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "nu",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Order",
+        "help": "- Order, any real number. For `nu < 0`, `Y(x, -nu) = sin(pi nu) J(x, nu) + cos(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R).",
+        "localized": {
+          "ja": {
+            "label": "次数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "besselY",
+      "source": "src/special/besselJY.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\nbesselY(1, 0);  // 0.08825696421567694\n```"
+      ],
+      "returns": [
+        "Y_nu(x).\n\nFor orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by\nbounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): about 2.4 s for\n`besselY(0.9e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for\n{@link besselJ}), a RangeError is thrown before the computation, and likewise for a phase correction `nu^2 / (2x)`\nbeyond 2^26 in the asymptotic expansion for large `x`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bessel.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/fuzz1351-special-fns.test.ts",
+      "test/issue490.test.ts",
+      "test/rev47.test.ts",
+      "test/review47.test.ts",
+      "test/review52.test.ts",
+      "test/review53.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/besselY.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/special.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bessel.test.ts",
+        "fixture": "test/fixtures/besselY.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "besselY",
+        "cases": 4
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/special.json",
+        "experiment": "fuzz1351-special-fns",
+        "rFunction": "besselY",
+        "cases": 216
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

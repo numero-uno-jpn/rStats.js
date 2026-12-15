@@ -1,0 +1,1680 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.roc-test",
+    "name": "rocTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "roc1",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "The first curve, from {@link roc }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "roc2",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "The second curve.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RocTestOptions | undefined",
+            "description": "See {@link RocTestOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"bootstrap\" | \"delong\" | \"sensitivity\" | \"specificity\" | \"venkatraman\" | (string & {})",
+                "defaultExpression": "delong",
+                "description": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"venkatraman\"` (the permutation test of\nthe whole curves, two-sided only), `\"specificity\"` (the sensitivities at a specificity) or `\"sensitivity\"` (the\nspecificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The specificity, in [0, 1], of `method` `\"specificity\"`.",
+                "conditional": "method == \"specificity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sensitivity",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The sensitivity, in [0, 1], of `method` `\"sensitivity\"`.",
+                "conditional": "method == \"sensitivity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "partialAuc",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The limits of a partial AUC, as {@link auc}'s `partialAuc`, for both curves (bootstrap only, as pROC).",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional"
+                ]
+              },
+              {
+                "id": "focus",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+                "defaultExpression": "specificity",
+                "description": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"specificity\" or value == \"sensitivity\"",
+                    "message": "options.focus must be one of \"specificity\", \"sensitivity\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "McClish's standardisation of the partial AUC. Default `false`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | Alternative",
+                "default": "two.sided",
+                "description": "The alternative for the difference AUC₁ − AUC₂. Default `\"two.sided\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"less\" or value == \"greater\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"less\", \"greater\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether the curves are paired (on the same observations). Default: paired when both come from the same response\n(as pROC). `true` for curves that are not is an error; `false` for curves that are gives pROC's warning.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the interval of the paired DeLong test, in [0, 1]. Default `0.95`.",
+                "conditional": "method == \"delong\" and paired != false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bootN",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`.",
+                "conditional": "method != \"delong\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bootStratified",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "conditional": "method == \"bootstrap\" or method == \"specificity\" or method == \"sensitivity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly RocResponseValue[]",
+                "description": "With a response and two predictors: the control and case levels (see {@link RocOptions}).",
+                "conditional": "response != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "direction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"auto\" | RocDirection",
+                "description": "With a response and two predictors: the direction of both curves (see {@link RocOptions}).",
+                "acceptedValues": [
+                  "auto",
+                  "<",
+                  ">"
+                ],
+                "conditional": "response != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(roc1: RocResult, roc2: RocResult, options?: RocTestOptions): RocTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "response",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | readonly RocResponseValue[]",
+            "description": "The outcome (see {@link roc }).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "predictor1",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "The first predictor.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "predictor2",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "The second predictor.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RocTestOptions | undefined",
+            "description": "See {@link RocTestOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"bootstrap\" | \"delong\" | \"sensitivity\" | \"specificity\" | \"venkatraman\" | (string & {})",
+                "defaultExpression": "delong",
+                "description": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"venkatraman\"` (the permutation test of\nthe whole curves, two-sided only), `\"specificity\"` (the sensitivities at a specificity) or `\"sensitivity\"` (the\nspecificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The specificity, in [0, 1], of `method` `\"specificity\"`.",
+                "conditional": "method == \"specificity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sensitivity",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The sensitivity, in [0, 1], of `method` `\"sensitivity\"`.",
+                "conditional": "method == \"sensitivity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "partialAuc",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The limits of a partial AUC, as {@link auc}'s `partialAuc`, for both curves (bootstrap only, as pROC).",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional"
+                ]
+              },
+              {
+                "id": "focus",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+                "defaultExpression": "specificity",
+                "description": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"specificity\" or value == \"sensitivity\"",
+                    "message": "options.focus must be one of \"specificity\", \"sensitivity\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "McClish's standardisation of the partial AUC. Default `false`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | Alternative",
+                "default": "two.sided",
+                "description": "The alternative for the difference AUC₁ − AUC₂. Default `\"two.sided\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"less\" or value == \"greater\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"less\", \"greater\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether the curves are paired (on the same observations). Default: paired when both come from the same response\n(as pROC). `true` for curves that are not is an error; `false` for curves that are gives pROC's warning.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the interval of the paired DeLong test, in [0, 1]. Default `0.95`.",
+                "conditional": "method == \"delong\" and paired != false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bootN",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`.",
+                "conditional": "method != \"delong\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bootStratified",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "conditional": "method == \"bootstrap\" or method == \"specificity\" or method == \"sensitivity\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly RocResponseValue[]",
+                "description": "With a response and two predictors: the control and case levels (see {@link RocOptions}).",
+                "conditional": "response != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "direction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"auto\" | RocDirection",
+                "description": "With a response and two predictors: the direction of both curves (see {@link RocOptions}).",
+                "acceptedValues": [
+                  "auto",
+                  "<",
+                  ">"
+                ],
+                "conditional": "response != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(response: Float64Array | readonly RocResponseValue[], predictor1: Sample, predictor2: Sample, options?: RocTestOptions): RocTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of\nthe curves by Venkatraman's permutation test. Equivalent to\n`pROC::roc.test()` in R.\n\nCurves from the same response are paired, as pROC pairs them (identical responses; where a predictor is missing,\nboth curves are rebuilt on the observations where neither is). Paired DeLong: Z = (θ₁ − θ₂)/σ with σ² from the\nplacements' covariances (DeLong, DeLong and Clarke-Pearson 1988), Z = 0 when both are 0, and the interval θ₁ − θ₂ ∓\nzσ. Unpaired DeLong: D = (θ₁ − θ₂)/√(S₁ + S₂) on pROC's Welch-Satterthwaite degrees of freedom (when both variances\nare 0, D = 0 with p-value 1 if the AUCs are equal, and the degrees of freedom are NaN). Bootstrap: D = (AUC₁ −\nAUC₂)/sd of the resampled differences, with R's random stream. Venkatraman's tests compare the whole curves\n(Venkatraman and Begg 1996 for paired curves: E = Σ_k |errors of predictor 2 − errors of predictor 1| at every rank\ncut; Venkatraman 2000 for unpaired ones: the area between the curves of misclassification rates), with `bootN`\npermutations drawn as pROC draws them (statistic E, p-value the share of permutations with E* ≥ E; the estimate\nstays the AUCs). The unpaired test pools the proportion of cases as (m₁ + m₂)/(N₁ + N₂) (pROC: (m₁ + m₂)/(2 N₁)).\nDeLong's method needs at least two controls and two\ncases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the\nbootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).\nTests the difference of the areas under the ROC curves of two predictors of the same response (paired);\nobservations with a missing response or predictor are dropped from both.",
+    "details": [
+      "When options.partialAuc is given and method is omitted, the method is \"bootstrap\"; DeLong's test and Venkatraman's test reject partial AUCs.",
+      "Paired DeLong returns Z = 0 when both variances are 0; unpaired DeLong returns D = 0 with p-value 1 if the AUCs are equal, and NaN degrees of freedom when both variances are 0.",
+      "The Venkatraman test is two-sided only; its options.bootN is the number of permutations, its p-value is the share of permutations with E* ≥ E, and the estimate stays the two AUCs.",
+      "Observations with a missing response or predictor are dropped from both curves in the response-and-two-predictors form, and the curves are rebuilt on the observations where neither predictor is missing.",
+      "Curves of different directions give pROC's warning under DeLong's test rather than a silent switch to the bootstrap."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "roc2 is not a curve returned by roc()",
+        "message": "roc2 must be a curve from roc()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "roc2 must be a curve from roc()"
+      },
+      {
+        "when": "levels or direction is given in the two-curve form",
+        "message": "'levels' and 'direction' apply only to a response and two predictors",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  3
+                ]
+              ]
+            },
+            {
+              "levels": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'levels' and 'direction' apply only to a response and two predictors"
+      },
+      {
+        "when": "the response and a predictor have different lengths",
+        "message": "the response and the predictors must have the same length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the response and the predictors must have the same length"
+      },
+      {
+        "when": "a partial AUC is given with method \"venkatraman\"",
+        "message": "Partial AUC is not supported for Venkatraman's test.",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  3
+                ]
+              ]
+            },
+            {
+              "method": "venkatraman",
+              "partialAuc": [
+                0.8,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Partial AUC is not supported for Venkatraman's test."
+      },
+      {
+        "when": "a partial AUC is given with method \"delong\"",
+        "message": "DeLong's test is not supported for partial AUC",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  3
+                ]
+              ]
+            },
+            {
+              "method": "delong",
+              "partialAuc": [
+                0.8,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "DeLong's test is not supported for partial AUC. Use method=\"bootstrap\" instead."
+      },
+      {
+        "when": "confLevel is outside [0, 1]",
+        "message": "confLevel must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  4,
+                  3
+                ]
+              ]
+            },
+            {
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "confLevel must be a number between 0 and 1"
+      },
+      {
+        "when": "a curve used by DeLong's test has fewer than 2 controls or fewer than 2 cases",
+        "message": "DeLong's test needs at least 2 controls and 2 cases",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "DeLong's test needs at least 2 controls and 2 cases"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "roc1",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "First ROC curve",
+        "help": "The first curve, from {@link roc }.",
+        "localized": {
+          "ja": {
+            "label": "1 つ目の ROC 曲線",
+            "help": "1 つ目の曲線です ({@link roc} から得たもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "roc2",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Second ROC curve",
+        "help": "The second curve.",
+        "localized": {
+          "ja": {
+            "label": "2 つ目の ROC 曲線",
+            "help": "2 つ目の曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Test method",
+        "help": "`\"delong\"` (default), `\"bootstrap\"` (the default with a partial AUC), `\"venkatraman\"` (the permutation test of\nthe whole curves, two-sided only), `\"specificity\"` (the sensitivities at a specificity) or `\"sensitivity\"` (the\nspecificities at a sensitivity), both by the bootstrap (Pepe et al. 2009); abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "検定方法",
+            "help": "`\"delong\"` (既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、`\"venkatraman\"` (曲線全体の置換検定。両側のみ)、`\"specificity\"` (特異度における感度)、または `\"sensitivity\"` (感度における特異度) です。最後の 2 つは、どちらもブートストラップによります (Pepe et al. 2009)。省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.specificity",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Specificity",
+        "help": "The specificity, in [0, 1], of `method` `\"specificity\"`.",
+        "localized": {
+          "ja": {
+            "label": "特異度",
+            "help": "`method` が `\"specificity\"` のときの特異度です。[0, 1] の範囲で指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sensitivity",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Sensitivity",
+        "help": "The sensitivity, in [0, 1], of `method` `\"sensitivity\"`.",
+        "localized": {
+          "ja": {
+            "label": "感度",
+            "help": "`method` が `\"sensitivity\"` のときの感度です。[0, 1] の範囲で指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.partialAuc",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Partial AUC limits",
+        "help": "The limits of a partial AUC, as {@link auc}'s `partialAuc`, for both curves (bootstrap only, as pROC).",
+        "localized": {
+          "ja": {
+            "label": "部分 AUC の範囲",
+            "help": "部分 AUC の限界です。{@link auc} の `partialAuc` と同じく、両方の曲線に適用します (pROC と同じくブートストラップの場合のみです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.focus",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Partial AUC axis",
+        "help": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
+        "localized": {
+          "ja": {
+            "label": "部分 AUC の軸",
+            "help": "`partialAuc` の軸です。`\"specificity\"` (既定) または `\"sensitivity\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "McClish standardisation",
+        "help": "McClish's standardisation of the partial AUC. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "McClish 標準化",
+            "help": "部分 AUC の McClish による標準化です。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Alternative hypothesis",
+        "help": "The alternative for the difference AUC₁ − AUC₂. Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "差 AUC₁ − AUC₂ の対立仮説です。既定は `\"two.sided\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 10,
+        "label": "Paired curves",
+        "help": "Whether the curves are paired (on the same observations). Default: paired when both come from the same response\n(as pROC). `true` for curves that are not is an error; `false` for curves that are gives pROC's warning.",
+        "localized": {
+          "ja": {
+            "label": "対応のある曲線",
+            "help": "曲線が対応しているか (同じ観測値に基づくか) を指定します。既定: 両方の曲線が同じ応答から得られるときは対応あり (pROC と同じ)。\n対応しない曲線に `true` を指定するとエラーになります。対応する曲線に `false` を指定すると、pROC の警告が出ます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval of the paired DeLong test, in [0, 1]. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "対応のある DeLong 検定の区間の信頼水準です ([0, 1] の範囲)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootN",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Number of replicates",
+        "help": "Number of bootstrap replicates (Venkatraman's test: of permutations). Default `2000`.",
+        "localized": {
+          "ja": {
+            "label": "反復回数",
+            "help": "ブートストラップの反復回数 (Venkatraman の検定では置換の回数)。既定は `2000`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootStratified",
+        "widget": "checkbox",
+        "order": 13,
+        "label": "Stratified bootstrap",
+        "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
+        "localized": {
+          "ja": {
+            "label": "層別ブートストラップ",
+            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "array-input",
+        "order": 14,
+        "label": "Response levels",
+        "help": "With a response and two predictors: the control and case levels (see {@link RocOptions}).",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "応答と 2 つの説明変数を指定する場合は、対照と症例の水準です ({@link RocOptions} を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.direction",
+        "widget": "select",
+        "order": 15,
+        "label": "Curve direction",
+        "help": "With a response and two predictors: the direction of both curves (see {@link RocOptions}).",
+        "localized": {
+          "ja": {
+            "label": "曲線の向き",
+            "help": "応答と 2 つの説明変数を指定する場合は、両方の曲線の向きです ({@link RocOptions} を参照)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "Choose the direction that fits the data",
+            "localized": {
+              "ja": {
+                "help": "データに合う向きを自動で選ぶ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "<",
+            "help": "Larger predictor values indicate cases",
+            "localized": {
+              "ja": {
+                "help": "予測値が大きいほど症例を示す"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": ">",
+            "help": "Smaller predictor values indicate cases",
+            "localized": {
+              "ja": {
+                "help": "予測値が小さいほど症例を示す"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "response",
+        "widget": "union-input",
+        "order": 16,
+        "label": "Response",
+        "help": "The outcome (see {@link roc }).",
+        "localized": {
+          "ja": {
+            "label": "応答",
+            "help": "応答です ({@link roc} を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "predictor1",
+        "widget": "numeric-vector-input",
+        "order": 17,
+        "label": "First predictor",
+        "help": "The first predictor.",
+        "localized": {
+          "ja": {
+            "label": "1 つ目の説明変数",
+            "help": "1 つ目の説明変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "predictor2",
+        "widget": "numeric-vector-input",
+        "order": 18,
+        "label": "Second predictor",
+        "help": "The second predictor.",
+        "localized": {
+          "ja": {
+            "label": "2 つ目の説明変数",
+            "help": "2 つ目の説明変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rocTest",
+      "source": "src/htest/rocTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst y = [0, 0, 0, 0, 1, 1, 1, 1];\nconst t = rocTest(roc(y, [1, 2, 3, 5, 4, 6, 7, 8]), roc(y, [2, 1, 5, 4, 3, 7, 6, 8]));\nt.estimate;   // [0.9375, 0.875]\nt.statistic;  // 0.7071067811865475\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/diag135RocEdge.test.ts",
+      "test/fitState.test.ts",
+      "test/fuzz1351-tests-roc.test.ts",
+      "test/guide06.test.ts",
+      "test/rocScale.test.ts",
+      "test/rocTest.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts",
+      "test/tests1443d.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/rocTest.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rocTest.test.ts",
+        "fixture": "test/fixtures/rocTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-roc",
+        "rFunction": "roc.test",
+        "cases": 174
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

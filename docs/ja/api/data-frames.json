@@ -284,6 +284,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "fromRows#@param options": {
+    "hash": "12c2250647ae",
+    "en": "See {@link FromRowsOptions}; controls column discovery and missing-value filling.",
+    "ja": "{@link FromRowsOptions} を参照してください。列の検出と欠測値の補完を制御します。"
+  },
+  "fromRows#@param rows": {
+    "hash": "d65bb3dca8c3",
+    "en": "Records to convert into column-oriented data-frame storage.",
+    "ja": "列指向のデータフレームへ変換する行のオブジェクト。"
+  },
   "fromRows#summary": {
     "hash": "6644e16c06e5",
     "en": "A data frame (an object of columns) from an array of row objects, the usual shape of JSON and of parsed CSV:\n`[{ age: 30, score: 5 }, { age: 41, score: 7 }]` becomes `{ age: [30, 41], score: [5, 7] }`. A key that a row\nlacks, and `undefined`, become `null` (a missing value). Values must be numbers, strings, booleans or `null`, and\none column may not mix numbers, strings and booleans. Not an R function. R reads data as data frames directly.",
@@ -293,6 +303,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "merge#@param options": {
+    "hash": "f1b757a942db",
+    "en": "See {@link MergeOptions}; specifies join keys and join type.",
+    "ja": "{@link MergeOptions} を参照してください。結合キーと結合の種類を指定します。"
+  },
+  "merge#@param x": {
+    "hash": "da05f16547e3",
+    "en": "First data frame.",
+    "ja": "1 つ目のデータフレーム。"
+  },
+  "merge#@param y": {
+    "hash": "c187ce950ed9",
+    "en": "Second data frame.",
+    "ja": "2 つ目のデータフレーム。"
   },
   "merge#summary": {
     "hash": "c903c40dbe52",
@@ -304,6 +329,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "naOmit(0)#@param x": {
+    "hash": "eb071deb53c5",
+    "en": "Numeric or categorical vector from which missing values are omitted.",
+    "ja": "欠測値を取り除く、数値またはカテゴリのベクトル。"
+  },
   "naOmit(0)#summary": {
     "hash": "540527f3ea3c",
     "en": "The values that are not missing. Equivalent to R's `na.omit()`. For a vector.",
@@ -313,6 +343,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "naOmit(1)#@param x": {
+    "hash": "eb071deb53c5",
+    "en": "Numeric or categorical vector from which missing values are omitted.",
+    "ja": "欠測値を取り除く、数値またはカテゴリのベクトル。"
   },
   "naOmit(1)#summary": {
     "hash": "540527f3ea3c",
@@ -334,6 +369,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pivotLonger#@param data": {
+    "hash": "68fd28d0e550",
+    "en": "Wide data frame to reshape into longer form.",
+    "ja": "縦長の形式に変形する横長のデータフレーム。"
+  },
+  "pivotLonger#@param options": {
+    "hash": "b6776b9e4e9a",
+    "en": "See {@link PivotLongerOptions}; selects columns to pivot and the names of the output columns.",
+    "ja": "{@link PivotLongerOptions} を参照してください。ピボットする列と、出力される列の名前を選びます。"
+  },
   "pivotLonger#summary": {
     "hash": "772092bda738",
     "en": "Reshapes a data frame from wide to long: the selected columns become rows. Equivalent to `tidyr::pivot_longer()` in\nR. The result has the columns not selected, a column per part of the selected names (`namesTo`), and the value\ncolumn (`valuesTo`), or with `\".value\"` in `namesTo` one value column per value of that part. The values of the\nselected columns are combined into one type: numbers with booleans give numbers; strings with either are an error.",
@@ -343,6 +388,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pivotWider#@param data": {
+    "hash": "dd7b5a0be873",
+    "en": "Long data frame to reshape into wider form.",
+    "ja": "横長の形式に変形する縦長のデータフレーム。"
+  },
+  "pivotWider#@param options": {
+    "hash": "84fc4cf3e174",
+    "en": "See {@link PivotWiderOptions}; selects identifier, name, and value columns.",
+    "ja": "{@link PivotWiderOptions} を参照してください。ID 列、名前の列、値の列を選びます。"
   },
   "pivotWider#summary": {
     "hash": "d2f889c3995f",
@@ -384,6 +439,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "subset#@param data": {
+    "hash": "26ad3bce2745",
+    "en": "Source data frame.",
+    "ja": "元のデータフレーム。"
+  },
+  "subset#@param keep": {
+    "hash": "cf2d89c26ccb",
+    "en": "Row-selection mask or predicate applied to each row.",
+    "ja": "各行に適用する、行選択用のマスクまたは述語。"
+  },
+  "subset#@param options": {
+    "hash": "31bdfd5ef303",
+    "en": "See {@link SubsetOptions}; selects columns to retain.",
+    "ja": "{@link SubsetOptions} を参照してください。残す列を選びます。"
+  },
   "subset#summary": {
     "hash": "787d8cd1c0f7",
     "en": "The rows of a data frame that meet a condition, and optionally some of its columns. Equivalent to R's `subset()`.\nFor a data frame: `keep` is a boolean per row or a function of the row; a missing (`null`) or non-boolean result\ncounts as false, as R drops the rows whose condition is NA.",
@@ -403,6 +473,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "toRows#@param data": {
+    "hash": "8800f4f6cf4f",
+    "en": "Column-oriented data frame to convert into row records.",
+    "ja": "行のオブジェクトに変換する列指向のデータフレーム。"
   },
   "toRows#summary": {
     "hash": "afac2102ff77",

@@ -1,0 +1,827 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.spec-pgram",
+    "name": "specPgram",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "Numeric series or a matrix of series, with observations in rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SpecPgramOptions",
+            "default": {},
+            "description": "See {@link SpecPgramOptions}; controls tapering, padding, smoothing kernel, and spectral scaling.",
+            "options": [
+              {
+                "id": "spans",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The widths of modified Daniell smoothers (odd integers; `spans %/% 2` is the m of each). Wins over `kernel`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "kernel",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Kernel",
+                "default": null,
+                "description": "A smoothing kernel. Default: none (the raw periodogram).",
+                "conditional": "spans == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "taper",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "The proportion tapered at each end (0 to 0.5). Default `0.1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 0.5",
+                    "message": "options.taper must be >= 0 and <= 0.5",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "pad",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The proportion of the length added as zeros. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "fast",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Pad further to a highly composite length (nextn). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "demean",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Subtract the mean (when not detrending). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "detrend",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Remove a linear trend. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The number of observations per unit of time. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "tsType": "SpecNaAction",
+                "default": "fail",
+                "description": "Missing values (with {@link spectrum}'s method \"ar\", applied to the series before the fit, as R's spec.ar). Default `\"fail\"`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "pass",
+                  "contiguous"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly (readonly number[])[] | readonly number[], options?: SpecPgramOptions): SpecResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The (smoothed) periodogram of one series or of several (given as columns), with coherency and phase. Equivalent to\nR's `spec.pgram()`. Only the numbers: nothing is drawn. Agrees with R to about 1e-14.",
+    "details": [
+      "The default is the raw periodogram; supplying spans (modified Daniell smoothers, applied in sequence) or a kernel smooths it, and spans takes precedence over kernel, which is then ignored.",
+      "Detrending (default on) removes a linear trend, and demean is applied only when detrending is off.",
+      "The zero padding from pad is applied first, then extended to a highly composite length when fast is true.",
+      "The frequency option sets the scale of the returned frequencies and bandwidth, not the spectral values' scale beyond that.",
+      "Agreement with R is stated to about 1e-14, and the example result for the lh series is s.spec[0][0] of about 0.19781 with df of about 6.5521."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the series has fewer than 2 values",
+        "message": "spec.pgram needs at least 2 observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "spec.pgram needs at least 2 observations"
+      },
+      {
+        "when": "the columns of a matrix of series have unequal lengths",
+        "message": "the series must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the series must have the same length"
+      },
+      {
+        "when": "the series is empty",
+        "message": "'ts' object must have one or more observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'ts' object must have one or more observations"
+      },
+      {
+        "when": "taper is outside 0 to 0.5",
+        "message": "'p' must be between 0 and 0.5",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "taper": 0.6
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'p' must be between 0 and 0.5"
+      },
+      {
+        "when": "frequency is not positive",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'frequency' must be positive"
+      },
+      {
+        "when": "the series contains missing values and naAction is \"fail\"",
+        "message": "missing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Series",
+        "help": "Numeric series or a matrix of series, with observations in rows.",
+        "localized": {
+          "ja": {
+            "label": "系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.spans",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Daniell spans",
+        "help": "The widths of modified Daniell smoothers (odd integers; `spans %/% 2` is the m of each). Wins over `kernel`.",
+        "localized": {
+          "ja": {
+            "label": "Daniell 平滑幅",
+            "help": "修正 Daniell 平滑化の幅です (奇数の整数。各平滑化の m は `spans %/% 2`)。`kernel` より優先されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.kernel",
+        "widget": "group",
+        "order": 3,
+        "label": "Smoothing kernel",
+        "help": "A smoothing kernel. Default: none (the raw periodogram).",
+        "localized": {
+          "ja": {
+            "label": "平滑化の核",
+            "help": "平滑化の核です。既定: なし (生のピリオドグラム)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.taper",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Taper proportion",
+        "help": "The proportion tapered at each end (0 to 0.5). Default `0.1`.",
+        "localized": {
+          "ja": {
+            "label": "テーパーの割合",
+            "help": "両端それぞれにテーパーをかける割合です (0 から 0.5)。既定は `0.1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pad",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Zero padding",
+        "help": "The proportion of the length added as zeros. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "ゼロ詰めの割合",
+            "help": "長さに対して、ゼロとして加える割合です。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fast",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Fast padding length",
+        "help": "Pad further to a highly composite length (nextn). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "高速な長さに詰める",
+            "help": "さらに、約数の多い長さ (nextn) までゼロ詰めします。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.demean",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Subtract mean",
+        "help": "Subtract the mean (when not detrending). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "平均を引く",
+            "help": "平均を引きます (トレンドを除かない場合)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.detrend",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Remove linear trend",
+        "help": "Remove a linear trend. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "線形トレンドを除く",
+            "help": "線形トレンドを除きます。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Observations per unit",
+        "help": "The number of observations per unit of time. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "単位時間あたりの観測数",
+            "help": "単位時間あたりの観測数です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 10,
+        "label": "Missing values",
+        "help": "Missing values (with {@link spectrum}'s method \"ar\", applied to the series before the fit, as R's spec.ar). Default `\"fail\"`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "欠測値の扱いです ({@link spectrum} の方法 \"ar\" では、R の spec.ar と同じく、当てはめの前に系列に適用されます)。既定は `\"fail\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Removes missing values before the analysis.",
+            "localized": {
+              "ja": {
+                "help": "分析の前に欠測値を取り除きます。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throws an error when missing values are present.",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーを投げます。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "pass",
+            "help": "Passes missing values through unchanged.",
+            "localized": {
+              "ja": {
+                "help": "欠測値をそのまま通します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "contiguous",
+            "help": "Uses a stretch of series without missing values.",
+            "localized": {
+              "ja": {
+                "help": "欠測値のない連続した区間を使います。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "specPgram",
+      "source": "src/timeseries/spectrum.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconst lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2.0, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9,\n  1.8, 2.7, 3.0, 2.3, 2.0, 2.0, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1,\n  3.4, 3.0, 2.9];\nconst s = specPgram(lh, { spans: [3, 3] });\n[s.spec[0]![0], s.df, s.bandwidth]; // [0.19781, 6.5521, 0.021684]\n```"
+      ],
+      "throws": [
+        "RangeError for a series of fewer than 2 values, columns of unequal length, missing values under \"fail\", a\nkernel longer than the padded series, or an invalid taper or spans."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/degenerate134-ts.test.ts",
+      "test/fuzz1351-timeseries-spec.test.ts",
+      "test/guide10.test.ts",
+      "test/nan1445.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132spectrum.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132spectrum.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-spec1"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "spec.pgram",
+        "cases": 25
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-spec",
+        "rFunction": "spec.pgram",
+        "cases": 214
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

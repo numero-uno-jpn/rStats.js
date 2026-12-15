@@ -340,6 +340,8 @@ function covOf(rows: readonly (readonly number[])[], about?: readonly number[]):
  * variable), with the phase I limits (F for T2, Beta for T2.single) and optionally the prediction limits.
  *
  * Equivalent to `qcc::mqcc()` in R.
+ * @param data Matrix or array of subgroup matrices containing the multivariate quality-control observations.
+ * @param options See {@link MqccOptions}; selects the chart type, subgroup structure, and control-limit settings.
  * @category Descriptive statistics
  */
 export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[],
@@ -473,6 +475,8 @@ export interface QccOverdispersionTestResult {
  * with p = sum(x) / sum(size), or mean(x).
  *
  * Equivalent to `qcc::qcc.overdispersion.test()` in R.
+ * @param x Observed counts or proportions used by the overdispersion test.
+ * @param options See {@link QccOverdispersionTestOptions}; supplies the sample sizes and test settings.
  * @category Descriptive statistics
  */
 export function qccOverdispersionTest(x: readonly number[], options: QccOverdispersionTestOptions = {}): QccOverdispersionTestResult {
@@ -520,6 +524,8 @@ export interface ParetoChartResult {
  * cumulative frequencies and percentages. Unnamed data are named A, B, C, ...
  *
  * Equivalent to `qcc::pareto.chart()` in R.
+ * @param data Category frequencies, as a numeric vector or a name-to-frequency record.
+ * @param names Optional category labels corresponding to the values.
  * @category Descriptive statistics
  */
 export function paretoChart(data: readonly number[] | Readonly<Record<string, number>>, names?: readonly string[]): ParetoChartResult {
@@ -561,6 +567,8 @@ export interface QccGroupsResult {
  * Groups data by a sample indicator into one row per sample, for {@link qcc}.
  *
  * Equivalent to `qcc::qcc.groups()` in R.
+ * @param data Individual observations to group into samples.
+ * @param sample Sample identifier for each observation in `data`.
  * @category Descriptive statistics
  */
 export function qccGroups(data: readonly number[], sample: readonly (number | string)[]): QccGroupsResult {

@@ -1,0 +1,348 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.cor",
+    "name": "cor",
+    "area": "descriptive-statistics"
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "two-vectors",
+        "description": "Compute a scalar covariance or correlation between two numeric vectors.",
+        "resultType": "number",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "First numeric vector.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "description": "Second numeric vector; must have the same length as x.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-options",
+            "required": false,
+            "default": {},
+            "description": "Association method and missing-value policy.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Association method.",
+                "tsType": "(string & {}) | CorMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "default": "everything",
+                "acceptedValues": [
+                  "everything",
+                  "all.obs",
+                  "complete.obs",
+                  "na.or.complete",
+                  "pairwise.complete.obs"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Missing-observation policy.",
+                "tsType": "(string & {}) | CorUse",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "CovOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: CovOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "matrix-or-mixed",
+        "description": "Compute a matrix between columns of matrix-like inputs, or between the columns of x and y. When y is omitted, x must be matrix-like.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-matrix",
+            "required": true,
+            "description": "First vector or matrix-like input; matrix rows are observations and columns are variables.",
+            "tsType": "Sample | readonly (readonly number[])[]",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-matrix",
+            "required": false,
+            "description": "Optional second vector or matrix-like input.",
+            "tsType": "Sample | readonly (readonly number[])[] | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-options",
+            "required": false,
+            "default": {},
+            "description": "Association method and missing-value policy.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "default": "pearson",
+                "acceptedValues": [
+                  "pearson",
+                  "kendall",
+                  "spearman"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Association method.",
+                "tsType": "(string & {}) | CorMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "default": "everything",
+                "acceptedValues": [
+                  "everything",
+                  "all.obs",
+                  "complete.obs",
+                  "na.or.complete",
+                  "pairwise.complete.obs"
+                ],
+                "acceptsUnambiguousAbbreviations": true,
+                "description": "Missing-observation policy.",
+                "tsType": "(string & {}) | CorUse",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "CovOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample | readonly (readonly number[])[], y?: Sample | readonly (readonly number[])[], options?: CovOptions): number | number[][]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes correlation between two vectors or a correlation matrix among matrix columns.",
+    "details": [
+      "The default method is Pearson and the default missing-value policy is everything.",
+      "Pearson correlation is the product-moment correlation coefficient.",
+      "Spearman correlation is Pearson correlation computed on the ranks.",
+      "Kendall correlation returns Kendall's tau-b.",
+      "For vector inputs x and y, the result is one scalar. For matrix-like inputs, the result is a matrix whose rows correspond to columns of x and whose columns correspond to columns of y; with y omitted, the correlation matrix is computed among columns of x.",
+      "With use everything, missing values propagate to affected entries. all.obs raises an error if any missing observation is present.",
+      "complete.obs removes every row with a missing value across all variables and errors if no complete rows remain. na.or.complete uses the same row deletion but returns NaN entries when no complete rows remain.",
+      "pairwise.complete.obs uses the rows complete for each pair separately.",
+      "Unambiguous prefixes of method and use values are accepted."
+    ],
+    "statisticalNotes": [
+      "Pearson and Spearman covariance use the sample covariance convention with denominator n − 1.",
+      "Correlation is dimensionless and is undefined when either variable has zero variance.",
+      "Pairwise-complete estimates can be based on different observation subsets for different matrix entries; the resulting covariance or correlation matrix need not be positive semidefinite."
+    ]
+  },
+  "result": {
+    "type": "number-or-matrix",
+    "fields": []
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and y have incompatible numbers of observations",
+        "message": "A RangeError reports incompatible dimensions.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "a matrix-like input has rows with different lengths",
+        "message": "A TypeError reports that all matrix rows must have the same length.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "method or use is invalid or an ambiguous abbreviation",
+        "message": "A RangeError reports an invalid method or use argument.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "use is all.obs and any input contains NaN",
+        "message": "A RangeError reports missing observations.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "use is complete.obs and no complete observations remain",
+        "message": "A RangeError reports that no complete element pairs remain.",
+        "kind": "RangeError"
+      },
+      {
+        "when": "options contains a key other than method or use",
+        "message": "An unknown-option TypeError is raised.",
+        "kind": "TypeError"
+      },
+      {
+        "when": "x is a vector and y is omitted",
+        "message": "A TypeError requires both x and y, or a matrix-like x.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "data-vector-or-matrix-input",
+        "label": "First data input",
+        "order": 1
+      },
+      {
+        "argument": "y",
+        "widget": "data-vector-or-matrix-input",
+        "label": "Second data input",
+        "help": "Optional for matrix input; otherwise supply a second vector.",
+        "order": 2
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "label": "Method",
+        "group": "method",
+        "order": 3,
+        "options": [
+          "pearson",
+          "kendall",
+          "spearman"
+        ]
+      },
+      {
+        "argument": "options.use",
+        "widget": "select",
+        "label": "Missing-value policy",
+        "group": "method",
+        "order": 4,
+        "options": [
+          "everything",
+          "all.obs",
+          "complete.obs",
+          "na.or.complete",
+          "pairwise.complete.obs"
+        ]
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "cor",
+      "source": "src/descriptive/cov.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cor.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cor.test.ts",
+        "fixture": "test/fixtures/cor.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "cor",
+        "cases": 112
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "cor",
+        "cases": 24
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "cor",
+        "cases": 36
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\ncor([1, 2, 3, 4], [2, 4, 5, 9]);                         // 0.9647638212377322\ncor([1, 2, 3, 4], [2, 4, 5, 9], { method: \"spearman\" }); // 1\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

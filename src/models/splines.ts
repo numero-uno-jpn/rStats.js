@@ -104,6 +104,9 @@ export interface SplineDesignOptions {
  *
  * @throws RangeError for missing values, too few knots, knots all equal (no interval: the B-splines are not defined;
  *   R returns a row), an invalid ord or derivs, or x outside the inner knots without outerOk.
+ * @param knots Non-decreasing knot sequence defining the B-spline basis.
+ * @param x Evaluation points for the basis functions.
+ * @param options See {@link SplineDesignOptions}; controls spline order, derivatives, and boundary behavior.
  * @category Smoothing
  */
 export function splineDesign(knots: readonly number[], x: readonly number[], options: SplineDesignOptions = {}): number[][] {
@@ -255,6 +258,8 @@ function makeBasis(kind: "bs" | "ns", x: readonly number[], options: SplineBasis
  * ```
  *
  * @throws RangeError for a degree below 1 or no non-missing x.
+ * @param x Numeric predictor values.
+ * @param options See {@link SplineBasisOptions}; controls degree, degrees of freedom, knots, and boundary knots.
  * @category Smoothing
  */
 export function bs(x: readonly number[], options: SplineBasisOptions = {}): SplineBasis {
@@ -274,6 +279,8 @@ export function bs(x: readonly number[], options: SplineBasisOptions = {}): Spli
  * ```
  *
  * @throws RangeError for no non-missing x, all interior knots on a boundary knot, or knots outside the boundary.
+ * @param x Numeric predictor values.
+ * @param options See {@link SplineBasisOptions}; controls degrees of freedom, knots, and boundary knots for the natural spline.
  * @category Smoothing
  */
 export function ns(x: readonly number[], options: Omit<SplineBasisOptions, "degree" | "warnOutside"> = {}): SplineBasis {
@@ -292,6 +299,8 @@ export function ns(x: readonly number[], options: Omit<SplineBasisOptions, "degr
  * predictBasis(ns([1, 2, 3, 4, 5], { df: 2 }), [6]).basis; // [[0.13446, 1.4104]]
  * ```
  *
+ * @param fit Spline basis specification returned by {@link bs} or {@link ns}.
+ * @param newx New predictor values at which to evaluate the stored basis.
  * @category Smoothing
  */
 export function predictBasis(fit: SplineBasis, newx: readonly number[]): SplineBasis {
@@ -401,6 +410,9 @@ export interface InterpSplineOptions {
  * ```
  *
  * @throws RangeError for fewer than 4 points, repeated x, or missing or infinite values.
+ * @param x Numeric predictor values, strictly increasing and without duplicates.
+ * @param y Numeric response values corresponding to `x`.
+ * @param options See {@link InterpSplineOptions}; controls boundary conditions and whether a B-spline representation is returned.
  * @category Smoothing
  */
 export function interpSpline(x: readonly number[], y: readonly number[], options: InterpSplineOptions = {}): SplineObject {
@@ -468,6 +480,9 @@ export interface PeriodicSplineOptions {
  *
  * @throws RangeError for an ord below 2, fewer than ord points, repeated x, missing values, or a range of x not below
  *   the period.
+ * @param x Numeric predictor values spanning less than one period.
+ * @param y Numeric response values corresponding to `x`.
+ * @param options See {@link PeriodicSplineOptions}; controls the period and spline order.
  * @category Smoothing
  */
 export function periodicSpline(x: readonly number[], y: readonly number[], options: PeriodicSplineOptions = {}): BSpline {
@@ -535,6 +550,7 @@ function taylor(c: readonly number[], h: number, deriv: number): number {
  * polySpline(interpSpline([1, 2, 4, 5, 7, 8, 10], [1, 3, 2, 6, 5, 8, 9], { bSpline: true })).coefficients[1]![0]; // 3
  * ```
  *
+ * @param s Spline object to convert to its piecewise-polynomial representation.
  * @category Smoothing
  */
 export function polySpline(s: SplineObject): PolySpline {
@@ -570,6 +586,9 @@ export function polySpline(s: SplineObject): PolySpline {
  * ```
  *
  * @throws RangeError for a derivative outside 0..3 or a missing x.
+ * @param s Spline object to evaluate.
+ * @param x Predictor values at which to evaluate the spline.
+ * @param options Optional derivative order (`deriv`), default 0 for the function itself.
  * @category Smoothing
  */
 export function predictSpline(s: SplineObject, x: readonly number[], options: { deriv?: number } = {}): {
@@ -632,6 +651,7 @@ export function predictSpline(s: SplineObject, x: readonly number[], options: { 
  * ```
  *
  * @throws RangeError for a periodic spline, fewer than 4 knots, or a spline that is not strictly monotone.
+ * @param s Strictly monotone spline object to invert.
  * @category Smoothing
  */
 export function backSpline(s: SplineObject): PolySpline {
@@ -680,6 +700,7 @@ export function backSpline(s: SplineObject): PolySpline {
  * splineKnots(interpSpline([1, 2, 4, 5], [1, 3, 2, 6])); // [1, 2, 4, 5]
  * ```
  *
+ * @param s Spline object whose knot sequence is returned.
  * @category Smoothing
  */
 export function splineKnots(s: SplineObject): number[] {
@@ -695,6 +716,7 @@ export function splineKnots(s: SplineObject): number[] {
  * splineOrder(interpSpline([1, 2, 4, 5], [1, 3, 2, 6])); // 4
  * ```
  *
+ * @param s Spline object whose order is returned.
  * @category Smoothing
  */
 export function splineOrder(s: SplineObject): number {

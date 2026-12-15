@@ -1,0 +1,618 @@
+{
+ "name": "emmeans",
+ "spec": "functions/emmeans/emmeans.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 11341,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 4844,
+  "completion_tokens": 2643,
+  "total_tokens": 7487,
+  "cost": 0.00102405,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00102405,
+   "upstream_inference_prompt_cost": 0.0003633,
+   "upstream_inference_completions_cost": 0.00066075
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 62,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00102405,
+ "ms": 16816,
+ "written": {
+  "labels": 23,
+  "applies": 21,
+  "constraints": 0,
+  "choices": 21,
+  "details": 5,
+  "errors": 5
+ },
+ "rejected": [],
+ "testValues": {
+  "options.by": [
+   "h"
+  ],
+  "options.weights": "proportional",
+  "options.adjust": "tukey",
+  "options.at": {
+   "h": [
+    "u",
+    "v"
+   ]
+  },
+  "options.covReduce": "median",
+  "options.covKeep": 3,
+  "options.nuisance": [
+   "h"
+  ],
+  "options.wtNuis": "proportional",
+  "options.offset": 1.5,
+  "options.lmerDf": "satterthwaite",
+  "options.df": 12,
+  "options.type": "response",
+  "options.regrid": "response",
+  "options.multName": "component",
+  "options.mode": "mean.class",
+  "options.rescale": [
+   10,
+   2
+  ],
+  "options.nesting": {
+   "B": "A"
+  },
+  "options.sigma": 2.5,
+  "options.biasAdjust": true,
+  "options.multLevs": {
+   "time": [
+    "t1",
+    "t2"
+   ]
+  },
+  "options.counterfactuals": [
+   "g"
+  ]
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "object",
+    "label": {
+     "en": "Fitted model",
+     "ja": "当てはめたモデル"
+    }
+   },
+   {
+    "path": "specs",
+    "label": {
+     "en": "Variables of means",
+     "ja": "平均の変数"
+    }
+   },
+   {
+    "path": "options.by",
+    "label": {
+     "en": "By variables",
+     "ja": "by の変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Averaging weights",
+     "ja": "平均化の重み"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "proportional"
+   },
+   {
+    "path": "options.adjust",
+    "label": {
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "tukey"
+   },
+   {
+    "path": "options.at",
+    "label": {
+     "en": "Variable values",
+     "ja": "変数の値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "h": [
+      "u",
+      "v"
+     ]
+    }
+   },
+   {
+    "path": "options.covReduce",
+    "label": {
+     "en": "Covariate reduction",
+     "ja": "共変量の縮約"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "median"
+   },
+   {
+    "path": "options.covKeep",
+    "label": {
+     "en": "Covariates kept as factors",
+     "ja": "因子として残す共変量"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 3
+   },
+   {
+    "path": "options.nuisance",
+    "label": {
+     "en": "Nuisance factors",
+     "ja": "除く因子"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.wtNuis",
+    "label": {
+     "en": "Nuisance weights",
+     "ja": "除く因子の重み"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "proportional",
+    "choices": [
+     {
+      "value": "equal",
+      "en": "Equal weights for nuisance factors",
+      "ja": "除く因子に等しい重み"
+     },
+     {
+      "value": "proportional",
+      "en": "Weights proportional to frequencies",
+      "ja": "頻度に比例した重み"
+     }
+    ]
+   },
+   {
+    "path": "options.offset",
+    "label": {
+     "en": "Offset",
+     "ja": "オフセット"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 1.5
+   },
+   {
+    "path": "options.lmerDf",
+    "label": {
+     "en": "lmer df method",
+     "ja": "lmer の自由度の方法"
+    },
+    "applies": "fitClass == \"lmer\"",
+    "constraint": null,
+    "testValue": "satterthwaite",
+    "choices": [
+     {
+      "value": "kenward-roger",
+      "en": "Kenward-Roger approximation",
+      "ja": "Kenward-Roger 近似"
+     },
+     {
+      "value": "satterthwaite",
+      "en": "Satterthwaite approximation",
+      "ja": "Satterthwaite 近似"
+     },
+     {
+      "value": "asymptotic",
+      "en": "Asymptotic (normal) df",
+      "ja": "漸近 (正規) の自由度"
+     }
+    ]
+   },
+   {
+    "path": "options.df",
+    "label": {
+     "en": "Fixed df",
+     "ja": "固定の自由度"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 12
+   },
+   {
+    "path": "options.type",
+    "label": {
+     "en": "Summary scale",
+     "ja": "要約の尺度"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "response",
+    "choices": [
+     {
+      "value": "link",
+      "en": "Summaries on the link scale",
+      "ja": "リンク尺度で要約"
+     },
+     {
+      "value": "response",
+      "en": "Back-transform summaries by default",
+      "ja": "既定で逆変換して要約"
+     }
+    ]
+   },
+   {
+    "path": "options.regrid",
+    "label": {
+     "en": "Regrid transform",
+     "ja": "regrid の変換"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "response",
+    "choices": [
+     {
+      "value": "identity",
+      "en": "No transformation",
+      "ja": "変換なし"
+     },
+     {
+      "value": "log",
+      "en": "Log transform",
+      "ja": "対数変換"
+     },
+     {
+      "value": "logit",
+      "en": "Logit transform",
+      "ja": "ロジット変換"
+     },
+     {
+      "value": "probit",
+      "en": "Probit transform",
+      "ja": "プロビット変換"
+     },
+     {
+      "value": "cloglog",
+      "en": "Complementary log-log transform",
+      "ja": "補対数ログ変換"
+     },
+     {
+      "value": "sqrt",
+      "en": "Square-root transform",
+      "ja": "平方根変換"
+     },
+     {
+      "value": "response",
+      "en": "Transform to the response scale",
+      "ja": "応答尺度へ変換"
+     }
+    ]
+   },
+   {
+    "path": "options.multName",
+    "label": {
+     "en": "Multivariate factor name",
+     "ja": "多変量の因子の名前"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "component"
+   },
+   {
+    "path": "options.mode",
+    "label": {
+     "en": "Ordinal scale",
+     "ja": "順序モデルの尺度"
+    },
+    "applies": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+    "constraint": null,
+    "testValue": "mean.class",
+    "choices": [
+     {
+      "value": "scale",
+      "en": "Scale model (clm with scale)",
+      "ja": "尺度モデル (尺度を持つ clm)"
+     },
+     {
+      "value": "prob",
+      "en": "Class probabilities",
+      "ja": "各クラスの確率"
+     },
+     {
+      "value": "cum.prob",
+      "en": "Cumulative probabilities",
+      "ja": "累積確率"
+     },
+     {
+      "value": "linear.predictor",
+      "en": "Linear predictor",
+      "ja": "線形予測子"
+     },
+     {
+      "value": "latent",
+      "en": "Latent variable",
+      "ja": "潜在変数"
+     },
+     {
+      "value": "exc.prob",
+      "en": "Exceedance probabilities",
+      "ja": "超過確率"
+     },
+     {
+      "value": "mean.class",
+      "en": "Mean class score",
+      "ja": "クラスの平均値"
+     }
+    ]
+   },
+   {
+    "path": "options.rescale",
+    "label": {
+     "en": "Latent rescaling",
+     "ja": "潜在変数の再スケール"
+    },
+    "applies": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+    "constraint": null,
+    "testValue": [
+     10,
+     2
+    ]
+   },
+   {
+    "path": "options.nesting",
+    "label": {
+     "en": "Nested factors",
+     "ja": "入れ子の因子"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "B": "A"
+    }
+   },
+   {
+    "path": "options.sigma",
+    "label": {
+     "en": "Error SD",
+     "ja": "誤差の SD"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": 2.5
+   },
+   {
+    "path": "options.biasAdjust",
+    "label": {
+     "en": "Bias adjustment",
+     "ja": "偏りの補正"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": true
+   },
+   {
+    "path": "options.multLevs",
+    "label": {
+     "en": "Multivariate factors",
+     "ja": "多変量の因子"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "time": [
+      "t1",
+      "t2"
+     ]
+    }
+   },
+   {
+    "path": "options.counterfactuals",
+    "label": {
+     "en": "Counterfactual variables",
+     "ja": "反事実の変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "g"
+    ]
+   }
+  ],
+  "details": [
+   "specs may be a formula \"~ A\", \"~ A * B\", \"~ A | B\" (B the by variable) or \"~ 1\" for the overall mean, or a variable name or array of names.",
+   "A two-sided formula such as \"pairwise ~ A\" returns an EmmList with the means and their contrasts; options.adjust then sets the contrasts' default adjustment.",
+   "weights may be \"equal\" (default), \"proportional\", \"outer\", \"cells\", \"flat\", or a numeric vector with one weight per combination averaged over; on a counterfactual grid the weights are always the cells'.",
+   "A variable nested in the means' variables is averaged within each of their levels, and the frequencies of \"proportional\" and \"outer\" are those within the levels.",
+   "mode applies only to ordinal fits (clm, clmm, polr); other options such as sigma apply only to fits that have a residual SD."
+  ],
+  "errors": [
+   {
+    "when": "an option name is not among the accepted options",
+    "message": "unknown option 'x' for emmeans",
+    "kind": "RangeError",
+    "call": [
+     "y ~ g",
+     "~ g",
+     {
+      "weigths": "equal"
+     }
+    ]
+   },
+   {
+    "when": "nesting is given for a grid built from the fit (a refGrid or earlier emmeans result)",
+    "message": "'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "emmeans",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           1,
+           2,
+           3,
+           4
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b"
+          ]
+         }
+        ]
+       },
+       "g"
+      ]
+     },
+     "~ g",
+     {
+      "nesting": {
+       "g": "h"
+      }
+     }
+    ]
+   },
+   {
+    "when": "an option of the grid (such as covReduce or nuisance) is given when the model is already a grid",
+    "message": "is an option of the grid: give it to refGrid (or to emmeans",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "refGrid",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           1,
+           2,
+           3,
+           4
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "~ g",
+     {
+      "covReduce": "median"
+     }
+    ]
+   },
+   {
+    "when": "specs names a variable that is not in the grid",
+    "message": "'x' is not a variable of the grid",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "lm",
+      "args": [
+       "y ~ g",
+       {
+        "y": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "g": [
+         "a",
+         "a",
+         "b",
+         "b"
+        ]
+       }
+      ]
+     },
+     "~ z"
+    ]
+   },
+   {
+    "when": "a vector of weights is given with nested factors",
+    "message": "a vector of weights is not supported with nested factors",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "lm",
+      "args": [
+       "y ~ A + A:x",
+       {
+        "y": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "A": [
+         "a",
+         "a",
+         "b",
+         "b"
+        ],
+        "x": [
+         1,
+         1,
+         2,
+         2
+        ]
+       }
+      ]
+     },
+     "~ A",
+     {
+      "weights": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

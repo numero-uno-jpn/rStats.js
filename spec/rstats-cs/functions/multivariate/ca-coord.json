@@ -1,0 +1,616 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.ca-coord",
+    "name": "caCoord",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "result",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CaFit",
+            "description": "Result returned by {@link ca}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CaCoordOptions",
+            "default": {},
+            "description": "See {@link CaCoordOptions}; selects the coordinates and dimensions to return.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"colgab\" | \"colgreen\" | \"colprincipal\" | \"principal\" | \"rowgab\" | \"rowgreen\" | \"rowprincipal\" | \"standard\" | \"symbiplot\" | \"symmetric\"",
+                "default": "standard",
+                "description": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values.",
+                "acceptedValues": [
+                  "symmetric",
+                  "standard",
+                  "principal",
+                  "rowprincipal",
+                  "colprincipal",
+                  "symbiplot",
+                  "rowgab",
+                  "colgab",
+                  "rowgreen",
+                  "colgreen"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "dim",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "One-based dimensions to include.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.dim must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.dim must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rows",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case\n(also `rows: false` with `cols` left out or `false`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cols",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The columns only (`true`, unless `rows` is `true` too); see `rows`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(result: CaFit, options?: CaCoordOptions): CaCoordMaps | CaMatrix",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes row and column coordinates for a correspondence-analysis map.\nEquivalent to R's `ca::cacoord()`.",
+    "details": [
+      "When rows and cols are both omitted or both true, both row and column coordinates are returned; when only rows is true, only row coordinates are returned; in every other case the column coordinates are returned.",
+      "The dim entries are checked as integers that are at least 0 and below the number of retained dimensions of the fit, so the validation accepts zero-based indices, while the description says one-based; the two statements conflict and the accepted index base should be confirmed.",
+      "The result must be a fit produced by ca; the scaling type is checked against the ten listed names only after the options are checked."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.type is not one of the listed coordinate types",
+        "message": "invalid coordinate type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "ca",
+              "args": [
+                [
+                  [
+                    10,
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    8,
+                    1
+                  ],
+                  [
+                    4,
+                    9,
+                    6
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid coordinate type"
+      },
+      {
+        "when": "a dim entry is outside the range of retained dimensions",
+        "message": "subscript out of bounds",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "ca",
+              "args": [
+                [
+                  [
+                    10,
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    8,
+                    1
+                  ],
+                  [
+                    4,
+                    9,
+                    6
+                  ]
+                ]
+              ]
+            },
+            {
+              "dim": [
+                99
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "subscript out of bounds"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "result",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "CA fit",
+        "help": "Result returned by {@link ca}.",
+        "localized": {
+          "ja": {
+            "label": "CA 適合結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Coordinate scaling",
+        "help": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values.",
+        "localized": {
+          "ja": {
+            "label": "座標の尺度化",
+            "help": "行マップと列マップの座標の尺度化方式です。既定は `\"standard\"` です (R の cacoord: その最初の種類)。\"symbiplot\" は両側を特異値の平方根でスケーリングします。"
+          }
+        },
+        "choices": [
+          {
+            "value": "symmetric",
+            "help": "Symmetric scaling of row and column coordinates",
+            "localized": {
+              "ja": {
+                "help": "行と列の座標の対称な尺度化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "standard",
+            "help": "Standard coordinates (default)",
+            "localized": {
+              "ja": {
+                "help": "標準座標 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "principal",
+            "help": "Principal coordinates",
+            "localized": {
+              "ja": {
+                "help": "主座標"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rowprincipal",
+            "help": "Principal coordinates for row map",
+            "localized": {
+              "ja": {
+                "help": "行マップの主座標"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "colprincipal",
+            "help": "Principal coordinates for column map",
+            "localized": {
+              "ja": {
+                "help": "列マップの主座標"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "symbiplot",
+            "help": "Both sides scaled by square roots of singular values",
+            "localized": {
+              "ja": {
+                "help": "両側を特異値の平方根でスケーリング"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rowgab",
+            "help": "Gabriel-style scaling for row map",
+            "localized": {
+              "ja": {
+                "help": "行マップのGabriel型尺度化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "colgab",
+            "help": "Gabriel-style scaling for column map",
+            "localized": {
+              "ja": {
+                "help": "列マップのGabriel型尺度化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rowgreen",
+            "help": "Greenacre-style scaling for row map",
+            "localized": {
+              "ja": {
+                "help": "行マップのGreenacre型尺度化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "colgreen",
+            "help": "Greenacre-style scaling for column map",
+            "localized": {
+              "ja": {
+                "help": "列マップのGreenacre型尺度化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dim",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Dimensions",
+        "help": "One-based dimensions to include.",
+        "localized": {
+          "ja": {
+            "label": "次元",
+            "help": "含める次元の 1 始まりのインデックス。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rows",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Row coordinates",
+        "help": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case\n(also `rows: false` with `cols` left out or `false`).",
+        "localized": {
+          "ja": {
+            "label": "行座標",
+            "help": "行座標のみを返します (`true`。`cols` も `true` の場合を除く)。R の cacoord と同じく、`rows` と `cols` がどちらも省略されたか、どちらも `true` のときは両側、`rows` が `true` のときは行座標、それ以外のすべての場合は列座標です (`rows: false` で `cols` が省略または `false` の場合も同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cols",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Column coordinates",
+        "help": "The columns only (`true`, unless `rows` is `true` too); see `rows`.",
+        "localized": {
+          "ja": {
+            "label": "列座標",
+            "help": "列座標のみを返します (`true`。`rows` も `true` の場合を除く)。`rows` を参照してください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "caCoord",
+      "source": "src/multivariate/ca.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/ca.test.ts",
+      "test/check1351Fixes-p2g.test.ts",
+      "test/fuzz1351-multivariate-ca.test.ts",
+      "test/glm1443-deep-cacoord.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ca.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ca.test.ts",
+        "fixture": "test/fixtures/ca.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-ca",
+        "rFunction": "cacoord",
+        "cases": 400
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

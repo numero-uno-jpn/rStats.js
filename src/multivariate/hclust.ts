@@ -95,6 +95,8 @@ function encode(node: number, n: number): number { return node < n ? -(node + 1)
 /**
  * Hierarchical agglomerative clustering of a dissimilarity structure by one of eight linkage methods.
  * Equivalent to R's `hclust()`.
+ * @param d Dissimilarity result to cluster.
+ * @param options See {@link HclustOptions}; selects the linkage method and tree labels.
  * @category Multivariate analysis
  */
 export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
@@ -218,6 +220,8 @@ export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
 /**
  * Cuts a hierarchical clustering tree into groups, by number of groups or by height.
  * Equivalent to R's `cutree()`.
+ * @param tree Hierarchical clustering tree returned by {@link hclust}.
+ * @param options See {@link CutreeOptions}; specifies the number of groups or a cut height.
  * @category Multivariate analysis
  */
 export function cutree(tree: HclustFit, options: CutreeOptions = {}): CutreeResult {

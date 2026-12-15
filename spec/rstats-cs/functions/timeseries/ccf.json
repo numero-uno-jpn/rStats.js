@@ -1,0 +1,701 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.ccf",
+    "name": "ccf",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "xInput",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "First numeric time series.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "yInput",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "Second numeric time series, paired by observation index with `xInput`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CcfOptions",
+            "default": {},
+            "description": "See {@link CcfOptions}; controls the lag range and missing-value handling.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"correlation\" | \"covariance\"",
+                "default": "correlation",
+                "description": "Statistic to return: correlation or covariance.",
+                "acceptedValues": [
+                  "correlation",
+                  "covariance"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lagMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum absolute lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0 is\nan error. Default floor(10 log10(n / 2)), so one observation without lagMax is an error, as R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "demean",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Whether to subtract each series mean before computing products.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "tsType": "AcfNaAction",
+                "default": "fail",
+                "description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
+                "acceptedValues": [
+                  "fail",
+                  "pass"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "ci",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level used for the white-noise bounds.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.ci must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(xInput: readonly (readonly number[])[] | readonly number[], yInput: readonly (readonly number[])[] | readonly number[], options?: CcfOptions): AcfResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes cross-correlation or cross-covariance of two equal-length series. Lag k pairs x[t+k] with y[t].\nEquivalent to R's `stats::ccf()`.",
+    "details": [
+      "Lag k pairs x[t+k] with y[t], so positive lags use later values of xInput.",
+      "The default maximum lag is floor(10 log10(n / 2)); it is limited to n - 1 and truncated toward zero when fractional.",
+      "With naAction \"pass\", a lag that has no complete pair of observations is returned as NaN.",
+      "Correlations are limited to [-1, 1] because the pairwise covariance divided by each series' own variance can exceed 1 in magnitude.",
+      "The ci option only sets the white-noise bounds reported in the result; it does not change the statistic values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is neither \"correlation\" nor \"covariance\"",
+        "message": "'type' must be 'correlation' or 'covariance'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              4,
+              3,
+              5
+            ],
+            {
+              "type": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' must be 'correlation' or 'covariance'"
+      },
+      {
+        "when": "xInput and yInput have different lengths",
+        "message": "time series must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "time series must have the same length"
+      },
+      {
+        "when": "ci is not strictly between 0 and 1",
+        "message": "'ci' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              4,
+              3,
+              5
+            ],
+            {
+              "ci": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'ci' must be between 0 and 1"
+      },
+      {
+        "when": "naAction is neither \"fail\" nor \"pass\"",
+        "message": "'naAction' must be 'fail' or 'pass'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              4,
+              3,
+              5
+            ],
+            {
+              "naAction": "omit"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'naAction' must be 'fail' or 'pass'"
+      },
+      {
+        "when": "naAction is \"fail\" and xInput contains a missing value",
+        "message": "missing values in object",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "xInput",
+        "widget": "union-input",
+        "order": 1,
+        "label": "First series",
+        "help": "First numeric time series.",
+        "localized": {
+          "ja": {
+            "label": "第1系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "yInput",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Second series",
+        "help": "Second numeric time series, paired by observation index with `xInput`.",
+        "localized": {
+          "ja": {
+            "label": "第2系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Statistic",
+        "help": "Statistic to return: correlation or covariance.",
+        "localized": {
+          "ja": {
+            "label": "統計量",
+            "help": "返す統計量です: 相関または共分散。"
+          }
+        },
+        "choices": [
+          {
+            "value": "correlation",
+            "help": "Return the cross-correlation, bounded to [-1, 1]",
+            "localized": {
+              "ja": {
+                "help": "相互相関を返します (範囲は [-1, 1])"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "covariance",
+            "help": "Return the cross-covariance",
+            "localized": {
+              "ja": {
+                "help": "相互共分散を返します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lagMax",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Maximum lag",
+        "help": "Maximum absolute lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0 is\nan error. Default floor(10 log10(n / 2)), so one observation without lagMax is an error, as R.",
+        "localized": {
+          "ja": {
+            "label": "最大ラグ",
+            "help": "返すラグの絶対値の最大値です (観測単位)。R と同じく n - 1 に制限され、0 に向かって切り捨てられます。0 未満はエラーです。既定は floor(10 log10(n / 2)) なので、lagMax なしの観測 1 つは、R と同じくエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.demean",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Remove means",
+        "help": "Whether to subtract each series mean before computing products.",
+        "localized": {
+          "ja": {
+            "label": "平均を除去",
+            "help": "積を計算する前に各系列の平均を差し引くかどうかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 6,
+        "label": "Missing values",
+        "help": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "欠測値をエラーとするか、対ごとに除外するかを指定します (完全な対のないラグは、R の NA と同じく NaN。対の共分散を各系列自身の分散で割ると 1 を超えうるので、相関は R と同じく [-1, 1] に制限されます)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "fail",
+            "help": "Throw an error if any value is missing",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "pass",
+            "help": "Omit missing values pairwise; affected lags become NaN",
+            "localized": {
+              "ja": {
+                "help": "対ごとに欠測を除外し、影響するラグは NaN にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ci",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Confidence level",
+        "help": "Confidence level used for the white-noise bounds.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "白色雑音の境界に使用する信頼水準です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ccf",
+      "source": "src/timeseries/acf.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/check1351Fixes-p2f.test.ts",
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/acf.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/acf.test.ts",
+        "fixture": "test/fixtures/acf.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "ccf",
+        "cases": 15
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "ccf",
+        "cases": 109
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

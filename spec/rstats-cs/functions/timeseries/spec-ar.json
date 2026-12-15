@@ -1,0 +1,576 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.spec-ar",
+    "name": "specAr",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArResult | readonly number[]",
+            "description": "Numeric series or an autoregressive fit returned by {@link ar}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SpecArOptions",
+            "default": {},
+            "description": "See {@link SpecArOptions}; controls the spectral frequency grid and related settings.",
+            "options": [
+              {
+                "id": "nFreq",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 500,
+                "description": "The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "order",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The order of the autoregression (truncated to an integer, as R; 0, the white noise, for the methods \"ols\" and\n\"mle\", an error for the others, as R). Default: chosen by AIC.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"burg\" | \"mle\" | \"ols\" | \"yule-walker\"",
+                "default": "yule-walker",
+                "description": "The fitting method of {@link ar}. Default `\"yule-walker\"`.",
+                "acceptedValues": [
+                  "yule-walker",
+                  "burg",
+                  "ols",
+                  "mle"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The number of observations per unit of time (positive, as R's ts(); the frequencies are multiplied by it, the density divided). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: ArResult | readonly number[], options?: SpecArOptions): SpecArResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The spectral density of an autoregression fitted to x (or of an {@link ar} fit): var.pred / |1 - sum a_k\ne^{-2 pi i f k}|^2 / frequency at nFreq frequencies from 0 to frequency / 2. Equivalent to R's `spec.ar()`. Only the\nnumbers: nothing is drawn.",
+    "details": [
+      "The frequencies are equally spaced from 0 to frequency / 2, and the density is divided by frequency, so the scale follows the observation rate.",
+      "When order is omitted it is chosen by AIC in the underlying ar fit.",
+      "For the methods ols and mle the order is 0, so the spectrum is flat (white noise).",
+      "A non-integer nFreq is rounded up, as in R; a non-integer order is truncated to an integer."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "nFreq is below 1",
+        "message": "'nFreq' must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              3,
+              2,
+              5,
+              4,
+              6,
+              5,
+              7,
+              6,
+              8
+            ],
+            {
+              "nFreq": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nFreq' must be at least 1"
+      },
+      {
+        "when": "order is negative",
+        "message": "'order.max' must be >= 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              3,
+              2,
+              5,
+              4,
+              6,
+              5,
+              7,
+              6,
+              8
+            ],
+            {
+              "order": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'order.max' must be >= 0"
+      },
+      {
+        "when": "order is not below the length of x",
+        "message": "'order.max' must be < 'n.obs'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              3,
+              2,
+              5,
+              4,
+              6,
+              5,
+              7,
+              6,
+              8
+            ],
+            {
+              "order": 10
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'order.max' must be < 'n.obs'"
+      },
+      {
+        "when": "frequency is 0 or below",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              3,
+              2,
+              5,
+              4,
+              6,
+              5,
+              7,
+              6,
+              8
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'frequency' must be positive"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Series or AR fit",
+        "help": "Numeric series or an autoregressive fit returned by {@link ar}.",
+        "localized": {
+          "ja": {
+            "label": "系列または AR 当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nFreq",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of frequencies",
+        "help": "The number of frequencies from 0 to 0.5 (cycles per observation; a fraction rounded up, as R). Default `500`.",
+        "localized": {
+          "ja": {
+            "label": "周波数の個数",
+            "help": "0 から 0.5 までの周波数の個数です (1 観測あたりのサイクル数。小数は R と同じく切り上げます)。既定は `500`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "number-input",
+        "order": 3,
+        "label": "AR order",
+        "help": "The order of the autoregression (truncated to an integer, as R; 0, the white noise, for the methods \"ols\" and\n\"mle\", an error for the others, as R). Default: chosen by AIC.",
+        "localized": {
+          "ja": {
+            "label": "AR次数",
+            "help": "自己回帰の次数です (R と同じく整数に切り捨てます。\"ols\" と \"mle\" の方法では 0 で、白色雑音になります。それ以外の方法ではエラー。R と同じ)。既定: AIC で選びます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "Fitting method",
+        "help": "The fitting method of {@link ar}. Default `\"yule-walker\"`.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ方法",
+            "help": "{@link ar} の当てはめ方法です。既定は `\"yule-walker\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "yule-walker",
+            "help": "Yule-Walker equations; the default method.",
+            "localized": {
+              "ja": {
+                "help": "Yule-Walker 方程式による当てはめ (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "burg",
+            "help": "Burg's method for the autoregressive coefficients.",
+            "localized": {
+              "ja": {
+                "help": "Burg 法による当てはめ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ols",
+            "help": "Least squares; the order is 0, white noise.",
+            "localized": {
+              "ja": {
+                "help": "最小二乗法による当てはめ。次数は 0 で白色雑音"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "mle",
+            "help": "Maximum likelihood; the order is 0, white noise.",
+            "localized": {
+              "ja": {
+                "help": "最尤法による当てはめ。次数は 0 で白色雑音"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Observations per unit",
+        "help": "The number of observations per unit of time (positive, as R's ts(); the frequencies are multiplied by it, the density divided). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "単位時間あたりの観測数",
+            "help": "単位時間あたりの観測数です (正の値。R の ts() と同じ。周波数にこれを掛け、密度をこれで割ります)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "specAr",
+      "source": "src/timeseries/forecastUtils.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconst lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2.0, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9,\n  1.8, 2.7, 3.0, 2.3, 2.0, 2.0, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1,\n  3.4, 3.0, 2.9];\nconst s = specAr(lh, { nFreq: 3 });\n[s.order, ...s.spec]; // [3, 0.48246, 0.11858, 0.088215]\n```"
+      ],
+      "throws": [
+        "RangeError for a negative order or one not below the length, nFreq below 1, a frequency of 0 or below, or the\nerrors of {@link ar}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/fuzz1351-timeseries-spec.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/ts132spectrum.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132spectrum.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-spec1"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-spec",
+        "rFunction": "spec.ar",
+        "cases": 85
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -67,6 +67,10 @@ export interface AnsariTestOptions extends TestNaActionOptions {
  * ("object 'cint' not found"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the
  * warnings R gives before it stops.
  *
+ * @param x First numeric sample; `NaN` values are omitted.
+ * @param y Second numeric sample; `NaN` values are omitted.
+ * @param options See {@link AnsariTestOptions}.
+ *
  * @example
  * ```ts
  * const r = ansariTest([-2, -1, 1, 2], [-4, -3, 3, 4], { confInt: true });
@@ -86,6 +90,7 @@ export function ansariTest(x: Sample, y: Sample, options?: AnsariTestOptions): H
  *
  * @param formula `"y ~ g"`.
  * @param data The data frame: an object of columns (`null` or `NaN` for a missing value).
+ * @param options See {@link AnsariTestOptions}.
  */
 export function ansariTest(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest;
 export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: AnsariTestOptions = {}): HTest {

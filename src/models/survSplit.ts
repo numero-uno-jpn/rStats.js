@@ -272,6 +272,7 @@ const TMERGE = "tmerge";
  * tmergeCounts(t1).death.trailing; // 2
  * ```
  *
+ * @param x Data frame returned by {@link tmerge}, containing the time-dependent event and covariate columns.
  * @category Survival analysis
  */
 export function tmergeCounts(x: DataFrame): Record<string, Record<TmergeMatchType, number>> {

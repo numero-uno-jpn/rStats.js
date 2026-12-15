@@ -1,0 +1,543 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.odds-ratio",
+    "name": "oddsRatio",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly Counts[]",
+            "description": "A 2 x 2 table of counts as an array of rows.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "OddsRatioOptions",
+            "default": {},
+            "description": "See {@link OddsRatioOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | OddsRatioMethod",
+                "description": "`\"midp\"` (the default: median-unbiased estimate and mid-p exact interval), `\"fisher\"` (conditional MLE and\nFisher's exact interval), `\"wald\"` or `\"score\"` (epiR's score interval). Unambiguous abbreviations accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"midp\" or value == \"fisher\" or value == \"wald\" or value == \"score\"",
+                    "message": "options.method must be one of \"midp\", \"fisher\", \"wald\", \"score\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: readonly Counts[], options?: OddsRatioOptions): OddsRatioResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Odds ratio of a 2 x 2 table with its confidence interval and three p-values of independence. Equivalent to\n`epitools::oddsratio()` in R.\n\nThe table is in epitools' orientation: rows are the exposure (row 1 the reference level) and columns the outcome\n(column 1 without the disease); the odds ratio x11 x22 / (x12 x21) is the same for the transposed table.\n\nMethods (`method`): `\"midp\"` (the default, as epitools: the median-unbiased estimate and the mid-p exact interval\nfrom Fisher's noncentral hypergeometric distribution of x11 given the margins), `\"fisher\"` (the conditional MLE and\nthe exact interval of {@link fisherTest}), `\"wald\"` (the sample odds ratio and Woolf's interval on the log scale;\nas epitools, no zero-cell correction: a zero cell gives an estimate of 0 or Infinity and NaN for the limit that is\nnot defined) and `\"score\"` (the sample odds ratio and the score interval of epiR's `epi.2by2`, Miettinen-Nurminen\nwithout the factor N/(N - 1)). The mid-p and score limits are the roots of their equations to the precision of the\ndoubles (epitools solves with uniroot's tolerance on [0, 1000] and fails beyond and for zero cells; epiR steps by\n0.1%). With a zero cell the mid-p estimate and limits follow the conventions of exact2x2: 0 or Infinity at the end\nof the support.\n\n`pValue` has epitools' three p-values: the two-sided mid-p (twice the smaller one-sided mid-p value), Fisher's\nexact test and Pearson's chi-squared without continuity correction (with R's warning \"Chi-squared approximation may\nbe incorrect\" where an expected count is below 5).",
+    "details": [
+      "The default method is \"midp\", as in epitools; the table is read with rows as exposure (row 1 the reference level) and columns as outcome (column 1 without disease).",
+      "The p-value element pValue holds the two-sided mid-p value, Fisher's exact p-value and Pearson's chi-squared p-value without continuity correction, whatever the method.",
+      "Pearson's chi-squared test issues R's warning \"Chi-squared approximation may be incorrect\" when an expected count is below 5; this is a warning, not an error.",
+      "With a zero cell and method \"wald\", the estimate is 0 or Infinity and a limit that is not defined is NaN, since no zero-cell correction is applied.",
+      "For \"midp\" and \"score\" the limits are roots of their equations to double precision, not the uniroot or 0.1% steps used by epitools and epiR."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the table does not have two rows of two entries",
+        "message": "'table' must be a 2 x 2 table",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'table' must be a 2 x 2 table"
+      },
+      {
+        "when": "an entry of the table is negative",
+        "message": "must be a nonnegative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                -1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'table[0][0]' must be a nonnegative integer"
+      },
+      {
+        "when": "an entry of the table is not an integer",
+        "message": "must be a nonnegative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1.5,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'table[0][0]' must be a nonnegative integer"
+      },
+      {
+        "when": "all entries of the table are zero",
+        "message": "all entries of the table are zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all entries of the table are zero"
+      },
+      {
+        "when": "the method is not one of the listed methods or an unambiguous abbreviation of one",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                56,
+                14
+              ],
+              [
+                48,
+                32
+              ]
+            ],
+            {
+              "method": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “midp”, “fisher”, “wald”, “score”"
+      },
+      {
+        "when": "the method is given as null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                56,
+                14
+              ],
+              [
+                48,
+                32
+              ]
+            ],
+            {
+              "method": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the exact distribution of x11 given the margins has more than 2^23 values",
+        "message": "more than 2^23: use method \"wald\" or \"score\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                5000000,
+                5000000
+              ],
+              [
+                5000000,
+                5000000
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the exact distribution of the 2 x 2 table has 10000001 values, more than 2^23: use method \"wald\" or \"score\""
+      },
+      {
+        "when": "method is \"fisher\" and an entry is above 2^31 - 1",
+        "message": "entries too large for the conditional MLE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                3000000000,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            {
+              "method": "fisher"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'table' has entries too large for the conditional MLE (above 2^31 - 1): use method \"wald\" or \"score\""
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "A 2 x 2 table of counts as an array of rows.",
+        "localized": {
+          "ja": {
+            "label": "分割表",
+            "help": "度数の 2 x 2 表を、行の配列として与えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Estimation method",
+        "help": "`\"midp\"` (the default: median-unbiased estimate and mid-p exact interval), `\"fisher\"` (conditional MLE and\nFisher's exact interval), `\"wald\"` or `\"score\"` (epiR's score interval). Unambiguous abbreviations accepted.",
+        "localized": {
+          "ja": {
+            "label": "推定方法",
+            "help": "`\"midp\"` (既定: 中央値不偏推定値と mid-p の正確な区間)、`\"fisher\"` (条件付き最尤推定値と Fisher の正確な区間)、`\"wald\"`、\nまたは `\"score\"` (epiR のスコア区間)。曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level, in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "oddsRatio",
+      "source": "src/htest/twoByTwo.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = oddsRatio([[56, 14], [48, 32]]);\nr.estimate; // 2.6364237331551914\nr.confInt;  // [1.276159154292712, 5.670866460839431]\nr.pValue;   // { midp: 0.008449442679452648, fisher: 0.012521129749209155, chiSquare: 0.00804508136819659 }\n```"
+      ],
+      "returns": [
+        "See {@link OddsRatioResult}.\nLimits: the exact methods (`\"midp\"`, `\"fisher\"`) need the support of x11 given the margins (min(x11, x22) +\nmin(x12, x21) + 1 values) to be at most 2^23 (about 6 s), and `\"fisher\"` counts of at most 2^31 - 1 (as\n`fisherTest`); the p-values of every method need phyper within its 2^26 terms (counts up to about 1e12)."
+      ],
+      "throws": [
+        "TypeError if the table is not 2 x 2; RangeError for negative or non-integer counts, a table of zeros, a\nlevel outside (0, 1), an unknown method, or a table beyond the limits above."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestA2.test.ts",
+      "test/tests1443b.test.ts",
+      "test/twoByTwo.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/oddsRatio.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/twoByTwo.test.ts",
+        "fixture": "test/fixtures/oddsRatio.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2",
+        "rFunction": "oddsratio",
+        "cases": 121
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -121,6 +121,10 @@ function solve(A: number[][], b: number[]): number[] | null {
  * per cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data
  * frame.
  *
+ * @param x Predictor matrix, with one row per observation.
+ * @param y Numeric response for each observation.
+ * @param options See {@link PprOptions}; `nterms` is required.
+ *
  * @example
  * ```ts
  * const x = [[0.1, 0.4], [0.5, 0.2], [0.9, 0.8], [0.3, 0.9], [0.7, 0.1], [0.2, 0.6], [0.8, 0.5], [0.6, 0.3], [0.4, 0.7], [1, 0.9]];
@@ -134,6 +138,9 @@ function solve(A: number[][], b: number[]): number[] | null {
 export function ppr(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult;
 /**
  * Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).
+ * @param formula Formula with the numeric response on the left and predictors on the right.
+ * @param data Data frame containing the formula variables.
+ * @param options See {@link PprOptions}; `nterms` is required.
  */
 export function ppr(formula: string, data: DataFrame, options: PprOptions): PprResult;
 export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly number[] | DataFrame, options: PprOptions): PprResult {
@@ -163,7 +170,8 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
   const ml = options.maxTerms ?? mu;
   if (!(Number.isInteger(ml) && ml >= mu)) throw new RangeError("ppr: 'max.terms' must be at least 'nterms'");
   // R's ranges: optlevel 0..3 (outside: the nearest end), bass outside 0..10 acts as 0, span below 0 as 0, above 1 as 1
-  const optlevel = Math.min(3, Math.max(0, Math.round(options.optlevel ?? 2)));
+  // (1.45.0, LB18: optlevel truncated towards 0, as R's: 0.5 is 0 and 1.5 is 1, experiments/cs145-lib/p5; it was rounded)
+  const optlevel = Math.min(3, Math.max(0, Math.trunc(options.optlevel ?? 2)));
   const bass0 = options.bass ?? 0, bass = bass0 >= 0 && bass0 <= 10 ? bass0 : 0;
   const span0 = options.span ?? 0, span = span0 <= 0 ? 0 : Math.min(1, span0);
   const method = options.smMethod ?? "supsmu";

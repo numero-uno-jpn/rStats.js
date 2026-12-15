@@ -1,0 +1,494 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.free1way-confint",
+    "name": "free1wayConfint",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Free1wayResult",
+            "description": "Result returned by {@link free1way}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Free1wayConfintOptions",
+            "default": {},
+            "description": "See {@link Free1wayConfintOptions}; controls the confidence level and interval method.",
+            "options": [
+              {
+                "id": "test",
+                "type": "string",
+                "required": false,
+                "tsType": "Free1wayTest",
+                "default": "Permutation",
+                "description": "The test inverted. Default `\"Permutation\"` (two groups only), but `\"Wald\"` for a fit penalised by Jeffreys's prior (`MPL_Jeffreys`), where only `\"Wald\"` is available.",
+                "acceptedValues": [
+                  "LRT",
+                  "Rao",
+                  "Permutation",
+                  "Wald"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The confidence level. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "what",
+                "type": "string",
+                "required": false,
+                "tsType": "\"AUC\" | \"OVL\" | \"PI\" | \"shift\"",
+                "default": "shift",
+                "description": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
+                "acceptedValues": [
+                  "shift",
+                  "PI",
+                  "AUC",
+                  "OVL"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: Free1wayResult, options?: Free1wayConfintOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on\nthe shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test\ncannot be inverted (its statistic never reaches the quantile, as for separated groups) the limits are NaN with R's\nwarning \"failed to compute confidence interval in confint.free1way\" (passed to the warning handler, see\n{@link setWarningHandler }). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;\nR's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).",
+    "details": [
+      "The default test is \"Permutation\", which is available for two groups only; a fit penalised by Jeffreys's prior (MPL_Jeffreys) accepts only \"Wald\".",
+      "Where a test cannot be inverted because its statistic never reaches the quantile (for example with separated groups), the limits are NaN and the warning \"failed to compute confidence interval in confint.free1way\" is passed to the warning handler.",
+      "The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10, so they lie closer to the roots than R's, which differ by about 1e-6.",
+      "With the \"PI\" or \"AUC\" scale the limits map the latent shift to the probability that the second group is larger; \"OVL\" maps them to the overlap of the latent densities."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the permutation interval (default test) is requested for a fit with more than two groups",
+        "message": "permutation confidence intervals only available for 2-sample comparisons",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "free1way",
+              "args": [
+                [
+                  1.1,
+                  2.3,
+                  2.9,
+                  3.4,
+                  4.8,
+                  5.2
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "c",
+                  "c"
+                ]
+              ]
+            },
+            {
+              "test": "Permutation"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "permutation confidence intervals only available for 2-sample comparisons in confint.free1way"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link free1way}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 2,
+        "label": "Test inverted",
+        "help": "The test inverted. Default `\"Permutation\"` (two groups only), but `\"Wald\"` for a fit penalised by Jeffreys's prior (`MPL_Jeffreys`), where only `\"Wald\"` is available.",
+        "localized": {
+          "ja": {
+            "label": "反転する検定",
+            "help": "反転する検定です。既定は `\"Permutation\"` です (2 群のみ)。ただし、Jeffreys の事前分布で罰則をかけた当てはめ (`MPL_Jeffreys`) では `\"Wald\"` で、使えるのは `\"Wald\"` だけです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "LRT",
+            "help": "Invert the likelihood ratio test",
+            "localized": {
+              "ja": {
+                "help": "尤度比検定を反転します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Rao",
+            "help": "Invert Rao's score test",
+            "localized": {
+              "ja": {
+                "help": "Rao のスコア検定を反転します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Permutation",
+            "help": "Invert the permutation test (two groups only)",
+            "localized": {
+              "ja": {
+                "help": "置換検定を反転します (2 群のみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Wald",
+            "help": "Wald interval; only option for Jeffreys fits",
+            "localized": {
+              "ja": {
+                "help": "Wald 区間です。Jeffreys の当てはめで使える唯一の方法です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "The confidence level. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は `0.95` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.what",
+        "widget": "select",
+        "order": 4,
+        "label": "Scale",
+        "help": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
+        "localized": {
+          "ja": {
+            "label": "尺度",
+            "help": "尺度です: \"shift\" (delta、既定)、\"PI\" (= \"AUC\": 潜在尺度で 2 番目の群の方が大きい確率)、\"OVL\" (潜在密度の重なり) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "shift",
+            "help": "Shift on the latent scale (delta, default)",
+            "localized": {
+              "ja": {
+                "help": "潜在尺度でのずれ (delta、既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PI",
+            "help": "Probability the second group is larger",
+            "localized": {
+              "ja": {
+                "help": "2 番目の群の方が大きい確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "AUC",
+            "help": "Same as PI",
+            "localized": {
+              "ja": {
+                "help": "PI と同じです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "OVL",
+            "help": "Overlap of the latent densities",
+            "localized": {
+              "ja": {
+                "help": "潜在密度の重なりです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "free1wayConfint",
+      "source": "src/htest/free1way.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst v = [1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5];\nfree1wayConfint(free1way(v, [...\"aaaaaaaabbbbbbb\"]), { test: \"Wald\" }); // [[-0.38172, 3.4604]]\n```"
+      ],
+      "throws": [
+        "RangeError for the permutation interval with more than two groups."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3t.test.ts",
+      "test/fuzz1351-tests-htestA2fw.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133free1way.test.ts",
+      "test/rest133free1way2.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2fw",
+        "rFunction": "confint.free1way",
+        "cases": 192
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

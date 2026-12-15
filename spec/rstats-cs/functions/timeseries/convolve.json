@@ -1,0 +1,505 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.convolve",
+    "name": "convolve",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConvolveOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "conj",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "R's conj: `true` (default) correlates (the second sequence conjugated in the frequency domain), `false` convolves.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"circular\" | \"filter\" | \"open\"",
+                "default": "circular",
+                "description": "`\"circular\"` (default; equal lengths), `\"open\"` (length n + m - 1) or `\"filter\"` (the middle n - m + 1 values of open).",
+                "acceptedValues": [
+                  "circular",
+                  "open",
+                  "filter"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: ConvolveOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "R's convolve: with the default conj, the correlation r[k] = sum_j x[(j + k) mod n] y[j] (\"circular\"), of the\nzero-padded sequences (\"open\": x preceded by m - 1 zeros, y followed by n - 1), or its middle part (\"filter\", a\nweighted running sum without reversing y). The usual convolution is `convolve(x, [...y].reverse(), { type: \"open\" })`\n(or conj false for \"circular\"). Equivalent to R's `convolve()`. The sums are direct (exact zeros stay zero; R's values\ncome through fft, with errors about 1e-15) and for long inputs through fft. Unlike R, \"filter\" returns the middle\nn - m + 1 values also for m = 1 and n = m (R drops values there) and is an error when y is longer than x (R returns an\nempty vector).",
+    "details": [
+      "The default type is \"circular\", which requires x and y to have equal lengths; \"open\" and \"filter\" accept unequal lengths.",
+      "With type \"filter\", the result has n - m + 1 values, and this also holds when m = 1 or n = m, where R drops values.",
+      "Empty sequences are rejected for every type: when y is empty the error names 'y', and the 'x' check cannot be reached with unequal lengths.",
+      "Direct sums keep exact zeros as zeros; long inputs are computed through fft, which can add errors of about 1e-15 relative to direct sums.",
+      "For a usual convolution, pass the reversed second sequence with conj false or with type \"open\", as in convolve(x, [...y].reverse(), { type: \"open\" })."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is \"circular\" and x and y have different lengths",
+        "message": "length mismatch in convolution",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "length mismatch in convolution"
+      },
+      {
+        "when": "y is empty and type is \"open\"",
+        "message": "'y' must not be empty",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [],
+            {
+              "type": "open"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' must not be empty"
+      },
+      {
+        "when": "type is \"filter\" and y is longer than x",
+        "message": "'y' must not be longer than 'x' for type \"filter\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "type": "filter"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' must not be longer than 'x' for type \"filter\""
+      },
+      {
+        "when": "y is empty and type is \"filter\"",
+        "message": "'y' must not be empty",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [],
+            {
+              "type": "filter"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'y' must not be empty"
+      },
+      {
+        "when": "type is not one of \"circular\", \"open\", \"filter\"",
+        "message": "'type' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            {
+              "type": "same"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' should be one of \"circular\", \"open\", \"filter\""
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Sequence x",
+        "localized": {
+          "ja": {
+            "label": "系列 x"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Sequence y",
+        "localized": {
+          "ja": {
+            "label": "系列 y"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.conj",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Correlation (conj)",
+        "help": "R's conj: `true` (default) correlates (the second sequence conjugated in the frequency domain), `false` convolves.",
+        "localized": {
+          "ja": {
+            "label": "相関 (conj)",
+            "help": "R の conj です: `true` (既定) では相関を計算し (周波数領域で 2 番目の系列を複素共役にします)、`false` では畳み込みを計算します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 4,
+        "label": "Output type",
+        "help": "`\"circular\"` (default; equal lengths), `\"open\"` (length n + m - 1) or `\"filter\"` (the middle n - m + 1 values of open).",
+        "localized": {
+          "ja": {
+            "label": "出力の種類",
+            "help": "`\"circular\"` (既定。長さが等しい場合)、`\"open\"` (長さ n + m - 1)、または `\"filter\"` (open の中央の n - m + 1 個の値) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "circular",
+            "help": "Cyclic correlation of equal-length sequences",
+            "localized": {
+              "ja": {
+                "help": "等しい長さの系列の循環相関"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "open",
+            "help": "Zero-padded full result of length n + m - 1",
+            "localized": {
+              "ja": {
+                "help": "ゼロ詰めした全体の結果 (長さ n + m - 1)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "filter",
+            "help": "Middle n - m + 1 values of the open result",
+            "localized": {
+              "ja": {
+                "help": "open 結果の中央の n - m + 1 個の値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "convolve",
+      "source": "src/timeseries/fft.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconvolve([1, 2, 3, 4, 5], [1, 2, 0, 0, 3]); // [20, 11, 17, 23, 19]\nconvolve([1, 2, 3, 4, 5], [-1, 0, 1], { type: \"open\" }); // [1, 2, 2, 2, 2, -4, -5]\nconvolve([1, 2, 3, 4, 5, 6], [1, 1], { type: \"filter\" }); // [3, 5, 7, 9, 11]\n```"
+      ],
+      "throws": [
+        "RangeError for unequal lengths with \"circular\", an empty x or y with \"open\" or \"filter\", or y longer than x with\n\"filter\"."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-filter.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132fft.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132fft.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-fft"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "convolve",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-filter",
+        "rFunction": "convolve",
+        "cases": 64
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

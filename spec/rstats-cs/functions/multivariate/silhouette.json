@@ -1,0 +1,409 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.silhouette",
+    "name": "silhouette",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "clusters",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "- the cluster code of each observation (integers)",
+            "constraints": [
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "clusters must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "d",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DistResult",
+            "description": "- the dissimilarities between the observations",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(clusters: readonly number[], d: DistResult): SilhouetteResult | null",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Silhouette widths of a clustering: for each observation, how much closer it is to its own cluster than to the\nnearest other one (Rousseeuw 1987), with the summary of `summary.silhouette` (the mean width of each cluster and of\nall). `clusters` are integer codes, one per observation (the `cluster` of {@link kmeans } or the result of\n{@link cutree } can be given as they are); `d` the dissimilarities of the same observations ({@link dist }). Returns\nnull (R's NA) for a single cluster, or as many clusters as observations (with the `summary()` of R's result).\nEquivalent to `cluster::silhouette()` in R.",
+    "details": [
+      "Each observation gets a silhouette width comparing its mean dissimilarity to its own cluster with the smallest mean dissimilarity to any other cluster.",
+      "The result is null (R's NA) when there is only one cluster, or when there are as many clusters as observations.",
+      "The summary gives the mean width of each cluster (clusAvgWidths) and the mean over all observations (avgWidth).",
+      "The clusters argument is checked after missing values are converted by naNumbers, so NaN in clusters is reported as missing."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "clusters is neither an array nor a typed array",
+        "message": "clusters must be an array of integer codes",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            {
+              "$call": "dist",
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "clusters must be an array of integer codes"
+      },
+      {
+        "when": "d is not the result of dist() (not an object with a values array and a numeric size)",
+        "message": "d must be the result of dist()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "d must be the result of dist()"
+      },
+      {
+        "when": "the number of clusters entries differs from the number of observations in d",
+        "message": "clusters and d are incompatible: the clustering has a different number of observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              2
+            ],
+            {
+              "$call": "dist",
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ],
+                  [
+                    4
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "clusters and d are incompatible: the clustering has a different number of observations"
+      },
+      {
+        "when": "a cluster code is missing (NaN)",
+        "message": "clusters must not have missing values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              2
+            ],
+            {
+              "$call": "dist",
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "clusters must not have missing values"
+      },
+      {
+        "when": "a cluster code is not an integer",
+        "message": "clusters must be integer codes",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              2.5
+            ],
+            {
+              "$call": "dist",
+              "args": [
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "clusters must be integer codes"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "clusters",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Cluster codes",
+        "help": "- the cluster code of each observation (integers)",
+        "localized": {
+          "ja": {
+            "label": "クラスタ番号"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "d",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Dissimilarities",
+        "help": "- the dissimilarities between the observations",
+        "localized": {
+          "ja": {
+            "label": "非類似度"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "silhouette",
+      "source": "src/multivariate/silhouette.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nconst x = [1, 2, 3, 10, 11, 12, 30, 31, 40];\nconst s = silhouette([1, 1, 1, 2, 2, 2, 3, 3, 3], dist(x.map((v) => [v])))!;\ns.silWidth[0];     // 0.85\ns.avgWidth;        // 0.80397\ns.clusAvgWidths;   // [0.85046, 0.85046, 0.71098]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster138.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cluster138.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cluster138.test.ts",
+        "fixture": "test/fixtures/cluster138.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-cluster",
+        "rFunction": "silhouette",
+        "cases": 60
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-clusteredge",
+        "rFunction": "silhouette",
+        "cases": 60
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

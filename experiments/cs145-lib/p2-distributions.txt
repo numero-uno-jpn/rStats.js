@@ -1,0 +1,84 @@
+weighted.mean w -1e-6 : 2.50000075 
+weighted.mean w -1 : 4 
+dnbinom prob -1e-06 : NaN [warnings: NaNs produced ] 
+pnbinom prob -1e-06 : NaN [warnings: NaNs produced ] 
+qnbinom prob -1e-06 : NaN [warnings: NaNs produced ] 
+qgeom prob -1e-06 : NaN [warnings: NaNs produced ] 
+rbinom prob -1e-06 : NA NA NA [warnings: NAs produced ] 
+rgeom prob -1e-06 : NA NA NA [warnings: NAs produced ] 
+qsmirnov p -1e-06 : NA 
+dnbinom prob 1.000001 : NaN [warnings: NaNs produced ] 
+pnbinom prob 1.000001 : NaN [warnings: NaNs produced ] 
+qnbinom prob 1.000001 : NaN [warnings: NaNs produced ] 
+qgeom prob 1.000001 : NaN [warnings: NaNs produced ] 
+rbinom prob 1.000001 : NA NA NA [warnings: NAs produced ] 
+rgeom prob 1.000001 : NA NA NA [warnings: NAs produced ] 
+qsmirnov p 1.000001 : NA 
+qhyper m -1 : NaN [warnings: NaNs produced ] 
+qhyper n -1 : NaN [warnings: NaNs produced ] 
+qhyper k -1 : NaN [warnings: NaNs produced ] 
+qwilcox m -1 : NaN [warnings: NaNs produced ] 
+qwilcox n -1 : NaN [warnings: NaNs produced ] 
+qhyper m 0.5 : NaN [warnings: NaNs produced ] 
+qhyper n 0.5 : 8 
+qhyper k 0.5 : 0 
+qwilcox m 0.5 : NaN [warnings: NaNs produced ] 
+qwilcox n 0.5 : NaN [warnings: NaNs produced ] 
+qhyper k 3.5 : 2 
+qmvt df -1e-6 : ERROR f.lower = f(lower) is NA [warnings: NaNs produced ] 
+qmvt df -1 : ERROR f.lower = f(lower) is NA [warnings: NaNs produced ] 
+rWishart n 0.5 : 2 2 1 
+rWishart n 1.5 : 7.2979121860 0.1293589301 0.1293589301 1.0323386175 
+rsignrank nn 2.5 : 37 33 
+sample.int size -1e-6 : 0 
+sample.int size -1 : ERROR invalid 'size' argument 
+sample size -1e-6 : 0 
+besselI x -1e-06 : NaN [warnings: value out of range in 'bessel_i'; NaNs produced ] 
+besselI x -1e-06 nu 1 : NaN [warnings: value out of range in 'bessel_i'; NaNs produced ] 
+besselJ x -1e-06 : NaN [warnings: value out of range in 'bessel_j'; NaNs produced ] 
+besselK x -1e-06 : NaN [warnings: value out of range in 'bessel_k'; NaNs produced ] 
+besselY x -1e-06 : NaN [warnings: value out of range in 'bessel_y'; NaNs produced ] 
+besselI x -1 : NaN [warnings: value out of range in 'bessel_i'; NaNs produced ] 
+besselI x -1 nu 1 : NaN [warnings: value out of range in 'bessel_i'; NaNs produced ] 
+besselJ x -1 : NaN [warnings: value out of range in 'bessel_j'; NaNs produced ] 
+besselK x -1 : NaN [warnings: value out of range in 'bessel_k'; NaNs produced ] 
+besselY x -1 : NaN [warnings: value out of range in 'bessel_y'; NaNs produced ] 
+psigamma deriv -1e-6 : 0.4227843351 
+psigamma deriv 100.0001 : -3.68107014e+127 
+psigamma deriv 101 : NaN [warnings: deriv = 101 > 100 (= n_max); NaNs produced ] 
+psigamma deriv 1.5 : -0.4041138063 
+smooth.spline nknots 4 : 5.990576299 6.000000000 1.004884720 0.700753270 
+smooth.spline nknots 4.000004 : 3.20833332 6.00000400 1.17998341 0.78724292 [warnings: bvalue()  mflag != 0: should never happen! ] 
+smooth.spline nknots 4.5 : 3.20833332 6.50000000 1.17998341 0.78724292 [warnings: bvalue()  mflag != 0: should never happen! ] 
+smooth.spline nknots 4.9 : 3.20833332 6.90000000 1.17998341 0.78724292 [warnings: bvalue()  mflag != 0: should never happen! ] 
+smooth.spline nknots 5 : 6.880850036 7.000000000 0.979295860 0.703250590 
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+spar-finding: non-finite value nan; using BIG value
+smooth.spline nknots 3.9 : ERROR NA lev[]; probably smoothing parameter 'spar' way too large! [warnings: bvalue()  mflag != 0: should never happen! ] 
+mvrnorm n 1.5 : ERROR non-conformable arguments 
+mvrnorm n 2.5 : ERROR non-conformable arguments [warnings: data length [5] is not a sub-multiple or multiple of the number of rows [2] ] 
+mvrnorm n 3.5 : ERROR non-conformable arguments [warnings: data length [7] is not a sub-multiple or multiple of the number of rows [3] ] 
+clmm nAGQ 99 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ 100 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ -100 : ERROR NA/NaN/Inf in foreign function call (arg 13) 
+clmm nAGQ 50 : -41.39748508  50.00000000 

@@ -514,6 +514,8 @@ function checkProb(v: number, name: string): void {
  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
  *
+ * @param options Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.
+ *
  * @example
  * ```ts
  * powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855
@@ -539,6 +541,10 @@ export function powerRocTest(
   // (its own check of the options: their position depends on the form; scripts/option-keys.mjs's OWN_CHECK)
   const opts = isCurve(a) && isCurve(b) ? c : isCurve(a) || (typeof a === "object" && a !== null && "A1" in a) ? b : a;
   checkOptions(opts as Record<string, unknown> | undefined, POWER_ROC_TEST_OPTION_KEYS, "powerRocTest");
+  // 1.45.0 (LB15): an unknown focus is an error in every form, as with two curves (pROC ignores it where no partial AUC
+  // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
+  const focus = (opts as PowerRocTestOptions | undefined)?.focus;
+  if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
   if (isCurve(a)) {
     const o = (b ?? {}) as PowerRocTestOptions;

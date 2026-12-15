@@ -1,0 +1,446 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.nls-anova",
+    "name": "nlsAnova",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "NlsResult[]",
+            "description": "Two or more nested fits to the same observations.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(...fits: NlsResult[]): NlsAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Analysis of variance for nested nonlinear least-squares fits. Equivalent to R's `anova.nls()`.",
+    "details": [
+      "At least two fits are required; the count is checked on the whole argument list, not per element, so the constraint above has no bounds.",
+      "All fits must share the same response, the same observation rows and the same weights; otherwise the call throws.",
+      "The parameter names of each fit must be contained in the names of the next fit, so the models must be nested in increasing parameter dimension.",
+      "The result is a sequential F-test table; the degrees of freedom are the difference in parameter counts and must be positive."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "fewer than two fitted models are passed",
+        "message": "nlsAnova requires at least two fitted models",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ a * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "nlsAnova requires at least two fitted models"
+      },
+      {
+        "when": "fits have different responses, rows or weights",
+        "message": "models were not all fi",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ a * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 1
+                  }
+                }
+              ]
+            },
+            {
+              "$call": "nls",
+              "args": [
+                "z ~ a * x + b",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ],
+                  "z": [
+                    1,
+                    2,
+                    4,
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 1,
+                    "b": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "models were not all fitted to the same observations and weights"
+      },
+      {
+        "when": "a parameter of the first fit is missing from the second fit",
+        "message": "models are not nested",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ a * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 1
+                  }
+                }
+              ]
+            },
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ b * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "b": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "models are not nested"
+      },
+      {
+        "when": "the second fit has no more parameters than the first",
+        "message": "models are not nested in increasing parameter dimension",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ a * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 1
+                  }
+                }
+              ]
+            },
+            {
+              "$call": "nls",
+              "args": [
+                "y ~ a * x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "y": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "start": {
+                    "a": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "models are not nested in increasing parameter dimension"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Nested fits",
+        "help": "Two or more nested fits to the same observations.",
+        "localized": {
+          "ja": {
+            "label": "入れ子の当てはめ",
+            "help": "同じ観測値に対する、2 つ以上の入れ子の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "nlsAnova",
+      "source": "src/models/nls.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst data = { x: [1, 2, 3, 4, 5], y: [2, 3, 5, 7, 8] };\nconst small = nls(\"y ~ a * x\", data, { start: { a: 1 } });\nconst large = nls(\"y ~ a * x + b\", data, { start: { a: 1, b: 0 } });\nnlsAnova(small, large);\n```"
+      ],
+      "returns": [
+        "The sequential F-test table."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-regression-nls.test.ts",
+      "test/nls.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/nls.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/nls.test.ts",
+        "fixture": "test/fixtures/nls.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-nls",
+        "rFunction": "anova.nls",
+        "cases": 33
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

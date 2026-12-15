@@ -1580,6 +1580,196 @@
    "area": "tests",
    "en": "varRoc's Obuchowski variance and powerRocTest's Obuchowski variances added the A-B covariance term that Obuchowski and McClish's equation 4 leaves out on purpose (for conservative sample sizes), so they differed from the paper and pROC (powers too high, sample sizes too small for a full AUC); now equation 4, as R",
    "ja": "varRoc の Obuchowski の分散と powerRocTest の Obuchowski の分散が、Obuchowski と McClish の式 4 が (保守的な標本サイズのため) 意図して外す A-B の共分散の項を入れていて、論文と pROC と違った (全体の AUC で検出力が高すぎ、標本サイズが小さすぎた)。今は式 4 で R と同じ"
+  },
+  {
+   "id": "SI1",
+   "since": "0.8.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "user",
+   "area": "distributions",
+   "en": "sampleInt without weights and without replacement allocated its output before the check of n < 2^31, so a size of 2^32 or more failed with the engine's \"Invalid array length\" instead of rStats.js's message; the error is now the documented one (no draws, no other change)",
+   "ja": "sampleInt の重みなし・非復元の経路が、n < 2^31 の検査より前に出力の配列を確保していて、抽出数 2^32 以上ではエンジンの \"Invalid array length\" が先に出て rStats.js のエラーの文にならなかった。今は文書どおりのエラー (乱数は引かず、ほかの変化はない)"
+  },
+  {
+   "id": "LB1",
+   "since": "0.6.1",
+   "fixed": "1.45.0",
+   "severity": "high",
+   "foundBy": "audit",
+   "area": "descriptive",
+   "en": "pretty with an n near 2^31 (inside its documented range) killed the whole process (V8's \"invalid table size\"); a result of more than 2^27 values is now a RangeError before it is allocated (R stops on its memory: \"cannot allocate vector of size 13.9 Gb\"; D1475)",
+   "ja": "n が 2^31 近く (文書の範囲内) の pretty がプロセスごと落ちた (V8 の \"invalid table size\")。2^27 個を超える結果は確保の前に RangeError になった (R はメモリで止まる: \"cannot allocate vector of size 13.9 Gb\"; D1475)"
+  },
+  {
+   "id": "LB2",
+   "since": "0.6.1",
+   "fixed": "1.45.0",
+   "severity": "high",
+   "foundBy": "audit",
+   "area": "descriptive",
+   "en": "tabulate with nbins (or a largest bin) near 2^31 killed the whole process (heap out of memory); a table of more than 2^27 bins is now a RangeError before it is allocated (R: \"cannot allocate vector of size 8.0 Gb\"; D1475)",
+   "ja": "nbins (または最大の bin) が 2^31 近くの tabulate がプロセスごと落ちた (heap out of memory)。2^27 を超える bin の表は確保の前に RangeError になった (R: \"cannot allocate vector of size 8.0 Gb\"; D1475)"
+  },
+  {
+   "id": "LB3",
+   "since": "1.30.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "smoothing",
+   "en": "smoothSpline with a fractional nknots (4.5) failed with the engine's \"Invalid array length\"; it is now the error \"'nknots' must be an integer\" (R fits nonsense with the warning \"should never happen!\"; D1476)",
+   "ja": "小数の nknots (4.5) の smoothSpline がエンジンの \"Invalid array length\" で失敗した。今は \"'nknots' must be an integer\" のエラー (R は \"should never happen!\" と警告して無意味な当てはめを返す; D1476)"
+  },
+  {
+   "id": "LB4",
+   "since": "1.20.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "timeseries",
+   "en": "diffinv with a fractional lag or differences (1.5, 2.5) failed with the engine's \"Invalid array length\"; they are now truncated, as R, with R's values",
+   "ja": "小数の lag や differences (1.5、2.5) の diffinv がエンジンの \"Invalid array length\" で失敗した。今は R と同じく切り捨て、R と同じ値"
+  },
+  {
+   "id": "LB5",
+   "since": "1.23.0",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "emmeans",
+   "en": "contrast with method trt.vs.ctrl or dunnett and a fractional ref (1.5) returned contrasts against an undefined level (\"a - undefined\" with wrong estimates); it is now the error \"invalid 'ref'\", as emmeans' \"'ref' levels are out of range\"",
+   "ja": "method が trt.vs.ctrl・dunnett で ref が小数 (1.5) の contrast が、存在しない水準との対比 (\"a - undefined\"、誤った推定値) を返した。今は emmeans の \"'ref' levels are out of range\" と同じくエラー \"invalid 'ref'\""
+  },
+  {
+   "id": "LB6",
+   "since": "1.5.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "tests",
+   "en": "epiSsninfb, epiSsninfc, epiSssupb and epiSssupc took an unknown type silently (epiR has no type there: \"unused argument\"); type is now checked in every design, as sidedTest",
+   "ja": "epiSsninfb・epiSsninfc・epiSssupb・epiSssupc が未知の type を黙って受けた (epiR のこれらに type はない: \"unused argument\")。今は sidedTest と同じくどの設計でも type を検査する"
+  },
+  {
+   "id": "LB7",
+   "since": "1.5.0",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "tests",
+   "en": "the epiR sample sizes and powers (epiSsequb, epiSssupb, ...) took alpha 0 or 1, against D1314 (epiSssupb's power was 2 at alpha 1, as epiR's); alpha must now be strictly between 0 and 1",
+   "ja": "epiR の標本サイズ・検出力 (epiSsequb・epiSssupb など) が D1314 に反して alpha 0 や 1 を受けた (alpha 1 で epiSssupb の検出力が epiR と同じく 2)。今は alpha は 0 と 1 の間 (両端を除く)"
+  },
+  {
+   "id": "LB8",
+   "since": "1.35.1",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "meta",
+   "en": "confintRma, predictRma, regtest, predictRmaMv, confintRmaMv and rmaGlmm took a level below 0 (an interval with its ends swapped) or above 100 (NaN); it is now the error \"level must be between 0 and 100\", as metafor's",
+   "ja": "confintRma・predictRma・regtest・predictRmaMv・confintRmaMv・rmaGlmm が 0 未満の level (両端が入れ替わった区間) や 100 超 (NaN) を受けた。今は metafor と同じくエラー \"level must be between 0 and 100\""
+  },
+  {
+   "id": "LB9",
+   "since": "1.35.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "meta",
+   "en": "rmaMv took an unknown Rscale silently when R was not given; it is now checked always, as metafor's (\"'arg' should be one of ...\")",
+   "ja": "R を与えない rmaMv が未知の Rscale を黙って受けた。今は metafor と同じく常に検査する (\"'arg' should be one of ...\")"
+  },
+  {
+   "id": "LB10",
+   "since": "1.17.0",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "loglin and loglm took a negative start and fitted it, with a negative deviance (-12.07); it is now the error \"'start' must be non-negative\" (R: \"incorrect specification of 'table' or 'start'\"; a zero start is still accepted, as R)",
+   "ja": "loglin と loglm が負の start を受けて当てはめ、逸脱度が負になった (-12.07)。今はエラー \"'start' must be non-negative\" (R: \"incorrect specification of 'table' or 'start'\"。0 の start は R と同じく受ける)"
+  },
+  {
+   "id": "LB11",
+   "since": "1.35.1",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "mleProfile with alpha in (1, 2) and no zmax returned the estimate alone; it is now an error, as R's profile (\"missing value where TRUE/FALSE needed\"); alpha 1 still gives the estimate alone, as R",
+   "ja": "zmax なしで alpha が (1, 2) の mleProfile が推定値だけを返した。今は R の profile と同じくエラー (\"missing value where TRUE/FALSE needed\")。alpha 1 は R と同じく推定値だけ"
+  },
+  {
+   "id": "LB12",
+   "since": "0.12.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "regression",
+   "en": "the formula models (lm, glm, multinom, polr, ...) took contrasts that were not an object and read the characters of a string as variable names; it is now a TypeError (R's lm and multinom ignore it with a warning, polr fails; D1477)",
+   "ja": "式をとるモデル (lm・glm・multinom・polr など) がオブジェクトでない contrasts を受け、文字列の文字を変数名として読んだ。今は TypeError (R の lm と multinom は警告して無視、polr は失敗; D1477)"
+  },
+  {
+   "id": "LB13",
+   "since": "1.21.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "plot",
+   "en": "lmDiagnosticsData took a negative idN or one above the number of points; idN is now truncated and must be from 0 to n, as plot.lm's id.n (\"'id.n' must be in {1,..,n}\")",
+   "ja": "lmDiagnosticsData が負の idN や点の数を超える idN を受けた。今は plot.lm の id.n と同じく切り捨てて 0 から n まで (\"'id.n' must be in {1,..,n}\")"
+  },
+  {
+   "id": "LB14",
+   "since": "1.21.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "plot",
+   "en": "funnelPlotData took an unknown reference silently (the common effect, or an rma fit's estimate); it is now an error naming the choices",
+   "ja": "funnelPlotData が未知の reference を黙って受けた (共通効果、または rma の推定値)。今は選択肢を示すエラー"
+  },
+  {
+   "id": "LB15",
+   "since": "1.28.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "tests",
+   "en": "powerRocTest took an unknown focus silently for one curve and for binormal parameters (two curves refused it); it is now an error in every form (pROC ignores it there; D1477)",
+   "ja": "powerRocTest が 1 曲線と binormal のパラメータでは未知の focus を黙って受けた (2 曲線では拒んだ)。今はどの形でもエラー (pROC はそこでは無視; D1477)"
+  },
+  {
+   "id": "LB16",
+   "since": "1.20.0",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "timeseries",
+   "en": "ocsbTest took a negative maxlag (-1 gave a statistic of its own, -0.301 where maxlag 0 gives -2.099) and failed on a fractional one with \"0 (non-NA) cases\"; it is now the error \"'maxlag' must be a non-negative integer\", as forecast's",
+   "ja": "ocsbTest が負の maxlag を受け (-1 で独自の統計量 -0.301、maxlag 0 は -2.099)、小数では \"0 (non-NA) cases\" で失敗した。今は forecast と同じくエラー \"'maxlag' must be a non-negative integer\""
+  },
+  {
+   "id": "LB17",
+   "since": "1.20.0",
+   "fixed": "1.45.0",
+   "severity": "medium",
+   "foundBy": "audit",
+   "area": "timeseries",
+   "en": "monthdays, bizdays and easter took a fractional startYear, startPeriod or n: a year 2000.5 was a leap year for February and a period 1.5 a month of its own (wrong day counts, silently); they must now be integers",
+   "ja": "monthdays・bizdays・easter が小数の startYear・startPeriod・n を受けた: 2000.5 年の 2 月をうるう年とし、1.5 期を独自の月とした (黙って誤った日数)。今は整数でなければならない"
+  },
+  {
+   "id": "LB18",
+   "since": "1.33.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "audit",
+   "area": "smoothing",
+   "en": "ppr rounded a fractional optlevel (0.5 to 1, 2.5 to 3) where R truncates it (0.5 is 0), so 0.5 and 1.5 fitted another backfitting level than R; it is now truncated",
+   "ja": "ppr が小数の optlevel を丸めた (0.5 を 1、2.5 を 3) が R は切り捨てる (0.5 は 0) ので、0.5 と 1.5 で R と違うバックフィットの段階になった。今は切り捨て"
   }
  ]
 }

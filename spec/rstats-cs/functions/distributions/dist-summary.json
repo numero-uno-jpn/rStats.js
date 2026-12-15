@@ -1,0 +1,606 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dist-summary",
+    "name": "distSummary",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "distribution",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "DistName",
+            "description": "Distribution name from the supported distribution catalog.",
+            "acceptedValues": [
+              "norm",
+              "lnorm",
+              "unif",
+              "exp",
+              "gamma",
+              "chisq",
+              "beta",
+              "t",
+              "f",
+              "cauchy",
+              "weibull",
+              "logis",
+              "binom",
+              "pois",
+              "geom",
+              "nbinom",
+              "hyper",
+              "invgamma",
+              "kumar",
+              "pareto",
+              "triang",
+              "laplace",
+              "arcsine"
+            ],
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "acceptedValues": "typescript",
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "params",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Record<string, number | undefined>",
+            "default": {},
+            "description": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(distribution: DistName, params?: Record<string, number | undefined>): DistSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Mean, variance, standard deviation, median, mode, skewness and excess kurtosis of a distribution, given by the\nname of its d/p/q/r functions and their parameters (with the same names and defaults; `gamma` takes `rate` or\n`scale`, `nbinom` takes `prob` or `mu`). Invalid parameters give NaN throughout. The distributions are the central\nones: `ncp` of `chisq`, `beta`, `t` and `f` is not taken (an unknown key, a RangeError).\nNot an R function. R has no function for these summaries; the R references are closed forms checked against\nnumerical moments.",
+    "details": [
+      "Parameter names and defaults are the same as in the d/p/q/r functions of the chosen distribution; omitted or undefined parameters take those defaults.",
+      "For gamma, rate or scale may be given; for nbinom, prob or mu may be given.",
+      "Invalid parameters give NaN for every returned quantity rather than an error.",
+      "For binom with a tie between two modes, the larger value is returned as the mode (for example, size 9 and prob 0.5 gives 5).",
+      "The ncp parameter is not accepted for chisq, beta, t or f; the distributions are central only."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the params object contains a key that the chosen distribution does not take, such as ncp for chisq",
+        "message": "unknown option 'ncp' for distSummary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "chisq",
+            {
+              "ncp": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'ncp' for distSummary (known: df)"
+      },
+      {
+        "when": "the distribution name is not in the supported catalog",
+        "message": "unknown distribution 'foo'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "foo"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown distribution 'foo'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "distribution",
+        "widget": "select",
+        "order": 1,
+        "label": "Distribution",
+        "help": "Distribution name from the supported distribution catalog.",
+        "localized": {
+          "ja": {
+            "label": "分布"
+          }
+        },
+        "choices": [
+          {
+            "value": "norm",
+            "help": "Normal distribution with mean and sd",
+            "localized": {
+              "ja": {
+                "help": "正規分布 (平均と標準偏差)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "lnorm",
+            "help": "Log-normal distribution",
+            "localized": {
+              "ja": {
+                "help": "対数正規分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "unif",
+            "help": "Continuous uniform distribution",
+            "localized": {
+              "ja": {
+                "help": "連続一様分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exp",
+            "help": "Exponential distribution",
+            "localized": {
+              "ja": {
+                "help": "指数分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "gamma",
+            "help": "Gamma distribution, by rate or scale",
+            "localized": {
+              "ja": {
+                "help": "ガンマ分布 (rate または scale)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "chisq",
+            "help": "Central chi-squared distribution",
+            "localized": {
+              "ja": {
+                "help": "中心カイ二乗分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "beta",
+            "help": "Central beta distribution",
+            "localized": {
+              "ja": {
+                "help": "中心ベータ分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "t",
+            "help": "Central Student's t distribution",
+            "localized": {
+              "ja": {
+                "help": "中心 t 分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "f",
+            "help": "Central F distribution",
+            "localized": {
+              "ja": {
+                "help": "中心 F 分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cauchy",
+            "help": "Cauchy distribution",
+            "localized": {
+              "ja": {
+                "help": "コーシー分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "weibull",
+            "help": "Weibull distribution",
+            "localized": {
+              "ja": {
+                "help": "ワイブル分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logis",
+            "help": "Logistic distribution",
+            "localized": {
+              "ja": {
+                "help": "ロジスティック分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "binom",
+            "help": "Binomial distribution",
+            "localized": {
+              "ja": {
+                "help": "二項分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "pois",
+            "help": "Poisson distribution",
+            "localized": {
+              "ja": {
+                "help": "ポアソン分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "geom",
+            "help": "Geometric distribution",
+            "localized": {
+              "ja": {
+                "help": "幾何分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "nbinom",
+            "help": "Negative binomial, by prob or mu",
+            "localized": {
+              "ja": {
+                "help": "負の二項分布 (prob または mu)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "hyper",
+            "help": "Hypergeometric distribution",
+            "localized": {
+              "ja": {
+                "help": "超幾何分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "invgamma",
+            "help": "Inverse gamma distribution",
+            "localized": {
+              "ja": {
+                "help": "逆ガンマ分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "kumar",
+            "help": "Kumaraswamy distribution",
+            "localized": {
+              "ja": {
+                "help": "クマラスワミ分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "pareto",
+            "help": "Pareto distribution",
+            "localized": {
+              "ja": {
+                "help": "パレート分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "triang",
+            "help": "Triangular distribution",
+            "localized": {
+              "ja": {
+                "help": "三角分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "laplace",
+            "help": "Laplace distribution",
+            "localized": {
+              "ja": {
+                "help": "ラプラス分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "arcsine",
+            "help": "Arcsine distribution",
+            "localized": {
+              "ja": {
+                "help": "アークサイン分布"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "params",
+        "widget": "record-input",
+        "order": 2,
+        "label": "Parameters",
+        "help": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.",
+        "localized": {
+          "ja": {
+            "label": "パラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "distSummary",
+      "source": "src/distributions/summary.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndistSummary(\"gamma\", { shape: 2.5, rate: 2 }); // { mean: 1.25, variance: 0.625, ..., mode: 0.75, kurtosis: 2.4 }\ndistSummary(\"binom\", { size: 9, prob: 0.5 }).mode; // 5 (4 and 5 are equally likely: the larger)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/extradist.test.ts",
+      "test/format.test.ts",
+      "test/glm1443-deep-distsummary.test.ts",
+      "test/issue120.test.ts",
+      "test/issue144.test.ts",
+      "test/issue19.test.ts",
+      "test/issue235.test.ts",
+      "test/issue236.test.ts",
+      "test/issue237.test.ts",
+      "test/issue238.test.ts",
+      "test/issue239.test.ts",
+      "test/issue240.test.ts",
+      "test/issue241.test.ts",
+      "test/issue242.test.ts",
+      "test/issue243.test.ts",
+      "test/issue244.test.ts",
+      "test/issue245.test.ts",
+      "test/issue249.test.ts",
+      "test/issue34.test.ts",
+      "test/issue376.test.ts",
+      "test/issue377.test.ts",
+      "test/issue378.test.ts",
+      "test/issue379.test.ts",
+      "test/issue383.test.ts",
+      "test/issue385.test.ts",
+      "test/issue386.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/locationScaleExtremes.test.ts",
+      "test/nan1445.test.ts",
+      "test/review45.test.ts",
+      "test/review46.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/distSummary.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/distSummary.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

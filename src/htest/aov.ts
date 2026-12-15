@@ -289,6 +289,9 @@ export interface ZTestOptions {
  * zTest([5.1, 4.9, 5.6, 5.8, 6.0], { mu: 5, sigmaX: 0.5 }).pValue; // 0.031823127386490346
  * ```
  *
+ * @param x First sample, or the response values for a one-sample / paired test.
+ * @param y Second sample for a two-sample test, or the options object for a one-sample test.
+ * @param options See {@link ZTestOptions}; supplies the null mean, known standard deviation, and alternative.
  * @category Hypothesis tests
  */
 export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOptions = {}): HTest {

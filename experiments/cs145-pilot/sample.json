@@ -1,0 +1,185 @@
+{
+ "rule": "scripts/rstats-cs/pilot-cs145.mjs (header)",
+ "functions": [
+  {
+   "group": "tests",
+   "pick": 1,
+   "name": "timeROCConfint",
+   "spec": "functions/hypothesis-tests/time-roc-confint.json",
+   "options": true,
+   "fuzzCases": 63,
+   "examples": 0
+  },
+  {
+   "group": "tests",
+   "pick": 2,
+   "name": "aov",
+   "spec": "functions/hypothesis-tests/aov.json",
+   "options": true,
+   "fuzzCases": 89,
+   "examples": 2
+  },
+  {
+   "group": "distributions",
+   "pick": 1,
+   "name": "mvrnorm",
+   "spec": "functions/distributions/mvrnorm.json",
+   "options": true,
+   "fuzzCases": 109,
+   "examples": 1
+  },
+  {
+   "group": "distributions",
+   "pick": 2,
+   "name": "getRandomSeed",
+   "spec": "functions/distributions/get-random-seed.json",
+   "options": false,
+   "fuzzCases": 0,
+   "examples": 1
+  },
+  {
+   "group": "descriptive",
+   "pick": 1,
+   "name": "boxplotStats",
+   "spec": "functions/descriptive/boxplot-stats.json",
+   "options": true,
+   "fuzzCases": 72,
+   "examples": 1
+  },
+  {
+   "group": "descriptive",
+   "pick": 2,
+   "name": "cummax",
+   "spec": "functions/descriptive/cummax.json",
+   "options": false,
+   "fuzzCases": 42,
+   "examples": 1
+  },
+  {
+   "group": "regression/glm",
+   "pick": 1,
+   "name": "betaregConfint",
+   "spec": "functions/models/betareg-confint.json",
+   "options": true,
+   "fuzzCases": 95,
+   "examples": 1
+  },
+  {
+   "group": "regression/glm",
+   "pick": 2,
+   "name": "clmVcov",
+   "spec": "functions/models/clm-vcov.json",
+   "options": false,
+   "fuzzCases": 0,
+   "examples": 1
+  },
+  {
+   "group": "mixed",
+   "pick": 1,
+   "name": "clmm",
+   "spec": "functions/mixed/clmm.json",
+   "options": true,
+   "fuzzCases": 173,
+   "examples": 1
+  },
+  {
+   "group": "mixed",
+   "pick": 2,
+   "name": "lmer",
+   "spec": "functions/mixed/lmer.json",
+   "options": true,
+   "fuzzCases": 76,
+   "examples": 1
+  },
+  {
+   "group": "emmeans",
+   "pick": 1,
+   "name": "emmeans",
+   "spec": "functions/emmeans/emmeans.json",
+   "options": true,
+   "fuzzCases": 885,
+   "examples": 3
+  },
+  {
+   "group": "emmeans",
+   "pick": 2,
+   "name": "pairs",
+   "spec": "functions/emmeans/pairs.json",
+   "options": true,
+   "fuzzCases": 315,
+   "examples": 1
+  },
+  {
+   "group": "multivariate",
+   "pick": 1,
+   "name": "princomp",
+   "spec": "functions/multivariate/princomp.json",
+   "options": true,
+   "fuzzCases": 170,
+   "examples": 1
+  },
+  {
+   "group": "multivariate",
+   "pick": 2,
+   "name": "princompPredict",
+   "spec": "functions/multivariate/princomp-predict.json",
+   "options": false,
+   "fuzzCases": 42,
+   "examples": 1
+  },
+  {
+   "group": "timeseries",
+   "pick": 1,
+   "name": "kalmanLike",
+   "spec": "functions/timeseries/kalman-like.json",
+   "options": true,
+   "fuzzCases": 72,
+   "examples": 1
+  },
+  {
+   "group": "timeseries",
+   "pick": 2,
+   "name": "kernelCoefficients",
+   "spec": "functions/timeseries/kernel-coefficients.json",
+   "options": false,
+   "fuzzCases": 0,
+   "examples": 1
+  },
+  {
+   "group": "meta",
+   "pick": 1,
+   "name": "discomb",
+   "spec": "functions/hypothesis-tests/discomb.json",
+   "options": true,
+   "fuzzCases": 40,
+   "examples": 0
+  },
+  {
+   "group": "meta",
+   "pick": 2,
+   "name": "netcomb",
+   "spec": "functions/hypothesis-tests/netcomb.json",
+   "options": true,
+   "fuzzCases": 39,
+   "examples": 0
+  },
+  {
+   "group": "survival/other",
+   "pick": 1,
+   "name": "coxph",
+   "spec": "functions/hypothesis-tests/coxph.json",
+   "options": true,
+   "fuzzCases": 141,
+   "examples": 2
+  },
+  {
+   "group": "survival/other",
+   "pick": 2,
+   "name": "glmResiduals",
+   "spec": "functions/hypothesis-tests/glm-residuals.json",
+   "options": true,
+   "fuzzCases": 0,
+   "examples": 2
+  }
+ ]
+}

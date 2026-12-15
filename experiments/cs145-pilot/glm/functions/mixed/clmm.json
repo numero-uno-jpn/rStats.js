@@ -1,0 +1,1131 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm",
+    "name": "clmm",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`.",
+            "constraints": [],
+            "llmModel": "z-ai/glm-5.3-flash",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "z-ai/glm-5.3-flash",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClmmOptions",
+            "default": {},
+            "description": "The link, threshold structure, weights, quadrature, start, contrasts and levels.",
+            "options": [
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "ClmLink",
+                "default": "logit",
+                "description": "The link. Default `\"logit\"`.",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cauchit",
+                  "cloglog",
+                  "loglog"
+                ],
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "threshold",
+                "type": "string",
+                "required": false,
+                "tsType": "ClmThreshold",
+                "default": "flexible",
+                "description": "The structure of the thresholds. Default `\"flexible\"`.",
+                "acceptedValues": [
+                  "symmetric",
+                  "flexible",
+                  "symmetric2",
+                  "equidistant"
+                ],
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Non-negative case weights, or the name of a data column.",
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "z-ai/glm-5.3-flash"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nAGQ",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:\nnon-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:\n0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's\nnon-adaptive rule with one point does not depend on the variance, which stays at its start.",
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "description": "Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries).",
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, DesignContrast>",
+                "description": "Contrasts for factors of the fixed effects.",
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "Explicit level orders (the response's too: the order of its categories).",
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "conditional": "always",
+                "llmModel": "z-ai/glm-5.3-flash",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: ClmmOptions): ClmmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).",
+    "details": [
+      "nAGQ is rounded half to even as in R, so 0.5 becomes 0; both 0 and 1 give the Laplace approximation, while -1 after rounding is a RangeError because R's one-point non-adaptive rule does not depend on the variance, which would stay at its start.",
+      "Quadrature (nAGQ > 1 adaptive, nAGQ < -1 non-adaptive) is only available with a single random-effects term with one column.",
+      "The response must be a factor with at least 2 levels having positive weight, and the weights must be finite and non-negative.",
+      "start must have one entry per threshold, fixed effect and tau parameter (log standard deviation for a single scalar term, else the Cholesky factors' entries); a RangeError about separation or degeneracy is thrown when the likelihood cannot be evaluated at the start or the Laplace approximation is not defined at the estimates.",
+      "Rows with a missing value in a model variable are dropped by default (naAction \"omit\")."
+    ],
+    "llmModel": "z-ai/glm-5.3-flash",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "link is not one of the five supported links",
+        "message": "'link' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (1 | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "link": "log"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\""
+      },
+      {
+        "when": "threshold is not one of the four supported structures",
+        "message": "'threshold' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (1 | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "threshold": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\""
+      },
+      {
+        "when": "nAGQ is not finite, is -1 after rounding, or has absolute value above 100",
+        "message": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (1 | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "nAGQ": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100"
+      },
+      {
+        "when": "data is not an object of columns",
+        "message": "data must be an object of columns",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (1 | s)",
+            5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "data must be an object of columns"
+      },
+      {
+        "when": "the formula has no response",
+        "message": "the formula must have a response",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "~ x + (1 | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "the formula must have a response"
+      },
+      {
+        "when": "the response of the formula is not a factor",
+        "message": "response in 'formula' needs to be a factor",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "x ~ y + (1 | s)",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "response in 'formula' needs to be a factor"
+      },
+      {
+        "when": "a weight is negative, NA, NaN or infinite",
+        "message": "negative weights or weights of NA, NaN or Inf are not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (1 | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "weights": [
+                -1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "negative weights or weights of NA, NaN or Inf are not allowed"
+      },
+      {
+        "when": "quadrature (|nAGQ| > 1) is requested without a single random-effects term with one column",
+        "message": "Quadrature methods are only available with a single random effects term with one column",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + (x | s)",
+            {
+              "y": [
+                "lo",
+                "hi",
+                "lo",
+                "hi",
+                "mid",
+                "lo"
+              ],
+              "x": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "s": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "nAGQ": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "z-ai/glm-5.3-flash",
+        "observedMessage": "Quadrature methods are only available with a single random effects term with one column"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "z-ai/glm-5.3-flash",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "A formula such as `\"rating ~ temp + contact + (1 | judge)\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "`\"rating ~ temp + contact + (1 | judge)\"` のような式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.link",
+        "widget": "select",
+        "order": 3,
+        "label": "Link function",
+        "help": "The link. Default `\"logit\"`.",
+        "localized": {
+          "ja": {
+            "label": "リンク関数",
+            "help": "リンクです。既定は `\"logit\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "logit",
+            "help": "Logistic link (default)",
+            "localized": {
+              "ja": {
+                "help": "ロジットリンク (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Standard normal link",
+            "localized": {
+              "ja": {
+                "help": "標準正規リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cauchit",
+            "help": "Cauchy link",
+            "localized": {
+              "ja": {
+                "help": "コーシーリンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log link",
+            "localized": {
+              "ja": {
+                "help": "補対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglog",
+            "help": "Log-log link",
+            "localized": {
+              "ja": {
+                "help": "対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.threshold",
+        "widget": "select",
+        "order": 4,
+        "label": "Threshold structure",
+        "help": "The structure of the thresholds. Default `\"flexible\"`.",
+        "localized": {
+          "ja": {
+            "label": "閾値の構造",
+            "help": "閾値の構造です。既定は `\"flexible\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "symmetric",
+            "help": "Symmetric thresholds",
+            "localized": {
+              "ja": {
+                "help": "対称な閾値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "flexible",
+            "help": "Unrestricted thresholds (default)",
+            "localized": {
+              "ja": {
+                "help": "制約のない閾値 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "symmetric2",
+            "help": "Symmetric thresholds, other parameterization",
+            "localized": {
+              "ja": {
+                "help": "対称な閾値 (別のパラメータ化)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "equidistant",
+            "help": "Equally spaced thresholds",
+            "localized": {
+              "ja": {
+                "help": "等間隔の閾値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Case weights",
+        "help": "Non-negative case weights, or the name of a data column.",
+        "localized": {
+          "ja": {
+            "label": "ケースの重み",
+            "help": "非負の観測値の重み、またはデータ列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.nAGQ",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Quadrature points",
+        "help": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:\nnon-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:\n0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's\nnon-adaptive rule with one point does not depend on the variance, which stays at its start.",
+        "localized": {
+          "ja": {
+            "label": "求積点数",
+            "help": "1 (既定) の場合は Laplace 近似です。K > 1 の場合は、K 個の点による適応的 Gauss-Hermite 求積です。K < −1 の場合は、|K| 個の点による非適応的な求積です (変量効果の項が 1 つのスカラーの場合のみ)。R と同じく整数に丸められます (偶数への丸め: 0.5 は 0、1.5 は 2)。0 は、R と同じく Laplace 近似です。(丸めた後で) −1 は RangeError です: R の 1 点の非適応的な規則は分散に依存せず、分散は開始値のままになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.start",
+        "widget": "numeric-vector-input",
+        "order": 7,
+        "label": "Starting values",
+        "help": "Starting values c(alpha, beta, tau): tau as R's (log standard deviation for one scalar term, else the Cholesky factors' entries).",
+        "localized": {
+          "ja": {
+            "label": "初期値",
+            "help": "初期値 c(alpha, beta, tau) です。tau は R と同じです (変量効果の項が 1 つのスカラーの場合は標準偏差の対数、それ以外の場合は Cholesky 因子の要素です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Factor contrasts",
+        "help": "Contrasts for factors of the fixed effects.",
+        "localized": {
+          "ja": {
+            "label": "因子の対比",
+            "help": "固定効果の因子の対比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 9,
+        "label": "Level orders",
+        "help": "Explicit level orders (the response's too: the order of its categories).",
+        "localized": {
+          "ja": {
+            "label": "水準の順序",
+            "help": "水準の順序を明示します (応答変数の分も含み、カテゴリの順序になります)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 10,
+        "label": "Missing values",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values (default)",
+            "localized": {
+              "ja": {
+                "help": "欠測のある行を除く (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows, pad per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力を NaN で詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "z-ai/glm-5.3-flash"
+      }
+    ],
+    "llmModel": "z-ai/glm-5.3-flash",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmm",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nconst fit = clmm(\"y ~ x + (1 | s)\", d, { levels });\nfit.beta; // { x: 0.60410 }\nfit.stDev; // [2.4797]\n```"
+      ],
+      "returns": [
+        "The fit (R's `clmm` object)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-mclmm.test.ts",
+      "test/debug144-emmeans.test.ts",
+      "test/degenerate134b-followups.test.ts",
+      "test/guide03.test.ts",
+      "test/naaction143review.test.ts",
+      "test/options134.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-clmm",
+        "rFunction": "clmm",
+        "cases": 145
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "clmm",
+        "cases": 28
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -225,6 +225,8 @@ export function dist(
 /**
  * Convert a square matrix using only its lower triangle. Equivalent to R's `as.dist()`.
  * An existing DistResult is returned unchanged.
+ * @param x Distance result or square numeric dissimilarity matrix.
+ * @param options See {@link AsDistOptions}; controls diagonal and upper-triangle handling.
  * @category Multivariate analysis
  */
 export function asDist(

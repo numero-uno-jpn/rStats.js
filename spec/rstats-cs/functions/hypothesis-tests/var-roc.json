@@ -1,0 +1,556 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.var-roc",
+    "name": "varRoc",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "curve",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "A curve from {@link roc }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "VarRocOptions",
+            "default": {},
+            "description": "See {@link VarRocOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"bootstrap\" | \"delong\" | \"obuchowski\" | (string & {})",
+                "defaultExpression": "delong",
+                "description": "`\"delong\"` (default for a full AUC), `\"bootstrap\"` (default for a partial AUC) or `\"obuchowski\"` (binormal);\nabbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"delong\" or value == \"bootstrap\" or value == \"obuchowski\"",
+                    "message": "options.method must be one of \"delong\", \"bootstrap\", \"obuchowski\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "partialAuc",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The limits of a partial AUC, as {@link auc}'s `partialAuc`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "focus",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+                "defaultExpression": "specificity",
+                "description": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"sensitivity\" or value == \"specificity\"",
+                    "message": "options.focus must be one of \"sensitivity\", \"specificity\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "McClish's standardisation of the partial AUC. Default `false`.",
+                "conditional": "partialAuc != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bootN",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2000,
+                "description": "Number of bootstrap replicates. Default `2000`.",
+                "conditional": "method == \"bootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "bootStratified",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "conditional": "method == \"bootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(curve: RocResult, options?: VarRocOptions): VarRocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it\nis DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with\n`setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which\nleaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs\nfrom {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;\nmeant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC\nObuchowski's variance is\nscaled by the correction (pROC returns the uncorrected one).",
+    "details": [
+      "Without a partial AUC, the default method is DeLong; with options.partialAuc, the default is the bootstrap.",
+      "The Obuchowski method uses the binormal variance and omits the covariance of A and B, as pROC does; for a full AUC it is larger than the covariance of the curve with itself.",
+      "With options.correct set, the Obuchowski variance is scaled by the McClish correction, whereas pROC returns the uncorrected value.",
+      "The method argument also accepts abbreviations of its three names.",
+      "The variance is computed from bootstrap replicates when the bootstrap method is used, using bootN replicates (default 2000) and bootStratified (default true)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the curve has fewer than 2 controls or fewer than 2 cases",
+        "message": "needs at least 2 controls and 2 cases",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "DeLong's variance needs at least 2 controls and 2 cases"
+      },
+      {
+        "when": "an option name is not one of the known option names",
+        "message": "unknown option 'foo' for varRoc",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for varRoc (known: method, partialAuc, focus, correct, bootN, bootStratified)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "curve",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "ROC curve",
+        "help": "A curve from {@link roc }.",
+        "localized": {
+          "ja": {
+            "label": "ROC 曲線",
+            "help": "{@link roc} から得られる曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Variance method",
+        "help": "`\"delong\"` (default for a full AUC), `\"bootstrap\"` (default for a partial AUC) or `\"obuchowski\"` (binormal);\nabbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "分散の方法",
+            "help": "`\"delong\"` (全体の AUC の場合の既定)、`\"bootstrap\"` (部分 AUC の場合の既定)、または `\"obuchowski\"` (二正規) です。省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.partialAuc",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Partial AUC limits",
+        "help": "The limits of a partial AUC, as {@link auc}'s `partialAuc`.",
+        "localized": {
+          "ja": {
+            "label": "部分 AUC の限界",
+            "help": "部分 AUC の限界です。{@link auc} の `partialAuc` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.focus",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Partial AUC axis",
+        "help": "The axis of `partialAuc`: `\"specificity\"` (default) or `\"sensitivity\"`.",
+        "localized": {
+          "ja": {
+            "label": "部分 AUC の軸",
+            "help": "`partialAuc` の軸です。`\"specificity\"` (既定) または `\"sensitivity\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Correct partial AUC",
+        "help": "McClish's standardisation of the partial AUC. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "部分 AUC を補正",
+            "help": "部分 AUC の McClish による標準化です。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootN",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Bootstrap replicates",
+        "help": "Number of bootstrap replicates. Default `2000`.",
+        "localized": {
+          "ja": {
+            "label": "ブートストラップの反復回数",
+            "help": "ブートストラップの反復回数。既定は `2000`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootStratified",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Stratified resampling",
+        "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
+        "localized": {
+          "ja": {
+            "label": "層別の再標本化",
+            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "varRoc",
+      "source": "src/htest/rocVar.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] });\nvarRoc(r).value; // 0.017394179894179893\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-Croc.test.ts",
+      "test/guide06.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide06.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide06.test.ts",
+        "fixture": "test/fixtures/guide06.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "var.roc",
+        "cases": 145
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

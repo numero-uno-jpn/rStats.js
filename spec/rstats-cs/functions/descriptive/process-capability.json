@@ -1,0 +1,612 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.process-capability",
+    "name": "processCapability",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "chart",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QccResult",
+            "description": "an xbar or xbar.one chart ({@link qcc })",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == \"xbar\" or value == \"xbar.one\"",
+                "message": "chart must be one of \"xbar\", \"xbar.one\"",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "specLimits",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly [number, number] | readonly number[]",
+            "description": "[LSL, USL]; NaN for a one-sided specification",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ProcessCapabilityOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "target",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The target (default the middle of the specification limits).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "stdDev",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The within-group standard deviation (default the chart's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nsigmas",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of sigmas (default the chart's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confidenceLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The level of the confidence intervals, in (0, 1) (default 0.95).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confidenceLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(chart: QccResult, specLimits: readonly [number, number] | readonly number[], options?: ProcessCapabilityOptions): ProcessCapabilityResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and\nCp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's\n(nu = n (1 + d^2) / (1 + 2 d^2)). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4\nare reported as 0.\n\nEquivalent to `qcc::process.capability()` in R.",
+    "details": [
+      "The target defaults to the midpoint of the specification limits; stdDev and nsigmas default to the values of the chart.",
+      "A specification limit given as NaN marks a one-sided specification; with one limit missing, Cp, Cp_k and Cpm are NaN and only the one-sided indices are meaningful.",
+      "Expected fractions below 1e-4 are reported as 0, as in qcc.",
+      "The confidence intervals use the level given by confidenceLevel; the one-sided quantile is qnorm(confidenceLevel)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the chart is not an xbar or xbar.one chart",
+        "message": "Process Capability Analysis only available for charts type \"xbar\" and \"xbar.one\" charts",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  1,
+                  0,
+                  2,
+                  1,
+                  0,
+                  3
+                ],
+                {
+                  "type": "p"
+                }
+              ]
+            },
+            [
+              9,
+              11
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "specLimits does not have exactly two elements",
+        "message": "specLimits must be [LSL, USL]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ]
+                ],
+                {
+                  "type": "xbar"
+                }
+              ]
+            },
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "specLimits must be [LSL, USL]"
+      },
+      {
+        "when": "both specification limits are NaN",
+        "message": "invalid specification limits",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ]
+                ],
+                {
+                  "type": "xbar"
+                }
+              ]
+            },
+            [
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid specification limits"
+      },
+      {
+        "when": "confidenceLevel is not strictly between 0 and 1",
+        "message": "the argument confidence.level must be a value between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ]
+                ],
+                {
+                  "type": "xbar"
+                }
+              ]
+            },
+            [
+              9,
+              11
+            ],
+            {
+              "confidenceLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the argument confidence.level must be a value between 0 and 1"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "chart",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Control chart",
+        "help": "an xbar or xbar.one chart ({@link qcc })",
+        "localized": {
+          "ja": {
+            "label": "管理図",
+            "help": "xbar または xbar.one 管理図 ({@link qcc})"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "specLimits",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Specification limits",
+        "help": "[LSL, USL]; NaN for a one-sided specification",
+        "localized": {
+          "ja": {
+            "label": "規格限界",
+            "help": "[LSL, USL]。片側規格では NaN"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.target",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Target value",
+        "help": "The target (default the middle of the specification limits).",
+        "localized": {
+          "ja": {
+            "label": "目標値",
+            "help": "目標値です (既定は規格限界の中央)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stdDev",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Within-group standard deviation",
+        "help": "The within-group standard deviation (default the chart's).",
+        "localized": {
+          "ja": {
+            "label": "群内標準偏差",
+            "help": "群内の標準偏差です (既定は管理図のもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsigmas",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Number of sigmas",
+        "help": "The number of sigmas (default the chart's).",
+        "localized": {
+          "ja": {
+            "label": "標準偏差の数",
+            "help": "標準偏差の数です (既定は管理図のもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confidenceLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "The level of the confidence intervals, in (0, 1) (default 0.95).",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼区間の水準で、(0, 1) の範囲です (既定は 0.95)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "processCapability",
+      "source": "src/descriptive/qccTools.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3a.test.ts",
+      "test/degenerate134-descriptive.test.ts",
+      "test/fuzz1351-descriptive-qcc.test.ts",
+      "test/qcc.test.ts",
+      "test/qccbt118Edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qcc.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "process.capability",
+        "cases": 303
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

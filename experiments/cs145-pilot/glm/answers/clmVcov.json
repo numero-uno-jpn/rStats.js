@@ -1,0 +1,64 @@
+{
+ "name": "clmVcov",
+ "spec": "functions/models/clm-vcov.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 1899,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1681,
+  "completion_tokens": 217,
+  "total_tokens": 1898,
+  "cost": 0.000161345,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000161345,
+   "upstream_inference_prompt_cost": 0.000109265,
+   "upstream_inference_completions_cost": 0.00005208
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 76,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000161345,
+ "ms": 1081,
+ "written": {
+  "labels": 1,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 4,
+  "errors": 0
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "CLM fit",
+     "ja": "CLM 当てはめ"
+    },
+    "constraint": null
+   }
+  ],
+  "details": [
+   "The result is the covariance matrix of the estimated coefficients, computed as the inverse of the observed information.",
+   "Aliased (non-estimable) coefficients are left out of the returned matrix.",
+   "Entries of the covariance matrix beyond the double-precision range overflow to ±Infinity.",
+   "The fit must be produced by clm; the example shows indexing values[0][0] of the returned matrix."
+  ],
+  "errors": []
+ }
+}

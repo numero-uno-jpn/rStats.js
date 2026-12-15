@@ -1,0 +1,688 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.kmeans",
+    "name": "kmeans",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "KmeansInputTable | Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[]",
+            "description": "Observations to cluster, supplied as rows, a matrix, or a labeled table.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "centersInput",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "number | readonly (readonly number[])[] | readonly number[]",
+            "description": "Number of clusters or initial cluster centers.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "centersInput must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KmeansOptions",
+            "default": {},
+            "description": "See {@link KmeansOptions}; selects the algorithm, initialization, and iteration controls.",
+            "options": [
+              {
+                "id": "algorithm",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "Hartigan-Wong",
+                "description": "Clustering algorithm; a unique prefix is accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"Hartigan-Wong\" or value == \"Lloyd\" or value == \"Forgy\" or value == \"MacQueen\"",
+                    "message": "options.algorithm must be one of \"Hartigan-Wong\", \"Lloyd\", \"Forgy\", \"MacQueen\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "iterMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "Maximum number of algorithm iterations (R's iter.max).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.iterMax must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nstart",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Number of random initial starts when centers is a count.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: KmeansInputTable | Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[], centersInput: number | readonly (readonly number[])[] | readonly number[], options?: KmeansOptions): KmeansFit",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "K-means clustering by the Hartigan-Wong, Lloyd, Forgy or MacQueen algorithm.\nEquivalent to R's `kmeans()`.",
+    "details": [
+      "x must be a non-empty matrix in which every row has the same length, and all values must be finite; NaN and infinite values are rejected.",
+      "centersInput is either a number of clusters, which is then drawn from the data, or a matrix of initial centers; initial centers must have the same number of columns as x, be finite, and be pairwise distinct.",
+      "The nstart option only matters when centersInput is a count; the documentation gives no check on nstart itself.",
+      "The algorithm value is matched by unique prefix against Hartigan-Wong, Lloyd, Forgy and MacQueen; an ambiguous or unknown prefix is rejected.",
+      "The Hartigan-Wong algorithm requires fewer clusters than observations and fails if a cluster becomes empty; the other algorithms do not carry these checks."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x contains a NaN or infinite value",
+        "message": "NA/NaN/Inf in foreign function call (arg 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                {
+                  "$num": "NaN"
+                },
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      {
+        "when": "centersInput is a count below 1 or above the number of rows of x",
+        "message": "centers must be between 1 and nrow(x)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "centers must be between 1 and nrow(x)"
+      },
+      {
+        "when": "centersInput is NaN",
+        "message": "argument 'centers' is NaN (R's NA)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "argument 'centers' is NaN (R's NA)"
+      },
+      {
+        "when": "algorithm does not match exactly one known algorithm name",
+        "message": "invalid algorithm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            2,
+            {
+              "algorithm": "Foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid algorithm"
+      },
+      {
+        "when": "iterMax is below 1",
+        "message": "'iter.max' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            2,
+            {
+              "iterMax": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'iter.max' must be positive"
+      },
+      {
+        "when": "Hartigan-Wong is used with as many clusters as observations",
+        "message": "number of cluster centres must lie between 1 and nrow(x)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "number of cluster centres must lie between 1 and nrow(x)"
+      },
+      {
+        "when": "two rows of the initial centers are identical",
+        "message": "initial centers are not distinct",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "initial centers are not distinct"
+      },
+      {
+        "when": "initial centers have a different number of columns than x",
+        "message": "must have same number of columns in 'x' and 'centers'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "must have same number of columns in 'x' and 'centers'"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Observations",
+        "help": "Observations to cluster, supplied as rows, a matrix, or a labeled table.",
+        "localized": {
+          "ja": {
+            "label": "観測データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "centersInput",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Clusters or centers",
+        "help": "Number of clusters or initial cluster centers.",
+        "localized": {
+          "ja": {
+            "label": "クラスタ数または中心"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.algorithm",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Algorithm",
+        "help": "Clustering algorithm; a unique prefix is accepted.",
+        "localized": {
+          "ja": {
+            "label": "アルゴリズム",
+            "help": "クラスタリングアルゴリズムです。一意に特定できる接頭辞を指定できます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.iterMax",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Maximum iterations",
+        "help": "Maximum number of algorithm iterations (R's iter.max).",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "アルゴリズムの最大反復回数です (R の iter.max)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nstart",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Random starts",
+        "help": "Number of random initial starts when centers is a count.",
+        "localized": {
+          "ja": {
+            "label": "ランダム初期値の試行回数",
+            "help": "centers に数を指定した場合の、ランダムな初期値の試行回数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kmeans",
+      "source": "src/multivariate/kmeans.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster-mds-numerics.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-multivariate-models.test.ts",
+      "test/kmeans.test.ts",
+      "test/nan1445.test.ts",
+      "test/posnan1446.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/kmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/kmeans.test.ts",
+        "fixture": "test/fixtures/kmeans.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-models",
+        "rFunction": "kmeans",
+        "cases": 220
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "kmeans",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

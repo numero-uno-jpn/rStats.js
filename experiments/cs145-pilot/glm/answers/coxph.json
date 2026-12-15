@@ -1,0 +1,848 @@
+{
+ "name": "coxph",
+ "spec": "functions/hypothesis-tests/coxph.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 15558,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 5940,
+  "completion_tokens": 4181,
+  "total_tokens": 10121,
+  "cost": 0.001018784,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001018784,
+   "upstream_inference_prompt_cost": 0.00024948,
+   "upstream_inference_completions_cost": 0.000769304
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1120,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.001018784,
+ "ms": 15217,
+ "written": {
+  "labels": 24,
+  "applies": 19,
+  "constraints": 7,
+  "choices": 5,
+  "details": 5,
+  "errors": 8
+ },
+ "rejected": [],
+ "testValues": {
+  "options.start": [
+   0,
+   1,
+   2,
+   0,
+   3,
+   1
+  ],
+  "options.id": [
+   "a",
+   "a",
+   "b",
+   "b",
+   "c",
+   "c"
+  ],
+  "options.ties": "breslow",
+  "options.weights": [
+   1,
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "options.strata": [
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "options.init": [
+   0.5
+  ],
+  "options.control": {
+   "iterMax": 30
+  },
+  "options.control.eps": 1e-8,
+  "options.control.iterMax": 30,
+  "options.control.tolerChol": 0.001,
+  "options.control.tolerInf": 0.001,
+  "options.control.timefix": false,
+  "options.nocenter": [
+   0
+  ],
+  "options.confLevel": 0.9,
+  "options.robust": true,
+  "options.cluster": [
+   "a",
+   "a",
+   "b",
+   "b",
+   "c",
+   "c"
+  ],
+  "options.tt": "(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))",
+  "options.contrasts": {
+   "x": "contr.sum"
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "time",
+    "label": {
+     "en": "Stop times",
+     "ja": "終了時刻"
+    },
+    "applies": "always",
+    "constraint": null
+   },
+   {
+    "path": "status",
+    "label": {
+     "en": "Event indicator",
+     "ja": "イベント指示変数"
+    },
+    "applies": "always",
+    "constraint": null
+   },
+   {
+    "path": "x",
+    "label": {
+     "en": "Covariate matrix",
+     "ja": "共変量行列"
+    },
+    "applies": "always",
+    "constraint": null
+   },
+   {
+    "path": "options.start",
+    "label": {
+     "en": "Start times",
+     "ja": "開始時刻"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0,
+     1,
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   {
+    "path": "options.id",
+    "label": {
+     "en": "Subject id",
+     "ja": "被験者 ID"
+    },
+    "applies": "start != null",
+    "constraint": null,
+    "testValue": [
+     "a",
+     "a",
+     "b",
+     "b",
+     "c",
+     "c"
+    ]
+   },
+   {
+    "path": "options.ties",
+    "label": {
+     "en": "Tie handling",
+     "ja": "同順位の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "efron",
+      "breslow"
+     ]
+    },
+    "testValue": "breslow",
+    "choices": [
+     {
+      "value": "efron",
+      "en": "Efron's approximation for tied event times",
+      "ja": "同時イベントに Efron の近似を使う"
+     },
+     {
+      "value": "breslow",
+      "en": "Breslow's approximation for tied event times",
+      "ja": "同時イベントに Breslow の近似を使う"
+     }
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Case weights",
+     "ja": "ケース重み"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "options.strata",
+    "label": {
+     "en": "Strata",
+     "ja": "層"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "a",
+     "a",
+     "b",
+     "b",
+     "b",
+     "b"
+    ]
+   },
+   {
+    "path": "options.init",
+    "label": {
+     "en": "Initial coefficients",
+     "ja": "初期係数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0.5
+    ]
+   },
+   {
+    "path": "options.control",
+    "label": {
+     "en": "Control settings",
+     "ja": "制御設定"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "iterMax": 30
+    }
+   },
+   {
+    "path": "options.control.eps",
+    "label": {
+     "en": "Convergence tolerance",
+     "ja": "収束許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 1e-8
+   },
+   {
+    "path": "options.control.iterMax",
+    "label": {
+     "en": "Max iterations",
+     "ja": "最大反復回数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 30
+   },
+   {
+    "path": "options.control.tolerChol",
+    "label": {
+     "en": "Cholesky tolerance",
+     "ja": "Cholesky 許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.001
+   },
+   {
+    "path": "options.control.tolerInf",
+    "label": {
+     "en": "Infinite-coefficient tolerance",
+     "ja": "無限係数の判定許容誤差"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.001
+   },
+   {
+    "path": "options.control.timefix",
+    "label": {
+     "en": "Merge tied times",
+     "ja": "時刻の統合"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": false
+   },
+   {
+    "path": "options.nocenter",
+    "label": {
+     "en": "Values not centred",
+     "ja": "中心化しない値の集合"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0
+    ]
+   },
+   {
+    "path": "options.confLevel",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   },
+   {
+    "path": "options.robust",
+    "label": {
+     "en": "Robust variance",
+     "ja": "ロバスト分散"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": true
+   },
+   {
+    "path": "options.cluster",
+    "label": {
+     "en": "Cluster labels",
+     "ja": "クラスターラベル"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "a",
+     "a",
+     "b",
+     "b",
+     "c",
+     "c"
+    ]
+   },
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "applies": "always",
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "applies": "always",
+    "constraint": null
+   },
+   {
+    "path": "options.tt",
+    "label": {
+     "en": "Time transforms",
+     "ja": "時間変換関数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "(x, t) => x.map((v, i) => v * Math.log(t[i] + 20))"
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Factor contrasts",
+     "ja": "因子の対比"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "x": "contr.sum"
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing-value action",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop rows, pad per-row outputs with NaN",
+      "ja": "行を除き、行ごとの出力を NaN で詰める"
+     },
+     {
+      "value": "fail",
+      "en": "Throw an error on missing values",
+      "ja": "欠測値があればエラーにする"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "With the robust variance, se and stdError remain the model-based standard errors while z, p, lower/upper, wald and waldtest use the robust standard errors (robustSe), and var holds the robust variance with naiveVar the model-based one; robscore is the robust score test at init.",
+   "The likelihood ratio and score tests and rsq ignore clustering, and rsq uses the number of rows even when id reports distinct subjects via nId.",
+   "Rows with a missing time, status, covariate, weight, stratum, cluster or id are dropped, and rows lists those used; R's warnings are returned in warnings.",
+   "With start, the risk set is start < t <= stop and start/stop times are merged within the aeqSurv tolerance unless control.timefix is false; counting-process means are unweighted while right-censored means are weighted.",
+   "Factors are coded as with an intercept, which the Cox model then leaves out; strata(g) gives a separate baseline hazard per stratum and carries no coefficient."
+  ],
+  "errors": [
+   {
+    "when": "ties is neither 'efron' nor 'breslow'",
+    "message": "invalid 'ties':",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     {
+      "ties": "middle"
+     }
+    ]
+   },
+   {
+    "when": "confLevel is not strictly between 0 and 1",
+    "message": "'confLevel' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     {
+      "confLevel": 1.5
+     }
+    ]
+   },
+   {
+    "when": "time, status and x have different lengths",
+    "message": "'time', 'status' and 'x' must have the same length",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "x has no columns",
+    "message": "'x' must have at least one column",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     []
+    ]
+   },
+   {
+    "when": "a weight is infinite",
+    "message": "'weights' must be finite",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     {
+      "weights": [
+       1,
+       1,
+       {
+        "$num": "Infinity"
+       },
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a counting-process interval has start >= stop",
+    "message": "stop time must be > start time",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     {
+      "start": [
+       5,
+       1,
+       2,
+       0,
+       3,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the robust variance is used with fewer than two clusters",
+    "message": "at least two clusters are needed for the robust variance",
+    "kind": "RangeError",
+    "call": [
+     [
+      5,
+      3,
+      8,
+      1,
+      9,
+      4
+     ],
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       1
+      ],
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     {
+      "robust": true,
+      "cluster": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is 'fail' and a model variable has a missing value",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "Surv(time, status) ~ x",
+     {
+      "time": [
+       5,
+       3,
+       null,
+       1,
+       9,
+       4
+      ],
+      "status": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

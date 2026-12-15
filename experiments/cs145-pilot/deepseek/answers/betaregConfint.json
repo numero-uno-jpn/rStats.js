@@ -1,0 +1,121 @@
+{
+ "name": "betaregConfint",
+ "spec": "functions/models/betareg-confint.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 1628,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1611,
+  "completion_tokens": 1047,
+  "total_tokens": 2658,
+  "cost": 0.000224958,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 896,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000224958,
+   "upstream_inference_prompt_cost": 0.000015558,
+   "upstream_inference_completions_cost": 0.0002094
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 639,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000224958,
+ "ms": 3753,
+ "written": {
+  "labels": 2,
+  "applies": 1,
+  "constraints": 1,
+  "choices": 0,
+  "details": 3,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.level": 0.9
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Beta regression fit",
+     "ja": "ベータ回帰の当てはめ"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.level",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   }
+  ],
+  "details": [
+   "Computes Wald confidence intervals for all coefficients of a betareg fit, including the precision term shown as \"(phi)\".",
+   "The result provides the coefficient names together with lower and upper confidence limits.",
+   "The confidence level defaults to 0.95 and must be strictly greater than 0 and strictly less than 1."
+  ],
+  "errors": [
+   {
+    "when": "The confidence level is not strictly between 0 and 1.",
+    "message": "'level' must be between 0 and 1",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "betareg",
+      "args": [
+       "y ~ x",
+       {
+        "y": [
+         0.21,
+         0.35,
+         0.3,
+         0.52,
+         0.48,
+         0.66,
+         0.6,
+         0.81
+        ],
+        "x": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     {
+      "level": 0
+     }
+    ]
+   }
+  ]
+ }
+}

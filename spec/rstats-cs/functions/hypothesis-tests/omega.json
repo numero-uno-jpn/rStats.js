@@ -1,0 +1,537 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.omega",
+    "name": "omega",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "null | readonly (readonly number[])[]",
+            "description": "The data matrix (array of rows, NaN for missing values: correlations of pairwise complete observations),\nor `null` with `options.covmat`. At least 2 variables.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "OmegaOptions",
+            "default": {},
+            "description": "See {@link OmegaOptions}.",
+            "options": [
+              {
+                "id": "nfactors",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "The number of first-order (group) factors. Default 3.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nfactors must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nfactors must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "covmat",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "A correlation (or covariance) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: null | readonly (readonly number[])[], options?: OmegaOptions): OmegaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "McDonald's omega (hierarchical, asymptotic and total) from a Schmid-Leiman transformation of an oblique minres\nfactor solution. Equivalent to `psych::omega()` in R. With its defaults (`fm = \"minres\"`, `rotate = \"oblimin\"`,\n`option = \"equal\"`, `flip = TRUE`).",
+    "details": [
+      "The default number of first-order (group) factors is 3, and the fixed defaults fm = \"minres\", rotate = \"oblimin\", option = \"equal\" and flip = TRUE apply.",
+      "With a data matrix, correlations are computed from pairwise complete observations, with NaN marking missing values.",
+      "With options.covmat, pass null as x; the supplied square, symmetric, finite matrix with positive diagonal is analysed directly.",
+      "The result reports McDonald's hierarchical omega (omegaH) and total omega (omegaTot), for example omegaH of about 0.7297 and omegaTot of about 0.8378 for the six-item example."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "nfactors is not a positive integer",
+        "message": "'nfactors' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ],
+              "nfactors": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nfactors' must be a positive integer"
+      },
+      {
+        "when": "x is null and no covmat is supplied",
+        "message": "neither 'x' nor 'covmat' supplied",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "neither 'x' nor 'covmat' supplied"
+      },
+      {
+        "when": "fewer than 2 variables",
+        "message": "omega needs at least 2 variables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "omega needs at least 2 variables (got 1)"
+      },
+      {
+        "when": "nfactors exceeds the number of variables",
+        "message": "'nfactors' (3) must not exceed the number of variables (2)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ],
+              "nfactors": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nfactors' (3) must not exceed the number of variables (2)"
+      },
+      {
+        "when": "covmat is not square",
+        "message": "'covmat' must be a square matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  0.5
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'covmat' must be a square matrix"
+      },
+      {
+        "when": "covmat contains a non-finite value",
+        "message": "'covmat' must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  {
+                    "$num": "NaN"
+                  }
+                ],
+                [
+                  {
+                    "$num": "NaN"
+                  },
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'covmat' must be finite"
+      },
+      {
+        "when": "a diagonal element of covmat is not positive",
+        "message": "the diagonal of 'covmat' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  0,
+                  0.5
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the diagonal of 'covmat' must be positive"
+      },
+      {
+        "when": "covmat is not symmetric",
+        "message": "'covmat' must be symmetric",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  0.4,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'covmat' must be symmetric"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "The data matrix (array of rows, NaN for missing values: correlations of pairwise complete observations),\nor `null` with `options.covmat`. At least 2 variables.",
+        "localized": {
+          "ja": {
+            "label": "データ行列",
+            "help": "データ行列 (行の配列。欠測値は NaN で表し、相関はペアごとに完全な観測値に基づきます)、または `options.covmat` を指定する場合は `null` です。少なくとも 2 つの変数が必要です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nfactors",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of factors",
+        "help": "The number of first-order (group) factors. Default 3.",
+        "localized": {
+          "ja": {
+            "label": "因子数",
+            "help": "一次因子 (群因子) の数です。既定は 3。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covmat",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Correlation matrix",
+        "help": "A correlation (or covariance) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+        "localized": {
+          "ja": {
+            "label": "相関行列",
+            "help": "データ `x` の代わりに分析する相関行列 (または共分散行列) です (`x` として `null` を渡します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "omega",
+      "source": "src/descriptive/omega.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Agreement, reliability and factor analysis"
+      ],
+      "examples": [
+        "```ts\n// 6 items: general loadings 0.6, three pairs with group loadings 0.4\nconst R = [\n  [1, 0.52, 0.36, 0.36, 0.36, 0.36],\n  [0.52, 1, 0.36, 0.36, 0.36, 0.36],\n  [0.36, 0.36, 1, 0.52, 0.36, 0.36],\n  [0.36, 0.36, 0.52, 1, 0.36, 0.36],\n  [0.36, 0.36, 0.36, 0.36, 1, 0.52],\n  [0.36, 0.36, 0.36, 0.36, 0.52, 1],\n];\nconst om = omega(null, { covmat: R });\nom.omegaH;   // 0.7297\nom.omegaTot; // 0.8378378378378378\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3t.test.ts",
+      "test/fuzz1351-tests-omega.test.ts",
+      "test/issue261.test.ts",
+      "test/issue83.test.ts",
+      "test/omega.test.ts",
+      "test/review48.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/omega.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/omega.test.ts",
+        "fixture": "test/fixtures/omega.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-omega",
+        "rFunction": "omega",
+        "cases": 71
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

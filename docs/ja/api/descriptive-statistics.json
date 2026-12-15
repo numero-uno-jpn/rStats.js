@@ -539,6 +539,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "IQR#@param options": {
+    "hash": "f8ce539867df",
+    "en": "See {@link QuantileOptions}; controls quantile type and missing-value handling.",
+    "ja": "{@link QuantileOptions} を参照してください。分位点の型と欠測値の扱いを制御します。"
+  },
+  "IQR#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本。"
+  },
   "IQR#summary": {
     "hash": "b50dd43c1bb2",
     "en": "Interquartile range, the difference of the 0.75 and 0.25 quantiles. Equivalent to R's `IQR()`.",
@@ -1609,6 +1619,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "addmargins#@param options": {
+    "hash": "5157fbfcb646",
+    "en": "See {@link AddmarginsOptions}; selects the margins and summary functions.",
+    "ja": "{@link AddmarginsOptions} を参照してください。周辺和の対象と要約関数を選びます。"
+  },
+  "addmargins#@param table": {
+    "hash": "8334f1fa071f",
+    "en": "Contingency table to augment with marginal totals.",
+    "ja": "周辺和を追加する分割表。"
+  },
   "addmargins#summary": {
     "hash": "02ade700fe43",
     "en": "The table with margins added: a level `\"Sum\"` on each given dimension holding the sums over it, one dimension after\nanother (so with two the corner holds the total). Equivalent to R's `addmargins()`. One function serves all the margins.",
@@ -1618,6 +1638,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "boxplotStats#@param options": {
+    "hash": "0b83b95f9a05",
+    "en": "See {@link BoxplotStatsOptions}; controls the whisker coefficient and confidence interval.",
+    "ja": "{@link BoxplotStatsOptions} を参照してください。ひげの係数と信頼区間を制御します。"
+  },
+  "boxplotStats#@param x": {
+    "hash": "08cec03a3347",
+    "en": "Numeric sample for the boxplot summary.",
+    "ja": "箱ひげ図の要約のための数値の標本。"
   },
   "boxplotStats#@throws": {
     "hash": "5052c6d0f748",
@@ -1634,6 +1664,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "bwNrd#@param x": {
+    "hash": "212e4fae9210",
+    "en": "Numeric sample used to estimate the normal-reference bandwidth.",
+    "ja": "正規参照のバンド幅を推定するために使う数値の標本。"
+  },
   "bwNrd#@throws": {
     "hash": "28dc8bea8be1",
     "en": "RangeError for fewer than 2 values, a missing value or an infinite value.",
@@ -1648,6 +1683,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "bwNrd0#@param x": {
+    "hash": "212e4fae9210",
+    "en": "Numeric sample used to estimate the normal-reference bandwidth.",
+    "ja": "正規参照のバンド幅を推定するために使う数値の標本。"
   },
   "bwNrd0#@throws": {
     "hash": "28dc8bea8be1",
@@ -1704,6 +1744,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cummax#@param x": {
+    "hash": "061b20463214",
+    "en": "Numeric values whose cumulative maxima are returned.",
+    "ja": "累積最大値を返す数値。"
+  },
   "cummax#summary": {
     "hash": "faa3cedcf282",
     "en": "Running maxima. Equivalent to R's `cummax()`. `NaN` from the first `NaN` on.",
@@ -1713,6 +1758,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "cummin#@param x": {
+    "hash": "f746de5fef8a",
+    "en": "Numeric values whose cumulative minima are returned.",
+    "ja": "累積最小値を返す数値。"
   },
   "cummin#summary": {
     "hash": "521c32d5fd12",
@@ -1724,6 +1774,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cumprod#@param x": {
+    "hash": "99d17dfea54b",
+    "en": "Numeric values whose cumulative product is returned.",
+    "ja": "累積積を返す数値。"
+  },
   "cumprod#summary": {
     "hash": "b1e22d322072",
     "en": "Running products. Equivalent to R's `cumprod()`. Products beyond the double range show as ±Infinity with the right\nsign, as R's long double accumulator does.",
@@ -1733,6 +1788,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "cumsum#@param x": {
+    "hash": "20ea38f50365",
+    "en": "Numeric values to accumulate.",
+    "ja": "累積和を求める数値。"
   },
   "cumsum#summary": {
     "hash": "6e1e94d2a42c",
@@ -1769,6 +1829,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cv#@param options": {
+    "hash": "b02f8a18879c",
+    "en": "See {@link CvOptions}; controls the coefficient-of-variation definition and missing values.",
+    "ja": "{@link CvOptions} を参照してください。変動係数の定義と欠測値を制御します。"
+  },
+  "cv#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本。"
+  },
   "cv#summary": {
     "hash": "36c4be9569a8",
     "en": "Coefficient of variation sd / mean (sample standard deviation). Equivalent to `DescTools::CoefVar()` in R.",
@@ -1778,6 +1848,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "density#@param options": {
+    "hash": "938a9f458aac",
+    "en": "See {@link KernelDensityOptions}; controls bandwidth, kernel, evaluation grid, and weights.",
+    "ja": "{@link KernelDensityOptions} を参照してください。バンド幅、カーネル、評価格子、重みを制御します。"
+  },
+  "density#@param x": {
+    "hash": "e168b62d0766",
+    "en": "Numeric sample for kernel density estimation.",
+    "ja": "カーネル密度推定のための数値の標本。"
   },
   "density#@throws": {
     "hash": "574758de1ce5",
@@ -1794,6 +1874,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "diff#@param options": {
+    "hash": "9bf009ed76d2",
+    "en": "See {@link DiffOptions}; controls lag, order, and padding.",
+    "ja": "{@link DiffOptions} を参照してください。ラグ、階数、パディングを制御します。"
+  },
+  "diff#@param x": {
+    "hash": "7e4350aeacb4",
+    "en": "Numeric sequence to difference.",
+    "ja": "差分を取る数値の数列。"
+  },
   "diff#summary": {
     "hash": "55c24149190b",
     "en": "Lagged and iterated differences. Equivalent to R's `diff()`. For a vector (empty when `lag * differences` is at\nleast the length).",
@@ -1803,6 +1893,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ecdf#@param x": {
+    "hash": "e6b71e0e3634",
+    "en": "Numeric sample defining the empirical distribution function.",
+    "ja": "経験分布関数を定義する数値の標本。"
   },
   "ecdf#summary": {
     "hash": "1d07bd1221c1",
@@ -1819,6 +1914,21 @@
     "en": "An EWMA chart: the exponentially weighted moving average of the group means or individual values, started at the\ncenter. The limits are `center +- nsigmas sigma_i` with `sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda)\n(1 - (1 - lambda)^(2 i)))`, qcc's form, with each point's own size also when the sizes differ.\n\nEquivalent to `qcc::ewma()` in R.",
     "ja": "EWMA 管理図です: 群の平均または個別値の指数重み付き移動平均で、中心線から始めます。管理限界は `center +- nsigmas sigma_i` で、`sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda) (1 - (1 - lambda)^(2 i)))` という qcc の形です。群の大きさが異なるときも、各点自身の大きさを用います。\n\nR の `qcc::ewma()` と同等です。"
   },
+  "ewmaSmooth#@param options": {
+    "hash": "5fc73868fe02",
+    "en": "See {@link EwmaSmoothOptions}; controls the smoothing weight and initial value.",
+    "ja": "{@link EwmaSmoothOptions} を参照してください。平滑化の重みと初期値を制御します。"
+  },
+  "ewmaSmooth#@param x": {
+    "hash": "8b656b13f360",
+    "en": "Time or observation-order values.",
+    "ja": "時間または観測順序の値。"
+  },
+  "ewmaSmooth#@param y": {
+    "hash": "8f864f2e58d3",
+    "en": "Measurements to smooth, parallel to `x`.",
+    "ja": "`x` と対応する、平滑化する測定値。"
+  },
   "ewmaSmooth#summary": {
     "hash": "e74cc0899d06",
     "en": "EWMA smoothing of y in the order of x. It computes `z_t = lambda y_t + (1 - lambda) z_{t-1}` from `z_0 = start`.\nA lambda outside [0, 1] is an error, as in qcc.\n\nEquivalent to `qcc::ewmaSmooth()` in R.",
@@ -1828,6 +1938,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "findInterval#@param options": {
+    "hash": "395e1a985157",
+    "en": "See {@link FindIntervalOptions}; controls interval closure and handling of out-of-range values.",
+    "ja": "{@link FindIntervalOptions} を参照してください。区間の閉じ方と、範囲外の値の扱いを制御します。"
+  },
+  "findInterval#@param vec": {
+    "hash": "593c58589f80",
+    "en": "Non-decreasing numeric interval boundaries.",
+    "ja": "非減少の数値からなる区間の境界。"
+  },
+  "findInterval#@param x": {
+    "hash": "02fd58367110",
+    "en": "Numeric values to locate in the intervals.",
+    "ja": "区間内での位置を求める数値。"
   },
   "findInterval#summary": {
     "hash": "2607d5ab2229",
@@ -1839,6 +1964,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "fivenum#@param x": {
+    "hash": "d4f50d53b5bc",
+    "en": "Numeric sample for the five-number summary.",
+    "ja": "五数要約のための数値の標本。"
+  },
   "fivenum#summary": {
     "hash": "6f5b165f2f45",
     "en": "Tukey's five-number summary (minimum, lower hinge, median, upper hinge, maximum). Equivalent to R's `fivenum()`.\n`NaN` values are dropped.",
@@ -1848,6 +1978,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ftable#@param options": {
+    "hash": "83887ad11936",
+    "en": "See {@link FtableOptions}; controls the displayed margins and row / column arrangement.",
+    "ja": "{@link FtableOptions} を参照してください。表示する周辺と、行および列の配置を制御します。"
+  },
+  "ftable#@param table": {
+    "hash": "672ac9dca42a",
+    "en": "Contingency table to flatten for display.",
+    "ja": "表示用に平坦な表へ変換する分割表。"
   },
   "ftable#summary": {
     "hash": "1ae86cf249ea",
@@ -1859,6 +1999,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "geometricMean#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "geometricMean#@param x": {
+    "hash": "6ec2be30a055",
+    "en": "Numeric sample; values must be non-negative.",
+    "ja": "数値の標本です。値は非負でなければなりません。"
+  },
   "geometricMean#summary": {
     "hash": "3af97ca7062c",
     "en": "Geometric mean exp(mean(log x)). Equivalent to `DescTools::Gmean()` in R. NaN with a negative value, 0 with a\nzero.",
@@ -1868,6 +2018,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "hist#@param options": {
+    "hash": "b0bb287c35df",
+    "en": "See {@link HistOptions}; controls breaks, inclusion rules, labels, and frequency / density output.",
+    "ja": "{@link HistOptions} を参照してください。区切り点、区間への含め方、ラベル、度数・密度の出力を制御します。"
+  },
+  "hist#@param x": {
+    "hash": "350844e5e5d1",
+    "en": "Numeric sample to bin.",
+    "ja": "階級に分ける数値の標本です。"
   },
   "hist#summary": {
     "hash": "fa2c6e03ee4c",
@@ -1879,6 +2039,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kurtosis#@param options": {
+    "hash": "c4cb2b502b28",
+    "en": "See {@link MomentOptions}; selects the kurtosis estimator and missing-value handling.",
+    "ja": "{@link MomentOptions} を参照してください。尖度の推定方法と欠測値の扱いを選びます。"
+  },
+  "kurtosis#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "kurtosis#summary": {
     "hash": "b22f30b6c6a0",
     "en": "Sample excess kurtosis. Equivalent to `e1071::kurtosis()` in R. Missing values are dropped; `{ type: 1 }` is\njStat's kurtosis.",
@@ -1888,6 +2058,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lowess#@param options": {
+    "hash": "5dcc06362b18",
+    "en": "See {@link LowessOptions}; controls span, robustness iterations, and interpolation step.",
+    "ja": "{@link LowessOptions} を参照してください。スパン、頑健化の反復回数、補間のステップを制御します。"
+  },
+  "lowess#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
+  "lowess#@param y": {
+    "hash": "c3642ae6917f",
+    "en": "Numeric response values corresponding to `x`.",
+    "ja": "`x` に対応する数値の応答変数の値です。"
   },
   "lowess#@throws": {
     "hash": "8446f8bd0009",
@@ -1914,6 +2099,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "mad#@param options": {
+    "hash": "1cc94d224221",
+    "en": "See {@link MadOptions}; controls the center and scaling constant.",
+    "ja": "{@link MadOptions} を参照してください。中心と尺度定数を制御します。"
+  },
+  "mad#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "mad#summary": {
     "hash": "c0c189cab60d",
     "en": "Median absolute deviation, scaled. Equivalent to R's `mad()`.",
@@ -1923,6 +2118,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "marginTable#@param margin": {
+    "hash": "9a3408377341",
+    "en": "Margins to retain, by dimension name or index; omitted to sum over all dimensions.",
+    "ja": "残す周辺を、次元の名前または添字で指定します。省略すると、すべての次元について和を取ります。"
+  },
+  "marginTable#@param table": {
+    "hash": "69474b6c81e7",
+    "en": "Contingency table to aggregate.",
+    "ja": "集計する分割表です。"
   },
   "marginTable#summary": {
     "hash": "4f47857e59c5",
@@ -1934,6 +2139,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "mean#@param options": {
+    "hash": "e63a960f259f",
+    "en": "See {@link MeanOptions}; controls trimming and missing-value handling.",
+    "ja": "{@link MeanOptions} を参照してください。刈り込みと欠測値の扱いを制御します。"
+  },
+  "mean#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "mean#summary": {
     "hash": "b8ce9ca79a0c",
     "en": "Arithmetic mean, optionally trimmed. Equivalent to R's `mean()`. Accurate to the last bit: the sum is taken in\ndouble-double and corrected by the mean deviation, as R corrects its long double mean.",
@@ -1944,6 +2159,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "meanAD#@param options": {
+    "hash": "c1e540f8cc40",
+    "en": "See {@link MeanADOptions}; selects the center and missing-value handling.",
+    "ja": "{@link MeanADOptions} を参照してください。中心と欠測値の扱いを選びます。"
+  },
+  "meanAD#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "meanAD#summary": {
     "hash": "d078b70a737d",
     "en": "Mean absolute deviation from the centre. Equivalent to `DescTools::MeanAD()` in R. Missing values are dropped.",
@@ -1953,6 +2178,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "median#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "median#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
   },
   "median#summary": {
     "hash": "e30b61332f34",
@@ -1979,6 +2214,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "medpolish#@param options": {
+    "hash": "faff40107956",
+    "en": "See {@link MedpolishOptions}; controls missing-value handling and the iteration limit.",
+    "ja": "{@link MedpolishOptions} を参照してください。欠測値の扱いと反復回数の上限を制御します。"
+  },
+  "medpolish#@param x": {
+    "hash": "44eee5ffd23f",
+    "en": "Numeric two-way table to decompose into row effects, column effects, and residuals.",
+    "ja": "行効果、列効果、残差に分解する数値の 2 元分割表です。"
+  },
   "medpolish#@throws": {
     "hash": "f358c71185ac",
     "en": "RangeError for a ragged table, a missing value with naRm false, or a negative maxiter.",
@@ -1993,6 +2238,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "modes#@param x": {
+    "hash": "2cfa787d252e",
+    "en": "Numeric sample for which the most frequent value or values are returned.",
+    "ja": "最も頻度の高い値を返す数値の標本です。"
   },
   "modes#summary": {
     "hash": "a2f141f59ffe",
@@ -2009,6 +2259,16 @@
     "en": "The most frequent values, in increasing order (`[NaN]` when every value occurs once).",
     "ja": "最も頻度の高い値 (昇順。すべての値が 1 回ずつの場合は `[NaN]`)。"
   },
+  "mqcc#@param data": {
+    "hash": "de9c394d91a9",
+    "en": "Matrix or array of subgroup matrices containing the multivariate quality-control observations.",
+    "ja": "部分群の行列を要素とする行列または配列で、多変量の品質管理の観測値を含みます。"
+  },
+  "mqcc#@param options": {
+    "hash": "3ec695280b29",
+    "en": "See {@link MqccOptions}; selects the chart type, subgroup structure, and control-limit settings.",
+    "ja": "{@link MqccOptions} を参照してください。管理図の種類、部分群の構造、管理限界の設定を選びます。"
+  },
   "mqcc#summary": {
     "hash": "dc97df7ecc17",
     "en": "A multivariate control chart of Hotelling's T2. It charts T2 of subgroup means (`\"T2\"`: data a list with one matrix\nper variable, rows = groups) or of individual observations (`\"T2.single\"`: one row per observation, one column per\nvariable), with the phase I limits (F for T2, Beta for T2.single) and optionally the prediction limits.\n\nEquivalent to `qcc::mqcc()` in R.",
@@ -2024,6 +2284,16 @@
     "en": "Operating characteristic curves of a chart: the probability that a group's statistic stays within the limits after\na shift of the process. For xbar: the normal model with limits `+- L` (L = nsigmas or the quantile of the\nchart's confidence level); R and S: for each size its own limits (with sigma 1) under a scale change, from the\nrange distribution (ptukey) and chi-square; p and np: the binomial over p = 0, 0.01, ..., 1 with the chart's\nlimits; c: the Poisson over 0, 1, ..., ceiling(c + 10 sqrt(c)); u: the c curve of the counts (limits times n) over\n0, ..., ceiling(n u + 10 sqrt(u)). Equal group sizes only.\n\nEquivalent to `qcc::oc.curves()` in R.",
     "ja": "管理図の OC 曲線です: 工程のシフトの後に、群の統計量が管理限界の内側に留まる確率です。xbar: 管理限界 `+- L` (L は nsigmas、または管理図の信頼水準の分位点) の正規モデルです。R と S: 大きさごとに固有の管理限界 (標準偏差 1) で、尺度の変化のもとでの、範囲の分布 (ptukey) とカイ二乗分布によるものです。p と np: 管理図の管理限界のもとでの、p = 0, 0.01, ..., 1 にわたる二項分布です。c: 0, 1, ..., ceiling(c + 10 sqrt(c)) にわたるポアソン分布です。u: 度数 (管理限界に n を掛けたもの) の c の曲線で、0, ..., ceiling(n u + 10 sqrt(u)) にわたります。群の大きさが等しい場合のみです。\n\nR の `qcc::oc.curves()` と同等です。"
   },
+  "paretoChart#@param data": {
+    "hash": "c15afa44b771",
+    "en": "Category frequencies, as a numeric vector or a name-to-frequency record.",
+    "ja": "カテゴリの度数です。数値のベクトル、または名前から度数への対応を表すレコードで指定します。"
+  },
+  "paretoChart#@param names": {
+    "hash": "fc6b05ddadf0",
+    "en": "Optional category labels corresponding to the values.",
+    "ja": "値に対応するカテゴリのラベル (省略可能) です。"
+  },
   "paretoChart#summary": {
     "hash": "03891a5f98dc",
     "en": "The table of a Pareto chart without the plot: frequencies in decreasing order with the\ncumulative frequencies and percentages. Unnamed data are named A, B, C, ...\n\nEquivalent to `qcc::pareto.chart()` in R.",
@@ -2033,6 +2303,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ppoints#@param n": {
+    "hash": "62c72dec7c16",
+    "en": "Number of plotting positions, or a sample whose length determines the number of positions.",
+    "ja": "プロット位置の数です。または、標本の長さによってプロット位置の数が決まる標本を指定します。"
+  },
+  "ppoints#@param options": {
+    "hash": "1a1ada5aca7e",
+    "en": "See {@link PpointsOptions}; controls the offset used in the plotting-position formula.",
+    "ja": "{@link PpointsOptions} を参照してください。プロット位置の式で使うオフセットを制御します。"
   },
   "ppoints#@throws": {
     "hash": "d5bd64c88d54",
@@ -2048,6 +2328,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pretty#@param options": {
+    "hash": "c1aed3638cc6",
+    "en": "See {@link PrettyOptions}; controls the target number of intervals and endpoint expansion.",
+    "ja": "{@link PrettyOptions} を参照してください。目標とする区間の数と端点の拡張を制御します。"
+  },
+  "pretty#@param x": {
+    "hash": "96bfc4cddad2",
+    "en": "Numeric values whose range determines the pretty break sequence.",
+    "ja": "見やすい区切り点の並びを決める範囲を持つ数値です。"
   },
   "pretty#summary": {
     "hash": "18d234937c87",
@@ -2074,6 +2364,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "prod#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "prod#@param x": {
+    "hash": "85f22a41946e",
+    "en": "Numeric values whose product is returned.",
+    "ja": "積を返す数値です。"
+  },
   "prod#summary": {
     "hash": "0bcdbd340bce",
     "en": "Product of the values. Equivalent to R's `prod()`. 1 for an empty vector.",
@@ -2083,6 +2383,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "propTable#@param margin": {
+    "hash": "9e85d2b38b2a",
+    "en": "Margins over which proportions are computed, by dimension name or index.",
+    "ja": "比率を計算する周辺を、次元の名前または添字で指定します。"
+  },
+  "propTable#@param table": {
+    "hash": "7e1d03cf59ce",
+    "en": "Contingency table to convert to proportions.",
+    "ja": "比率に変換する分割表です。"
   },
   "propTable#summary": {
     "hash": "abe83b57e8a5",
@@ -2104,10 +2414,30 @@
     "en": "A Shewhart control chart without the plot: the charted statistics, the center, the process standard deviation, the\ncontrol limits and the points out of control. The charts:\n\n- xbar, R, S: data one row per group; sigma by UWAVE-R (default), MVLUE-R, UWAVE-SD, MVLUE-SD or RMSDF, the\n  centers weighted by the group sizes; R limits `center +- k d3(n) sigma`, S limits `center +- k sigma\n  sqrt(1 - c4(n)^2)`; probability limits from the range distribution (qtukey) and from chi-square.\n- xbar.one: individual values, sigma from moving ranges (MR) or the standard deviation (SD).\n- p, np, c, u, g: counts; limits from the binomial, Poisson and geometric models.\n\nAs qcc: a group of size 1 is an error when sigma is estimated; groups larger than 25 switch the default of the xbar\nchart to RMSDF and give NA limits for the R chart (no d2 / d3 there); unequal sizes are an error for the c chart.\nUnlike qcc, NA statistics are left out of the violation indices.\n\nEquivalent to `qcc::qcc()` in R.",
     "ja": "図を描かないシューハート管理図です: 描く統計量、中心線、工程の標準偏差、管理限界、管理外れの点を返します。管理図の種類は次のとおりです。\n\n- xbar、R、S: データは群ごとに 1 行。標準偏差は UWAVE-R (既定)、MVLUE-R、UWAVE-SD、MVLUE-SD、RMSDF のいずれかで、中心線は群の大きさで重み付けします。R の管理限界は `center +- k d3(n) sigma`、S の管理限界は `center +- k sigma sqrt(1 - c4(n)^2)` です。確率限界は、範囲の分布 (qtukey) とカイ二乗分布から求めます。\n- xbar.one: 個別値。標準偏差は移動範囲 (MR) または標準偏差 (SD) から求めます。\n- p、np、c、u、g: 計数データ。管理限界は二項、ポアソン、幾何のモデルから求めます。\n\nqcc と同じく、標準偏差を推定するときに大きさ 1 の群があるとエラーです。群が 25 より大きいと xbar 管理図の既定は RMSDF に切り替わり、R 管理図の管理限界は NA になります (そこでは d2 / d3 がありません)。c 管理図で群の大きさが等しくないときはエラーです。qcc と異なり、NA の統計量は管理外れの添字から除きます。\n\nR の `qcc::qcc()` と同等です。"
   },
+  "qccGroups#@param data": {
+    "hash": "6ac37d2d4488",
+    "en": "Individual observations to group into samples.",
+    "ja": "標本にまとめる個々の観測値です。"
+  },
+  "qccGroups#@param sample": {
+    "hash": "652a899a2788",
+    "en": "Sample identifier for each observation in `data`.",
+    "ja": "`data` の各観測値に対する標本の識別子です。"
+  },
   "qccGroups#summary": {
     "hash": "89ec282dac58",
     "en": "Groups data by a sample indicator into one row per sample, for {@link qcc}.\n\nEquivalent to `qcc::qcc.groups()` in R.",
     "ja": "標本の指標でデータを、標本ごとに 1 行にまとめます。{@link qcc} 用です。\n\nR の `qcc::qcc.groups()` と同等です。"
+  },
+  "qccOverdispersionTest#@param options": {
+    "hash": "131fa612c836",
+    "en": "See {@link QccOverdispersionTestOptions}; supplies the sample sizes and test settings.",
+    "ja": "{@link QccOverdispersionTestOptions} を参照してください。標本サイズと検定の設定を指定します。"
+  },
+  "qccOverdispersionTest#@param x": {
+    "hash": "29462b44d06b",
+    "en": "Observed counts or proportions used by the overdispersion test.",
+    "ja": "過分散の検定で使う、観測された度数または比率です。"
   },
   "qccOverdispersionTest#summary": {
     "hash": "889b1fb71380",
@@ -2118,6 +2448,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qqline#@param options": {
+    "hash": "83be1fe189cf",
+    "en": "See {@link QqlineOptions}; selects the quantile pair used to define the line.",
+    "ja": "{@link QqlineOptions} を参照してください。直線の定義に使う分位点の組を選びます。"
+  },
+  "qqline#@param y": {
+    "hash": "76bdbc3fccdb",
+    "en": "Numeric sample used to calculate the reference line.",
+    "ja": "基準線を計算するのに使う数値の標本です。"
   },
   "qqline#@throws": {
     "hash": "ff9a12400472",
@@ -2143,6 +2483,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qqnorm#@param y": {
+    "hash": "ed176b985699",
+    "en": "Numeric sample whose normal quantiles are compared with theoretical normal scores.",
+    "ja": "その正規分位点を理論上の正規スコアと比較する数値の標本です。"
   },
   "qqnorm#@throws": {
     "hash": "580e3b9e202c",
@@ -2209,6 +2554,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "range#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "range#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "range#summary": {
     "hash": "338c4cc75e3f",
     "en": "`[min, max]` of the values. Equivalent to R's `range()`. `[NaN, NaN]` with a missing value unless `naRm`;\n`[Infinity, -Infinity]` for an empty vector.",
@@ -2219,6 +2574,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "rank#@param options": {
+    "hash": "fce91ad603c6",
+    "en": "See {@link RankOptions}; controls tie handling and missing-value placement.",
+    "ja": "{@link RankOptions} を参照してください。同順位の扱いと欠測値の配置を制御します。"
+  },
+  "rank#@param x": {
+    "hash": "5babd7a6d5ee",
+    "en": "Numeric sample to rank.",
+    "ja": "順位を付ける数値の標本です。"
+  },
   "rank#summary": {
     "hash": "0a8bd6ad696f",
     "en": "Sample ranks. Equivalent to R's `rank()`.",
@@ -2228,6 +2593,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "scale#@param options": {
+    "hash": "567335a40f93",
+    "en": "See {@link ScaleOptions}; controls centering, scaling, and returned transformation parameters.",
+    "ja": "{@link ScaleOptions} を参照してください。中心化、スケーリング、返される変換のパラメータを制御します。"
+  },
+  "scale#@param x": {
+    "hash": "eeb647d4f8fc",
+    "en": "Numeric vector or matrix to center and / or scale.",
+    "ja": "中心化、スケーリング、またはその両方を行う数値のベクトルまたは行列です。"
   },
   "scale#summary": {
     "hash": "11fec5f67560",
@@ -2254,10 +2629,40 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "sd#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "sd#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "sd#summary": {
     "hash": "0e13f88e8a1d",
     "en": "Sample standard deviation (denominator n - 1). Equivalent to R's `sd()`.",
     "ja": "標本標準偏差 (分母は n - 1)。R の `sd()` と同等です。"
+  },
+  "shewhartRules#@param center": {
+    "hash": "564523b989a1",
+    "en": "Center line, as one value or one value per statistic.",
+    "ja": "中心線です。1 つの値、または統計量ごとの値で指定します。"
+  },
+  "shewhartRules#@param limits": {
+    "hash": "874b8d875c33",
+    "en": "Lower and upper control limits, each as one value per statistic.",
+    "ja": "下側と上側の管理限界です。どちらも統計量ごとに 1 つの値で指定します。"
+  },
+  "shewhartRules#@param options": {
+    "hash": "1ef6ca3f995d",
+    "en": "Set `runLength` to the length of a run on one side of the center.",
+    "ja": "`runLength` には、中心線の片側に続く連の長さを設定します。"
+  },
+  "shewhartRules#@param statistics": {
+    "hash": "823cf7c8a343",
+    "en": "Statistics plotted in time order.",
+    "ja": "時間順にプロットされる統計量です。"
   },
   "shewhartRules#summary": {
     "hash": "59fca8151f98",
@@ -2269,6 +2674,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "skewness#@param options": {
+    "hash": "9a5c4249ea95",
+    "en": "See {@link MomentOptions}; selects the skewness estimator and missing-value handling.",
+    "ja": "{@link MomentOptions} を参照してください。歪度の推定方法と欠測値の扱いを選びます。"
+  },
+  "skewness#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本です。"
+  },
   "skewness#summary": {
     "hash": "c351834db091",
     "en": "Sample skewness. Equivalent to `e1071::skewness()` in R. Missing values are dropped; `{ type: 1 }` is jStat's\nskewness.",
@@ -2279,6 +2694,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "sum#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "{@link NaRmOptions} を参照してください。欠測値の除外を制御します。"
+  },
+  "sum#@param x": {
+    "hash": "666b440c6474",
+    "en": "Numeric values to sum.",
+    "ja": "和を求める数値です。"
+  },
   "sum#summary": {
     "hash": "5e53af19b72d",
     "en": "Sum of the values. Equivalent to R's `sum()`. For a numeric vector (0 for an empty one).",
@@ -2288,6 +2713,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "table#@param options": {
+    "hash": "e0fc1e9b3451",
+    "en": "See {@link TableOptions}; controls whether missing values are counted.",
+    "ja": "{@link TableOptions} を参照してください。欠測値を度数に数えるかどうかを制御します。"
+  },
+  "table#@param x": {
+    "hash": "746fc7c9e6e1",
+    "en": "Numeric values whose frequencies are tabulated.",
+    "ja": "度数を集計する数値です。"
   },
   "table#summary": {
     "hash": "a86fd5b78206",
@@ -2309,15 +2744,35 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "tabulate(0)#@param bin": {
+    "hash": "341e993f1bda",
+    "en": "Values whose integer frequencies are counted.",
+    "ja": "整数の度数を数える値です。"
+  },
+  "tabulate(0)#@param nbins": {
+    "hash": "3584f4795e11",
+    "en": "Optional number of bins; values outside 1..nbins are not counted.",
+    "ja": "ビンの数 (省略可能) です。1..nbins の範囲の外の値は数えません。"
+  },
   "tabulate(0)#summary": {
     "hash": "54418e27e3e9",
     "en": "Counts of the integers 1..nbins in `bin` (values truncated towards 0; others, NaN, infinite values and values\nbeyond the integer range of R are not counted).\nEquivalent to R's `tabulate()`. `nbins` defaults to max(1, bin) and is truncated towards 0, as R does; it is the\nsecond argument or the option `nbins` (giving both is a RangeError).",
     "ja": "`bin` に含まれる整数 1..nbins の個数 (値は 0 に向かって切り捨てられます。それ以外の値、NaN、無限大の値、\nR の整数範囲を超える値は数えられません)。\nR の `tabulate()` と同等です。`nbins` の既定は max(1, bin) で、R と同じく 0 に向かって切り捨てられます。\n第 2 引数またはオプション `nbins` で指定します (両方を指定すると RangeError になります)。"
   },
   "tabulate(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+    "hash": "f9f0470955e8",
+    "en": "⟦code1⟧\n *",
+    "ja": "⟦code1⟧\n *"
+  },
+  "tabulate(1)#@param bin": {
+    "hash": "341e993f1bda",
+    "en": "Values whose integer frequencies are counted.",
+    "ja": "度数を数える整数の値。"
+  },
+  "tabulate(1)#@param options": {
+    "hash": "f649727c32c7",
+    "en": "See {@link TabulateOptions}; sets the number of bins.",
+    "ja": "詳細は {@link TabulateOptions} を参照してください。ビンの数を設定します。"
   },
   "tabulate(1)#summary": {
     "hash": "9a6bfabdce5a",
@@ -2329,6 +2784,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "unique#@param x": {
+    "hash": "0a8d550f8d05",
+    "en": "Numeric values whose distinct values are returned in first-occurrence order.",
+    "ja": "一意な値を、最初に出現した順に返す数値。"
+  },
   "unique#summary": {
     "hash": "81bbdaf1c45d",
     "en": "Distinct values in order of first appearance (one NaN at most). Equivalent to R's `unique()`.",
@@ -2338,6 +2798,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "variance#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "詳細は {@link NaRmOptions} を参照してください。欠測値の除去を制御します。"
+  },
+  "variance#@param x": {
+    "hash": "7893aee21b24",
+    "en": "Numeric sample.",
+    "ja": "数値の標本。"
   },
   "variance#summary": {
     "hash": "8f8f062feafd",
@@ -2349,6 +2819,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "weightedMean#@param options": {
+    "hash": "d8f2c86ef4cc",
+    "en": "See {@link NaRmOptions}; controls removal of missing values.",
+    "ja": "詳細は {@link NaRmOptions} を参照してください。欠測値の除去を制御します。"
+  },
+  "weightedMean#@param w": {
+    "hash": "f21c11b10220",
+    "en": "Nonnegative weights corresponding to `x`.",
+    "ja": "`x` に対応する非負の重み。"
+  },
+  "weightedMean#@param x": {
+    "hash": "b0a4ff18acf2",
+    "en": "Numeric values to average.",
+    "ja": "平均を求める数値。"
+  },
   "weightedMean#summary": {
     "hash": "63f7fc2854a8",
     "en": "Weighted mean `sum(x w) / sum(w)`. Equivalent to R's `weighted.mean()`. Values with weight 0 do not enter the\nnumerator (even if infinite or NaN), and `naRm` drops missing values of `x` with their weights.",
@@ -2358,6 +2843,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "xtabs#@param data": {
+    "hash": "650f931cef42",
+    "en": "Data frame containing the variables named in `formula`.",
+    "ja": "`formula` で指定された変数を含むデータフレーム。"
+  },
+  "xtabs#@param formula": {
+    "hash": "dd93fbcc24a0",
+    "en": "Formula specifying the table dimensions and optional frequency weights.",
+    "ja": "表の次元と、任意の度数の重みを指定する式。"
+  },
+  "xtabs#@param options": {
+    "hash": "8baecab50871",
+    "en": "See {@link XtabsOptions}; controls sparse output, missing values, and weighting.",
+    "ja": "詳細は {@link XtabsOptions} を参照してください。疎な出力、欠測値、重み付けを制御します。"
   },
   "xtabs#@throws": {
     "hash": "8cb119448caa",

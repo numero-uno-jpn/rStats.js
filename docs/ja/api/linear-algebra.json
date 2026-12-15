@@ -504,6 +504,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "add#@param x": {
+    "hash": "6192f2fb262d",
+    "en": "Left scalar, vector, or matrix operand.",
+    "ja": "左側の演算対象 (スカラー、ベクトル、または行列)。"
+  },
+  "add#@param y": {
+    "hash": "6b3fdcf41616",
+    "en": "Right scalar, vector, or matrix operand.",
+    "ja": "右側の演算対象 (スカラー、ベクトル、または行列)。"
+  },
   "add#summary": {
     "hash": "2e939962680c",
     "en": "Element-wise sum with R's recycling (a shorter vector is recycled down the columns of a matrix). Equivalent to\nR's `+`.",
@@ -593,6 +603,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "cbind(0)#@param args": {
+    "hash": "53ae21099da4",
+    "en": "Numeric vectors, matrices, or data frames to combine as columns.",
+    "ja": "列として結合する数値のベクトル、行列、またはデータフレーム。"
   },
   "cbind(0)#summary": {
     "hash": "57166f0b04f6",
@@ -779,6 +794,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "diag#@param options": {
+    "hash": "c87b56aead71",
+    "en": "See {@link DiagOptions}; controls matrix dimensions when constructing a diagonal matrix.",
+    "ja": "{@link DiagOptions} を参照。対角行列を作成するときの次元を制御します。"
+  },
+  "diag#@param x": {
+    "hash": "e8118b2a6056",
+    "en": "Vector or matrix used to construct or extract a diagonal.",
+    "ja": "対角を作成または抽出するためのベクトルまたは行列。"
+  },
   "diag#summary": {
     "hash": "1f2f3f2d21fb",
     "en": "Matrix diagonals, diagonal matrices and identity matrices. Equivalent to R's `diag()`. It has three meanings: the\ndiagonal of a matrix (as a vector); the diagonal matrix of a vector of length 2 or more (its values recycled along the diagonal of an `nrow` x `ncol` matrix when given); and for a single\nnumber n, the n x n identity matrix (with `nrow`/`ncol`, a matrix with that number on the diagonal).",
@@ -788,6 +813,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "divide#@param x": {
+    "hash": "f9de6df6a1fc",
+    "en": "Numerator scalar, vector, or matrix operand.",
+    "ja": "分子の演算対象 (スカラー、ベクトル、または行列)。"
+  },
+  "divide#@param y": {
+    "hash": "21a21ffd2bbd",
+    "en": "Denominator scalar, vector, or matrix operand.",
+    "ja": "分母の演算対象 (スカラー、ベクトル、または行列)。"
   },
   "divide#summary": {
     "hash": "d75ac3a92301",
@@ -979,6 +1014,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kronecker#@param x": {
+    "hash": "46614027e84b",
+    "en": "First scalar, vector, or matrix operand.",
+    "ja": "1 つ目の演算対象 (スカラー、ベクトル、または行列)。"
+  },
+  "kronecker#@param y": {
+    "hash": "430e131d04c1",
+    "en": "Second scalar, vector, or matrix operand.",
+    "ja": "2 つ目の演算対象 (スカラー、ベクトル、または行列)。"
+  },
   "kronecker#summary": {
     "hash": "8901ab88db86",
     "en": "Kronecker product. Equivalent to R's `kronecker()`. Two vectors give a vector.",
@@ -988,6 +1033,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lu#@param x": {
+    "hash": "9eb6b7147be8",
+    "en": "Numeric matrix to factorize.",
+    "ja": "LU 分解する数値の行列。"
   },
   "lu#summary": {
     "hash": "7d7d5ed883cc",
@@ -999,6 +1049,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "matMul#@param x": {
+    "hash": "489dff2f48f5",
+    "en": "Left vector or matrix operand.",
+    "ja": "左側の演算対象のベクトルまたは行列。"
+  },
+  "matMul#@param y": {
+    "hash": "239b50d0207f",
+    "en": "Right vector or matrix operand; its dimensions must be conformable with `x`.",
+    "ja": "右側の演算対象のベクトルまたは行列。その次元は `x` と整合していなければなりません。"
+  },
   "matMul#summary": {
     "hash": "4fbc397115ec",
     "en": "Matrix product. Equivalent to R's `%*%`. A vector is taken as a row or a column so that the product is defined\n(two vectors give their inner product as a 1 x 1 matrix).",
@@ -1009,6 +1069,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "matrix#@param data": {
+    "hash": "5b92fb112162",
+    "en": "Scalar fill value or vector of matrix entries.",
+    "ja": "スカラーの埋め値、または行列の要素のベクトル。"
+  },
+  "matrix#@param options": {
+    "hash": "e73d2cbae838",
+    "en": "See {@link MatrixOptions}; specifies dimensions and fill order.",
+    "ja": "{@link MatrixOptions} を参照。次元と埋める順序を指定します。"
+  },
   "matrix#summary": {
     "hash": "d866f635a996",
     "en": "Build a matrix from data, recycled to fill it. Equivalent to R's `matrix()`. Filled by columns unless `byrow`.\n\nAs R, it warns (through {@link setWarningHandler}) where two or more values do not fill the matrix evenly: \"non-empty\ndata for zero-extent matrix\", \"data length [n] is not a sub-multiple or multiple of the number of rows [m]\" (or\ncolumns), or \"data length differs from size of matrix: [n != r x c]\" (data longer than the matrix, or a size that\nis not a multiple of their length). One of `nrow` and `ncol` given as 0 with the other left out is an error for\nnon-empty data (\"data is too long\").",
@@ -1018,6 +1088,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "multiply#@param x": {
+    "hash": "6192f2fb262d",
+    "en": "Left scalar, vector, or matrix operand.",
+    "ja": "左側の演算対象 (スカラー、ベクトル、または行列)。"
+  },
+  "multiply#@param y": {
+    "hash": "6b3fdcf41616",
+    "en": "Right scalar, vector, or matrix operand.",
+    "ja": "右側の演算対象 (スカラー、ベクトル、または行列)。"
   },
   "multiply#summary": {
     "hash": "47155ced58d0",
@@ -1054,6 +1134,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "outer(0)#@param fun": {
+    "hash": "808e3e712133",
+    "en": "Operation applied to each pair; defaults to multiplication.",
+    "ja": "各組に適用する演算。既定は乗算です。"
+  },
+  "outer(0)#@param x": {
+    "hash": "fc1baf4b5ad5",
+    "en": "First numeric vector.",
+    "ja": "1 つ目の数値のベクトル。"
+  },
+  "outer(0)#@param y": {
+    "hash": "73c46df4593f",
+    "en": "Second numeric vector.",
+    "ja": "2 つ目の数値のベクトル。"
+  },
   "outer(0)#summary": {
     "hash": "eecf78a53800",
     "en": "Outer product of two vectors: the matrix of `fun(x[i], y[j])`. Equivalent to R's `outer()`. `fun` is `\"*\"`\n(default), `\"+\"`, `\"-\"`, `\"/\"`, `\"^\"` or a function of two numbers, given as the third argument or as the option\n`fun` (giving both is a RangeError).",
@@ -1073,6 +1168,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "prcomp#@param options": {
+    "hash": "59c88445b997",
+    "en": "See {@link PrcompOptions}; controls centering, scaling, retained components, and returned scores.",
+    "ja": "{@link PrcompOptions} を参照。中心化、スケーリング、保持する成分、返される得点を制御します。"
+  },
+  "prcomp#@param x": {
+    "hash": "6d380d13765f",
+    "en": "Numeric data matrix, with observations in rows and variables in columns.",
+    "ja": "数値のデータ行列。観測値は行、変数は列に並べます。"
   },
   "prcomp#summary": {
     "hash": "90ad464a17b3",
@@ -1554,6 +1659,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "rbind(0)#@param args": {
+    "hash": "39407cbd202d",
+    "en": "Numeric vectors, matrices, or data frames to combine as rows.",
+    "ja": "行として結合する数値のベクトル、行列、またはデータフレーム。"
+  },
   "rbind(0)#summary": {
     "hash": "5d9c1ad0e05d",
     "en": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).",
@@ -1618,6 +1728,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "seq#@param from": {
+    "hash": "222bbb7f2a86",
+    "en": "First value of the sequence (default 1).",
+    "ja": "数列の最初の値 (既定は 1)。"
+  },
+  "seq#@param options": {
+    "hash": "b0978bd54318",
+    "en": "See {@link SeqOptions}; selects the step size or requested output length.",
+    "ja": "{@link SeqOptions} を参照。刻み幅または要求する出力の長さを選択します。"
+  },
+  "seq#@param to": {
+    "hash": "f3f7c92ebe73",
+    "en": "Last value of the sequence.",
+    "ja": "数列の最後の値。"
   },
   "seq#summary": {
     "hash": "32163d177f07",
@@ -1739,6 +1864,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "subtract#@param x": {
+    "hash": "6192f2fb262d",
+    "en": "Left scalar, vector, or matrix operand.",
+    "ja": "左側の演算対象 (スカラー、ベクトル、または行列)。"
+  },
+  "subtract#@param y": {
+    "hash": "6b3fdcf41616",
+    "en": "Right scalar, vector, or matrix operand.",
+    "ja": "右側の演算対象 (スカラー、ベクトル、または行列)。"
+  },
   "subtract#summary": {
     "hash": "fe0f15394e26",
     "en": "Element-wise difference with R's recycling (a shorter vector is recycled down the columns of a matrix). Equivalent to\nR's `-`.",
@@ -1773,6 +1908,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "t#@param x": {
+    "hash": "49005b317987",
+    "en": "Numeric vector or matrix to transpose.",
+    "ja": "転置する数値のベクトルまたは行列。"
   },
   "t#summary": {
     "hash": "8d34dd5ef7c8",

@@ -1,0 +1,634 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.emm-plot-data",
+    "name": "emmPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "grid",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EmmGrid",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmPlotDataOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" back-transforms.",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "none",
+                "description": "The interval adjustment (as {@link emmConfint}; R's `int.adjust`). Default none.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "comparisons",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Add the comparison arrows (R's `comparisons = TRUE`): the columns `lcmpl` and `rcmpl`, the ends of each mean's\nleft and right arrow. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "comparisonAdjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The adjustment of the pairwise comparisons the arrows show (R's `adjust` of `plot()`; as {@link emmConfint}).\nDefault tukey.",
+                "conditional": "comparisons == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level of the comparisons the arrows show. Default 0.05.",
+                "conditional": "comparisons == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(grid: EmmGrid, options?: EmmPlotDataOptions): { layers: { means: PlotRow[]; }; meta: { xLabel: string; warnings: string[]; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one\nrow per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the\nmean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With\n`type: \"response\"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.\n\nWith `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's\ncomparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means\ntied with them): two means differ significantly in the pairwise comparisons (`comparisonAdjust`, `alpha`) when\ntheir arrows do not overlap, as far as arrows can show it. The arrows are computed within each `by` group on the\nlinear-predictor scale (their ends back-transformed with `type: \"response\"`) by R's rule, found from its outputs\n(emmeans documents only the aim): a weighted least-squares fit of R_i + L_j = e_ij, the\nmargins of error of the comparisons, that pulls both arrows of each mean towards half its smallest margin, with\nthe arrows that would pass the lowest or highest mean set to the end of the range widened by 2%. Comparisons the\narrows contradict are listed in `meta.warnings` (R's warnings); a negative arrow is an error, as in R.\nEquivalent to `emmeans::plot.emmGrid()` in R.",
+    "details": [
+      "Each row of layers.means holds one mean with its variables, the.emmean, SE, df, lower.CL, upper.CL and pri.fac.",
+      "With type \"response\" the means and limits are back-transformed, while SE and the comparison arrows are computed on the linear-predictor scale; the arrow ends are back-transformed when type is \"response\".",
+      "lcmpl and rcmpl are added only when comparisons is true; they are NaN for the left arrow of the lowest mean and the right arrow of the highest, and for means tied with them.",
+      "Arrows are computed separately within each by group, and comparisonAdjust and alpha apply only when comparisons is true.",
+      "Comparisons that the arrows contradict are listed in meta.warnings, and meta.xLabel gives the axis label."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the first argument is not a grid from emmeans",
+        "message": "the first argument must be a grid from emmeans",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "emmPlotData: the first argument must be a grid from emmeans"
+      },
+      {
+        "when": "level is not strictly between 0 and 1",
+        "message": "'level' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            {
+              "level": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'level' must be between 0 and 1"
+      },
+      {
+        "when": "an option name is not known to emmPlotData",
+        "message": "unknown option 'foo' for emmPlotData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for emmPlotData (known: level, type, adjust, comparisons, comparisonAdjust, alpha)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "grid",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "EMM grid",
+        "localized": {
+          "ja": {
+            "label": "EMM グリッド"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Confidence level",
+        "help": "The confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定値は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Scale",
+        "help": "\"response\" back-transforms.",
+        "localized": {
+          "ja": {
+            "label": "尺度",
+            "help": "\"response\" は逆変換を行います。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Plot on the linear-predictor scale",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度で描画します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Back-transform means and limits; SE stays linear",
+            "localized": {
+              "ja": {
+                "help": "平均と限界を逆変換し、SE は線形のままにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Interval adjustment",
+        "help": "The interval adjustment (as {@link emmConfint}; R's `int.adjust`). Default none.",
+        "localized": {
+          "ja": {
+            "label": "区間の調整",
+            "help": "区間の調整です ({@link emmConfint} と同じ。R の `int.adjust`)。既定は none。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.comparisons",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Comparison arrows",
+        "help": "Add the comparison arrows (R's `comparisons = TRUE`): the columns `lcmpl` and `rcmpl`, the ends of each mean's\nleft and right arrow. Default false.",
+        "localized": {
+          "ja": {
+            "label": "比較の矢印",
+            "help": "比較の矢印を加えます (R の `comparisons = TRUE`): 列 `lcmpl` と `rcmpl` で、各平均の左と右の矢印の先端です。既定は false。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.comparisonAdjust",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Comparison adjustment",
+        "help": "The adjustment of the pairwise comparisons the arrows show (R's `adjust` of `plot()`; as {@link emmConfint}).\nDefault tukey.",
+        "localized": {
+          "ja": {
+            "label": "比較の調整",
+            "help": "矢印が示すペアごとの比較の調整です (R の `plot()` の `adjust`。{@link emmConfint} と同じ)。既定は tukey。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Significance level",
+        "help": "The significance level of the comparisons the arrows show. Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "矢印が示す比較の有意水準です。既定は 0.05。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "emmPlotData",
+      "source": "src/plot/emmeans.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nemmPlotData(emmeans(lm(\"y ~ g\", d), \"g\")).layers.means[0]![\"the.emmean\"]; // 6\nemmPlotData(emmeans(lm(\"y ~ g\", d), \"g\"), { comparisons: true }).layers.means[1]!.rcmpl;\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/arrows135.test.ts",
+      "test/arrows135edge.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/arrows135.json",
+      "test/fixtures/emmeans123edge.json",
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/emmeans123edge.test.ts",
+        "fixture": "test/fixtures/emmeans123edge.json"
+      },
+      {
+        "test": "test/arrows135.test.ts",
+        "fixture": "test/fixtures/arrows135.json"
+      },
+      {
+        "test": "test/arrows135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "plot.emmGrid",
+        "cases": 79
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

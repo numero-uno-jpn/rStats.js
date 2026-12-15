@@ -1,0 +1,394 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.r2dtable",
+    "name": "r2dtable",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of tables (fractions are truncated, as in R).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > -1 and value < 2147483648",
+                "message": "n must be > -1 and < 2147483648",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "r",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Row totals (non-negative integers, at least two).",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "c",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Column totals (non-negative integers, at least two), with the same sum as `r`.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(n: number, r: readonly number[], c: readonly number[]): number[][][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Random two-way tables with given row and column totals. Equivalent to R's `r2dtable()`.\n\nUses Patefield's (1981) algorithm and consumes the same uniforms as R, so after `setSeed` the tables are R's.\nEach table is returned as an array of rows (R returns a list of matrices).",
+    "details": [
+      "n must be finite and greater than -1 and less than 2^31; fractional values are truncated as in R.",
+      "r and c must each have at least two elements, and their sums must be equal; the sum check is made before the size limits.",
+      "The grand total must not exceed 2147483647 in any call; when n is at least 1 it must not exceed 2^24 (16777216), because a table of log factorials with total + 1 entries is built.",
+      "Tables are generated with Patefield's (1981) algorithm, consuming the same uniforms as R, so after setSeed the results match R's r2dtable()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
+        "message": "invalid argument 'n'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2147483648,
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid argument 'n'"
+      },
+      {
+        "when": "the sum of r differs from the sum of c",
+        "message": "arguments 'r' and 'c' must have the same sums",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "arguments 'r' and 'c' must have the same sums"
+      },
+      {
+        "when": "the grand total is above 2147483647",
+        "message": "the sum of 'r' must be at most 2147483647",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              2147483648,
+              1
+            ],
+            [
+              2147483648,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
+        "message": "the sum of 'r' must be at most 16777216 (2^24) to generate tables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              16777216,
+              1
+            ],
+            [
+              16777216,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the sum of 'r' must be at most 16777216 (2^24) to generate tables"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of tables",
+        "help": "Number of tables (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "表の個数",
+            "help": "生成する表の個数 (小数は R と同じく切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "r",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Row totals",
+        "help": "Row totals (non-negative integers, at least two).",
+        "localized": {
+          "ja": {
+            "label": "行和",
+            "help": "行和 (非負の整数で、2 個以上)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "c",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Column totals",
+        "help": "Column totals (non-negative integers, at least two), with the same sum as `r`.",
+        "localized": {
+          "ja": {
+            "label": "列和",
+            "help": "列和 (非負の整数で、2 個以上)。総和が `r` と同じである必要があります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "r2dtable",
+      "source": "src/random/r2dtable.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nr2dtable(1, [3, 2], [2, 3]); // [[[1, 2], [1, 1]]]  (R: set.seed(1); r2dtable(1, c(3, 2), c(2, 3)))\n```"
+      ],
+      "returns": [
+        "An array of `n` tables, each `r.length` rows of `c.length` counts."
+      ],
+      "throws": [
+        "RangeError for invalid arguments or totals that differ, and (when n >= 1) for a grand total above 2^24\n(16777216; R allows up to 2147483647), as the table of log factorials has total + 1 entries."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/issue219.test.ts",
+      "test/issue336.test.ts",
+      "test/issue413.test.ts",
+      "test/issue93.test.ts",
+      "test/random.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/r2dtable.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random.test.ts",
+        "fixture": "test/fixtures/r2dtable.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-random",
+        "rFunction": "r2dtable",
+        "cases": 100
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "r2dtable",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

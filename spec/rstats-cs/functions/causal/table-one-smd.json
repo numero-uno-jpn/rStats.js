@@ -1,0 +1,385 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.table-one-smd",
+    "name": "tableOneSmd",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (null | number | string)[]",
+            "description": "- the variable values for the two groups.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "group",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | number | string)[]",
+            "description": "- the two group labels, one per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TableOneSmdOptions",
+            "default": {},
+            "description": "- set `factor: true` when the variable is categorical.",
+            "options": [
+              {
+                "id": "factor",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly (null | number | string)[], group: readonly (boolean | number | string)[], options?: TableOneSmdOptions): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Standardised mean difference of one variable between two groups. Equivalent to `tableone::ExtractSmd()` in R. The\ncall followed is `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` with two groups. Missing values (`NaN`,\n`null`) are left out.\n\nNumeric: `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` with the groups' SDs (divisor `n − 1`). Categorical\n(`factor: true`): Yang and Dalton's `sqrt(d' S⁻¹ d)`, `d` the differences of the proportions of the levels after the\nfirst, `S` the mean of the two groups' multinomial covariance matrices `p_k (δ_kl − p_l)`; with two levels\n`|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)`. 0 when both the difference and the spread are 0, but NaN (tableone's\n`NA`) for numbers when a group has fewer than two values (no SD). When `S` is\nsingular (a level in one group only) the generalised inverse is used, as tableone; when `S` is 0 (one level in each\ngroup) the result is NaN, as tableone.",
+    "details": [
+      "Missing values (NaN, null) are removed from x before the statistic is computed.",
+      "Numeric x uses the group SDs with divisor n − 1; a group with fewer than two values gives NaN.",
+      "With factor: true, a two-level variable gives |p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2); 0 is returned when both the difference and the spread are 0.",
+      "With more than two levels, the Yang and Dalton form sqrt(d' S⁻¹ d) is used; a singular S is handled with the generalised inverse, and S equal to 0 gives NaN."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and group have different lengths",
+        "message": "'x' and 'group' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'group' must have the same length"
+      },
+      {
+        "when": "group does not have exactly two distinct levels",
+        "message": "'group' must have exactly two levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'group' must have exactly two levels"
+      },
+      {
+        "when": "x contains non-numeric values while factor is not true",
+        "message": "'x' must be numeric unless factor: true",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be numeric unless factor: true"
+      },
+      {
+        "when": "options contains a key that is not known to tableOneSmd",
+        "message": "unknown option 'foo' for tableOneSmd",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for tableOneSmd (known: factor)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Variable values",
+        "help": "- the variable values for the two groups.",
+        "localized": {
+          "ja": {
+            "label": "変数の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "group",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "- the two group labels, one per observation.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.factor",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Categorical variable",
+        "help": "Treat `x` as categorical (tableone's `factorVars`): numbers or strings as levels. Default false.",
+        "localized": {
+          "ja": {
+            "label": "カテゴリー変数として扱う",
+            "help": "`x` をカテゴリ変数として扱います (tableone の `factorVars`)。数値または文字列を水準とします。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "tableOneSmd",
+      "source": "src/causal/balance.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\ntableOneSmd([1, 2, 3, 2, 5, 4], [0, 0, 0, 1, 1, 1]); // 1.2909944487358056\ntableOneSmd([\"a\", \"b\", \"a\", \"b\", \"b\", \"b\"], [0, 0, 0, 1, 1, 1], { factor: true }); // 2\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/balance.test.ts",
+      "test/causalEdge.test.ts",
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/fuzz1351-causal-fns.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/causal.json",
+      "test/fixtures/match.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/balance.test.ts",
+        "fixture": "test/fixtures/match.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "ExtractSmd",
+        "cases": 30
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

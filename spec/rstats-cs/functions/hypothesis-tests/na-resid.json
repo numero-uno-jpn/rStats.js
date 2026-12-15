@@ -1,0 +1,212 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.na-resid",
+    "name": "naResid",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "A fitted model (its field `naAction`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "values",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayLike<T>",
+            "description": "One value (or one row) per row used in the fit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T>(fit: object, values: ArrayLike<T>): (T | null | number)[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Pads a per-row output of a fit with missing values at the input rows that the fit left out, when the fit was made\nwith `naAction: \"exclude\"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows\na row of NaN (of the width of the first row), an array of strings or labels `null`. Values whose length is not the\nnumber of rows used are returned unchanged. Equivalent to R's `naresid()`.",
+    "details": [
+      "The function pads only when the fit was made with `naAction: \"exclude\"`; otherwise it returns a copy of `values` unchanged.",
+      "Padding uses NaN for a numeric vector, a row of NaN (of the width of the first row) for an array of rows, and `null` for an array of strings or labels.",
+      "If the length of `values` is not the number of rows used in the fit, the values are returned unchanged and no padding is applied.",
+      "The result has one entry per input row, so the missing entries fall at the positions of the rows the fit excluded."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted model (its field `naAction`).",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "当てはめたモデル (そのフィールド `naAction`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "values",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Values per row",
+        "help": "One value (or one row) per row used in the fit.",
+        "localized": {
+          "ja": {
+            "label": "行ごとの値",
+            "help": "当てはめで使った行ごとに 1 つの値 (または行)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "naResid",
+      "source": "src/models/naAction.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "const fit = lm(\"y ~ x\", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: \"exclude\" });\nnaResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]"
+      ],
+      "returns": [
+        "One value per input row."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/guide.test.ts",
+      "test/guide14.test.ts",
+      "test/naaction143.test.ts",
+      "test/naaction143review.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/naaction143.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/naaction143.test.ts",
+        "fixture": "test/fixtures/naaction143.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

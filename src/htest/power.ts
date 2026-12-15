@@ -130,6 +130,8 @@ const SIG_MESSAGE = "'sig.level' must be numeric in [0, 1]";
  * Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level
  * for a given power. Equivalent to R's `power.t.test()`.
  *
+ * @param options See {@link PowerTTestOptions}; provide all but one quantity to solve for the remaining one.
+ *
  * @example
  * ```ts
  * powerTTest({ n: 20, delta: 1 }).power;           // 0.8689528016921269
@@ -267,6 +269,8 @@ export interface PowerPropTestResult {
 /**
  * Power of the test of two proportions, or the sample size, a probability or the significance level for a given
  * power. Equivalent to R's `power.prop.test()`.
+ *
+ * @param options See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts
@@ -435,6 +439,8 @@ function scaledProductOver(a: number, b: number, c: number, d: number): number {
 /**
  * Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power.
  * Equivalent to R's `power.anova.test()`.
+ *
+ * @param options See {@link PowerAnovaTestOptions}; provide all but one quantity to solve for the remaining one.
  *
  * @example
  * ```ts

@@ -1,0 +1,252 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dnorm",
+    "name": "dnorm",
+    "area": "distributions",
+    "aliases": [
+      "normal density",
+      "Gaussian density"
+    ]
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "vectorized",
+        "description": "Evaluate the normal probability density for a scalar or vector of evaluation points.",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "description": "Point(s) at which to evaluate the density.",
+            "acceptedTypes": [
+              "number",
+              "number[]",
+              "Float64Array"
+            ],
+            "valueShape": "scalar-or-vector",
+            "allowNaN": true,
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "distribution-density-options",
+            "required": false,
+            "default": {},
+            "description": "Normal distribution parameters and output scale.",
+            "options": [
+              {
+                "id": "mean",
+                "type": "number",
+                "required": false,
+                "default": 0,
+                "description": "Population mean.",
+                "allowNaN": true,
+                "allowInfinity": true,
+                "gui": {
+                  "widget": "number",
+                  "group": "distribution-parameters",
+                  "order": 1
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "sd",
+                "type": "number",
+                "required": false,
+                "default": 1,
+                "description": "Population standard deviation.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "Standard deviation must be non-negative; negative values produce NaN.",
+                    "severity": "info"
+                  }
+                ],
+                "gui": {
+                  "widget": "number",
+                  "group": "distribution-parameters",
+                  "order": 2
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "log",
+                "type": "boolean",
+                "required": false,
+                "default": false,
+                "description": "Return the log density.",
+                "gui": {
+                  "widget": "checkbox",
+                  "group": "output",
+                  "order": 3
+                },
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
+              }
+            ],
+            "tsType": "{ mean?: number; sd?: number; log?: boolean; }",
+            "provenance": {
+              "tsType": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: { mean?: number; sd?: number; log?: boolean; }): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Evaluates the probability density function of a normal distribution with mean mean and standard deviation sd.",
+    "details": [
+      "For sd > 0, the density at x is exp(-((x - mean) / sd)^2 / 2) / (sd * sqrt(2π)).",
+      "When log is true, the natural logarithm of the density is returned.",
+      "The function is vectorized: a scalar input returns a scalar; an array input returns an array of the same length; a Float64Array input returns a Float64Array.",
+      "NaN values in x are propagated element-wise. NaN in mean or sd produces NaN results.",
+      "A negative sd produces NaN. An infinite sd produces zero density (negative infinity on the log scale).",
+      "When sd is zero, the implementation returns positive infinity at x equal to mean and zero elsewhere (negative infinity on the log scale away from mean)."
+    ],
+    "statisticalNotes": [
+      "The value returned is a density, not a probability mass; for a continuous random variable, the probability at a single point is zero.",
+      "The degenerate sd = 0 behavior is an implementation boundary convention and is not an ordinary non-degenerate normal distribution."
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [
+      {
+        "id": "value",
+        "type": "numeric-result",
+        "description": "Density or log density; output container follows the shape and representation of x."
+      }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options contains a key other than mean, sd, or log",
+        "message": "An unknown-option error is raised for dnorm.",
+        "kind": "TypeError"
+      }
+    ],
+    "warnings": []
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "label": "Evaluation point(s)",
+        "help": "Enter one value or a vector of values.",
+        "order": 1
+      },
+      {
+        "argument": "options.mean",
+        "widget": "number-input",
+        "label": "Mean",
+        "help": "Normal distribution mean.",
+        "group": "distribution-parameters",
+        "order": 2
+      },
+      {
+        "argument": "options.sd",
+        "widget": "number-input",
+        "label": "Standard deviation",
+        "help": "Must be non-negative; zero selects the degenerate boundary behavior.",
+        "group": "distribution-parameters",
+        "order": 3
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "label": "Return log density",
+        "group": "output",
+        "order": 4
+      }
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "dnorm",
+      "source": "src/distributions/normal.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-dpq.test.ts",
+      "test/degenerate134c-dist.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/dnorm.json"
+    ],
+    "oracle": [
+      "oracle/_fuzz1351-distributions-dpq.R"
+    ],
+    "comparisons": [
+      {
+        "test": "test/special.test.ts",
+        "fixture": "test/fixtures/dnorm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dnorm",
+        "cases": 142
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndnorm(0);                                  // 0.3989422804014327\ndnorm([-1, 0, 1]);                         // [0.24197072451914337, 0.3989422804014327, 0.24197072451914337]\ndnorm(1, { mean: 1, sd: 2, log: true });   // -1.612085713764618\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  }
+}

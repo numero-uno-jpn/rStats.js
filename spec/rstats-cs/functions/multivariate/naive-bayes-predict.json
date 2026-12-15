@@ -1,0 +1,668 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.naive-bayes-predict",
+    "name": "naiveBayesPredict",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "NaiveBayesFit",
+            "description": "- a result of {@link naiveBayes}",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "newdata",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DataFrame | readonly (readonly number[])[]",
+            "description": "- the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "NaiveBayesPredictOptions & { type: \"raw\"; }",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": true,
+                "tsType": "\"raw\"",
+                "description": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
+                "acceptedValues": [
+                  "raw"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"class\" or value == \"raw\"",
+                    "message": "options.type must be one of \"class\", \"raw\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "default"
+                ]
+              },
+              {
+                "id": "threshold",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.001,
+                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: \"raw\"; }): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "NaiveBayesFit",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "newdata",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DataFrame | readonly (readonly number[])[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "NaiveBayesPredictOptions | undefined",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"class\" | \"raw\"",
+                "default": "class",
+                "description": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
+                "acceptedValues": [
+                  "raw",
+                  "class"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"class\" or value == \"raw\"",
+                    "message": "options.type must be one of \"class\", \"raw\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "threshold",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.001,
+                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (null | string)[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "details": [
+      "The default type is \"class\", which returns the most probable class of each row; \"raw\" returns the posterior probabilities instead.",
+      "A missing value, or a factor level unseen in training, leaves that predictor out of the computation for the row.",
+      "Probabilities and standard deviations at most eps are replaced by threshold before use.",
+      "The result is equivalent to e1071::predict.naiveBayes() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "type is neither \"class\" nor \"raw\"",
+        "message": "type must be \"class\" or \"raw\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "naiveBayes",
+              "args": [
+                "y ~ .",
+                {
+                  "y": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "a"
+                  ],
+                  "x1": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5.5,
+                    1.5
+                  ],
+                  "x2": [
+                    "u",
+                    "v",
+                    "u",
+                    "u",
+                    "v",
+                    "v"
+                  ]
+                }
+              ]
+            },
+            {
+              "x1": [
+                1.2,
+                4.8
+              ],
+              "x2": [
+                "u",
+                "v"
+              ]
+            },
+            {
+              "type": "prob"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "type must be \"class\" or \"raw\""
+      },
+      {
+        "when": "options contains a key that is not a known option of naiveBayesPredict",
+        "message": "unknown option 'foo' for naiveBayesPredict",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "naiveBayes",
+              "args": [
+                "y ~ .",
+                {
+                  "y": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "a"
+                  ],
+                  "x1": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5.5,
+                    1.5
+                  ],
+                  "x2": [
+                    "u",
+                    "v",
+                    "u",
+                    "u",
+                    "v",
+                    "v"
+                  ]
+                }
+              ]
+            },
+            {
+              "x1": [
+                1.2,
+                4.8
+              ],
+              "x2": [
+                "u",
+                "v"
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for naiveBayesPredict (known: type, threshold, eps)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "- a result of {@link naiveBayes}",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "newdata",
+        "widget": "union-input",
+        "order": 2,
+        "label": "New data",
+        "help": "- the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Output type",
+        "help": "`\"class\"` (the default: the most probable class of each row) or `\"raw\"` (the posterior probabilities)",
+        "localized": {
+          "ja": {
+            "label": "出力の種類",
+            "help": "`\"class\"` (既定: 各行の最も確からしい級) または `\"raw\"` (事後確率) です"
+          }
+        },
+        "choices": [
+          {
+            "value": "raw",
+            "help": "Posterior probabilities of each class per row",
+            "localized": {
+              "ja": {
+                "help": "各行の級ごとの事後確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.threshold",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Replacement value",
+        "help": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+        "localized": {
+          "ja": {
+            "label": "置換値",
+            "help": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Replacement bound",
+        "help": "The bound under which a probability or standard deviation is replaced by `threshold`. Default 0",
+        "localized": {
+          "ja": {
+            "label": "置換の下限",
+            "help": "確率や標準偏差をこれ以下なら `threshold` に置き換える境目です。既定は 0 です"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "naiveBayesPredict",
+      "source": "src/multivariate/naiveBayes.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster138.test.ts",
+      "test/nan1445.test.ts",
+      "test/review1444.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cluster138.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cluster138.test.ts",
+        "fixture": "test/fixtures/cluster138.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,1262 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.smooth-spline",
+    "name": "smoothSpline",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SmoothSplineOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "w",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Weights of the observations (non-negative, some positive). Default: equal.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.w must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "spar",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lambda",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The penalty coefficient itself; not with `spar`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 10000000000",
+                    "message": "options.lambda must be > 0 and < 10000000000",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cv",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allKnots",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nknots",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of inner knots (at most the number of unique x).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "provenance": {
+                  "conditional": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dfOffset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
+                "conditional": "cv == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.dfOffset must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "penalty",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
+                "conditional": "cv == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.penalty must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "controlSpar",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "SmoothSplineControl",
+                "description": "The control of the search for spar.",
+                "options": [
+                  {
+                    "id": "low",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": -1.5,
+                    "description": "The lower end of the search. Default `-1.5`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "high",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1.5,
+                    "description": "The upper end. Default `1.5`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "tol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 0.0001,
+                    "description": "The absolute tolerance. Default `1e-4`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "eps",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 2e-8,
+                    "description": "The relative tolerance. Default `2e-8`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
+                    "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  },
+                  {
+                    "id": "maxit",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 500,
+                    "description": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "options.controlSpar.maxit must be > 0",
+                        "provenance": {
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
+                    "provenance": {
+                      "conditional": "llm",
+                      "constraints": "verified",
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    }
+                  }
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "x values closer than this are one value. Default 1e-6 IQR(x).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.tol must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: SmoothSplineOptions): SmoothSplineResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
+    "details": [
+      "With df given, spar is searched within the control range until the fitted equivalent degrees of freedom are close to the target; the reported df is that of the last point of the search, so it approximates the target (for example df 4 gives 4.00046 in the summary example).",
+      "lambda is r times 256 to the power of (3 spar - 1), where r is the ratio over the diagonals 3 to nk - 3 as in R; spar and lambda are alternative ways of setting the same smoothing parameter.",
+      "The weights may contain zeros but at least one weight must be positive; the df target must satisfy 1 < df <= the number of unique x, a bound that depends on the data and is not checked by the validation lines shown.",
+      "Unique x values are determined with tol, which defaults to 1e-6 times the IQR of x; the default number of inner knots comes from nknotsSmspl unless allKnots is true.",
+      "The GCV criterion uses dfOffset and penalty only when spar is chosen by generalised cross-validation, that is when cv is false and neither spar nor lambda is given."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "both spar and lambda are given",
+        "message": "must not specify both 'spar' and 'lambda'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            {
+              "spar": 0.5,
+              "lambda": 0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "must not specify both 'spar' and 'lambda'"
+      },
+      {
+        "when": "x has fewer than four unique values",
+        "message": "need at least four unique 'x' values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "need at least four unique 'x' values"
+      },
+      {
+        "when": "an x or y value is infinite or missing",
+        "message": "missing or infinite values in inputs are not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              {
+                "$num": "Infinity"
+              }
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing or infinite values in inputs are not allowed"
+      },
+      {
+        "when": "x and y have different lengths",
+        "message": "'x' and 'y' lengths differ",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'y' lengths differ"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "all weights should be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            {
+              "w": [
+                1,
+                -1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all weights should be non-negative"
+      },
+      {
+        "when": "all weights are zero",
+        "message": "some weights should be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            {
+              "w": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "some weights should be positive"
+      },
+      {
+        "when": "controlSpar.maxit is not positive",
+        "message": "invalid 'control.spar'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            {
+              "controlSpar": {
+                "maxit": 0
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'control.spar'"
+      },
+      {
+        "when": "lambda is not below 1e10",
+        "message": "smoothing parameter value too extreme",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            {
+              "lambda": 10000000000
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "smoothing parameter value too extreme"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Abscissa values",
+        "localized": {
+          "ja": {
+            "label": "x 値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Response values",
+        "localized": {
+          "ja": {
+            "label": "y 値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.w",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Observation weights",
+        "help": "Weights of the observations (non-negative, some positive). Default: equal.",
+        "localized": {
+          "ja": {
+            "label": "観測値の重み",
+            "help": "観測値の重みです (非負で、正の値を含むこと)。既定は等しい重みです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Target degrees of freedom",
+        "help": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it.",
+        "localized": {
+          "ja": {
+            "label": "目標自由度",
+            "help": "目標とする等価自由度です (1 < df <= 相異なる x の数)。これに達するように spar を選びます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.spar",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Smoothing parameter (spar)",
+        "help": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`.",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ (spar)",
+            "help": "平滑化パラメータです (lambda = r 256^(3 spar - 1))。`lambda` とは併用できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Penalty coefficient",
+        "help": "The penalty coefficient itself; not with `spar`.",
+        "localized": {
+          "ja": {
+            "label": "ペナルティ係数",
+            "help": "ペナルティの係数そのものです。`spar` とは併用できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cv",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Use ordinary cross-validation",
+        "help": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation.",
+        "localized": {
+          "ja": {
+            "label": "通常のクロスバリデーションを使う",
+            "help": "`false` (既定) は一般化クロスバリデーションで spar を決めます。`true` は通常の (1 個抜きの) クロスバリデーションで決めます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allKnots",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Use all unique x as knots",
+        "help": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them).",
+        "localized": {
+          "ja": {
+            "label": "すべての相異なる x を節点にする",
+            "help": "相異なる x のすべてを節点にします (既定は `false` で、節点は {@link nknotsSmspl} 個)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nknots",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Number of inner knots",
+        "help": "The number of inner knots (at most the number of unique x).",
+        "localized": {
+          "ja": {
+            "label": "内側の節点数",
+            "help": "内側の節点の数です (多くても相異なる x の数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dfOffset",
+        "widget": "number-input",
+        "order": 10,
+        "label": "GCV degrees-of-freedom offset",
+        "help": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "GCV の自由度オフセット",
+            "help": "GCV で自由度に加える値です (負でない値)。既定は `0` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.penalty",
+        "widget": "number-input",
+        "order": 11,
+        "label": "GCV degrees-of-freedom weight",
+        "help": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "GCV の自由度の重み",
+            "help": "GCV での自由度の重みです (正の値)。既定は `1` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar",
+        "widget": "group",
+        "order": 12,
+        "label": "Search control for spar",
+        "help": "The control of the search for spar.",
+        "localized": {
+          "ja": {
+            "label": "spar の探索制御",
+            "help": "spar の探索の制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar.low",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Search lower end",
+        "help": "The lower end of the search. Default `-1.5`.",
+        "localized": {
+          "ja": {
+            "label": "探索の下端",
+            "help": "探索の下端です。既定は `-1.5` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar.high",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Search upper end",
+        "help": "The upper end. Default `1.5`.",
+        "localized": {
+          "ja": {
+            "label": "探索の上端",
+            "help": "探索の上端です。既定は `1.5` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar.tol",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Search absolute tolerance",
+        "help": "The absolute tolerance. Default `1e-4`.",
+        "localized": {
+          "ja": {
+            "label": "探索の絶対許容誤差",
+            "help": "絶対許容誤差です。既定は `1e-4` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar.eps",
+        "widget": "number-input",
+        "order": 16,
+        "label": "Search relative tolerance",
+        "help": "The relative tolerance. Default `2e-8`.",
+        "localized": {
+          "ja": {
+            "label": "探索の相対許容誤差",
+            "help": "相対許容誤差です。既定は `2e-8` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.controlSpar.maxit",
+        "widget": "number-input",
+        "order": 17,
+        "label": "Maximum search iterations",
+        "help": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
+        "localized": {
+          "ja": {
+            "label": "探索の最大反復回数",
+            "help": "反復の最大回数です (0 以下: R のエラー \"invalid 'control.spar'\")。既定は `500` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 18,
+        "label": "Closeness tolerance for x",
+        "help": "x values closer than this are one value. Default 1e-6 IQR(x).",
+        "localized": {
+          "ja": {
+            "label": "x の近接許容誤差",
+            "help": "この値より近い x の値は、1 つの値として扱います。既定は 1e-6 IQR(x) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "smoothSpline",
+      "source": "src/smoothing/smoothSpline.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nconst x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y = [1.2, 1.9, 3.2, 3.8, 5.3, 5.9, 7.1, 8.2, 8.8, 10.1];\nsmoothSpline(x, y, { df: 4 }).df; // 4.00046 (the fit of the search's last point, as R)\n```"
+      ],
+      "throws": [
+        "RangeError for missing or infinite values, fewer than four unique x, invalid weights, or both spar and lambda."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/cs145Lib.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-models.test.ts",
+      "test/guide08.test.ts",
+      "test/sizeedge.test.ts",
+      "test/smooth130spline.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "smooth.spline",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-models",
+        "rFunction": "smooth.spline",
+        "cases": 380
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

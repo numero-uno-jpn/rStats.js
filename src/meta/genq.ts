@@ -23,6 +23,8 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * beta = 2 lmin lmax / (lmin + lmax), or Imhof's (1961) integral when the series would be long.
  * Not an R function.
  *
+ * @param q0 Threshold for the weighted chi-squared sum.
+ * @param lambda0 Nonnegative eigenvalue weights, one per chi-squared component.
  * @category Meta-analysis
  */
 export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
@@ -99,6 +101,10 @@ function cdfRoot(cdf: (t2: number) => number, c0: number, target: number, start:
  * solve P(Q_a <= q_obs) = 1 - alpha/2 and alpha/2 (0 when not reached).
  * Not an R function.
  *
+ * @param y Study-level effect estimates.
+ * @param v Study-level sampling variances corresponding to `y`.
+ * @param a Nonnegative study weights used in the generalized Q statistic.
+ * @param level Confidence level for the interval.
  * @category Meta-analysis
  */
 export function genqInterval(y: readonly number[], v: readonly number[], a: readonly number[], level: number): [number, number] {

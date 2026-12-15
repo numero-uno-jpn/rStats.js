@@ -1,0 +1,528 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.williams-test",
+    "name": "williamsTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Response values (missing values are dropped).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "g",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n\"2\"), the first being the control.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "WilliamsTestOptions",
+            "default": {},
+            "description": "See {@link WilliamsTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"g\" | \"greater\" | \"l\" | \"less\"",
+                "default": "greater",
+                "description": "`\"greater\"` (default: an increasing trend) or `\"less\"`.",
+                "acceptedValues": [
+                  "less",
+                  "greater",
+                  "l",
+                  "g"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: WilliamsTestOptions): WilliamsTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
+    "details": [
+      "The result has one statistic and one critical value per dose level; there are no p-values, as in R.",
+      "A warning is issued for each dose whose ratio n0/ni lies outside [1, 6], and the critical value is corrected for that ratio.",
+      "Critical values require at least 5 degrees of freedom; below that they are NaN (R's NA). Above 1e6 degrees of freedom the infinite-df row is used (R gives NA).",
+      "Critical values exist only for up to 10 dose levels. With a single dose the test reduces to a one-sided t test, whereas R signals an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "a response value is positive or negative infinity",
+        "message": "infinite values are not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              {
+                "$num": "Infinity"
+              },
+              4,
+              5,
+              6
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "infinite values are not allowed"
+      },
+      {
+        "when": "options.alternative is not one of the allowed choices",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "1",
+              "2",
+              "2"
+            ],
+            {
+              "alternative": "two.sided"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “greater”, “less”"
+      },
+      {
+        "when": "options.alternative is null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "1",
+              "2",
+              "2"
+            ],
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there are more than 10 dose levels (11 doses after the control)",
+        "message": "Critical t-values are only available for up to 10 dose levels.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "3",
+              "4",
+              "4",
+              "5",
+              "5",
+              "6",
+              "6",
+              "7",
+              "7",
+              "8",
+              "8",
+              "9",
+              "9",
+              "10",
+              "10",
+              "11",
+              "11"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Critical t-values are only available for up to 10 dose levels."
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values (missing values are dropped).",
+        "localized": {
+          "ja": {
+            "label": "反応値",
+            "help": "反応値です (欠測値は除かれます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels (e.g. \"0\", \"1\",\n\"2\"), the first being the control.",
+        "localized": {
+          "ja": {
+            "label": "群のラベル",
+            "help": "群のラベルです。`x` と対応します。対照と用量を並べ替えたラベルの順序です (例: \"0\"、\"1\"、\"2\")。最初が対照です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 3,
+        "label": "Alternative",
+        "help": "`\"greater\"` (default: an increasing trend) or `\"less\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"greater\"` (既定: 増加傾向) または `\"less\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "less",
+            "help": "Tests for a decreasing trend",
+            "localized": {
+              "ja": {
+                "help": "減少傾向を検定する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Tests for an increasing trend (default)",
+            "localized": {
+              "ja": {
+                "help": "増加傾向を検定する (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation of less",
+            "localized": {
+              "ja": {
+                "help": "less の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation of greater",
+            "localized": {
+              "ja": {
+                "help": "greater の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "williamsTest",
+      "source": "src/htest/williams.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst x = [106, 114, 116, 127, 145, 110, 125, 143, 148, 151, 136, 139, 149, 160, 174];\nconst g = [\"0\", \"0\", \"0\", \"0\", \"0\", \"I\", \"I\", \"I\", \"I\", \"I\", \"II\", \"II\", \"II\", \"II\", \"II\"];\nconst r = williamsTest(x, g);\nr.statistic; // [1.356771905615119, 2.9495041426415605]\nr.critValue; // [1.782287555649159, 1.873]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/guide06.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide06.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide06.test.ts",
+        "fixture": "test/fixtures/guide06.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "williamsTest",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAmc",
+        "rFunction": "williamsTest",
+        "cases": 48
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

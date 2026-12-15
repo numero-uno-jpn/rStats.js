@@ -1,0 +1,53 @@
+{
+ "name": "getRandomSeed",
+ "spec": "functions/distributions/get-random-seed.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 922,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1816,
+  "completion_tokens": 592,
+  "total_tokens": 2408,
+  "cost": 0.000512425,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 1393,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000512425,
+   "upstream_inference_prompt_cost": 0.000216425,
+   "upstream_inference_completions_cost": 0.000296
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 415,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.000512425,
+ "ms": 3850,
+ "written": {
+  "labels": 0,
+  "applies": 0,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 0
+ },
+ "rejected": [],
+ "testValues": {},
+ "japaneseOk": true,
+ "answer": {
+  "details": [
+   "The returned Int32Array is a copy, so changing its elements does not affect the generator; use setRandomSeed to write a state back.",
+   "The state is read after ensureSeeded() runs, so the function initialises the generator first if it has not been seeded yet.",
+   "The length depends on the kind: 626 values for Mersenne-Twister (kind code plus 625 integers) and 7 for L'Ecuyer-CMRG (kind code plus 6 integers)."
+  ],
+  "errors": []
+ }
+}

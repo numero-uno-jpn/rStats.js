@@ -50,6 +50,11 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * {@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.
  * Equivalent to `meta::metabin()` in R.
  *
+ * @param e1 Number of events in the first group for each study.
+ * @param n1 Total number of participants in the first group for each study.
+ * @param e2 Number of events in the second group for each study.
+ * @param n2 Total number of participants in the second group for each study.
+ * @param options See {@link MetabinOptions}.
  * @category Meta-analysis
  */
 export function metabin(e1: readonly number[], n1: readonly number[], e2: readonly number[], n2: readonly number[], options: MetabinOptions = {}): MetaResult {

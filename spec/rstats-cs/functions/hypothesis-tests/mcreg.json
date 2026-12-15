@@ -1,0 +1,1230 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.mcreg",
+    "name": "mcreg",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Measurements by the reference method.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Measurements by the test method, paired with `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "McregOptions",
+            "default": {},
+            "description": "See {@link McregOptions}.",
+            "options": [
+              {
+                "id": "methodReg",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | McregMethod",
+                "description": "`\"PaBa\"` (Passing-Bablok, the default, as mcr), `\"LinReg\"` (least squares of y on x), `\"WLinReg\"` (weighted least\nsquares, weights 1/x²), `\"Deming\"`, `\"WDeming\"` (weighted Deming, constant coefficient of variation),\n`\"PaBaLarge\"` (Passing-Bablok with the slopes counted in `nBins` classes of angle), `\"PBequi\"` (equivariant\nPassing-Bablok) or `\"TS\"` (Theil-Sen). Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"PaBa\" or value == \"LinReg\" or value == \"WLinReg\" or value == \"Deming\" or value == \"WDeming\" or value == \"PaBaLarge\" or value == \"PBequi\" or value == \"TS\"",
+                    "message": "options.methodReg must be one of \"PaBa\", \"LinReg\", \"WLinReg\", \"Deming\", \"WDeming\", \"PaBaLarge\", \"PBequi\", \"TS\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "methodCi",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | McregCiMethod",
+                "default": "bootstrap",
+                "description": "`\"analytical\"` (the default, except for weighted Deming, which has none), `\"jackknife\"` (the default for weighted\nDeming), `\"bootstrap\"` or `\"nestedbootstrap\"`. mcr's default is `\"bootstrap\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"analytical\" or value == \"jackknife\" or value == \"bootstrap\" or value == \"nestedbootstrap\"",
+                    "message": "options.methodCi must be one of \"analytical\", \"jackknife\", \"bootstrap\", \"nestedbootstrap\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "methodBootstrapCi",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | McregBootstrapCiMethod",
+                "description": "The bootstrap interval: `\"quantile\"` (the default), `\"Student\"`, `\"BCa\"` or `\"tBoot\"` (bootstrap-t: with Deming\nor with nested resamples).",
+                "conditional": "methodCi == \"bootstrap\" or methodCi == \"nestedbootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"quantile\" or value == \"Student\" or value == \"BCa\" or value == \"tBoot\"",
+                    "message": "options.methodBootstrapCi must be one of \"quantile\", \"Student\", \"BCa\", \"tBoot\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "errorRatio",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
+                "conditional": "methodReg == \"Deming\" or methodReg == \"WDeming\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.errorRatio must be > 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Level of the intervals, in (0, 1) (mcr's `1 - alpha`). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "slopeMeasure",
+                "type": "string",
+                "required": false,
+                "tsType": "\"radian\" | \"tangent\" | (string & {})",
+                "description": "Passing-Bablok: the mean of two middle slopes as `\"radian\"` (tan of the mean angle, the default) or `\"tangent\"`.",
+                "conditional": "methodReg == \"PaBa\" or methodReg == \"TS\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"radian\" or value == \"tangent\"",
+                    "message": "options.slopeMeasure must be one of \"radian\", \"tangent\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nsamples",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 999,
+                "description": "Number of bootstrap resamples, a positive integer. Default `999`.",
+                "conditional": "methodCi == \"bootstrap\" or methodCi == \"nestedbootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nsamples must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nsamples must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nnested",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 25,
+                "description": "Number of inner resamples of each resample for `\"nestedbootstrap\"`, a positive integer. Default `25`.",
+                "conditional": "methodCi == \"nestedbootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nnested must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nnested must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rngSeed",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Seed of the resamples: the stream of R's `set.seed(rngSeed, kind = \"Mersenne-Twister\")`, as mcr's `rng.seed`; the\nstate of the generator is restored afterwards if it had one (in a session that never drew a random number, the\nstream of the seed continues, as in R). Without it the resamples are drawn from the current stream.",
+                "conditional": "methodCi == \"bootstrap\" or methodCi == \"nestedbootstrap\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "iterMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 30,
+                "description": "Weighted Deming: the largest number of iterations, a positive integer. Default `30`.",
+                "conditional": "methodReg == \"WDeming\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.iterMax must be >= 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.iterMax must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "threshold",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "Weighted Deming: the iteration stops when both coefficients change by less than this (absolute). Default `1e-6`.",
+                "conditional": "methodReg == \"WDeming\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.threshold must be >= 0",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Drop the pairs with `NaN` (otherwise they are an error). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "nBins",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1000000,
+                "description": "`\"PaBaLarge\"`: the number of classes of the slopes' angles in (-π/2, π/2] (mcr's `NBins`), a positive integer of\nat most 1e8. Default `1e6`.",
+                "conditional": "methodReg == \"PaBaLarge\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 100000000",
+                    "message": "options.nBins must be >= 1 and <= 100000000",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nBins must be an integer",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: McregOptions): McregResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Method comparison regression of y (test method) on x (reference method): least squares, Deming, weighted Deming,\nPassing-Bablok (exact or binned), equivariant Passing-Bablok or Theil-Sen regression with analytical, jackknife or\nbootstrap intervals. Equivalent to `mcr::mcreg()` in R.\n\n- **Deming** (`\"Deming\"`): the slope minimises the squared distances in the metric of the error variances, λ =\n  `errorRatio` = σ²(x)/σ²(y) (mcr's convention; λ → 0 gives the least-squares slope of y on x). The analytical\n  standard errors are Strike's (1991), with t intervals on n - 2 degrees of freedom.\n- **Weighted Deming** (`\"WDeming\"`): Linnet's (1990) iteration for errors proportional to the level (constant\n  coefficient of variation), stopped as mcr when both coefficients change by less than `threshold` (absolute), with\n  a warning when `iterMax` iterations are reached. No analytical interval (jackknife by default). Values must be\n  positive. Since the threshold is absolute, data of very large magnitude (around 1e150) may not converge and\n  data of very small magnitude (around 1e-150) stop after the first iteration; choose `threshold` in the units of\n  the data.\n- **Passing-Bablok** (`\"PaBa\"`): the shifted median of the n(n - 1)/2 pairwise slopes and the rank interval of\n  Passing and Bablok (1983); the intercept is the median of y - b x and its limits those of the slope's limits.\n  Differences below a relative 1e-12 count as ties (mcr's rule; a pair tied in x only is vertical), so data with a\n  large offset (1e12 + O(1)) have most differences set to 0; the mean of two middle slopes is tan of the mean angle\n  (`slopeMeasure: \"radian\"`, mcr's default; it changes when y is rescaled, as angles do not scale) or the mean slope\n  (`\"tangent\"`). Where the interval is not defined (too few points, always for n <= 4) its limits and the\n  intercept's are -Infinity and Infinity, with a warning. Values must not be negative. The result has the CUSUM\n  statistic of linearity (`cusum`; no test decision).\n- **Least squares** (`\"LinReg\"`, `\"WLinReg\"`): y on x, unweighted or with the weights 1/x² (mcr's weighting for\n  errors proportional to the level; x and y must not be 0), with the standard errors of Neter, Wasserman and\n  Kutner (1985) and t intervals on n - 2 degrees of freedom; `xmean` is the (weighted) mean of x.\n- **Binned Passing-Bablok** (`\"PaBaLarge\"`): Passing-Bablok with each pairwise angle counted in one of `nBins` + 1\n  classes of width π/`nBins` (mcr's approximation for large data: the slopes are not stored, so it is not limited\n  to 5793 points; the slope is within half a class in angle of the exact one). The interval's positions and its\n  rule are those of Passing-Bablok; where they are not defined (too few points) the limits are -Infinity and\n  Infinity with a warning (mcr returns arbitrary limits there).\n- **Equivariant Passing-Bablok** (`\"PBequi\"`; Bablok et al. 1988, Dufey 2020): the median of the absolute pairwise\n  slopes |dy/dx| with the sign of Kendall's correlation, equivariant under rescaling y and under exchanging x and y;\n  **Theil-Sen** (`\"TS\"`): the median of the pairwise slopes, pairs tied in x left out. The intercept is the median of\n  y - b x; an even number of slopes takes the mean angle or slope as `slopeMeasure` says. Negative values are\n  allowed. The analytical interval (Dufey 2020, as mcr computes it) is estimate ± qt(1 - α/2, n - 2) SE: the slope's\n  SE is the difference of two order statistics of the slopes, the inverse of Kendall's τ at ∓q σ_τ (q = qt(0.975,\n  n - 2), σ_τ² Cliff and Charlin's estimate, at least 1e-5) over 2q; the intercept's is sqrt(σ_b² (1 - ρ²) + σ_m²\n  x_w²) with σ_b the median's SE (two order statistics of the residuals over 2 × 1.4), ρ the correlation of the\n  residuals' signs with τ (Kendall's τ_b among the positive and among the negative residuals) and x_w (`xmean`) the\n  point of least variance. As in mcr, the SEs do not depend on `confLevel` (a fixed 0.05 inside). Where the two ends\n  of the slope's interval coincide or one is vertical (few points, as n = 4 or 5 often; mcr: SE 0) or Kendall's τ_b\n  of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning.\n  Ties are exact (slopes equal to 1e-12 where the estimate is a slope); a pair tied in x counts as concordant for\n  Theil-Sen. mcr's values differ for Theil-Sen with ties in x and for data with many tied slopes in decimals (its\n  rounding sees ties in part), and its quasilinear Theil-Sen can miss the median for slopes in the thousands\n  (rStats.js has the median, as mcr's `methodlarge = FALSE`). The bootstrap-t interval needs nested resamples.\n- **jackknife**: the leave-one-out estimates, the standard error sd(pseudo-values)/sqrt(n) and the interval estimate\n  ± t se on n - 2 degrees of freedom (Linnet 1993); the estimates are those of all the data.\n- **bootstrap**: `nsamples` resamples of the pairs with replacement; `\"quantile\"` the percentile interval,\n  `\"Student\"` estimate ± t sd(B), `\"BCa\"` the bias-corrected and accelerated interval (jackknife acceleration),\n  `\"tBoot\"` the bootstrap-t interval with the analytical standard errors (Deming) or, with `\"nestedbootstrap\"`, the\n  standard deviation of `nnested` inner resamples of each resample. Resamples with constant x or y are dropped\n  with mcr's warning (an error when more than 5% are). The resamples are drawn as R's `sample(1:n, n, replace =\n  TRUE)` from the current random stream, or from `set.seed(rngSeed)` as mcr's `rng.seed` (the generator's state is\n  then restored if it had one), so the values are mcr's for the same seed. With very few points (n = 5) the\n  bootstrap-t limits can be infinite or huge, because resamples of 2 or 3 distinct points have standard errors 0.\n\nUnlike mcr, the default interval is `\"analytical\"` (`\"jackknife\"` for weighted Deming) rather than a random\nbootstrap; `confLevel` replaces mcr's `alpha` (= 1 - confLevel); 2 or fewer points, constant x or y, infinite\nvalues and data whose Deming covariance is 0 are errors. Passing-Bablok's odd-position slopes are dy/dx (mcr: tan of\nits angle, a few ulps off).",
+    "details": [
+      "The default interval is analytical, except for weighted Deming, which defaults to jackknife; the bootstrap is used only when methodCi is \"bootstrap\" or \"nestedbootstrap\" and then defaults to the quantile interval.",
+      "The bootstrap-t interval (\"tBoot\") is available with Deming (analytical standard errors) or with methodCi \"nestedbootstrap\"; it is refused for the other methods, including equivariant Passing-Bablok and Theil-Sen, unless nested resamples are requested.",
+      "The slopeMeasure option matters only when the Passing-Bablok or Theil-Sen estimate averages two middle slopes, which happens when the number of pairwise slopes is even.",
+      "The rngSeed option has no validation of its own; it is the seed of R's Mersenne-Twister stream and is used only for the bootstrap resamples."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "x and y have different lengths",
+        "message": "'x' and 'y' must have the same length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'y' must have the same length"
+      },
+      {
+        "when": "x or y contains a missing value and naRm is not set",
+        "message": "has missing values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' or 'y' has missing values (use naRm: true to drop the incomplete pairs)"
+      },
+      {
+        "when": "x or y contains an infinite value",
+        "message": "must not contain infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              {
+                "$num": "Infinity"
+              },
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'y' must not contain infinite values"
+      },
+      {
+        "when": "fewer than 3 complete pairs",
+        "message": "mcreg needs at least 3 complete pairs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "mcreg needs at least 3 complete pairs"
+      },
+      {
+        "when": "x or y is constant",
+        "message": "must not be constant",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'y' must not be constant"
+      },
+      {
+        "when": "Passing-Bablok (default method) with a negative value",
+        "message": "Passing-Bablok regression needs nonnegative values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              -4
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Passing-Bablok regression needs nonnegative values"
+      },
+      {
+        "when": "Deming regression whose x-y covariance is 0",
+        "message": "the covariance of x and y is 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              3,
+              1
+            ],
+            {
+              "methodReg": "Deming"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the covariance of x and y is 0: the Deming slope is not defined"
+      },
+      {
+        "when": "weighted Deming requested with an analytical interval",
+        "message": "there is no analytical interval for weighted Deming regression",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1.1,
+              2.2,
+              2.9,
+              4.3
+            ],
+            {
+              "methodReg": "WDeming",
+              "methodCi": "analytical"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "there is no analytical interval for weighted Deming regression (use methodCi \"jackknife\" or a bootstrap)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Reference method",
+        "help": "Measurements by the reference method.",
+        "localized": {
+          "ja": {
+            "label": "基準法",
+            "help": "基準法による測定値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Test method",
+        "help": "Measurements by the test method, paired with `x`.",
+        "localized": {
+          "ja": {
+            "label": "検査法",
+            "help": "検査法による測定値で、`x` と対になっています。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodReg",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Regression method",
+        "help": "`\"PaBa\"` (Passing-Bablok, the default, as mcr), `\"LinReg\"` (least squares of y on x), `\"WLinReg\"` (weighted least\nsquares, weights 1/x²), `\"Deming\"`, `\"WDeming\"` (weighted Deming, constant coefficient of variation),\n`\"PaBaLarge\"` (Passing-Bablok with the slopes counted in `nBins` classes of angle), `\"PBequi\"` (equivariant\nPassing-Bablok) or `\"TS\"` (Theil-Sen). Unambiguous abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "回帰法",
+            "help": "`\"PaBa\"` (Passing-Bablok。mcr と同じく既定)、`\"LinReg\"` (y の x への最小二乗)、`\"WLinReg\"` (重みつき最小\n二乗、重み 1/x²)、`\"Deming\"`、`\"WDeming\"` (重みつき Deming、変動係数が一定の場合)、\n`\"PaBaLarge\"` (傾きを角度の `nBins` 個の階級で数える Passing-Bablok)、`\"PBequi\"` (等変\nPassing-Bablok) または `\"TS\"` (Theil-Sen)。曖昧でない省略形は受け付けられます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodCi",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Interval method",
+        "help": "`\"analytical\"` (the default, except for weighted Deming, which has none), `\"jackknife\"` (the default for weighted\nDeming), `\"bootstrap\"` or `\"nestedbootstrap\"`. mcr's default is `\"bootstrap\"`.",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "`\"analytical\"` (既定。重みつき Deming には無いので除きます)、`\"jackknife\"` (重みつき\nDeming の既定)、`\"bootstrap\"` または `\"nestedbootstrap\"`。mcr の既定は `\"bootstrap\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodBootstrapCi",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Bootstrap interval",
+        "help": "The bootstrap interval: `\"quantile\"` (the default), `\"Student\"`, `\"BCa\"` or `\"tBoot\"` (bootstrap-t: with Deming\nor with nested resamples).",
+        "localized": {
+          "ja": {
+            "label": "ブートストラップ区間",
+            "help": "ブートストラップ区間の方法です: `\"quantile\"` (既定)、`\"Student\"`、`\"BCa\"`、または `\"tBoot\"` (ブートストラップ t で、\nDeming の場合、または入れ子の再標本を用いる場合)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.errorRatio",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Error variance ratio",
+        "help": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "誤差分散の比",
+            "help": "誤差分散の比 σ²(x)/σ²(y) で、x は基準法です (mcr の `error.ratio`、Deming と重みつき Deming)。\n正で有限の値です。既定は `1` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Confidence level",
+        "help": "Level of the intervals, in (0, 1) (mcr's `1 - alpha`). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の水準で、(0, 1) の範囲です (mcr の `1 - alpha`)。既定は `0.95` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.slopeMeasure",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Middle-slope mean",
+        "help": "Passing-Bablok: the mean of two middle slopes as `\"radian\"` (tan of the mean angle, the default) or `\"tangent\"`.",
+        "localized": {
+          "ja": {
+            "label": "中央の傾きの平均",
+            "help": "Passing-Bablok: 中央の 2 つの傾きの平均を、`\"radian\"` (平均の角度の tan。既定) または `\"tangent\"` (平均の傾き) として求めます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsamples",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Bootstrap resamples",
+        "help": "Number of bootstrap resamples, a positive integer. Default `999`.",
+        "localized": {
+          "ja": {
+            "label": "再標本の数",
+            "help": "ブートストラップの再標本の数で、正の整数です。既定は `999` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nnested",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Inner resamples",
+        "help": "Number of inner resamples of each resample for `\"nestedbootstrap\"`, a positive integer. Default `25`.",
+        "localized": {
+          "ja": {
+            "label": "内側の再標本数",
+            "help": "`\"nestedbootstrap\"` での、各再標本ごとの内側の再標本の数で、正の整数です。既定は `25` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rngSeed",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Random seed",
+        "help": "Seed of the resamples: the stream of R's `set.seed(rngSeed, kind = \"Mersenne-Twister\")`, as mcr's `rng.seed`; the\nstate of the generator is restored afterwards if it had one (in a session that never drew a random number, the\nstream of the seed continues, as in R). Without it the resamples are drawn from the current stream.",
+        "localized": {
+          "ja": {
+            "label": "乱数の種",
+            "help": "再標本の乱数の種です: R の `set.seed(rngSeed, kind = \"Mersenne-Twister\")` のストリームを、mcr の `rng.seed` と同じく用います。\n生成器の状態が以前にあった場合は、後で復元されます (まだ乱数を引いていないセッションでは、\nR と同じく種のストリームが続きます)。指定しない場合、再標本は現在のストリームから引かれます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.iterMax",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Maximum iterations",
+        "help": "Weighted Deming: the largest number of iterations, a positive integer. Default `30`.",
+        "localized": {
+          "ja": {
+            "label": "反復回数の上限",
+            "help": "重みつき Deming: 反復回数の上限で、正の整数です。既定は `30` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.threshold",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Convergence threshold",
+        "help": "Weighted Deming: the iteration stops when both coefficients change by less than this (absolute). Default `1e-6`.",
+        "localized": {
+          "ja": {
+            "label": "収束しきい値",
+            "help": "重みつき Deming: 両方の係数の変化がこの値 (絶対値) より小さくなったら反復を止めます。既定は `1e-6` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "order": 14,
+        "label": "Drop missing pairs",
+        "help": "Drop the pairs with `NaN` (otherwise they are an error). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "欠測の対を除く",
+            "help": "`NaN` を含む対を除きます (そうしない場合はエラーです)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nBins",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Number of angle classes",
+        "help": "`\"PaBaLarge\"`: the number of classes of the slopes' angles in (-π/2, π/2] (mcr's `NBins`), a positive integer of\nat most 1e8. Default `1e6`.",
+        "localized": {
+          "ja": {
+            "label": "角度の階級数",
+            "help": "`\"PaBaLarge\"`: 傾きの角度の (-π/2, π/2] での階級の数 (mcr の `NBins`) で、1e8 以下の正の整数\nです。既定は `1e6` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mcreg",
+      "source": "src/htest/mcreg.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Agreement, reliability and factor analysis"
+      ],
+      "examples": [
+        "```ts\nconst x = [1, 2, 3, 4, 5, 6, 7];\nconst y = [1.2, 1.9, 3.2, 3.8, 5.1, 6.4, 6.6];\nconst d = mcreg(x, y, { methodReg: \"Deming\" });\nd.slope.estimate; // 0.97547950725034482\nd.slope.confInt;  // [0.83267195599246846, 1.1182870585082212]\nconst pb = mcreg(x, y);  // Passing-Bablok\npb.slope.estimate;      // 0.95\npb.intercept.confInt;   // [-0.8524794459077718, 0.80365513709218339]\nmcreg(x, y, { methodReg: \"TS\" }).slope.estimate;  // 0.95\nconst eq = mcreg(x, y, { methodReg: \"PBequi\" });  // equivariant Passing-Bablok, analytical (Dufey 2020)\neq.slope.confInt;      // [0.39999999999999947, 1.5000000000000004]\neq.intercept.se;       // 0.797455802117371\n```"
+      ],
+      "returns": [
+        "See {@link McregResult}."
+      ],
+      "throws": [
+        "TypeError if `x` and `y` differ in length; RangeError for missing values without `naRm`, infinite values,\nfewer than 3 pairs, constant x or y, negative values (Passing-Bablok, binned or not), values that are not positive\n(weighted Deming) or 0 (weighted least squares), more than 5793 points (Passing-Bablok, equivariant Passing-Bablok,\nTheil-Sen), an analytical interval for weighted Deming, a bootstrap-t interval without nested resamples for the\nmethods without an analytical standard error and for equivariant Passing-Bablok and Theil-Sen, too many\ndegenerate resamples, a zero covariance (Deming) or sum of squares of x (least squares), or an invalid option."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-agree.test.ts",
+      "test/mcreg.test.ts",
+      "test/mcreg135Edge.test.ts",
+      "test/mcregScale.test.ts",
+      "test/tests1443f.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/mcreg.json",
+      "test/fixtures/mcreg2.json",
+      "test/fixtures/mcregEqui.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mcreg.test.ts",
+        "fixture": "test/fixtures/mcreg.json"
+      },
+      {
+        "test": "test/mcreg.test.ts",
+        "fixture": "test/fixtures/mcreg2.json"
+      },
+      {
+        "test": "test/mcreg.test.ts",
+        "fixture": "test/fixtures/mcregEqui.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "mcreg",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-agree",
+        "rFunction": "mcreg",
+        "cases": 750
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

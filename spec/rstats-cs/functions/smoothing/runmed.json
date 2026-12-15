@@ -1,0 +1,573 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.runmed",
+    "name": "runmed",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          },
+          {
+            "id": "k",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RunmedOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "endrule",
+                "type": "string",
+                "required": false,
+                "tsType": "\"constant\" | \"keep\" | \"median\"",
+                "default": "median",
+                "description": "How the k2 values at each end are smoothed: `\"median\"` (default, smoothEnds), `\"keep\"` or `\"constant\"`.",
+                "acceptedValues": [
+                  "constant",
+                  "median",
+                  "keep"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"+Big_alternate\" | \"-Big_alternate\" | \"fail\" | \"na.omit\"",
+                "default": "+Big_alternate",
+                "description": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error).",
+                "acceptedValues": [
+                  "fail",
+                  "+Big_alternate",
+                  "-Big_alternate",
+                  "na.omit"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], k: number, options?: RunmedOptions): RunmedResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Running medians of odd span k, with Tukey's end rules. Equivalent to R's `runmed()`. Both of R's algorithms give the\nsame values. An even k is made odd (k + 1) and a k larger than n the largest odd k <= n, with R's warnings.",
+    "details": [
+      "An even k is replaced by k + 1, and a k larger than n is replaced by the largest odd integer not exceeding n, with R's warnings for these adjustments.",
+      "The span k must be non-negative in the validation; the default endrule is \"median\" (smoothEnds).",
+      "Both of R's algorithms give the same values, so no algorithm option is exposed.",
+      "Missing values are handled before smoothing according to naAction; with \"na.omit\" the present values are smoothed and the missing positions are not filled in by the replacement scheme.",
+      "The result is an object whose y field holds the smoothed values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "k is negative",
+        "message": "'k' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            -1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be positive"
+      },
+      {
+        "when": "a missing value is present and naAction is \"fail\"",
+        "message": "have NAs starting at x[2]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3
+            ],
+            3,
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "runmed(x, .., na.action=\"na.fail\"): have NAs starting at x[2]"
+      },
+      {
+        "when": "k is NaN",
+        "message": "'k' must be a number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'k' must be a number"
+      },
+      {
+        "when": "endrule is not \"median\", \"keep\" or \"constant\"",
+        "message": "'endrule' must be",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            3,
+            {
+              "endrule": "zap"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'endrule' must be \"median\", \"keep\" or \"constant\""
+      },
+      {
+        "when": "naAction is not one of the four listed values",
+        "message": "unknown 'naAction'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            3,
+            {
+              "naAction": "zap"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown 'naAction' \"zap\""
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Input values",
+        "localized": {
+          "ja": {
+            "label": "入力値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Span",
+        "localized": {
+          "ja": {
+            "label": "スパン"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.endrule",
+        "widget": "select",
+        "order": 3,
+        "label": "End rule",
+        "help": "How the k2 values at each end are smoothed: `\"median\"` (default, smoothEnds), `\"keep\"` or `\"constant\"`.",
+        "localized": {
+          "ja": {
+            "label": "端の規則",
+            "help": "両端の k2 個の値をどう平滑化するかです。`\"median\"` (既定、smoothEnds)、`\"keep\"`、`\"constant\"` のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "constant",
+            "help": "Sets the end values to a constant",
+            "localized": {
+              "ja": {
+                "help": "端の値を一定値にします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "median",
+            "help": "Smooths the end values with the end rule (default)",
+            "localized": {
+              "ja": {
+                "help": "端の値を端の規則で平滑化します (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "keep",
+            "help": "Keeps the end values unchanged",
+            "localized": {
+              "ja": {
+                "help": "端の値をそのまま残します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 4,
+        "label": "Missing values",
+        "help": "Missing values (NaN): `\"+Big_alternate\"` (default) or `\"-Big_alternate\"` (replaced by +B, -B, ... for the interior),\n`\"na.omit\"` (the values present are smoothed) or `\"fail\"` (an error).",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "欠測値 (NaN) の扱いです。`\"+Big_alternate\"` (既定) または `\"-Big_alternate\"` (内部では +B、-B、... に置き換えます)、\n`\"na.omit\"` (存在する値だけを平滑化します)、`\"fail\"` (エラー) のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "fail",
+            "help": "Throws an error when a missing value is present",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "+Big_alternate",
+            "help": "Replaces NaN by +B, -B alternately in the interior (default)",
+            "localized": {
+              "ja": {
+                "help": "内部の NaN を +B、-B の交互に置き換えます (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "-Big_alternate",
+            "help": "Replaces NaN by -B, +B alternately in the interior",
+            "localized": {
+              "ja": {
+                "help": "内部の NaN を -B、+B の交互に置き換えます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "na.omit",
+            "help": "Smooths only the values that are present",
+            "localized": {
+              "ja": {
+                "help": "存在する値だけを平滑化します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "runmed",
+      "source": "src/smoothing/runmed.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nrunmed([1, 9, 2, 8, 3, 7, 4], 3).y; // [1, 2, 8, 3, 7, 4, 4]\n```"
+      ],
+      "throws": [
+        "RangeError for a negative k, or a missing value with `naAction: \"fail\"`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-fns.test.ts",
+      "test/guide08.test.ts",
+      "test/posnan1446.test.ts",
+      "test/smooth130runmed.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "runmed",
+        "cases": 25
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-fns",
+        "rFunction": "runmed",
+        "cases": 99
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

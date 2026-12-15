@@ -1,0 +1,869 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.tsum-tost",
+    "name": "tsumTOST",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "stats",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TsumTOSTStatistics",
+            "description": "See {@link TsumTOSTStatistics}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TTOSTOptions",
+            "default": {},
+            "description": "See {@link TTOSTOptions}; the bounds are required.",
+            "options": [
+              {
+                "id": "eqb",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The bounds: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "lowEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "highEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "hypothesis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"EQU\" | \"MET\" | (string & {})",
+                "defaultExpression": "EQU",
+                "description": "`\"EQU\"` (default): equivalence, the effect lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"EQU\" or value == \"MET\"",
+                    "message": "options.hypothesis must be one of \"EQU\", \"MET\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two samples: pooled variance (Student's t) instead of Welch's. Default `false`.",
+                "conditional": "paired == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 0.5",
+                    "message": "options.alpha must be > 0 and < 0.5",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The difference (or mean) of the two-sided t test (the `tTest` row). Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "eqboundType",
+                "type": "string",
+                "required": false,
+                "tsType": "\"SMD\" | \"raw\" | (string & {})",
+                "defaultExpression": "raw",
+                "description": "`\"raw\"` (default): the bounds are in the units of the data; `\"SMD\"`: in units of the standardised difference.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"raw\" or value == \"SMD\"",
+                    "message": "options.eqboundType must be one of \"raw\", \"SMD\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "biasCorrection",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Hedges' small-sample correction J of the standardised difference (g instead of d). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "rmCorrection",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples: standardise by the SD of the differences over sqrt(2(1 − r)) (d_rm). Default `false`.",
+                "conditional": "paired == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "verified",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "glass",
+                "type": "string",
+                "required": false,
+                "tsType": "\"glass1\" | \"glass2\" | (string & {})",
+                "description": "`\"glass1\"` or `\"glass2\"`: Glass's delta, standardised by the SD of the first or second sample.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"glass1\" or value == \"glass2\"",
+                    "message": "options.glass must be one of \"glass1\", \"glass2\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "smdCi",
+                "type": "string",
+                "required": false,
+                "tsType": "\"goulet\" | \"nct\" | \"t\" | \"z\" | (string & {})",
+                "defaultExpression": "nct",
+                "description": "Interval of the standardised difference: `\"nct\"` (default), `\"goulet\"`, `\"t\"` or `\"z\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"nct\" or value == \"goulet\" or value == \"t\" or value == \"z\"",
+                    "message": "options.smdCi must be one of \"nct\", \"goulet\", \"t\", \"z\"",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(stats: TsumTOSTStatistics, options?: TTOSTOptions): TTOSTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "{@link tTOST} from summary statistics: means, standard deviations, sample sizes and, for paired samples, the\ncorrelation of the pairs. Equivalent to `TOSTER::tsum_TOST()` in R.\n\nThe tests and effect sizes are those of tTOST for data with these summaries (Welch's or pooled for two samples;\npaired from the SD of the differences sqrt(sd1² + sd2² - 2 r12 sd1 sd2)). The one-sided p-values are upper tails\nwhere TOSTER takes `1 - pt(t, df)`, so small ones keep their digits. For paired samples with n1 != n2 the smaller\nis used, with TOSTER's warning `Unequal number of pairs; using smallest n`.",
+    "details": [
+      "The two-sample test is Welch's unless options.varEqual is true, in which case the pooled-variance Student t test is used; for paired samples the SD of the differences is sqrt(sd1² + sd2² − 2 r12 sd1 sd2).",
+      "When paired samples have n1 different from n2, the smaller size is used and TOSTER's warning 'Unequal number of pairs; using smallest n' is issued.",
+      "The one-sided p-values are upper tails (1 − pt(t, df)), so small values keep their digits.",
+      "lowEqbound and highEqbound are meant to be given together when options.eqb is not given; options.rmCorrection applies only to paired samples and options.varEqual only to two samples."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "paired is true but the statistics of the second sample (m2, sd2, n2) are missing",
+        "message": "'m2', 'sd2' and 'n2' are required when paired is true",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "m1": 5.5,
+              "sd1": 0.4,
+              "n1": 8
+            },
+            {
+              "paired": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the correlation of the pairs r12 is 1 or outside (-1, 1)",
+        "message": "'r12' must be in (-1, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "m1": 5.5,
+              "sd1": 0.4,
+              "n1": 8,
+              "m2": 5.3,
+              "sd2": 0.3,
+              "n2": 8,
+              "r12": 1
+            },
+            {
+              "paired": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "stats",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Summary statistics",
+        "help": "See {@link TsumTOSTStatistics}.",
+        "localized": {
+          "ja": {
+            "label": "要約統計量",
+            "help": "{@link TsumTOSTStatistics} を参照してください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eqb",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Equivalence bounds",
+        "help": "The bounds: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+        "localized": {
+          "ja": {
+            "label": "同等性の限界",
+            "help": "同等性の限界です。数値 `e` なら `(-|e|, |e|)`、2 つの数値 `[low, high]` (順序は問いません) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lowEqbound",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Lower bound",
+        "help": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+        "localized": {
+          "ja": {
+            "label": "下限",
+            "help": "下限の限界です (`eqb` を指定しないときに `highEqbound` と組み合わせます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.highEqbound",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Upper bound",
+        "help": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+        "localized": {
+          "ja": {
+            "label": "上限",
+            "help": "上限の限界です (`eqb` を指定しないときに `lowEqbound` と組み合わせます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hypothesis",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Hypothesis",
+        "help": "`\"EQU\"` (default): equivalence, the effect lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+        "localized": {
+          "ja": {
+            "label": "検定の種類",
+            "help": "`\"EQU\"` (既定): 同等性。効果が限界の内側にあります。`\"MET\"`: 最小効果。効果が限界の外側にあります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Paired samples",
+        "help": "Paired samples. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある標本",
+            "help": "対応のある標本です。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.varEqual",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Equal variances",
+        "help": "Two samples: pooled variance (Student's t) instead of Welch's. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "等分散を仮定",
+            "help": "2 標本の場合に、Welch の代わりに併合分散を使います (Student の t 検定)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Significance level",
+        "help": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "各片側検定の有意水準です。(0, 0.5) の範囲で指定します。区間は 1 − 2 alpha の区間です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Mean difference (t test)",
+        "help": "The difference (or mean) of the two-sided t test (the `tTest` row). Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "t 検定の差",
+            "help": "両側 t 検定 (`tTest` の行) の差 (または平均) です。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eqboundType",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Bound units",
+        "help": "`\"raw\"` (default): the bounds are in the units of the data; `\"SMD\"`: in units of the standardised difference.",
+        "localized": {
+          "ja": {
+            "label": "限界の単位",
+            "help": "`\"raw\"` (既定): 限界はデータの単位です。`\"SMD\"`: 限界は標準化した差の単位です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasCorrection",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Hedges correction",
+        "help": "Hedges' small-sample correction J of the standardised difference (g instead of d). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "Hedges の補正",
+            "help": "標準化した差に対する Hedges の小標本補正 J です (d ではなく g を使います)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rmCorrection",
+        "widget": "checkbox",
+        "order": 12,
+        "label": "Repeated-measures standardisation",
+        "help": "Paired samples: standardise by the SD of the differences over sqrt(2(1 − r)) (d_rm). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "反復測定の標準化",
+            "help": "対応のある標本: 差の標準偏差を sqrt(2(1 − r)) で割って標準化します (d_rm)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.glass",
+        "widget": "union-input",
+        "order": 13,
+        "label": "Glass's delta",
+        "help": "`\"glass1\"` or `\"glass2\"`: Glass's delta, standardised by the SD of the first or second sample.",
+        "localized": {
+          "ja": {
+            "label": "Glass の delta",
+            "help": "`\"glass1\"` または `\"glass2\"` (Glass の delta) です。1 つ目または 2 つ目の標本の標準偏差で標準化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.smdCi",
+        "widget": "union-input",
+        "order": 14,
+        "label": "Standardised difference interval",
+        "help": "Interval of the standardised difference: `\"nct\"` (default), `\"goulet\"`, `\"t\"` or `\"z\"`.",
+        "localized": {
+          "ja": {
+            "label": "標準化差の区間",
+            "help": "標準化した差の区間です。`\"nct\"` (既定)、`\"goulet\"`、`\"t\"`、`\"z\"` のいずれかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "tsumTOST",
+      "source": "src/htest/tTOST.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = tsumTOST({ m1: 5.5125, sd1: 0.4357, n1: 8, m2: 5.3333, sd2: 0.3536, n2: 9 }, { eqb: 0.5 });\nr.pValue;      // 0.060568376615229305\nr.smd.confInt; // [-0.35185844793775967, 1.1906849789772087]\n```"
+      ],
+      "returns": [
+        "See {@link TTOSTResult}."
+      ],
+      "throws": [
+        "RangeError for sizes below 2 (or not integers), standard deviations that are not positive, a correlation\noutside (-1, 1), missing statistics of the second sample, or the errors of {@link tTOST}'s options."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3v.test.ts",
+      "test/fuzz1351-tests-Btt.test.ts",
+      "test/tTOST.test.ts",
+      "test/tTOSTScale.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/tTOST.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tTOST.test.ts",
+        "fixture": "test/fixtures/tTOST.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Btt",
+        "rFunction": "tsum_TOST",
+        "cases": 850
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

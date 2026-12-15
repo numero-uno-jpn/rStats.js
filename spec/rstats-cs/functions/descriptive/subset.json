@@ -1,0 +1,354 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.subset",
+    "name": "subset",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Source data frame.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "keep",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "((row: DataRow) => boolean | null | undefined) | readonly (boolean | null)[]",
+            "description": "Row-selection mask or predicate applied to each row.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SubsetOptions",
+            "default": {},
+            "description": "See {@link SubsetOptions}; selects columns to retain.",
+            "options": [
+              {
+                "id": "select",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The columns to keep, in this order. Default: all, in their order.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(data: DataFrame, keep: ((row: DataRow) => boolean | null | undefined) | readonly (boolean | null)[], options?: SubsetOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The rows of a data frame that meet a condition, and optionally some of its columns. Equivalent to R's `subset()`.\nFor a data frame: `keep` is a boolean per row or a function of the row; a missing (`null`) or non-boolean result\ncounts as false, as R drops the rows whose condition is NA.",
+    "details": [
+      "keep is either a per-row boolean mask or a predicate called with each row. A predicate result of null or undefined, or any non-boolean value, counts as false, so the row is dropped.",
+      "A mask must have exactly one value per row. A predicate is not length-checked.",
+      "Without options.select, all columns are kept in their original order. With it, the listed columns are returned in the order given; the listed names must be columns of data.",
+      "Rows keep their original order. In the first example, the row with y = NaN is dropped because NaN > 4 is false."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "keep is a mask whose length differs from the number of rows in data",
+        "message": "'keep' has 2 values for 4 rows",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                5,
+                {
+                  "$num": "NaN"
+                },
+                7,
+                2
+              ],
+              "g": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            [
+              true,
+              false
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'keep' has 2 values for 4 rows"
+      },
+      {
+        "when": "options.select names a column that is not in data",
+        "message": "undefined columns selected",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            [
+              true,
+              true
+            ],
+            {
+              "select": [
+                "z"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "undefined columns selected"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Source data frame",
+        "help": "Source data frame.",
+        "localized": {
+          "ja": {
+            "label": "元データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "keep",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Row condition",
+        "help": "Row-selection mask or predicate applied to each row.",
+        "localized": {
+          "ja": {
+            "label": "行の条件"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.select",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Columns to keep",
+        "help": "The columns to keep, in this order. Default: all, in their order.",
+        "localized": {
+          "ja": {
+            "label": "残す列",
+            "help": "残す列を、この順で指定します。既定: すべての列を、元の順で残します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "subset",
+      "source": "src/descriptive/dataFrames.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, NaN, 7, 2], g: [\"a\", \"b\", \"a\", \"b\"] };\nsubset(d, (row) => (row.y as number) > 4);         // { y: [5, 7], g: [\"a\", \"a\"] }\nsubset(d, [true, true, false, false], { select: [\"g\"] }); // { g: [\"a\", \"b\"] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/argumentErrorTypes.test.ts",
+      "test/dataFrames.test.ts",
+      "test/formatData.test.ts",
+      "test/fuzz1351-descriptive-tables.test.ts",
+      "test/guide.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/dataFrames.json",
+      "test/fixtures/fuzz1351/descriptive.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/dataFrames.test.ts",
+        "fixture": "test/fixtures/dataFrames.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-tables",
+        "rFunction": "subset",
+        "cases": 40
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

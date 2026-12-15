@@ -604,6 +604,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "dscfAllPairsTest#@param g": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値の群ラベルです。"
+  },
+  "dscfAllPairsTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
+  },
   "dscfAllPairsTest#summary": {
     "hash": "d30e22a08f83",
     "en": "Dwass-Steel-Critchlow-Fligner all-pairs test of pairwise Mann-Whitney statistics. Equivalent to\n`PMCMRplus::dscfAllPairsTest()` in R. The statistic, sqrt(2) (U - n_i n_j / 2) / sqrt(Var U) with the smaller U,\nis never positive.",
@@ -613,6 +623,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "dunnTest#@param g": {
+    "hash": "2aff0e493733",
+    "en": "Group label for each response.",
+    "ja": "各応答の群ラベルです。"
+  },
+  "dunnTest#@param options": {
+    "hash": "1669ff686893",
+    "en": "See {@link DunnTestOptions}; selects p-value adjustment and alternative.",
+    "ja": "{@link DunnTestOptions} を参照してください。p 値の調整方法と対立仮説を選びます。"
+  },
+  "dunnTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
   },
   "dunnTest#summary": {
     "hash": "91a3fb46b8c2",
@@ -624,6 +649,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "dunnettTest#@param g": {
+    "hash": "d555d60ebad8",
+    "en": "Group label for each response; the first group is the control.",
+    "ja": "各応答の群ラベルです。最初の群が対照群です。"
+  },
+  "dunnettTest#@param options": {
+    "hash": "5a9f762ce808",
+    "en": "See {@link ManyOneTestOptions}; configures the many-to-one comparison.",
+    "ja": "{@link ManyOneTestOptions} を参照してください。多対一の比較を設定します。"
+  },
+  "dunnettTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
+  },
   "dunnettTest#summary": {
     "hash": "ef9f7fe78b4c",
     "en": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, as in PMCMRplus, `min(1, 2 P(max T_i >= |t|))`.",
@@ -634,6 +674,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "frdAllPairsConoverTest(0)#@param options": {
+    "hash": "602ab885b682",
+    "en": "See {@link ConoverTestOptions}; `pAdjustMethod` controls the simultaneous or adjusted p-values.",
+    "ja": "{@link ConoverTestOptions} を参照してください。`pAdjustMethod` で同時 p 値または調整済みの p 値の方法を指定します。"
+  },
   "frdAllPairsConoverTest(0)#@param y": {
     "hash": "ea7facda02bd",
     "en": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n  `groups` and `blocks`.",
@@ -643,6 +688,26 @@
     "hash": "42da7378bd7f",
     "en": "Conover's all-pairs comparison of rank sums after a Friedman test (an unreplicated complete block design).\nEquivalent to `PMCMRplus::frdAllPairsConoverTest()` in R. t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1)))\nfor row i and column j (ranks within blocks, A₁ their sum of squares; computed exactly from the integer doubled\nranks). With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2 with p-values from the studentized\nrange with k means and infinite df (as R); otherwise t with two-sided p-values on (b − 1)(k − 1) df, adjusted.",
     "ja": "Friedman 検定の後の、順位和の Conover による全対比較です (繰り返しのない完備ブロック計画)。R の `PMCMRplus::frdAllPairsConoverTest()` と同等です。行 i と列 j について t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1))) です (順位はブロックの中での順位、A₁ はその平方和で、整数の 2 倍の順位から厳密に計算します)。`pAdjustMethod` が `\"single-step\"` (既定) の場合、統計量は t√2 で、p 値は k 個の平均と無限大の自由度のスチューデント化範囲から求めます (R と同じです)。それ以外の場合は、統計量は t で、両側の p 値を (b − 1)(k − 1) 自由度で求めたうえで調整します。"
+  },
+  "frdAllPairsConoverTest(1)#@param blocks": {
+    "hash": "8ae68637a8ad",
+    "en": "Block label for each response; each group/block combination occurs once.",
+    "ja": "各応答のブロックラベルです。各群とブロックの組み合わせは 1 回ずつ現れます。"
+  },
+  "frdAllPairsConoverTest(1)#@param groups": {
+    "hash": "2aff0e493733",
+    "en": "Group label for each response.",
+    "ja": "各応答の群ラベルです。"
+  },
+  "frdAllPairsConoverTest(1)#@param options": {
+    "hash": "7e297eee8f71",
+    "en": "See {@link ConoverTestOptions}.",
+    "ja": "{@link ConoverTestOptions} を参照してください。"
+  },
+  "frdAllPairsConoverTest(1)#@param y": {
+    "hash": "4f0f0df39413",
+    "en": "Response values, one per block-by-group combination.",
+    "ja": "応答値です。ブロックと群の組み合わせごとに 1 つずつあります。"
   },
   "frdAllPairsConoverTest(1)#summary": {
     "hash": "3ddf3eaadc78",
@@ -674,6 +739,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "frdManyOneNemenyiTest(0)#@param options": {
+    "hash": "f823d0abc604",
+    "en": "See {@link FrdManyOneNemenyiTestOptions}; `alternative` sets the direction of each comparison with the first group.",
+    "ja": "{@link FrdManyOneNemenyiTestOptions} を参照してください。`alternative` で、最初の群との各比較の向きを指定します。"
+  },
   "frdManyOneNemenyiTest(0)#@param y": {
     "hash": "e0af1cb1348a",
     "en": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...; the first column is the\n  control), or the responses with `groups` and `blocks`.",
@@ -683,6 +753,26 @@
     "hash": "d8765575ad92",
     "en": "Nemenyi's many-to-one comparison of mean ranks against the control (the first group) after a Friedman test\n(Nemenyi, Wilcoxon, Wilcox and Miller). Equivalent to `PMCMRplus::frdManyOneNemenyiTest()` in R. The statistic is\nz = (R̄_i − R̄_0) / √(k (k + 1)/(6 b)), with the exact simultaneous normal probabilities for the correlation ½\n(R integrates them at random, to about 1e−4); two-sided as P(max |Z_i| ≥ |z|). With two groups (R: an error) the\nsingle comparison is the normal test.",
     "ja": "Friedman 検定の後の、平均順位の Nemenyi による多対一の比較です。各群を対照 (最初の群) と比べます (Nemenyi、Wilcoxon、Wilcox、Miller)。R の `PMCMRplus::frdManyOneNemenyiTest()` と同等です。統計量は z = (R̄_i − R̄_0) / √(k (k + 1)/(6 b)) で、相関 ½ の同時正規確率の正確な値を使います (R はこれを乱数で積分し、約 1e−4 の精度になります)。両側で、P(max |Z_i| ≥ |z|) として求めます。群が 2 つの場合 (R はエラーになります) は、1 つの比較として正規検定になります。"
+  },
+  "frdManyOneNemenyiTest(1)#@param blocks": {
+    "hash": "8ae68637a8ad",
+    "en": "Block label for each response; each group/block combination occurs once.",
+    "ja": "各応答のブロックラベルです。各群とブロックの組み合わせは 1 回ずつ現れます。"
+  },
+  "frdManyOneNemenyiTest(1)#@param groups": {
+    "hash": "2aff0e493733",
+    "en": "Group label for each response.",
+    "ja": "各応答の群ラベルです。"
+  },
+  "frdManyOneNemenyiTest(1)#@param options": {
+    "hash": "05e832c4b0c4",
+    "en": "See {@link FrdManyOneNemenyiTestOptions}.",
+    "ja": "{@link FrdManyOneNemenyiTestOptions} を参照してください。"
+  },
+  "frdManyOneNemenyiTest(1)#@param y": {
+    "hash": "4f0f0df39413",
+    "en": "Response values, one per block-by-group combination.",
+    "ja": "応答値です。ブロックと群の組み合わせごとに 1 つずつあります。"
   },
   "frdManyOneNemenyiTest(1)#summary": {
     "hash": "0c0d25531c23",
@@ -694,6 +784,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "gamesHowellTest#@param g": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値の群ラベルです。"
+  },
+  "gamesHowellTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
+  },
   "gamesHowellTest#summary": {
     "hash": "2f1d9b277832",
     "en": "Games-Howell all-pairs test of means with Welch's standard errors and degrees of freedom. Equivalent to\n`PMCMRplus::gamesHowellTest()` in R.",
@@ -703,6 +803,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glhtDunnett#@param g": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値の群ラベルです。"
+  },
+  "glhtDunnett#@param options": {
+    "hash": "ad84441509eb",
+    "en": "See {@link GlhtDunnettOptions}; specifies the control group and simultaneous inference settings.",
+    "ja": "{@link GlhtDunnettOptions} を参照してください。対照群と同時推論の設定を指定します。"
+  },
+  "glhtDunnett#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
   },
   "glhtDunnett#summary": {
     "hash": "6975cfa3f203",
@@ -809,6 +924,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kwManyOneDunnTest#@param g": {
+    "hash": "d555d60ebad8",
+    "en": "Group label for each response; the first group is the control.",
+    "ja": "各応答の群ラベルです。最初の群が対照群です。"
+  },
+  "kwManyOneDunnTest#@param options": {
+    "hash": "319bbd8eb470",
+    "en": "See {@link KwManyOneDunnTestOptions}; configures rank comparisons and p-value adjustment.",
+    "ja": "{@link KwManyOneDunnTestOptions} を参照してください。順位の比較と p 値の調整を設定します。"
+  },
+  "kwManyOneDunnTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
+  },
   "kwManyOneDunnTest#summary": {
     "hash": "b102d9117c59",
     "en": "Dunn's many-to-one test of mean ranks against the control (the first group). Equivalent to\n`PMCMRplus::kwManyOneDunnTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the p-values are the\nexact simultaneous normal probabilities (R approximates them by randomised integration).",
@@ -903,6 +1033,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pairwiseWilcoxTest#@param g": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値の群ラベルです。"
+  },
+  "pairwiseWilcoxTest#@param options": {
+    "hash": "6178f7d6186b",
+    "en": "See {@link PairwiseWilcoxTestOptions}; controls the paired / unpaired test and p-value adjustment.",
+    "ja": "{@link PairwiseWilcoxTestOptions} を参照してください。対応のある / なしの検定と p 値の調整を制御します。"
+  },
+  "pairwiseWilcoxTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
   },
   "pairwiseWilcoxTest#summary": {
     "hash": "60f99285897e",
@@ -1003,6 +1148,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "tukeyTest#@param g": {
+    "hash": "ea97a09508e0",
+    "en": "Group label for each response value.",
+    "ja": "各応答値の群ラベルです。"
+  },
+  "tukeyTest#@param x": {
+    "hash": "70b1d499541d",
+    "en": "Numeric response values.",
+    "ja": "数値の応答値です。"
   },
   "tukeyTest#summary": {
     "hash": "f0cf919e3691",

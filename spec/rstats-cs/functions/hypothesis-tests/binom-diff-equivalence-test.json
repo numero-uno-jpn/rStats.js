@@ -1,0 +1,711 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.binom-diff-equivalence-test",
+    "name": "binomDiffEquivalenceTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x1",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Successes in group 1.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x1 must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x1 must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n1",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Trials in group 1.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "x2",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Successes in group 2.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x2 must be >= 0",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x2 must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "n2",
+            "position": 4,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Trials in group 2.",
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 5,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BinomDiffEquivalenceTestOptions",
+            "default": {},
+            "description": "See {@link BinomDiffEquivalenceTestOptions}; `margin` is required.",
+            "options": [
+              {
+                "id": "margin",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The equivalence margin epsilon, in (0, 1): equivalence means -epsilon < p1 - p2 < epsilon. Required.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.margin must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | BinomDiffEquivalenceMethod",
+                "description": "The statistic: `\"mn\"` (Miettinen-Nurminen score, the default), `\"mee\"` (Farrington-Manning score) or `\"wald\"`.\nUnambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"mn\" or value == \"mee\" or value == \"wald\"",
+                    "message": "options.method must be one of \"mn\", \"mee\", \"wald\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5). Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 0.5",
+                    "message": "options.alpha must be > 0 and < 0.5",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x1: number, n1: number, x2: number, n2: number, options?: BinomDiffEquivalenceTestOptions): BinomDiffEquivalenceTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Test of equivalence of two independent proportions x1/n1 and x2/n2 within a margin. Two one-sided tests of\nH01: p1 - p2 <= -margin and H02: p1 - p2 >= margin, each at level `alpha`; equivalence is shown when both reject.\nNot an R function. (The R packages in scope give the dual intervals, `DescTools::BinomDiffCI`, or test one bound at\na time.)\n\nThe statistic at a bound delta0 is z = (p1 - p2 - delta0) / sqrt(var), with var the variance of p1 - p2 at the\nmaximum likelihood estimate of (p1, p2) under p1 - p2 = delta0 (Farrington and Manning 1990, `\"mee\"`), the same times\nN/(N - 1) (Miettinen and Nurminen 1985, `\"mn\"`, the default), or at the observed proportions (`\"wald\"`). The\np-values are normal tails. The test is dual to {@link binomDiffCI } with the same method at the level 1 - 2 alpha:\nequivalence is shown exactly when that interval, returned as `confInt`, lies inside (-margin, margin).\n\nThe Wald variance is 0 when both proportions are 0 or 1: the statistics are then infinite and the p-values 0 or 1,\nas binomDiffCI's Wald interval is a point there.",
+    "details": [
+      "At each bound delta0 (-margin and margin) the statistic is z = (p1 - p2 - delta0) / sqrt(var), where var is evaluated at the maximum likelihood estimate under p1 - p2 = delta0 for \"mee\" and \"mn\" (the \"mn\" variance is multiplied by N/(N - 1)), and at the observed proportions for \"wald\".",
+      "Each p-value is a one-sided normal tail probability, and equivalence is shown when both one-sided tests reject at alpha; this matches the binomDiffCI interval with the same method at level 1 - 2 * alpha lying inside (-margin, margin).",
+      "For \"wald\" with both proportions equal to 0 or 1 the variance is zero, so the statistics are infinite and the p-values are 0 or 1.",
+      "The option margin has no default and must be supplied, while method defaults to \"mn\" and alpha defaults to 0.05; method accepts unambiguous abbreviations of its choices."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the option margin is omitted",
+        "message": "'margin' is required",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            80,
+            100,
+            78,
+            100,
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'margin' is required"
+      },
+      {
+        "when": "the margin is not in (0, 1)",
+        "message": "'margin' must be a single number in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            80,
+            100,
+            78,
+            100,
+            {
+              "margin": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'margin' must be a single number in (0, 1)"
+      },
+      {
+        "when": "alpha is not in (0, 0.5)",
+        "message": "'alpha' must be a single number in (0, 0.5)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            80,
+            100,
+            78,
+            100,
+            {
+              "margin": 0.15,
+              "alpha": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'alpha' must be a single number in (0, 0.5)"
+      },
+      {
+        "when": "the method is not one of the listed statistics or an unambiguous abbreviation of one",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            80,
+            100,
+            78,
+            100,
+            {
+              "margin": 0.15,
+              "method": "score"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “mn”, “mee”, “wald”"
+      },
+      {
+        "when": "a count is not an integer or is negative",
+        "message": "'x1' must be a nonnegative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            80.5,
+            100,
+            78,
+            100,
+            {
+              "margin": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x1' must be a nonnegative integer"
+      },
+      {
+        "when": "a count is not a number",
+        "message": "'x1' must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "80",
+            100,
+            78,
+            100,
+            {
+              "margin": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x1' must be a number"
+      },
+      {
+        "when": "the number of successes in a group exceeds its number of trials",
+        "message": "'x1' must not be greater than 'n1'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            101,
+            100,
+            78,
+            100,
+            {
+              "margin": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x1' must not be greater than 'n1'"
+      },
+      {
+        "when": "a number of trials is zero",
+        "message": "'n1' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0,
+            78,
+            100,
+            {
+              "margin": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'n1' must be positive"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x1",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Successes in group 1",
+        "help": "Successes in group 1.",
+        "localized": {
+          "ja": {
+            "label": "群 1 の成功数",
+            "help": "群 1 の成功数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n1",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Trials in group 1",
+        "help": "Trials in group 1.",
+        "localized": {
+          "ja": {
+            "label": "群 1 の試行回数",
+            "help": "群 1 の試行回数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x2",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Successes in group 2",
+        "help": "Successes in group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 の成功数",
+            "help": "群 2 の成功数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Trials in group 2",
+        "help": "Trials in group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 の試行回数",
+            "help": "群 2 の試行回数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.margin",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Equivalence margin",
+        "help": "The equivalence margin epsilon, in (0, 1): equivalence means -epsilon < p1 - p2 < epsilon. Required.",
+        "localized": {
+          "ja": {
+            "label": "同等性マージン",
+            "help": "同等性マージン epsilon。(0, 1) の範囲です。同等とは -epsilon < p1 - p2 < epsilon であることです。必須です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Statistic",
+        "help": "The statistic: `\"mn\"` (Miettinen-Nurminen score, the default), `\"mee\"` (Farrington-Manning score) or `\"wald\"`.\nUnambiguous abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "統計量",
+            "help": "統計量です: `\"mn\"` (Miettinen-Nurminen のスコア。既定)、`\"mee\"` (Farrington-Manning のスコア)、または `\"wald\"`。\n 曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Significance level per test",
+        "help": "The level of each one-sided test, in (0, 0.5). Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "片側検定の有意水準",
+            "help": "各片側検定の有意水準。(0, 0.5) の範囲です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "binomDiffEquivalenceTest",
+      "source": "src/htest/equivalence.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = binomDiffEquivalenceTest(80, 100, 78, 100, { margin: 0.15 });\nr.pValues; // [0.0018937433499954864, 0.012899725361675841]\nr.pValue;  // 0.012899725361675841\nr.confInt; // [-0.07557697533608577, 0.11553638647686569] (binomDiffCI, method \"mn\", 90%)\nr.result;  // \"rejected\"\n```"
+      ],
+      "returns": [
+        "See {@link BinomDiffEquivalenceTestResult}."
+      ],
+      "throws": [
+        "RangeError for counts that are not integers with 0 <= x <= n, n > 0, a margin outside (0, 1), alpha\noutside (0, 0.5), or an unknown method."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/equivalence.test.ts",
+      "test/tests1443f.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "No R function gives this test (differences D0500); its dual binomDiffCI is compared with R, and the test is checked against an independent solution of the score equations in test/equivalence.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

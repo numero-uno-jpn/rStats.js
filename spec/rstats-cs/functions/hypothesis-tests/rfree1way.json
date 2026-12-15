@@ -1,0 +1,646 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.rfree1way",
+    "name": "rfree1way",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of observations to generate.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "n must be >= 1",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n must be an integer",
+                "provenance": {
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "verified",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Free1wayDesign",
+            "default": {},
+            "description": "See {@link Free1wayDesign}; specifies the group sizes and simulation design.",
+            "options": [
+              {
+                "id": "prob",
+                "type": "numeric-vector-or-rows",
+                "required": false,
+                "tsType": "readonly (readonly number[])[] | readonly number[]",
+                "description": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "allocRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.allocRatio must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "blocks",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "strataRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.strataRatio must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "delta",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "Free1wayLink",
+                "default": "logit",
+                "description": "The link. Default `\"logit\"`.",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "loglog"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: number, options?: Free1wayDesign): { y: (number | string)[]; groups: string[]; blocks?: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Samples from a semiparametric one-way layout: in each block the control group's outcomes are uniform on (0, 1), or\nclasses with the probabilities `prob`, and group k's are G(Q(U) + delta_k) for a uniform U (a latent shift on the\nlink's scale). Equivalent to R's `rfree1way()`. The outcomes come from rStats.js's random stream in R's order (one\nuniform per row: the groups in order, within them the blocks), so they are R's after the same {@link setSeed }.\nEach group of a block has n * strataRatio * allocRatio rows, truncated towards 0 as R's (a size of 2.5 gives 2 rows,\n0.5 none). Returns the columns: y (numbers, or the class labels \"Y1\", \"Y2\", ...), groups (\"Control\", \"B\", \"C\", ...)\nand blocks (\"block1\", ...) when there are several; with `prob` the rows come block by block (as R's). ({@link free1way} sorts string groups, \"B\" before \"Control\": give it the\ngroups as numbers, Control 1, to keep the control as the reference, as R's factor does.)",
+    "details": [
+      "Each row uses one uniform draw from the random stream, taken group by group and, within a group, block by block, so the output matches R after the same setSeed.",
+      "Each group of a block has n * strataRatio * allocRatio rows, truncated towards 0; the control group of each block has n * strataRatio rows, and delta gives one shift per group after the first.",
+      "With prob, the rows come block by block; without it, the control outcomes are uniform on (0, 1).",
+      "The returned groups are the strings 'Control', 'B', 'C', and so on; blocks is returned only when there are several blocks, and y holds numbers or the class labels 'Y1', 'Y2', and so on."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "n is not a positive integer",
+        "message": "positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "rfree1way: 'n' must be a positive integer"
+      },
+      {
+        "when": "a group size ratio (allocRatio) is negative",
+        "message": "negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            10,
+            {
+              "allocRatio": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "rfree1way: the group sizes n * strataRatio * allocRatio must not be negative"
+      },
+      {
+        "when": "an unknown link name is given",
+        "message": "unknown link",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            10,
+            {
+              "link": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for rfree1way",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            10,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for rfree1way (known: prob, allocRatio, blocks, strataRatio, delta, link)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of observations",
+        "help": "Number of observations to generate.",
+        "localized": {
+          "ja": {
+            "label": "観測数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Control class probabilities",
+        "help": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+        "localized": {
+          "ja": {
+            "label": "対照群の区分確率",
+            "help": "各ブロックの対照群の分布で、順序のある区分の確率です (1 つの配列、またはブロックごとに 1 つ)。既定は連続の対照群で (0, 1) の一様分布 (rfree1way)、または等確率の n 個の区分 (powerFree1wayTest、R の rep(1 / n, n))。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allocRatio",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Group size ratio",
+        "help": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "群の大きさの比",
+            "help": "最初の群を除く各群の、対照群に対する大きさです: 1 つの値、または最初の群の後の群ごとに 1 つ (R と同じ)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.blocks",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Number of blocks",
+        "help": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+        "localized": {
+          "ja": {
+            "label": "ブロック数",
+            "help": "ブロックの数です。既定は `prob` の配列の数、または 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.strataRatio",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Block size ratio",
+        "help": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "ブロックの大きさの比",
+            "help": "最初のブロックの後の各ブロックの、最初のブロックに対する大きさです: 1 つの値 (最初のブロックの後のブロックに循環して使います)、または最初のブロックの後のブロックごとに 1 つ (R と同じ)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.delta",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Group shifts",
+        "help": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+        "localized": {
+          "ja": {
+            "label": "群のずれ",
+            "help": "最初より後の群の真のずれです (群ごとに 1 つ)。既定は `0` (2 群)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "select",
+        "order": 7,
+        "label": "Link function",
+        "help": "The link. Default `\"logit\"`.",
+        "localized": {
+          "ja": {
+            "label": "リンク関数",
+            "help": "リンクです。既定は `\"logit\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "logit",
+            "help": "Logistic link (default)",
+            "localized": {
+              "ja": {
+                "help": "ロジスティックリンク (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Normal-quantile link",
+            "localized": {
+              "ja": {
+                "help": "正規分位点リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log link",
+            "localized": {
+              "ja": {
+                "help": "補完対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglog",
+            "help": "Log-log link",
+            "localized": {
+              "ja": {
+                "help": "対数対数リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rfree1way",
+      "source": "src/htest/free1way.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nsetSeed(29);\nrfree1way(15, { delta: Math.log(3), allocRatio: 2 }).y.length; // 45\n```"
+      ],
+      "throws": [
+        "RangeError for a negative size, n not a positive integer, or an unknown link."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3t.test.ts",
+      "test/fuzz1351-tests-htestA2fw.test.ts",
+      "test/guide11.test.ts",
+      "test/options134.test.ts",
+      "test/rest133powerfree1way.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2fw",
+        "rFunction": "rfree1way",
+        "cases": 261
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

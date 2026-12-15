@@ -647,6 +647,9 @@ export interface GeeQICResult {
 /**
  * Fit a marginal generalized estimating equation model.
  * Equivalent to `geepack::geeglm()` in R.
+ * @param formula Formula specifying the response and marginal mean predictors.
+ * @param data Data frame containing the response, predictors, and any named cluster or wave columns.
+ * @param options See {@link GeeOptions}; `id` identifies clusters and the remaining fields configure the working correlation, family, weights, offsets, and fitting controls.
  * @category Regression
  */
 export function geeglm(formula: string, data: DataFrame, options: GeeOptions): GeeResult {
@@ -884,6 +887,8 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
 /**
  * Return robust or model-based coefficient covariance.
  * Equivalent to R's `vcov()`.
+ * @param fit Result returned by {@link geeglm}.
+ * @param options Selects robust or model-based coefficient covariance.
  * @category Regression
  */
 export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovResult {
@@ -895,6 +900,8 @@ export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovRe
 /**
  * Summarize the coefficient estimates of a GEE fit.
  * Equivalent to R's `summary.geeglm()`.
+ * @param fit Result returned by {@link geeglm}.
+ * @param options Reserved empty options object; no summary options are currently supported.
  * @category Regression
  */
 export function geeSummary(fit: GeeResult, options: Record<string, never> = {}): GeeSummaryResult {
@@ -912,6 +919,8 @@ export function geeSummary(fit: GeeResult, options: Record<string, never> = {}):
 /**
  * Predict marginal means on the link or response scale.
  * Equivalent to R's `predict.geeglm()`.
+ * @param fit Result returned by {@link geeglm}.
+ * @param options See {@link GeePredictOptions}; may provide new data, prediction scale, and a new offset.
  * @category Regression
  */
 export function geePredict(fit: GeeResult, options: GeePredictOptions = {}): number[] {
@@ -1006,6 +1015,8 @@ function refitForAnova(fit: GeeResult, formula: string): GeeResult {
 /**
  * Compare GEE terms or nested models using Wald tests.
  * Equivalent to R's `anova()`.
+ * @param fit Full GEE fit to summarize or compare.
+ * @param options Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test.
  * @category Regression
  */
 export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = {}): GeeAnovaResult {
@@ -1053,6 +1064,7 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
 /**
  * Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).
  * Equivalent to `geepack::QIC()` in R.
+ * @param fit Result returned by {@link geeglm}.
  * @category Regression
  */
 export function geeQIC(fit: GeeResult): GeeQICResult {

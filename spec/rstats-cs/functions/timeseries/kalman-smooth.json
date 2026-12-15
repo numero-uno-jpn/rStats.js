@@ -1,0 +1,409 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.kalman-smooth",
+    "name": "kalmanSmooth",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Observed time series to smooth.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "mod",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "StateSpaceModel",
+            "description": "State-space model with transition, observation, and covariance matrices.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ nit?: -1 | 0; }",
+            "default": {},
+            "description": "`nit` selects the initialization / iteration mode (-1 or 0).",
+            "options": [
+              {
+                "id": "nit",
+                "type": "number",
+                "required": false,
+                "tsType": "-1 | 0",
+                "default": 0,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nit must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == -1 or value == 0",
+                    "message": "options.nit must be one of -1, 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], mod: StateSpaceModel, options?: { nit?: -1 | 0; }): KalmanSmoothResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The fixed-interval smoothed states and their variances (Durbin and Koopman's backward recursion). Equivalent to R's\n`KalmanSmooth()`.",
+    "details": [
+      "Returns the fixed-interval smoothed state estimates and their variances, computed by Durbin and Koopman's backward recursion.",
+      "The model must supply the fields T, Z, h, V, a, P and Pn, and their matrix and vector shapes must agree with one another.",
+      "The observed series is passed through naNumbers before use, so missing values are handled as NA.",
+      "options.nit accepts only -1 or 0; when omitted it takes the default 0."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "options.nit is given a value other than -1 or 0",
+        "message": "nit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              0.8,
+              1.9,
+              2.2
+            ],
+            {
+              "T": [
+                [
+                  1
+                ]
+              ],
+              "Z": [
+                1
+              ],
+              "h": 0.5,
+              "V": [
+                [
+                  0.3
+                ]
+              ],
+              "a": [
+                1.2
+              ],
+              "P": [
+                [
+                  2
+                ]
+              ],
+              "Pn": [
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "nit": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nit' must be -1 or 0"
+      },
+      {
+        "when": "the model matrices and vectors have inconsistent shapes",
+        "message": "inconsistent",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              0.8
+            ],
+            {
+              "T": [
+                [
+                  1
+                ]
+              ],
+              "Z": [
+                1,
+                2
+              ],
+              "h": 0.5,
+              "V": [
+                [
+                  0.3
+                ]
+              ],
+              "a": [
+                1.2
+              ],
+              "P": [
+                [
+                  2
+                ]
+              ],
+              "Pn": [
+                [
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observed series",
+        "help": "Observed time series to smooth.",
+        "localized": {
+          "ja": {
+            "label": "観測系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "mod",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "State-space model",
+        "help": "State-space model with transition, observation, and covariance matrices.",
+        "localized": {
+          "ja": {
+            "label": "状態空間モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nit",
+        "widget": "select",
+        "order": 3,
+        "label": "Initialisation index",
+        "localized": {
+          "ja": {
+            "label": "初期化インデックス"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kalmanSmooth",
+      "source": "src/timeseries/kalman.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconst mod = { T: [[1]], Z: [1], h: 0.5, V: [[0.3]], a: [1.2], P: [[2]], Pn: [[2]] };\nkalmanSmooth([1.2, 0.8, 1.9, 2.2], mod).smooth.map((r) => r[0]); // [1.2610, 1.3068, 1.6566, 1.8604]\n```"
+      ],
+      "throws": [
+        "RangeError for a model of inconsistent shapes or nit other than -1 and 0."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-kalman.test.ts",
+      "test/ts132kalman.test.ts",
+      "test/ts132structts.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132kalman.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-kalman7"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-kalman",
+        "rFunction": "KalmanSmooth",
+        "cases": 69
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -534,10 +534,12 @@ function parseRandom(options: RmaMvOptions, kAll: number, rows: number[], struct
     });
   }
   void k;
+  // 1.45.0 (LB9): Rscale is checked without R as well, as metafor's ("'arg' should be one of ..."; experiments/
+  // cs145-lib/p4-models-numerics-ts.txt); an unknown value was taken silently when R was not given
+  const scale = rscaleOf(options.Rscale);
   // known correlation matrices of ~ 1 | id terms (experiment 1)
   if (options.R !== undefined) {
     if (typeof options.R !== "object" || options.R === null || Array.isArray(options.R) || isNamedMatrix(options.R)) throw new RangeError("Argument 'R' must be a *named* list.");
-    const scale = rscaleOf(options.Rscale);
     let unmatched = false;
     for (const [key, m] of Object.entries(options.R)) {
       const term = sigma2Terms.find((t) => t.name === key);
