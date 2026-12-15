@@ -1095,3 +1095,18 @@ main への統合、merge、PR 作成は行わない。
 1. Run and inspect the UI metadata pipeline for the current time-series batch, especially the new internal option interfaces and nested property help.
 2. Compare the new analysis-role missing-help count to the latest verified 989; check for overload regressions and package declaration issues.
 3. Continue with the next high-use analysis gaps from the generated report (forecast dispatch, survival fitting, mixed-model consumers); do not add speculative labels or weaken public API coverage.
+
+
+## 2026-12-15 — survival prediction and forecast utility option metadata
+
+- src/models/survfitCoxph.ts: added overload-specific parameter help for the array/matrix and formula-fit forms of survfitCoxph, linking to the already documented SurvfitCoxphOptions and SurvfitCoxphFitOptions contracts. Commit 027f015.
+- src/timeseries/forecastDispatch.ts: added a non-exported, property-documented ForecastOptions interface and parameter help for forecast.
+- src/timeseries/holtWinters.ts: added a non-exported PredictHoltWintersOptions interface with property help and documented the fitted model/options inputs of predictHoltWinters.
+- src/timeseries/forecastUtils.ts: added non-exported property-documented option interfaces for fourier, seasonaldummy, bizdays, easter, and monthdays.
+- Commits: c7d74e7, 3eefdc1, 02e5520. These changes document existing options and do not alter runtime behavior; CI / metadata counts are pending.
+
+### 次の段階
+
+1. Verify the current time-series and survival documentation batches through typecheck, metadata generation, package build, and Chromium sample tests.
+2. Compare missing-help totals to the last verified 1,166 overall / 989 analysis-role baseline; preserve the public API coverage gate.
+3. Continue from the generated report with the remaining high-use analysis functions, especially survfitCoxph, forecast dispatch, and mixed-model result consumers.
