@@ -1204,6 +1204,8 @@ function interpolateMultinomial(fit: GlmnetMultinomialResult, s: number): { a0: 
 
 /** Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.
  *
+ * @param fit Fitted glmnet result containing the coefficient path.
+ * @param s Penalty value(s) at which to extract coefficients; omitted selects the fit's default penalty values.
  * @category Regression
  */
 export function glmnetCoef(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][];
