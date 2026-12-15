@@ -183,9 +183,21 @@ const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind ===
  *
  * @category Time series
  */
+/** Options of {@link forecast}. */
+interface ForecastOptions {
+  /** Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Seasonal period when the input is a raw series. Default 1. * @param object Numeric time series or a supported fitted time-series model.
+ * @param options See {@link ForecastOptions}.
+ */
+  frequency?: number;
+}
+
 export function forecast(
   object: readonly number[] | EtsResult | ForecastArimaResult | ArimaResult | StlmResult | HoltWintersResult | ArResult,
-  options: { h?: number; level?: readonly number[]; frequency?: number } = {},
+  options: ForecastOptions = {},
 ): ForecastOutput {
   checkOptions(options, FORECAST_KEYS, "forecast"); // generated: option-keys.mjs
   object = naNumbers(object); // generated: na-normalize.mjs
