@@ -445,15 +445,7 @@ export interface MstlResult {
   warnings: string[];
 }
 
-/**
- * forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is
- * supsmu(1:n, x).
- * Equivalent to `forecast::mstl()` in R. As forecast, a seasonal series of at most two periods is an error ("series is not
- * periodic or has less than two periods"), as are a frequency of 0 or below and fewer than two observed values with
- * missing ones.
- *
- * @category Time series
- */
+
 /** Options of {@link mstl}. */
 interface MstlOptions {
   /** Seasonal period. Default 1 (no seasonal component). */
@@ -486,6 +478,17 @@ interface OcsbTestOptions {
   lagMethod?: "fixed" | "AIC" | "BIC" | "AICc";
 }
 
+/**
+ * forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is
+ * supsmu(1:n, x).
+ * Equivalent to `forecast::mstl()` in R. As forecast, a seasonal series of at most two periods is an error ("series is not
+ * periodic or has less than two periods"), as are a frequency of 0 or below and fewer than two observed values with
+ * missing ones.
+ *
+ * @param x Numeric time series to decompose.
+ * @param options See {@link MstlOptions}.
+ * @category Time series
+ */
 export function mstl(x: readonly number[], options: MstlOptions = {}): MstlResult {
   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
