@@ -242,10 +242,11 @@ function omitPath(target: Record<string, unknown>, path: string): void {
   const parts = path.split(".");
   let current = target;
   for (const part of parts.slice(0, -1)) {
+    if (!Object.hasOwn(current, part)) return;
     const next = current[part];
     if (next === null || typeof next !== "object" || Array.isArray(next)) return;
     const clone = { ...(next as Record<string, unknown>) };
-    current[part] = clone;
+    setOwnProperty(current, part, clone);
     current = clone;
   }
   delete current[parts.at(-1)!];
