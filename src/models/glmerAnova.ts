@@ -159,6 +159,7 @@ function comparedGlm(fit: GlmResult): ComparedModel {
  *
  * @param fit A result of {@link glmer} (the object it returned, not a copy), or an array of at least two fits of
  *   glmer, lmer and glm.
+ * @param fits An array of at least two original results of glmer, lmer and glm, including at least one glmer or lmer fit. Mixed-model fits must share the data object, rows and response; all fits must share prior weights. A likelihood-ratio test is given only for nested models.
  * @param options For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).
  *
  * @example
