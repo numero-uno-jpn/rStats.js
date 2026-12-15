@@ -245,6 +245,8 @@ export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormul
  * @param formula A formula such as `"y ~ A * B + x"`.
  * @param data The data frame: an object of columns.
  *
+ * @param options See {@link LmFormulaOptions}.
+ *
  * @example
  * ```ts
  * const fit = lm("y ~ g", { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: ["a", "a", "b", "b", "c", "c"] });
@@ -262,6 +264,8 @@ export function lm(formula: string, data: DataFrame, options?: LmFormulaOptions)
  *
  * @param x Predictors: a matrix (array of rows, one column per predictor) or a vector (one predictor).
  * @param y Response.
+ *
+ * @param options See {@link LmOptions}.
  *
  * @example
  * ```ts
