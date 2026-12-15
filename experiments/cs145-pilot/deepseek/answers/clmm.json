@@ -1,0 +1,548 @@
+{
+ "name": "clmm",
+ "spec": "functions/mixed/clmm.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 7579,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 3710,
+  "completion_tokens": 9201,
+  "total_tokens": 12911,
+  "cost": 0.00189354,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 896,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00189354,
+   "upstream_inference_prompt_cost": 0.00005334,
+   "upstream_inference_completions_cost": 0.0018402
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6860,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00189354,
+ "ms": 29364,
+ "written": {
+  "labels": 10,
+  "applies": 8,
+  "constraints": 2,
+  "choices": 12,
+  "details": 5,
+  "errors": 8
+ },
+ "rejected": [],
+ "testValues": {
+  "options.link": "probit",
+  "options.threshold": "symmetric",
+  "options.weights": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "options.nAGQ": 2,
+  "options.start": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "options.contrasts": {},
+  "options.levels": {
+   "y": [
+    "lo",
+    "mid",
+    "hi"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.link",
+    "label": {
+     "en": "Link function",
+     "ja": "リンク関数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "logit",
+      "probit",
+      "cauchit",
+      "cloglog",
+      "loglog"
+     ]
+    },
+    "testValue": "probit",
+    "choices": [
+     {
+      "value": "logit",
+      "en": "Logit link",
+      "ja": "ロジットリンク"
+     },
+     {
+      "value": "probit",
+      "en": "Probit link",
+      "ja": "プロビットリンク"
+     },
+     {
+      "value": "cauchit",
+      "en": "Cauchy link",
+      "ja": "コーシーリンク"
+     },
+     {
+      "value": "cloglog",
+      "en": "Complementary log-log link",
+      "ja": "相補ログログリンク"
+     },
+     {
+      "value": "loglog",
+      "en": "Log-log link",
+      "ja": "ログログリンク"
+     }
+    ]
+   },
+   {
+    "path": "options.threshold",
+    "label": {
+     "en": "Threshold structure",
+     "ja": "閾値の構造"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "symmetric",
+      "flexible",
+      "symmetric2",
+      "equidistant"
+     ]
+    },
+    "testValue": "symmetric",
+    "choices": [
+     {
+      "value": "symmetric",
+      "en": "Symmetric thresholds",
+      "ja": "対称な閾値"
+     },
+     {
+      "value": "flexible",
+      "en": "Unconstrained thresholds",
+      "ja": "自由な閾値"
+     },
+     {
+      "value": "symmetric2",
+      "en": "Symmetric thresholds, second parameterization",
+      "ja": "対称な閾値 (第2のパラメータ化)"
+     },
+     {
+      "value": "equidistant",
+      "en": "Equally spaced thresholds",
+      "ja": "等間隔の閾値"
+     }
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Case weights",
+     "ja": "観測値の重み"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "options.nAGQ",
+    "label": {
+     "en": "Quadrature points",
+     "ja": "求積点数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": -100,
+     "minInclusive": true,
+     "max": 100,
+     "maxInclusive": true,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 2
+   },
+   {
+    "path": "options.start",
+    "label": {
+     "en": "Starting values",
+     "ja": "初期値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Factor contrasts",
+     "ja": "因子の対比"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {}
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Level orders",
+     "ja": "水準の順序"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "y": [
+      "lo",
+      "mid",
+      "hi"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "fail",
+      "en": "Fail on missing values",
+      "ja": "欠測値でエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop and pad outputs with NaN",
+      "ja": "除いて出力を NaN で埋める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "Defaults are link \"logit\", threshold \"flexible\" and naAction \"omit\".",
+   "nAGQ is rounded to an integer (half to even); 0 is treated as the Laplace approximation, 1 is Laplace, K > 1 uses adaptive Gauss-Hermite quadrature and K < -1 non-adaptive quadrature, the latter two only for a single scalar random-effects term.",
+   "The start vector must have length a + pX + nTau, with tau as log standard deviation for one scalar term and Cholesky entries otherwise.",
+   "Weights must be finite and non-negative, and the response must be a factor with at least two levels having positive weight.",
+   "Missing values in model variables are handled by naAction; \"exclude\" pads per-row extractor outputs with NaN."
+  ],
+  "errors": [
+   {
+    "when": "the link is not one of the supported links",
+    "message": "'link' should be one of",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "hi",
+       "lo",
+       "hi"
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "s": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "link": "bad",
+      "levels": {
+       "y": [
+        "lo",
+        "hi"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "the threshold structure is not one of the supported structures",
+    "message": "'threshold' should be one of",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "hi",
+       "lo",
+       "hi"
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "s": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "threshold": "bad",
+      "levels": {
+       "y": [
+        "lo",
+        "hi"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "nAGQ is -1, non-finite, or has absolute value greater than 100",
+    "message": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "hi",
+       "lo",
+       "hi"
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "s": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "nAGQ": -1,
+      "levels": {
+       "y": [
+        "lo",
+        "hi"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "data is not an object of columns",
+    "message": "data must be an object of columns",
+    "kind": "TypeError",
+    "call": [
+     "y ~ x",
+     null
+    ]
+   },
+   {
+    "when": "the formula has no response",
+    "message": "the formula must have a response",
+    "kind": "TypeError",
+    "call": [
+     "~ x",
+     {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the response variable is not a factor",
+    "message": "response in 'formula' needs to be a factor",
+    "kind": "TypeError",
+    "call": [
+     "y ~ x",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a weight is negative, non-finite, or missing",
+    "message": "negative weights or weights of NA, NaN or Inf are not allowed",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "hi",
+       "lo",
+       "hi"
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "s": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "weights": [
+       1,
+       -1,
+       1,
+       1
+      ],
+      "levels": {
+       "y": [
+        "lo",
+        "hi"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "when": "quadrature is requested for a random-effects term that is not a single scalar term",
+    "message": "Quadrature methods are only available with a single random effects term with one column",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (x | s)",
+     {
+      "y": [
+       "lo",
+       "hi",
+       "lo",
+       "hi"
+      ],
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "s": [
+       "a",
+       "b",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "nAGQ": 2,
+      "levels": {
+       "y": [
+        "lo",
+        "hi"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,186 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.kernel-coefficients",
+    "name": "kernelCoefficients",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "k",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Kernel",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(k: Kernel): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The kernel's coefficients on -m..m. Not an R function. R writes `k[-m:m]`.",
+    "details": [
+      "The result lists the kernel's coefficients for offsets -m through m, in that order, so its length is 2m + 1.",
+      "The function is not an R function. In R the same values are written k[-m:m].",
+      "The input k is validated with checkOptions against the known Kernel fields, so an object with an unrecognised field is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the Kernel argument has a field that is not a known Kernel field",
+        "message": "unknown option 'extra' for kernelCoefficients",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "coef": [
+                0.5,
+                0.5
+              ],
+              "m": 1,
+              "name": "custom",
+              "extra": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'extra' for kernelCoefficients (known: coef, m, name)"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "verified",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "k",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Kernel",
+        "localized": {
+          "ja": {
+            "label": "核"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kernelCoefficients",
+      "source": "src/timeseries/kernel.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nkernelCoefficients(kernel(\"modified.daniell\", { m: 1 })); // [0.25, 0.5, 0.25]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ts132edge.test.ts",
+      "test/ts132kernel.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132kernel.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-kernel"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+ "name": "pairs",
+ "spec": "functions/emmeans/pairs.json",
+ "model": "z-ai/glm-5.3-flash",
+ "promptChars": 3515,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2148,
+  "completion_tokens": 1229,
+  "total_tokens": 3377,
+  "cost": 0.00043362,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 960,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00043362,
+   "upstream_inference_prompt_cost": 0.00013866,
+   "upstream_inference_completions_cost": 0.00029496
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 423,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00043362,
+ "ms": 5655,
+ "written": {
+  "labels": 8,
+  "applies": 7,
+  "constraints": 6,
+  "choices": 0,
+  "details": 4,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.exclude": 3,
+  "options.adjust": "bonferroni",
+  "options.by": [
+   "h"
+  ],
+  "options.simple": [
+   "g"
+  ],
+  "options.reverse": true,
+  "options.ref": 2,
+  "options.include": 2
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "grid",
+    "label": {
+     "en": "EMM grid",
+     "ja": "推定周辺平均グリッド"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.exclude",
+    "label": {
+     "en": "Excluded levels",
+     "ja": "除外する水準"
+    },
+    "applies": "include == null",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": true,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 3
+   },
+   {
+    "path": "options.adjust",
+    "label": {
+     "en": "Adjustment",
+     "ja": "調整方法"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "bonferroni"
+   },
+   {
+    "path": "options.by",
+    "label": {
+     "en": "By variables",
+     "ja": "by 変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "h"
+    ]
+   },
+   {
+    "path": "options.simple",
+    "label": {
+     "en": "Simple contrasts",
+     "ja": "単純対比の変数"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     "g"
+    ]
+   },
+   {
+    "path": "options.reverse",
+    "label": {
+     "en": "Reverse order",
+     "ja": "順序を逆にする"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": true
+   },
+   {
+    "path": "options.ref",
+    "label": {
+     "en": "Reference level",
+     "ja": "参照水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": true,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 2
+   },
+   {
+    "path": "options.include",
+    "label": {
+     "en": "Included levels",
+     "ja": "対比に使う水準"
+    },
+    "applies": "exclude == null",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": true,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 2
+   }
+  ],
+  "details": [
+   "pairs performs pairwise comparisons of estimated marginal means, equivalent to contrast with method \"pairwise\", or \"revpairwise\" when reverse is true; the default adjustment of the summaries is tukey.",
+   "exclude and include are mutually exclusive: exclude removes levels (weight 0 in every contrast) and include keeps only the given levels; levels may be given as 1-based positions among the means of a by group or as labels.",
+   "by defaults to the by variables of the grid; simple names the variables to contrast, with the remaining variables becoming by variables.",
+   "The result is an EmmGrid that can be summarized with emmSummary."
+  ],
+  "errors": [
+   {
+    "when": "an unknown option name is given in options",
+    "message": "unknown option",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "emmeans",
+      "args": [
+       {
+        "$call": "lm",
+        "args": [
+         "y ~ g",
+         {
+          "y": [
+           5,
+           7,
+           6,
+           9,
+           11,
+           10
+          ],
+          "g": [
+           "a",
+           "a",
+           "b",
+           "b",
+           "c",
+           "c"
+          ]
+         }
+        ]
+       },
+       "g"
+      ]
+     },
+     {
+      "bogus": 1
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "name": "aov",
+ "spec": "functions/hypothesis-tests/aov.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 5282,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2823,
+  "completion_tokens": 5105,
+  "total_tokens": 7928,
+  "cost": 0.00278916,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00278916,
+   "upstream_inference_prompt_cost": 0.00033876,
+   "upstream_inference_completions_cost": 0.0024504
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3765,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00278916,
+ "ms": 14967,
+ "written": {
+  "labels": 8,
+  "applies": 4,
+  "constraints": 0,
+  "choices": 3,
+  "details": 5,
+  "errors": 6
+ },
+ "rejected": [],
+ "testValues": {
+  "options.weights": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "options.contrasts": {
+   "g": "contr.sum"
+  },
+  "options.levels": {
+   "g": [
+    "b",
+    "a"
+   ]
+  },
+  "options.naAction": "fail"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "x",
+    "label": {
+     "en": "Samples",
+     "ja": "標本"
+    },
+    "constraint": null
+   },
+   {
+    "path": "g",
+    "label": {
+     "en": "Group labels",
+     "ja": "群のラベル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Weights",
+     "ja": "重み"
+    },
+    "applies": "formula != null",
+    "constraint": null,
+    "testValue": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    "applies": "formula != null",
+    "constraint": null,
+    "testValue": {
+     "g": "contr.sum"
+    }
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    "applies": "formula != null",
+    "constraint": null,
+    "testValue": {
+     "g": [
+      "b",
+      "a"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "formula != null",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "fail",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Leave out rows with missing values",
+      "ja": "欠測値のある行を除く"
+     },
+     {
+      "value": "fail",
+      "en": "Throw an error on missing values",
+      "ja": "欠測値でエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Omit rows and pad per-row outputs with NaN",
+      "ja": "行を除き行ごとの出力を NaN で埋める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "For an array of samples, group labels are the sample positions from 1; for one sample with g, labels come from g and are ordered as factor levels.",
+   "Missing values are left out, and an empty sample has no level.",
+   "The formula overload uses the same fit as lm with a formula; contrasts default to contr.treatment, and a contrast name absent from the formula gives a warning while a numeric variable is an error.",
+   "With one Error() term the result is an AovStrataFit with error strata; weights are not supported in a multistratum fit.",
+   "naAction defaults to omit; exclude pads per-row extractor outputs with NaN at omitted rows, and fail throws on missing values."
+  ],
+  "errors": [
+   {
+    "when": "Fewer than two groups are supplied.",
+    "message": "contrasts can be applied only to factors with 2 or more levels",
+    "kind": "RangeError",
+    "call": [
+     [
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    ]
+   },
+   {
+    "when": "The formula contains more than one Error() term.",
+    "message": "only 1 is allowed",
+    "kind": "Error",
+    "call": [
+     "y ~ Error(a) + Error(b)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "a": [
+       "x",
+       "x",
+       "y",
+       "y"
+      ],
+      "b": [
+       "p",
+       "q",
+       "p",
+       "q"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "Weights are given for a multistratum aov fit.",
+    "message": "weights are not supported in a multistratum aov() fit",
+    "kind": "Error",
+    "call": [
+     "y ~ W + Error(id/W)",
+     {
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "W": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "id": [
+       "1",
+       "1",
+       "2",
+       "2"
+      ]
+     },
+     {
+      "weights": [
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "The formula has no response variable.",
+    "message": "the formula has no response",
+    "kind": "TypeError",
+    "call": [
+     "~ x",
+     {
+      "x": [
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "when": "The response contains a non-finite value in a multistratum fit.",
+    "message": "NA/NaN/Inf in 'y'",
+    "kind": "RangeError",
+    "call": [
+     "y ~ W + Error(id/W)",
+     {
+      "y": [
+       1,
+       2,
+       {
+        "$num": "NaN"
+       },
+       4
+      ],
+      "W": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "id": [
+       "1",
+       "1",
+       "2",
+       "2"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "naAction is fail and a model variable has a missing value.",
+    "message": "missing values in object",
+    "kind": "Error",
+    "call": [
+     "y ~ g",
+     {
+      "y": [
+       1,
+       2,
+       null
+      ],
+      "g": [
+       "a",
+       "a",
+       "b"
+      ]
+     },
+     {
+      "naAction": "fail"
+     }
+    ]
+   }
+  ]
+ }
+}

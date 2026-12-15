@@ -69,3 +69,52 @@
   2^31 ≤ k < 2^32 は sparse な配列で通り、正しいエラーだった。値と乱数は不変 (修正前の main と同じ抽出を試験で確認)。
 - 修正: 復元の経路は自分で確保、非復元は検査の後で確保。試験 test/sampleIntAlloc145.test.ts (修正前で 2 件落ちることを確認)。
   CHANGELOG 1.45.0、台帳 SI1 (since 0.8.0 = 検査が入った版)。1.44.8 は出さず 1.45.0 に入れる (ユーザーの了承)。
+
+## 2026-12-15 — A3 LLM の記入と A4 照合の道具、3 モデルの試行 (エージェント)
+
+- scripts/rstats-cs/llm-fill.mjs (A3): 関数ごとに 1 つの prompt。材料はこの repo の文だけ (TSDoc の要約・引数と欄の説明・
+  @throws・@example、TypeScript の型、docs/ja/api の訳 (英文の一致で引く)、入力を検査する実装の行、引数の型を返す他の公開関数の
+  署名と例)。system prompt は固定 (provider の cache 用) でクリーンルームの規則を毎回書く。答えは厳密な JSON (controls の label
+  英日・applies・constraint・testValue・choices の説明、details、errors と発生させる呼び出し)。項目ごとに検査し、悪い項目だけ
+  捨てる (answers/<名前>.json の rejected)。書くのは pending の欄だけ、由来 llm と llmModel。help は機械 (英語 TSDoc・日本語
+  docs/ja/api)、widget は generated/ui-api-metadata.json から。型を言い直しただけの許容集合 (選択肢・true/false) は書かない。
+  --out-dir で写しに、--dry-run で大きさだけ、--reapply で保存した答えを書き直す (呼び出しなし)。
+- 検査する行の抜き出し (lib/validation-lines.mjs、構文だけ): 関数の本体の throw (`if (条件) throw …` の形) と check 系の helper
+  の呼び出し、2 段まで helper・関数名を含む callee・`return f(...)` だけの委譲の先へ (checkOptions など共通の規則は prompt に 1 回)。
+- OpenRouter (lib/openrouter.mjs、glm-fix.mjs の作法): 鍵は表示・記録しない、3 回まで、応答のモデルが違えば拒否、max_tokens は
+  各モデルの上限 (131072 で頭打ち)、glm だけ reasoning effort low、usage.include の費用を ledger (1 行 1 呼び出し) に足し予算で止める。
+- schema (加えるだけ): `llmModel`、option/argument の `conditional` に "always" (条件なし) と適用条件の式 (overload・fitClass・
+  引数と欄の ID、lib/expressions.mjs、validate-expressions が llm・verified の値を検査)、制約の述語 isInteger・allInteger、
+  エラー条件の `trigger` (位置引数の JSON、$num・$undefined・$call) と `observedMessage`、control と choice の `localized`
+  (ja の label・help) と項目ごとの provenance。scaffold の作り直しで llm・verified の値が残り、--check で差がないことを確認。
+- scripts/rstats-cs/verify-claims.mjs (A4): ライブラリを esbuild で 1 つにまとめ、関数ごとに worker、要求ごとに時間制限
+  (超えたら worker を作り直す)。基準の呼び出しは @example の中の呼び出し (関数を記録係に差し替えて実行)、なければ fuzz1351 の
+  試験を vitest で流し定義の module を vi.mock した記録係が引数を v8 serialize で残す。fitClass は最初の object 引数を返した
+  公開関数の名前。制約: 境目の内外・非整数・集合外を、選択肢が当てはまる基準の呼び出しに入れ、外は throw・内は通ること。適用
+  条件: 基準で偽なら testValue を入れて throw か結果 (数値だけの hash、選択肢の名前の欄は除く) が不変。"always" は照合不能
+  (結果が変わった数だけ数える)。エラー: 呼び出しが throw し、言葉が主張と合う (含む、または語の 6 割) こと。別のエラー・engine の
+  エラー・準備の呼び出しの失敗は照合不能。ラベル: 機械の点検だけ (両言語・長さ・日本語の文字・placeholder・型との矛盾)、通っても
+  由来は llm のまま (verified は実行で確かめた値の意味)。
+- 試行の標本 (scripts/rstats-cs/pilot-cs145.mjs の頭に規則): scaffold の関数だけ、10 群 (tests・distributions・descriptive・
+  regression/glm・mixed・emmeans・multivariate・timeseries・meta・survival/other) で sha256("cs145-pilot|名前") の順、群ごとに
+  1 本目は options と fuzz1351 のあるもの (emmeans 群は emmeans、survival/other は surv|cox)、2 本目は次のもの
+  (distributions・regression/glm・timeseries・survival/other では fuzz1351 なし)。20 関数、fuzz なし 4・例なし 3 (fuzz の記録で照合)。
+- 結果 (experiments/cs145-pilot/comparison.md、verified/refuted/unverifiable、20 関数、並行 4):
+
+  | モデル | 成功 | 解析失敗 (試行) | label | 制約 | 適用条件 | エラー | エラーが別の throw | 費用 US$ | 時間 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | z-ai/glm-5.3-flash | 20/20 | 0 (1) | 118/0/0 | 9/3/6 | 3/0/76 | 45/2/12 | 10 | 0.0114 | 51 秒 |
+  | deepseek/deepseek-v4.1-flash-1214 | 20/20 | 0 (0) | 118/0/0 | 11/1/7 | 6/1/73 | 46/1/8 | 6 | 0.0241 | 118 秒 |
+  | anthropic/claude-haiku-5.5 | 20/20 | 0 (0) | 118/0/0 | 11/1/8 | 6/0/74 | 49/0/8 | 3 | 0.0361 | 85 秒 |
+
+  choice の説明は 3 モデルとも 52/0/0、details は 20 件とも照合不能、制約なしの主張 89〜99。費用は試行全体で US$0.0716、
+  事前の試し (deepseek 2 回) を足して US$0.115。
+- 否定された例: mvrnorm の n は 1 以上の整数 (glm) → 1.5 が通る。clmm の nAGQ は [-100, 100] (deepseek) → ±100.0001 が通る。
+  glmResiduals の type の適用条件 "not type" (deepseek) → glm の基準で偽なのに "pearson" で結果が変わる。aov の「応答に有限でない
+  値」・getRandomSeed の「種が未設定」のエラー (glm) → 投げない。emmeans の mode・rescale・lmerDf・multLevs の fitClass の条件は
+  3 モデルとも lm の基準で確かめられた。
+- 問題: deepseek は事前の試しで emmeans の思考が 131072 token で切れ (264 秒、US$0.04)、再試行で成功。deepseek の provider は
+  呼び出しごとに替わる (StepFun など十数社)。適用条件の大半は "always" で照合できない。overload の ID が sig-01 のような名前の
+  関数では overload を式に書けない (aov では "formula" と書かれ照合不能)。照合の基準は例の 1〜3 呼び出しに限られ、配列の欄に
+  基準の値がないと制約は照合不能。clean な main でも scaffold --check が runif・sampleInt・setSeed の 3 件で差を出す (f433886f の
+  TSDoc の変更の後に scaffold を流していない、この作業とは別)。

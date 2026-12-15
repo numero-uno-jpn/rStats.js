@@ -1,0 +1,143 @@
+{
+ "name": "netcomb",
+ "spec": "functions/hypothesis-tests/netcomb.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 1206,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1902,
+  "completion_tokens": 1848,
+  "total_tokens": 3750,
+  "cost": 0.00098883,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00098883,
+   "upstream_inference_prompt_cost": 0.00006483,
+   "upstream_inference_completions_cost": 0.000924
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1185,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00098883,
+ "ms": 8090,
+ "written": {
+  "labels": 3,
+  "applies": 2,
+  "constraints": 0,
+  "choices": 0,
+  "details": 3,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.inactive": "placebo",
+  "options.sep": ":"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Fitted network",
+     "ja": "当てはめ済みネットワーク"
+    },
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    }
+   },
+   {
+    "path": "options.inactive",
+    "label": {
+     "en": "Inactive treatment",
+     "ja": "非活性の処置"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": "placebo"
+   },
+   {
+    "path": "options.sep",
+    "label": {
+     "en": "Separator",
+     "ja": "区切り文字"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": ":"
+   }
+  ],
+  "details": [
+   "netcomb is a wrapper: it takes a fitted network from netmeta and applies discomb to it, so its results correspond to discomb on the same fit.",
+   "The options object accepts only the keys inactive and sep; any other key is rejected by the option check before the analysis runs.",
+   "The TSDoc gives no further meaning or default for inactive and sep, so their effect is not described here."
+  ],
+  "errors": [
+   {
+    "when": "the options object contains a key that netcomb does not know",
+    "message": "unknown option 'foo' for netcomb",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "netmeta",
+      "args": [
+       [
+        0.5,
+        0.3
+       ],
+       [
+        0.2,
+        0.25
+       ],
+       [
+        "A",
+        "A"
+       ],
+       [
+        "B",
+        "C"
+       ],
+       [
+        "s1",
+        "s2"
+       ]
+      ]
+     },
+     {
+      "foo": "x"
+     }
+    ]
+   }
+  ]
+ }
+}

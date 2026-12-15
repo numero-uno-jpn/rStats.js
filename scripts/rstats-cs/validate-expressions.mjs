@@ -8,87 +8,7 @@ import { resolve, dirname, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
-const allowedPredicates = new Set(["isFinite", "allFinite", "allNonNegativeFinite"]);
-
-function tokenize(source) {
-  const tokens = [];
-  let offset = 0;
-  while (offset < source.length) {
-    if (/\s/.test(source[offset])) { offset += 1; continue; }
-    const rest = source.slice(offset);
-    const match =
-      /^(?:>=|<=|==|!=|>|<)/.exec(rest) ??
-      /^(?:and|or|not)\b/.exec(rest) ??
-      /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest) ??
-      /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest) ??
-      /^(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(rest) ??
-      /^[(),+-]/.exec(rest);
-    if (!match) throw new Error(`unexpected token at offset ${offset}`);
-    tokens.push(match[0]);
-    offset += match[0].length;
-  }
-  return tokens;
-}
-
-function parseExpression(source) {
-  const tokens = tokenize(source);
-  let index = 0;
-  const peek = () => tokens[index];
-  const take = () => tokens[index++];
-  const expect = (value) => {
-    if (take() !== value) throw new Error(`expected "${value}"`);
-  };
-  const identifier = () => {
-    const token = take();
-    if (!token || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(token)) throw new Error("expected identifier");
-    return token;
-  };
-  function primary() {
-    if (peek() === "(") {
-      take();
-      disjunction();
-      expect(")");
-      return;
-    }
-    if (peek() === "+" || peek() === "-") {
-      take();
-      if (!peek() || !/^(?:\d|\.)/.test(peek())) throw new Error("unary sign must precede a numeric literal");
-      take();
-      return;
-    }
-    if (peek() === "true" || peek() === "false" || peek() === "null") { take(); return; }
-    if (peek() && (/^(?:\d|\.)/.test(peek()) || /^["']/.test(peek()))) { take(); return; }
-    const name = identifier();
-    if (peek() === "(") {
-      if (!allowedPredicates.has(name)) throw new Error(`function "${name}" is not allowed`);
-      take();
-      identifier();
-      expect(")");
-    }
-  }
-  function comparison() {
-    primary();
-    if ([">", ">=", "<", "<=", "==", "!="].includes(peek())) {
-      take();
-      primary();
-    }
-  }
-  function negation() {
-    if (peek() === "not") { take(); negation(); return; }
-    comparison();
-  }
-  function conjunction() {
-    negation();
-    while (peek() === "and") { take(); negation(); }
-  }
-  function disjunction() {
-    conjunction();
-    while (peek() === "or") { take(); conjunction(); }
-  }
-  if (tokens.length === 0) throw new Error("expression is empty");
-  disjunction();
-  if (index !== tokens.length) throw new Error(`unexpected token "${peek()}"`);
-}
+import { parseExpression, validateConstraintExpression, validateInterfaceCondition, validateApplicability, ALWAYS } from "./lib/expressions.mjs";
 
 const invalidExamples = [
   "value.constructor",
@@ -118,25 +38,19 @@ for (const expression of [
   "isFinite(value) and value > 0",
   "not (value < 0 or value == 0)",
   "allNonNegativeFinite(value)",
+  "isInteger(value) and value >= 1",
   'family == "binomial" or family == "poisson"',
 ]) validateConstraintExpression(expression);
 
-function validateConstraintExpression(source) {
-  parseExpression(source);
-  const allowed = new Set(["value", "family", "link", "true", "false", "null", "and", "or", "not", ...allowedPredicates]);
-  const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
-  for (const identifier of identifiers) {
-    if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in a constraint`);
-  }
+// Applicability conditions (an option's `conditional` written by llm or verified): "always" or an expression over
+// overload, fitClass and the function's argument and option IDs.
+for (const expression of [ALWAYS, 'fitClass == "clm" or fitClass == "clmm"', 'type == "response" and not paired', "overload == formula"]) {
+  validateApplicability(expression, ["type", "paired"], ["formula"]);
 }
-
-function validateInterfaceCondition(source, overloadIds) {
-  parseExpression(source);
-  const allowed = new Set(["overload", "true", "false", "null", "and", "or", "not", ...overloadIds]);
-  const identifiers = tokenize(source).filter((token) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(token));
-  for (const identifier of identifiers) {
-    if (!allowed.has(identifier)) throw new Error(`identifier "${identifier}" is not allowed in an interface condition`);
-  }
+for (const expression of ["unknown == 1", "fitClass.name", "always or type"]) {
+  let accepted = false;
+  try { validateApplicability(expression, ["type"], ["formula"]); accepted = true; } catch {}
+  if (accepted) throw new Error(`applicability parser accepted invalid expression: ${expression}`);
 }
 
 for (const expression of ["overload == formula", "overload == matrix"]) {
@@ -189,6 +103,26 @@ for (const entry of catalog.catalog ?? []) {
           `FAIL ${entry.spec} interface control ${index + 1} ${key}: ${error instanceof Error ? error.message : String(error)}`,
         );
       }
+    }
+  }
+  // Applicability conditions written by llm or verified (hand-written ones predate the grammar and stay prose-like)
+  const names = new Set();
+  const conditionals = [];
+  const walk = (items) => {
+    for (const item of items ?? []) {
+      names.add(item.id);
+      if (typeof item.conditional === "string" && ["llm", "verified"].includes(item.provenance?.conditional)) conditionals.push(item);
+      walk(item.options);
+    }
+  };
+  for (const overload of spec.contract?.overloads ?? []) walk(overload.arguments);
+  for (const item of conditionals) {
+    checked += 1;
+    try {
+      validateApplicability(item.conditional, [...names], overloadIds);
+    } catch (error) {
+      failures += 1;
+      console.error(`FAIL ${entry.spec} conditional of ${item.id}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
   for (const [index, constraint] of collectConstraints(spec).entries()) {

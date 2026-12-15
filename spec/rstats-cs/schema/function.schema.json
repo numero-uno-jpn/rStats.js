@@ -363,7 +363,8 @@
           }
         },
         "conditional": {
-          "type": "string"
+          "type": "string",
+          "description": "When the value is meaningful. Hand-written values are prose-like; values written by llm or verified are \"always\" (no condition: the value applies in every call) or an applicability expression over overload, fitClass and the function's argument and option IDs (scripts/rstats-cs/lib/expressions.mjs)."
         },
         "defaultExpression": {
           "type": "string"
@@ -400,6 +401,9 @@
         "tsType": {
           "type": "string",
           "description": "TypeScript type text of the parameter (checked by check-exports.mjs). Carries the type when type is the fallback typescript-type."
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -438,6 +442,9 @@
         },
         "pending": {
           "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -532,6 +539,32 @@
                   "RangeError",
                   "SyntaxError"
                 ]
+              },
+              "trigger": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "arguments"
+                ],
+                "description": "A call that meets the condition: the positional arguments as JSON, with {\"$num\": \"NaN\" | \"Infinity\" | \"-Infinity\"}, {\"$undefined\": true} and {\"$call\": name, \"args\": [...]} (a call of another public function) for values JSON cannot write.",
+                "properties": {
+                  "arguments": {
+                    "type": "array"
+                  },
+                  "overload": {
+                    "type": "string"
+                  }
+                }
+              },
+              "observedMessage": {
+                "type": "string",
+                "description": "The message the trigger call threw when it was verified."
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "llmModel": {
+                "$ref": "#/$defs/llmModel"
               }
             },
             "additionalProperties": false
@@ -561,6 +594,9 @@
         },
         "pending": {
           "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -674,10 +710,60 @@
                     "helpMessageId": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "localized": {
+                      "type": "object",
+                      "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
+                      "propertyNames": {
+                        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "help": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "provenance": {
+                      "$ref": "#/$defs/provenance"
+                    },
+                    "llmModel": {
+                      "$ref": "#/$defs/llmModel"
                     }
                   }
                 },
                 "uniqueItems": true
+              },
+              "localized": {
+                "type": "object",
+                "description": "Texts in other languages, keyed by BCP 47 locale (ja: label from the LLM, help from docs/ja/api).",
+                "propertyNames": {
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "help": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "llmModel": {
+                "$ref": "#/$defs/llmModel"
               }
             }
           }
@@ -687,6 +773,9 @@
         },
         "pending": {
           "$ref": "#/$defs/pending"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -769,7 +858,8 @@
           }
         },
         "conditional": {
-          "type": "string"
+          "type": "string",
+          "description": "When the value is meaningful. Hand-written values are prose-like; values written by llm or verified are \"always\" (no condition: the value applies in every call) or an applicability expression over overload, fitClass and the function's argument and option IDs (scripts/rstats-cs/lib/expressions.mjs)."
         },
         "gui": {
           "type": "object"
@@ -853,6 +943,9 @@
         "defaultExpression": {
           "type": "string",
           "description": "A default described in TSDoc that is not a static literal, verbatim."
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -892,6 +985,12 @@
         },
         "appliesTo": {
           "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "llmModel": {
+          "$ref": "#/$defs/llmModel"
         }
       }
     },
@@ -925,6 +1024,11 @@
         "pattern": "^[A-Za-z][A-Za-z0-9]*$"
       },
       "uniqueItems": true
+    },
+    "llmModel": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$",
+      "description": "The OpenRouter model ID that wrote the fields of this object whose provenance is llm (or verified after an llm write)."
     }
   }
 }

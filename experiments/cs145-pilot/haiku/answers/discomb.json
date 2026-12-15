@@ -1,0 +1,151 @@
+{
+ "name": "discomb",
+ "spec": "functions/hypothesis-tests/discomb.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 2511,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 2428,
+  "completion_tokens": 2035,
+  "total_tokens": 4463,
+  "cost": 0.00113493,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00113493,
+   "upstream_inference_prompt_cost": 0.00011743,
+   "upstream_inference_completions_cost": 0.0010175
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1212,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00113493,
+ "ms": 9680,
+ "written": {
+  "labels": 7,
+  "applies": 2,
+  "constraints": 0,
+  "choices": 0,
+  "details": 5,
+  "errors": 1
+ },
+ "rejected": [],
+ "testValues": {
+  "options.inactive": "placebo",
+  "options.sep": "/"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "TE",
+    "label": {
+     "en": "Effect estimates",
+     "ja": "効果量の推定値"
+    },
+    "constraint": null
+   },
+   {
+    "path": "seTE",
+    "label": {
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat1",
+    "label": {
+     "en": "First treatment",
+     "ja": "1番目の治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "treat2",
+    "label": {
+     "en": "Second treatment",
+     "ja": "2番目の治療"
+    },
+    "constraint": null
+   },
+   {
+    "path": "studlab",
+    "label": {
+     "en": "Study label",
+     "ja": "研究ラベル"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.inactive",
+    "label": {
+     "en": "Inactive treatment",
+     "ja": "非活性の治療"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "placebo"
+   },
+   {
+    "path": "options.sep",
+    "label": {
+     "en": "Component separator",
+     "ja": "成分の区切り文字"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": "/"
+   }
+  ],
+  "details": [
+   "Treatment labels are split into components with options.sep, which defaults to \"+\"; the components are estimated by weighted least squares on X = B C, where C is the treatment-by-component matrix.",
+   "The treatment given as options.inactive is left out of the component estimates, so its component is treated as inactive.",
+   "TE and seTE are passed through naNumbers before use, so null entries are read as NA.",
+   "Q.additive is the weighted residual sum of squares on the comparisons, with degrees of freedom equal to the number of comparisons minus rank(X).",
+   "tau2 is estimated with a DL-type generalisation using the additive hat matrix; the method applies to two-arm studies, and the network may be disconnected."
+  ],
+  "errors": [
+   {
+    "when": "an option name is not one of the known discomb options",
+    "message": "unknown option",
+    "kind": "RangeError",
+    "call": [
+     [
+      0.5,
+      0.3
+     ],
+     [
+      0.1,
+      0.2
+     ],
+     [
+      "A",
+      "A"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "s1",
+      "s2"
+     ],
+     {
+      "foo": 1
+     }
+    ]
+   }
+  ]
+ }
+}

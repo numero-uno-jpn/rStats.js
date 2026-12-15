@@ -81,6 +81,16 @@ re-runs deterministically (`--check` exits 1 when a file would change). Objects 
   text, union members sorted) carries the type. `check-exports.mjs` compares `tsType` and `tsSignature` with the
   declarations.
 
+### LLM-filled and verified fields (A3/A4)
+
+`scripts/rstats-cs/llm-fill.mjs` asks one of the allowed OpenRouter models to fill pending fields (control labels in
+English and Japanese, choice descriptions, option applicability, value constraints, `semantics.details`, error conditions
+with a `trigger` call) from this repository's own text only; it writes source `llm` and the object's `llmModel`. Control
+`help` comes from TSDoc and `localized.ja.help` from `docs/ja/api`. An option `conditional` written by `llm` or `verified`
+is `always` (no condition) or an applicability expression over `overload`, `fitClass` (the public function that produced
+the fitted-model argument) and the function's argument and option IDs. `scripts/rstats-cs/verify-claims.mjs` runs the
+library to check those claims (constraints at their bounds, applicability on base calls where the condition is false,
+trigger calls) and turns them `verified`, removes refuted ones, or leaves them `llm` when they cannot be checked.
 
 ## Declarative constraint expressions
 
@@ -88,8 +98,8 @@ The `expression` field of a constraint is a restricted expression string, not ex
 The parser accepts identifiers (such as `value`, `family`, and `link`), signed or unsigned numeric
 literals (including decimal and exponent notation), string/boolean/null literals, comparison operators
 (`==`, `!=`, `<`, `<=`, `>`, `>=`), boolean operators (`and`, `or`, `not`), parentheses, and only
-these fixed predicates: `isFinite(identifier)`, `allFinite(identifier)`, and
-`allNonNegativeFinite(identifier)`. No other function calls, property access, assignments, or arbitrary
+these fixed predicates: `isFinite(identifier)`, `allFinite(identifier)`, `allNonNegativeFinite(identifier)`, `isInteger(identifier)` and
+`allInteger(identifier)`. No other function calls, property access, assignments, or arbitrary
 code are allowed. Parsing establishes syntactic validity only; it does not evaluate a constraint or
 prove that its expression is statistically correct.
 

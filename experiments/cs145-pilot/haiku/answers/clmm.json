@@ -1,0 +1,573 @@
+{
+ "name": "clmm",
+ "spec": "functions/mixed/clmm.json",
+ "model": "anthropic/claude-haiku-5.5",
+ "promptChars": 7579,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 5098,
+  "completion_tokens": 6730,
+  "total_tokens": 11828,
+  "cost": 0.00374943,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 1393,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00374943,
+   "upstream_inference_prompt_cost": 0.00038443,
+   "upstream_inference_completions_cost": 0.003365
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3575,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00374943,
+ "ms": 25534,
+ "written": {
+  "labels": 10,
+  "applies": 8,
+  "constraints": 3,
+  "choices": 12,
+  "details": 5,
+  "errors": 8
+ },
+ "rejected": [],
+ "testValues": {
+  "options.link": "probit",
+  "options.threshold": "symmetric",
+  "options.weights": "w",
+  "options.nAGQ": 5,
+  "options.start": [
+   -1,
+   1,
+   0.5,
+   0.2
+  ],
+  "options.contrasts": {},
+  "options.levels": {
+   "y": [
+    "lo",
+    "mid",
+    "hi"
+   ]
+  },
+  "options.naAction": "exclude"
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "formula",
+    "label": {
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    "constraint": null
+   },
+   {
+    "path": "data",
+    "label": {
+     "en": "Data",
+     "ja": "データ"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.link",
+    "label": {
+     "en": "Link function",
+     "ja": "リンク関数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "logit",
+      "probit",
+      "cauchit",
+      "cloglog",
+      "loglog"
+     ]
+    },
+    "testValue": "probit",
+    "choices": [
+     {
+      "value": "logit",
+      "en": "Logistic link (default)",
+      "ja": "ロジスティック リンク (既定)"
+     },
+     {
+      "value": "probit",
+      "en": "Normal (probit) link",
+      "ja": "正規 (プロビット) リンク"
+     },
+     {
+      "value": "cauchit",
+      "en": "Cauchy (cauchit) link",
+      "ja": "コーシー (コーシット) リンク"
+     },
+     {
+      "value": "cloglog",
+      "en": "Complementary log-log link",
+      "ja": "補完的 log-log リンク"
+     },
+     {
+      "value": "loglog",
+      "en": "Log-log link",
+      "ja": "log-log リンク"
+     }
+    ]
+   },
+   {
+    "path": "options.threshold",
+    "label": {
+     "en": "Threshold structure",
+     "ja": "閾値の構造"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "symmetric",
+      "flexible",
+      "symmetric2",
+      "equidistant"
+     ]
+    },
+    "testValue": "symmetric",
+    "choices": [
+     {
+      "value": "symmetric",
+      "en": "Thresholds symmetric about zero",
+      "ja": "0 について対称な閾値"
+     },
+     {
+      "value": "flexible",
+      "en": "Free thresholds (default)",
+      "ja": "自由な閾値 (既定)"
+     },
+     {
+      "value": "symmetric2",
+      "en": "Second symmetric threshold structure",
+      "ja": "2 番目の対称な閾値の構造"
+     },
+     {
+      "value": "equidistant",
+      "en": "Equally spaced thresholds",
+      "ja": "等間隔の閾値"
+     }
+    ]
+   },
+   {
+    "path": "options.weights",
+    "label": {
+     "en": "Case weights",
+     "ja": "観測値の重み"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": "w"
+   },
+   {
+    "path": "options.nAGQ",
+    "label": {
+     "en": "Quadrature points",
+     "ja": "求積点の数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": -100,
+     "minInclusive": true,
+     "max": 100,
+     "maxInclusive": true,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 5
+   },
+   {
+    "path": "options.start",
+    "label": {
+     "en": "Starting values",
+     "ja": "初期値"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": [
+     -1,
+     1,
+     0.5,
+     0.2
+    ]
+   },
+   {
+    "path": "options.contrasts",
+    "label": {
+     "en": "Factor contrasts",
+     "ja": "因子の対比"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {}
+   },
+   {
+    "path": "options.levels",
+    "label": {
+     "en": "Factor level order",
+     "ja": "因子の水準の順序"
+    },
+    "applies": "always",
+    "constraint": null,
+    "testValue": {
+     "y": [
+      "lo",
+      "mid",
+      "hi"
+     ]
+    }
+   },
+   {
+    "path": "options.naAction",
+    "label": {
+     "en": "Missing values",
+     "ja": "欠測値の扱い"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": null,
+     "minInclusive": false,
+     "max": null,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": [
+      "omit",
+      "fail",
+      "exclude"
+     ]
+    },
+    "testValue": "exclude",
+    "choices": [
+     {
+      "value": "omit",
+      "en": "Drop rows with missing values (default)",
+      "ja": "欠測値のある行を除く (既定)"
+     },
+     {
+      "value": "fail",
+      "en": "Stop with an error on missing values",
+      "ja": "欠測値があればエラーにする"
+     },
+     {
+      "value": "exclude",
+      "en": "Drop rows and pad outputs with NaN",
+      "ja": "行を除き、出力を NaN で埋める"
+     }
+    ]
+   }
+  ],
+  "details": [
+   "nAGQ is rounded to an integer (half to even) before the checks; 0 and 1 both give the Laplace approximation, and |nAGQ| > 1 requires a single scalar random-effects term.",
+   "start is ordered c(alpha, beta, tau): the thresholds, then the fixed effects, then tau, whose length is the number of thresholds plus fixed effects plus the number of tau parameters.",
+   "The conditional modes are found to a gradient of magnitude below 1e-13, and the parameters by L-BFGS-B with Newton steps on a numerical Hessian; standard errors come from a Richardson-extrapolated numerical Hessian at the optimum.",
+   "Standard errors may differ from R's in the second digit, because R takes its covariance from a cruder Hessian at its stopping point.",
+   "The response must be a factor with at least two levels carrying positive weight; the levels option fixes the category order."
+  ],
+  "errors": [
+   {
+    "when": "link is not one of the supported link names",
+    "message": "'link' should be one of",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "link": "gauss"
+     }
+    ]
+   },
+   {
+    "when": "nAGQ is -1 after rounding",
+    "message": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "nAGQ": -1
+     }
+    ]
+   },
+   {
+    "when": "nAGQ is above 1 in magnitude but the model has more than one random-effects term or column",
+    "message": "Quadrature methods are only available with a single random effects term with one column",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 + x | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "nAGQ": 2
+     }
+    ]
+   },
+   {
+    "when": "the response in the formula is not a factor",
+    "message": "response in 'formula' needs to be a factor",
+    "kind": "TypeError",
+    "call": [
+     "x ~ y + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "a case weight is negative",
+    "message": "negative weights or weights of NA, NaN or Inf are not allowed",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "weights": [
+       1,
+       -1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "when": "the formula has no response",
+    "message": "the formula must have a response",
+    "kind": "TypeError",
+    "call": [
+     "~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     }
+    ]
+   },
+   {
+    "when": "data is null or not an object of columns",
+    "message": "data must be an object of columns",
+    "kind": "TypeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     null
+    ]
+   },
+   {
+    "when": "start does not have the required length alpha + beta + tau",
+    "message": "length of start is",
+    "kind": "RangeError",
+    "call": [
+     "y ~ x + (1 | s)",
+     {
+      "y": [
+       "lo",
+       "mid",
+       "hi",
+       "lo",
+       "mid",
+       "hi"
+      ],
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "s": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c",
+       "c"
+      ]
+     },
+     {
+      "start": [
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

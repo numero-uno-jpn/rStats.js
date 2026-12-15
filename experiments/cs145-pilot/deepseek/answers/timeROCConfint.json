@@ -1,0 +1,185 @@
+{
+ "name": "timeROCConfint",
+ "spec": "functions/hypothesis-tests/time-roc-confint.json",
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "promptChars": 2232,
+ "ok": true,
+ "finish": "stop",
+ "attempts": 1,
+ "usage": {
+  "prompt_tokens": 1751,
+  "completion_tokens": 2032,
+  "total_tokens": 3783,
+  "cost": 0.00034328,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00034328,
+   "upstream_inference_prompt_cost": 0.00014008,
+   "upstream_inference_completions_cost": 0.0002032
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1446,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "cost": 0.00034328,
+ "ms": 8324,
+ "written": {
+  "labels": 3,
+  "applies": 2,
+  "constraints": 3,
+  "choices": 0,
+  "details": 3,
+  "errors": 2
+ },
+ "rejected": [],
+ "testValues": {
+  "options.level": 0.9,
+  "options.nSim": 1000
+ },
+ "japaneseOk": true,
+ "answer": {
+  "controls": [
+   {
+    "path": "fit",
+    "label": {
+     "en": "Time-dependent ROC fit",
+     "ja": "時間依存 ROC の結果"
+    },
+    "constraint": null
+   },
+   {
+    "path": "options.level",
+    "label": {
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 0,
+     "minInclusive": false,
+     "max": 1,
+     "maxInclusive": false,
+     "integer": false,
+     "allowed": null
+    },
+    "testValue": 0.9
+   },
+   {
+    "path": "options.nSim",
+    "label": {
+     "en": "Number of simulations",
+     "ja": "シミュレーション回数"
+    },
+    "applies": "always",
+    "constraint": {
+     "min": 1,
+     "minInclusive": true,
+     "max": null,
+     "maxInclusive": false,
+     "integer": true,
+     "allowed": null
+    },
+    "testValue": 1000
+   }
+  ],
+  "details": [
+   "The fit must be a timeROC result computed with iid: true.",
+   "The simultaneous band uses nSim draws of n standard normals from rStats.js's generator, so setSeed controls reproducibility; the same seed as R's set.seed yields R's band.",
+   "Results are reported as percentages without rounding."
+  ],
+  "errors": [
+   {
+    "when": "level is not strictly between 0 and 1",
+    "message": "'level' must be in (0, 1)",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "level": 1.5
+     }
+    ]
+   },
+   {
+    "when": "nSim is not a positive integer",
+    "message": "'nSim' must be a positive integer",
+    "kind": "RangeError",
+    "call": [
+     {
+      "$call": "timeROC",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       {
+        "iid": true
+       }
+      ]
+     },
+     {
+      "nSim": 0
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,3365 @@
+{
+ "dir": "/Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/cs145/experiments/cs145-pilot/deepseek",
+ "functions": 20,
+ "wallMs": 8876,
+ "totals": {
+  "label": {
+   "verified": 118,
+   "refuted": 0,
+   "unverifiable": 0
+  },
+  "choice": {
+   "verified": 52,
+   "refuted": 0,
+   "unverifiable": 0
+  },
+  "constraint": {
+   "verified": 11,
+   "refuted": 1,
+   "unverifiable": 7
+  },
+  "applies": {
+   "verified": 6,
+   "refuted": 1,
+   "unverifiable": 73
+  },
+  "error": {
+   "verified": 46,
+   "refuted": 1,
+   "unverifiable": 8
+  },
+  "details": {
+   "verified": 0,
+   "refuted": 0,
+   "unverifiable": 20
+  },
+  "constraint-none": {
+   "verified": 0,
+   "refuted": 0,
+   "unverifiable": 99
+  }
+ },
+ "results": [
+  {
+   "name": "timeROCConfint",
+   "baseSource": "fuzz1351 (fuzz1351-tests-Ctdroc.test.ts)",
+   "bases": 3,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Time-dependent ROC fit",
+     "ja": "時間依存 ROC の結果"
+    },
+    {
+     "kind": "label",
+     "path": "options.level",
+     "outcome": "verified",
+     "note": "",
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.nSim",
+     "outcome": "verified",
+     "note": "",
+     "en": "Number of simulations",
+     "ja": "シミュレーション回数"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.level",
+     "expression": "(value > 0 and value < 1)",
+     "base": "fuzz1351",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint",
+     "path": "options.nSim",
+     "expression": "(value >= 1) and (isInteger(value))",
+     "base": "fuzz1351",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "applies",
+     "path": "options.level",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.nSim",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "level is not strictly between 0 and 1",
+     "outcome": "unverifiable",
+     "note": "setup: setup call timeROC threw: 'times' must have at least one time",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "nSim is not a positive integer",
+     "outcome": "unverifiable",
+     "note": "setup: setup call timeROC threw: 'times' must have at least one time",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 1797
+  },
+  {
+   "name": "aov",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "x",
+     "outcome": "verified",
+     "note": "",
+     "en": "Samples",
+     "ja": "標本"
+    },
+    {
+     "kind": "label",
+     "path": "g",
+     "outcome": "verified",
+     "note": "",
+     "en": "Group labels",
+     "ja": "群のラベル"
+    },
+    {
+     "kind": "label",
+     "path": "formula",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    {
+     "kind": "label",
+     "path": "data",
+     "outcome": "verified",
+     "note": "",
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    {
+     "kind": "label",
+     "path": "options.weights",
+     "outcome": "verified",
+     "note": "",
+     "en": "Weights",
+     "ja": "重み"
+    },
+    {
+     "kind": "label",
+     "path": "options.contrasts",
+     "outcome": "verified",
+     "note": "",
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    {
+     "kind": "label",
+     "path": "options.levels",
+     "outcome": "verified",
+     "note": "",
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.naAction",
+     "outcome": "verified",
+     "note": "",
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=omit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=fail",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=exclude",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "x",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "g",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "formula",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "data",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.weights",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.contrasts",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.levels",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.naAction",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.weights",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula"
+    },
+    {
+     "kind": "applies",
+     "path": "options.contrasts",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula"
+    },
+    {
+     "kind": "applies",
+     "path": "options.levels",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula"
+    },
+    {
+     "kind": "applies",
+     "path": "options.naAction",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula"
+    },
+    {
+     "kind": "error",
+     "path": "Fewer than two groups are supplied.",
+     "outcome": "verified",
+     "note": "RangeError: contrasts can be applied only to factors with 2 or more levels",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The formula contains more than one Error() term.",
+     "outcome": "verified",
+     "note": "Error: there are 2 Error terms: only 1 is allowed",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "Weights are given for a multistratum aov fit.",
+     "outcome": "verified",
+     "note": "Error: weights are not supported in a multistratum aov() fit",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The formula has no response variable.",
+     "outcome": "verified",
+     "note": "TypeError: the formula has no response",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The response contains a non-finite value in a multistratum fit.",
+     "outcome": "refuted",
+     "note": "the trigger call did not throw",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "naAction is fail and a model variable has a missing value.",
+     "outcome": "unverifiable",
+     "note": "threw another error: contrasts can be applied only to factors with 2 or more levels (claimed: missing values in object)",
+     "threwOther": true
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "5 sentence(s), prose"
+    }
+   ],
+   "ms": 141
+  },
+  {
+   "name": "mvrnorm",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "n",
+     "outcome": "verified",
+     "note": "",
+     "en": "Number of draws",
+     "ja": "抽出数"
+    },
+    {
+     "kind": "label",
+     "path": "mu",
+     "outcome": "verified",
+     "note": "",
+     "en": "Mean vector",
+     "ja": "平均ベクトル"
+    },
+    {
+     "kind": "label",
+     "path": "Sigma",
+     "outcome": "verified",
+     "note": "",
+     "en": "Covariance matrix",
+     "ja": "共分散行列"
+    },
+    {
+     "kind": "label",
+     "path": "options.tol",
+     "outcome": "verified",
+     "note": "",
+     "en": "Tolerance",
+     "ja": "許容値"
+    },
+    {
+     "kind": "constraint",
+     "path": "n",
+     "expression": "(value >= 1)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "mu",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "Sigma",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.tol",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.tol",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "The dimensions of mu and Sigma do not match.",
+     "outcome": "verified",
+     "note": "RangeError: incompatible arguments",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "Sigma is not positive semi-definite within tol.",
+     "outcome": "verified",
+     "note": "RangeError: 'Sigma' is not positive definite",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "Sigma contains a non-finite value.",
+     "outcome": "verified",
+     "note": "RangeError: 'Sigma' must be finite",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "Rows of Sigma have different lengths.",
+     "outcome": "verified",
+     "note": "TypeError: all rows of the matrix must have the same length",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "tol is null or NaN.",
+     "outcome": "verified",
+     "note": "RangeError: missing value where TRUE/FALSE needed",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "n is zero after truncation.",
+     "outcome": "verified",
+     "note": "RangeError: non-conformable arguments",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "n is negative after truncation.",
+     "outcome": "verified",
+     "note": "RangeError: invalid arguments",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "5 sentence(s), prose"
+    }
+   ],
+   "ms": 132
+  },
+  {
+   "name": "getRandomSeed",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "5 sentence(s), prose"
+    }
+   ],
+   "ms": 126
+  },
+  {
+   "name": "boxplotStats",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "x",
+     "outcome": "verified",
+     "note": "",
+     "en": "Sample",
+     "ja": "標本"
+    },
+    {
+     "kind": "label",
+     "path": "options.coef",
+     "outcome": "verified",
+     "note": "",
+     "en": "Whisker coefficient",
+     "ja": "ひげ係数"
+    },
+    {
+     "kind": "label",
+     "path": "options.doConf",
+     "outcome": "verified",
+     "note": "",
+     "en": "Compute notch interval",
+     "ja": "ノッチ区間を計算"
+    },
+    {
+     "kind": "label",
+     "path": "options.doOut",
+     "outcome": "verified",
+     "note": "",
+     "en": "Return outliers",
+     "ja": "外れ値を返す"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "x",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.coef",
+     "expression": "(value >= 0)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.doConf",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.doOut",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.coef",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.doConf",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.doOut",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "coef is negative",
+     "outcome": "verified",
+     "note": "RangeError: 'coef' must not be negative",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 125
+  },
+  {
+   "name": "cummax",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "x",
+     "outcome": "verified",
+     "note": "",
+     "en": "Values",
+     "ja": "値"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "x",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 127
+  },
+  {
+   "name": "betaregConfint",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [
+    "betareg"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Beta regression fit",
+     "ja": "ベータ回帰の当てはめ"
+    },
+    {
+     "kind": "label",
+     "path": "options.level",
+     "outcome": "verified",
+     "note": "",
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.level",
+     "expression": "(value > 0 and value < 1)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "applies",
+     "path": "options.level",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "error",
+     "path": "The confidence level is not strictly between 0 and 1.",
+     "outcome": "verified",
+     "note": "RangeError: 'level' must be between 0 and 1",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 132
+  },
+  {
+   "name": "clmVcov",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [
+    "clm"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model fit",
+     "ja": "モデル当てはめ"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 131
+  },
+  {
+   "name": "clmm",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "formula",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    {
+     "kind": "label",
+     "path": "data",
+     "outcome": "verified",
+     "note": "",
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    {
+     "kind": "label",
+     "path": "options.link",
+     "outcome": "verified",
+     "note": "",
+     "en": "Link function",
+     "ja": "リンク関数"
+    },
+    {
+     "kind": "choice",
+     "path": "options.link=logit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.link=probit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.link=cauchit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.link=cloglog",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.link=loglog",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.threshold",
+     "outcome": "verified",
+     "note": "",
+     "en": "Threshold structure",
+     "ja": "閾値の構造"
+    },
+    {
+     "kind": "choice",
+     "path": "options.threshold=symmetric",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.threshold=flexible",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.threshold=symmetric2",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.threshold=equidistant",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.weights",
+     "outcome": "verified",
+     "note": "",
+     "en": "Case weights",
+     "ja": "観測値の重み"
+    },
+    {
+     "kind": "label",
+     "path": "options.nAGQ",
+     "outcome": "verified",
+     "note": "",
+     "en": "Quadrature points",
+     "ja": "求積点数"
+    },
+    {
+     "kind": "label",
+     "path": "options.start",
+     "outcome": "verified",
+     "note": "",
+     "en": "Starting values",
+     "ja": "初期値"
+    },
+    {
+     "kind": "label",
+     "path": "options.contrasts",
+     "outcome": "verified",
+     "note": "",
+     "en": "Factor contrasts",
+     "ja": "因子の対比"
+    },
+    {
+     "kind": "label",
+     "path": "options.levels",
+     "outcome": "verified",
+     "note": "",
+     "en": "Level orders",
+     "ja": "水準の順序"
+    },
+    {
+     "kind": "label",
+     "path": "options.naAction",
+     "outcome": "verified",
+     "note": "",
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=omit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=fail",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=exclude",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "formula",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "data",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.link",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.threshold",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.weights",
+     "expression": "(value >= 0)",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "constraint",
+     "path": "options.nAGQ",
+     "expression": "(value >= -100 and value <= 100)",
+     "base": "example",
+     "outcome": "refuted",
+     "refutedBy": "invalid value accepted",
+     "note": "-100.0001 invalid but accepted | 100.0001 invalid but accepted"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.start",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.contrasts",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.levels",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.naAction",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.link",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.threshold",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.weights",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.nAGQ",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.start",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.contrasts",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.levels",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.naAction",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "error",
+     "path": "the link is not one of the supported links",
+     "outcome": "verified",
+     "note": "RangeError: 'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\"",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the threshold structure is not one of the supported structures",
+     "outcome": "verified",
+     "note": "RangeError: 'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\"",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "nAGQ is -1, non-finite, or has absolute value greater than 100",
+     "outcome": "verified",
+     "note": "RangeError: 'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "data is not an object of columns",
+     "outcome": "verified",
+     "note": "TypeError: data must be an object of columns",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the formula has no response",
+     "outcome": "verified",
+     "note": "TypeError: the formula must have a response",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the response variable is not a factor",
+     "outcome": "unverifiable",
+     "note": "threw another error: No random effects terms specified in formula (claimed: response in 'formula' needs to be a factor)",
+     "threwOther": true
+    },
+    {
+     "kind": "error",
+     "path": "a weight is negative, non-finite, or missing",
+     "outcome": "verified",
+     "note": "RangeError: negative weights or weights of NA, NaN or Inf are not allowed",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "quadrature is requested for a random-effects term that is not a single scalar term",
+     "outcome": "verified",
+     "note": "RangeError: Quadrature methods are only available with a single random effects term with one column",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "5 sentence(s), prose"
+    }
+   ],
+   "ms": 1397
+  },
+  {
+   "name": "lmer",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "formula",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    {
+     "kind": "label",
+     "path": "data",
+     "outcome": "verified",
+     "note": "",
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    {
+     "kind": "label",
+     "path": "options.REML",
+     "outcome": "verified",
+     "note": "",
+     "en": "REML estimation",
+     "ja": "REML 推定"
+    },
+    {
+     "kind": "label",
+     "path": "options.contrasts",
+     "outcome": "verified",
+     "note": "",
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    {
+     "kind": "label",
+     "path": "options.levels",
+     "outcome": "verified",
+     "note": "",
+     "en": "Factor levels",
+     "ja": "因子の水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.naAction",
+     "outcome": "verified",
+     "note": "",
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=omit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=fail",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=exclude",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "formula",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "data",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.REML",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.contrasts",
+     "expression": "(value == \"contr.treatment\" or value == \"contr.sum\" or value == \"contr.helmert\" or value == \"contr.poly\")",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.levels",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.naAction",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.REML",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.contrasts",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.levels",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.naAction",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "error",
+     "path": "the formula contains an offset() term",
+     "outcome": "verified",
+     "note": "RangeError: offset() terms are not supported by lmer",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the response contains a non-finite value",
+     "outcome": "verified",
+     "note": "RangeError: NA/NaN/Inf in 'y'",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "naAction is \"fail\" and a model variable has a missing value",
+     "outcome": "verified",
+     "note": "RangeError: missing values in object",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "options is not an object",
+     "outcome": "verified",
+     "note": "TypeError: options must be an object",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the fixed and random effects fit the response exactly and the response has no variation",
+     "outcome": "verified",
+     "note": "Error: lmer: the response is fitted exactly by the fixed effects (a constant response, for example), so the residual variance is 0",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the criterion decreases without bound as the residual variance tends to zero",
+     "outcome": "unverifiable",
+     "note": "threw another error: lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effec (claimed: UNBOUNDED_ERROR)",
+     "threwOther": true
+    },
+    {
+     "kind": "error",
+     "path": "a random-effects column is beyond 2^±500 in size and its estimate overflows",
+     "outcome": "unverifiable",
+     "note": "threw another error: number of observations (=4) <= number of random effects (=4) for term (x | g); the random-effects parameters and the res (claimed: Z_SCALE_ERROR)",
+     "threwOther": true
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 146
+  },
+  {
+   "name": "emmeans",
+   "baseSource": "example",
+   "bases": 3,
+   "fitClasses": [
+    "lm"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "object",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model or grid",
+     "ja": "モデルまたはグリッド"
+    },
+    {
+     "kind": "label",
+     "path": "specs",
+     "outcome": "verified",
+     "note": "",
+     "en": "Mean variables",
+     "ja": "平均の変数"
+    },
+    {
+     "kind": "label",
+     "path": "options.by",
+     "outcome": "verified",
+     "note": "",
+     "en": "By variables",
+     "ja": "条件付け変数"
+    },
+    {
+     "kind": "label",
+     "path": "options.weights",
+     "outcome": "verified",
+     "note": "",
+     "en": "Averaging weights",
+     "ja": "平均化の重み"
+    },
+    {
+     "kind": "label",
+     "path": "options.adjust",
+     "outcome": "verified",
+     "note": "",
+     "en": "Multiplicity adjustment",
+     "ja": "多重性の調整"
+    },
+    {
+     "kind": "label",
+     "path": "options.at",
+     "outcome": "verified",
+     "note": "",
+     "en": "Variable values",
+     "ja": "変数の値"
+    },
+    {
+     "kind": "label",
+     "path": "options.covReduce",
+     "outcome": "verified",
+     "note": "",
+     "en": "Covariate reduction",
+     "ja": "共変量の縮約"
+    },
+    {
+     "kind": "label",
+     "path": "options.covKeep",
+     "outcome": "verified",
+     "note": "",
+     "en": "Covariates kept",
+     "ja": "残す共変量"
+    },
+    {
+     "kind": "label",
+     "path": "options.nuisance",
+     "outcome": "verified",
+     "note": "",
+     "en": "Nuisance factors",
+     "ja": "除外因子"
+    },
+    {
+     "kind": "label",
+     "path": "options.wtNuis",
+     "outcome": "verified",
+     "note": "",
+     "en": "Nuisance weights",
+     "ja": "除外因子の重み"
+    },
+    {
+     "kind": "choice",
+     "path": "options.wtNuis=equal",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.wtNuis=proportional",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.offset",
+     "outcome": "verified",
+     "note": "",
+     "en": "Offset",
+     "ja": "オフセット"
+    },
+    {
+     "kind": "label",
+     "path": "options.lmerDf",
+     "outcome": "verified",
+     "note": "",
+     "en": "lmer df method",
+     "ja": "lmer の自由度法"
+    },
+    {
+     "kind": "choice",
+     "path": "options.lmerDf=kenward-roger",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.lmerDf=satterthwaite",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.lmerDf=asymptotic",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.df",
+     "outcome": "verified",
+     "note": "",
+     "en": "Fixed df",
+     "ja": "固定自由度"
+    },
+    {
+     "kind": "label",
+     "path": "options.type",
+     "outcome": "verified",
+     "note": "",
+     "en": "Summary scale",
+     "ja": "要約の尺度"
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=link",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=response",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.regrid",
+     "outcome": "verified",
+     "note": "",
+     "en": "Regrid transform",
+     "ja": "再グリッド変換"
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=identity",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=log",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=logit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=probit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=cloglog",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=sqrt",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.regrid=response",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.multName",
+     "outcome": "verified",
+     "note": "",
+     "en": "Multivariate factor name",
+     "ja": "多変量因子名"
+    },
+    {
+     "kind": "label",
+     "path": "options.mode",
+     "outcome": "verified",
+     "note": "",
+     "en": "Ordinal mode",
+     "ja": "順序モデルの尺度"
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=scale",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=prob",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=cum.prob",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=linear.predictor",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=latent",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=exc.prob",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.mode=mean.class",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.rescale",
+     "outcome": "verified",
+     "note": "",
+     "en": "Latent rescale",
+     "ja": "潜在値の再尺度化"
+    },
+    {
+     "kind": "label",
+     "path": "options.nesting",
+     "outcome": "verified",
+     "note": "",
+     "en": "Nested factors",
+     "ja": "入れ子の因子"
+    },
+    {
+     "kind": "label",
+     "path": "options.sigma",
+     "outcome": "verified",
+     "note": "",
+     "en": "Error SD",
+     "ja": "誤差 SD"
+    },
+    {
+     "kind": "label",
+     "path": "options.biasAdjust",
+     "outcome": "verified",
+     "note": "",
+     "en": "Bias adjustment",
+     "ja": "偏りの補正"
+    },
+    {
+     "kind": "label",
+     "path": "options.multLevs",
+     "outcome": "verified",
+     "note": "",
+     "en": "Multivariate levels",
+     "ja": "多変量の水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.counterfactuals",
+     "outcome": "verified",
+     "note": "",
+     "en": "Counterfactual variables",
+     "ja": "反事実の変数"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "object",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "specs",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.by",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.weights",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.adjust",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.at",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.covReduce",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.covKeep",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.nuisance",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.wtNuis",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.offset",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.lmerDf",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.df",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.type",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.regrid",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.multName",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.mode",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.rescale",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.nesting",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.sigma",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.biasAdjust",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.multLevs",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.counterfactuals",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.by",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.weights",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.adjust",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.at",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.covReduce",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.covKeep",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.nuisance",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.wtNuis",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.offset",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.lmerDf",
+     "expression": "fitClass == \"lmer\"",
+     "outcome": "verified",
+     "note": "false on base 0 (lm); result unchanged"
+    },
+    {
+     "kind": "applies",
+     "path": "options.df",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.type",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.regrid",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.multName",
+     "expression": "fitClass == \"manova\"",
+     "outcome": "verified",
+     "note": "false on base 0 (lm); result unchanged"
+    },
+    {
+     "kind": "applies",
+     "path": "options.mode",
+     "expression": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+     "outcome": "verified",
+     "note": "false on base 0 (lm); threw: emmeans: 'mode' and 'rescale' are for ordinal fits (clm, clmm, polr)"
+    },
+    {
+     "kind": "applies",
+     "path": "options.rescale",
+     "expression": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+     "outcome": "verified",
+     "note": "false on base 0 (lm); threw: emmeans: 'mode' and 'rescale' are for ordinal fits (clm, clmm, polr)"
+    },
+    {
+     "kind": "applies",
+     "path": "options.nesting",
+     "expression": "not (fitClass == \"refGrid\" or fitClass == \"emmeans\")",
+     "outcome": "unverifiable",
+     "note": "no base call where the condition is false"
+    },
+    {
+     "kind": "applies",
+     "path": "options.sigma",
+     "expression": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+     "outcome": "unverifiable",
+     "note": "no base call where the condition is false"
+    },
+    {
+     "kind": "applies",
+     "path": "options.biasAdjust",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.multLevs",
+     "expression": "fitClass == \"manova\" and multName == \"rep.meas\"",
+     "outcome": "verified",
+     "note": "false on base 0 (lm); threw: emmeans: 'multLevs' is for multivariate responses (manova fits)"
+    },
+    {
+     "kind": "applies",
+     "path": "options.counterfactuals",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "error",
+     "path": "A variable named in specs is not a variable of the grid.",
+     "outcome": "verified",
+     "note": "RangeError: emmeans: 'h' is not a variable of the grid (g)",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The nesting option is given when the object is already a grid.",
+     "outcome": "verified",
+     "note": "RangeError: emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "A grid-construction option is given when the object is already a grid.",
+     "outcome": "verified",
+     "note": "RangeError: emmeans: 'at' is an option of the grid: give it to refGrid (or to emmeans of the fit), not with a grid",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "A vector of weights is given with nested factors.",
+     "outcome": "verified",
+     "note": "RangeError: emmeans: a vector of weights is not supported with nested factors",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "5 sentence(s), prose"
+    }
+   ],
+   "ms": 189
+  },
+  {
+   "name": "pairs",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [
+    "emmeans"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "grid",
+     "outcome": "verified",
+     "note": "",
+     "en": "EMM grid",
+     "ja": "推定周辺平均グリッド"
+    },
+    {
+     "kind": "label",
+     "path": "options.exclude",
+     "outcome": "verified",
+     "note": "",
+     "en": "Exclude levels",
+     "ja": "除外する水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.adjust",
+     "outcome": "verified",
+     "note": "",
+     "en": "Adjustment method",
+     "ja": "調整方法"
+    },
+    {
+     "kind": "label",
+     "path": "options.by",
+     "outcome": "verified",
+     "note": "",
+     "en": "By variables",
+     "ja": "by 変数"
+    },
+    {
+     "kind": "label",
+     "path": "options.simple",
+     "outcome": "verified",
+     "note": "",
+     "en": "Simple contrasts",
+     "ja": "単純対比"
+    },
+    {
+     "kind": "label",
+     "path": "options.reverse",
+     "outcome": "verified",
+     "note": "",
+     "en": "Reverse differences",
+     "ja": "差の順序を逆にする"
+    },
+    {
+     "kind": "label",
+     "path": "options.ref",
+     "outcome": "verified",
+     "note": "",
+     "en": "Reference level",
+     "ja": "参照水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.include",
+     "outcome": "verified",
+     "note": "",
+     "en": "Include levels",
+     "ja": "含める水準"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "grid",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.exclude",
+     "expression": "(value >= 1) and (isInteger(value))",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.adjust",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.by",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.simple",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.reverse",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.ref",
+     "expression": "(value >= 1) and (isInteger(value))",
+     "outcome": "unverifiable",
+     "note": "no base call where the option applies"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.include",
+     "expression": "(value >= 1) and (isInteger(value))",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "applies",
+     "path": "options.exclude",
+     "expression": "not include",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for include"
+    },
+    {
+     "kind": "applies",
+     "path": "options.adjust",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.by",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.simple",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.reverse",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.ref",
+     "expression": "false",
+     "outcome": "verified",
+     "note": "false on base 0 (emmeans); result unchanged"
+    },
+    {
+     "kind": "applies",
+     "path": "options.include",
+     "expression": "not exclude",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for exclude"
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 177
+  },
+  {
+   "name": "princomp",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "x",
+     "outcome": "verified",
+     "note": "",
+     "en": "Data matrix",
+     "ja": "データ行列"
+    },
+    {
+     "kind": "label",
+     "path": "options.cor",
+     "outcome": "verified",
+     "note": "",
+     "en": "Use correlation matrix",
+     "ja": "相関行列を使用"
+    },
+    {
+     "kind": "label",
+     "path": "options.covmat",
+     "outcome": "verified",
+     "note": "",
+     "en": "Covariance matrix",
+     "ja": "共分散行列"
+    },
+    {
+     "kind": "label",
+     "path": "options.scores",
+     "outcome": "verified",
+     "note": "",
+     "en": "Return scores",
+     "ja": "得点を返す"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "x",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.cor",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.covmat",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.scores",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.cor",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.covmat",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.scores",
+     "expression": "covmat == null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for covmat"
+    },
+    {
+     "kind": "error",
+     "path": "The data has fewer rows than columns.",
+     "outcome": "verified",
+     "note": "RangeError: 'princomp' can only be used with more units than variables",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The supplied covariance matrix has rows of unequal length.",
+     "outcome": "verified",
+     "note": "RangeError: 'covmat' is not a valid covariance matrix",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "Neither x nor covmat is supplied.",
+     "outcome": "verified",
+     "note": "RangeError: princomp: give 'x' or 'covmat'",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "cor = true is used with a constant variable.",
+     "outcome": "verified",
+     "note": "RangeError: cannot use 'cor = TRUE' with a constant variable",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "The supplied covariance matrix is not non-negative definite.",
+     "outcome": "verified",
+     "note": "RangeError: covariance matrix is not non-negative definite",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 126
+  },
+  {
+   "name": "princompPredict",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [
+    "princomp"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Fitted PCA result",
+     "ja": "PCA 当てはめ結果"
+    },
+    {
+     "kind": "label",
+     "path": "newdata",
+     "outcome": "verified",
+     "note": "",
+     "en": "New observations",
+     "ja": "新しい観測値"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "newdata",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "error",
+     "path": "The fit has no centre because it was made from 'covmat'.",
+     "outcome": "verified",
+     "note": "RangeError: princompPredict: the fit has no centre (it was made from 'covmat')",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 125
+  },
+  {
+   "name": "kalmanLike",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "y",
+     "outcome": "verified",
+     "note": "",
+     "en": "Observed series",
+     "ja": "観測系列"
+    },
+    {
+     "kind": "label",
+     "path": "mod",
+     "outcome": "verified",
+     "note": "",
+     "en": "State-space model",
+     "ja": "状態空間モデル"
+    },
+    {
+     "kind": "label",
+     "path": "options.nit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Prediction mode",
+     "ja": "予測モード"
+    },
+    {
+     "kind": "label",
+     "path": "options.update",
+     "outcome": "verified",
+     "note": "",
+     "en": "Return updated model",
+     "ja": "更新モデルを返す"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "y",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "mod",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.nit",
+     "expression": "(value == -1 or value == 0)",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.update",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.nit",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.update",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "nit is neither -1 nor 0",
+     "outcome": "verified",
+     "note": "RangeError: 'nit' must be -1 or 0",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "the state-space model has inconsistent shapes",
+     "outcome": "unverifiable",
+     "note": "threw another error: 'Z' must have length 1 (claimed: shape)",
+     "threwOther": true
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 125
+  },
+  {
+   "name": "kernelCoefficients",
+   "baseSource": "example",
+   "bases": 1,
+   "fitClasses": [
+    "kernel"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "k",
+     "outcome": "verified",
+     "note": "",
+     "en": "Kernel",
+     "ja": "カーネル"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "k",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "3 sentence(s), prose"
+    }
+   ],
+   "ms": 124
+  },
+  {
+   "name": "discomb",
+   "baseSource": "fuzz1351 (fuzz1351-tests-Cnet.test.ts)",
+   "bases": 3,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "TE",
+     "outcome": "verified",
+     "note": "",
+     "en": "Treatment effects",
+     "ja": "治療効果"
+    },
+    {
+     "kind": "label",
+     "path": "seTE",
+     "outcome": "verified",
+     "note": "",
+     "en": "Standard errors",
+     "ja": "標準誤差"
+    },
+    {
+     "kind": "label",
+     "path": "treat1",
+     "outcome": "verified",
+     "note": "",
+     "en": "First treatment",
+     "ja": "第1治療"
+    },
+    {
+     "kind": "label",
+     "path": "treat2",
+     "outcome": "verified",
+     "note": "",
+     "en": "Second treatment",
+     "ja": "第2治療"
+    },
+    {
+     "kind": "label",
+     "path": "studlab",
+     "outcome": "verified",
+     "note": "",
+     "en": "Study labels",
+     "ja": "研究ラベル"
+    },
+    {
+     "kind": "label",
+     "path": "options.inactive",
+     "outcome": "verified",
+     "note": "",
+     "en": "Inactive treatment",
+     "ja": "非活性治療"
+    },
+    {
+     "kind": "label",
+     "path": "options.sep",
+     "outcome": "verified",
+     "note": "",
+     "en": "Component separator",
+     "ja": "成分の区切り文字"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "TE",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "seTE",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "treat1",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "treat2",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "studlab",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.inactive",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.sep",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.inactive",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.sep",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "TE is empty",
+     "outcome": "unverifiable",
+     "note": "threw another error: Missing data for estimates (argument 'TE') and standard errors (argument 'seTE') in all studies.\n  No network meta-analy (claimed: NO_COMPARISONS)",
+     "threwOther": true
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 1753
+  },
+  {
+   "name": "netcomb",
+   "baseSource": "fuzz1351 (fuzz1351-tests-Cnet.test.ts)",
+   "bases": 3,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Fitted network",
+     "ja": "当てはめ済みネットワーク"
+    },
+    {
+     "kind": "label",
+     "path": "options.inactive",
+     "outcome": "verified",
+     "note": "",
+     "en": "Inactive treatment",
+     "ja": "inactive 治療"
+    },
+    {
+     "kind": "label",
+     "path": "options.sep",
+     "outcome": "verified",
+     "note": "",
+     "en": "Separator",
+     "ja": "区切り文字"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.inactive",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.sep",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.inactive",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.sep",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "error",
+     "path": "an unknown option name is supplied",
+     "outcome": "verified",
+     "note": "RangeError: unknown option 'x' for netcomb (known: inactive, sep)",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 1719
+  },
+  {
+   "name": "coxph",
+   "baseSource": "example",
+   "bases": 2,
+   "fitClasses": [],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "time",
+     "outcome": "verified",
+     "note": "",
+     "en": "Follow-up time",
+     "ja": "追跡時間"
+    },
+    {
+     "kind": "label",
+     "path": "status",
+     "outcome": "verified",
+     "note": "",
+     "en": "Event status",
+     "ja": "イベント状態"
+    },
+    {
+     "kind": "label",
+     "path": "x",
+     "outcome": "verified",
+     "note": "",
+     "en": "Covariate matrix",
+     "ja": "共変量行列"
+    },
+    {
+     "kind": "label",
+     "path": "options.start",
+     "outcome": "verified",
+     "note": "",
+     "en": "Start time",
+     "ja": "開始時刻"
+    },
+    {
+     "kind": "label",
+     "path": "options.id",
+     "outcome": "verified",
+     "note": "",
+     "en": "Subject ID",
+     "ja": "被験者ID"
+    },
+    {
+     "kind": "label",
+     "path": "options.ties",
+     "outcome": "verified",
+     "note": "",
+     "en": "Tie handling",
+     "ja": "同順位の扱い"
+    },
+    {
+     "kind": "choice",
+     "path": "options.ties=efron",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.ties=breslow",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.weights",
+     "outcome": "verified",
+     "note": "",
+     "en": "Case weights",
+     "ja": "ケース重み"
+    },
+    {
+     "kind": "label",
+     "path": "options.strata",
+     "outcome": "verified",
+     "note": "",
+     "en": "Strata",
+     "ja": "層"
+    },
+    {
+     "kind": "label",
+     "path": "options.init",
+     "outcome": "verified",
+     "note": "",
+     "en": "Initial coefficients",
+     "ja": "初期係数"
+    },
+    {
+     "kind": "label",
+     "path": "options.control",
+     "outcome": "verified",
+     "note": "",
+     "en": "Control options",
+     "ja": "制御オプション"
+    },
+    {
+     "kind": "label",
+     "path": "options.control.eps",
+     "outcome": "verified",
+     "note": "",
+     "en": "Convergence tolerance",
+     "ja": "収束許容誤差"
+    },
+    {
+     "kind": "label",
+     "path": "options.control.iterMax",
+     "outcome": "verified",
+     "note": "",
+     "en": "Max iterations",
+     "ja": "最大反復回数"
+    },
+    {
+     "kind": "label",
+     "path": "options.control.tolerChol",
+     "outcome": "verified",
+     "note": "",
+     "en": "Cholesky tolerance",
+     "ja": "Cholesky許容誤差"
+    },
+    {
+     "kind": "label",
+     "path": "options.control.tolerInf",
+     "outcome": "verified",
+     "note": "",
+     "en": "Infinite coefficient tolerance",
+     "ja": "無限係数許容誤差"
+    },
+    {
+     "kind": "label",
+     "path": "options.control.timefix",
+     "outcome": "verified",
+     "note": "",
+     "en": "Merge event times",
+     "ja": "イベント時刻の統合"
+    },
+    {
+     "kind": "label",
+     "path": "options.nocenter",
+     "outcome": "verified",
+     "note": "",
+     "en": "No centering values",
+     "ja": "中心化しない値"
+    },
+    {
+     "kind": "label",
+     "path": "options.confLevel",
+     "outcome": "verified",
+     "note": "",
+     "en": "Confidence level",
+     "ja": "信頼水準"
+    },
+    {
+     "kind": "label",
+     "path": "options.robust",
+     "outcome": "verified",
+     "note": "",
+     "en": "Robust variance",
+     "ja": "ロバスト分散"
+    },
+    {
+     "kind": "label",
+     "path": "options.cluster",
+     "outcome": "verified",
+     "note": "",
+     "en": "Cluster labels",
+     "ja": "クラスターラベル"
+    },
+    {
+     "kind": "label",
+     "path": "formula",
+     "outcome": "verified",
+     "note": "",
+     "en": "Model formula",
+     "ja": "モデル式"
+    },
+    {
+     "kind": "label",
+     "path": "data",
+     "outcome": "verified",
+     "note": "",
+     "en": "Data frame",
+     "ja": "データフレーム"
+    },
+    {
+     "kind": "label",
+     "path": "options.tt",
+     "outcome": "verified",
+     "note": "",
+     "en": "Time transform",
+     "ja": "時間変換"
+    },
+    {
+     "kind": "label",
+     "path": "options.contrasts",
+     "outcome": "verified",
+     "note": "",
+     "en": "Contrasts",
+     "ja": "対比"
+    },
+    {
+     "kind": "label",
+     "path": "options.naAction",
+     "outcome": "verified",
+     "note": "",
+     "en": "Missing value action",
+     "ja": "欠測値の扱い"
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=omit",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=fail",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.naAction=exclude",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "time",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "status",
+     "expression": "(value == 0 or value == 1)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "x",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.start",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.id",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.ties",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.weights",
+     "expression": "(value > 0)",
+     "base": "example",
+     "outcome": "unverifiable",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.strata",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.init",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.control",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.control.eps",
+     "expression": "(value > 0)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint",
+     "path": "options.control.iterMax",
+     "expression": "(value >= 0) and (isInteger(value))",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint",
+     "path": "options.control.tolerChol",
+     "expression": "(value > 0)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint",
+     "path": "options.control.tolerInf",
+     "expression": "(value > 0)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.control.timefix",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.nocenter",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint",
+     "path": "options.confLevel",
+     "expression": "(value > 0 and value < 1)",
+     "base": "example",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.robust",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.cluster",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "formula",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "data",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.tt",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.contrasts",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.naAction",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.start",
+     "expression": "time != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for time; base 1: no value for time"
+    },
+    {
+     "kind": "applies",
+     "path": "options.id",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.ties",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.weights",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.strata",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.init",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.control",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.control.eps",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.control.iterMax",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.control.tolerChol",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.control.tolerInf",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.control.timefix",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.nocenter",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always",
+     "effect": false
+    },
+    {
+     "kind": "applies",
+     "path": "options.confLevel",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.robust",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.cluster",
+     "expression": "always",
+     "outcome": "unverifiable",
+     "note": "always; the option changed a base result",
+     "effect": true
+    },
+    {
+     "kind": "applies",
+     "path": "options.tt",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula; base 1: no value for formula"
+    },
+    {
+     "kind": "applies",
+     "path": "options.contrasts",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula; base 1: no value for formula"
+    },
+    {
+     "kind": "applies",
+     "path": "options.naAction",
+     "expression": "formula != null",
+     "outcome": "unverifiable",
+     "note": "base 0: no value for formula; base 1: no value for formula"
+    },
+    {
+     "kind": "error",
+     "path": "robust is not a boolean",
+     "outcome": "verified",
+     "note": "TypeError: 'robust' must be true or false",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "control.timefix is not a boolean",
+     "outcome": "verified",
+     "note": "TypeError: 'timefix' must be a boolean",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "ties is neither efron nor breslow",
+     "outcome": "verified",
+     "note": "RangeError: invalid 'ties': exact",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "confLevel is not strictly between 0 and 1",
+     "outcome": "verified",
+     "note": "RangeError: 'confLevel' must be between 0 and 1",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "time, status and x do not have the same length",
+     "outcome": "verified",
+     "note": "RangeError: 'time', 'status' and 'x' must have the same length",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "weights does not have the same length as time",
+     "outcome": "verified",
+     "note": "RangeError: 'weights' must have the same length as 'time'",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "a start time is not less than its stop time",
+     "outcome": "verified",
+     "note": "RangeError: stop time must be > start time",
+     "threwOther": false
+    },
+    {
+     "kind": "error",
+     "path": "status is not 0 or 1 when start is absent",
+     "outcome": "verified",
+     "note": "RangeError: 'status' must be 0 (censored) or 1 (event)",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 147
+  },
+  {
+   "name": "glmResiduals",
+   "baseSource": "example",
+   "bases": 3,
+   "fitClasses": [
+    "glm"
+   ],
+   "claims": [
+    {
+     "kind": "label",
+     "path": "fit",
+     "outcome": "verified",
+     "note": "",
+     "en": "Fitted model",
+     "ja": "適合モデル"
+    },
+    {
+     "kind": "label",
+     "path": "type",
+     "outcome": "verified",
+     "note": "",
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    {
+     "kind": "choice",
+     "path": "type=pearson",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "type=deviance",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "type=working",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "type=response",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "label",
+     "path": "options.type",
+     "outcome": "verified",
+     "note": "",
+     "en": "Residual type",
+     "ja": "残差の種類"
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=pearson",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=deviance",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=working",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "choice",
+     "path": "options.type=response",
+     "outcome": "verified",
+     "note": ""
+    },
+    {
+     "kind": "constraint-none",
+     "path": "fit",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "type",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "constraint-none",
+     "path": "options.type",
+     "outcome": "unverifiable",
+     "note": "no constraint stated"
+    },
+    {
+     "kind": "applies",
+     "path": "options.type",
+     "expression": "not type",
+     "outcome": "refuted",
+     "note": "false on base 0 (glm) but \"pearson\" changed the result"
+    },
+    {
+     "kind": "error",
+     "path": "both a positional type and options.type are supplied",
+     "outcome": "verified",
+     "note": "RangeError: 'type' is given both as an argument and in the options",
+     "threwOther": false
+    },
+    {
+     "kind": "details",
+     "path": "semantics.details",
+     "outcome": "unverifiable",
+     "note": "4 sentence(s), prose"
+    }
+   ],
+   "ms": 128
+  }
+ ]
+}
