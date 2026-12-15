@@ -1365,3 +1365,10 @@ main への統合、merge、PR 作成は行わない。
 - Documented the predictor design, response, and weighting / family options for `svyglm`.
 - Added input help to `metagen` and the network meta-analysis utilities `netrank`, `netsplit`, `netconnection`, `decompDesign`, `netmeasures`, `pairwise`, `netcomb`, and `netposet`.
 - Documentation-only: no estimating equations, model fitting, survival likelihood, network pooling, defaults, or public signatures changed. CI / metadata acceptance is pending.
+
+
+## 2026-12-15 — ROC power overload help and network-label clarification
+
+- Documented the paired-curve overload of `powerRocTest`, including the shared-response requirement and its power-design options.
+- Clarified that `netconnection` uses optional study labels to count distinct studies; the labels are not required to be parallel to the treatment vectors by the current implementation.
+- Documentation-only; no ROC inference, permutation, network connectivity, or public signatures changed.

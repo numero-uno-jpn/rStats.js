@@ -474,7 +474,7 @@ export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect
  *
  * @param treat1 First treatment label for each study contrast.
  * @param treat2 Second treatment label for each study contrast, parallel to `treat1`.
- * @param studlab Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.
+ * @param studlab Optional study labels used to count distinct studies; defaults to one distinct label per contrast.
  * @category Meta-analysis
  */
 export function netconnection(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): {
