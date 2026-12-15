@@ -755,13 +755,13 @@ describe("sample UI multi-fit result picker adapter", () => {
 
 describe("extended typed model-result consumer coverage", () => {
   it("maps the remaining regression and meta-analysis families to exact fit kinds", () => {
-    expect(BETAREG_CONSUMER_MODEL_KINDS.betaregPredictRows).toEqual(["betareg"]);
-    expect(NLS_CONSUMER_MODEL_KINDS.nlsAnovaComparison).toEqual(["nls"]);
+    expect(BETAREG_CONSUMER_MODEL_KINDS.betaregPredict).toEqual(["betareg"]);
+    expect(NLS_CONSUMER_MODEL_KINDS.nlsAnova).toEqual(["nls"]);
     expect(NLS_COMPARISON_MODEL_KINDS).toEqual(["nls"]);
-    expect(MULTINOM_CONSUMER_MODEL_KINDS.multinomPredictRows).toEqual(["multinom"]);
+    expect(MULTINOM_CONSUMER_MODEL_KINDS.multinomPredict).toEqual(["multinom"]);
     expect(MULTINOM_COMPARISON_MODEL_KINDS).toEqual(["multinom"]);
     expect(RLM_CONSUMER_MODEL_KINDS).toEqual({ rlmSummary: ["rlm"], rlmVcov: ["rlm"] });
-    expect(RQ_CONSUMER_MODEL_KINDS.rqAnovaComparison).toEqual(["rq"]);
+    expect(RQ_CONSUMER_MODEL_KINDS.rqAnova).toEqual(["rq"]);
     expect(GLMNET_CONSUMER_MODEL_KINDS).toEqual({
       glmnetCoef: ["glmnet"],
       glmnetPredict: ["glmnet"],

@@ -317,9 +317,7 @@ export const BETAREG_CONSUMER_MODEL_KINDS = {
   betaregSummary: ["betareg"],
   betaregConfint: ["betareg"],
   betaregPredict: ["betareg"],
-  betaregPredictRows: ["betareg"],
   betaregResiduals: ["betareg"],
-  betaregResidualsRows: ["betareg"],
 } as const;
 
 /** Nonlinear least-squares consumers; the comparison overload is separate. */
@@ -328,7 +326,7 @@ export const NLS_CONSUMER_MODEL_KINDS = {
   nlsVcov: ["nls"],
   nlsPredict: ["nls"],
   nlsConfint: ["nls"],
-  nlsAnovaComparison: ["nls"],
+  nlsAnova: ["nls"],
 } as const;
 export const NLS_COMPARISON_MODEL_KINDS = ["nls"] as const;
 
@@ -338,8 +336,7 @@ export const MULTINOM_CONSUMER_MODEL_KINDS = {
   multinomVcov: ["multinom"],
   multinomConfint: ["multinom"],
   multinomPredict: ["multinom"],
-  multinomPredictRows: ["multinom"],
-  multinomAnovaComparison: ["multinom"],
+  multinomAnova: ["multinom"],
 } as const;
 export const MULTINOM_COMPARISON_MODEL_KINDS = ["multinom"] as const;
 
@@ -354,8 +351,7 @@ export const RQ_CONSUMER_MODEL_KINDS = {
   rqPredict: ["rq"],
   rqSummary: ["rq"],
   rqPredictInterval: ["rq"],
-  rqAnovaSingle: ["rq"],
-  rqAnovaComparison: ["rq"],
+  rqAnova: ["rq"],
 } as const;
 
 /** Penalized-model coefficient and prediction methods accept either glmnet result family. */

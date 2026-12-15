@@ -1485,3 +1485,10 @@ main への統合、merge、PR 作成は行わない。
 - Replaced the minimal one-parameter sample with the repository's already-tested Puromycin nested-model fixture: the reduced Michaelis–Menten model and the treatment-interaction extension, with their validated starting values.
 - Replaced the long blind wait with immediate output diagnostics so any subsequent NLS form failure reports the rendered error and current form values.
 - The next browser run determines whether the sample UI now reaches the NLS comparison stage.
+
+
+## 2026-12-15 — consumer map naming aligned to public API
+
+- Tightened the consumer registry to use actual exported function names rather than internal row-helper names or artificial overload suffixes.
+- The public keys now include `nlsAnova`, `multinomAnova`, and `rqAnova` as the single consumer name for their overload sets; beta / multinomial prediction maps reference only exported methods.
+- This keeps the registry suitable for direct manifest lookup and avoids exposing private helper names as UI consumers.
