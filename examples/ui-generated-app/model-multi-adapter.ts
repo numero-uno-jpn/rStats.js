@@ -61,3 +61,37 @@ export function createModelResultMultiPickerAdapter<T>(
     return select;
   };
 }
+
+
+/**
+ * Single-result picker for consumers that accept one fitted object. The
+ * registry ID is UI-only; the callback receives the original fit reference.
+ */
+export function createModelResultPickerAdapter<T>(
+  models: readonly ModelResultChoice<T>[] | (() => readonly ModelResultChoice<T>[]),
+  allowedKinds: readonly string[],
+  placeholderText: string,
+): UiWidgetAdapter {
+  return ({ document, value, disabled, onChange }) => {
+    const available = (typeof models === "function" ? models() : models)
+      .filter((model) => allowedKinds.includes(model.kind));
+    const select = document.createElement("select");
+    select.disabled = disabled;
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = placeholderText;
+    select.append(placeholder);
+    for (const model of available) {
+      const option = document.createElement("option");
+      option.value = model.id;
+      option.textContent = model.label;
+      option.selected = value === model.value;
+      select.append(option);
+    }
+    select.addEventListener("change", () => {
+      const selected = available.find((model) => model.id === select.value);
+      onChange(selected?.value);
+    });
+    return select;
+  };
+}
