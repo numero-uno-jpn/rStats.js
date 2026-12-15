@@ -337,6 +337,16 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
 // ---------------------------------------------------------------------------------------------------------------
 // dm.test, CV, checkresiduals, tsCV, arimaorder
 
+/** Options for the Diebold-Mariano forecast-accuracy comparison. */
+interface DmTestOptions {
+  /** Alternative hypothesis for the mean loss differential. */
+  alternative?: "two.sided" | "less" | "greater";
+  /** Forecast horizon used in the long-run variance estimate. */
+  h?: number;
+  /** Power applied to absolute forecast errors before comparing losses. */
+  power?: number;
+}
+
 /**
  * The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -
  * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the
@@ -346,9 +356,12 @@ export function bizdays(options: { startYear: number; startPeriod?: number; n: n
  * of freedom.
  * Equivalent to `forecast::dm.test()` in R.
  *
+ * @param e1 Forecast errors from the first forecasting method, aligned by observation.
+ * @param e2 Forecast errors from the second forecasting method, aligned with `e1`.
+ * @param options Alternative hypothesis, forecast horizon, and absolute-error power.
  * @category Time series
  */
-export function dmTest(e1: readonly number[], e2: readonly number[], options: { alternative?: "two.sided" | "less" | "greater"; h?: number; power?: number } = {}): {
+export function dmTest(e1: readonly number[], e2: readonly number[], options: DmTestOptions = {}): {
   /** The test statistic. */
   statistic: number;
   /** The degrees of freedom of the t distribution (n - 1). */
