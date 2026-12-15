@@ -29,6 +29,11 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.45.0: rStats-CS (すべての公開関数の、言語に依存しない仕様。spec/rstats-cs、repo の中だけ: 923 の JSON の契約を TypeScript の
+宣言と照合。表示名・選択肢の当てはまる条件・値の範囲・エラーの条件は LLM が下書きし、ライブラリを実際に流して確かめた) と、その
+確かめで見つかった 19 の誤り (pretty・tabulate がプロセスごと落ちる、選択肢と範囲の検査の抜け。reliability/bugs.json の SI1、
+LB1〜LB18)。これを使う設定画面のパッケージは別に出す。experiments/cs145-log.md。
+
 1.44.7: デバッグの版 (新しい関数はない)。ROC 曲線の Obuchowski の分散を論文の式 4 に戻した (pROC と同じ。標本サイズを
 保守的にするため A-B の共分散の項を意図して外す。報告 R005 と論文の確認の後、1.28.0 の Choice 16 を取り下げ)。
 experiments/r005-obuchowski-paper.md。

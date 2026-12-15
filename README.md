@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.44.7.** The goal is to cover the numerical core of R's
+Status: **1.45.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -275,6 +275,10 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
   [performance](docs/performance.md) (speed, bundle sizes, limits).
 - [Reliability](docs/reliability.md): the checks in numbers (comparisons with R, line coverage, NIST's reference
   datasets) and every bug found in a released version.
+- [rStats-CS](spec/rstats-cs/README.md): a language-neutral, machine-readable specification of every public function
+  (JSON contracts checked against the TypeScript declarations; labels, option applicability, ranges and error conditions
+  for building user interfaces; each field marked with where it came from and whether it was checked by running the
+  library). In the repository only, not in the npm package.
 - [llms.txt](llms.txt): how R code translates to rStats.js calls, for AI coding assistants (also in the npm package and
   at <https://numero-uno-jpn.github.io/rStats.js/llms.txt>).
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.
@@ -329,18 +333,18 @@ removed. Approximate sizes after minification and gzip:
 | `qbeta` / `pt` and `qt` | 46.9 / 43.5 KB |
 | `glm` and `glmSummary` / `glm` with all its methods | 53.3 / 71.2 KB |
 | `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 30.8 / 81.3 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 60.0 / 79.9 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 60.0 / 80.0 KB |
 | `polr` / `rlm` / `nls` (from `/regression`) | 61.2 / 25.8 / 12.0 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 32.8 / 70.4; 77.5 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 32.9 / 70.4; 77.6 KB |
 | `coxme` with all its methods (from `/mixed`) | 60.0 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 35.7 / 79.6 / 113.2 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 35.7 / 79.6 / 113.3 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 55.2 / 20.6 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 51.9 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 47.0 / 6.9 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 19.9 / 28.6 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.8 / 17.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.6 / 61.5 KB |
-| everything in the main entry point (`dist/rstats.js`) | 524.4 KB |
+| everything in the main entry point (`dist/rstats.js`) | 524.6 KB |
 | everything in `/emmeans` | 127.2 KB |
 
 (`npm run size` measures these.)
@@ -359,7 +363,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.44.7/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.45.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

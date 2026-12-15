@@ -7,7 +7,27 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.45.0 - Unreleased
+## 1.45.0 - 2026-12-15
+
+rStats-CS, a language-neutral, machine-readable specification of every public function, now lives in the repository
+(`spec/rstats-cs/`, not in the npm package), and the checks of the library that built it found and fixed 19 faults.
+The calculations of valid inputs are unchanged apart from the fixes below.
+
+### Added
+
+- **rStats-CS** (`spec/rstats-cs/`): one JSON contract per public function (923 functions, 1036 overloads), checked by
+  JSON Schemas (draft 2020-12) and against the TypeScript declarations (`npm run spec:validate`, also in CI). Each
+  contract gives the arguments and options with their types, defaults and the shared types of `common-types.json`, the
+  result type, the implementation and the tests, R comparisons and random-input cases that check it; and, for user
+  interfaces, labels (English and Japanese), help texts, option applicability, value ranges and the error conditions.
+  Every field records where it came from (`typescript`, `tsdoc`, `scaffold`, `human`, `llm`, `verified`): the
+  judgement fields were drafted by an LLM (anthropic/claude-haiku-5.5) and every claim that can be run was checked by
+  running the library (`scripts/rstats-cs/verify-claims.mjs`): verified claims are marked so, refuted ones removed,
+  the rest stays marked `llm`. Tools: `npm run spec:scaffold` (regenerates the machine fields, keeps the others),
+  `spec:inventory`, `spec:coverage`, `spec:ui-metadata`, `spec:ui-gaps`. A package that builds settings screens from
+  these contracts is planned separately.
+- Parameter descriptions (`@param`) for many functions, and named options interfaces in place of inline object types
+  (no change to what they accept), with their Japanese translations.
 
 ### Fixed
 
@@ -33,8 +53,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `contrasts` that is not an object is a TypeError in every formula model (`lm`, `glm`, `multinom`, `polr`, ...): the
   characters of a string were read as variable names (R ignores it with a warning; D1477) (LB12).
 - `lmDiagnosticsData`'s `idN` is truncated and must be from 0 to the number of points, as plot.lm's `id.n`;
-  `funnelPlotData` refuses an unknown `reference`; `powerRocTest` refuses an unknown `focus` in every form (D1477)
-  (LB13-LB15).
+  `funnelPlotData` refuses an unknown `reference` (and an abbreviation selects the reference it matches);
+  `powerRocTest` refuses an unknown `focus` in every form (D1477) (LB13-LB15). The default `idN` (3) is cut to the
+  number of points, so a fit of one or two points still works.
 - `ocsbTest` refuses a negative or fractional `maxlag`, as forecast's (-1 gave a statistic); `monthdays`, `bizdays`
   and `easter` refuse a fractional `startYear`, `startPeriod` or `n` (a year 2000.5 counted a leap February); `ppr`
   truncates a fractional `optlevel`, as R (it rounded 0.5 to 1) (LB16-LB18).
