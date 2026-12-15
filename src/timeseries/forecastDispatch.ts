@@ -140,6 +140,15 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
     warnings: [...new Set([...dec.warnings, ...model.warnings])] });
 }
 
+
+/** Options of {@link forecastStlm}. */
+interface ForecastStlmOptions {
+  /** Number of future observations to forecast. Default twice the fitted seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
 /**
  * Forecasts from an {@link stlm} fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted
  * series plus the last cycle of the seasonal component, back-transformed with the fit's lambda.
@@ -149,14 +158,6 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
  * @param options See {@link ForecastStlmOptions}.
  * @category Time series
  */
-/** Options of {@link forecastStlm}. */
-interface ForecastStlmOptions {
-  /** Number of future observations to forecast. Default twice the fitted seasonal period. */
-  h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
-  level?: readonly number[];
-}
-
 export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {}): ForecastOutput {
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -181,6 +182,18 @@ const isHoltWinters = (o: object): o is HoltWintersResult => "SSE" in o && "coef
 const isAr = (o: object): o is ArResult => "varPred" in o && "order" in o;
 const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind === "stlm";
 
+
+/** Options of {@link forecast}. */
+interface ForecastOptions {
+  /** Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Seasonal period when the input is a raw series. Default 1.
+ */
+  frequency?: number;
+}
+
 /**
  * Forecasts from a series or a fitted model (forecast's `forecast()`):
  * - a series (`frequency` in the options): ets, or stlf when the period is 13 or more and the series is longer than
@@ -191,20 +204,10 @@ const isStlm = (o: object): o is StlmResult => (o as { kind?: string }).kind ===
  * `h` defaults to twice the period for seasonal data, else 10.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param object Numeric time series or a supported fitted time-series model.
+ * @param options See {@link ForecastOptions}.
  * @category Time series
  */
-/** Options of {@link forecast}. */
-interface ForecastOptions {
-  /** Number of future observations to forecast. Defaults to twice the seasonal period, or 10 for non-seasonal data. */
-  h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
-  level?: readonly number[];
-  /** Seasonal period when the input is a raw series. Default 1. * @param object Numeric time series or a supported fitted time-series model.
- * @param options See {@link ForecastOptions}.
- */
-  frequency?: number;
-}
-
 export function forecast(
   object: readonly number[] | EtsResult | ForecastArimaResult | ArimaResult | StlmResult | HoltWintersResult | ArResult,
   options: ForecastOptions = {},
