@@ -1212,3 +1212,10 @@ main への統合、merge、PR 作成は行わない。
 - src/models/selfStart.ts: added parameter-level documentation to SSbiexp, SSfol, SSfpl, SSweibull, SSasymp, SSasympOff, SSgompertz, and SSlogis.
 - Parameter descriptions follow each function's implemented mathematical form (asymptotes, amplitudes, log-rate constants, midpoint/scale, dose/time, and shape parameters); no model formula, gradient, or fitting behavior changed.
 - Commit: 183a1da. CI / metadata counts are pending.
+
+
+## 2026-12-15 — CI verification: corrected forecast utilities and distribution help
+
+- UI metadata run 49441926215 passed on 160e49e (artifact 16833861530): 1,009 controls without help overall and 832 analysis-role controls, down from 1,031 / 854.
+- This validates the corrected ForecastStlmOptions declaration, the forecast dispatch / cleaning / differencing / theta / tslm option interfaces, the Cox survival help, and the Smirnov distribution parameter docs.
+- TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack verification, generated sample build, and Chromium LMM / GLMM interactions all passed.
