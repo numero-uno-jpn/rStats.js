@@ -669,9 +669,10 @@ async function main(): Promise<void> {
   runNlsButton.addEventListener("click", () => {
     const result = invokeUiFunction(nls, nlsDefinition, nlsValues);
     if (!result.ok) {
-      nlsResultOutput.textContent = result.errors
-        .map((error) => error.path + ": " + error.message)
-        .join("\n");
+      nlsResultOutput.textContent = JSON.stringify({
+        errors: result.errors,
+        suppliedValues: nlsValues,
+      }, null, 2);
       return;
     }
     const fit = result.value;

@@ -1509,3 +1509,6 @@ main への統合、merge、PR 作成は行わない。
 - The actual validation error was `options.weights`: the generated optional-union placeholder was not a valid `Sample | string`. The sample now removes flattened generated `options.*` placeholders and supplies only its explicit, valid `options.start` record. This is a sample-value normalization fix; the NLS algorithm and public API contract are unchanged.
 - A visible single-fit NLS summary panel was added to demonstrate the NLS consumer-specific `model-result-picker` path and `nlsSummary`; its browser acceptance remains pending.
 - The latest browser workflow for the scoped textarea correction failed at this argument-validation boundary; the optional-option correction and NLS summary panel are being checked by the next workflow. No browser pass is claimed yet.
+
+
+- Follow-up run 793 showed that removing flattened `options.*` keys did not eliminate the invalid `options.weights` value. The next diagnostic exposes the exact supplied NLS values on the sample output so the source of the injected value can be identified rather than applying another blind workaround. This diagnostic is temporary and will be removed after the issue is fixed.
