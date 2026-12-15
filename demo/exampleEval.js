@@ -33,14 +33,17 @@ function flatten(v) {
   return null;
 }
 
-/** A function that runs examples with the library's functions in scope */
+/**
+ * A function that runs examples with the library's functions in scope, and the variables of `vars` beside them (the
+ * columns `d` of an example's dataset, demo/datasetSource.js)
+ */
 export function makeRunner(lib) {
   const names = Object.keys(lib);
   const fns = names.map((n) => lib[n]);
   /** { value: number[] } or { jsError: string } or { jsErrorKey: i18n key } */
-  return (js) => {
+  return (js, vars = {}) => {
     try {
-      const value = flatten(new Function(...names, `return (${js});`)(...fns));
+      const value = flatten(new Function(...names, ...Object.keys(vars), `return (${js});`)(...fns, ...Object.values(vars)));
       return value === null ? { jsErrorKey: "cmp.notNumeric" } : { value };
     } catch (e) {
       return { jsError: `${e?.name ?? "Error"}: ${e?.message ?? e}` };
@@ -181,16 +184,19 @@ function readableOf(lib, calls, value) {
 /**
  * Runs code as it would run pasted into a console that has the library's functions in scope: statements, then the value
  * of the last expression is the result (a global eval, whose completion value that is). The import lines of the demo's
- * code are dropped (the names are in scope already). Returns { ok: true, value, readable, logs, ms } or { ok: false,
+ * code are dropped (the names are in scope already); `vars` are globals during the run (the texts a sample dataset's
+ * load line fetched, already replaced in the code by their names). Returns { ok: true, value, readable, logs, ms } or { ok: false,
  * name, message, logs, ms }; the value can be posted (sanitize), readable is readableOf's.
  */
-export function runCode(lib, code) {
+export function runCode(lib, code, vars = {}) {
   for (const n of Object.keys(lib)) {
     if (installed.has(n) || !(n in globalThis)) {
       globalThis[n] = typeof lib[n] === "function" ? recorded(n, lib[n]) : lib[n];
       installed.add(n);
     }
   }
+  // the texts fetched before the run (resolveFetches in demo/datasetSource.js), as globals the code reads
+  for (const [k, v] of Object.entries(vars)) globalThis[k] = v;
   const logs = [];
   const saved = {};
   for (const m of ["log", "info", "warn", "error", "debug"]) {
@@ -220,6 +226,7 @@ export function runCode(lib, code) {
     return { ok: false, name: e?.name ?? "Error", message: String(e?.message ?? e), logs, ms: performance.now() - t0 };
   } finally {
     for (const [m, f] of Object.entries(saved)) console[m] = f;
+    for (const k of Object.keys(vars)) delete globalThis[k];
     recording = null;
   }
 }

@@ -10,7 +10,8 @@
 #   docker build -f oracle/Dockerfile.r46 -t rstats-oracle:4.6.2 oracle
 #   docker build --platform linux/amd64 -f oracle/Dockerfile.r46 -t rstats-oracle-amd64:4.6.2 oracle
 # --network none keeps the container offline. demo/ is mounted read-write as /demo because
-# oracle/demo.R reads demo/examples.R and writes demo/r-results.json there.
+# oracle/demo.R reads demo/examples.R and writes demo/r-results.json there; datasets/ is mounted read-only as
+# /datasets for the demo's examples of the sample datasets (oracle/demo.R reads their published URLs from there).
 # FUZZ1351_ONLY (a regular expression), when set, goes into the container: oracle/fuzz1351.R then runs only the
 # experiments it matches. RSTATS_ORACLE_NAME, when set, names the container (docker run --name).
 # DEMO_ONLY, when set, goes in too: oracle/demo.R then computes only the named examples (comma-separated ids) or, with
@@ -46,6 +47,7 @@ for name in "$@"; do
       -v "$PWD/oracle:/oracle:ro" \
       -v "$PWD/test/fixtures:/out" \
       -v "$PWD/demo:/demo" \
+      -v "$PWD/datasets:/datasets:ro" \
       "$AMD64_IMAGE" --vanilla "/oracle/$name.R"
   else
     docker run --rm ${RSTATS_ORACLE_NAME:+--name "$RSTATS_ORACLE_NAME"} --network none --memory "$MEM" --memory-swap "$MEM" --entrypoint Rscript \
@@ -53,6 +55,7 @@ for name in "$@"; do
       -v "$PWD/oracle:/oracle:ro" \
       -v "$PWD/test/fixtures:/out" \
       -v "$PWD/demo:/demo" \
+      -v "$PWD/datasets:/datasets:ro" \
       "$IMAGE" --vanilla "/oracle/$name.R"
   fi
 done

@@ -6,15 +6,28 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { rLoadLine } from "../demo/datasetSource.js";
 
 const jsonPath = fileURLToPath(new URL("../demo/examples.json", import.meta.url));
 const rPath = fileURLToPath(new URL("../demo/examples.R", import.meta.url));
+const catalog = JSON.parse(readFileSync(new URL("../datasets/catalog.json", import.meta.url), "utf8")).datasets;
 
-/** The R script for a list of examples (JSON string literals are valid R string literals here). */
+/** The file of a sample dataset (an id of datasets/catalog.json) */
+export function datasetFile(id) {
+  const entry = catalog.find((d) => d.id === id);
+  if (!entry) throw new Error(`no dataset ${id} in datasets/catalog.json`);
+  return entry.file;
+}
+
+/**
+ * The R script for a list of examples (JSON string literals are valid R string literals here). An example of a sample
+ * dataset (`data`) first reads it into `d` from its published URL (oracle/demo.R reads the same file from its mount)
+ */
 export function renderR(examples) {
-  const items = examples.map(
-    (e) => `  list(id = ${JSON.stringify(e.id)}, title = ${JSON.stringify(e.title.en)},\n       value = function() ${e.r})`,
-  );
+  const items = examples.map((e) => {
+    const body = e.data ? `{\n         ${rLoadLine(e.data, datasetFile(e.data))}\n         ${e.r}\n       }` : e.r;
+    return `  list(id = ${JSON.stringify(e.id)}, title = ${JSON.stringify(e.title.en)},\n       value = function() ${body})`;
+  });
   return `# rStats.js demo examples in R.
 # Generated from demo/examples.json by scripts/demo-examples.mjs; do not edit by hand.
 #

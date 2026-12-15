@@ -11,6 +11,7 @@ import { inputsView } from "./inputSummary.js";
 import { jsonTree, summaryView } from "./resultView.js";
 import { h, setChildren, uid } from "./util.js";
 import { runCode } from "./exampleEval.js";
+import { resolveFetches } from "./datasetSource.js";
 
 /** A run that lasts this long shows a hint to stop it; after the second it is stopped */
 const SLOW_MS = 8000;
@@ -270,7 +271,17 @@ export function createRunModal(ctx) {
     );
     if (!useWorker()) {
       // no worker: on the page itself, one task later so that "running" is painted
-      setTimeout(() => finish({ id, ...runCode(ctx.lib, code) }), 20);
+      // (a sample dataset's load line: its text fetched first, as the worker does)
+      setTimeout(async () => {
+        let res;
+        try {
+          const { code: resolved, vars } = await resolveFetches(code);
+          res = runCode(ctx.lib, resolved, vars);
+        } catch (e) {
+          res = { ok: false, name: e?.name ?? "Error", message: String(e?.message ?? e), logs: [], ms: 0 };
+        }
+        finish({ id, ...res });
+      }, 20);
       return;
     }
     if (!worker) startWorker();

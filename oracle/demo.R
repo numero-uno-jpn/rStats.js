@@ -7,6 +7,17 @@ source("/oracle/_random.R")
 if (!requireNamespace("MASS", quietly = TRUE)) stop("package MASS is required (ginv)")
 
 .rstats_oracle <- TRUE
+# The examples of the sample datasets read them from their published URL (scripts/demo-examples.mjs); the container is
+# offline, so read.csv reads the same file of datasets/, mounted read-only at /datasets (scripts/oracle.sh). Each file
+# and options is read once: the examples get the same data frame.
+.datasets_url <- "https://numero-uno-jpn.github.io/rStats.js/datasets/"
+.datasets_read <- new.env()
+read.csv <- function(file, ...) {
+  if (startsWith(file, .datasets_url)) file <- paste0("/datasets/", substring(file, nchar(.datasets_url) + 1))
+  key <- paste(file, deparse(list(...)), collapse = "")
+  if (is.null(.datasets_read[[key]])) .datasets_read[[key]] <- utils::read.csv(file, ...)
+  .datasets_read[[key]]
+}
 source("/demo/examples.R")
 
 # DEMO_ONLY (in the container's environment): only some examples are computed, the others keep their line of the

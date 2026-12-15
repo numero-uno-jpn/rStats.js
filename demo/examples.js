@@ -5,8 +5,9 @@ import { getLang, t } from "./i18n.js";
 import { codeBlock, fmt, fmtRelErr, fmtValue, h, select, setChildren, checkbox } from "./util.js";
 import { formatCode } from "./codeFormat.js";
 import { makeRunner } from "./exampleEval.js";
+import { loadDataset } from "./datasetSource.js";
 
-export const TABS = ["distributions", "descriptive", "files", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
+export const TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
 
 /** Parses one of R's "%.17g" strings. */
 export function parseR(s) {
@@ -56,19 +57,28 @@ function settle(entry, res) {
 }
 
 /** The order of computation: the open tab's examples, then the others; the slow ones after the others of their tab */
-function orderFor(ctx, tab) {
+function orderFor(ctx, tab, held = new Set()) {
   const rank = (e) => (e.ex.tab === tab ? 0 : 2) + (SLOW.has(e.ex.id) ? 1 : 0);
   return ctx.evaluated
-    .filter((e) => e.status === "pending")
+    .filter((e) => e.status === "pending" && !held.has(e.ex.id))
     .map((e, i) => [rank(e), i, e.ex.id])
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
     .map((x) => x[2]);
 }
 
 /**
+ * Whether the examples of the sample datasets are wanted on a tab: their own tab, and the Compare tab while its filter
+ * shows them (all the tabs, or theirs)
+ */
+const wantsData = (ctx, tab) => tab === "datasets" || (tab === "compare" && ["all", "datasets"].includes(ctx.compareFilter?.() ?? "all"));
+
+/**
  * Every example's entry, at once and pending; the results come from demo/exampleWorker.js (off the page's thread)
  * and are announced to ctx.onExample's listeners as they arrive. Without a worker (or when its library cannot be
  * loaded) the page computes them itself, one per task.
+ *
+ * The examples of a sample dataset (`data`) are held until a tab wants them (wantsData): their files (Bank and Metro
+ * about 3 MB each) are then fetched, each once, and not when the page opens.
  */
 export function evaluateAll(ctx) {
   if (ctx.evaluated) return ctx.evaluated;
@@ -100,25 +110,49 @@ export function evaluateAll(ctx) {
     left--;
     announce(entry);
   };
-  const firstTab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "distributions";
+  const hashTab = location.hash.slice(1);
+  const firstTab = TABS.includes(hashTab) ? hashTab : "distributions";
+  /** The ids of the examples held until they are wanted (none when the page opens on a tab that wants them) */
+  const held = new Set(wantsData(ctx, hashTab) ? [] : ctx.evaluated.filter((e) => e.ex.data && e.status === "pending").map((e) => e.ex.id));
 
-  // the page's own loop: one example per task
+  // the page's own loop: one example per task (an example of a dataset waits for its file)
   let localTab = null;
   const computeHere = () => {
     const run = makeRunner(ctx.lib);
-    let order = orderFor(ctx, firstTab);
-    ctx.frontExamples = (tab) => (localTab = tab);
-    const step = () => {
+    let order = orderFor(ctx, firstTab, held);
+    let running = false;
+    const compute = async (ex) => {
+      if (!ex.data) return run(ex.js);
+      try {
+        return run(ex.js, { d: (await loadDataset(ex.data, ctx.lib.readCsv)).data });
+      } catch (e) {
+        return { jsError: `${e?.name ?? "Error"}: ${e?.message ?? e}` };
+      }
+    };
+    const step = async () => {
       if (localTab) {
-        order = orderFor(ctx, localTab);
+        if (wantsData(ctx, localTab)) held.clear();
+        order = orderFor(ctx, localTab, held);
         localTab = null;
       }
       const id = order.shift();
-      if (id === undefined) return announce(null);
-      receive(id, run(byId.get(id).ex.js));
+      if (id === undefined) {
+        running = false;
+        return announce(null);
+      }
+      receive(id, await compute(byId.get(id).ex));
       setTimeout(step, 0);
     };
-    setTimeout(step, 0);
+    const start = () => {
+      if (running) return;
+      running = true;
+      setTimeout(step, 0);
+    };
+    ctx.frontExamples = (tab) => {
+      localTab = tab;
+      start();
+    };
+    start();
   };
 
   if (left === 0) {
@@ -152,9 +186,25 @@ export function evaluateAll(ctx) {
     fallBack();
   };
   ctx.frontExamples = (tab) => {
-    if (!fellBack) worker.postMessage({ type: "front", ids: orderFor(ctx, tab).filter((id) => byId.get(id).ex.tab === tab) });
+    if (fellBack) return;
+    if (tab === "compare") {
+      // (the Compare tab computes the held examples after the others, when its filter shows them)
+      if (held.size && wantsData(ctx, tab)) {
+        held.clear();
+        worker.postMessage({ type: "release" });
+      }
+      return;
+    }
+    if (wantsData(ctx, tab)) held.clear();
+    worker.postMessage({ type: "front", ids: orderFor(ctx, tab).filter((id) => byId.get(id).ex.tab === tab) });
   };
-  worker.postMessage({ type: "start", urls: ctx.libUrls, examples: ctx.evaluated.map((e) => ({ id: e.ex.id, js: e.ex.js })), order: orderFor(ctx, firstTab) });
+  worker.postMessage({
+    type: "start",
+    urls: ctx.libUrls,
+    examples: ctx.evaluated.map((e) => ({ id: e.ex.id, js: e.ex.js, data: e.ex.data })),
+    order: orderFor(ctx, firstTab, held),
+    held: [...held],
+  });
   return ctx.evaluated;
 }
 
@@ -220,7 +270,8 @@ function comparePanel(ctx, entry) {
   const { ex } = entry;
   const d = ctx.display?.[ex.id];
   const r = codeBlock("r", "ex.rCode", "ex-r-code");
-  r.set(ex.r);
+  // (an example of a sample dataset: its R code with the line that reads the file, scripts/demo-display.mjs)
+  r.set(d?.r ?? ex.r);
   return h(
     "div",
     { class: "ex-compare", "data-testid": "ex-compare" },
@@ -346,8 +397,13 @@ export function createCompareTab(ctx) {
   const tbodyHost = h("div", { class: "compare-table-host" });
   const filter = select([{ value: "all", i18n: "cmp.allTabs" }, ...TABS.map((x) => ({ value: x, i18n: `tab.${x}` }))], {
     testid: "compare-filter",
-    onChange: render,
+    onChange: () => {
+      render();
+      // the examples of the sample datasets are computed once the filter shows them (all, or their tab)
+      ctx.frontExamples?.("compare");
+    },
   });
+  ctx.compareFilter = () => filter.value;
   const failuresOnly = checkbox("cmp.failuresOnly", { testid: "compare-failures", onChange: render });
 
   function render() {

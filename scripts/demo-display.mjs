@@ -8,12 +8,16 @@
 //   E (anything else)              -> code `E;`,                   values null (the expression itself)
 // A code that ends by declaring its result (`const r = ...;`) ends with `r;` too: running it then shows the result.
 // An example may give its own { code, values } as `show` (when its comparison values are contrived, as format's).
+// An example of a sample dataset (`data`, an id of datasets/catalog.json) is evaluated with its columns as `d`: its code
+// starts with the line that loads them from the published file, and its entry has the R code with R's reading too (`r`).
 // test/demo.test.ts checks that this file is up to date and that code + values give the same numbers as js.
 //
 //   node scripts/demo-display.mjs           (writes the file)
 //   node scripts/demo-display.mjs --check   (exits 1 when the file is not up to date)
 import { readFileSync, writeFileSync } from "node:fs";
 import * as babel from "prettier/plugins/babel";
+import { jsLoadLine, rLoadLine } from "../demo/datasetSource.js";
+import { datasetFile } from "./demo-examples.mjs";
 
 // (the parser is Prettier's Babel, a dependency of the repository already; its nodes are ESTree's with start and end)
 const root = new URL("../", import.meta.url);
@@ -59,7 +63,10 @@ for (const ex of examples) {
   // a code that ends with `const r = ...;` ends with `r;` too, so that running it shows the result (its last value)
   const decl = /^(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=/.exec(code[code.length - 1] ?? "");
   if (decl && values !== null) code.push(`${decl[1]};`);
-  out[ex.id] = { code: code.join("\n"), values };
+  if (ex.data) {
+    const file = datasetFile(ex.data);
+    out[ex.id] = { code: [jsLoadLine(ex.data, file), ...code].join("\n"), values, r: `${rLoadLine(ex.data, file)}\n${ex.r}` };
+  } else out[ex.id] = { code: code.join("\n"), values };
 }
 const text = `${JSON.stringify(out, null, 1)}\n`;
 const path = new URL("demo/examples-display.json", root);

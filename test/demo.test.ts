@@ -18,14 +18,19 @@ import * as io from "../src/entries/io.js";
 import * as fmt from "../src/entries/format.js";
 import * as locales from "../src/entries/locales.js";
 import * as lib from "../src/index.js";
+// (a plain module of the demo, shared with the page: the options and the load line of the sample datasets)
+// @ts-expect-error the demo's JavaScript has no declarations
+import { FETCH_TEXT, PAGES_DATASETS, READ_OPTIONS, fetchedName } from "../demo/datasetSource.js";
 
 interface Example {
   id: string;
-  tab: "distributions" | "descriptive" | "files" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
+  tab: "distributions" | "descriptive" | "files" | "datasets" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
   title: { en: string; ja: string };
   js: string;
   r: string;
   tol?: number;
+  /** A sample dataset (an id of datasets/catalog.json): the example is evaluated with its columns as `d` */
+  data?: string;
   /** Why the tolerance is looser than 1e-8 (required then, and only then) */
   tolNote?: { en: string; ja: string };
 }
@@ -33,7 +38,9 @@ interface Example {
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const { examples } = JSON.parse(readFileSync(path("demo/examples.json"), "utf8")) as { examples: Example[] };
 /** The code of each example as the cards show it, and the values compared with R (scripts/demo-display.mjs) */
-const display = JSON.parse(readFileSync(path("demo/examples-display.json"), "utf8")) as Record<string, { code: string; values: string | null }>;
+const display = JSON.parse(readFileSync(path("demo/examples-display.json"), "utf8")) as Record<string, { code: string; values: string | null; r?: string }>;
+const catalog = (JSON.parse(readFileSync(path("datasets/catalog.json"), "utf8")) as { datasets: { id: string; file: string }[] }).datasets;
+const readOptions = READ_OPTIONS as Record<string, Record<string, unknown>>;
 const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) as {
   results: Record<string, string[] | { error: string }>;
 }).results;
@@ -64,17 +71,39 @@ const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "readDta", "as
 const NO_VALUE = ["setWarningHandler"];
 const fns = names.map((n) => scope[n]);
 
-/** Evaluates an example's shown code, then its values (or the code's last expression), as js is evaluated */
+/**
+ * Evaluates an example's shown code, then its values (or the code's last expression), as js is evaluated. The load
+ * line of a sample dataset fetches its published file: the file of datasets/ is read instead, as the demo's [Run]
+ * gives the fetched text to the code (resolveFetches in demo/datasetSource.js)
+ */
 function runShown(d: { code: string; values: string | null }): number[] {
   // (the value of the last statement, as a console and the demo's [Run] give it: a direct eval in the exports' scope)
-  const src = d.values === null ? d.code : `${d.code}\n(${d.values});`;
-  const v = new Function(...names, "__src", "return eval(__src);")(...fns, `{\n${src}\n}`) as number | number[] | Float64Array;
+  const texts: string[] = [];
+  const code = d.code.replace(FETCH_TEXT as RegExp, (_: string, _q: string, url: string) => {
+    if (!url.startsWith(PAGES_DATASETS)) throw new Error(`a fetch of ${url}`);
+    texts.push(readFileSync(path(`datasets/${url.slice(PAGES_DATASETS.length)}`), "utf8"));
+    return fetchedName(texts.length - 1) as string;
+  });
+  const src = d.values === null ? code : `${code}\n(${d.values});`;
+  const vars = texts.map((_, i) => fetchedName(i) as string);
+  const v = new Function(...names, ...vars, "__src", "return eval(__src);")(...fns, ...texts, `{\n${src}\n}`) as number | number[] | Float64Array;
   return typeof v === "number" ? [v] : Array.from(v);
 }
 
-/** Evaluates an example's js with every export in scope and flattens the result to numbers */
-function run(js: string): number[] {
-  const v = new Function(...names, `return (${js});`)(...fns) as number | number[] | Float64Array;
+/** The columns of a sample dataset, read once, as the demo's worker reads them */
+const datasets = new Map<string, unknown>();
+function dataset(id: string): unknown {
+  if (!datasets.has(id)) {
+    const entry = catalog.find((x) => x.id === id);
+    if (!entry) throw new Error(`no dataset ${id} in datasets/catalog.json`);
+    datasets.set(id, (io.readCsv(readFileSync(path(`datasets/${entry.file}`), "utf8"), readOptions[id] ?? {}) as { data: unknown }).data);
+  }
+  return datasets.get(id);
+}
+
+/** Evaluates an example's js with every export in scope (and its dataset's columns as `d`) and flattens the result to numbers */
+function run(js: string, data?: string): number[] {
+  const v = (data ? new Function(...names, "d", `return (${js});`)(...fns, dataset(data)) : new Function(...names, `return (${js});`)(...fns)) as number | number[] | Float64Array;
   return typeof v === "number" ? [v] : Array.from(v);
 }
 
@@ -123,6 +152,19 @@ describe("demo examples", () => {
     }
   });
 
+  it("the examples of the sample datasets name a dataset of the catalog, and their code loads it first", () => {
+    for (const e of examples.filter((x) => x.data !== undefined)) {
+      const entry = catalog.find((x) => x.id === e.data);
+      expect(entry, `${e.id}: dataset ${e.data}`).toBeDefined();
+      expect(e.tab, e.id).toBe("datasets");
+      const url = JSON.stringify(`${PAGES_DATASETS}${entry!.file}`);
+      expect(display[e.id]!.code.split("\n")[0], e.id).toBe(`const d = readCsv(await (await fetch(${url})).text()${e.data === "bank-marketing" ? ', { naStrings: ["NA", "NaN"] }' : ""}).data;`);
+      expect(display[e.id]!.r?.split("\n")[0], e.id).toBe(`d <- read.csv(${url}${e.data === "bank-marketing" ? ', na.strings = c("NA", "NaN")' : ""})`);
+    }
+    // and only they are on the Sample datasets tab
+    for (const e of examples.filter((x) => x.tab === "datasets")) expect(e.data, e.id).toBeDefined();
+  });
+
   it("a tolerance looser than 1e-8 has a written reason (tolNote), and only such a tolerance", () => {
     for (const e of examples) {
       const loose = (e.tol ?? 1e-12) > 1e-8;
@@ -133,7 +175,7 @@ describe("demo examples", () => {
   for (const e of examples) {
     it(`${e.id} matches R`, () => {
       const expected = (rResults[e.id] as string[]).map(parseR);
-      const actual = run(e.js);
+      const actual = run(e.js, e.data);
       expect(actual.length).toBe(expected.length);
       // the code the card shows gives the same numbers, bit for bit (it is what a reader copies)
       const shown = runShown(display[e.id]!);
