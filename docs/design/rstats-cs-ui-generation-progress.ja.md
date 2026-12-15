@@ -1079,3 +1079,19 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run `49439378731` passed on `8acf00f` (artifact `16832911782`). The report shows 1,166 controls without help overall and 989 analysis-role controls, down from 1,174 / 997.
 - TypeScript typecheck, 69 UI tests, localization validation, metadata/schema validation, package/prepack verification, generated sample build, and Chromium LMM / GLMM comparison interactions all passed.
 - Cumulative verified reduction from the earlier 1,262 / 1,085 baseline is now 96 missing-help controls overall and 96 in analysis-role controls.
+
+
+## 2026-12-15 — time-series forecast and stationarity option contracts
+
+- `src/timeseries/forecastSimple.ts`: introduced non-exported, property-documented option interfaces for `rwf`, `ses`, `croston`, `snaive`, `stlf`, `meanf`, and `naive`; added the series and options parameter help. Defaults and required seasonal periods were taken from the function bodies.
+- `src/timeseries/statsTs.ts`: added internal option interfaces and input help for `boxTest` and `decompose`.
+- `src/timeseries/forecastArima.ts`: added internal option interfaces and input help for `ndiffs` and `invBoxCox`.
+- `src/timeseries/stl.ts`: added internal option interfaces and input help for `mstl`, `nsdiffs`, and `ocsbTest`.
+- `src/timeseries/tseries.ts`: added internal option interfaces and input help for `adfTest`, `kpssTest`, and `ppTest`.
+- Commits: `90b7ced`, `8c4771f`, `a526efe`, `356285b`, `e6f9320`. These are type/TSDoc-only changes; runtime implementations and public call shapes remain structurally unchanged. CI / regenerated counts are pending.
+
+### 次の段階
+
+1. Run and inspect the UI metadata pipeline for the current time-series batch, especially the new internal option interfaces and nested property help.
+2. Compare the new analysis-role missing-help count to the latest verified 989; check for overload regressions and package declaration issues.
+3. Continue with the next high-use analysis gaps from the generated report (forecast dispatch, survival fitting, mixed-model consumers); do not add speculative labels or weaken public API coverage.
