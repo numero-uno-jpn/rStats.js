@@ -65,6 +65,30 @@ export interface AccuracyRow {
   TheilU?: number;
 }
 
+/** Training observations and their corresponding in-sample fitted values. */
+interface AccuracyTraining {
+  /** Observed values in the training series. */
+  y: readonly number[];
+  /** Fitted values aligned with the training observations. */
+  fitted: readonly number[];
+}
+
+/** Observations and forecasts for an optional held-out test set. */
+interface AccuracyTestSet {
+  /** Observed values in the test period. */
+  y: readonly number[];
+  /** Forecasts aligned with the test observations. */
+  forecast: readonly number[];
+}
+
+/** Options for forecast accuracy calculations. */
+interface AccuracyOptions {
+  /** Seasonal period used when scaling the mean absolute scaled error (MASE). */
+  frequency?: number;
+  /** Optional held-out observations and their forecasts. */
+  test?: AccuracyTestSet;
+}
+
 /**
  * Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean
  * |y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded
@@ -72,9 +96,11 @@ export interface AccuracyRow {
  * as is a row without an observed error (R stops).
  * Equivalent to `forecast::accuracy()` in R.
  *
+ * @param training Training observations and fitted values used to calculate in-sample accuracy measures.
+ * @param options Seasonal period for MASE and an optional test set for out-of-sample accuracy.
  * @category Time series
  */
-export function accuracy(training: { y: readonly number[]; fitted: readonly number[] }, options: { frequency?: number; test?: { y: readonly number[]; forecast: readonly number[] } } = {}): {
+export function accuracy(training: AccuracyTraining, options: AccuracyOptions = {}): {
   /** The measures on the training data. */
   training: AccuracyRow;
   /** The measures on the test set (when `test` is given). */
