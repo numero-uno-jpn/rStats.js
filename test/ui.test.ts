@@ -331,6 +331,53 @@ describe("framework-neutral UI metadata", () => {
     expect(definition.initialValues).toEqual({ options: { trim: 0, naRm: false } });
   });
 
+  it("treats prototype-sensitive path segments as ordinary own properties", () => {
+    const sourceFunction = manifest.functions.find((item) => item.id === "rstats.descriptive.mean")!;
+    const sourceOverload = sourceFunction.overloads[0]!;
+    const hardenedManifest: UiMetadataManifest = {
+      ...manifest,
+      functions: manifest.functions.map((item) => item.id !== sourceFunction.id ? item : ({
+        ...item,
+        overloads: [{
+          ...sourceOverload,
+          controls: [
+            ...sourceOverload.controls,
+            {
+              path: "options.__proto__.polluted",
+              widget: "text-input",
+              source: "test",
+              label: "Prototype-sensitive key",
+              help: "",
+              required: false,
+              defaultValue: "safe",
+              order: 5,
+            },
+          ],
+        }],
+      })),
+    };
+
+    const definition = resolveUiDefinition(hardenedManifest, sourceFunction.id, "vector");
+    const initialOptions = definition.initialValues.options as Record<string, unknown>;
+    expect(Object.getPrototypeOf(initialOptions)).toBe(Object.prototype);
+    expect(Object.hasOwn(initialOptions, "__proto__")).toBe(true);
+    expect((initialOptions.__proto__ as Record<string, unknown>).polluted).toBe("safe");
+    expect(Object.hasOwn(Object.prototype, "polluted")).toBe(false);
+
+    const built = buildFunctionArguments(definition, {
+      x: [1, 2, 3],
+      "options.__proto__.polluted": "safe",
+    });
+    expect(built.ok).toBe(true);
+    if (built.ok) {
+      const options = built.args[1] as Record<string, unknown>;
+      expect(Object.getPrototypeOf(options)).toBe(Object.prototype);
+      expect(Object.hasOwn(options, "__proto__")).toBe(true);
+      expect((options.__proto__ as Record<string, unknown>).polluted).toBe("safe");
+    }
+    expect(Object.hasOwn(Object.prototype, "polluted")).toBe(false);
+  });
+
   it("builds positional arguments and nested options from flat UI values", () => {
     const definition = resolveUiDefinition(manifest, "mean", "vector");
     const x = [1, 2, 3];
