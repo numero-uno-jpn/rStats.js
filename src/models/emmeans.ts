@@ -161,6 +161,10 @@ export function emmeans(object: object, specs: `~${string}` | readonly string[],
  * (R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the
  * method on the left; `adjust` is the contrasts' default adjustment.
  *
+ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
+ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
+ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
+ *
  * @example
  * ```ts
  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
@@ -171,6 +175,10 @@ export function emmeans(object: object, specs: `~${string}` | readonly string[],
 export function emmeans(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList;
 /**
  * Estimated marginal means of the variables named in `specs` (see the first form).
+ *
+ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
+ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
+ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
  *
  * @example
  * ```ts
@@ -2132,6 +2140,10 @@ export function emtrends(fit: object, specs: `~${string}` | readonly string[], o
  * {@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is
  * the contrasts' default adjustment.
  *
+ * @param fit Supported fitted-model result used to estimate the marginal trends.
+ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
+ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
+ *
  * @example
  * ```ts
  * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
@@ -2141,6 +2153,10 @@ export function emtrends(fit: object, specs: `~${string}` | readonly string[], o
 export function emtrends(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList;
 /**
  * Trends over the variables named in `specs` (see the first form).
+ *
+ * @param fit Supported fitted-model result used to estimate the marginal trends.
+ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
+ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
  *
  * @example
  * ```ts
