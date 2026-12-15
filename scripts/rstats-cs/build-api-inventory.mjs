@@ -392,7 +392,8 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
       const declarations = property.declarations ?? [];
       const declaration = property.valueDeclaration ?? declarations.find((item) =>
         ts.isPropertyDeclaration(item) || ts.isPropertySignature(item));
-      if (!declaration || (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
+      if (!declaration || !relativePath(declaration.getSourceFile().fileName).startsWith("src/") ||
+          (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
       const description = documentationFor(property);
