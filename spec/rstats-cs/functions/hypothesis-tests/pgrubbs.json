@@ -1,0 +1,186 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.pgrubbs",
+    "name": "pgrubbs",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "Statistic value(s).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Sample size.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "type",
+            "position": 3,
+            "type": "number",
+            "required": false,
+            "tsType": "number",
+            "default": 10,
+            "description": "Only 10 is supported (11 and 20 are a RangeError).",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, n: number, type?: number): VectorResult<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Cumulative distribution of the type-10 Grubbs statistic. Vectorised over q.\nEquivalent to R's `outliers::pgrubbs()`. Type 10 only.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pgrubbs",
+      "source": "src/htest/grubbs.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestAnorm.test.ts",
+      "test/grubbsTest.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/grubbs.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/grubbsTest.test.ts",
+        "fixture": "test/fixtures/grubbs.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAnorm",
+        "rFunction": "pgrubbs",
+        "cases": 224
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

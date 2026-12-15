@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Numeric observations to rank; NaN values are handled according to naLast."
+            "description": "Numeric observations to rank; NaN values are handled according to naLast.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -40,7 +44,11 @@
                   "min"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "How equal observations share or receive ranks."
+                "description": "How equal observations share or receive ranks.",
+                "tsType": "TiesMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naLast",
@@ -52,11 +60,23 @@
                   "first",
                   "keep"
                 ],
-                "description": "Where NaN observations appear in the result."
+                "description": "Where NaN observations appear in the result.",
+                "tsType": "\"first\" | \"keep\" | \"last\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "RankOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: RankOptions): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -138,7 +158,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "rank",
-      "source": "src/descriptive/rank.ts"
+      "source": "src/descriptive/rank.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -147,6 +174,43 @@
       "test/fuzz1351-descriptive-basic.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/rank.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "rank",
+        "cases": 89
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "rank",
+        "cases": 28
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nrank([10, 20, 20, 30]);                         // [1, 2.5, 2.5, 4]\nrank([10, 20, 20, 30], { tiesMethod: \"min\" });  // [1, 2, 2, 4]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

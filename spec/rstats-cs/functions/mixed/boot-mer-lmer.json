@@ -1,0 +1,269 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.boot-mer-lmer",
+    "name": "bootMerLmer",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmerResult",
+            "description": "A fit returned by {@link lmer}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "statistic",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MixedBootStatistic<LmerResult>",
+            "description": "The statistic of a fit (R's `FUN`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MixedBootOptions",
+            "default": {},
+            "description": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+            "options": [
+              {
+                "id": "nsim",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The number of bootstrap replicates (R's `nsim`, its B). Default 1, as R's.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "seed",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "useU",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | number",
+                "description": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Ignored when `reForm` is given (as R's bootMer). As in {@link simulateLmer}.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reForm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | string",
+                "description": "The random-effects terms to condition on, as in {@link simulateLmer}: null (all), \"NA\" or \"~0\" (none), or a formula.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmerResult, statistic: MixedBootStatistic<LmerResult>, options?: MixedBootOptions): MixedBootResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The parametric bootstrap of a linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateLmer}, R's random stream), the model refitted to each, and the statistic of every refit.\nEquivalent to R's `lme4::bootMer()`.\n\nThe bootstrap is R's `type = \"parametric\"`. The statistic is a JavaScript function of a fit (R's `FUN`); it may\nreturn an array or an object of numbers. A replicate whose refit or statistic throws is a row of NaN, counted in\n`failures`. The refits are exact optima (as {@link lmer}'s), so the rows differ from R's by lme4's optimisation\ntolerance.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bootMerLmer",
+      "source": "src/models/mixedBoot.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst fit = lmer(\"y ~ 1 + (1 | g)\", { y: [1.2, 2.3, 1.9, 4.1, 3.6, 4.4, 2.2, 2.8, 3.1], g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"] }, { REML: false });\nconst b = bootMerLmer(fit, (f) => ({ sigma: f.sigma, sd: f.varCorr[0].sd[0] }), { nsim: 20, seed: 1 });\nb.t.length; // 20\n```"
+      ],
+      "returns": [
+        "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/mixed135Edge.test.ts",
+      "test/mixedBoot.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/mixedBoot.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mixedBoot.test.ts",
+        "fixture": "test/fixtures/mixedBoot.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-new",
+        "rFunction": "bootMer.lmer",
+        "cases": 79
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

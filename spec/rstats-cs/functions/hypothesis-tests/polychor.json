@@ -1,0 +1,533 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.polychor",
+    "name": "polychor",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "A contingency table (array of rows of counts).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "PolycorOptions & { stdErr: true; }",
+            "description": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+            "options": [
+              {
+                "id": "ML",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stdErr",
+                "type": "boolean",
+                "required": true,
+                "tsType": "true",
+                "default": false,
+                "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: readonly (readonly number[])[], options: PolycorOptions & { stdErr: true; }): PolychorStdErrResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "A contingency table (array of rows of counts).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PolycorOptions | undefined",
+            "description": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+            "options": [
+              {
+                "id": "ML",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stdErr",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: readonly (readonly number[])[], options?: PolycorOptions): PolycorResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Category codes of the first ordinal variable.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Category codes of the second ordinal variable, with the same length as `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "PolycorOptions & { stdErr: true; }",
+            "description": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.",
+            "options": [
+              {
+                "id": "ML",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stdErr",
+                "type": "boolean",
+                "required": true,
+                "tsType": "true",
+                "default": false,
+                "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true; }): PolychorStdErrResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-04",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Category codes of the first ordinal variable.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Category codes of the second ordinal variable, with the same length as `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PolycorOptions | undefined",
+            "description": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+            "options": [
+              {
+                "id": "ML",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stdErr",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.\nPolychoric correlation from a contingency table without requesting standard errors.\nPolychoric correlation of two ordinal variables given as vectors of category codes (see the table form).\nPolychoric correlation from two vectors of ordinal category codes without requesting standard errors.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "polychor",
+      "source": "src/htest/polycor.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Agreement, reliability and factor analysis"
+      ],
+      "examples": [
+        "```ts\npolychor([[20, 8, 1], [5, 30, 9], [2, 6, 25]]).rho; // 0.785882312445335\npolychor([[20, 8, 1], [5, 30, 9], [2, 6, 25]], { ML: true }).rho; // 0.7911463316235798\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3s.test.ts",
+      "test/fuzz1351-tests-htestA2.test.ts",
+      "test/issue266.test.ts",
+      "test/numberLevels.test.ts",
+      "test/polycor.test.ts",
+      "test/polycorML.test.ts",
+      "test/tests1443f.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/polycor.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/polycor.test.ts",
+        "fixture": "test/fixtures/polycor.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2",
+        "rFunction": "polychor",
+        "cases": 66
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

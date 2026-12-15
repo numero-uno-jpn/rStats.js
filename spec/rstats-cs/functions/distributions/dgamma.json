@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Evaluation point(s)."
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "shape",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Gamma shape parameter."
+            "description": "Gamma shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -37,24 +45,44 @@
                 "id": "rate",
                 "type": "number",
                 "required": false,
-                "description": "Rate; defaults to 1 when scale is also omitted."
+                "description": "Rate; defaults to 1 when scale is also omitted.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "scale",
                 "type": "number",
                 "required": false,
-                "description": "Scale; defaults to 1/rate."
+                "description": "Scale; defaults to 1/rate.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "log",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return log density."
+                "description": "Return log density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & GammaParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, shape: number, options?: DensityOptions & GammaParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -140,7 +168,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dgamma",
-      "source": "src/distributions/gamma.ts"
+      "source": "src/distributions/gamma.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -150,6 +185,49 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/gamma.test.ts",
+        "fixture": "test/fixtures/dgamma.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dgamma",
+        "cases": 750
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dgamma",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndgamma(1, 2);              // 0.36787944117144233\ndgamma(1, 2, { rate: 3 }); // 0.44808361531077556\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ],
+      "throws": [
+        "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

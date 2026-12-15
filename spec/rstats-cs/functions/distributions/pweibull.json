@@ -24,14 +24,22 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "shape",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Shape parameter."
+            "description": "Shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -46,25 +54,45 @@
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Positive scale parameter."
+                "description": "Positive scale parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use the lower tail when true; use the upper tail when false."
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "TailOptions & WeibullParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, shape: number, options?: TailOptions & WeibullParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -78,7 +106,6 @@
       "Scalar input returns a scalar. number[] input returns a number[] and Float64Array input returns a Float64Array of the same length.",
       "The positional shape parameter is required; scale defaults to 1.",
       "The CDF is 0 for q ≤ 0 and approaches 1 as q tends to positive infinity.",
-  
       "The implementation has explicit limiting behavior for infinite shape or scale parameters."
     ],
     "statisticalNotes": [
@@ -147,7 +174,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "pweibull",
-      "source": "src/distributions/weibull.ts"
+      "source": "src/distributions/weibull.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -157,6 +191,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simple.test.ts",
+        "fixture": "test/fixtures/pweibull.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pweibull",
+        "cases": 464
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pweibull",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npweibull(1, 2);               // 0.6321205588285577\npweibull(2, 1.5, { scale: 3 }); // 0.41977020402532716\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

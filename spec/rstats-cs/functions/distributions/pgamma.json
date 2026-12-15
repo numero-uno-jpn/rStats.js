@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Evaluation point(s)."
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "shape",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Gamma shape parameter."
+            "description": "Gamma shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -37,31 +45,55 @@
                 "id": "rate",
                 "type": "number",
                 "required": false,
-                "description": "Rate; defaults to 1 when scale is also omitted."
+                "description": "Rate; defaults to 1 when scale is also omitted.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "scale",
                 "type": "number",
                 "required": false,
-                "description": "Scale; defaults to 1/rate."
+                "description": "Scale; defaults to 1/rate.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use lower-tail probability when true."
+                "description": "Use lower-tail probability when true.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret or return log probabilities."
+                "description": "Interpret or return log probabilities.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "GammaParams & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, shape: number, options?: GammaParams & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -154,7 +186,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "pgamma",
-      "source": "src/distributions/gamma.ts"
+      "source": "src/distributions/gamma.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -164,6 +203,49 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/gamma.test.ts",
+        "fixture": "test/fixtures/pgamma.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pgamma",
+        "cases": 758
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pgamma",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npgamma(2, 2);              // 0.5939941502901619\npgamma(2, 2, { rate: 3 }); // 0.9826487347633355\npgamma(2, 2, { scale: 3 }); // 0.14430480161234657\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ],
+      "throws": [
+        "RangeError if both `rate` and `scale` are given and `scale` is not `1 / rate`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

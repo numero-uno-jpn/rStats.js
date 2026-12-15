@@ -1,0 +1,225 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.meanf",
+    "name": "meanf",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric time-series observations.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SimpleForecastOptions",
+            "default": {},
+            "description": "See {@link SimpleForecastOptions}.",
+            "options": [
+              {
+                "id": "h",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "Number of future observations to forecast. Default 10.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], options?: SimpleForecastOptions): SimpleForecast",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Forecasts by the mean (forecast's `meanf()`): intervals mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n). A horizon `h`\nbelow 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::meanf()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "meanf",
+      "source": "src/timeseries/forecastSimple.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/compare134.test.ts",
+      "test/degenerate134-ts.test.ts",
+      "test/forecastSimple.test.ts",
+      "test/fuzz1351-timeseries-fcutil.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastSimple.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "meanf",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcutil",
+        "rFunction": "meanf",
+        "cases": 50
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcutil",
+        "rFunction": "tsCV",
+        "cases": 53
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

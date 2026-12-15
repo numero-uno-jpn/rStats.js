@@ -1,0 +1,156 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.nls-anova",
+    "name": "nlsAnova",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "NlsResult[]",
+            "description": "Two or more nested fits to the same observations.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(...fits: NlsResult[]): NlsAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Analysis of variance for nested nonlinear least-squares fits. Equivalent to R's `anova.nls()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "nlsAnova",
+      "source": "src/models/nls.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst data = { x: [1, 2, 3, 4, 5], y: [2, 3, 5, 7, 8] };\nconst small = nls(\"y ~ a * x\", data, { start: { a: 1 } });\nconst large = nls(\"y ~ a * x + b\", data, { start: { a: 1, b: 0 } });\nnlsAnova(small, large);\n```"
+      ],
+      "returns": [
+        "The sequential F-test table."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-regression-nls.test.ts",
+      "test/nls.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/nls.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/nls.test.ts",
+        "fixture": "test/fixtures/nls.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-nls",
+        "rFunction": "anova.nls",
+        "cases": 33
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

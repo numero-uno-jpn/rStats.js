@@ -1,0 +1,209 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.accuracy",
+    "name": "accuracy",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "training",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AccuracyTraining",
+            "description": "Training observations and fitted values used to calculate in-sample accuracy measures.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AccuracyOptions",
+            "default": {},
+            "description": "Seasonal period for MASE and an optional test set for out-of-sample accuracy.",
+            "options": [
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Seasonal period used when scaling the mean absolute scaled error (MASE).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "test",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "AccuracyTestSet",
+                "description": "Optional held-out observations and their forecasts.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(training: AccuracyTraining, options?: AccuracyOptions): { training: AccuracyRow; test?: AccuracyRow; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean\n|y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded\n(half to even, as R's); a frequency below 1 is an error (R's ts() stops at 0 and below, and R's lag rounds 0.5 to 0),\nas is a row without an observed error (R stops).\nEquivalent to `forecast::accuracy()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "accuracy",
+      "source": "src/timeseries/forecastUtils.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2f.test.ts",
+      "test/forecastSimple.test.ts",
+      "test/fuzz1351-timeseries-fcutil.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/forecastSimple.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-fcutil",
+        "rFunction": "accuracy",
+        "cases": 51
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

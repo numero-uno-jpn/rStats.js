@@ -1,0 +1,165 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.gamma",
+    "name": "gamma",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Argument.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(x: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Gamma function. Equivalent to R's `gamma()`. Takes a single number.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "gamma",
+      "source": "src/special/gamma.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\ngamma(5);    // 24\ngamma(0.5);  // 1.7724538509055159 (sqrt(pi))\n```"
+      ],
+      "returns": [
+        "Gamma(x). `NaN` at zero and negative integers; `Infinity` on overflow."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/extradist.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/fuzz1351-special-fns.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/review47.test.ts",
+      "test/special.test.ts",
+      "test/thresholds.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/special.json",
+      "test/fixtures/gamma.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/special.test.ts",
+        "fixture": "test/fixtures/gamma.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "gamma",
+        "cases": 2
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/special.json",
+        "experiment": "fuzz1351-special-fns",
+        "rFunction": "gamma",
+        "cases": 117
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

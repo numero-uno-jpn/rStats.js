@@ -1,0 +1,513 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.solve",
+    "name": "solve",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "a",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "b",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "undefined",
+            "description": "Omit (or pass `undefined`) to compute the inverse.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SolveOptions | undefined",
+            "description": "See {@link SolveOptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "Number.EPSILON",
+                "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(a: MatrixInput, b?: undefined, options?: SolveOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "a",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "b",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+            "description": "The right-hand side vector, with as many elements as `a` has rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SolveOptions | undefined",
+            "description": "See {@link SolveOptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "Number.EPSILON",
+                "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "numeric-vector",
+        "tsSignature": "(a: MatrixInput, b: Float64Array | readonly number[], options?: SolveOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "a",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "b",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "The right-hand side matrix (array of rows), with as many rows as `a`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SolveOptions | undefined",
+            "description": "See {@link SolveOptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "Number.EPSILON",
+                "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(a: MatrixInput, b: MatrixInput, options?: SolveOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-04",
+        "arguments": [
+          {
+            "id": "a",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "b",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": false,
+            "tsType": "VectorOrMatrix | undefined",
+            "description": "The right-hand side, a vector or a matrix. Omit to compute the inverse.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SolveOptions | undefined",
+            "description": "See {@link SolveOptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "Number.EPSILON",
+                "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "numeric-vector-or-rows",
+        "tsSignature": "(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Inverse of a square matrix. Equivalent to R's `solve(a)`.\n\nUses an LU decomposition with partial pivoting. Throws if the matrix is exactly singular or if its estimated\nreciprocal condition number is below `tol` (the check is skipped for matrices with `NaN` or infinite values).\nSolves the linear system `a x = b` for a vector `b`, as R's `solve(a, b)`.\n\nThrows if `a` is exactly singular or its estimated reciprocal condition number is below `tol`.\nSolves the linear system `a x = b` for a matrix `b`.\nSolves the linear system `a x = b`, or inverts `a` when `b` is omitted.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "solve",
+      "source": "src/linalg/solve.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nsolve([[2, 1], [1, 3]]); // [[0.6, -0.2], [-0.2, 0.4]]\n```",
+        "```ts\nsolve([[2, 1], [1, 3]], [3, 5]); // [0.8, 1.4]\n```"
+      ],
+      "returns": [
+        "The inverse of `a` as an array of rows.",
+        "The solution `x` as a vector.",
+        "The solution `x` as an array of rows.",
+        "A vector if `b` is a vector, otherwise an array of rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/core129multivariate.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/errors.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/guide09.test.ts",
+      "test/issue128.test.ts",
+      "test/issue131.test.ts",
+      "test/issue191.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/linalg-invariants.test.ts",
+      "test/review1444.test.ts",
+      "test/review31.test.ts",
+      "test/review49.test.ts",
+      "test/solve.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/solve.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/solve.test.ts",
+        "fixture": "test/fixtures/solve.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "solve",
+        "cases": 42
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "solve",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.arma-acf",
+    "name": "armaAcf",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "ar",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "readonly number[]",
+            "default": [],
+            "description": "Autoregressive coefficients.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "ma",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "readonly number[]",
+            "default": [],
+            "description": "Moving-average coefficients.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ArmaAcfOptions",
+            "default": {},
+            "description": "See {@link ArmaAcfOptions}; selects the maximum lag and ACF versus PACF.",
+            "options": [
+              {
+                "id": "lagMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "max(p, q + 1)",
+                "description": "The largest lag. Default `max(p, q + 1)`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "pacf",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "The partial autocorrelations at lags 1..lagMax instead. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(ar?: readonly number[], ma?: readonly number[], options?: ArmaAcfOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The theoretical autocorrelations (lags 0..lagMax) or partial autocorrelations (lags 1..lagMax) of a stationary ARMA\nprocess x_t = sum ar_i x_{t-i} + e_t + sum ma_j e_{t-j}. Equivalent to R's `ARMAacf()`. Unlike R, a non-stationary AR\npart is an error (R returns the formal solution, such as 1.1^k) and lagMax 0 gives [1] (R: two values) or an empty\npacf (R crashes).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "armaAcf",
+      "source": "src/timeseries/armaTools.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\narmaAcf([1, -0.25], [1], { lagMax: 3 }); // [1, 0.875, 0.625, 0.40625]\narmaAcf([0.8], [], { lagMax: 1, pacf: true }); // [0.8]\n```"
+      ],
+      "throws": [
+        "RangeError for an empty model, missing coefficients, a non-stationary AR part or a negative lagMax."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/guide10.test.ts",
+      "test/ts132arma.test.ts",
+      "test/ts132edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/guide10.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide10.test.ts",
+        "fixture": "test/fixtures/guide10.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "ARMAacf",
+        "cases": 74
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

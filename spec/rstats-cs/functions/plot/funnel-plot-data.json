@@ -1,0 +1,262 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.funnel-plot-data",
+    "name": "funnelPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MetaResult | RmaResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FunnelPlotDataOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The level of the pseudo confidence region. Default `0.95`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reference",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"common\" | \"random\" | number",
+                "default": "common",
+                "description": "The centre of the region: `\"common\"` (default, as meta's funnel), `\"random\"`, or a number.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contours",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Levels of a contour-enhanced funnel plot (Peters et al. 2008), around `contourCentre`, such as `[0.9, 0.95,\n0.99]`. Default none.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contourCentre",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The centre of the contours (the null effect). Default `0`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 50,
+                "description": "The number of standard errors of the region's outline. Default `50`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: MetaResult | RmaResult, options?: FunnelPlotDataOptions): { layers: { studies: { x: number; y: number; }[]; region: { y: number; xmin: number; xmax: number; }[]; reference: { x: number; y: number; }[]; contours: { level: number; y: number; xmin: number; xmax: number; }[]; }; meta: { xLabel: string; yLabel: string; reference: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a funnel plot from a {@link MetaResult} or an {@link rma} fit: the studies' estimates against their\nstandard errors (plot the y axis reversed, 0 at the top), the reference line and the pseudo confidence region\nreference +- z se for se from 0 to the largest standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x` = estimate, `y` = standard error); `region` (`y`, `xmin`, `xmax`); `reference` (two points\nof the vertical line); `contours` (`level`, `y`, `xmin`, `xmax`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "funnelPlotData",
+      "source": "src/plot/meta.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nfunnelPlotData(metagen([0.2, 0.5, -0.1, 0.3], [0.1, 0.2, 0.15, 0.3])).layers.region.length; // 50\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/options134.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/plotdata.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plot.test.ts",
+        "fixture": "test/fixtures/plotdata.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

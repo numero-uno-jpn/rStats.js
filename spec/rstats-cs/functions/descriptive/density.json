@@ -1,0 +1,368 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.density",
+    "name": "density",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numeric sample for kernel density estimation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KernelDensityOptions",
+            "default": {},
+            "description": "See {@link KernelDensityOptions}; controls bandwidth, kernel, evaluation grid, and weights.",
+            "options": [
+              {
+                "id": "bw",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "number | string",
+                "default": "nrd0",
+                "description": "The bandwidth (the kernel's standard deviation): a positive number, or the rule `\"nrd0\"` (default, {@link bwNrd0})\nor `\"nrd\"` ({@link bwNrd}), in any case (as R). R's `\"ucv\"`, `\"bcv\"` and `\"SJ\"` are not offered (an error).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The bandwidth is `adjust * bw`. Default `1`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "kernel",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "gaussian",
+                "description": "The kernel; a unique prefix is accepted (as R). Default `\"gaussian\"`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "default": 1,
+                "description": "Weights of the observations, non-negative and finite, one per value of `x` (before missing values are removed).\nDefault: 1 / n each. As in R, weights that do not sum to 1 are used as given (with a warning), and the automatic\nbandwidth ignores the weights (with a warning, unless they are all equal). With `naRm`, the weights of the missing\nvalues are dropped and, when the weights summed to 1, the others are rescaled to sum 1 (as R).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 512,
+                "description": "The number of equally spaced output points. Default `512`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "from",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The first output point. Default: the smallest value minus `cut * bw`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "to",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The last output point. Default: the largest value plus `cut * bw`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cut",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "How many bandwidths beyond the data the default `from` and `to` reach. Default `3`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Remove missing values (NaN) first. Default `false`: a missing value is an error (as R).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, options?: KernelDensityOptions): KernelDensityResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Kernel density estimate at equally spaced points. Equivalent to R's `density()`. The same\nbinned approximation (linear binning on a grid, convolution by FFT, linear interpolation), so the values are R's to\nrounding, not the exact kernel sums (those differ by up to about 1e-3 of the peak, more for the rectangular kernel).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "density",
+      "source": "src/descriptive/density.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nconst d = density([1.2, 2.3, 2.9, 3.1, 4.8]);\nd.x.length; // 512\nd.bw;       // bwNrd0 of the data\n```"
+      ],
+      "throws": [
+        "RangeError for a missing value without `naRm`, fewer than 2 values with an automatic bandwidth, a bandwidth\nthat is not positive, invalid weights or an unknown kernel."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-descriptive.test.ts",
+      "test/fuzz135-descdist.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/plot.test.ts",
+      "test/plotstats.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/plotstats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/plotstats.test.ts",
+        "fixture": "test/fixtures/plotstats.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "density",
+        "cases": 130
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "hist",
+        "cases": 98
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "density",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

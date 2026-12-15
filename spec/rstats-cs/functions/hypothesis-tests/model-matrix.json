@@ -1,0 +1,244 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.model-matrix",
+    "name": "modelMatrix",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "A formula such as `\"y ~ A * B\"`, `\"y ~ x + A - 1\"` or `\"~ A\"`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ModelMatrixOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, ContrastName>",
+                "default": "contr.treatment",
+                "description": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: ModelMatrixOptions): ModelMatrixResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The model matrix of a formula on a data frame, with the attributes of R's `terms()`. Equivalent to R's\n`model.matrix(formula, data)`. With `contrasts.arg`, together with `attr(terms(formula), ...)`.\n\nRows with a missing value (`null`, or `NaN` in a numeric column) in any variable of the formula are dropped first.\nStrings are factors of the values in the rows kept (sorted by code point), unless `levels` gives the levels, which\nare then all kept even without a row (their columns are 0); booleans are factors with always the two levels FALSE\nand TRUE; numbers are numeric. The response may be of any type: it only drops its rows with a missing value.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "modelMatrix",
+      "source": "src/models/modelMatrix.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst m = modelMatrix(\"y ~ A\", { y: [1, 2, 3, 4], A: [\"a\", \"b\", \"a\", \"b\"] });\nm.colNames; // [\"(Intercept)\", \"Ab\"]\nm.x;        // [[1, 0], [1, 1], [1, 0], [1, 1]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-Banova.test.ts",
+      "test/issue452.test.ts",
+      "test/issue453.test.ts",
+      "test/issue454.test.ts",
+      "test/issue461.test.ts",
+      "test/issue462.test.ts",
+      "test/metaAnalysis.test.ts",
+      "test/modelMatrix.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/modelMatrix.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/modelMatrix.test.ts",
+        "fixture": "test/fixtures/modelMatrix.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "model.matrix",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Banova",
+        "rFunction": "model.matrix",
+        "cases": 54
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

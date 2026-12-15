@@ -1,0 +1,383 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.tmerge",
+    "name": "tmerge",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data1",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The base data (first call), or the result of an earlier call.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data2",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data with the times and values of the operations.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TmergeOptions",
+            "description": "See {@link TmergeOptions}.",
+            "options": [
+              {
+                "id": "id",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The subject identifier: a column name, in both data sets.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ops",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, TmergeOperation>",
+                "description": "The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tstart",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "First call: the column of `data1` with each subject's start (default 0).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "default"
+                ]
+              },
+              {
+                "id": "tstop",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "idname",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "First call: the name of the created id column (R's option idname). Default the `id` column's.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tstartname",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "tstart",
+                "description": "First call: the name of the start column (R's tstartname). Default `\"tstart\"`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tstopname",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "tstop",
+                "description": "First call: the name of the stop column (R's tstopname). Default `\"tstop\"`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "delay",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Whether a missing tdc value is dropped (the last value carried forward). Default true.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tdcstart",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(data1: DataFrame, data2: DataFrame, options: TmergeOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Build (tstart, tstop] data with time-dependent covariates and events. Equivalent to R's `survival::tmerge()`. The\nfirst call makes one interval per subject of `data1` (its `tstart`, default 0, to its `tstop`, default the\nsubject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval\nsplits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last\nstop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are\ndropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. The counts of the match\ntypes are in {@link tmergeCounts}.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "tmerge",
+      "source": "src/models/survSplit.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst base = { id: [1, 2], futime: [10, 20], status: [1, 0] };\nconst t1 = tmerge(base, base, { id: \"id\", ops: { death: { type: \"event\", time: \"futime\", value: \"status\" } } });\nconst lab = { id: [1, 2], day: [4, 3], v: [2.2, 3.3] };\nconst t2 = tmerge(t1, lab, { id: \"id\", ops: { v: { type: \"tdc\", time: \"day\", value: \"v\" } } });\nt2.tstart; // [0, 4, 0, 3]\nt2.v;      // [NaN, 2.2, NaN, 3.3]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/debug144-survival.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/guide04.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide04.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide04.test.ts",
+        "fixture": "test/fixtures/guide04.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "tmerge",
+        "cases": 227
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

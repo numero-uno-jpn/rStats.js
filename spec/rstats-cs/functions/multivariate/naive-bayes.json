@@ -1,0 +1,423 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.naive-bayes",
+    "name": "naiveBayes",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "- `\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "- the training rows: the class column and the predictors",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "NaiveBayesOptions | undefined",
+            "description": "- Laplace smoothing, explicit categorical levels, and missing-value handling.",
+            "options": [
+              {
+                "id": "laplace",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DataFrame | readonly (readonly number[])[]",
+            "description": "- predictor columns, or a numeric matrix with one row per training observation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly Cell[]",
+            "description": "- the class label for each row of `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "(NaiveBayesOptions & { names?: readonly string[]; }) | undefined",
+            "description": "- optional categorical level order, Laplace smoothing, and missing-value handling.",
+            "options": [
+              {
+                "id": "laplace",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "Laplace smoothing of the categorical predictors (e1071's `laplace`): added to every count. Default 0",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The levels of categorical columns (and of the class), in order; otherwise their sorted distinct values",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "names",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.\nA naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by\n`names`) and the classes, as e1071's `naiveBayes(x, y)`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "naiveBayes",
+      "source": "src/multivariate/naiveBayes.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [\"a\", \"a\", \"b\", \"b\", \"b\", \"a\"], x1: [1, 2, 3, 4, 5.5, 1.5], x2: [\"u\", \"v\", \"u\", \"u\", \"v\", \"v\"] };\nconst fit = naiveBayes(\"y ~ .\", data);\nnaiveBayesPredict(fit, { x1: [1.2, 4.8], x2: [\"u\", \"v\"] });   // [\"a\", \"b\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster138.test.ts",
+      "test/glm1443-deep-naivebayes.test.ts",
+      "test/nan1445.test.ts",
+      "test/review1444.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cluster138.json",
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cluster138.test.ts",
+        "fixture": "test/fixtures/cluster138.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-cluster",
+        "rFunction": "naiveBayes",
+        "cases": 47
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-clusteredge",
+        "rFunction": "naiveBayes",
+        "cases": 47
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "naiveBayes",
+        "cases": 24
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

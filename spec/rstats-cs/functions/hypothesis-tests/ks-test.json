@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "First sample; NaN values are dropped."
+            "description": "First sample; NaN values are dropped.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "y",
             "position": 2,
             "type": "sample-or-cdf",
             "required": true,
-            "description": "A continuous cumulative distribution function or a second sample."
+            "description": "A continuous cumulative distribution function or a second sample.",
+            "tsType": "((q: number) => number) | Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -42,7 +50,11 @@
                   "omit",
                   "fail"
                 ],
-                "description": "Formula-form action for rows with missing formula variables."
+                "description": "Formula-form action for rows with missing formula variables.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "alternative",
@@ -58,17 +70,33 @@
                   "g"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Alternative hypothesis; one-sided alternatives compare empirical CDF direction."
+                "description": "Alternative hypothesis; one-sided alternatives compare empirical CDF direction.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "exact",
                 "type": "boolean",
                 "required": false,
-                "description": "Request exact p-value; omission selects exactness according to sample size and ties."
+                "description": "Request exact p-value; omission selects exactness according to sample size and ties.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "KsTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, y: ((q: number) => number) | Sample, options?: KsTestOptions): KsTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       },
       {
         "id": "formula-data-frame",
@@ -79,14 +107,22 @@
             "position": 1,
             "type": "formula",
             "required": true,
-            "description": "Formula of the form y ~ g, where g has exactly two levels."
+            "description": "Formula of the form y ~ g, where g has exactly two levels.",
+            "tsType": "string",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "data",
             "position": 2,
             "type": "data-frame",
             "required": true,
-            "description": "Column-oriented data frame containing the response and grouping variables."
+            "description": "Column-oriented data frame containing the response and grouping variables.",
+            "tsType": "DataFrame",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -105,7 +141,11 @@
                   "omit",
                   "fail"
                 ],
-                "description": "Action for rows with missing formula variables."
+                "description": "Action for rows with missing formula variables.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "alternative",
@@ -121,17 +161,33 @@
                   "g"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Alternative hypothesis."
+                "description": "Alternative hypothesis.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "exact",
                 "type": "boolean",
                 "required": false,
-                "description": "Request exact p-value; omission selects exactness according to sample sizes and ties."
+                "description": "Request exact p-value; omission selects exactness according to sample sizes and ties.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "KsTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: KsTestOptions): KsTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -351,7 +407,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "ksTest",
-      "source": "src/htest/ksTest.ts"
+      "source": "src/htest/ksTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -364,6 +427,43 @@
       "test/fixtures/ksTest.json",
       "test/fixtures/htest_ksTest.scipy.json"
     ],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/htest-basic.test.ts",
+        "fixture": "test/fixtures/ksTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "ks.test",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "ks.test",
+        "cases": 10
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst x = [0.61, -1.2, 0.33, 1.57, -0.42, 0.08, -0.85, 1.1];\nksTest(x, (q) => pnorm(q)).pValue; // 0.9716870044206776\nksTest(x, [0.9, 2.1, 1.4, 2.8, 1.7, 0.4]).statistic; // 0.625\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

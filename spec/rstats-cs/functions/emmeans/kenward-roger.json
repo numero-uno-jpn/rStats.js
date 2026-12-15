@@ -1,0 +1,157 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.kenward-roger",
+    "name": "kenwardRoger",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmerResult",
+            "description": "The object returned by lmer (not a copy).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: LmerResult): KenwardRoger",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nThe values do not depend on the units of the data. pbkrtest's do where the information of the variance parameters\nis nearly singular in the units of the data (a random slope of a covariate near 1e-4 or 1000, say): it then takes a\ngeneralised inverse (its smallest absolute eigenvalue at most 1e-10), which drops that variance, or fails (\"system\nis computationally singular\"); rStats.js's values are R's with the covariate in units near 1.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kenwardRoger",
+      "source": "src/models/kenwardRoger.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ],
+      "examples": [
+        "```ts\nconst d = {\n  y: [9.1, 10.2, 11.0, 8.7, 9.9, 11.4, 10.3, 11.1, 12.6, 9.5, 10.8, 11.9],\n  t: [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2],\n  s: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"],\n};\nconst kr = kenwardRoger(lmer(\"y ~ t + (1 | s)\", d));\nkr.ddf([[0, 1]]); // the df of the slope\n```"
+      ],
+      "returns": [
+        "The adjusted covariance, W and the df function."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/fuzz1351-emmeans-krprep.test.ts",
+      "test/mixed1443.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans123.json",
+      "test/fixtures/fuzz1351/emmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/emmeans123.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-krprep",
+        "rFunction": "vcovAdj",
+        "cases": 48
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

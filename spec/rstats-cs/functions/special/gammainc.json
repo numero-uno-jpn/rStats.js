@@ -1,0 +1,183 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.gammainc",
+    "name": "gammainc",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Nonnegative argument at which to evaluate the incomplete gamma function.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "a",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Positive shape parameter of the gamma function.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(x: number, a: number): GammaincResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The non-regularized incomplete gamma functions gamma(a, x) and Gamma(a, x) and their logs.\nEquivalent to `pracma::gammainc()` in R. `pracma::gammainc(x, a)` returns them as `lowinc` and `uppinc`;\nin base R they are `pgamma(x, a) * gamma(a)` and `pgamma(x, a, lower.tail = FALSE) * gamma(a)`.\nAll four are `NaN` for `x < 0` and for `a <= 0`. For `a = Infinity` they are the limits: `lower` 0 for `x <= 1` and\n`Infinity` above, `upper` `Infinity` (0 at `x = Infinity`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "gammainc",
+      "source": "src/special/extra.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\ngammainc(2, 3).lower; // 0.6466471676338731 (2 - 10 e^-2)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/fuzz1351-special-fns.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/review50.test.ts",
+      "test/specialextra.test.ts",
+      "test/thresholds.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/special.json",
+      "test/fixtures/gammainc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/specialextra.test.ts",
+        "fixture": "test/fixtures/gammainc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "gammainc",
+        "cases": 4
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/special.json",
+        "experiment": "fuzz1351-special-fns",
+        "rFunction": "gammainc",
+        "cases": 168
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

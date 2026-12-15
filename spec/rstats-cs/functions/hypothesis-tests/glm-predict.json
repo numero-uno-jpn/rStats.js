@@ -1,0 +1,259 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-predict",
+    "name": "glmPredict",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "given",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "The fitted generalized linear model.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmPredictOptions",
+            "default": {},
+            "description": "See {@link GlmPredictOptions}; includes new predictor values and the prediction scale.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "DataFrame | MatrixInput | Sample",
+                "description": "New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its offset() terms, and the\noffset column if the fit's offset named one, are evaluated on it).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newoffset",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "Sample",
+                "default": 0,
+                "description": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "default": "link",
+                "description": "`\"link\"` (default; the linear predictor) or `\"response\"` (the mean).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dispersion",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Dispersion for the standard errors instead of the summary's.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(given: GlmResult, options?: GlmPredictOptions): { fit: number[]; seFit: number[]; nonEstimable?: number[]; warnings?: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a generalized linear model with their standard errors, for a `glm` fit. Equivalent to R's\n`predict(fit, newdata, type, se.fit = TRUE)`. Aliased columns are left out, as R does.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmPredict",
+      "source": "src/models/glm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nglmPredict(fit, { newdata: [7] }); // { fit: [4.2491], seFit: [3.3878] }\nglmPredict(fit, { newdata: [7], type: \"response\" }).fit; // [0.98592]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/degenerate134-models.test.ts",
+      "test/fitState.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/glm.test.ts",
+      "test/glmformula.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/issue174.test.ts",
+      "test/issue175.test.ts",
+      "test/issue349.test.ts",
+      "test/issue395.test.ts",
+      "test/naaction143review.test.ts",
+      "test/review63.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/formula122.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/formula122.test.ts",
+        "fixture": "test/fixtures/formula122.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

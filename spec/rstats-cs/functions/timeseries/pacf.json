@@ -1,0 +1,222 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.pacf",
+    "name": "pacf",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "input",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "Numeric time series (a vector or the matrix form accepted by the API).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PacfOptions",
+            "default": {},
+            "description": "See {@link PacfOptions}; controls the lag range and missing-value handling.",
+            "options": [
+              {
+                "id": "lagMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum positive lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 1\nafter that (one observation, or 0.5) is an error.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "tsType": "AcfNaAction",
+                "description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
+                "acceptedValues": [
+                  "fail",
+                  "pass"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(input: readonly (readonly number[])[] | readonly number[], options?: PacfOptions): AcfResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes partial autocorrelation of a univariate series with the Durbin–Levinson recursion.\nEquivalent to R's `stats::pacf()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pacf",
+      "source": "src/timeseries/acf.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/check1351Fixes-p2f.test.ts",
+      "test/degenerate134-ts.test.ts",
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/acf.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/acf.test.ts",
+        "fixture": "test/fixtures/acf.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "pacf",
+        "cases": 15
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "pacf",
+        "cases": 65
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

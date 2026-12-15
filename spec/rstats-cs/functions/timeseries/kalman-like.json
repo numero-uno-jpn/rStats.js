@@ -1,0 +1,235 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.kalman-like",
+    "name": "kalmanLike",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Observed time series; missing values are skipped by the filter.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "mod",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "StateSpaceModel",
+            "description": "State-space model containing transition, observation, and covariance matrices.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KalmanOptions",
+            "default": {},
+            "description": "See {@link KalmanOptions}; controls the diffuse-initialization mode.",
+            "options": [
+              {
+                "id": "nit",
+                "type": "number",
+                "required": false,
+                "tsType": "-1 | 0",
+                "default": 0,
+                "description": "-1 predicts before every observation (StructTS); 0 (default) uses the model's a and Pn for the first (arima).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "update",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also return the model advanced to the end of the series. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], mod: StateSpaceModel, options?: KalmanOptions): KalmanLikeResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The likelihood of a series under a state-space model by the Kalman filter (missing values skipped). Equivalent to\nR's `KalmanLike()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kalmanLike",
+      "source": "src/timeseries/kalman.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconst mod = { T: [[1]], Z: [1], h: 0.5, V: [[0.3]], a: [1.2], P: [[2]], Pn: [[2]] };\nkalmanLike([1.2, 0.8, 1.9, 2.2, 1.7, 2.6, 3.1, 2.8], mod); // { Lik: -0.42361, s2: 0.35490 }\n```"
+      ],
+      "throws": [
+        "RangeError for a model of inconsistent shapes or nit other than -1 and 0."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-kalman.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132kalman.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132edge.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-edge"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-kalman",
+        "rFunction": "KalmanLike",
+        "cases": 72
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pwilcox",
+    "name": "pwilcox",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "numeric-input",
+            "required": true,
+            "tsType": "T",
+            "description": "- Quantile(s): a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "m",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Size of the first sample.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Size of the second sample.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "TailOptions",
+            "default": {},
+            "description": "- `lowerTail` and `logP` (see {@link TailOptions}).",
+            "options": [
+              {
+                "id": "lowerTail",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "If `true`, probabilities are P[X <= x]; if `false`, P[X > x]. Default `true`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "logP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, probabilities are given (to `q*`) and returned (from `p*`) as log(p). Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, m: number, n: number, options?: TailOptions): VectorResult<T>",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Distribution function of the distribution of the Wilcoxon rank sum statistic (Mann-Whitney U). Equivalent to R's `pwilcox(q, m, n, lower.tail = TRUE, log.p = FALSE)`.\n\nUnlike R, memory use grows only with the range of the statistic (at most `m * n / 2`), so large samples such as `m = n = 500` work.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-result",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pwilcox",
+      "source": "src/distributions/wilcox.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npwilcox(5, 4, 6);                       // 0.08571428571428572\npwilcox(18, 4, 6, { lowerTail: false }); // 0.08571428571428572\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ],
+      "throws": [
+        "RangeError if `m` and `n` are so large that the required table cannot be allocated or would take more than\n2^29 steps to build (min(m, n) times its length; about 6 to 8 s), or that the table loses its accuracy (near the\ncenter for m = n >= 550 or so; the tails stay available)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/glm1443-distributions.test.ts",
+      "test/issue145.test.ts",
+      "test/issue37.test.ts",
+      "test/rank.test.ts",
+      "test/rev45.test.ts",
+      "test/review45.test.ts",
+      "test/review46.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/pwilcox.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rank.test.ts",
+        "fixture": "test/fixtures/pwilcox.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pwilcox",
+        "cases": 197
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pwilcox",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

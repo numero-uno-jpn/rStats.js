@@ -27,14 +27,22 @@
             ],
             "notes": [
               "The formula parser and model-matrix grammar define the supported terms."
-            ]
+            ],
+            "tsType": "string",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "data",
             "position": 2,
             "type": "data-frame",
             "required": true,
-            "description": "Object containing the columns referenced by the formula, weights, and offset."
+            "description": "Object containing the columns referenced by the formula, weights, and offset.",
+            "tsType": "DataFrame",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -172,7 +180,11 @@
                     "conditional": "family == negative.binomial",
                     "description": "Marks theta as estimated by maximum likelihood; dispersion is then fixed at 1."
                   }
-                ]
+                ],
+                "tsType": "GlmFamilyName | GlmFamilySpec",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "link",
@@ -255,7 +267,11 @@
                 "notes": [
                   "For the quasi family, only its explicitly listed links are available.",
                   "A power-link object is supported only for quasi and negative.binomial families."
-                ]
+                ],
+                "tsType": "GlmLink",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "weights",
@@ -274,7 +290,11 @@
                     "message": "Prior weights must be non-negative and finite.",
                     "severity": "error"
                   }
-                ]
+                ],
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "offset",
@@ -293,7 +313,11 @@
                     "message": "Offsets must be finite.",
                     "severity": "error"
                   }
-                ]
+                ],
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naAction",
@@ -310,13 +334,21 @@
                   "widget": "select",
                   "group": "data",
                   "order": 5
+                },
+                "tsType": "NaAction",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
                 "id": "start",
                 "type": "sample-vector",
                 "required": false,
-                "description": "Starting coefficients in model-matrix column order, including the intercept when present."
+                "description": "Starting coefficients in model-matrix column order, including the intercept when present.",
+                "tsType": "Sample",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "epsilon",
@@ -336,6 +368,10 @@
                   "widget": "number",
                   "group": "fitting",
                   "order": 6
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -356,6 +392,10 @@
                   "widget": "integer",
                   "group": "fitting",
                   "order": 7
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -367,6 +407,10 @@
                   "widget": "advanced-object",
                   "group": "factor-coding",
                   "order": 8
+                },
+                "tsType": "Record<string, import(\"./modelMatrix.js\").ContrastName> | undefined",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -378,12 +422,24 @@
                   "widget": "advanced-object",
                   "group": "factor-coding",
                   "order": 9
+                },
+                "tsType": "Record<string, readonly string[]> | undefined",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               }
-            ]
+            ],
+            "tsType": "GlmFormulaOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
         ],
-        "resultType": "glm-formula-result"
+        "resultType": "glm-formula-result",
+        "tsSignature": "(formula: string, data: DataFrame, options?: GlmFormulaOptions): GlmFormulaResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       },
       {
         "id": "matrix",
@@ -395,7 +451,11 @@
             "type": "numeric-matrix-or-vector",
             "required": true,
             "description": "Predictor design matrix or one-predictor vector. NaN values mark rows handled by naAction.",
-            "allowNaN": true
+            "allowNaN": true,
+            "tsType": "MatrixInput | Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "y",
@@ -403,7 +463,11 @@
             "type": "numeric-vector-or-matrix",
             "required": true,
             "description": "Numeric response vector, or a two-column successes/failures matrix for binomial families. NaN values mark rows handled by naAction.",
-            "allowNaN": true
+            "allowNaN": true,
+            "tsType": "MatrixInput | Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -541,7 +605,11 @@
                     "conditional": "family == negative.binomial",
                     "description": "Marks theta as estimated by maximum likelihood; dispersion is then fixed at 1."
                   }
-                ]
+                ],
+                "tsType": "GlmFamilyName | GlmFamilySpec",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "link",
@@ -624,7 +692,11 @@
                 "notes": [
                   "For the quasi family, only its explicitly listed links are available.",
                   "A power-link object is supported only for quasi and negative.binomial families."
-                ]
+                ],
+                "tsType": "GlmLink",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "weights",
@@ -643,7 +715,11 @@
                     "message": "Prior weights must be non-negative and finite.",
                     "severity": "error"
                   }
-                ]
+                ],
+                "tsType": "Sample",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "offset",
@@ -662,7 +738,11 @@
                     "message": "Offsets must be finite.",
                     "severity": "error"
                   }
-                ]
+                ],
+                "tsType": "Sample",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "start",
@@ -673,6 +753,10 @@
                   "widget": "numeric-vector",
                   "group": "fitting",
                   "order": 5
+                },
+                "tsType": "Sample",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -693,6 +777,10 @@
                   "widget": "number",
                   "group": "fitting",
                   "order": 6
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -713,6 +801,10 @@
                   "widget": "integer",
                   "group": "fitting",
                   "order": 7
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -725,6 +817,10 @@
                   "widget": "checkbox",
                   "group": "model",
                   "order": 8
+                },
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -742,12 +838,24 @@
                   "widget": "select",
                   "group": "data",
                   "order": 9
+                },
+                "tsType": "NaAction",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               }
-            ]
+            ],
+            "tsType": "GlmOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
         ],
-        "resultType": "glm-result"
+        "resultType": "glm-result",
+        "tsSignature": "(x: MatrixInput | Sample, y: MatrixInput | Sample, options?: GlmOptions): GlmResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -1191,7 +1299,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "glm",
-      "source": "src/models/glm.ts"
+      "source": "src/models/glm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -1205,6 +1320,56 @@
       "oracle/glm.R",
       "oracle/_degenerate134-lmglm.R",
       "oracle/_glm.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/glm.test.ts",
+        "fixture": "test/fixtures/glm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "glm",
+        "cases": 28
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-glmfam",
+        "rFunction": "glm",
+        "cases": 219
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-glmnb",
+        "rFunction": "glm",
+        "cases": 1
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-glmnb",
+        "rFunction": "negative.binomial",
+        "cases": 228
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [0, 0, 1, 0, 1, 1, 1, 0], dose: [1, 2, 3, 4, 5, 6, 7, 8], g: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] };\nconst fit = glm(\"y ~ dose + g\", data, { family: \"binomial\" });\nfit.coefNames; // [\"(Intercept)\", \"dose\", \"gb\"]\n```",
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nfit.coefficients; // [-4.2491, 1.214]\nglmSummary(fit).pValue; // [0.20976, 0.18341]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

@@ -1,0 +1,222 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.line",
+    "name": "line",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric predictor values.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "readonly number[] | undefined",
+            "description": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ iter?: number; }",
+            "default": {},
+            "description": "Controls the number of robust fitting iterations (`iter`).",
+            "options": [
+              {
+                "id": "iter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "provenance": {
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y?: readonly number[], options?: { iter?: number; }): LineResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tukey's resistant line through the medians of the outer thirds, refined iter times. Equivalent to R's `line()`. Pairs\nwith a missing value are left out; infinite y are kept (as R). Without y, x is the series and 1..n the abscissa.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "line",
+      "source": "src/models/tukeyEda.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nline([1, 2, 3, 4, 5, 6, 7, 8, 9], [2, 5, 3, 8, 7, 12, 9, 15, 14]).coefficients; // [0.16667, 1.8333]\n```"
+      ],
+      "throws": [
+        "RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-regression-aovtools.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133edge.test.ts",
+      "test/rest133tukey.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "line",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-aovtools",
+        "rFunction": "line",
+        "cases": 46
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

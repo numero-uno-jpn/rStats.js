@@ -1,0 +1,267 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.boot-mer-glmer",
+    "name": "bootMerGlmer",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmerResult",
+            "description": "A fit returned by {@link glmer }.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "statistic",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MixedBootStatistic<GlmerResult>",
+            "description": "The statistic of a fit (R's `FUN`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MixedBootOptions",
+            "default": {},
+            "description": "`nsim`, `seed`, `useU` and `reForm` (R's `nsim`, `seed`, `use.u`, `re.form`).",
+            "options": [
+              {
+                "id": "nsim",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The number of bootstrap replicates (R's `nsim`, its B). Default 1, as R's.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "seed",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Set the shared R-compatible random stream before the simulations (R's `seed`). Null or omitted uses its current state.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "useU",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | number",
+                "description": "Keep the fitted random effects and simulate only the responses (`true`), or draw new random effects (`false`,\nthe default). Ignored when `reForm` is given (as R's bootMer). As in {@link simulateLmer}.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reForm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | string",
+                "description": "The random-effects terms to condition on, as in {@link simulateLmer}: null (all), \"NA\" or \"~0\" (none), or a formula.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: GlmerResult, statistic: MixedBootStatistic<GlmerResult>, options?: MixedBootOptions): MixedBootResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The parametric bootstrap of a generalized linear mixed-model fit: `nsim` responses simulated from the fit (as\n{@link simulateGlmer}, R's random stream), the model refitted to each (with the fit's family, link, weights,\noffset and nAGQ), and the statistic of every refit (R's `type = \"parametric\"`). Equivalent to R's `lme4::bootMer()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bootMerGlmer",
+      "source": "src/models/mixedBoot.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\"] };\nconst fit = glmer(\"y ~ 1 + (1 | g)\", data, { family: \"binomial\" });\nconst b = bootMerGlmer(fit, (f) => f.fixef, { nsim: 10, seed: 2 });\nb.t.length; // 10\n```"
+      ],
+      "returns": [
+        "`t0`, `t` (one row per replicate), `names`, the failures and the refits' messages and warnings."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/mixedBoot.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/mixedBoot.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mixedBoot.test.ts",
+        "fixture": "test/fixtures/mixedBoot.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-new",
+        "rFunction": "bootMer.glmer",
+        "cases": 62
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

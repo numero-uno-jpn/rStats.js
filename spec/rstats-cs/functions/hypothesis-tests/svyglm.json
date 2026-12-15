@@ -1,0 +1,288 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.svyglm",
+    "name": "svyglm",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "MatrixInput | Sample",
+            "description": "Predictor vector or numeric design matrix, with one row per observation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Numeric response vector, parallel to the rows of `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SvyglmOptions",
+            "description": "See {@link SvyglmOptions}; includes positive observation weights and the GLM family / link.",
+            "options": [
+              {
+                "id": "weights",
+                "type": "numeric-vector",
+                "required": true,
+                "tsType": "Sample",
+                "description": "The sampling (inverse probability) weights, one per row, positive.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "family",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "import(\"./glmFamily.js\").GlmFamilyName | import(\"./glmFamily.js\").GlmFamilySpec | undefined",
+                "default": "gaussian",
+                "description": "The family, as {@link glm} (default `\"gaussian\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "link",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "import(\"./glmFamily.js\").GlmLink | undefined",
+                "description": "The link, as {@link glm}.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "epsilon",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1e-8,
+                "description": "Convergence tolerance, as {@link glm} (default `1e-8`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 25,
+                "description": "Maximum number of iterations, as {@link glm} (default `25`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput | Sample, y: Sample, options: SvyglmOptions): SvyglmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A generalised linear model for weighted data with design-based (sandwich) standard errors. Equivalent to\n`survey::svyglm()` in R. The call followed is `summary(svyglm(y ~ ..., design, family))` for the design\n`svydesign(ids = ~1, weights = ~w, data)`, the design of inverse probability of treatment weighting.\n\nThe coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times\nn / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table\n(binomial warns about the non-integer successes, as R). AIC is not given (R gives NA).\n\nThe rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n\n(svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are\n√(N (n − 1) / ((N − 1) n)) times these, √((n² − 1) / n²) for one missing row (slightly smaller); give the complete\nrows to compare.\nA weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "svyglm",
+      "source": "src/models/svyglm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = svyglm([[1, 0.2], [0, 1.1], [1, -0.4], [0, 0.3], [1, 0.9], [0, -1.2]], [1, 0, 1, 1, 0, 0],\n  { weights: [1.5, 2, 1.2, 3, 1.1, 2.5], family: \"quasibinomial\" });\nfit.pValue; // [0.7799833144017342, 0.5461647344319471, 0.9579412581407588]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-Bsvy.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/svyglm.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/weightit.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/svyglm.test.ts",
+        "fixture": "test/fixtures/weightit.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bsvy",
+        "rFunction": "svyglm",
+        "cases": 372
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

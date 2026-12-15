@@ -20,7 +20,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Input p-values. NaN values are left in place and excluded from the adjustment."
+            "description": "Input p-values. NaN values are left in place and excluded from the adjustment.",
+            "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -46,17 +50,33 @@
                   "none"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Adjustment procedure. Unambiguous prefixes are accepted."
+                "description": "Adjustment procedure. Unambiguous prefixes are accepted.",
+                "tsType": "(string & {}) | PAdjustMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "n",
                 "type": "number",
                 "required": false,
-                "description": "Number of comparisons; defaults to the number of non-NaN p-values."
+                "description": "Number of comparisons; defaults to the number of non-NaN p-values.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "(string & {}) | PAdjustMethod | PAdjustOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(p: Float64Array | readonly number[], options?: (string & {}) | PAdjustMethod | PAdjustOptions): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -162,7 +182,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "pAdjust",
-      "source": "src/htest/pAdjust.ts"
+      "source": "src/htest/pAdjust.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -175,6 +202,46 @@
     "oracle": [
       "oracle/padjust.R",
       "oracle/_htest.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/padjust.test.ts",
+        "fixture": "test/fixtures/pAdjust.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "p.adjust",
+        "cases": 14
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAmc",
+        "rFunction": "p.adjust",
+        "cases": 130
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst p = [0.01, 0.02, 0.03, 0.04, 0.05];\npAdjust(p);       // [0.05, 0.08, 0.09, 0.09, 0.09] (Holm)\npAdjust(p, \"BH\"); // [0.05, 0.05, 0.05, 0.05, 0.05]\npAdjust(p, { method: \"bonferroni\", n: 10 });\n```"
+      ],
+      "returns": [
+        "Adjusted p-values, in the same order as `p`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

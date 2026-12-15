@@ -1,0 +1,260 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.binom-ci",
+    "name": "binomCI",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of successes.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of trials.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BinomCIOptions",
+            "default": {},
+            "description": "See {@link BinomCIOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | BinomCIMethod",
+                "defaultExpression": "wilson",
+                "description": "The interval: `\"wilson\"` (default), `\"wald\"`, `\"wilsoncc\"`, `\"agresti-coull\"`, `\"jeffreys\"`,\n`\"clopper-pearson\"` or `\"midp\"`. Unambiguous abbreviations are accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sides",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CISides",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number, n: number, options?: BinomCIOptions): BinomCIResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Confidence interval for a binomial proportion x/n. Equivalent to `DescTools::BinomCI()` in R.\n\nMethods (`method`): `\"wilson\"` (the default, Wilson's score interval), `\"wald\"`, `\"wilsoncc\"` (with continuity\ncorrection), `\"agresti-coull\"`, `\"jeffreys\"`, `\"clopper-pearson\"` (the exact interval) and `\"midp\"` (the mid-p exact\ninterval). With `sides: \"left\"` or `\"right\"` only the lower or the upper limit is kept, at the one-sided level\n`confLevel` (the two-sided interval at `1 - 2 (1 - confLevel)`), and the other end is 0 or 1. Limits are clipped to\n[0, 1].\n\nThe mid-p limits are the roots of their equations to the precision of the doubles; DescTools stops its search at\nan absolute 1.22e-4, which leaves its limits up to 1e-4 off and gives 0 for lower limits below that. Unlike\nDescTools, which returns NaN or numbers, x > n, a negative or non-integer count, n = 0 and a level outside (0, 1)\nare errors.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "binomCI",
+      "source": "src/htest/binomCI.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nbinomCI(37, 100).confInt; // [0.28182360534324535, 0.4677947041905709]\nbinomCI(37, 100, { method: \"clopper-pearson\" }).confInt; // [0.27556657961455155, 0.4723516405516831]\nbinomCI(1, 1000, { method: \"midp\", sides: \"right\" }).confInt; // [0, 0.004106205924199768]\n```"
+      ],
+      "returns": [
+        "The estimate x/n and the interval; see {@link BinomCIResult}."
+      ],
+      "throws": [
+        "RangeError for counts that are not integers with 0 <= x <= n, n > 0, a level outside (0, 1) (at least 0.5\none-sided), or an unknown method or sides."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/binomCI.test.ts",
+      "test/diagnosticTests.test.ts",
+      "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/tests1443b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/binomCI.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/binomCI.test.ts",
+        "fixture": "test/fixtures/binomCI.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAprop",
+        "rFunction": "BinomCI",
+        "cases": 193
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

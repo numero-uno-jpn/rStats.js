@@ -1,0 +1,291 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.acf",
+    "name": "acf",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "input",
+            "position": 1,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "Numeric time series (a vector or the matrix form accepted by the API).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AcfOptions",
+            "default": {},
+            "description": "See {@link AcfOptions}; selects autocorrelation, autocovariance, lag, and missing-value handling.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "AcfType",
+                "default": "correlation",
+                "description": "Statistic to return: correlation, covariance or partial autocorrelation.",
+                "acceptedValues": [
+                  "correlation",
+                  "covariance",
+                  "partial"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lagMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum non-negative lag to return, in observation units. As R, limited to n - 1 and truncated toward zero; below 0\nafter that (below 1 for `type: \"partial\"`) is an error. Default floor(10 log10(n)).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "demean",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Whether to subtract the series mean before computing products.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "string",
+                "required": false,
+                "tsType": "AcfNaAction",
+                "description": "Whether missing values cause an error or are omitted pairwise (a lag without a complete pair is NaN, as R's NA;\ncorrelations are limited to [-1, 1], as R's, since the pairs' covariance over each series' own variances can pass 1).",
+                "acceptedValues": [
+                  "fail",
+                  "pass"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ci",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Confidence level used for the white-noise bounds.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(input: readonly (readonly number[])[] | readonly number[], options?: AcfOptions): AcfResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes autocorrelation, autocovariance or partial autocorrelation of a univariate series.\nEquivalent to R's `stats::acf()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "acf",
+      "source": "src/timeseries/acf.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/check1351Fixes-p2f.test.ts",
+      "test/compare134.test.ts",
+      "test/degenerate134-ts.test.ts",
+      "test/degenerate134c-plot.test.ts",
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/nist.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/tsEdge120.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/acf.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/acf.test.ts",
+        "fixture": "test/fixtures/acf.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "acf",
+        "cases": 15
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "acf",
+        "cases": 104
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

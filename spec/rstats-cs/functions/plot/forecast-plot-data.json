@@ -1,0 +1,221 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.forecast-plot-data",
+    "name": "forecastPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "history",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "fc",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ForecastResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ForecastPlotDataOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "start",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The time of the first observation. Default `1`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "frequency",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Observations per unit of time (12 for monthly data with yearly time). Default `1`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(history: Sample, fc: ForecastResult, options?: ForecastPlotDataOptions): { layers: { history: { x: number; y: number; }[]; mean: { x: number; y: number; }[]; intervals: { x: number; level: number; lower: number; upper: number; }[]; }; meta: { title: string; levels: number[]; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their\nprediction intervals (one band per level, widest first), from a forecast of rStats.js ({@link forecast },\n{@link forecastArima }, {@link forecastEts }, ...).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "forecastPlotData",
+      "source": "src/plot/models.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst y = [1, 3, 2, 5, 4, 6, 5, 8, 7, 9];\nconst d = forecastPlotData(y, forecast(arima(y, { order: [1, 0, 0] }), { h: 3 }), { start: 2000 });\nd.layers.mean.map((r) => r.x); // [2010, 2011, 2012]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/forecastSimple.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/forecastSimple.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

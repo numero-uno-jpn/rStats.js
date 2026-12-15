@@ -1,0 +1,336 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.power-t-test",
+    "name": "powerTTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PowerTTestOptions",
+            "default": {},
+            "description": "See {@link PowerTTestOptions}; provide all but one quantity to solve for the remaining one.",
+            "options": [
+              {
+                "id": "n",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Number of observations (per group).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "delta",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "True difference in means.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sd",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "default": 1,
+                "description": "Standard deviation. Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigLevel",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "default": 0.05,
+                "description": "Significance level. Default `0.05`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Power of the test.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"one.sample\" | \"paired\" | \"two.sample\" | (string & {})",
+                "defaultExpression": "two.sample",
+                "description": "`\"two.sample\"` (default), `\"one.sample\"` or `\"paired\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"one.sided\" | \"two.sided\" | (string & {})",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "strict",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two-sided: count the probability of rejecting in the wrong direction too. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "eps^0.25",
+                "description": "Tolerance of the root finding. Default `eps^0.25`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options?: PowerTTestOptions): PowerTTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level\nfor a given power. Equivalent to R's `power.t.test()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "powerTTest",
+      "source": "src/htest/power.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\npowerTTest({ n: 20, delta: 1 }).power;           // 0.8689528016921269\npowerTTest({ delta: 0.5, power: 0.8 }).n;        // 63.765763714280546\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/format.test.ts",
+      "test/fuzz1351-tests-Bpower.test.ts",
+      "test/guide15.test.ts",
+      "test/issue197.test.ts",
+      "test/issue311.test.ts",
+      "test/optionNull1443.test.ts",
+      "test/powerStats.test.ts",
+      "test/review33.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/powerStats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/powerStats.test.ts",
+        "fixture": "test/fixtures/powerStats.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bpower",
+        "rFunction": "power.t.test",
+        "cases": 268
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

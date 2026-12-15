@@ -24,21 +24,33 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "a",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "First shape parameter."
+            "description": "First shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "b",
             "position": 3,
             "type": "number",
             "required": true,
-            "description": "Second shape parameter."
+            "description": "Second shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -53,11 +65,23 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return the natural logarithm of the density."
+                "description": "Return the natural logarithm of the density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, a: number, b: number, options?: DensityOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -130,7 +154,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dkumar",
-      "source": "src/distributions/kumaraswamy.ts"
+      "source": "src/distributions/kumaraswamy.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -140,6 +171,43 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/dkumar.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "dkumar",
+        "cases": 257
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dkumar",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndkumar(0.5, 2, 3);        // 1.6875\ndkumar([0.25, 0.75], 2, 3); // [1.318359375, 0.861328125]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

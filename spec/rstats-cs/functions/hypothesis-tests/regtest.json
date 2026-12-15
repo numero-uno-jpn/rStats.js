@@ -1,0 +1,411 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.regtest",
+    "name": "regtest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaResult | readonly number[]",
+            "description": "Study effect estimates or a fitted meta-analysis model.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "viOrOptions",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RegtestOptions | readonly number[] | undefined",
+            "description": "Sampling variances, or the options when `x` is a fitted model.",
+            "options": [
+              {
+                "id": "model",
+                "type": "string",
+                "required": false,
+                "tsType": "\"lm\" | \"rma\"",
+                "default": "rma",
+                "description": "The regression model: \"rma\" (default, a meta-regression) or \"lm\" (a weighted linear regression).",
+                "acceptedValues": [
+                  "rma",
+                  "lm"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "predictor",
+                "type": "string",
+                "required": false,
+                "tsType": "\"ni\" | \"ninv\" | \"sei\" | \"sqrtni\" | \"sqrtninv\" | \"vi\"",
+                "default": "sei",
+                "description": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni)).",
+                "acceptedValues": [
+                  "sei",
+                  "vi",
+                  "ni",
+                  "ninv",
+                  "sqrtni",
+                  "sqrtninv"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ni",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "retFit",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 95,
+                "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "maybeOptions",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RegtestOptions",
+            "default": {},
+            "description": "Regression-test options when sampling variances are supplied.",
+            "options": [
+              {
+                "id": "model",
+                "type": "string",
+                "required": false,
+                "tsType": "\"lm\" | \"rma\"",
+                "default": "rma",
+                "description": "The regression model: \"rma\" (default, a meta-regression) or \"lm\" (a weighted linear regression).",
+                "acceptedValues": [
+                  "rma",
+                  "lm"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "predictor",
+                "type": "string",
+                "required": false,
+                "tsType": "\"ni\" | \"ninv\" | \"sei\" | \"sqrtni\" | \"sqrtninv\" | \"vi\"",
+                "default": "sei",
+                "description": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni)).",
+                "acceptedValues": [
+                  "sei",
+                  "vi",
+                  "ni",
+                  "ninv",
+                  "sqrtni",
+                  "sqrtninv"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ni",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "retFit",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 95,
+                "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: RmaResult | readonly number[], viOrOptions?: RegtestOptions | readonly number[], maybeOptions?: RegtestOptions): { model: string; predictor: string; zval: number; pval: number; dfs: number; est: number; \"ci.lb\": number; \"ci.ub\": number; warnings: string[]; fit?: RmaResult; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "regtest",
+      "source": "src/models/metaAnalysis.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/fix135-meta.test.ts",
+      "test/fuzz135-meta.test.ts",
+      "test/guide05.test.ts",
+      "test/meta1443.test.ts",
+      "test/metaAnalysis.test.ts",
+      "test/metafor135.test.ts",
+      "test/numerics15.test.ts",
+      "test/options134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide05.json",
+      "test/fixtures/metafor135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide05.test.ts",
+        "fixture": "test/fixtures/guide05.json"
+      },
+      {
+        "test": "test/metafor135.test.ts",
+        "fixture": "test/fixtures/metafor135.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

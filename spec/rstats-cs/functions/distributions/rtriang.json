@@ -1,0 +1,234 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.rtriang",
+    "name": "rtriang",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of random values to generate.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ a?: number; b?: number; c?: number; }",
+            "default": {},
+            "description": "Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.",
+            "options": [
+              {
+                "id": "a",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": -1,
+                "provenance": {
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              },
+              {
+                "id": "b",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "provenance": {
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              },
+              {
+                "id": "c",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: number, options?: { a?: number; b?: number; c?: number; }): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Random numbers from the triangular distribution.\nEquivalent to `extraDistr::rtriang(n, a = -1, b = 1, c = (a + b)/2)` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rtriang",
+      "source": "src/random/extra.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nrtriang(2, { a: 0, b: 2, c: 1 }); // [0.6376326, 1.481061]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-na-options.test.ts",
+      "test/issue428.test.ts",
+      "test/random.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/rextradist.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random.test.ts",
+        "fixture": "test/fixtures/rextradist.json",
+        "via": "test/helpers/randomCall.ts"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "rtriang",
+        "cases": 211
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "rtriang",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

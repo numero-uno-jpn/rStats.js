@@ -1,0 +1,251 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.loglin",
+    "name": "loglin",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayTable | NestedTable",
+            "description": "Contingency table, as an array or nested table.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "margin",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (number | readonly (number | string)[] | string)[]",
+            "description": "Margins defining the log-linear model, by dimension name or index.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LoglinOptions",
+            "default": {},
+            "description": "See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.",
+            "options": [
+              {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Starting table (R's order, default all 1); zeros mark structural zeros, kept zero in the fit.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "Convergence bound on the largest absolute difference between observed and fitted margins (default 0.1).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "iter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 20,
+                "description": "Maximum number of iterations (default 20).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: ArrayTable | NestedTable, margin: readonly (number | readonly (number | string)[] | string)[], options?: LoglinOptions): LoglinResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting (Haberman 1972),\ngiven the margins to fit (the maximal terms, e.g. `[[\"A\", \"B\"], [\"A\", \"C\"]]` for [AB][AC]). Margins are names of\ndimensions or 1-based numbers, as in R. Equivalent to R's `loglin()`. It returns the fit and\nthe parameters (R's `fit = TRUE, param = TRUE`).\n\nThe iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`\n(0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and\nthe parameters NaN, as R's NA; a negative count is an error.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "loglin",
+      "source": "src/models/loglin.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst t = { counts: [10, 20, 30, 40], dim: [2, 2], names: [\"A\", \"B\"] };\nloglin(t, [[\"A\"], [\"B\"]]).lrt; // 0.80435 (the independence model)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/fuzz1351-regression-loglin.test.ts",
+      "test/loglin.test.ts",
+      "test/regression117Edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/loglin.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/loglin.test.ts",
+        "fixture": "test/fixtures/loglin.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-loglin",
+        "rFunction": "loglin",
+        "cases": 72
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

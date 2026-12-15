@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Evaluation point(s)."
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Degrees of freedom; must be positive for a defined result."
+            "description": "Degrees of freedom; must be positive for a defined result.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -38,24 +46,44 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use the lower tail when true."
+                "description": "Use the lower tail when true.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret or return log probabilities."
+                "description": "Interpret or return log probabilities.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Noncentrality parameter; omitted or zero selects the central distribution."
+                "description": "Noncentrality parameter; omitted or zero selects the central distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NoncentralOption & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -137,7 +165,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "pt",
-      "source": "src/distributions/t.ts"
+      "source": "src/distributions/t.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -147,6 +182,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/pt.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pt",
+        "cases": 163
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pt",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npt(2.1, 10, { lowerTail: false }); // 0.031038622101109286\npt(1, 5, { ncp: 1 });              // 0.48092614124210525\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

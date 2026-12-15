@@ -1,0 +1,231 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.as-dist",
+    "name": "asDist",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DistResult | readonly (readonly number[])[]",
+            "description": "Distance result or square numeric dissimilarity matrix.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AsDistOptions",
+            "default": {},
+            "description": "See {@link AsDistOptions}; controls diagonal and upper-triangle handling.",
+            "options": [
+              {
+                "id": "labels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels for the rows and columns of the square matrix.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "diag",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Store the diagonal display flag in the result.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "upper",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Store the upper-triangle display flag in the result.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: DistResult | readonly (readonly number[])[], options?: AsDistOptions): DistResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Convert a square matrix using only its lower triangle. Equivalent to R's `as.dist()`.\nAn existing DistResult is returned unchanged.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "asDist",
+      "source": "src/multivariate/dist.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster-mds-numerics.test.ts",
+      "test/cmdscale.test.ts",
+      "test/dist.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/hclust.test.ts",
+      "test/isoMDS.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cmdscale.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cmdscale.test.ts",
+        "fixture": "test/fixtures/cmdscale.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "as.dist",
+        "cases": 55
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

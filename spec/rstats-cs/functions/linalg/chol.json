@@ -1,0 +1,420 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.chol",
+    "name": "chol",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square symmetric positive definite matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "(CholOptions & { pivot?: false; }) | undefined",
+            "description": "See {@link CholOptions}.",
+            "options": [
+              {
+                "id": "pivot",
+                "type": "boolean",
+                "required": false,
+                "tsType": "false",
+                "default": false,
+                "description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": -1,
+                "description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: CholOptions & { pivot?: false; }): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square symmetric matrix (array of rows). Only the upper triangle is used.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CholOptions & { pivot: true; }",
+            "description": "See {@link CholOptions}; `pivot` must be `true`.",
+            "options": [
+              {
+                "id": "pivot",
+                "type": "boolean",
+                "required": true,
+                "tsType": "true",
+                "default": false,
+                "description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": -1,
+                "description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(x: MatrixInput, options: CholOptions & { pivot: true; }): CholPivotResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square symmetric matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CholOptions | undefined",
+            "description": "See {@link CholOptions}.",
+            "options": [
+              {
+                "id": "pivot",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": -1,
+                "description": "Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(x: MatrixInput, options?: CholOptions): CholPivotResult | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Cholesky decomposition. Equivalent to R's `chol()`.\n\nReturns the upper triangular `R` with `x = t(R) R`. Only the upper triangle of `x` is used (symmetry is\nnot checked), and the lower triangle of the result is zero. Throws if `x` is not positive definite.\nPivoted Cholesky decomposition, as R's `chol(x, pivot = TRUE)`.\n\nDoes not throw for rank-deficient (positive semi-definite) matrices; check `rank` instead. As R, it warns \"the\nmatrix is either rank-deficient or not positive definite\" (through {@link setWarningHandler }) where `rank` is less\nthan the number of columns. As in R 4.6, the trailing submatrix of `r` from row and column `rank` on is 0, so that\n`x[pivot, pivot] = t(R) R` holds for a positive semi-definite `x`.\nCholesky decomposition, with or without pivoting.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "chol",
+      "source": "src/linalg/chol.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nchol([[4, 2], [2, 3]]);\n// [[2, 1], [0, 1.4142135623730951]]\n```",
+        "```ts\nchol([[1, 1], [1, 1]], { pivot: true });\n// { r: [[1, 1], [0, 0]], pivot: [0, 1], rank: 1 }\n```"
+      ],
+      "returns": [
+        "The upper triangular factor `R` as an array of rows.",
+        "The factor, the 0-based pivot and the rank. See {@link CholPivotResult}.",
+        "The factor `R`, or a {@link CholPivotResult} when `pivot` is `true`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/chol.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/errors.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/linalg-invariants.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/chol.json",
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/chol.test.ts",
+        "fixture": "test/fixtures/chol.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "chol",
+        "cases": 40
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "chol",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.auc",
+    "name": "auc",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "curve",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "A curve from {@link roc}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AucOptions",
+            "default": {},
+            "description": "See {@link AucOptions}.",
+            "options": [
+              {
+                "id": "partialAuc",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The limits `[a, b]` (in either order, within [0, 1]) of the specificity or sensitivity: the partial AUC.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "focus",
+                "type": "string",
+                "required": false,
+                "tsType": "\"sensitivity\" | \"specificity\" | (string & {})",
+                "defaultExpression": "specificity",
+                "description": "Which axis the limits are on: `\"specificity\"` (default) or `\"sensitivity\"`; abbreviations are accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "correct",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Standardise the partial AUC as McClish (1989), so that 0.5 is the diagonal and 1 the perfect curve. Default\n`false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(curve: RocResult, options?: AucOptions): AucResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The area under a ROC curve, or the partial area between two specificities or sensitivities. Equivalent to\n`pROC::auc()` in R.\n\nThe partial area sums the trapezoids of the points within the limits and interpolates the curve linearly at the\nlimits. With `correct`, it is standardised as McClish (1989): (1 + (A − min)/(max − min))/2, with min the area under\nthe diagonal and max that of the perfect curve between the limits, computed exactly from the counts of the points and\nrounded once (a curve on the diagonal gives 0.5); below the diagonal that is undefined, an error (pROC: NA with a\nwarning). Limits outside [0, 1] are an error (pROC: NA).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "auc",
+      "source": "src/htest/roc.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] });\nauc(r).auc;                                        // 0.7857142857142857\nauc(r, { partialAuc: [1, 0.8] }).auc;              // 0.08666666666666666\nauc(r, { partialAuc: [1, 0.8], correct: true }).auc; // 0.6851851851851852\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-Croc.test.ts",
+      "test/roc.test.ts",
+      "test/rocScale.test.ts",
+      "test/tests1443d.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/roc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/roc.test.ts",
+        "fixture": "test/fixtures/roc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "auc",
+        "cases": 54
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "power.roc.test",
+        "cases": 477
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "roc",
+        "cases": 62
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

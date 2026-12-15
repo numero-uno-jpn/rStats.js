@@ -1,0 +1,217 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.varimax",
+    "name": "varimax",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "Loadings matrix, with variables in rows and factors in columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "VarimaxOptions",
+            "default": {},
+            "description": "Whether to apply Kaiser normalisation and the relative convergence tolerance.",
+            "options": [
+              {
+                "id": "normalize",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.00001,
+                "description": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: VarimaxOptions): { loadings: number[][]; rotmat: number[][]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated\nloadings and the rotation matrix (loadings = x rotmat).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "varimax",
+      "source": "src/multivariate/princomp.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nvarimax([[0.8, 0.2], [0.7, 0.3], [0.6, 0.1], [0.2, 0.7], [0.1, 0.8], [0.3, 0.6]]).loadings;\n```\n\nThe rotation is scale-equivariant: loadings beyond about 1e±30 are rotated as the same loadings scaled by a power\nof 2 (R stops with \"infinite or missing values in 'x'\" where its row lengths or cubes underflow or overflow, as for\nloadings of 1e-300 or 1e294)."
+      ],
+      "throws": [
+        "RangeError for loadings that are not finite (NaN, ±Infinity), as R: \"infinite or missing values in 'x'\"."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/core129multivariate.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/guide07.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/core129.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/core129multivariate.test.ts",
+        "fixture": "test/fixtures/core129.json#core129-multivariate"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-basic",
+        "rFunction": "varimax",
+        "cases": 54
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

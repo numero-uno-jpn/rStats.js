@@ -1,0 +1,216 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.qr-solve",
+    "name": "qrSolve",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "a",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MatrixInput | QR",
+            "description": "A matrix (array of rows) or a QR decomposition from {@link qr}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "b",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": false,
+            "tsType": "VectorOrMatrix | undefined",
+            "description": "The right-hand side, a vector or a matrix. Default: the identity matrix.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "{ tol?: number; }",
+            "default": {},
+            "description": "`tol`: the tolerance passed to {@link qr} when `a` is a matrix. Default: `1e-7`.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1e-7,
+                "provenance": {
+                  "default": "typescript",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(a: MatrixInput | QR, b?: VectorOrMatrix, options?: { tol?: number; }): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Solves `a x = b` in the least-squares sense using a QR decomposition. Equivalent to R's `qr.solve()`.\n\nThrows if the rank is less than `min(nrow, ncol)`. When `b` is omitted, returns the inverse of `a` (square\nmatrices only). For a wide matrix, coefficients of unused columns are set to 0 (as in R).\n\nA LAPACK decomposition (`qr(a, { lapack: true })`) has no rank, so it throws instead if some `|R[k][k]|` is at most\n`tol * |R[0][0]|` (`tol` from `options`, default `1e-7`), which R's `qr.solve()` does not detect.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector-or-rows",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qrSolve",
+      "source": "src/linalg/qr.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nqrSolve([[2, 1], [1, 3]], [3, 5]); // [0.8, 1.4]\nqrSolve([[1, 1], [1, 2], [1, 3]], [1, 2, 4]); // [-0.6667, 1.5]\n```"
+      ],
+      "returns": [
+        "A vector if `b` is a vector, otherwise an array of rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue71.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/qr.test.ts",
+      "test/rev13.test.ts",
+      "test/review31.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/qrFunctions.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qr.test.ts",
+        "fixture": "test/fixtures/qrFunctions.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.solve",
+        "cases": 42
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

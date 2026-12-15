@@ -1,0 +1,436 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.moderated-mediation",
+    "name": "moderatedMediation",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "modelM",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MediationModel",
+            "description": "The mediator model (with W, and the treatment × W interaction if any).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "modelY",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MediationModel",
+            "description": "The outcome model (with W, and the mediator × W and treatment × W interactions if any).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 3,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data both models were fitted on.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ModeratedMediationOptions",
+            "description": "See {@link ModeratedMediationOptions}.",
+            "options": [
+              {
+                "id": "moderator",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The moderator W (a numeric variable of both models).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "treatValue",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The treated value (default: the larger value of a binary treatment, else its mean + SD).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "controlValue",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The control value (default: the smaller value of a binary treatment, else its mean − SD).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "wLow",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "wHigh",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The moderator's high value (default: the larger value of a binary moderator, else its mean + SD).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"mediate\" | \"monteCarlo\"",
+                "default": "monteCarlo",
+                "description": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linear, else `\"mediate\"`, as\nReactiveStat.",
+                "acceptedValues": [
+                  "monteCarlo",
+                  "mediate"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nmc",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 20000,
+                "description": "Number of Monte Carlo draws (default 20000).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sims",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1000,
+                "description": "Number of simulations of {@link mediate} (default 1000).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level (default 0.95).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "robustSE",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "HC3 covariances in {@link mediate} (default `false`).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "treat",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The treatment (a coefficient of both models).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mediator",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The mediator (the mediator model's response, a coefficient of the outcome model).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: ModeratedMediationOptions): ModeratedMediationResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed }. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "moderatedMediation",
+      "source": "src/causal/mediationProcedures.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\nconst data = {\n  X: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1], C: [1.2, -0.4, 0.3, 0.8, -1.1, 0.5, -0.2, 1.4, -0.7, 0.1],\n  M: [1.1, 0.4, 0.9, 1.6, 0.2, 1.9, 1.3, 2.6, 1.0, 1.8], Y: [2.0, 1.1, 1.5, 2.4, 0.8, 3.1, 2.2, 3.9, 1.9, 2.8],\n  W: [3.1, 2.2, 4.0, 2.8, 3.5, 2.9, 3.8, 2.4, 3.3, 4.2],\n};\nconst m = lm(\"M ~ X * W\", data), y = lm(\"Y ~ X * W + M * W\", data);\nsetSeed(1234);\nconst r = moderatedMediation(m, y, data, { treat: \"X\", mediator: \"M\", moderator: \"W\" });\nr.index.estimate; r.index.ci;\n```"
+      ],
+      "returns": [
+        "See {@link ModeratedMediationResult}."
+      ],
+      "throws": [
+        "RangeError if a model lacks the coefficients, or for the errors of {@link mediate}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/edge116117Third.test.ts",
+      "test/mediationProcedures.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/mediation.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mediationProcedures.test.ts",
+        "fixture": "test/fixtures/mediation.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

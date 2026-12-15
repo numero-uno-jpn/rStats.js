@@ -1,0 +1,137 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.to-rows",
+    "name": "toRows",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Column-oriented data frame to convert into row records.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(data: DataFrame): DataRow[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The rows of a data frame as an array of objects, the inverse of {@link fromRows}: `{ age: [30, 41], score: [5, 7]\n}` becomes `[{ age: 30, score: 5 }, { age: 41, score: 7 }]`. Missing values stay as they are (`null`, or `NaN` in a\nnumeric column). Not an R function. R keeps data in data frames and has no need for row objects.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "toRows",
+      "source": "src/descriptive/dataFrames.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\ntoRows({ id: [\"a\", \"b\"], score: [5, null] });   // [{ id: \"a\", score: 5 }, { id: \"b\", score: null }]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/dataRows.test.ts",
+      "test/demoPlots.test.ts",
+      "test/formatData.test.ts",
+      "test/guide.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "Turns columns into rows of records (the inverse of fromRows); R's data frames have no counterpart to compare with.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

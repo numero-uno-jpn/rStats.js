@@ -1,0 +1,312 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.power-prop-test",
+    "name": "powerPropTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PowerPropTestOptions",
+            "default": {},
+            "description": "See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.",
+            "options": [
+              {
+                "id": "n",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Number of observations per group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "p1",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Probability in one group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "p2",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Probability in the other group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigLevel",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "default": 0.05,
+                "description": "Significance level. Default `0.05`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Power of the test.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"one.sided\" | \"two.sided\" | (string & {})",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "strict",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two-sided: count the probability of rejecting in the wrong direction too. Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "eps^0.25",
+                "description": "Tolerance of the root finding. Default `eps^0.25`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options?: PowerPropTestOptions): PowerPropTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Power of the test of two proportions, or the sample size, a probability or the significance level for a given\npower. Equivalent to R's `power.prop.test()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "powerPropTest",
+      "source": "src/htest/power.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\npowerPropTest({ n: 50, p1: 0.5, p2: 0.75 }).power;   // 0.7401659013313878\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-Bpower.test.ts",
+      "test/guide15.test.ts",
+      "test/issue311.test.ts",
+      "test/issue312.test.ts",
+      "test/powerStats.test.ts",
+      "test/review33.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/powerStats.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/powerStats.test.ts",
+        "fixture": "test/fixtures/powerStats.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bpower",
+        "rFunction": "power.prop.test",
+        "cases": 232
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

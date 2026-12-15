@@ -1,0 +1,253 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.mauchly-test",
+    "name": "mauchlyTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "One row per subject, one column per measurement.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MauchlyTestOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "group",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly (number | string)[]",
+                "description": "Between-subjects group labels, parallel to the rows of `y` (the residuals are taken from the group means).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "idata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "The within-subject design: a data frame with one row per column of `y`. Default: a column `index` = 1 ... k.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "M",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "Formula over `idata` whose model matrix spans the space tested. Default: all k dimensions (the identity).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "X",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "~0",
+                "description": "Formula over `idata` whose space is projected out. Default `\"~0\"` (nothing).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(y: MatrixInput, options?: MauchlyTestOptions): MauchlyTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Mauchly's test of sphericity of the measurements of each subject (a row of `y`), on the contrasts spanned by `M`\nand orthogonal to `X` (both formulas over `idata`). Equivalent to R's `mauchly.test()`. As R's\n`mauchly.test(lm(y ~ 1), X = ~1)` and its variants (`group` for `lm(y ~ group)`, `M`, `X`, `idata`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mauchlyTest",
+      "source": "src/models/mauchly.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst y = [[10.5, 9.8, 8.8], [11.2, 10.1, 9.9], [9.7, 9.5, 9.0], [10.9, 10.6, 9.1], [10.1, 9.2, 9.4]];\nconst r = mauchlyTest(y, { X: \"~1\" });\nr.statistic; // 0.64938\nr.pValue;    // 0.5233\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestAmisc.test.ts",
+      "test/issue342.test.ts",
+      "test/mauchlyTest.test.ts",
+      "test/review32.test.ts",
+      "test/review38.test.ts",
+      "test/scaleInvariance.test.ts",
+      "test/scaleInvarianceAll.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/mauchlyTest.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mauchlyTest.test.ts",
+        "fixture": "test/fixtures/mauchlyTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAmisc",
+        "rFunction": "mauchly.test",
+        "cases": 37
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

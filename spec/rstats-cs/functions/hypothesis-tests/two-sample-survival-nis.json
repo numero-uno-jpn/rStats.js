@@ -1,0 +1,304 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.two-sample-survival-nis",
+    "name": "twoSampleSurvivalNis",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "alpha",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the significance level",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "beta",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "one minus the power",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "lam1",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the hazard rate of the control group",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "lam2",
+            "position": 4,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the hazard rate of the test group",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "k",
+            "position": 5,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the allocation ratio n1/n2",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "ttotal",
+            "position": 6,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the total length of the trial",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "taccrual",
+            "position": 7,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the length of the accrual period",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "gamma",
+            "position": 8,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the parameter of the exponential entry distribution (0: uniform entry)",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "margin",
+            "position": 9,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "the non-inferiority or superiority margin of λ2 − λ1",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(alpha: number, beta: number, lam1: number, lam2: number, k: number, ttotal: number, taccrual: number, gamma: number, margin: number): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Sample size of the test of non-inferiority or superiority of two hazard rates under exponential survival with an\naccrual period (Chow, Shao and Wang 2003, sec. 7.2), H0: λ2 − λ1 ≤ margin:\nn = (z_{1−α} + z_{1−β})² (σ²(λ1)/k + σ²(λ2)) / (λ2 − λ1 − m)², unrounded, m = `margin`, σ² as in\n{@link twoSampleSurvivalEquality}.\n\nEquivalent to `TrialSize::TwoSampleSurvival.NIS()` in R.\n\nThe difference is λ2 − λ1 as in R's value (the help's text names it λ1 − λ2; the value is the same for either sign\nof the difference, the denominator being squared). When lam2 − lam1 ≤ margin no sample size reaches the power: R's\nvalue is returned with the warning \"the true difference is on the null side: no sample size reaches the power\".\nThe value is the size of group 2 with k = n1/n2, as in TrialSize. gamma = 0 and gamma = lam1 or lam2 take the limits\nof σ² (R gives NaN).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "twoSampleSurvivalNis",
+      "source": "src/htest/trialSize.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\ntwoSampleSurvivalNis(0.05, 0.2, 1, 2, 1, 3, 1, 0.00001, 0.2); // 49.51337489836048\n```"
+      ],
+      "returns": [
+        "the sample size (unrounded)"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-ssize-trial.test.ts",
+      "test/ssize144.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/ssize.json",
+      "test/fixtures/ssize144.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ssize144.test.ts",
+        "fixture": "test/fixtures/ssize144.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/ssize.json",
+        "experiment": "fuzz1351-ssize-trial",
+        "rFunction": "TwoSampleSurvival.NIS",
+        "cases": 150
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

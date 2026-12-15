@@ -1,0 +1,476 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.geeglm",
+    "name": "geeglm",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Formula specifying the response and marginal mean predictors.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame containing the response, predictors, and any named cluster or wave columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GeeOptions",
+            "description": "See {@link GeeOptions}; `id` identifies clusters and the remaining fields configure the working correlation, family, weights, offsets, and fitting controls.",
+            "options": [
+              {
+                "id": "id",
+                "type": "typescript-type",
+                "required": true,
+                "tsType": "GeeId | string",
+                "description": "Cluster identifier column or values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "waves",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Within-cluster observation order or wave values; they enter by their rank among the distinct values (as geepack's: the AR(1) distance of waves 1, 2, 4, 5 is that of 1, 2, 3, 4).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "family",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "GlmFamilyName | GlmFamilySpec",
+                "description": "Response distribution used by the estimating equations.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "link",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "GlmLink",
+                "description": "Link function for the response mean.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "corstr",
+                "type": "string",
+                "required": false,
+                "tsType": "GeeCorrelation",
+                "description": "Working correlation structure.",
+                "acceptedValues": [
+                  "fixed",
+                  "independence",
+                  "exchangeable",
+                  "ar1",
+                  "unstructured",
+                  "userdefined"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "std.err",
+                "type": "string",
+                "required": false,
+                "tsType": "\"san.se\"",
+                "description": "Standard-error estimator requested for the coefficient covariance.",
+                "acceptedValues": [
+                  "san.se"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "zcor",
+                "type": "numeric-vector-or-matrix",
+                "required": false,
+                "tsType": "Sample | readonly (readonly number[])[]",
+                "description": "User-supplied or fixed pairwise working-correlation values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Prior observation weights.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "offset",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Known contribution to the linear predictor.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "scale.fix",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Whether to hold the scale parameter fixed at scale.value.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "scale.value",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Fixed scale parameter value when scale.fix is enabled.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "epsilon",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Convergence tolerance: the iterations stop when every change of the coefficients, the correlation parameters and the scale is at most epsilon (absolute, as geepack's).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Maximum number of fitting iterations.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options: GeeOptions): GeeResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fit a marginal generalized estimating equation model.\nEquivalent to `geepack::geeglm()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "geeglm",
+      "source": "src/models/gee.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/degenerate134-models2.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/fuzz1351-regression-gee.test.ts",
+      "test/gee.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/naaction143review.test.ts",
+      "test/regression18-edge.test.ts",
+      "test/regression18-oracle-all.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/formula122.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/formula122.test.ts",
+        "fixture": "test/fixtures/formula122.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "geeglm",
+        "cases": 28
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-gee",
+        "rFunction": "geeglm",
+        "cases": 512
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

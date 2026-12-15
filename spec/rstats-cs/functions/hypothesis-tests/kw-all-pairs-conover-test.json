@@ -1,0 +1,220 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.kw-all-pairs-conover-test",
+    "name": "kwAllPairsConoverTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Response values (missing values are dropped).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "g",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConoverTestOptions",
+            "default": {},
+            "description": "See {@link ConoverTestOptions}.",
+            "options": [
+              {
+                "id": "pAdjustMethod",
+                "type": "string",
+                "required": false,
+                "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
+                "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: ConoverTestOptions): PMCMRResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Conover's all-pairs comparison of mean ranks after a Kruskal-Wallis test. Equivalent to\n`PMCMRplus::kwAllPairsConoverTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2\nand the p-values come from the studentized range with k means and N − k df; otherwise the statistic is t and the\ntwo-sided t-distribution p-values on N − k df are adjusted by {@link pAdjust}.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kwAllPairsConoverTest",
+      "source": "src/htest/conoverNemenyi.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst x = [1.2, 2.3, 1.8, 2.9, 3.1, 3.6, 4.0, 4.4, 5.2];\nconst g = [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"];\nkwAllPairsConoverTest(x, g).pValue; // [[0.024229053412425584, NaN], [0.0007942179104906261, 0.024229053412425584]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/guide06.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts",
+      "test/tests1443c.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide06.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide06.test.ts",
+        "fixture": "test/fixtures/guide06.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "kwAllPairsConoverTest",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAmc",
+        "rFunction": "kwAllPairsConoverTest",
+        "cases": 135
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

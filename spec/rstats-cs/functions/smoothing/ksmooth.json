@@ -1,0 +1,303 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.ksmooth",
+    "name": "ksmooth",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KsmoothOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "kernel",
+                "type": "string",
+                "required": false,
+                "tsType": "\"box\" | \"normal\"",
+                "default": "box",
+                "description": "`\"box\"` (default) or `\"normal\"`.",
+                "acceptedValues": [
+                  "box",
+                  "normal"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bandwidth",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.5,
+                "description": "The bandwidth: the kernels' quartiles are at +-0.25 bandwidth. Default `0.5`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rangeX",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "The range of the evaluation points. Default: the range of `x`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nPoints",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of evaluation points, evenly spaced over `rangeX` (a fraction rounded up, as R; negative: an error). Default max(100, n).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "xPoints",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The evaluation points (sorted; missing ones left out, infinite ones give NaN); `nPoints` and `rangeX` are then ignored.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: KsmoothOptions): { x: number[]; y: number[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's\nvalues are NA from some evaluation point on when a value is missing: D1429).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ksmooth",
+      "source": "src/smoothing/ksmooth.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nksmooth([1, 2, 4, 7, 8, 11], [3, 1, 4, 1, 5, 9], { kernel: \"normal\", bandwidth: 3, nPoints: 3 });\n// { x: [1, 6, 11], y: [2.2274, 2.3031, 8.8857] }\n```"
+      ],
+      "throws": [
+        "RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-smoothing-fns.test.ts",
+      "test/guide08.test.ts",
+      "test/nan1445.test.ts",
+      "test/smooth130ksmooth.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "ksmooth",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-fns",
+        "rFunction": "ksmooth",
+        "cases": 118
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

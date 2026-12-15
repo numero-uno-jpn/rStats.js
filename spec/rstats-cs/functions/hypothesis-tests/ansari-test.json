@@ -1,0 +1,504 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.ansari-test",
+    "name": "ansariTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "First numeric sample; `NaN` values are omitted.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Second numeric sample; `NaN` values are omitted.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AnsariTestOptions | undefined",
+            "description": "See {@link AnsariTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "default": "two.sided",
+                "description": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes over half of them;\nbeyond 2^24 doubles or 2^32 steps (m = n = 203, or m = 1 and n = 2047) it is a RangeError (R computes it however\nlarge).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confInt",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the interval. Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: AnsariTestOptions): HTest",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "`\"y ~ g\"`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "AnsariTestOptions | undefined",
+            "description": "See {@link AnsariTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "default": "two.sided",
+                "description": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes over half of them;\nbeyond 2^24 doubles or 2^32 steps (m = n = 203, or m = 1 and n = 2047) it is a RangeError (R computes it however\nlarge).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confInt",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the interval. Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Ansari-Bradley test that two samples differ in scale. Equivalent to R's `ansari.test()`.\n`NaN` values are dropped.\n\nWith `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` and `estimate` its\nestimate, both computed with the locations taken as 0 (exact without ties when both samples have fewer than 50\nvalues, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits\nthat cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails\n(\"object 'cint' not found\"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the\nwarnings R gives before it stops.\nAnsari-Bradley test from a formula and a data frame. As R's `ansari.test(formula, data)`: `\"y ~ g\"`\ncompares the two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where\none of them is missing are dropped.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ansariTest",
+      "source": "src/htest/ansariTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = ansariTest([-2, -1, 1, 2], [-4, -3, 3, 4], { confInt: true });\nr.confInt;  // [0.25, 0.6666666666666666]\nr.estimate; // 0.41666666666666663\n```\n\nThere is also a formula form, `ansariTest(\"y ~ g\", data, options)` (next overload)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-htest.test.ts",
+      "test/formulaTests.test.ts",
+      "test/fuzz135-htest.test.ts",
+      "test/htest-basic.test.ts",
+      "test/htestWarnings.test.ts",
+      "test/issue209.test.ts",
+      "test/issue308.test.ts",
+      "test/issue476.test.ts",
+      "test/issue506.test.ts",
+      "test/issue507.test.ts",
+      "test/sizeedge.test.ts",
+      "test/tests1443.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ansariTest.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/htest-basic.test.ts",
+        "fixture": "test/fixtures/ansariTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "ansari.test",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "ansari.test",
+        "cases": 10
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

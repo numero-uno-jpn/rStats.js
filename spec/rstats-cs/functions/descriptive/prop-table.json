@@ -1,0 +1,172 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.prop-table",
+    "name": "propTable",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TableInput",
+            "description": "Contingency table to convert to proportions.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "margin",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "number | readonly (number | string)[] | string | undefined",
+            "description": "Margins over which proportions are computed, by dimension name or index.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(table: TableInput, margin?: number | readonly (number | string)[] | string): ContingencyTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The table divided by its total, or by the sums over the dimensions not given (proportions within each level of the\ngiven dimensions). Equivalent to R's `prop.table()` and `proportions()`. NaN where a sum is 0.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "propTable",
+      "source": "src/descriptive/xtabs.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nconst t = { counts: [3, 4, 5, 4, 1, 0], dim: [3, 2], names: [\"a\", \"b\"] };\npropTable(t, 1).counts; // rows sum to 1: [0.42857, 0.8, 1, 0.57143, 0.2, 0]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/core129tables.test.ts",
+      "test/fuzz1351-descriptive-tables.test.ts",
+      "test/guide07.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/guide07.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide07.test.ts",
+        "fixture": "test/fixtures/guide07.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-tables",
+        "rFunction": "proportions",
+        "cases": 42
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

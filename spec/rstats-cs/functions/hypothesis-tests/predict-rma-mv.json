@@ -1,0 +1,271 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.predict-rma-mv",
+    "name": "predictRmaMv",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaMvResult",
+            "description": "A fit of {@link rmaMv }.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PredictRmaMvOptions",
+            "default": {},
+            "description": "New moderator values, the inner levels of the prediction intervals and the level.",
+            "options": [
+              {
+                "id": "newmods",
+                "type": "numeric-vector-or-rows",
+                "required": false,
+                "tsType": "readonly (readonly number[])[] | readonly number[]",
+                "description": "The moderators of the predictions (one row per prediction, without the intercept column).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tau2Levels",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly (number | string)[]",
+                "description": "The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "gamma2Levels",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly (number | string)[]",
+                "description": "As tau2Levels, for the second term's gamma^2.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "robust",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "RobustRmaResult",
+                "description": "Cluster-robust predictions from {@link robustRma}'s covariance.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: RmaMvResult, options?: PredictRmaMvOptions): { pred: number[]; se: number[]; \"ci.lb\": number[]; \"ci.ub\": number[]; \"pi.lb\": number[]; \"pi.ub\": number[]; \"tau2.level\": (null | string)[]; \"gamma2.level\": (null | string)[]; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predicted values of an {@link rmaMv } fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nWithout `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then\nignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an\nintercept-only model one prediction per given inner level.\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no\nprediction interval (NaN; R gives none).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "predictRmaMv",
+      "source": "src/meta/rmaRobust.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ],
+      "returns": [
+        "For each prediction the value, its standard error, the confidence and the prediction interval."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-Cmvpost.test.ts",
+      "test/meta127.test.ts",
+      "test/options134.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/rmamv135.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/meta127.json",
+      "test/fixtures/rmamv135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/meta127.test.ts",
+        "fixture": "test/fixtures/meta127.json"
+      },
+      {
+        "test": "test/rmamv135.test.ts",
+        "fixture": "test/fixtures/rmamv135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Cmvpost",
+        "rFunction": "predict.rma.mv",
+        "cases": 71
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.periodic-spline",
+    "name": "periodicSpline",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric predictor values spanning less than one period.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Numeric response values corresponding to `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PeriodicSplineOptions",
+            "default": {},
+            "description": "See {@link PeriodicSplineOptions}; controls the period and spline order.",
+            "options": [
+              {
+                "id": "period",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "2 pi",
+                "description": "The period. Default `2 pi`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ord",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 4,
+                "description": "The order of the spline (at least 2). Default `4`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: PeriodicSplineOptions): BSpline",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The periodic interpolation spline through (x, y) with the given period (B-spline form on knots wrapped by the\nperiod). Equivalent to `splines::periodicSpline()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "periodicSpline",
+      "source": "src/models/splines.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nconst xs = Array.from({ length: 15 }, (_, i) => -Math.PI + ((i + 1) * 2 * Math.PI) / 15);\npredictSpline(periodicSpline(xs, xs.map(Math.sin)), [1]).y; // [0.84146]\n```"
+      ],
+      "throws": [
+        "RangeError for an ord below 2, fewer than ord points, repeated x, missing values, or a range of x not below\nthe period."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-splines.test.ts",
+      "test/rest133edge.test.ts",
+      "test/rest133splines.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/rest133.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rest133splines.test.ts",
+        "fixture": "test/fixtures/rest133.json#rest133-splines"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-splines",
+        "rFunction": "periodicSpline",
+        "cases": 60
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

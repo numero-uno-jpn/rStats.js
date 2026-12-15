@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Numeric observations."
+            "description": "Numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,11 +35,23 @@
                 "type": "mean-ad-center",
                 "required": false,
                 "default": "mean",
-                "description": "Use the mean, median, or an explicit numeric center."
+                "description": "Use the mean, median, or an explicit numeric center.",
+                "tsType": "\"mean\" | \"median\" | number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "MeanADOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: MeanADOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -82,7 +98,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "meanAD",
-      "source": "src/descriptive/moments.ts"
+      "source": "src/descriptive/moments.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -91,6 +114,37 @@
       "test/fuzz1351-descriptive-basic.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/meanAD.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "MeanAD",
+        "cases": 68
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nmeanAD([1, 2, 3, 10]);                       // 3\nmeanAD([1, 2, 3, 10], { center: \"median\" }); // 2.5\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

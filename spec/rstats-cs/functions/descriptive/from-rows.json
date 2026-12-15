@@ -1,0 +1,177 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.from-rows",
+    "name": "fromRows",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "rows",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly Readonly<Record<string, unknown>>[]",
+            "description": "Records to convert into column-oriented data-frame storage.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FromRowsOptions",
+            "default": {},
+            "description": "See {@link FromRowsOptions}; controls column discovery and missing-value filling.",
+            "options": [
+              {
+                "id": "columns",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(rows: readonly Readonly<Record<string, unknown>>[], options?: FromRowsOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A data frame (an object of columns) from an array of row objects, the usual shape of JSON and of parsed CSV:\n`[{ age: 30, score: 5 }, { age: 41, score: 7 }]` becomes `{ age: [30, 41], score: [5, 7] }`. A key that a row\nlacks, and `undefined`, become `null` (a missing value). Values must be numbers, strings, booleans or `null`, and\none column may not mix numbers, strings and booleans. Not an R function. R reads data as data frames directly.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "fromRows",
+      "source": "src/descriptive/dataFrames.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\nfromRows([{ id: \"a\", score: 5 }, { id: \"b\" }]);   // { id: [\"a\", \"b\"], score: [5, null] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/dataRows.test.ts",
+      "test/formatData.test.ts",
+      "test/guide.test.ts",
+      "test/plot.test.ts",
+      "test/plotting.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "Turns rows of records into columns (the layout of rStats.js's data arguments); R's data frames have no counterpart to compare with.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

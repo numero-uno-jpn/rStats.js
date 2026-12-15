@@ -1,0 +1,139 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.coxph-forest-data",
+    "name": "coxphForestData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphFormulaResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: CoxphFormulaResult): { layers: { rows: Record<string, boolean | number | string>[]; }; meta: { xLabel: string; log: boolean; nevent: number; n: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxphForestData",
+      "source": "src/plot/survival.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst d = { time: [5, 3, 8, 1, 9, 4, 7, 2], status: [1, 1, 0, 1, 0, 1, 1, 1], g: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\"] };\ncoxphForestData(coxph(\"Surv(time, status) ~ g\", d)).layers.rows.map((r) => r.level); // [\"a\", \"b\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/survival126.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/survival126.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survival126.test.ts",
+        "fixture": "test/fixtures/survival126.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

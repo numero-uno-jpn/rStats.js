@@ -1,0 +1,300 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.pmvt",
+    "name": "pmvt",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "lower",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The lower limits (−Infinity allowed).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "upper",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The upper limits (Infinity allowed).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "df",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MvtOptions",
+            "default": {},
+            "description": "The matrix and the tolerance, see {@link MvtOptions}.",
+            "options": [
+              {
+                "id": "corr",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity in qmvt, as mvtnorm, and\nan error in qmvnorm, as mvtnorm).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "abseps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxpts",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1000000,
+                "description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(lower: readonly number[], upper: readonly number[], df: number, options?: MvtOptions): MvtProbability",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated). Equivalent to `mvtnorm::pmvt()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "pmvt",
+      "source": "src/distributions/mvt.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npmvt([-2, -2], [2, 2], 10, { corr: [[1, 0.5], [0.5, 1]] }).value; // ≈ 0.8807\n```"
+      ],
+      "returns": [
+        "The probability and the estimated error."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3a.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/mvt.test.ts",
+      "test/options134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/mvt.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mvt.test.ts",
+        "fixture": "test/fixtures/mvt.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-misc",
+        "rFunction": "pmvt",
+        "cases": 800
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pmvt",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

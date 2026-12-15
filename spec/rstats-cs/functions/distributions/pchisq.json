@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Quantile(s) at which to evaluate the cumulative probability."
+            "description": "Quantile(s) at which to evaluate the cumulative probability.",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Degrees of freedom."
+            "description": "Degrees of freedom.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -38,24 +46,44 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Return the lower-tail probability when true; otherwise the upper tail."
+                "description": "Return the lower-tail probability when true; otherwise the upper tail.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return the natural logarithm of the probability."
+                "description": "Return the natural logarithm of the probability.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Optional noncentrality parameter; omitted selects the central distribution."
+                "description": "Optional noncentrality parameter; omitted selects the central distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NoncentralOption & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -137,7 +165,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "pchisq",
-      "source": "src/distributions/chisq.ts"
+      "source": "src/distributions/chisq.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -149,6 +184,46 @@
     "fixtures": [],
     "oracle": [
       "oracle/_fuzz1351-distributions-dpq.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/gamma.test.ts",
+        "fixture": "test/fixtures/pchisq.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "pchisq",
+        "cases": 160
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "pchisq",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\npchisq(3.84, 1, { lowerTail: false }); // 0.05004352124870517\npchisq(5, 3, { ncp: 2 });              // 0.5934051800831556\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

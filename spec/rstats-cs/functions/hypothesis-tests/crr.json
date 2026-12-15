@@ -1,0 +1,439 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.crr",
+    "name": "crr",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "time",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Follow-up times (finite; negative values are allowed).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "status",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Event codes.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "cov1",
+            "position": 3,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | undefined",
+            "description": "Baseline covariate matrix (rows are observations); pass undefined when using only cov2.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CrrOptions",
+            "default": {},
+            "description": "See {@link CrrOptions}.",
+            "options": [
+              {
+                "id": "cov2",
+                "type": "matrix",
+                "required": false,
+                "tsType": "readonly (readonly number[])[]",
+                "description": "Time-dependent covariate matrix, one row per observation.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tf",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CrrTimeFunction",
+                "description": "Transform the unique failure times to a matrix with one row per time. Required with cov2.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "failcode",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "GroupLabel",
+                "default": 1,
+                "description": "Cause whose subdistribution hazard is modelled. Default 1.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cencode",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "GroupLabel",
+                "default": 0,
+                "description": "Censoring code. Default 0.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "gtol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "Convergence tolerance. Default 1e-6.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxiter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "Maximum Newton iterations. Default 10.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "init",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Initial coefficient vector. Default all zero.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "variance",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Whether to compute the sandwich variance and residuals. Default true.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level for exponentiated coefficient intervals. Default 0.95.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "names",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Coefficient names, in the order of cov1 then cov2 interactions.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cengroup",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly GroupLabel[]",
+                "description": "Censoring groups, one label per observation (R's `cengroup`): the censoring distribution is estimated separately\nwithin each group, and a competing event's weight uses its own group's curve (0 after the group's last time).\nThe variance's censoring term is that of each group, with the failures of every group in its risk-set means\n(cmprsk counts only the group's own failures there, a difference from R). Default: one group.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(time: readonly number[], status: readonly GroupLabel[], cov1: readonly (readonly number[])[] | undefined, options?: CrrOptions): CrrResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fine-Gray proportional subdistribution hazards regression. Equivalent to `cmprsk::crr()` in R.\nThe censoring distribution is estimated by the verified {@link survfit}; Newton-Raphson\nsolves the weighted estimating equations and the variance is the subject-level sandwich.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "crr",
+      "source": "src/models/competingRisks.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = crr([1, 2, 3, 4, 5, 6], [1, 0, 1, 2, 0, 1], [[0], [1], [2], [1], [0], [2]]);\nfit.coefficients;\n```"
+      ],
+      "returns": [
+        "Coefficients, information, sandwich variance, baseline subdistribution hazard and diagnostics."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/competingRisks.test.ts",
+      "test/crrCengroup.test.ts",
+      "test/diag135SurvivalEdge.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/fuzz1351-tests-surv.test.ts",
+      "test/survival-numerical-audit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/crr.json",
+      "test/fixtures/crrCengroup.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/competingRisks.test.ts",
+        "fixture": "test/fixtures/crr.json"
+      },
+      {
+        "test": "test/crrCengroup.test.ts",
+        "fixture": "test/fixtures/crrCengroup.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "predict.crr",
+        "cases": 50
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "crr",
+        "cases": 83
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

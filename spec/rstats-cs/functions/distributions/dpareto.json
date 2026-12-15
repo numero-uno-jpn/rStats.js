@@ -24,7 +24,11 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -39,25 +43,45 @@
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Positive shape parameter."
+                "description": "Positive shape parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "b",
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Positive finite lower support bound."
+                "description": "Positive finite lower support bound.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "log",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return the natural logarithm of the density."
+                "description": "Return the natural logarithm of the density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & ParetoParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & ParetoParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -131,7 +155,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dpareto",
-      "source": "src/distributions/pareto.ts"
+      "source": "src/distributions/pareto.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -141,6 +172,43 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/dpareto.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "dpareto",
+        "cases": 196
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dpareto",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndpareto(2);                    // 0.25\ndpareto(3, { a: 2, b: 1.5 });  // 0.16666666666666666\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

@@ -1,0 +1,328 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.log-tost",
+    "name": "logTOST",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "First sample (positive values; NaN values are dropped, for paired samples the pairs with a NaN).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Second sample (positive values), paired with `x` for `paired`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LogTOSTOptions",
+            "default": {},
+            "description": "See {@link LogTOSTOptions}.",
+            "options": [
+              {
+                "id": "eqb",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1.25,
+                "description": "The bounds of the ratio of means: a positive number `e` for `(min(e, 1/e), max(e, 1/e))`, or two positive numbers\n`[low, high]` (in either order). Default `1.25` (the bounds 0.8 and 1.25 of bioequivalence).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "hypothesis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"EQU\" | \"MET\" | (string & {})",
+                "defaultExpression": "EQU",
+                "description": "`\"EQU\"` (default): equivalence, the ratio lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples (the ratios x/y). Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two samples: pooled variance of the logs (Student's t) instead of Welch's. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "null",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The ratio of the two-sided test (the `tTest` row), positive. Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: LogTOSTOptions): LogTOSTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Two one-sided t tests (TOST) of equivalence, or minimal-effect tests, for the ratio of the (geometric) means of two\nsamples or of paired samples, on the log scale. Equivalent to `TOSTER::log_TOST()` in R.\n\nThe t tests (Welch's, pooled with `varEqual`, or paired) are those of log(x) and log(y), with the bounds log(low)\nand log(high): equivalence (`\"EQU\"`, the default) when both one-sided tests reject, the p-value being the larger of\nthe two; `\"MET\"` reverses the alternatives and takes the smaller. The `tTest` row tests the log ratio against\nlog(`null`); the bound tests, the estimate and the 1 − 2 alpha interval do not depend on `null` (as TOSTER). The\nratio of means and its interval are exp of the log estimate and interval. One sample is not offered (as TOSTER).\n\nDifferences from TOSTER: values of 0 (log 0) are errors, as are negative ones; `NaN` values are dropped (TOSTER\nfails on missing values); TOSTER's notes are warnings; alpha must be in (0, 0.5).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "logTOST",
+      "source": "src/htest/tostExtra.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = logTOST([5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1], [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0]);\nr.pValue;          // 5.949982095622466e-05\nr.ratio.estimate;  // 1.0329410889750141\nr.ratio.confInt;   // [0.9690848614051772, 1.1010050159547233] (90%)\n```"
+      ],
+      "returns": [
+        "See {@link LogTOSTResult}."
+      ],
+      "throws": [
+        "TypeError for samples that are not arrays of numbers or a missing `y`; RangeError for values that are not\npositive or infinite, bounds that are not positive, alpha outside (0, 0.5), a `null` that is not positive, or an\nunknown choice; Error where the t test has too few observations or the data are essentially constant."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/fuzz1351-tests-toster.test.ts",
+      "test/tests1443f.test.ts",
+      "test/tosterExtra.test.ts",
+      "test/tosterExtraEdge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/tosterExtra.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tosterExtra.test.ts",
+        "fixture": "test/fixtures/tosterExtra.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "log_TOST",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-toster",
+        "rFunction": "log_TOST",
+        "cases": 63
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

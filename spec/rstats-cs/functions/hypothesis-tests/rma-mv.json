@@ -1,0 +1,614 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.rma-mv",
+    "name": "rmaMv",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "yi",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The estimates.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "V",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "description": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RmaMvOptions",
+            "default": {},
+            "description": "Moderators, random effects, structures, method, tests and fixed components.",
+            "options": [
+              {
+                "id": "mods",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "MatrixInput | ModeratorMatrix | readonly number[] | string",
+                "description": "Moderators: a one-sided formula (with `data`), a vector or a matrix, as {@link rma }.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "data",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "The data of the formulas (mods and random).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "intercept",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "random",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The random effects: one formula or a list, `\"~ 1 | id\"`, `\"~ 1 | a/b\"`, `\"~ inner | outer\"` (at most two of these).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "struct",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "RmaMvStruct | readonly RmaMvStruct[]",
+                "default": "CS",
+                "description": "The structure of each `~ inner | outer` term (default \"CS\"), one or two. CAR takes a numeric inner variable (the\ntimes; correlation rho^|t - t'|); the spatial structures take the coordinates, `~ x + y | outer` (or a location\nvariable with a distance matrix in `dist`), with the correlation a function of the distance d and the range rho:\nSPEXP exp(-d/rho), SPGAU exp(-d^2/rho^2), SPLIN (1 - d/rho) for d < rho, SPRAT 1 / (1 + (d/rho)^2), SPSPH\n1 - 1.5 d/rho + 0.5 (d/rho)^3 for d < rho; GEN adds random slopes of the inner formula's columns (`~ x | outer`,\nwith an intercept unless removed: `~ 0 + x | outer`) with an unstructured covariance (one tau^2 per column and\ntheir correlations).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dist",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "RmaMvDist",
+                "defaultExpression": "euclidean",
+                "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "R",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, RmaMvNamedMatrix>>",
+                "description": "Known correlation matrices of `~ 1 | id` terms, by the name of the term (`{ species: { names, values } }`): the\nrandom effects of different levels correlated as the matrix says (a phylogenetic or genetic correlation).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "Rscale",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "\"cor\" | \"cor0\" | \"cov0\" | \"none\" | 0 | 1 | 2 | 3 | boolean",
+                "defaultExpression": "cor",
+                "description": "How the matrices in `R` are scaled: \"cor\" (default; to correlations, as cov2cor), \"none\", \"cor0\" (to correlations,\nthen (R - min R) / (1 - min R)) or \"cov0\" (R - min R); also 0 to 3 in this order after \"none\", or true (\"cor\")\nand false (\"none\").",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sparse",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "R's sparse-matrix computation, accepted for compatibility: the results are the same either way (rStats.js always\nworks on the blocks of the marginal covariance).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"ML\" | \"REML\"",
+                "default": "REML",
+                "description": "\"REML\" (default) or \"ML\".",
+                "acceptedValues": [
+                  "ML",
+                  "REML"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "test",
+                "type": "string",
+                "required": false,
+                "tsType": "\"t\" | \"z\"",
+                "default": "z",
+                "description": "\"z\" (default) or \"t\".",
+                "acceptedValues": [
+                  "t",
+                  "z"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dfs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "\"contain\" | \"residual\" | readonly number[]",
+                "default": "residual",
+                "description": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 95,
+                "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "btt",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "The coefficients of the omnibus test (1-based; default all but the intercept).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma2",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (null | number)[]",
+                "description": "Fixed values of the sigma^2 components (null or NaN: estimated).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tau2",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (null | number)[]",
+                "description": "Fixed tau^2 values of the first inner | outer term (one, or one per inner level for HCS, DIAG, UN and HAR, one per\ncolumn of the inner formula for GEN).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rho",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (null | number)[]",
+                "description": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "gamma2",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (null | number)[]",
+                "description": "As tau2 and rho, for the second inner | outer term.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "phi",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (null | number)[]",
+                "description": "As tau2 and rho, for the second inner | outer term (its correlations).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "slab",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Study labels.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "{ maxiter?: number; sigma2Init?: readonly number[]; tau2Init?: readonly number[]; rhoInit?: readonly number[]; gamma2Init?: readonly number[]; phiInit?: readonly number[]; }",
+                "description": "Iteration controls.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(yi: readonly number[], V: readonly (readonly number[])[] | readonly number[], options?: RmaMvOptions): RmaMvResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rmaMv",
+      "source": "src/meta/rmaMv.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ],
+      "examples": [
+        "const data = { district: [1, 1, 1, 2, 2, 2, 3, 3], school: [1, 2, 3, 1, 2, 3, 1, 2] };\nconst f = rmaMv([0.1, 0.3, 0.2, -0.1, 0.0, 0.1, 0.5, 0.4], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03, 0.05, 0.02],\n  { random: \"~ 1 | district/school\", data });\nf.sigma2; // the district and school variances\n// a spatial correlation of the true effects at the coordinates x, y\nconst g = rmaMv([0.2, 0.5, 0.4, 0.1, 0.6, 0.3], [0.02, 0.03, 0.02, 0.04, 0.02, 0.03],\n  { random: \"~ x + y | all\", struct: \"SPEXP\", data: { x: [0, 1, 2, 5, 6, 9], y: [0, 2, 1, 4, 3, 1], all: [1, 1, 1, 1, 1, 1] } });\ng.rho; // the range"
+      ],
+      "returns": [
+        "Coefficients with tests and intervals, the components, Q tests and fit statistics."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/debug144.test.ts",
+      "test/fuzz1351-tests-Cmvpost.test.ts",
+      "test/fuzz1351-tests-metamv.test.ts",
+      "test/guide05.test.ts",
+      "test/meta127.test.ts",
+      "test/meta127edge.test.ts",
+      "test/meta1443.test.ts",
+      "test/metafor135.test.ts",
+      "test/options134.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/rmamv135.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide05.json",
+      "test/fixtures/rmamv135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide05.test.ts",
+        "fixture": "test/fixtures/guide05.json"
+      },
+      {
+        "test": "test/rmamv135.test.ts",
+        "fixture": "test/fixtures/rmamv135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-metamv",
+        "rFunction": "rma.mv",
+        "cases": 452
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

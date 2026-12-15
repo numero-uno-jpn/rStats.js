@@ -24,7 +24,11 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -39,32 +43,56 @@
                 "type": "number",
                 "required": false,
                 "default": 0,
-                "description": "Location parameter."
+                "description": "Location parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "sigma",
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Positive scale parameter."
+                "description": "Positive scale parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use the lower tail when true; use the upper tail when false."
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret input probabilities or return output probabilities on the natural-log scale."
+                "description": "Interpret input probabilities or return output probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "LaplaceParams & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(q: T, options?: LaplaceParams & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -146,7 +174,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "plaplace",
-      "source": "src/distributions/laplace.ts"
+      "source": "src/distributions/laplace.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -156,6 +191,43 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/plaplace.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "plaplace",
+        "cases": 200
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "plaplace",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nplaplace(1);                         // 0.8160602794142788\nplaplace(-1, { mu: 1, sigma: 2 });   // 0.18393972058572117\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

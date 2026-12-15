@@ -1,0 +1,262 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.model-tables",
+    "name": "modelTables",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AovStrataFit | LmFormulaResult",
+            "description": "Linear-model or stratified-ANOVA fit returned by the corresponding fitting function.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame containing the observations used for the fit.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ModelTablesOptions",
+            "default": {},
+            "description": "See {@link ModelTablesOptions}; selects the terms and table statistics to report.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"effects\" | \"means\"",
+                "default": "effects",
+                "description": "\"effects\" (default) or \"means\".",
+                "acceptedValues": [
+                  "effects",
+                  "means"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "se",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also the standard errors (balanced designs). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cterms",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The terms to tabulate. Default: all factor terms.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: AovStrataFit | LmFormulaResult, data: DataFrame, options?: ModelTablesOptions): ModelTablesResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tables of effects or means of the factor terms of an aov fit. Equivalent to R's `model.tables()`. `data` is the data\nof the fit. Unbalanced designs get no standard errors (R's message \"Design is unbalanced - use se.contrast() for\nse's\"); covariates are ignored with R's warning. For a fit with Error() strata each term's effects come from the\nstratum where it lives, with that stratum's standard errors (a term in two strata: R's error \"design is unbalanced so\ncannot proceed\"; means get no standard errors, with R's warning).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "modelTables",
+      "source": "src/models/aovTables.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5.1, 4.8, 5.5, 6.2, 6.8, 6.1, 4.1, 3.9, 4.4], g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"] };\nmodelTables(aov(\"y ~ g\", d) as LmFormulaResult, d, { type: \"means\" }).tables.g!.values; // [5.1333, 6.3667, 4.1333]\n```"
+      ],
+      "throws": [
+        "RangeError for a weighted fit, unknown `cterms`, or data that do not give the fit's rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-regression-aovtools.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133aov.test.ts",
+      "test/rest133strata.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-aovtools",
+        "rFunction": "model.tables",
+        "cases": 55
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

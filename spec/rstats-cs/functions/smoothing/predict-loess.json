@@ -1,0 +1,219 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.predict-loess",
+    "name": "predictLoess",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LoessResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "newdata",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "readonly (readonly number[])[] | readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PredictLoessOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "se",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also the standard errors. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard\nerrors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /\ntwo.delta.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "predictLoess",
+      "source": "src/smoothing/loess.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nconst fit = loess([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 3, 2, 5, 4, 6, 8, 7, 9, 12]);\npredictLoess(fit, [2.5, 5.5], { se: true });\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-models.test.ts",
+      "test/guide08.test.ts",
+      "test/smooth130loess.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-newdata",
+        "rFunction": "predict.loess",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-models",
+        "rFunction": "predict.loess",
+        "cases": 28
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

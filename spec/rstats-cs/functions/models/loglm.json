@@ -1,0 +1,284 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.loglm",
+    "name": "loglm",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Log-linear model formula describing the margins to fit.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayTable | DataFrame | NestedTable",
+            "description": "Contingency table or data frame containing the variables.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LoglmOptions",
+            "default": {},
+            "description": "See {@link LoglmOptions}; controls fitting and model-matrix construction.",
+            "options": [
+              {
+                "id": "start",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Starting table (R's order of the table), zeros for structural zeros (each takes one degree of freedom off); with a\ntable `data` only.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "eps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "Convergence bound (default 0.1), passed to {@link loglin}.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "iter",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 40,
+                "description": "Maximum number of iterations (default 40).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly string[]>",
+                "description": "The order of the levels of factors of a data frame (default: sorted).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: ArrayTable | DataFrame | NestedTable, options?: LoglmOptions): LoglmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its\nmaximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in\nthe formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells\nabsent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or\nfactor are left out; a negative frequency is an error, as in {@link loglin}). With a table, each zero of `start` is\na structural zero and takes one degree of freedom off too. Equivalent to R's `MASS::loglm()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "loglm",
+      "source": "src/models/loglin.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: [\"A\", \"B\", \"C\"] };\nloglm(\"~ A*B + C\", t).deviance; // 0.54958\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/degenerate134-models2.test.ts",
+      "test/edge116117Third.test.ts",
+      "test/fuzz1351-regression-loglin.test.ts",
+      "test/loglin.test.ts",
+      "test/regression117Edge.test.ts",
+      "test/regression1443b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/loglin.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/loglin.test.ts",
+        "fixture": "test/fixtures/loglin.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-loglin",
+        "rFunction": "anova.loglm",
+        "cases": 48
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-loglin",
+        "rFunction": "loglm",
+        "cases": 70
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-loglin",
+        "rFunction": "residuals.loglm",
+        "cases": 78
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.predict-rma",
+    "name": "predictRma",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaResult",
+            "description": "A fitted meta-analysis model returned by {@link rma}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PredictRmaOptions",
+            "default": {},
+            "description": "See {@link PredictRmaOptions}; `newmods` supplies moderator values for prediction.",
+            "options": [
+              {
+                "id": "newmods",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "MatrixInput | readonly number[]",
+                "description": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "predtype",
+                "type": "string",
+                "required": false,
+                "tsType": "\"default\" | \"riley\"",
+                "description": "The prediction interval: \"default\" or \"riley\" (a t critical value on k - p - 1 degrees of freedom).",
+                "acceptedValues": [
+                  "default",
+                  "riley"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: RmaResult, options?: PredictRmaOptions): { pred: number | number[]; se: number | number[]; \"ci.lb\": number | number[]; \"ci.ub\": number | number[]; \"pi.lb\": number | number[]; \"pi.ub\": number | number[]; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "predictRma",
+      "source": "src/models/metaAnalysis.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Meta-analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fix135-meta.test.ts",
+      "test/fuzz135-meta.test.ts",
+      "test/guide05.test.ts",
+      "test/meta1443.test.ts",
+      "test/metaAnalysis.test.ts",
+      "test/metafor135.test.ts",
+      "test/numerics15.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide05.json",
+      "test/fixtures/metafor135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide05.test.ts",
+        "fixture": "test/fixtures/guide05.json"
+      },
+      {
+        "test": "test/metafor135.test.ts",
+        "fixture": "test/fixtures/metafor135.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

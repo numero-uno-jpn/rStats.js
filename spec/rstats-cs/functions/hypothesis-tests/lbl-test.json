@@ -1,0 +1,240 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.lbl-test",
+    "name": "lblTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly Counts[]",
+            "description": "A table of counts (nonnegative, finite) as an array of rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LblTestOptions",
+            "default": {},
+            "description": "See {@link LblTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | Alternative",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default), `\"less\"` (negative association) or `\"greater\"` (positive association).",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rowScores",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "defaultExpression": "1, 2, ..., r",
+                "description": "Scores of the rows. Default `1, 2, ..., r`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colScores",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "defaultExpression": "1, 2, ..., c",
+                "description": "Scores of the columns. Default `1, 2, ..., c`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: readonly Counts[], options?: LblTestOptions): LblTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Asymptotic linear-by-linear association test of a table of two ordered classifications (the Mantel test of trend).\nEquivalent to `coin::lbl_test()` in R. As coin's asymptotic test, except for tables with a two-level factor.\n\n`Z = sqrt(N - 1) r`, r the Pearson correlation of the row and column scores over the N observations: the linear\nstatistic `sum x_ij u_i v_j` standardised by its permutation (conditional) mean and variance. The scores are 1..k\nby default for every factor (the level index; empty rows and columns keep their place). coin leaves a two-level\nfactor unordered and codes it by an indicator of its first level, which turns the sign of Z, and refuses 2 x 2\ntables; here two-level factors are scored like the others and a 2 x 2 table is tested (Z^2 is then the 'N - 1'\nchi-squared statistic). p-values from the normal distribution: `\"greater\"` is positive association.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lblTest",
+      "source": "src/htest/tableTests.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nlblTest([[10, 5, 2], [3, 8, 6], [1, 4, 9]]).statistic; // 3.601652214003794\n```"
+      ],
+      "returns": [
+        "The test result, with `statisticName` `\"Z\"`; see {@link LblTestResult}."
+      ],
+      "throws": [
+        "RangeError for negative or non-finite counts, a total of at most 1, scores of the wrong length or not\nfinite, and tables whose row or column scores do not vary over the observations (Z undefined)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3s.test.ts",
+      "test/fuzz1351-tests-htestA2.test.ts",
+      "test/tableTests.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/lblTest.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tableTests.test.ts",
+        "fixture": "test/fixtures/lblTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2",
+        "rFunction": "lbl_test",
+        "cases": 88
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

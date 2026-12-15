@@ -1,0 +1,210 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.ftable",
+    "name": "ftable",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TableInput",
+            "description": "Contingency table to flatten for display.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FtableOptions",
+            "default": {},
+            "description": "See {@link FtableOptions}; controls the displayed margins and row / column arrangement.",
+            "options": [
+              {
+                "id": "rowVars",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly (number | string)[]",
+                "description": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colVars",
+                "type": "label-vector",
+                "required": false,
+                "tsType": "readonly (number | string)[]",
+                "description": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: TableInput, options?: FtableOptions): FlatTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A flat table: a contingency table of any dimension written as a matrix, some dimensions in the rows and the others\nin the columns. Equivalent to R's `ftable()`. For a table; dimensions in neither `rowVars` nor `colVars` are summed\nover.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ftable",
+      "source": "src/descriptive/xtabs.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nconst t = { counts: [1, 2, 3, 4, 5, 6, 7, 8], dim: [2, 2, 2], names: [\"a\", \"b\", \"c\"] };\nftable(t).values; // rows a x b (b fastest), columns c: [[1, 5], [3, 7], [2, 6], [4, 8]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/core129tables.test.ts",
+      "test/fuzz1351-descriptive-tables.test.ts",
+      "test/guide07.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/guide07.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide07.test.ts",
+        "fixture": "test/fixtures/guide07.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-tables",
+        "rFunction": "ftable",
+        "cases": 29
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

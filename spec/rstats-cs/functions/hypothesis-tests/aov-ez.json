@@ -1,0 +1,340 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.aov-ez",
+    "name": "aovEz",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Long data: one row per observation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AovEzOptions",
+            "options": [
+              {
+                "id": "id",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "Column of the subject identifiers.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dv",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "Column of the response.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "between",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Between-subjects factors (columns).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "within",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Within-subjects factors (columns).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "tsType": "2 | 3",
+                "default": 3,
+                "description": "Type of the sums of squares: 3 (default) or 2.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "correction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"GG\" | \"HF\" | \"none\"",
+                "default": "GG",
+                "description": "Sphericity correction of the anova table: `\"GG\"` (default), `\"HF\"` or `\"none\"`.",
+                "acceptedValues": [
+                  "none",
+                  "GG",
+                  "HF"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "es",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "AovEzEffectSize | readonly AovEzEffectSize[]",
+                "default": "ges",
+                "description": "Effect sizes: `\"ges\"` (default), `\"pes\"`, or both.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "observed",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Observed (not manipulated) factors, for the generalized eta squared.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(data: DataFrame, options: AovEzOptions): AovEzResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Repeated-measures (within-subjects), between-subjects and mixed analysis of variance from long data. Equivalent to\n`afex::aov_ez()` in R. As afex's\n`aov_ez(id, dv, data, between, within, type, observed, anova_table = list(correction, es))`, it returns afex's\nanova table and car's univariate tests, sphericity corrections (Greenhouse-Geisser, Huynh-Feldt) and Mauchly tests.\n\nBetween-subjects factors use `contr.sum` and sorted levels; the levels of within-subjects factors are taken in order\nof first appearance. Several rows for a subject and a cell are averaged (with afex's warning); subjects that miss\na cell are removed (with a warning).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "aovEz",
+      "source": "src/models/aovEz.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst data = {\n  id: [\"s1\", \"s1\", \"s2\", \"s2\", \"s3\", \"s3\", \"s4\", \"s4\"],\n  W: [\"a\", \"b\", \"a\", \"b\", \"a\", \"b\", \"a\", \"b\"],\n  y: [4.1, 5.0, 3.8, 4.9, 4.4, 5.6, 4.0, 4.7],\n};\naovEz(data, { id: \"id\", dv: \"y\", within: \"W\" }).anova.rowNames; // [\"W\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/aovEz.test.ts",
+      "test/argumentErrorTypes.test.ts",
+      "test/etaSquaredRm.test.ts",
+      "test/fuzz1351-tests-Baovez.test.ts",
+      "test/guide.test.ts",
+      "test/issue295.test.ts",
+      "test/issue296.test.ts",
+      "test/issue508.test.ts",
+      "test/numberLevels.test.ts",
+      "test/review34.test.ts",
+      "test/review42.test.ts",
+      "test/scaleInvariance.test.ts",
+      "test/scaleInvarianceAll.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/aovEz.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/aovEz.test.ts",
+        "fixture": "test/fixtures/aovEz.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Baovez",
+        "rFunction": "aov_ez",
+        "cases": 90
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

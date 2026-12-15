@@ -1,0 +1,410 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.emm-test",
+    "name": "emmTest",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "grid",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EmmGrid",
+            "description": "An estimated-marginal-means grid returned by {@link emmeans} or another grid constructor.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmTestOptions",
+            "default": {},
+            "description": "See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.",
+            "options": [
+              {
+                "id": "joint",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The joint (F or chi-square) test of all rows of each `by` group instead of row-wise tests.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df for every row (Infinity for asymptotic results).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "by",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | readonly string[] | string",
+                "description": "The `by` variables of the families (null: one family). Default: the grid's.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "The confidence level. Default 0.95.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" back-transforms (the link and the response transformation); \"link\" does not.",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the\nlimits on the linear-predictor scale (the tests are unchanged). σ is `sigma`, else the grid's (the fit's residual\nSD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the\ngrid's `biasAdjust`, else false.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "null",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The null value(s) on the linear-predictor scale. Default 0.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "side",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "\"!=\" | \"+\" | \"-\" | \"<\" | \"=\" | \">\" | \"both\" | \"equivalence\" | \"left\" | \"noninferiority\" | \"nonsuperiority\" | \"right\" | \"two-sided\" | -1 | 0 | 1 | 2",
+                "default": 0,
+                "description": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "delta",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is taken as |δ| (as R).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "crossAdjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(grid: EmmGrid, options?: EmmTestOptions): EmmSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Tests of a grid's rows (as {@link emmSummary} with `infer: [false, true]`), or with `joint: true` the joint Wald\ntest of each `by` group (linearly dependent rows reduced), as R's `test(emm, joint = TRUE)`: F with df2 (the\nresidual df; for lmer the smallest df of an orthonormal basis of the rows, as emmeans), or chi-square when the df\nare infinite. Equivalent to `emmeans::test.emmGrid()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "emmTest",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/guide02.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/guide02.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide02.test.ts",
+        "fixture": "test/fixtures/guide02.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "test.emmGrid",
+        "cases": 158
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

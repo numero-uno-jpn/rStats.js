@@ -1,0 +1,199 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.set-warning-handler",
+    "name": "setWarningHandler",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "handler",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "WarningHandler | null",
+            "description": "The function that receives the warnings, or `null` to stop passing them.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(handler: WarningHandler | null): WarningHandler | null",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Sets the function that receives R's warnings, and returns the one it replaces (`null` when there was none). Not an\nR function. It plays the part of R's printing of warnings (and, by throwing, of `options(warn = 2)`).\n\nEvery test, model and fit returns R's warnings in its result's `warnings` whatever the handler. With a handler\nset, each call of such a function (and `pivotLonger` without `onWarning`) also passes its warnings to the handler\nonce it has computed its result: each distinct warning once, in order, with the name of the function called (a\nfunction that calls another, such as `pairwiseWilcoxTest`, passes the warnings once, under its own name). A fit's\nwarnings are passed once, when it is fitted (`lm`, `glm`, `aov`, `lmer`, ...): a function given a fit or a table\n(`anova`, `aovSummary`, `Anova`, `glmSummary`, `etaSquared`, `lmerSummary`, ...) keeps them in its result's\n`warnings` but passes only the warnings it adds. An error thrown by the handler propagates to the caller. By default\nthere is no handler and nothing is printed.\n\nTo print the warnings as R does, set `(message, source) => console.warn(source + \": \" + message)`. A handler that\nthrows (`(message) => { throw new Error(message); }`) turns each warning into an error, as R's `options(warn = 2)`.\n\nThe handler is kept on `globalThis`, so it is one setting for every copy of the library loaded on a page.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "setWarningHandler",
+      "source": "src/internal/warnings.ts",
+      "subpaths": [
+        ".",
+        "./distributions",
+        "./mixed",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst seen: string[] = [];\nconst previous = setWarningHandler((message, source) => { seen.push(`${source}: ${message}`); });\noptim([1, 1], (p) => (p[0] - 2) ** 2 + (p[1] - 3) ** 2, { lower: [0, 0] }).warnings;\n// [\"bounds can only be used with method L-BFGS-B (or Brent)\"]\nsetWarningHandler(previous);\nseen; // [\"optim: bounds can only be used with method L-BFGS-B (or Brent)\"]\n```"
+      ],
+      "returns": [
+        "The handler set before, or `null`."
+      ],
+      "throws": [
+        "TypeError if `handler` is neither a function nor `null`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/check1351Fixes-p2c.test.ts",
+      "test/check1351Fixes-p2f.test.ts",
+      "test/check1351Fixes-p3a.test.ts",
+      "test/check1351Fixes-p3s.test.ts",
+      "test/check1351Fixes-p3t.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/edgeall.test.ts",
+      "test/fuzz135-descdist.test.ts",
+      "test/fuzz135-emmixed.test.ts",
+      "test/fuzz135-meta.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/fuzz135-realdata.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/fuzz1351-multivariate-basic.test.ts",
+      "test/fuzz1351-multivariate-clusteredge.test.ts",
+      "test/fuzz1351-numerics-interp.test.ts",
+      "test/fuzz1351-numerics-roots.test.ts",
+      "test/fuzz1351-smoothing-fns.test.ts",
+      "test/fuzz1351-smoothing-models.test.ts",
+      "test/fuzz1351-ssize-trial.test.ts",
+      "test/fuzz1351-tests-htestA2fw.test.ts",
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/fuzz1351-timeseries-arima.test.ts",
+      "test/fuzz1351-timeseries-arsim.test.ts",
+      "test/fuzz1351-timeseries-decomp.test.ts",
+      "test/fuzz1351-timeseries-expsmooth.test.ts",
+      "test/fuzz1351-timeseries-fcutil.test.ts",
+      "test/fuzz1351-timeseries-filter.test.ts",
+      "test/fuzz1351-timeseries-kalman.test.ts",
+      "test/fuzz1351-timeseries-spec.test.ts",
+      "test/fuzz1351-timeseries-urtest.test.ts",
+      "test/groupLabelsMissing.test.ts",
+      "test/guide15.test.ts",
+      "test/htestWarnings.test.ts",
+      "test/meta134.test.ts",
+      "test/mixfix135.test.ts",
+      "test/naaction143.test.ts",
+      "test/resultWarnings134.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/resultWarnings134c.test.ts",
+      "test/review1444.test.ts",
+      "test/scalesilent.test.ts",
+      "test/sizeedge.test.ts",
+      "test/ssize144.test.ts",
+      "test/warningHandler.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisonExempt": "Chooses where rStats.js's warnings go (its own mechanism); R has no counterpart. Checked in test/warningHandler.test.ts.",
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2fw",
+        "rFunction": "confint.free1way",
+        "cases": 192
+      }
+    ],
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

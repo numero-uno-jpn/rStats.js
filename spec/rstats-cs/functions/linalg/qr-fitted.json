@@ -1,0 +1,399 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.qr-fitted",
+    "name": "qrFitted",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
+            "description": "The response vector, with as many elements as the decomposed matrix has rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "undefined | { k?: number; }",
+            "defaultExpression": "q.rank",
+            "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+            "options": [
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "defaultExpression": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(q: QR, y: Float64Array | readonly number[], options?: { k?: number; }): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr} (not `lapack: true`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "The response matrix (array of rows), with as many rows as the decomposed matrix.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "undefined | { k?: number; }",
+            "defaultExpression": "q.rank",
+            "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+            "options": [
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "defaultExpression": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "matrix",
+        "tsSignature": "(q: QR, y: MatrixInput, options?: { k?: number; }): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "q",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QR",
+            "description": "A QR decomposition from {@link qr} (not `lapack: true`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector-or-rows",
+            "required": true,
+            "tsType": "VectorOrMatrix",
+            "description": "The response, a vector or a matrix.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "undefined | { k?: number; }",
+            "defaultExpression": "q.rank",
+            "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
+            "options": [
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "provenance": {
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints",
+                  "description"
+                ]
+              }
+            ],
+            "provenance": {
+              "defaultExpression": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "numeric-vector-or-rows",
+        "tsSignature": "(q: QR, y: VectorOrMatrix, options?: { k?: number; }): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Least-squares fitted values for a vector response: the projection of `y` onto the space spanned by the\nfirst `k` pivoted columns. Equivalent to R's `qr.fitted()`.\n\nNot supported for a decomposition computed with `lapack: true` (throws).\nLeast-squares fitted values for each column of a matrix response.\nLeast-squares fitted values.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qrFitted",
+      "source": "src/linalg/qr.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nconst q = qr([[1, 1], [1, 2], [1, 3], [1, 4]]);\nqrFitted(q, [2.1, 3.9, 6.2, 7.8]); // [2.09, 4.03, 5.97, 7.91]\n```"
+      ],
+      "returns": [
+        "The fitted values as a vector.",
+        "The fitted values as an array of rows.",
+        "A vector if `y` is a vector, otherwise an array of rows."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/qr.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/qrFunctions.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qr.test.ts",
+        "fixture": "test/fixtures/qrFunctions.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "qr.fitted",
+        "cases": 54
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

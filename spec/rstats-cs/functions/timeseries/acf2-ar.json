@@ -1,0 +1,152 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.acf2-ar",
+    "name": "acf2Ar",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "acf",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(acf: readonly number[]): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The autoregressive coefficients of orders 1..n-1 fitted by the Yule-Walker equations to an autocorrelation (or\nautocovariance) sequence acf[0..n-1]: row p holds the AR(p) coefficients (zeros after them); the diagonal is the\npartial autocorrelation. Equivalent to R's `acf2AR()`. Unlike R, a sequence that is not positive definite (a partial\nautocorrelation of modulus 1 or more) is an error.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "acf2Ar",
+      "source": "src/timeseries/armaTools.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nacf2Ar([1, 0.5, 0.2]); // [[0.5, 0], [0.53333, -0.066667]]\n```"
+      ],
+      "throws": [
+        "RangeError for fewer than 2 values, missing values, or a sequence that is not positive definite."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/guide10.test.ts",
+      "test/ts132arma.test.ts",
+      "test/ts132edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132edge.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-edge"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "acf2AR",
+        "cases": 27
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

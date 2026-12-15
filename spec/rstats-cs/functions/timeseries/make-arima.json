@@ -1,0 +1,259 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.make-arima",
+    "name": "makeArima",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "phi",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Autoregressive coefficients.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "theta",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Moving-average coefficients.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "delta",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Differencing polynomial coefficients.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MakeArimaOptions",
+            "default": {},
+            "description": "See {@link MakeArimaOptions}; includes the state initialization method and diffuse variance.",
+            "options": [
+              {
+                "id": "kappa",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1000000,
+                "description": "The prior variance of the differencing states. Default `1e6`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ssInit",
+                "type": "string",
+                "required": false,
+                "tsType": "\"Gardner1980\" | \"Rossignol2011\"",
+                "default": "Gardner1980",
+                "description": "The method for the stationary covariance: \"Gardner1980\" (default) or \"Rossignol2011\" (the same values here).",
+                "acceptedValues": [
+                  "Gardner1980",
+                  "Rossignol2011"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(phi: readonly number[], theta: readonly number[], delta: readonly number[], options?: MakeArimaOptions): StateSpaceModel",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The state-space form of an ARIMA model (Harvey's, as R's arima): r = max(p, q + 1) ARMA states and d differencing\nstates; Pn is the stationary covariance of the ARMA part and kappa on the differencing states. Equivalent to R's\n`makeARIMA()`. `delta` is the differencing polynomial as R's Delta (d = 1: [1]; d = 2: [2, -1]).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "makeArima",
+      "source": "src/timeseries/kalman.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nmakeArima([0.6], [0.3], []).Pn; // [[2.2656, 0.3], [0.3, 0.09]]\n```"
+      ],
+      "throws": [
+        "RangeError for a non-stationary AR part, missing coefficients or an unknown ssInit."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-arima.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132kalman.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132kalman.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-kalman5"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-arima",
+        "rFunction": "makeARIMA",
+        "cases": 120
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

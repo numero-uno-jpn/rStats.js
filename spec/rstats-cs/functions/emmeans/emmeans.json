@@ -1,0 +1,1691 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.emmeans",
+    "name": "emmeans",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or\ncoxme), the result of {@link emmprep }, or a grid ({@link refGrid }, an earlier result).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string-scalar-or-vector",
+            "required": true,
+            "tsType": "`~${string}` | readonly string[]",
+            "description": "The variables of the means.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "`by`, `weights` and, for a fitted model, the options of {@link refGrid }.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string",
+            "required": true,
+            "tsType": "`${string}~${string}`",
+            "description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "object",
+            "description": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "specs",
+            "position": 2,
+            "type": "string-scalar-or-vector",
+            "required": true,
+            "tsType": "readonly string[] | string",
+            "description": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EmmeansOptions | undefined",
+            "description": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+            "options": [
+              {
+                "id": "by",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "The `by` variables (conditioning, simple effects).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "EmmWeights",
+                "default": "equal",
+                "description": "The weights of the averaging. Default \"equal\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default multiplicity adjustment of the summaries: of the contrasts with a two-sided formula\n(`\"pairwise ~ A\"`), else of the means (as R's `adjust` given to emmeans).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "at",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covReduce",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "CovReduce | Record<string, CovReduce>",
+                "default": "mean",
+                "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "covKeep",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[]",
+                "default": 2,
+                "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nuisance",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "wtNuis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"equal\" | \"proportional\"",
+                "default": "equal",
+                "description": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+                "acceptedValues": [
+                  "equal",
+                  "proportional"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "offset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "An offset replacing the model's (R's `offset`, a number).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lmerDf",
+                "type": "string",
+                "required": false,
+                "tsType": "LmerDfMethod",
+                "default": "kenward-roger",
+                "description": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+                "acceptedValues": [
+                  "kenward-roger",
+                  "satterthwaite",
+                  "asymptotic"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "description": "\"response\" makes summaries back-transform by default (R's `type`).",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "regrid",
+                "type": "string",
+                "required": false,
+                "tsType": "RegridTransform",
+                "description": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "sqrt",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multName",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "rep.meas",
+                "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mode",
+                "type": "string",
+                "required": false,
+                "tsType": "OrdinalMode",
+                "default": "latent",
+                "description": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+                "acceptedValues": [
+                  "scale",
+                  "prob",
+                  "cum.prob",
+                  "linear.predictor",
+                  "latent",
+                  "exc.prob",
+                  "mean.class"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rescale",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nesting",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
+                "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigma",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "biasAdjust",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "multLevs",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly GridValue[]>>",
+                "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "counterfactuals",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(object: object, specs: readonly string[] | string, options?: EmmeansOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).\n\nWeights: \"equal\" (default), \"proportional\" (the frequencies of the combinations averaged over), \"outer\" (the\nproduct of each factor's marginal frequencies), \"cells\" (the cell frequencies of each mean), \"flat\" (the cells with\ndata equally) or a vector, one weight per combination averaged over. A variable nested in the means' variables (a\ncovariate at two values or more of `y ~ A + B + A:x`) is averaged within each of their levels: the frequencies of\n\"proportional\" and \"outer\" are those within the levels, as R. On a counterfactual grid (the option\n`counterfactuals`) the weights are always the cells' and the counterfactual variables outside `specs` are kept at\ntheir actual levels, as R. Equivalent to `emmeans::emmeans()` in R.\nEstimated marginal means and their contrasts, with a two-sided formula `\"method ~ specs\"` or `\"method ~ specs | by\"`\n(R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the\nmethod on the left; `adjust` is the contrasts' default adjustment.\nEstimated marginal means of the variables named in `specs` (see the first form).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "emmeans",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10, 8, 12], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\", \"a\", \"c\"], h: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] };\nconst emm = emmeans(lm(\"y ~ g + h\", d), \"g\");\nemmSummary(emm).data.emmean; // the means of g averaged over h\n```",
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nconst { emmeans: means, contrasts } = emmeans(lm(\"y ~ g\", d), \"pairwise ~ g\");\nemmSummary(contrasts).data.contrast; // [\"a - b\", \"a - c\", \"b - c\"]\n```",
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nemmSummary(emmeans(lm(\"y ~ g\", d), \"g\")).data.emmean; // [6, 7.5, 10.5]\n```"
+      ],
+      "returns": [
+        "The grid of the means."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/arrows135.test.ts",
+      "test/arrows135edge.test.ts",
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/debug144-emmeans.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fitState.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/fuzz1351-emmeans-krprep.test.ts",
+      "test/fuzz1351-emmeans-new.test.ts",
+      "test/glmnb142generics.test.ts",
+      "test/guide02.test.ts",
+      "test/guide03.test.ts",
+      "test/guide04.test.ts",
+      "test/guide05.test.ts",
+      "test/guide13.test.ts",
+      "test/meta127.test.ts",
+      "test/mixfix135.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-krprep",
+        "rFunction": "emmprep",
+        "cases": 100
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "confint.emmGrid",
+        "cases": 97
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "emmeans.new",
+        "cases": 136
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "plot.emmGrid",
+        "cases": 79
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "regrid.new",
+        "cases": 143
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "summary.emmGrid",
+        "cases": 172
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/emmeans.json",
+        "experiment": "fuzz1351-emmeans-new",
+        "rFunction": "test.emmGrid",
+        "cases": 158
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

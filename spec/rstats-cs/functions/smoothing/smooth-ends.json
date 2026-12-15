@@ -1,0 +1,178 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.smooth-ends",
+    "name": "smoothEnds",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "k",
+            "position": 2,
+            "type": "number",
+            "required": false,
+            "tsType": "number",
+            "default": 3,
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(y: readonly number[], k?: number): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Smooths the ends of a running-median smooth by medians of decreasing odd windows and Tukey's end-point rule.\nEquivalent to R's `smoothEnds()`. `y` is the vector whose ends are replaced (the interior is kept); positions 2 to\nk2 get the medians of the symmetric windows of `y` that fit (3, 5, ..., k), then the first and last values Tukey's\nrule on the smoothed neighbours. Missing values are left out of the medians.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "smoothEnds",
+      "source": "src/smoothing/runmed.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nsmoothEnds([1, 9, 2, 8, 3, 7, 4], 5); // [2, 2, 2, 8, 3, 4, 4]\n```"
+      ],
+      "throws": [
+        "RangeError for a k that is not odd and positive."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/fuzz1351-smoothing-fns.test.ts",
+      "test/smooth130runmed.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/smooth130.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/smooth130runmed.test.ts",
+        "fixture": "test/fixtures/smooth130.json#smooth130-runmed"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "smoothEnds",
+        "cases": 14
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-fns",
+        "rFunction": "smoothEnds",
+        "cases": 47
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

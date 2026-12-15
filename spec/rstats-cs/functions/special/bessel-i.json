@@ -1,0 +1,224 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.special.bessel-i",
+    "name": "besselI",
+    "area": "special",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Argument, `x >= 0` (`NaN` for negative `x`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "nu",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "- Order, any real number. For `nu < 0`, `I(x, -nu) = I(x, nu) + 2/pi sin(pi nu) K(x, nu)`\n(A&S 9.6.2, as in R).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BesselOptions",
+            "default": {},
+            "description": "- `exponScaled` (see {@link BesselOptions}).",
+            "options": [
+              {
+                "id": "exponScaled",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: number, nu: number, options?: BesselOptions): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Modified Bessel function of the first kind. Equivalent to R's\n`besselI(x, nu, expon.scaled = FALSE)`. Takes single numbers.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "besselI",
+      "source": "src/special/besselIK.ts",
+      "subpaths": [
+        ".",
+        "./special"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Special functions"
+      ],
+      "examples": [
+        "```ts\nbesselI(1, 0);                             // 1.2660658777520086\nbesselI(1000, 2, { exponScaled: true });   // 0.012592018595377398\n```"
+      ],
+      "returns": [
+        "I_nu(x), or `exp(-x) I_nu(x)` when `exponScaled`.\n\nFor orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by\nbounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): several seconds at\n`nu = 1e8`. Beyond 2^28 steps, and for `besselI` where its continued fraction does not converge (`x` above about\n5e10), Debye's uniform expansion is used; a RangeError is thrown only where its exponent `nu eta - x` is formed from\nterms above 2^26 and the result is in range (near `x = 0.66 nu`, unscaled)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bessel.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/fuzz1351-special-fns.test.ts",
+      "test/issue492.test.ts",
+      "test/rev47.test.ts",
+      "test/review47.test.ts",
+      "test/review52.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/besselI.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/special.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bessel.test.ts",
+        "fixture": "test/fixtures/besselI.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "besselI",
+        "cases": 4
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/special.json",
+        "experiment": "fuzz1351-special-fns",
+        "rFunction": "besselI",
+        "cases": 192
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.mle-summary",
+    "name": "mleSummary",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "MleFit",
+            "description": "Result returned by {@link mle}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: MleFit): { names: string[]; estimate: number[]; stdError: number[]; m2logL: number; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. Equivalent\nto `stats4::summary()` in R. For an mle fit.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mleSummary",
+      "source": "src/models/mle.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst y = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];\nconst nll = (p: Record<string, number>) => -y.reduce((s, v) => s + v * Math.log(p.lambda!) - p.lambda! - lgamma(v + 1), 0);\nmleSummary(mle(nll, { start: { lambda: 5 } })).stdError; // [1.0245]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-regression-mle.test.ts",
+      "test/guide09.test.ts",
+      "test/optim131edge.test.ts",
+      "test/optim131mle.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/guide09.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide09.test.ts",
+        "fixture": "test/fixtures/guide09.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-mle",
+        "rFunction": "summary.mle",
+        "cases": 34
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

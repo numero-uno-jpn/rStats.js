@@ -1,0 +1,145 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm-vcov",
+    "name": "clmmVcov",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmmResult",
+            "description": "A fit returned by {@link clmm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: ClmmResult): ClmmVcovResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Covariance of the estimates (the inverse of the numerical Hessian of −logLik). Equivalent to R's `ordinal::vcov.clmm()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmmVcov",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmmVcov(clmm(\"y ~ x + (1 | s)\", d, { levels })).rows; // [\"lo|mid\", \"mid|hi\", \"x\", \"ST1\"]\n```"
+      ],
+      "returns": [
+        "The covariance matrix."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ordinal125.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ordinal125.test.ts",
+        "fixture": "test/fixtures/ordinal125.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

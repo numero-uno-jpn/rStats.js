@@ -1,0 +1,217 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-anova",
+    "name": "glmAnova",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmResult | readonly GlmResult[]",
+            "description": "One fit, or an array of fits to compare.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmAnovaOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "test",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "GlmAnovaTest | false",
+                "description": "The test: `\"Chisq\"` (or its synonym `\"LRT\"`), `\"Rao\"`, `\"F\"`, `\"Cp\"`, or `false` for none. Default, as R since\n4.4.0: `\"Chisq\"` when the dispersion is known (binomial, poisson or `dispersion` given), else `\"F\"`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dispersion",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Dispersion for the tests instead of the estimate of the largest model.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fits: GlmResult | readonly GlmResult[], options?: GlmAnovaOptions): GlmAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Analysis of deviance, for one `glm` fit (the sequential table, each column of `x` added in order) or for several\nfits of the same data (`anova(fit1, fit2, ...)`). Equivalent to R's `anova()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmAnova",
+      "source": "src/models/glmAnova.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst y = [0, 0, 1, 0, 1, 1];\nconst fit0 = glm([[], [], [], [], [], []], y, { family: \"binomial\" });\nconst fit1 = glm([1, 2, 3, 4, 5, 6], y, { family: \"binomial\" });\nconst a = glmAnova(fit1);\na.colNames; // [\"Df\", \"Deviance\", \"Resid. Df\", \"Resid. Dev\", \"Pr(>Chi)\"]\na.table[1];  // [1, 3.3618, 4, 4.956, 0.066725]\nglmAnova([fit0, fit1], { test: \"LRT\" }).table[1]; // [4, 4.956, 1, 3.3618, 0.066725]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models.test.ts",
+      "test/fix135-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/glm.test.ts",
+      "test/glmAnova.test.ts",
+      "test/glmformula.test.ts",
+      "test/glmnb142.test.ts",
+      "test/issue172.test.ts",
+      "test/issue173.test.ts",
+      "test/issue178.test.ts",
+      "test/issue188.test.ts",
+      "test/issue349.test.ts",
+      "test/review15.test.ts",
+      "test/review32.test.ts",
+      "test/review48.test.ts",
+      "test/review64.test.ts",
+      "test/review66.test.ts",
+      "test/reviewModels14.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glmAnova.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmAnova.test.ts",
+        "fixture": "test/fixtures/glmAnova.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

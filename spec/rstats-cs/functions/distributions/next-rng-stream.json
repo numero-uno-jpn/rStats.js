@@ -1,0 +1,158 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.next-rng-stream",
+    "name": "nextRNGStream",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "state",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayLike<number>",
+            "description": "A 7-integer state as returned by {@link getRandomSeed } after\n`RNGkind({ kind: \"L'Ecuyer-CMRG\" })`, or copied from R's `.Random.seed`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(state: ArrayLike<number>): Int32Array",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The start of the next stream of L'Ecuyer-CMRG: the state advanced by 2^127 steps.\nEquivalent to R's `parallel::nextRNGStream()`.\n\nStreams started this way do not overlap for any practical length, so each parallel task\n(a worker, or one replicate of a simulation) can be given its own stream, reproducibly.\nWithin a stream, {@link nextRNGSubStream} gives substreams of 2^76 steps.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "nextRNGStream",
+      "source": "src/random/streams.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nRNGkind({ kind: \"L'Ecuyer-CMRG\" });\nsetSeed(1);\nconst s1 = getRandomSeed();\nconst s2 = nextRNGStream(s1); // R: s2 <- parallel::nextRNGStream(.Random.seed)\nsetRandomSeed(s2);\nrunif(2); // [0.31369782407981056, 0.9280126525616814]\n```"
+      ],
+      "returns": [
+        "A new state of the same form (the first element, the kind code, is unchanged).\nPass it to {@link setRandomSeed } to draw from that stream."
+      ],
+      "throws": [
+        "RangeError if `state` is not a valid L'Ecuyer-CMRG state."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/random-kinds.test.ts",
+      "test/review20.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/rngRounding.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random-kinds.test.ts",
+        "fixture": "test/fixtures/rngRounding.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-extra",
+        "rFunction": "nextRNGStream",
+        "cases": 84
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

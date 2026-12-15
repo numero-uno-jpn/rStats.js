@@ -1,0 +1,232 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.eigen",
+    "name": "eigen",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A square matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "EigenOptions",
+            "default": {},
+            "description": "See {@link EigenOptions}.",
+            "options": [
+              {
+                "id": "symmetric",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Treat the matrix as symmetric (only its lower triangle is then used). Default: detected automatically,\nlike R's `isSymmetric()` (relative difference between the matrix and its transpose at most `100 * eps`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "onlyValues",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute only the eigenvalues. Default: `false`. R's `only.values`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput, options?: EigenOptions): EigenResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Eigenvalues and eigenvectors of a square matrix. Equivalent to R's `eigen()`.\n\nSymmetric matrices use tridiagonalization and the implicit QL method; other matrices use Hessenberg reduction\nand the Francis double-shift QR method, after balancing the matrix as LAPACK's `dgebal` does. R uses LAPACK, so eigenvalues agree up to rounding, but\neigenvector signs may differ from R (both are correct); for repeated eigenvalues the basis may differ.\nComplex eigenvalues and eigenvectors are returned as separate real and imaginary parts (`valuesIm`,\n`vectorsIm`). Each complex eigenvector is scaled to unit length with its largest component real and positive.\nThrows on `NaN` or infinite values.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "eigen",
+      "source": "src/linalg/eigen.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nconst e = eigen([[2, 1], [1, 2]]);\ne.values;  // [3, 1]\ne.vectors; // [[0.7071, 0.7071], [0.7071, -0.7071]] (signs may differ from R)\n\neigen([[0, -1], [1, 0]]); // { values: [0, 0], valuesIm: [1, -1] }\n```"
+      ],
+      "returns": [
+        "The eigenvalues and eigenvectors. See {@link EigenResult}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/eigen.test.ts",
+      "test/eigenScaling.test.ts",
+      "test/errors.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue131.test.ts",
+      "test/issue267.test.ts",
+      "test/issue99.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/linalg-invariants.test.ts",
+      "test/review29.test.ts",
+      "test/sandwichApi.test.ts",
+      "test/symmetricLeading.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/eigenGeneral.json",
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/eigen.test.ts",
+        "fixture": "test/fixtures/eigenGeneral.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "eigen",
+        "cases": 43
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "eigen",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

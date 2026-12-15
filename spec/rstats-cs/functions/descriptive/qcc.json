@@ -1,0 +1,450 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.qcc",
+    "name": "qcc",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "data",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QccData",
+            "description": "one value per group, or one row per group",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "QccOptions",
+            "default": {},
+            "description": "the chart `type` and the options of qcc",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "QccType",
+                "description": "The chart. Without it an xbar chart, with qcc's warning \"chart 'type' not specified, assuming \"xbar\"\".",
+                "acceptedValues": [
+                  "g",
+                  "p",
+                  "xbar",
+                  "R",
+                  "S",
+                  "xbar.one",
+                  "np",
+                  "c",
+                  "u"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sizes",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The group sizes: one number for all groups or one per group. Required for `\"p\"`, `\"np\"` and `\"u\"`. For a matrix\nthey default to the numbers of non-missing values of the rows; sizes given there are used in their place in the\ncenter, the standard deviation and the limits (the statistics are those of the rows' values), as qcc does.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "center",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The center (target) of the statistic; estimated from the data when not given.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stdDev",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "QccStdDevMethod | number",
+                "default": "UWAVE-R",
+                "description": "The process standard deviation, or the method that estimates it. Defaults: `\"UWAVE-R\"` for xbar (`\"RMSDF\"` when a\ngroup is larger than 25, as qcc) and R, `\"UWAVE-SD\"` for S, `\"MR\"` for xbar.one.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "limits",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "Control limits `[LCL, UCL]` to use instead of computing them.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newdata",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "QccData",
+                "description": "Further groups charted with the center, standard deviation and limits of `data` (qcc's `newdata`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newsizes",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The sizes of the groups of `newdata` (default: as `sizes` when that is one number; for a matrix the numbers of\nnon-missing values of its rows).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "labels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels of the groups (and of the groups of `newdata`, `newlabels`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newlabels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "Labels of the groups of `newdata`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nsigmas",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "The number of standard deviations of the limits: positive (default 3); ignored when `confidenceLevel` or `limits` is\ngiven.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confidenceLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "A probability in (0, 1): probability limits at this level instead of `nsigmas`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "runLength",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 7,
+                "description": "The length of a run on one side of the center that signals: a positive integer (default 7, qcc's `run.length`\noption).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "k",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "The number of points of the moving ranges for xbar.one with `\"MR\"`: an integer of at least 2 (default 2, qcc's `k`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(data: QccData, options?: QccOptions): QccResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A Shewhart control chart without the plot: the charted statistics, the center, the process standard deviation, the\ncontrol limits and the points out of control. The charts:\n\n- xbar, R, S: data one row per group; sigma by UWAVE-R (default), MVLUE-R, UWAVE-SD, MVLUE-SD or RMSDF, the\n  centers weighted by the group sizes; R limits `center +- k d3(n) sigma`, S limits `center +- k sigma\n  sqrt(1 - c4(n)^2)`; probability limits from the range distribution (qtukey) and from chi-square.\n- xbar.one: individual values, sigma from moving ranges (MR) or the standard deviation (SD).\n- p, np, c, u, g: counts; limits from the binomial, Poisson and geometric models.\n\nAs qcc: a group of size 1 is an error when sigma is estimated; groups larger than 25 switch the default of the xbar\nchart to RMSDF and give NA limits for the R chart (no d2 / d3 there); unequal sizes are an error for the c chart.\nUnlike qcc, NA statistics are left out of the violation indices.\n\nEquivalent to `qcc::qcc()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qcc",
+      "source": "src/descriptive/qcc.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3a.test.ts",
+      "test/check1351Fixes-p3n.test.ts",
+      "test/compare134.test.ts",
+      "test/degenerate134-descriptive.test.ts",
+      "test/fuzz1351-descriptive-qcc.test.ts",
+      "test/guide06.test.ts",
+      "test/qcc.test.ts",
+      "test/qccbt118Edge.test.ts",
+      "test/quality128.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qcc.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "oc.curves",
+        "cases": 343
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "process.capability",
+        "cases": 303
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-qcc",
+        "rFunction": "qcc",
+        "cases": 6578
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "qcc",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

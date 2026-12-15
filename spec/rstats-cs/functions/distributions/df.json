@@ -24,21 +24,33 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df1",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Numerator degrees of freedom."
+            "description": "Numerator degrees of freedom.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df2",
             "position": 3,
             "type": "number",
             "required": true,
-            "description": "Denominator degrees of freedom."
+            "description": "Denominator degrees of freedom.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -52,18 +64,34 @@
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Optional noncentrality parameter; omission selects the central F distribution."
+                "description": "Optional noncentrality parameter; omission selects the central F distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "log",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return the natural logarithm of the density."
+                "description": "Return the natural logarithm of the density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & NoncentralOption",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, df1: number, df2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -143,7 +171,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "df",
-      "source": "src/distributions/f.ts"
+      "source": "src/distributions/f.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -153,6 +188,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/df.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "df",
+        "cases": 188
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "df",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndf(1, 3, 10); // 0.40412281148856277\ndf(1, 3, 10, { log: true }); // -0.9060364583831545\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

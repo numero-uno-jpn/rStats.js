@@ -24,7 +24,11 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -39,25 +43,45 @@
                 "type": "number",
                 "required": false,
                 "default": 0,
-                "description": "Mean of the logarithm."
+                "description": "Mean of the logarithm.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "sdlog",
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Standard deviation of the logarithm."
+                "description": "Standard deviation of the logarithm.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "log",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return the natural logarithm of the density."
+                "description": "Return the natural logarithm of the density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & LognormalParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & LognormalParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -131,7 +155,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dlnorm",
-      "source": "src/distributions/lognormal.ts"
+      "source": "src/distributions/lognormal.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -141,6 +172,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simple.test.ts",
+        "fixture": "test/fixtures/dlnorm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dlnorm",
+        "cases": 625
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dlnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndlnorm(1);                             // 0.3989422804014327\ndlnorm(2, { meanlog: 0.5, sdlog: 0.8 }); // 0.24217677488483338\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

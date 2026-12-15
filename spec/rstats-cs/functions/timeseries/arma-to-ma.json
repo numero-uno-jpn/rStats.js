@@ -1,0 +1,195 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.arma-to-ma",
+    "name": "armaToMa",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "ar",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "readonly number[]",
+            "default": [],
+            "description": "Autoregressive coefficients.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "ma",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "readonly number[]",
+            "default": [],
+            "description": "Moving-average coefficients.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "lagMax",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of MA-infinity weights to return.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(ar: readonly number[] | undefined, ma: readonly number[] | undefined, lagMax: number): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The weights psi_1..psi_lagMax of the MA(infinity) representation of an ARMA process (psi_0 = 1 is not returned).\nEquivalent to R's `ARMAtoMA()`. As R, there is no stationarity check (a non-stationary AR part gives growing weights).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "armaToMa",
+      "source": "src/timeseries/armaTools.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\narmaToMa([1, -0.25], [1], 4); // [2, 1.75, 1.25, 0.8125]\n```"
+      ],
+      "throws": [
+        "RangeError for lagMax below 1."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-acf.test.ts",
+      "test/guide10.test.ts",
+      "test/ts132arma.test.ts",
+      "test/ts132edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/guide10.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide10.test.ts",
+        "fixture": "test/fixtures/guide10.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-acf",
+        "rFunction": "ARMAtoMA",
+        "cases": 60
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

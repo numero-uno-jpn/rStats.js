@@ -16,21 +16,33 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Evaluation point(s)."
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "shape1",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "First beta shape parameter."
+            "description": "First beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "shape2",
             "position": 3,
             "type": "number",
             "required": true,
-            "description": "Second beta shape parameter."
+            "description": "Second beta shape parameter.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -45,17 +57,33 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return log density."
+                "description": "Return log density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Optional noncentrality parameter."
+                "description": "Optional noncentrality parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & NoncentralOption",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, shape1: number, shape2: number, options?: DensityOptions & NoncentralOption): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -136,7 +164,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dbeta",
-      "source": "src/distributions/beta.ts"
+      "source": "src/distributions/beta.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -146,6 +181,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/dbeta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dbeta",
+        "cases": 194
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dbeta",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndbeta(0.5, 2, 3);         // 1.5\ndbeta([0.25, 0.75], 2, 3); // [1.6875, 0.5625]\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

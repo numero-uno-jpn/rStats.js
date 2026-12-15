@@ -1,0 +1,679 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.constr-optim",
+    "name": "constrOptim",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "theta",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "f",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(theta: number[]) => number",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "ui",
+            "position": 3,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "ci",
+            "position": 4,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 5,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConstrOptimOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "grad",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "(theta: number[]) => number[]",
+                "description": "The gradient of f; required for `\"BFGS\"` and `\"CG\"`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.0001,
+                "description": "The barrier's weight. Default `1e-4`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "OptimControl",
+                "description": "optim's control (fnscale -1 maximises).",
+                "options": [
+                  {
+                    "id": "maxit",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 500,
+                    "description": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "reltol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "defaultExpression": "sqrt(eps)",
+                    "description": "Relative convergence tolerance. Default `sqrt(eps)`.",
+                    "provenance": {
+                      "defaultExpression": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "abstol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "defaultExpression": "-Infinity",
+                    "description": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
+                    "provenance": {
+                      "defaultExpression": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "parscale",
+                    "type": "numeric-scalar-or-vector",
+                    "required": false,
+                    "tsType": "number | readonly number[]",
+                    "default": 1,
+                    "description": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "fnscale",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1,
+                    "description": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "ndeps",
+                    "type": "numeric-scalar-or-vector",
+                    "required": false,
+                    "tsType": "number | readonly number[]",
+                    "default": 0.001,
+                    "description": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "alpha",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1,
+                    "description": "Nelder-Mead reflection factor. Default 1.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "beta",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 0.5,
+                    "description": "Nelder-Mead contraction factor. Default 0.5.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "gamma",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 2,
+                    "description": "Nelder-Mead expansion factor. Default 2.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "type",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "lmm",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 5,
+                    "description": "L-BFGS-B: number of corrections kept. Default 5.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "factr",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 10000000,
+                    "description": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "pgtol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 0,
+                    "description": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "temp",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 10,
+                    "description": "SANN: starting temperature. Default 10.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "tmax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 10,
+                    "description": "SANN: evaluations per temperature. Default 10.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  }
+                ],
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "OptimMethod",
+                "default": "Nelder-Mead",
+                "description": "optim's method. Default `\"Nelder-Mead\"` without `grad`, `\"BFGS\"` with it.",
+                "acceptedValues": [
+                  "Nelder-Mead",
+                  "BFGS",
+                  "CG",
+                  "L-BFGS-B",
+                  "SANN",
+                  "Brent"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "outerIterations",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 100,
+                "description": "The largest number of outer iterations. Default `100`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "outerEps",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.00001,
+                "description": "The relative tolerance of the outer iterations. Default `1e-5`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "hessian",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also optim's hessian of the barrier objective at the solution. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(theta: readonly number[], f: (theta: number[]) => number, ui: readonly (readonly number[])[], ci: readonly number[], options?: ConstrOptimOptions): ConstrOptimResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Minimises a function subject to linear inequality constraints ui theta - ci >= 0, by an adaptive logarithmic barrier\naround optim. Equivalent to R's `constrOptim()`. The starting value must be strictly inside the feasible region.\n`value` is f at the solution; the barrier keeps the solution slightly inside the region (about mu away).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "constrOptim",
+      "source": "src/optim/constrOptim.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\nconst fr = (x: number[]) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2;\n// x <= 0.9 and x - y >= 0.1\nconstrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1]).par; // about [0.889, 0.789]\n```"
+      ],
+      "throws": [
+        "RangeError for a start that is not strictly feasible, dimensions that do not agree, or a gradient-based\nmethod without `grad`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-numerics-nlm.test.ts",
+      "test/guide09.test.ts",
+      "test/optim131constr.test.ts",
+      "test/optim131edge.test.ts",
+      "test/review1444.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/guide09.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide09.test.ts",
+        "fixture": "test/fixtures/guide09.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-nlm",
+        "rFunction": "constrOptim",
+        "cases": 950
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Evaluation point(s)."
+            "description": "Evaluation point(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,25 +35,45 @@
                 "type": "number",
                 "required": false,
                 "default": 0,
-                "description": "Lower endpoint."
+                "description": "Lower endpoint.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "max",
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Upper endpoint."
+                "description": "Upper endpoint.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "log",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return log density."
+                "description": "Return log density.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions & UniformParams",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: DensityOptions & UniformParams): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -121,7 +145,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dunif",
-      "source": "src/distributions/uniform.ts"
+      "source": "src/distributions/uniform.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -131,6 +162,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simple.test.ts",
+        "fixture": "test/fixtures/dunif.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dunif",
+        "cases": 142
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dunif",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndunif(0.5);                        // 1\ndunif([1, 3], { min: 0, max: 2 }); // [0.5, 0]\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

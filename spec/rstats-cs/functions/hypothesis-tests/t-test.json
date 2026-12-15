@@ -20,7 +20,11 @@
             "type": "numeric-vector",
             "required": true,
             "description": "First sample; NaN observations are omitted.",
-            "allowNaN": true
+            "allowNaN": true,
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "y",
@@ -28,7 +32,11 @@
             "type": "numeric-vector-or-t-test-options",
             "required": false,
             "description": "Second sample for a two-sample or paired test, with NaN observations omitted; alternatively the options object.",
-            "allowNaN": true
+            "allowNaN": true,
+            "tsType": "Sample | TTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -48,14 +56,22 @@
                 ],
                 "acceptsUnambiguousAbbreviations": true,
                 "required": false,
-                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "mu",
                 "type": "number",
                 "default": 0,
                 "required": false,
-                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "paired",
@@ -63,14 +79,22 @@
                 "default": false,
                 "requires": "y",
                 "required": false,
-                "description": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required."
+                "description": "When true, compare paired observations by testing the mean of x minus y; a second sample y is required.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "varEqual",
                 "type": "boolean",
                 "default": false,
                 "description": "When true, use the pooled-variance procedure.",
-                "required": false
+                "required": false,
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "confLevel",
@@ -81,7 +105,11 @@
                 "minimumInclusive": true,
                 "maximumInclusive": true,
                 "required": false,
-                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1].",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naAction",
@@ -93,11 +121,23 @@
                 "default": "omit",
                 "appliesTo": "formula overload only",
                 "required": false,
-                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "TTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, y?: Sample | TTestOptions, options?: TTestOptions): TTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       },
       {
         "id": "formula",
@@ -108,14 +148,22 @@
             "position": 1,
             "type": "formula",
             "required": true,
-            "description": "Supported forms are y ~ g, y ~ 1, and Pair(a, b) ~ 1."
+            "description": "Supported forms are y ~ g, y ~ 1, and Pair(a, b) ~ 1.",
+            "tsType": "string",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "data",
             "position": 2,
             "type": "data-frame",
             "required": true,
-            "description": "Object containing the columns referenced by the formula."
+            "description": "Object containing the columns referenced by the formula.",
+            "tsType": "DataFrame",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -135,21 +183,33 @@
                 ],
                 "acceptsUnambiguousAbbreviations": true,
                 "required": false,
-                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed."
+                "description": "Direction of the alternative hypothesis: two-sided, lower-tailed, or upper-tailed.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "mu",
                 "type": "number",
                 "default": 0,
                 "required": false,
-                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples."
+                "description": "Null-hypothesis mean for one sample, or null-hypothesis difference between means for two samples.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "varEqual",
                 "type": "boolean",
                 "default": false,
                 "required": false,
-                "description": "When true, use the pooled-variance two-sample procedure instead of Welch's default procedure."
+                "description": "When true, use the pooled-variance two-sample procedure instead of Welch's default procedure.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "confLevel",
@@ -160,7 +220,11 @@
                 "minimumInclusive": true,
                 "maximumInclusive": true,
                 "required": false,
-                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1]."
+                "description": "Confidence level used to construct the confidence interval; the allowed closed interval is [0, 1].",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naAction",
@@ -171,11 +235,23 @@
                 ],
                 "default": "omit",
                 "required": false,
-                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present."
+                "description": "Formula form only: omit rows with missing formula variables, or fail when such rows are present.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "TTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: TTestOptions): TTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -383,7 +459,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "tTest",
-      "source": "src/htest/tTest.ts"
+      "source": "src/htest/tTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -396,6 +479,47 @@
     "oracle": [
       "oracle/ttest.R",
       "oracle/_htest.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/ttest.test.ts",
+        "fixture": "test/fixtures/tTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "t.test",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "t.test",
+        "cases": 18
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = tTest([5.1, 4.9, 5.6, 5.8, 6.0, 5.4], { mu: 5 });\nr.statistic; // 2.7351263280759737\nr.parameter; // 5\nr.pValue;    // 0.04102919855187924\nr.confInt;   // [5.028074545960439, 5.905258787372895]\n\ntTest([1, 2, 3, 4, 5], [3, 4, 5, 6, 8]).pValue; // 0.0849560662972433 (Welch)\n```\n\nThere is also a formula form, `tTest(\"y ~ g\", data, options)` (next overload).",
+        "```ts\ntTest(\"y ~ g\", { y: [5.1, 4.9, 5.6, 5.8, 6.0, 5.4], g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\"] }).estimateNames;\n// [\"mean in group a\", \"mean in group b\"]\n```"
+      ],
+      "returns": [
+        "The test result, with `statisticName` `\"t\"`; see {@link TTestResult}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

@@ -1,0 +1,215 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.se-contrast",
+    "name": "seContrast",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "AovStrataFit | LmFormulaResult",
+            "description": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "contrast",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (readonly boolean[])[] | readonly (readonly number[])[]",
+            "description": "One or more coefficient-contrast vectors or indicator rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SeContrastOptions",
+            "default": {},
+            "description": "See {@link SeContrastOptions}; controls the contrast covariance and standard-error calculation.",
+            "options": [
+              {
+                "id": "coef",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "defaultExpression": "[-1, 1, 0, ...]",
+                "description": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: AovStrataFit | LmFormulaResult, contrast: readonly (readonly boolean[])[] | readonly (readonly number[])[], options?: SeContrastOptions): number | number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of\nrows (boolean arrays over the rows of `data`, each group's coefficient spread evenly over its rows), or as columns of\nweights on the rows (one standard error per column). Equivalent to R's `se.contrast()`. For a fit with Error() strata,\nsigma_s |w|^2 / |P_s w| with the part of w in the treatment space and the last stratum s where it has a projection\nP_s w (as R).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-scalar-or-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "seContrast",
+      "source": "src/models/aovTables.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5.1, 4.8, 5.5, 6.2, 6.8, 6.1, 4.1, 3.9, 4.4], g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"] };\nseContrast(lm(\"y ~ g\", d), [d.g.map((v) => v === \"a\"), d.g.map((v) => v === \"b\")]); // 0.27080\n```"
+      ],
+      "throws": [
+        "RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-regression-aovtools.test.ts",
+      "test/guide11.test.ts",
+      "test/rest133aov.test.ts",
+      "test/rest133strata.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/rest133.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/rest133strata.test.ts",
+        "fixture": "test/fixtures/rest133.json#rest133-npk"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-aovtools",
+        "rFunction": "se.contrast",
+        "cases": 34
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

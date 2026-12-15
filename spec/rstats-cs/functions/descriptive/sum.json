@@ -19,7 +19,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Ordered numeric observations. NaN is treated as the missing-value marker."
+            "description": "Ordered numeric observations. NaN is treated as the missing-value marker.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -34,11 +38,23 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Remove NaN values before computation."
+                "description": "Remove NaN values before computation.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NaRmOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: NaRmOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -89,7 +105,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "sum",
-      "source": "src/descriptive/basic.ts"
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -99,6 +122,43 @@
       "test/degenerate134-descriptive.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/sum.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "sum",
+        "cases": 36
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "sum",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nsum([0.1, 0.2, 0.3]); // 0.6 (plain JS addition gives 0.6000000000000001)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

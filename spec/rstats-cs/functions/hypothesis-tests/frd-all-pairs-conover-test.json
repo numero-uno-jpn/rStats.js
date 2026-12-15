@@ -1,0 +1,310 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.frd-all-pairs-conover-test",
+    "name": "frdAllPairsConoverTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConoverTestOptions | undefined",
+            "description": "See {@link ConoverTestOptions}; `pAdjustMethod` controls the simultaneous or adjusted p-values.",
+            "options": [
+              {
+                "id": "pAdjustMethod",
+                "type": "string",
+                "required": false,
+                "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
+                "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly (readonly number[])[], options?: ConoverTestOptions): PMCMRResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Response values, one per block-by-group combination.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "groups",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Group label for each response.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "blocks",
+            "position": 3,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Block label for each response; each group/block combination occurs once.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConoverTestOptions | undefined",
+            "description": "See {@link ConoverTestOptions}.",
+            "options": [
+              {
+                "id": "pAdjustMethod",
+                "type": "string",
+                "required": false,
+                "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
+                "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: ConoverTestOptions): PMCMRResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Conover's all-pairs comparison of rank sums after a Friedman test (an unreplicated complete block design).\nEquivalent to `PMCMRplus::frdAllPairsConoverTest()` in R. t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1)))\nfor row i and column j (ranks within blocks, A₁ their sum of squares; computed exactly from the integer doubled\nranks). With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2 with p-values from the studentized\nrange with k means and infinite df (as R); otherwise t with two-sided p-values on (b − 1)(k − 1) df, adjusted.\nConover's all-pairs test from long data: responses, group labels and block labels (each combination once).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "frdAllPairsConoverTest",
+      "source": "src/htest/conoverNemenyi.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst y = [[1.2, 3.4, 2.2], [0.8, 2.9, 1.9], [1.5, 3.1, 2.5], [2.0, 3.3, 2.1], [0.9, 2.2, 3.0]];\nfrdAllPairsConoverTest(y).statistic; // [[-9, NaN], [-6, 3]]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-htestAfrd.test.ts",
+      "test/guide06.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide06.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide06.test.ts",
+        "fixture": "test/fixtures/guide06.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "frdAllPairsConoverTest",
+        "cases": 15
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAfrd",
+        "rFunction": "frdAllPairsConoverTest",
+        "cases": 102
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

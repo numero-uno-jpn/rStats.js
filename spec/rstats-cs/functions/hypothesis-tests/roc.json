@@ -1,0 +1,556 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.roc",
+    "name": "roc",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "response",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Float64Array<ArrayBufferLike> | readonly RocResponseValue[]",
+            "description": "The outcome: numbers, strings or booleans (`null` or `NaN` for a missing value).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "predictor",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "The predictor, numeric, of the same length (`NaN` for a missing value).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RocOptions | undefined",
+            "description": "See {@link RocOptions}.",
+            "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly RocResponseValue[]",
+                "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "direction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"auto\" | RocDirection",
+                "default": "auto",
+                "description": "`\"auto\"` (default): `\"<\"` when the median of the controls is at most the median of the cases, else `\">\"`\n(pROC's rule: the AUC can then be below 0.5). `\"<\"`: the cases have the higher values; `\">\"`: the lower values.",
+                "acceptedValues": [
+                  "auto",
+                  "<",
+                  ">"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(response: Float64Array | readonly RocResponseValue[], predictor: Sample, options?: RocOptions): RocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "`\"response ~ predictor\"`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RocOptions | undefined",
+            "description": "See {@link RocOptions}.",
+            "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly RocResponseValue[]",
+                "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "direction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"auto\" | RocDirection",
+                "default": "auto",
+                "description": "`\"auto\"` (default): `\"<\"` when the median of the controls is at most the median of the cases, else `\">\"`\n(pROC's rule: the AUC can then be below 0.5). `\"<\"`: the cases have the higher values; `\">\"`: the lower values.",
+                "acceptedValues": [
+                  "auto",
+                  "<",
+                  ">"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: RocOptions): RocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-03",
+        "arguments": [
+          {
+            "id": "samples",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocSamples",
+            "description": "The two samples.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "RocOptions | undefined",
+            "description": "See {@link RocOptions} (without `levels`).",
+            "options": [
+              {
+                "id": "levels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly RocResponseValue[]",
+                "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "direction",
+                "type": "string",
+                "required": false,
+                "tsType": "\"auto\" | RocDirection",
+                "default": "auto",
+                "description": "`\"auto\"` (default): `\"<\"` when the median of the controls is at most the median of the cases, else `\">\"`\n(pROC's rule: the AUC can then be below 0.5). `\"<\"`: the cases have the higher values; `\">\"`: the lower values.",
+                "acceptedValues": [
+                  "auto",
+                  "<",
+                  ">"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naRm",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(samples: RocSamples, options?: RocOptions): RocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The ROC curve of a numeric predictor of a binary response. Equivalent to `pROC::roc()` in R.\n\nThe first level of the response is the control, the second the case (with more than two levels the first two are\nused, with pROC's warning). The thresholds are the midpoints between consecutive distinct values, with `-Infinity`\nand `Infinity` at the ends, and the points are stored as pROC stores them, by increasing specificity. The AUC is\ncomputed from the counts as U/(mn) and rounded once. Infinite predictor values are an error (pROC returns NaN with\na warning), as are an empty class and, with `naRm: false`, missing values (pROC returns NA).\nThe ROC curve from a formula `response ~ predictor` and a data frame; the rows where either is missing are dropped.\nThe ROC curve from the predictor values of the controls and of the cases (pROC's `roc(controls =, cases =)`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "roc",
+      "source": "src/htest/roc.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc([0, 0, 0, 1, 1, 1], [1, 2, 4, 3, 5, 6]);\nr.auc;        // 0.8888888888888888\nr.thresholds; // [-Infinity, 1.5, 2.5, 3.5, 4.5, 5.5, Infinity]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/check1351Fixes.test.ts",
+      "test/ciCoords.test.ts",
+      "test/degenerate134c-htest2.test.ts",
+      "test/diag135RocEdge.test.ts",
+      "test/fitState.test.ts",
+      "test/fuzz1351-tests-Croc.test.ts",
+      "test/fuzz1351-tests-cicoords.test.ts",
+      "test/fuzz1351-tests-roc.test.ts",
+      "test/guide06.test.ts",
+      "test/plot.test.ts",
+      "test/plotEdge121.test.ts",
+      "test/roc.test.ts",
+      "test/rocScale.test.ts",
+      "test/rocTest.test.ts",
+      "test/smoothRoc.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts",
+      "test/tests1443d.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/roc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/roc.test.ts",
+        "fixture": "test/fixtures/roc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "roc",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-cicoords",
+        "rFunction": "ci.coords",
+        "cases": 79
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "cov.roc",
+        "cases": 147
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "power.roc.test",
+        "cases": 477
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "roc",
+        "cases": 62
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-roc",
+        "rFunction": "roc.test",
+        "cases": 174
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

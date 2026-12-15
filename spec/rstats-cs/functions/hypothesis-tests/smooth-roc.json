@@ -1,0 +1,278 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.smooth-roc",
+    "name": "smoothRoc",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "curve",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "A curve from {@link roc }.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SmoothRocOptions",
+            "default": {},
+            "description": "See {@link SmoothRocOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"binormal\" | \"density\" | (string & {})",
+                "defaultExpression": "binormal",
+                "description": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 512,
+                "description": "The number of points of the smoothed curve (besides its two ends). Default `512`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bw",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "\"nrd\" | \"nrd0\" | (string & {}) | number",
+                "defaultExpression": "nrd0",
+                "description": "`\"density\"`: the bandwidth, a positive number or the rule `\"nrd0\"` (default) or `\"nrd\"`, applied to all the\nobservations together (as pROC).",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "`\"density\"`: the bandwidth is multiplied by `adjust` (R's density). Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "kernel",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "gaussian",
+                "description": "`\"density\"`: the kernel of R's density (default `\"gaussian\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(curve: RocResult, options?: SmoothRocOptions): SmoothRocResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A smoothed ROC curve: binormal or by kernel densities. Equivalent to `pROC::smooth()` in R.\n\n`\"binormal\"` fits the straight line qnorm(sp) = a + b qnorm(se) by least squares to the curve's points whose\nsensitivity and specificity are both strictly between 0 and 1 (at least two are needed), and gives the curve se =\nΦ(z), sp = Φ(a + b z) at z = qnorm of `n` equally spaced values from 0 to 1, with the area Φ(a/√(1 + b²)).\n`\"density\"` estimates the densities of the controls and of the cases with R's density on a common grid of `n`\npoints from the smallest value minus three (adjusted) bandwidths to the largest plus three (the bandwidth from all\nthe observations), and cumulates them from the top: se = the share of the cases' density at or above each grid point,\nsp = 1 − the controls' (for direction `\">\"` from the bottom); the area is that of the trapezoids. Both curves start\nat (se, sp) = (1, 0) and end at (0, 1).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "smoothRoc",
+      "source": "src/htest/smoothRoc.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] });\nsmoothRoc(r).auc;                          // 0.7629296084408869\nsmoothRoc(r, { method: \"density\" }).auc;   // 0.7510536972706078\n```"
+      ],
+      "throws": [
+        "Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two\npoints inside the unit square; RangeError for an `n` below 2 or not an integer, or an invalid bandwidth."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/diag135RocEdge.test.ts",
+      "test/fuzz1351-tests-roc.test.ts",
+      "test/smoothRoc.test.ts",
+      "test/tests1443d.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/smoothRoc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/smoothRoc.test.ts",
+        "fixture": "test/fixtures/smoothRoc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-roc",
+        "rFunction": "smooth",
+        "cases": 80
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

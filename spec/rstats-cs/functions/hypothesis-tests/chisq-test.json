@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector-or-matrix",
             "required": true,
-            "description": "Non-negative finite counts as a vector or rectangular matrix."
+            "description": "Non-negative finite counts as a vector or rectangular matrix.",
+            "tsType": "Counts | readonly Counts[]",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,45 +35,77 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Apply Yates continuity correction to 2 x 2 tables only."
+                "description": "Apply Yates continuity correction to 2 x 2 tables only.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "p",
                 "type": "numeric-vector",
                 "required": false,
-                "description": "Expected probabilities for goodness-of-fit; defaults to equal probabilities and is ignored for contingency tables."
+                "description": "Expected probabilities for goodness-of-fit; defaults to equal probabilities and is ignored for contingency tables.",
+                "tsType": "readonly number[]",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "rescaleP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Rescale p to sum to one instead of requiring an exact sum of one."
+                "description": "Rescale p to sum to one instead of requiring an exact sum of one.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "simulatePValue",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Compute Monte Carlo p-value."
+                "description": "Compute Monte Carlo p-value.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "B",
                 "type": "number",
                 "required": false,
                 "default": 2000,
-                "description": "Number of Monte Carlo replicates."
+                "description": "Number of Monte Carlo replicates.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "nMinus1",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Use Campbell's N-1 chi-squared statistic for contingency tables."
+                "description": "Use Campbell's N-1 chi-squared statistic for contingency tables.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "ChisqTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Counts | readonly Counts[], options?: ChisqTestOptions): ChisqTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       },
       {
         "id": "factors",
@@ -81,14 +117,22 @@
             "position": 1,
             "type": "factor-vector",
             "required": true,
-            "description": "First factor vector; missing labels are dropped pairwise."
+            "description": "First factor vector; missing labels are dropped pairwise.",
+            "tsType": "Factor",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "y",
             "position": 2,
             "type": "factor-vector",
             "required": true,
-            "description": "Second factor vector; must have the same length as x."
+            "description": "Second factor vector; must have the same length as x.",
+            "tsType": "Factor",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -103,45 +147,77 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Apply Yates continuity correction to 2 x 2 tables only."
+                "description": "Apply Yates continuity correction to 2 x 2 tables only.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "p",
                 "type": "numeric-vector",
                 "required": false,
-                "description": "Ignored for contingency tables."
+                "description": "Ignored for contingency tables.",
+                "tsType": "readonly number[]",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "rescaleP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Rescale p to sum to one."
+                "description": "Rescale p to sum to one.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "simulatePValue",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Compute Monte Carlo p-value."
+                "description": "Compute Monte Carlo p-value.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "B",
                 "type": "number",
                 "required": false,
                 "default": 2000,
-                "description": "Number of Monte Carlo replicates."
+                "description": "Number of Monte Carlo replicates.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "nMinus1",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Use Campbell's N-1 chi-squared statistic."
+                "description": "Use Campbell's N-1 chi-squared statistic.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "ChisqTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Factor, y: Factor, options?: ChisqTestOptions): ChisqTestFactorsResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -391,7 +467,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "chisqTest",
-      "source": "src/htest/chisqTest.ts"
+      "source": "src/htest/chisqTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -404,6 +487,46 @@
       "test/fixtures/chisqTestN1.json",
       "test/fixtures/chisqTestSim.json"
     ],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/chisq.test.ts",
+        "fixture": "test/fixtures/chisqTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "chisq.test",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-matrix",
+        "rFunction": "chisq.test",
+        "cases": 8
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = chisqTest([[12, 5], [7, 15]]);\nr.statistic; // 4.322120391218687 (with Yates' continuity correction)\nr.pValue;    // 0.03762001663483994\n\nchisqTest([20, 30, 50]).pValue; // 0.0009118819655545154 (goodness of fit, equal p)\n\nsetSeed(1);\nchisqTest([20, 15, 25], { simulatePValue: true }).pValue; // 0.296351824087956 (R: set.seed(1); chisq.test(...))\n\nchisqTest([\"a\", \"b\", \"a\", \"b\"], [\"u\", \"u\", \"v\", \"v\"]).rowLevels; // [\"a\", \"b\"]\n\nchisqTest([[12, 5], [7, 9]], { nMinus1: true }).statistic; // 2.3569217160548437 (the 'N - 1' test)\n```"
+      ],
+      "returns": [
+        "The test result, with `statisticName` `\"X-squared\"`; see {@link ChisqTestResult}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

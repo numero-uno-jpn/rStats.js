@@ -28,7 +28,11 @@
             ],
             "valueShape": "scalar-or-vector",
             "allowNaN": true,
-            "allowInfinity": true
+            "allowInfinity": true,
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -50,6 +54,10 @@
                   "widget": "number",
                   "group": "distribution-parameters",
                   "order": 1
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -70,6 +78,10 @@
                   "widget": "number",
                   "group": "distribution-parameters",
                   "order": 2
+                },
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               },
               {
@@ -82,11 +94,23 @@
                   "widget": "checkbox",
                   "group": "output",
                   "order": 3
+                },
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
                 }
               }
-            ]
+            ],
+            "tsType": "{ mean?: number; sd?: number; log?: boolean; }",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, options?: { mean?: number; sd?: number; log?: boolean; }): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -163,7 +187,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dnorm",
-      "source": "src/distributions/normal.ts"
+      "source": "src/distributions/normal.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -176,6 +207,46 @@
     ],
     "oracle": [
       "oracle/_fuzz1351-distributions-dpq.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/special.test.ts",
+        "fixture": "test/fixtures/dnorm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dnorm",
+        "cases": 142
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndnorm(0);                                  // 0.3989422804014327\ndnorm([-1, 0, 1]);                         // [0.24197072451914337, 0.3989422804014327, 0.24197072451914337]\ndnorm(1, { mean: 1, sd: 2, log: true });   // -1.612085713764618\n```"
+      ],
+      "returns": [
+        "The density (or log density)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

@@ -1,0 +1,239 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.coords",
+    "name": "coords",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "curve",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RocResult",
+            "description": "A curve from {@link roc}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "x",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "\"all\" | \"best\" | (string & {}) | number | readonly number[]",
+            "default": "all",
+            "description": "`\"all\"` (default: every point of the curve), `\"best\"`, or thresholds (a number or an array).",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CoordsOptions",
+            "default": {},
+            "description": "See {@link CoordsOptions}.",
+            "options": [
+              {
+                "id": "bestMethod",
+                "type": "string",
+                "required": false,
+                "tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
+                "defaultExpression": "youden",
+                "description": "The criterion of `\"best\"`: `\"youden\"` (default; the maximum of se + r·sp) or `\"closest.topleft\"` (the minimum of\n(1 − se)² + r(1 − sp)²; `\"topleft\"` is the same); abbreviations are accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bestWeights",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "default": [
+                  1,
+                  0.5
+                ],
+                "description": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(curve: RocResult, x?: \"all\" | \"best\" | (string & {}) | number | readonly number[], options?: CoordsOptions): CoordsResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Coordinates of a ROC curve: sensitivity, specificity, the counts, predictive values, likelihood ratios and the\ncriteria of the best threshold, at every point of the curve, at the best threshold(s) or at given thresholds.\nEquivalent to `pROC::coords(roc, x, ret = \"all\")` in R.\n\nEvery column is computed from the integer counts of each threshold and rounded once (pROC rebuilds the counts from\nthe proportions, so that they are not always integers, and loses digits in 1 − specificity). The rows of `\"best\"`\nare all the points whose criterion equals the best one exactly (pROC compares rounded sums and can lose ties). At a\ngiven threshold, an observation equal to it counts as positive.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coords",
+      "source": "src/htest/roc.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] });\nconst best = coords(r, \"best\");\nbest.threshold;   // [3.5]\nbest.sensitivity; // [0.8571428571428571]\ncoords(r, [4, 6]).tp; // [6, 3]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-htest2.test.ts",
+      "test/fuzz1351-tests-Croc.test.ts",
+      "test/roc.test.ts",
+      "test/tests1443d.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/roc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/roc.test.ts",
+        "fixture": "test/fixtures/roc.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Croc",
+        "rFunction": "coords",
+        "cases": 65
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

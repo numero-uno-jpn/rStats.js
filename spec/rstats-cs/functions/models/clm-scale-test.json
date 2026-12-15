@@ -1,0 +1,185 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.clm-scale-test",
+    "name": "clmScaleTest",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmResult",
+            "description": "A fit returned by {@link clm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClmTestOptions",
+            "default": {},
+            "description": "The terms to test.",
+            "options": [
+              {
+                "id": "scope",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The terms to test (labels of the location formula's terms); omitted for all.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: ClmResult, options?: ClmTestOptions): ClmTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time.\nEquivalent to R's `ordinal::scale_test()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmScaleTest",
+      "source": "src/models/clm.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: [\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmScaleTest(clm(\"y ~ x + g\", d, { levels })).values[1]; // [1, -14.724, 39.448, 0.0048310, 0.94459]\n```"
+      ],
+      "returns": [
+        "The table: Df, logLik, AIC, LRT, Pr(>Chi)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3b.test.ts",
+      "test/guide03.test.ts",
+      "test/options134.test.ts",
+      "test/ordinal125.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

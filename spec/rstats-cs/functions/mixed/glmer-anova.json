@@ -1,0 +1,266 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.glmer-anova",
+    "name": "glmerAnova",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmerResult",
+            "description": "A result of {@link glmer } (the object it returned, not a copy), or an array of at least two fits of\nglmer, lmer and glm.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmerAnovaOptions | undefined",
+            "description": "For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: GlmerResult, options?: GlmerAnovaOptions): GlmerAnovaTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (GlmResult | GlmerResult | LmerResult)[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmerCompareOptions | undefined",
+            "options": [
+              {
+                "id": "refit",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Refit the REML fits by maximum likelihood before comparing them (default `true`). As in R's conditions, a number\nis `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "names",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "default": "MODEL1",
+                "description": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fits: readonly (GlmResult | GlmerResult | LmerResult)[], options?: LmerCompareOptions): LmerCompareTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer }, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer }, {@link lmer } and {@link glm } together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer }), so that it can be compared with the Laplace fit and with glm.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmerAnova",
+      "source": "src/models/glmerAnova.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\n// R: anova(lme4::glmer(y ~ x + f + (1 | g), data, family = binomial))\nconst data = {\n  y: [0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1],\n  x: [1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6],\n  f: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\"],\n  g: [\"a\", \"a\", \"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\", \"d\", \"d\", \"d\"],\n};\nconst fit = glmer(\"y ~ x + f + (1 | g)\", data, { family: \"binomial\" });\nconst t = glmerAnova(fit);\nt.terms; // [\"x\", \"f\"]\nt.npar;  // [1, 1]\nt.F;     // [3.6704, 0.83614]\n// R: anova(lme4::glmer(y ~ x + (1 | g), data, family = binomial), fit)\nconst c = glmerAnova([glmer(\"y ~ x + (1 | g)\", data, { family: \"binomial\" }), fit]);\nc.npar;  // [3, 4]\nc.Chisq; // [NaN, 0.8673]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-mixed-post.test.ts",
+      "test/glmerAnova.test.ts",
+      "test/glmerEdgeNumeric.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/glmerAnova.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmerAnova.test.ts",
+        "fixture": "test/fixtures/glmerAnova.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-post",
+        "rFunction": "anova.glmerMod",
+        "cases": 61
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

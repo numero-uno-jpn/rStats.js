@@ -1,0 +1,718 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.class-intervals",
+    "name": "classIntervals",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (null | number)[]",
+            "description": "- the values",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "n",
+            "position": 2,
+            "type": "number",
+            "required": false,
+            "tsType": "number | undefined",
+            "description": "- the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClassIntervalsOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "style",
+                "type": "string",
+                "required": false,
+                "tsType": "ClassIntervalStyle",
+                "default": "quantile",
+                "description": "The style (classInt's `style`). Default \"quantile\"",
+                "acceptedValues": [
+                  "fisher",
+                  "fixed",
+                  "equal",
+                  "quantile",
+                  "maximum",
+                  "sd",
+                  "pretty",
+                  "kmeans",
+                  "hclust",
+                  "bclust",
+                  "jenks",
+                  "dpih",
+                  "headtails",
+                  "box"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "intervalClosure",
+                "type": "string",
+                "required": false,
+                "tsType": "\"left\" | \"right\"",
+                "default": "left",
+                "description": "Whether the intervals are closed on the left (the default, \"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
+                "acceptedValues": [
+                  "left",
+                  "right"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dataPrecision",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "default": null,
+                "description": "The number of decimals of the data (classInt's `dataPrecision`): kept in the result, the breaks are not rounded",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "fixedBreaks",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "style \"fixed\": the breaks",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sdM",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "style \"sd\": the multiples of the standard deviation about the mean (classInt's `sd_m`); default from pretty()",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "thr",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.4,
+                "description": "style \"headtails\": the largest share of the values in the head for another break. Default 0.4",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "iqrMult",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1.5,
+                "description": "style \"box\": the multiple of the interquartile range for the fences (classInt's `iqr_mult`). Default 1.5",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 7,
+                "description": "style \"quantile\": the type of the quantiles (1 to 9). Default 7",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "complete",
+                "description": "style \"hclust\": the linkage (hclust's `method`). Default \"complete\"",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "algorithm",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "style \"kmeans\": kmeans's `algorithm`",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "iterMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "style \"kmeans\": kmeans's `iter.max`",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nstart",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "style \"kmeans\": kmeans's `nstart`",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rtimes",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3,
+                "description": "styles \"kmeans\" and \"bclust\": the number of copies of the values to jitter and cluster together. Default 3",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "largeN",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 3000,
+                "description": "Above this many distinct values, styles \"fisher\" and \"jenks\" work on a random sample (classInt's `largeN`). Default 3000",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sampProp",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.1,
+                "description": "The share of the distinct values in that sample (classInt's `samp_prop`). Default 0.1",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "warnLargeN",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "false: no sampling (and no warning) for large inputs (classInt's `warnLargeN`). Default true",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "warnSmallN",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "false: no warnings when n reaches the number of distinct values (classInt's `warnSmallN`). Default true",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "style \"dpih\": the levels of the plug-in (KernSmooth's `level`, 0 to 5). Default 2",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "scalest",
+                "type": "string",
+                "required": false,
+                "tsType": "\"iqr\" | \"minim\" | \"stdev\"",
+                "default": "minim",
+                "description": "style \"dpih\": the scale estimate (KernSmooth's `scalest`). Default \"minim\" (the smaller of the two)",
+                "acceptedValues": [
+                  "minim",
+                  "stdev",
+                  "iqr"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "gridsize",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 401,
+                "description": "style \"dpih\": the number of points of the binning grid (KernSmooth's `gridsize`). Default 401",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rangeX",
+                "type": "number-pair",
+                "required": false,
+                "tsType": "readonly [number, number]",
+                "description": "style \"dpih\": the range of the grid, and the first break (KernSmooth's `range.x`). Default the range of the values",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "truncate",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "style \"dpih\": leave out values outside rangeX (true, the default) or count them at its ends",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "iterBase",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10,
+                "description": "style \"bclust\": the number of bootstrap samples (e1071's `iter.base`). Default 10",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "baseCenters",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 20,
+                "description": "style \"bclust\": the number of k-means centers in each sample (e1071's `base.centers`). Default 20",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "hclustMethod",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "average",
+                "description": "style \"bclust\": the linkage of the tree of the centers (e1071's `hclust.method`). Default \"average\"",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly (null | number)[], n?: number, options?: ClassIntervalsOptions): ClassIntervalsResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the largest gaps), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "classIntervals",
+      "source": "src/multivariate/classIntervals.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nconst v = [1, 2, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];\nclassIntervals(v, 4, { style: \"quantile\" }).brks;   // [1, 2.75, 10.5, 39.25, 144]\nclassIntervals(v, 4, { style: \"fisher\" }).brks;     // [1, 27.5, 72, 116.5, 144]\nclassIntervals(v, 4, { style: \"jenks\" }).brks;      // [1, 21, 55, 89, 144]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster138.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cluster138.json",
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cluster138.test.ts",
+        "fixture": "test/fixtures/cluster138.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-cluster",
+        "rFunction": "classIntervals",
+        "cases": 150
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-clusteredge",
+        "rFunction": "classIntervals",
+        "cases": 124
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "classIntervals",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

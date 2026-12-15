@@ -1,0 +1,259 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.betareg-predict",
+    "name": "betaregPredict",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "BetaregResult",
+            "description": "Result returned by {@link betareg}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BetaregPredictOptions",
+            "default": {},
+            "description": "See {@link BetaregPredictOptions}; may include `newdata`, prediction `type`, and evaluation points `at`.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "New data (default: the rows of the fit).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"density\" | \"link\" | \"parameters\" | \"precision\" | \"probability\" | \"quantile\" | \"response\" | \"variance\"",
+                "description": "`\"response\"` (the mean, default), `\"link\"`, `\"precision\"`, `\"variance\"`, `\"parameters\"` (rows of [mu, phi]),\n`\"density\"`, `\"probability\"` or `\"quantile\"` (at `at`).",
+                "acceptedValues": [
+                  "link",
+                  "response",
+                  "density",
+                  "quantile",
+                  "precision",
+                  "variance",
+                  "parameters",
+                  "probability"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "at",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0.5,
+                "description": "Where `\"density\"`, `\"probability\"` and `\"quantile\"` are evaluated (default 0.5).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "elementwise",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "One value of `at` per row (a vector) or every value at every row (a matrix of rows x at). Default: per row when\n`at` has as many values as there are rows, else the matrix (as R).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: BetaregResult, options?: BetaregPredictOptions): number[] | number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a {@link betareg} fit: means, linear predictors, precisions, variances, or the density,\ndistribution function or quantiles of the fitted beta distributions. Equivalent to\n`betareg::predict.betareg()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector-or-rows",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "betaregPredict",
+      "source": "src/models/betareg.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst fit = betareg(\"y ~ x\", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81], x: [1, 2, 3, 4, 5, 6, 7, 8] });\nbetaregPredict(fit, { newdata: { x: [2.5, 9] } }); // [0.33064, 0.81265]\nbetaregPredict(fit, { type: \"quantile\", at: [0.1, 0.9] }); // one row per observation: [[0.16414, 0.30026], ...]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/betareg.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/edge116117Third.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/fuzz1351-regression-tobit.test.ts",
+      "test/regression117Edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/formula122.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/formula122.test.ts",
+        "fixture": "test/fixtures/formula122.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-tobit",
+        "rFunction": "predict.betareg",
+        "cases": 453
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.timeseries.convolve",
+    "name": "convolve",
+    "area": "timeseries",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ConvolveOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "conj",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "R's conj: `true` (default) correlates (the second sequence conjugated in the frequency domain), `false` convolves.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"circular\" | \"filter\" | \"open\"",
+                "default": "circular",
+                "description": "`\"circular\"` (default; equal lengths), `\"open\"` (length n + m - 1) or `\"filter\"` (the middle n - m + 1 values of open).",
+                "acceptedValues": [
+                  "circular",
+                  "open",
+                  "filter"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: ConvolveOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "R's convolve: with the default conj, the correlation r[k] = sum_j x[(j + k) mod n] y[j] (\"circular\"), of the\nzero-padded sequences (\"open\": x preceded by m - 1 zeros, y followed by n - 1), or its middle part (\"filter\", a\nweighted running sum without reversing y). The usual convolution is `convolve(x, [...y].reverse(), { type: \"open\" })`\n(or conj false for \"circular\"). Equivalent to R's `convolve()`. The sums are direct (exact zeros stay zero; R's values\ncome through fft, with errors about 1e-15) and for long inputs through fft. Unlike R, \"filter\" returns the middle\nn - m + 1 values also for m = 1 and n = m (R drops values there) and is an error when y is longer than x (R returns an\nempty vector).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "convolve",
+      "source": "src/timeseries/fft.ts",
+      "subpaths": [
+        "./timeseries"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Time series"
+      ],
+      "examples": [
+        "```ts\nconvolve([1, 2, 3, 4, 5], [1, 2, 0, 0, 3]); // [20, 11, 17, 23, 19]\nconvolve([1, 2, 3, 4, 5], [-1, 0, 1], { type: \"open\" }); // [1, 2, 2, 2, 2, -4, -5]\nconvolve([1, 2, 3, 4, 5, 6], [1, 1], { type: \"filter\" }); // [3, 5, 7, 9, 11]\n```"
+      ],
+      "throws": [
+        "RangeError for unequal lengths with \"circular\", an empty x or y with \"open\" or \"filter\", or y longer than x with\n\"filter\"."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-timeseries-filter.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132fft.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/ts132.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ts132fft.test.ts",
+        "fixture": "test/fixtures/ts132.json#ts132-fft"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-ts",
+        "rFunction": "convolve",
+        "cases": 10
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-filter",
+        "rFunction": "convolve",
+        "cases": 64
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

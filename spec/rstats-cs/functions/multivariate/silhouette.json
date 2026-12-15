@@ -1,0 +1,175 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.silhouette",
+    "name": "silhouette",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "clusters",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "- the cluster code of each observation (integers)",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "d",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "DistResult",
+            "description": "- the dissimilarities between the observations",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(clusters: readonly number[], d: DistResult): SilhouetteResult | null",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Silhouette widths of a clustering: for each observation, how much closer it is to its own cluster than to the\nnearest other one (Rousseeuw 1987), with the summary of `summary.silhouette` (the mean width of each cluster and of\nall). `clusters` are integer codes, one per observation (the `cluster` of {@link kmeans } or the result of\n{@link cutree } can be given as they are); `d` the dissimilarities of the same observations ({@link dist }). Returns\nnull (R's NA) for a single cluster, or as many clusters as observations (with the `summary()` of R's result).\nEquivalent to `cluster::silhouette()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "silhouette",
+      "source": "src/multivariate/silhouette.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ],
+      "examples": [
+        "```ts\nconst x = [1, 2, 3, 10, 11, 12, 30, 31, 40];\nconst s = silhouette([1, 1, 1, 2, 2, 2, 3, 3, 3], dist(x.map((v) => [v])))!;\ns.silWidth[0];     // 0.85\ns.avgWidth;        // 0.80397\ns.clusAvgWidths;   // [0.85046, 0.85046, 0.71098]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/cluster138.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/cluster138.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cluster138.test.ts",
+        "fixture": "test/fixtures/cluster138.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-cluster",
+        "rFunction": "silhouette",
+        "cases": 60
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-clusteredge",
+        "rFunction": "silhouette",
+        "cases": 60
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

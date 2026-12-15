@@ -1,0 +1,370 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.betareg",
+    "name": "betareg",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame containing the response and predictor columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BetaregOptions",
+            "default": {},
+            "description": "See {@link BetaregOptions}.",
+            "options": [
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "BetaregLink",
+                "default": "logit",
+                "description": "Link of the mean (default `\"logit\"`).",
+                "acceptedValues": [
+                  "log",
+                  "logit",
+                  "probit",
+                  "cauchit",
+                  "cloglog",
+                  "loglog"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "linkPhi",
+                "type": "string",
+                "required": false,
+                "tsType": "BetaregPhiLink",
+                "default": "identity",
+                "description": "Link of the precision phi (default `\"identity\"` for `y ~ x`, `\"log\"` for `y ~ x | z`).",
+                "acceptedValues": [
+                  "identity",
+                  "log",
+                  "sqrt"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "BetaregType",
+                "default": "ML",
+                "description": "Estimator: `\"ML\"` (default), `\"BC\"` (bias-corrected) or `\"BR\"` (bias-reduced), as Kosmidis and Firth (2010).",
+                "acceptedValues": [
+                  "ML",
+                  "BC",
+                  "BR"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Sample | string",
+                "description": "Case weights, one per row of `data` (non-negative), or the name of a column of `data`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, DesignContrast>",
+                "description": "A contrast per factor of the formula (default treatment contrasts).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "maxit",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 5000,
+                "description": "R's limit on the iterations of its optimiser (BFGS, default 5000), which R follows by up to 200 Fisher scoring\niterations (its `fsmaxit`), so that a small `maxit` does not stop the fit short of the maximum. rStats.js has no\nBFGS phase: it runs up to `maxit` Fisher scoring iterations and then up to 200 more, for ML and BR alike. Any finite\nnumber is taken (below 1, or its fraction: no iteration of the first phase), as by R. A fit that has not converged\nat the end warns \"the Fisher scoring did not converge\".",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: BetaregOptions): BetaregResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Beta regression for rates and proportions in (0, 1): the mean linked to a linear predictor, the precision phi\nconstant (`y ~ x`) or linked to its own regressors (`y ~ x | z`), fitted by maximum likelihood, or bias-corrected or\nbias-reduced (Kosmidis and Firth 2010). Equivalent to R's `betareg::betareg()`.\n\nThe response must lie strictly between 0 and 1 (R fits an extended-support distribution to 0 and 1; rStats.js does\nnot). rStats.js maximises the likelihood to convergence by Fisher scoring; R stops its optimiser slightly earlier,\nso estimates agree with R's to about 1e-7 relative.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "betareg",
+      "source": "src/models/betareg.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst fit = betareg(\"y ~ x\", { y: [0.21, 0.35, 0.3, 0.52, 0.48, 0.66, 0.6, 0.81], x: [1, 2, 3, 4, 5, 6, 7, 8] });\nfit.coefficients; // { mean: [-1.5409, 0.33424], precision: [62.03] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/betareg.test.ts",
+      "test/check1351Fixes-p3b.test.ts",
+      "test/debug144.test.ts",
+      "test/degenerate134-followups.test.ts",
+      "test/degenerate134-models2.test.ts",
+      "test/edge116117Third.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/fuzz1351-regression-tobit.test.ts",
+      "test/regression117Edge.test.ts",
+      "test/resultWarnings134.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/betareg.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/betareg.test.ts",
+        "fixture": "test/fixtures/betareg.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "betareg",
+        "cases": 24
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-tobit",
+        "rFunction": "betareg",
+        "cases": 290
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

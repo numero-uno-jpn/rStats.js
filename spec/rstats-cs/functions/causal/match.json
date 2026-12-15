@@ -1,0 +1,248 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.match",
+    "name": "match",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "tr",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | number)[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "x",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MatchOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "estimand",
+                "type": "string",
+                "required": false,
+                "tsType": "MatchEstimand",
+                "default": "ATT",
+                "description": "The estimand (default `\"ATT\"`): the treated units are matched (ATT), the controls (ATC), or both (ATE).",
+                "acceptedValues": [
+                  "ATT",
+                  "ATE",
+                  "ATC"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "M",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "caliper",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match\nfarther than `caliper * sd` is not made, and a unit with fewer than `M` controls within it is dropped.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(tr: readonly (boolean | number)[], x: readonly number[], options?: MatchOptions): MatchResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. Equivalent to\n`Matching::Match()` in R. The call followed is\n`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)`, used with the linear predictor\n`logit(PS)` of a propensity score model.\n\nThe matched units (the treated for ATT, the controls for ATC, all for ATE) are processed in data order. Each takes\nits matches from the units of the other group not yet used: every available unit within the M-th smallest distance\nis a candidate (within the caliper when one is given), and when there are more candidates than M, M of them are\ndrawn at random. A unit with fewer than M available candidates is dropped. Pairs are listed in the order of the\nmatched units, the controls of one treated unit (ATT) in row order.\n\nRandom draws use rStats.js's generator (`setSeed`): one uniform `u` for each pick, and the candidate at 0-based\nindex `floor(k (1 - u))` among the `k` remaining (in row order) is taken. Without ties no random number is used and\nthe pairs are R's; with sets of two candidates the rule is R's (the second when `u < 0.5`). Known differences from\nR: larger tie sets are broken differently (R's rule is not documented), and distances count as tied only when\nexactly equal (R also treats distances within `distance.tolerance = 1e-5` as ties). `M` below 1 is an error (R\nwarns and uses 1).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "match",
+      "source": "src/causal/match.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\nconst m = match([1, 0, 1, 0, 0], [0.2, 0.1, 1.5, 1.4, 3]);\nm.indexTreated; // [1, 3]\nm.indexControl; // [2, 4]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/balance.test.ts",
+      "test/causalEdge.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/match.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/match.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/match.test.ts",
+        "fixture": "test/fixtures/match.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

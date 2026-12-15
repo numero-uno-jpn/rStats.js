@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Probability value(s), or log probabilities when logP is true."
+            "description": "Probability value(s), or log probabilities when logP is true.",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,25 +35,45 @@
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Rate parameter."
+                "description": "Rate parameter.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use lower-tail probability."
+                "description": "Use lower-tail probability.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Use log probabilities."
+                "description": "Use log probabilities.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "ExponentialParams & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, options?: ExponentialParams & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -123,7 +147,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "qexp",
-      "source": "src/distributions/exponential.ts"
+      "source": "src/distributions/exponential.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -133,6 +164,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/simple.test.ts",
+        "fixture": "test/fixtures/qexp.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "qexp",
+        "cases": 389
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qexp",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqexp(0.5, { rate: 2 });      // 0.34657359027997264\nqexp([0.25, 0.75]);          // [0.2876820724517809, 1.3862943611198906]\n```"
+      ],
+      "returns": [
+        "The quantile(s)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

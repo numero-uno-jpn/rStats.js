@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Probability value(s), or log probabilities when logP is true."
+            "description": "Probability value(s), or log probabilities when logP is true.",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,32 +35,56 @@
                 "type": "number",
                 "required": false,
                 "default": 0,
-                "description": "Normal distribution mean."
+                "description": "Normal distribution mean.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "sd",
                 "type": "number",
                 "required": false,
                 "default": 1,
-                "description": "Normal distribution standard deviation."
+                "description": "Normal distribution standard deviation.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "lowerTail",
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use the lower tail when true; use the upper tail when false."
+                "description": "Use the lower tail when true; use the upper tail when false.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret or return probabilities on the natural-log scale."
+                "description": "Interpret or return probabilities on the natural-log scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NormalOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, options?: NormalOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -137,7 +165,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "qnorm",
-      "source": "src/distributions/normal.ts"
+      "source": "src/distributions/normal.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -147,6 +182,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/qnorm.test.ts",
+        "fixture": "test/fixtures/qnorm.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "qnorm",
+        "cases": 375
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqnorm(0.975);                         // 1.959963984540054\nqnorm(0.05, { mean: 100, sd: 15 });   // 75.32719559572791\n```"
+      ],
+      "returns": [
+        "The quantile(s)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

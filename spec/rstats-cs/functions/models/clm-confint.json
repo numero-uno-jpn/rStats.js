@@ -1,0 +1,229 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.clm-confint",
+    "name": "clmConfint",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmResult",
+            "description": "A fit returned by {@link clm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClmConfintOptions",
+            "default": {},
+            "description": "The method, level and coefficients.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"profile\" | \"wald\"",
+                "default": "profile",
+                "description": "`\"profile\"` (default: the location and scale coefficients) or `\"wald\"` (all).",
+                "acceptedValues": [
+                  "wald",
+                  "profile"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "level",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level. Default 0.95.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "parm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[] | string",
+                "description": "Coefficient names or 1-based positions among those of the method; omitted for all.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: ClmResult, options?: ClmConfintOptions): ClmConfintResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmConfint",
+      "source": "src/models/clm.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"lo\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"lo\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"lo\",\"mid\",\"lo\",\"mid\",\"mid\",\"hi\",\"mid\",\"hi\",\"mid\",\"hi\",\"hi\",\"hi\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], g: [\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmConfint(clm(\"y ~ x + g\", d, { levels })).values; // [[0.38183, 1.3404], [-0.27917, 3.8915]]\n```"
+      ],
+      "returns": [
+        "The limits, one row per coefficient (scale coefficients named `sca.<name>` in the profile intervals, as R)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/guide03.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

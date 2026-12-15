@@ -1,0 +1,259 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.multivariate.ca-coord",
+    "name": "caCoord",
+    "area": "multivariate",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "result",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CaFit",
+            "description": "Result returned by {@link ca}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CaCoordOptions",
+            "default": {},
+            "description": "See {@link CaCoordOptions}; selects the coordinates and dimensions to return.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"colgab\" | \"colgreen\" | \"colprincipal\" | \"principal\" | \"rowgab\" | \"rowgreen\" | \"rowprincipal\" | \"standard\" | \"symbiplot\" | \"symmetric\"",
+                "default": "standard",
+                "description": "Coordinate scaling convention for the row and column maps. Default `\"standard\"` (R's cacoord: the first of its\ntypes). \"symbiplot\" scales both sides by the square roots of the singular values.",
+                "acceptedValues": [
+                  "symmetric",
+                  "standard",
+                  "principal",
+                  "rowprincipal",
+                  "colprincipal",
+                  "symbiplot",
+                  "rowgab",
+                  "colgab",
+                  "rowgreen",
+                  "colgreen"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dim",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "One-based dimensions to include.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rows",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The rows only (`true`, unless `cols` is `true` too). As R's cacoord: both sides when `rows` and `cols` are both\nleft out or both `true`; the row coordinates when `rows` is `true`; the column coordinates in every other case\n(also `rows: false` with `cols` left out or `false`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cols",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "The columns only (`true`, unless `rows` is `true` too); see `rows`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(result: CaFit, options?: CaCoordOptions): CaCoordMaps | CaMatrix",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Computes row and column coordinates for a correspondence-analysis map.\nEquivalent to R's `ca::cacoord()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "caCoord",
+      "source": "src/multivariate/ca.ts",
+      "subpaths": [
+        "./multivariate"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multivariate analysis"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/ca-acf-sammon-numerics.test.ts",
+      "test/ca.test.ts",
+      "test/check1351Fixes-p2g.test.ts",
+      "test/fuzz1351-multivariate-ca.test.ts",
+      "test/glm1443-deep-cacoord.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ca.json",
+      "test/fixtures/fuzz1351/multivariate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ca.test.ts",
+        "fixture": "test/fixtures/ca.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-ca",
+        "rFunction": "cacoord",
+        "cases": 400
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.splinefun-h",
+    "name": "splinefunH",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "m",
+            "position": 3,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, m: Sample): SplineFunction",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of\nderivative (0 to 3; a fraction is truncated, as R does); linear outside the data. Equivalent to R's `splinefunH()`.\nExcept for the third derivative: on [x_i, x_{i+1}] it is the exact (6 m_i + 6 m_{i+1} - 12 delta) / h^2, with\nh = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The\norder of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "splinefunH",
+      "source": "src/numerics/interp.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\nsplinefunH([0, 2], [0, 0], [1, 1])([1], 3);           // [3] (R: 6)\nsplinefunH([0, 2], [0, 0], [1, 1])([1], { deriv: 3 }); // [3]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-numerics-interp.test.ts",
+      "test/issue125.test.ts",
+      "test/issue380.test.ts",
+      "test/issue397.test.ts",
+      "test/issue399.test.ts",
+      "test/issue400.test.ts",
+      "test/issue401.test.ts",
+      "test/issue466.test.ts",
+      "test/numerics.test.ts",
+      "test/positionalOrOptions.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/splinefunH.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/numerics.test.ts",
+        "fixture": "test/fixtures/splinefunH.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-interp",
+        "rFunction": "splinefunH",
+        "cases": 44
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

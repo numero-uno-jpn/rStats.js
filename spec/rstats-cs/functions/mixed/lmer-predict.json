@@ -1,0 +1,285 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.lmer-predict",
+    "name": "lmerPredict",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmerResult",
+            "description": "The object returned by {@link lmer } (not a copy of it).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "LmerPredictOptions | undefined",
+            "description": "`newdata`, `reForm`, `allowNewLevels`, `randomOnly`, `type` and `seFit` (see {@link LmerPredictOptions}).",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of\nthe fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reForm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "false | null | string",
+                "description": "Which random-effects terms to include (R's `re.form`): `undefined` or `null` all of them (default); `false`,\n`\"~0\"` or `\"~ 0\"` none (the population-level prediction); a one-sided formula such as `\"~ (1 | g)\"` those written\nin it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns\nfor that factor; a term may have fewer columns than the fit's.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "allowNewLevels",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Whether a level of a grouping factor not in the fit, or a missing grouping value, is allowed (default `false`, an\nerror): that term then adds 0 for the row (the population level for that term). R's `allow.new.levels`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "randomOnly",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Whether to predict the random part only, without the fixed effects and the offset (default `false`; R's `random.only`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"link\" | \"response\"",
+                "default": "link",
+                "description": "`\"link\"` (default) or `\"response\"`: for lmer both give the same values, as in R.",
+                "acceptedValues": [
+                  "link",
+                  "response"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "seFit",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Whether to return the standard errors (default `false`; R's `se.fit`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: LmerResult, options?: LmerPredictOptions): MixedPrediction",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a linear mixed model fitted by {@link lmer }, at the rows of the fit or at new data, with all, some\nor none of the random-effects terms, optionally with their standard errors. Equivalent to `lme4::predict()` in R.\n\nThe prediction of a row is x'β̂ + Σ z'b̂ over the selected terms, x built from the row as the fit built its\nfixed-effects matrix (its terms, contrasts, factor levels and dropped columns) and b̂ the conditional mode of the\nrow's level. A missing value in a variable gives NaN for its row; a factor level of the fixed part that the fit did\nnot have is the RangeError `factor <name> has new level <value>` (R: `non-conformable arguments`). The standard\nerrors are those of the conditional covariance σ² A K⁻¹ A' of (b, β) at θ̂ (Henderson's equations), computed\ncorrectly also where lme4's are wrong (crossed grouping factors, some `reForm` subsets).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "lmerPredict",
+      "source": "src/models/mixedPredict.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst data = {\n  y: [9.8, 10.4, 10.1, 12.3, 12.9, 12.0, 8.1, 7.6, 8.4],\n  g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\"],\n};\nconst fit = lmer(\"y ~ 1 + (1 | g)\", data);\nlmerPredict(fit, { newdata: { g: [\"a\", \"c\"] } }).fit; // [10.101, 8.0565]\nlmerPredict(fit, { reForm: false }).fit[0];          // 10.178\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144.test.ts",
+      "test/formula122.test.ts",
+      "test/formula122edge2.test.ts",
+      "test/glmerEdgeNumeric.test.ts",
+      "test/mixed1443.test.ts",
+      "test/mixedPredict.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/mixedPredict.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mixedPredict.test.ts",
+        "fixture": "test/fixtures/mixedPredict.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

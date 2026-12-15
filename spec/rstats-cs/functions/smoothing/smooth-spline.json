@@ -1,0 +1,514 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.smoothing.smooth-spline",
+    "name": "smoothSpline",
+    "area": "smoothing",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "SmoothSplineOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "w",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Weights of the observations (non-negative, some positive). Default: equal.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "df",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The target equivalent degrees of freedom (1 < df <= the number of unique x): spar is chosen to reach it.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "spar",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The smoothing parameter (lambda = r 256^(3 spar - 1)); not with `lambda`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lambda",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The penalty coefficient itself; not with `spar`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "cv",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "`false` (default): spar by generalised cross-validation; `true`: by ordinary (leave-one-out) cross-validation.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "allKnots",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Use every unique x as a knot (default `false`: {@link nknotsSmspl} of them).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nknots",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of inner knots (at most the number of unique x).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dfOffset",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "Added to the degrees of freedom in GCV (not negative). Default `0`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "penalty",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The weight of the degrees of freedom in GCV (positive). Default `1`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "controlSpar",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "SmoothSplineControl",
+                "description": "The control of the search for spar.",
+                "options": [
+                  {
+                    "id": "low",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": -1.5,
+                    "description": "The lower end of the search. Default `-1.5`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "high",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1.5,
+                    "description": "The upper end. Default `1.5`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "tol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 0.0001,
+                    "description": "The absolute tolerance. Default `1e-4`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "eps",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 2e-8,
+                    "description": "The relative tolerance. Default `2e-8`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "maxit",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 500,
+                    "description": "The largest number of iterations (0 or below: R's error \"invalid 'control.spar'\"). Default `500`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  }
+                ],
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "x values closer than this are one value. Default 1e-6 IQR(x).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(x: readonly number[], y: readonly number[], options?: SmoothSplineOptions): SmoothSplineResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "smoothSpline",
+      "source": "src/smoothing/smoothSpline.ts",
+      "subpaths": [
+        "./smoothing"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Smoothing"
+      ],
+      "examples": [
+        "```ts\nconst x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], y = [1.2, 1.9, 3.2, 3.8, 5.3, 5.9, 7.1, 8.2, 8.8, 10.1];\nsmoothSpline(x, y, { df: 4 }).df; // 4.00046 (the fit of the search's last point, as R)\n```"
+      ],
+      "throws": [
+        "RangeError for missing or infinite values, fewer than four unique x, invalid weights, or both spar and lambda."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134-mvsmooth.test.ts",
+      "test/degenerate134c-smooth.test.ts",
+      "test/fuzz1351-smoothing-models.test.ts",
+      "test/guide08.test.ts",
+      "test/sizeedge.test.ts",
+      "test/smooth130spline.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/smoothing.json",
+      "test/fixtures/guide08.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide08.test.ts",
+        "fixture": "test/fixtures/guide08.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "smooth.spline",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/smoothing.json",
+        "experiment": "fuzz1351-smoothing-models",
+        "rFunction": "smooth.spline",
+        "cases": 380
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

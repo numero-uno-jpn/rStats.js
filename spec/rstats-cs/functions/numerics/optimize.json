@@ -1,0 +1,257 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.optimize",
+    "name": "optimize",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "f",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(x: number) => number",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "lower",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "upper",
+            "position": 3,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "OptimizeOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "maximum",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Maximise instead of minimise. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "defaultExpression": "eps^0.25",
+                "description": "Accuracy. Default `eps^0.25`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(f: (x: number) => number, lower: number, upper: number, options?: OptimizeOptions): { optimum: number; objective: number; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Minimum (or maximum) of a function of one variable on an interval, by Brent's golden-section and parabolic\nsearch. Equivalent to R's `optimize()`. `optimum` is the location (R's `minimum`/`maximum`) and `objective` the\nfunction there. `lower` and `upper` must be finite and `lower` less than `upper`, as in R. The search takes NaN and\nInfinity as the largest double and -Infinity as the most negative, warning as R does (through\n{@link setWarningHandler }): \"NA/NaN replaced by maximum positive value\", \"Inf replaced by maximum positive value\",\n\"-Inf replaced by maximally negative value\" (of the value searched, -f with `maximum`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "optimize",
+      "source": "src/numerics/integrate.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\noptimize((x) => (x - 1 / 3) ** 2, 0, 1).optimum; // 0.3333333333333333\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-numerics-roots.test.ts",
+      "test/issue212.test.ts",
+      "test/issue220.test.ts",
+      "test/issue61.test.ts",
+      "test/issue74.test.ts",
+      "test/numerics.test.ts",
+      "test/review26.test.ts",
+      "test/review49.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/optimize.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/numerics.test.ts",
+        "fixture": "test/fixtures/optimize.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-roots",
+        "rFunction": "optimize",
+        "cases": 49
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

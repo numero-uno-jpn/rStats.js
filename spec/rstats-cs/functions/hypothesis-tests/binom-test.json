@@ -20,14 +20,22 @@
             "position": 1,
             "type": "number-or-count-pair",
             "required": true,
-            "description": "Number of successes, or a two-element pair [successes, failures]."
+            "description": "Number of successes, or a two-element pair [successes, failures].",
+            "tsType": "number | readonly [number, number]",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "n",
             "position": 2,
             "type": "number-or-binomial-options",
             "required": false,
-            "description": "Number of trials when x is scalar; when x is a pair, this position may instead contain the options object."
+            "description": "Number of trials when x is scalar; when x is a pair, this position may instead contain the options object.",
+            "tsType": "BinomTestOptions | number | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -42,7 +50,11 @@
                 "type": "number",
                 "required": false,
                 "default": 0.5,
-                "description": "Hypothesized probability of success."
+                "description": "Hypothesized probability of success.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "alternative",
@@ -55,18 +67,34 @@
                   "greater"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Alternative hypothesis."
+                "description": "Alternative hypothesis.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "confLevel",
                 "type": "number",
                 "required": false,
                 "default": 0.95,
-                "description": "Confidence level."
+                "description": "Confidence level.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "BinomTestOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: number | readonly [number, number], n?: BinomTestOptions | number, options?: BinomTestOptions): BinomTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -272,7 +300,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "binomTest",
-      "source": "src/htest/binomTest.ts"
+      "source": "src/htest/binomTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -285,6 +320,28 @@
     "oracle": [
       "oracle/_fuzz135-htest.R",
       "oracle/_degenerate134-htest.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/htest-basic.test.ts",
+        "fixture": "test/fixtures/binomTest.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nbinomTest(682, 925, { p: 0.75 }).pValue; // 0.3824916\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

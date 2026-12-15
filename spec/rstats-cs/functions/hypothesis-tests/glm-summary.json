@@ -1,0 +1,197 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.glm-summary",
+    "name": "glmSummary",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "given",
+            "position": 1,
+            "type": "glm-result",
+            "required": true,
+            "tsType": "GlmResult",
+            "description": "The fitted generalized linear model.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmSummaryOptions",
+            "default": {},
+            "description": "See {@link GlmSummaryOptions}; `dispersion` overrides the estimated (or fixed) dispersion.",
+            "options": [
+              {
+                "id": "dispersion",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "Dispersion to use instead of the estimate (or 1 for binomial and poisson).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(given: GlmResult, options?: GlmSummaryOptions): GlmSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Summary of a generalized linear model: the dispersion, the coefficient table and the covariance of the estimates,\nfor a `glm` fit. Equivalent to R's `summary()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmSummary",
+      "source": "src/models/glm.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: \"binomial\" });\nconst s = glmSummary(fit);\ns.estimate; // [-4.2491, 1.214]\ns.stdError; // [3.3878, 0.91258]\ns.statisticName; // \"z value\"\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134-models.test.ts",
+      "test/fix135-models.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/fuzz1351-regression-glmfam.test.ts",
+      "test/fuzz1351-regression-glmnb.test.ts",
+      "test/glm.test.ts",
+      "test/glmConfint.test.ts",
+      "test/glmformula.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142edge.test.ts",
+      "test/guide13.test.ts",
+      "test/issue176.test.ts",
+      "test/issue349.test.ts",
+      "test/review32.test.ts",
+      "test/review63.test.ts",
+      "test/review64.test.ts",
+      "test/sandwich.test.ts",
+      "test/scaleInvarianceModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/glmformula.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmformula.test.ts",
+        "fixture": "test/fixtures/glmformula.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

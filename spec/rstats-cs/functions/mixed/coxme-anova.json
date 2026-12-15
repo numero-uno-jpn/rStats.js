@@ -1,0 +1,156 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.coxme-anova",
+    "name": "coxmeAnova",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "(CoxmeResult | CoxphFormulaResult)[]",
+            "description": "One coxme fit, or several fits.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(...fits: (CoxmeResult | CoxphFormulaResult)[]): CoxmeAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood\n(no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each\nmodel refitted with the random terms; R refits through the fit's call, which fails for more than one term, log\n3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph } formula fits, from the\nsmallest): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one\nbefore, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a\ncoxph fit).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxmeAnova",
+      "source": "src/models/coxme.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = {\n  time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11],\n  status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],\n  x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n  g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"],\n};\nconst fit = coxme(\"Surv(time, status) ~ x + (1 | g)\", d, { vfixed: [0.5] });\ncoxmeAnova(fit).rows.map((r) => r.name); // [\"NULL\", \"x\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-mixed-coxme.test.ts",
+      "test/guide04.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survival126.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/guide04.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide04.test.ts",
+        "fixture": "test/fixtures/guide04.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-coxme",
+        "rFunction": "anova.coxme",
+        "cases": 50
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.power-free1way-test",
+    "name": "powerFree1wayTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number-or-null",
+            "required": true,
+            "tsType": "null | number",
+            "description": "Sample size to evaluate, or `null` when sample size is the quantity to solve for.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "PowerFree1wayOptions",
+            "default": {},
+            "description": "See {@link PowerFree1wayOptions}; supplies the effect, design, and target power or significance level.",
+            "options": [
+              {
+                "id": "mu",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The shifts under the null hypothesis. Default `0`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level. Default `0.05`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The power to reach: give it without `n` (or without `delta`) to solve for that.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "alternative-hypothesis",
+                "required": false,
+                "tsType": "\"greater\" | \"less\" | \"two.sided\"",
+                "default": "two.sided",
+                "description": "\"two.sided\" (default), \"less\" or \"greater\" (one shift only).",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "prob",
+                "type": "numeric-vector-or-rows",
+                "required": false,
+                "tsType": "readonly (readonly number[])[] | readonly number[]",
+                "description": "The control distribution of each block: the probabilities of its ordered classes (one array, or one per block).\nDefault: continuous controls, uniform on (0, 1) (rfree1way), or n equally likely classes (powerFree1wayTest, R's\nrep(1 / n, n)).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "allocRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each but the first group relative to the control group: one value, or one per group after the first (as R). Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "blocks",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of blocks. Default: the number of `prob` arrays, or 1.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "strataRatio",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The size of each block after the first relative to the first: one value (recycled over the blocks after the first), or one per block after the first (as R). Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "delta",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 0,
+                "description": "The true shifts of the groups after the first (one per group). Default `0` (two groups).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "Free1wayLink",
+                "default": "logit",
+                "description": "The link. Default `\"logit\"`.",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cloglog",
+                  "loglog"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: null | number, options?: PowerFree1wayOptions): { n: number; delta: number[]; mu: number[]; sigLevel: number; power: number; alternative: string; link: Free1wayLink; warnings: string[]; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power.\nEquivalent to R's `power.free1way.test()`. The power comes from the expected (Fisher) information at the true shifts,\ncomputed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates\nthat information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as\nnsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral\nchi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n reaching the power.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "powerFree1wayTest",
+      "source": "src/htest/free1way.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\npowerFree1wayTest(15, { delta: Math.log(3), allocRatio: 2 }).power; // 0.4884 (R, nsim = 100: 0.4881)\npowerFree1wayTest(null, { delta: Math.log(3), power: 0.8 }).n; // the control group's size for 80 %\n```"
+      ],
+      "throws": [
+        "RangeError for a design that is not valid (also a `mu` of another length than 1 or the number of shifts), n\nand power both missing, or n, delta and power all given (as R)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3v.test.ts",
+      "test/fuzz1351-tests-Bpf.test.ts",
+      "test/guide11.test.ts",
+      "test/posnan1446.test.ts",
+      "test/rest133powerfree1way.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide11.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide11.test.ts",
+        "fixture": "test/fixtures/guide11.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Bpf",
+        "rFunction": "power.free1way.test",
+        "cases": 200
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.clogit",
+    "name": "clogit",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "y",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "Binary case/control outcome, with 1 for cases and 0 for controls.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "x",
+            "position": 2,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "Numeric covariate matrix, one row per observation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "strata",
+            "position": 3,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Matched-set label for each observation.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClogitOptions",
+            "default": {},
+            "description": "See {@link ClogitOptions}; selects exact or approximate conditional likelihood.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"approximate\" | \"breslow\" | \"exact\"",
+                "default": "exact",
+                "description": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties).",
+                "acceptedValues": [
+                  "exact",
+                  "breslow",
+                  "approximate"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the intervals of exp(coef). Default 0.95.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "{ eps?: number; iterMax?: number; }",
+                "default": 1e-9,
+                "description": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(y: readonly number[], x: readonly (readonly number[])[], strata: readonly Label[], options?: ClogitOptions): ClogitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Conditional logistic regression for matched sets (1:1, 1:M or several cases per set). Equivalent to\n`survival::clogit()` in R. The call followed is `clogit(y ~ x1 + ... + strata(set), method)`.\n\n`y` is 1 for a case and 0 for a control, `x` one row of covariates per observation, `strata` the matched set of\neach observation (for matched pairs from {@link match }, the pair number). Sets with only cases or only controls\ncarry no information. `\"exact\"` (R's default) uses the exact conditional likelihood, summing over the subsets of each\nset with as many members as it has cases; `\"approximate\"` is Breslow's approximation, the same as {@link coxph}\nwith equal times, `ties: \"breslow\"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`\nor NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clogit",
+      "source": "src/models/clogit.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst y = [1, 0, 1, 0, 1, 0, 0, 1];\nconst x = [[1], [0], [1], [0], [0], [0], [1], [0]];\nconst fit = clogit(y, x, [1, 1, 2, 2, 3, 3, 4, 4]);\nfit.coefficients; // [0.6931471805599454] (log 2: two discordant pairs for x, one against)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/causalEdge.test.ts",
+      "test/check1351Fixes-p3u.test.ts",
+      "test/clogit.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/match.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/clogit.test.ts",
+        "fixture": "test/fixtures/match.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "clogit",
+        "cases": 131
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

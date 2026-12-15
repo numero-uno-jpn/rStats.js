@@ -1,0 +1,146 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm-summary",
+    "name": "clmmSummary",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmmResult",
+            "description": "A fit returned by {@link clmm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: ClmmResult): ClmmSummaryResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and\np-values, and the variance components. Equivalent to R's `ordinal::summary.clmm()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmmSummary",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmmSummary(clmm(\"y ~ x + (1 | s)\", d, { levels })).values[2]; // [0.60410, 0.22493, 2.6857, 0.0072381]\n```"
+      ],
+      "returns": [
+        "The coefficient table and VarCorr."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/guide03.test.ts",
+      "test/ordinal125.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/guide03.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide03.test.ts",
+        "fixture": "test/fixtures/guide03.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

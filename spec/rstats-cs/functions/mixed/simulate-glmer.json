@@ -1,0 +1,304 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.simulate-glmer",
+    "name": "simulateGlmer",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmerResult",
+            "description": "Result returned by {@link glmer }.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MixedSimulateOptions",
+            "default": {},
+            "description": "See {@link MixedSimulateOptions}; controls simulation count, random seed, new data, and conditional random effects.",
+            "options": [
+              {
+                "id": "nsim",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Number of simulated response vectors. Default 1.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "seed",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Set the shared R-compatible random stream before simulation. Null or omitted uses its current state.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "useU",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | number",
+                "description": "Condition on all fitted random effects, or generate new effects. Cannot be combined with reForm.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reForm",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | string",
+                "description": "Random-effects terms to condition on: null (all), \"NA\" or \"~0\" (none), or a formula selecting whole terms.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict }). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "newparams",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "{ theta?: readonly number[]; beta?: readonly number[]; sigma?: number; }",
+                "description": "Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),\n`beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of\nthe glmer families that have one). A part left out is the fit's; leaving out theta or beta gives R's warning\n(sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "allowNewLevels",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | number",
+                "default": false,
+                "description": "Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's\n`allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term\ndraws new effects for a new level.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: GlmerResult, options?: MixedSimulateOptions): MixedSimulations",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Simulations from a generalized linear mixed-model fit. Equivalent to R's `lme4::simulate.merMod()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "simulateGlmer",
+      "source": "src/models/mixedSimulate.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1], g: [\"a\", \"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"c\"] };\nconst fit = glmer(\"y ~ 1 + (1 | g)\", data, { family: \"binomial\" });\nsimulateGlmer(fit, { nsim: 3, seed: 1 }).length; // 3\nsimulateGlmer(fit, { seed: 1, newparams: { theta: [0.5], beta: [0] } }).warnings; // []\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-emmixed.test.ts",
+      "test/mixed135Edge.test.ts",
+      "test/mixedSimulate.test.ts",
+      "test/mixedSimulateNew.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/mixedSimulate.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mixedSimulate.test.ts",
+        "fixture": "test/fixtures/mixedSimulate.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-new",
+        "rFunction": "simulate.glmer",
+        "cases": 106
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

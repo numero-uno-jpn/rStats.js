@@ -1,0 +1,372 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.io.read-xlsx",
+    "name": "readXlsx",
+    "area": "io",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "bytes",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "FileBytes",
+            "description": "- the file's bytes",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ReadXlsxOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "sheet",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "number | string",
+                "description": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "range",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colNames",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | readonly string[]",
+                "default": true,
+                "description": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colTypes",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "XlsxColType | readonly XlsxColType[]",
+                "default": "guess",
+                "description": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "na",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "trimWs",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "skip",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The most data rows to read (readxl's `n_max`). Default all",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "guessMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dates",
+                "type": "string",
+                "required": false,
+                "tsType": "\"iso\" | \"number\"",
+                "default": "number",
+                "description": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)",
+                "acceptedValues": [
+                  "number",
+                  "iso"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(bytes: FileBytes, options?: ReadXlsxOptions): ReadXlsxResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Reads a sheet of an Excel workbook (`.xlsx`), as readxl's `read_excel` does: the names from the first row\n(repaired as readxl repairs them: \"...3\" for an empty name, \"x...1\", \"x...3\" for a repeated one), the type of each\ncolumn guessed from its first `guessMax` cells (logical, date, numeric, text, the most general found), and each\ncell coerced to its column's type with readxl's warning when it does not fit. Leading empty rows and columns and\ntrailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC\n(readxl's POSIXct), in the workbook's date system (1900 or 1904).\n\nNot read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to\n`readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "readXlsx",
+      "source": "src/io/readxl.ts",
+      "subpaths": [
+        "./io"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data files"
+      ],
+      "examples": [
+        "```js\n// (not run: it needs a file)\nconst sheet = readXlsx(bytes, { sheet: \"data\", na: [\"\", \"NA\"] });\nsheet.data;     // { id: [1, 2, 3], group: [\"a\", \"b\", \"a\"], ... }\nsheet.columns;  // [{ name: \"id\", type: \"numeric\" }, ...]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-io-readxl.test.ts",
+      "test/io/debug144-io.test.ts",
+      "test/io/demoSamples.test.ts",
+      "test/io/io136.test.ts",
+      "test/io/readxl.test.ts",
+      "test/io/xlsx.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/io.json",
+      "test/fixtures/io-readxl.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/io/readxl.test.ts",
+        "fixture": "test/fixtures/io-readxl.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/io.json",
+        "experiment": "fuzz1351-io-readxl",
+        "rFunction": "read_excel",
+        "cases": 256
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

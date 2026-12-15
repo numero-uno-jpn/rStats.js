@@ -1,0 +1,147 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.set-random-seed",
+    "name": "setRandomSeed",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "state",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ArrayLike<number>",
+            "description": "The integers returned by {@link getRandomSeed}, or copied from R's `.Random.seed`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(state: ArrayLike<number>): void",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Restores a generator state, including its kinds, as assigning R's `.Random.seed` does.\nEquivalent to R's `.Random.seed`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "undefined",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "setRandomSeed",
+      "source": "src/random/rng.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nconst s = getRandomSeed();\nrunif(2); // [0.2655087, 0.3721239]\nsetRandomSeed(s);\nrunif(2); // [0.2655087, 0.3721239] (the same again)\n```"
+      ],
+      "throws": [
+        "RangeError for a kind code other than those of Mersenne-Twister or L'Ecuyer-CMRG with\nInversion and Rejection or Rounding (`10403`, `403`, `10407`, `407`), a state of the wrong\nlength, or an invalid L'Ecuyer-CMRG state (R reseeds from the clock in these cases)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/issue90.test.ts",
+      "test/mixedSimulate.test.ts",
+      "test/random-kinds.test.ts",
+      "test/random.test.ts",
+      "test/review19.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/rngRounding.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/random-kinds.test.ts",
+        "fixture": "test/fixtures/rngRounding.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

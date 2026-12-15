@@ -1,0 +1,317 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.weightit",
+    "name": "weightit",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "tr",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly (boolean | number)[]",
+            "description": "- the binary treatment assignment, one value per unit.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "covariates",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Readonly<Record<string, CovariateColumn>>",
+            "description": "- named numeric or categorical covariate columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "WeightitOptions",
+            "default": {},
+            "description": "- weighting method, estimand, link, stabilization, and solver controls.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "WeightitMethod",
+                "default": "glm",
+                "description": "How the weights are estimated (default `\"glm\"`): see {@link weightit}.",
+                "acceptedValues": [
+                  "glm",
+                  "cbps",
+                  "ipt",
+                  "ebal",
+                  "ps"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "\"cauchit\" | \"cloglog\" | \"logit\" | \"probit\"",
+                "default": "logit",
+                "description": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cauchit",
+                  "cloglog"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "estimand",
+                "type": "string",
+                "required": false,
+                "tsType": "WeightitEstimand",
+                "default": "ATE",
+                "description": "The estimand (default `\"ATE\"`). ipt and ebal do not allow `\"ATO\"`.",
+                "acceptedValues": [
+                  "ATT",
+                  "ATE",
+                  "ATC",
+                  "ATO"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "stabilize",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning\nby the other methods, an error with another estimand, as R). Default false.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(tr: readonly (boolean | number)[], covariates: Readonly<Record<string, CovariateColumn>>, options?: WeightitOptions): WeightitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Balancing weights for a binary treatment. Equivalent to `WeightIt::weightit()` in R. The call followed is\n`weightit(tr ~ covariates, data, method, link, estimand, stabilize)`.\n\n- `\"glm\"` (`\"ps\"`): the propensity score `p` of a binomial glm with the link, and the weights 1/p and 1/(1 − p)\n  (ATE), 1 and p/(1 − p) (ATT), (1 − p)/p and 1 (ATC), 1 − p and p (ATO, the overlap weights).\n- `\"cbps\"`: the just-identified covariate balancing propensity score: the score whose weights (the same formulas)\n  make the weighted means of every covariate column equal in the two groups (ATT: the controls' to the treated's).\n- `\"ipt\"`: inverse probability tilting, a logistic score per weighted group whose weights move the group's means to\n  the target (ATE: the whole sample's). Not ATO.\n- `\"ebal\"`: entropy balancing: the weights closest to uniform in entropy with the target means, summing to the\n  target size. No propensity score; not ATO.\n\ncbps, ipt and ebal are solved exactly (Newton's method on the balance conditions); R stops its optimisers earlier, so\nthose weights agree with R's to about 1e-8 relative. A string covariate is a factor (levels in code-point order);\nmissing values are an error (R drops or imputes them depending on the method).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "weightit",
+      "source": "src/causal/weightit.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\nconst tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0];\nconst age = [52, 40, 61, 58, 33, 47, 50, 45, 39, 44];\nconst w = weightit(tr, { age }, { estimand: \"ATE\" });\nw.ps[0]; // 0.48529828581084455\nw.weights[0]; // 2.0605883623289194 (1 / ps for a treated unit)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/survfitCoxph.test.ts",
+      "test/svyglm.test.ts",
+      "test/weightit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/causal.json",
+      "test/fixtures/weightit.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/weightit.test.ts",
+        "fixture": "test/fixtures/weightit.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "bal.tab",
+        "cases": 92
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "summary.weightit",
+        "cases": 463
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "trim",
+        "cases": 51
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "weightit",
+        "cases": 472
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

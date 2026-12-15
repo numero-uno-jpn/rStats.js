@@ -1,0 +1,385 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.coxme",
+    "name": "coxme",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "A formula such as `\"Surv(time, status) ~ x + (1 | g)\"`: the fixed part as for {@link coxph }(strata() included), random terms `(1 | g)` (an intercept per level), `(1 + x | g)` (a correlated intercept and\nslope), `(x | g)` (a slope only: no intercept is implied, as coxme), `(1 | a/b)` (nested: the terms `a/b` and\n`a`), several terms (crossed) and `(x + z | 1)` (shrinkage of covariates, one variance).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "CoxmeOptions",
+            "default": {},
+            "description": "See {@link CoxmeOptions}.",
+            "options": [
+              {
+                "id": "ties",
+                "type": "string",
+                "required": false,
+                "tsType": "\"breslow\" | \"efron\"",
+                "default": "efron",
+                "description": "Handling of tied event times. Default `\"efron\"`.",
+                "acceptedValues": [
+                  "efron",
+                  "breslow"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weights",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
+                "description": "Case weights: an array parallel to the rows of `data`, or the name of a column.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contrasts",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Record<string, ContrastName>",
+                "default": "contr.treatment",
+                "description": "A contrast per factor of the fixed part (default `\"contr.treatment\"`).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "vfixed",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (null | number | readonly number[])[]",
+                "description": "Fixed variances, one entry per random term in the order of `varCorr` (`null` to estimate a term): a number for a\nterm with one variance, or for a correlated term the variances followed by the correlations (by column of the\nlower triangle), as R's `vfixed = list(...)`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "vinit",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (null | number | readonly number[])[]",
+                "description": "Starting variances, in the same form as `vfixed` (default: the best of a grid of R's `varinit`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sparse",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "false | readonly [number, number]",
+                "default": [
+                  50,
+                  0.02
+                ],
+                "description": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "{ iterMax?: number; }",
+                "description": "Control of the inner Newton-Raphson iterations.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "naAction",
+                "type": "na-action",
+                "required": false,
+                "tsType": "NaAction",
+                "default": "omit",
+                "description": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+                "acceptedValues": [
+                  "omit",
+                  "fail",
+                  "exclude"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: CoxmeOptions): CoxmeResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Fit a Cox model with Gaussian random effects. Equivalent to R's `coxme::coxme()`.\n\nWhere the partial likelihood is monotone in a fixed effect (a binary covariate whose subjects with 1 all fail\nfirst), the fit is returned with R's warning \"Loglik converged before variable j ; coefficient may be infinite.\":\nthat coefficient, its variance and what depends on it are where the iterations stopped, not estimates (R stops at\nother values).\n\nTimes are compared exactly, as R's coxme: unlike {@link coxph }, times within rounding error of each other are not\nmerged into ties.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxme",
+      "source": "src/models/coxme.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = {\n  time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11],\n  status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],\n  x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n  g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"],\n};\nconst fit = coxme(\"Surv(time, status) ~ x + (1 | g)\", d, { vfixed: [0.5] });\nfit.coefNames; // [\"x\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-mcoxme.test.ts",
+      "test/debug144.test.ts",
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-mixed-coxme.test.ts",
+      "test/guide04.test.ts",
+      "test/naaction143review.test.ts",
+      "test/resultWarnings134b.test.ts",
+      "test/scalesilent.test.ts",
+      "test/sizeedge.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/guide04.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide04.test.ts",
+        "fixture": "test/fixtures/guide04.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-coxme",
+        "rFunction": "anova.coxme",
+        "cases": 50
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-coxme",
+        "rFunction": "coxme",
+        "cases": 91
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-coxme",
+        "rFunction": "predict.coxme",
+        "cases": 45
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "coxme",
+        "cases": 28
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

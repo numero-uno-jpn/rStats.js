@@ -1,0 +1,549 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.numerics.nlminb",
+    "name": "nlminb",
+    "area": "numerics",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "start",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "objective",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(x: number[]) => number",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "NlminbOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "gradient",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "(x: number[]) => number[]",
+                "description": "The gradient of the objective. Default: central differences.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "hessian",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "(x: number[]) => number[][]",
+                "description": "The hessian of the objective (rows), used to refine the solution.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "scale",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "default": 1,
+                "description": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "control",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "NlminbControl",
+                "description": "The control.",
+                "options": [
+                  {
+                    "id": "evalMax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 200,
+                    "description": "The largest number of evaluations of the objective. Default `200`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "iterMax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 150,
+                    "description": "The largest number of iterations. Default `150`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "absTol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 0,
+                    "description": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "relTol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1e-10,
+                    "description": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "xTol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "default": 1.5e-8,
+                    "description": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
+                    "provenance": {
+                      "default": "tsdoc",
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "xfTol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's false-convergence tolerance). From 0 to 1.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "stepMin",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's smallest step). Finite and above 0.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "stepMax",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's largest step). Finite and above 0.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "singTol",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "scaleInit",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's initial scale). Finite and at least -10.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "diffG",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  },
+                  {
+                    "id": "trace",
+                    "type": "number",
+                    "required": false,
+                    "tsType": "number",
+                    "description": "Accepted (R's tracing interval; nothing is printed).",
+                    "provenance": {
+                      "description": "tsdoc",
+                      "id": "typescript",
+                      "required": "typescript",
+                      "tsType": "typescript",
+                      "type": "typescript"
+                    },
+                    "pending": [
+                      "conditional",
+                      "constraints"
+                    ]
+                  }
+                ],
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "options": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lower",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "defaultExpression": "-Infinity",
+                "description": "Lower bounds (recycled). Default `-Infinity`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "upper",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "defaultExpression": "Infinity",
+                "description": "Upper bounds (recycled). Default `Infinity`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(start: readonly number[], objective: (x: number[]) => number, options?: NlminbOptions): NlminbResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "nlminb",
+      "source": "src/optim/nlminb.ts",
+      "subpaths": [
+        ".",
+        "./numerics"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Numerical methods"
+      ],
+      "examples": [
+        "```ts\nconst fr = (x: number[]) => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;\nnlminb([-1.2, 1], fr).par; // [1, 1]\nnlminb([3, 3], (x) => (x[0]! + 1) ** 2 + (x[1]! - 2) ** 2, { lower: 0 }).par; // [0, 2]\n```"
+      ],
+      "throws": [
+        "RangeError for an empty start, a scale not positive and finite, lower > upper, a non-finite objective at the\nstart, or a gradient of the wrong length or with missing values (a control value out of its range is not an error:\nthe start is returned with convergence 1, as R, see {@link NlminbControl})."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-numerics-nlm.test.ts",
+      "test/guide09.test.ts",
+      "test/optim131edge.test.ts",
+      "test/optim131nlminb.test.ts",
+      "test/review1444.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/guide09.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide09.test.ts",
+        "fixture": "test/fixtures/guide09.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "nlminb",
+        "cases": 8
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-nlm",
+        "rFunction": "nlminb",
+        "cases": 2162
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.icc-upper",
+    "name": "ICC",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly (readonly number[])[]",
+            "description": "An n × k matrix of ratings (array of rows); `NaN` for a missing rating (REML path only).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ICCOptions",
+            "default": {},
+            "description": "See {@link ICCOptions}.",
+            "options": [
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "One minus the confidence level of the intervals, in (0, 1) (psych's `alpha`). Default `0.05`; overrides\n`confLevel`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of the intervals, in (0, 1). Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lmer",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "`true` (default, as psych): the mean squares from the REML estimates of the variance components, which are not\nnegative (where a component would be negative, it is 0 and the coefficients that depend on it are 0, F 1), also\nwith missing ratings; `false`: the ANOVA mean squares (coefficients may be negative; complete data only).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: readonly (readonly number[])[], options?: ICCOptions): ICCResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The six intraclass correlations of Shrout and Fleiss (1979), with their F tests and confidence intervals.\nEquivalent to `psych::ICC(x, alpha, lmer)` in R. Missing ratings are accepted on the REML path (`lmer: true`).\n\n`x` is an n × k matrix (an array of rows): the ratings of the k raters for each of the n subjects. The forms are\nICC1 = (MSB − MSW)/(MSB + (k − 1)MSW) (one-way), ICC2 = (MSB − MSE)/(MSB + (k − 1)MSE + k(MSJ − MSE)/n) (two-way\nrandom raters, absolute agreement), ICC3 = (MSB − MSE)/(MSB + (k − 1)MSE) (two-way fixed raters, consistency), and\ntheir averages over k raters ICC1k, ICC2k, ICC3k. With `lmer: true` (the default, as psych) the mean squares are\nrebuilt from the REML estimates of the variance components of the two-way random model, which are not negative;\nwhere both ANOVA components are not negative they equal the ANOVA mean squares. psych fits that model with lme4,\nwhose optimiser stops early (results about 1e-5 relative off); here the REML estimates are computed exactly, in\nclosed form.\n\nWith missing ratings (`NaN`), the REML estimates of the crossed model are those of the observed ratings, found\nnumerically (to about 1e-9 relative; psych's lme4 fit can be 1e-3 off), and the mean squares are formed from them\nas psych does, MSB = k σ²_s + σ²_e, MSJ = n σ²_r + σ²_e, MSE = σ²_e, MSW = σ²_e + σ²_r, with n the number of rows\n(subjects without any rating included, as psych) and the degrees of freedom of complete data. The variance\ncomponents are in `variances`.\n\nICC1, ICC3, ICC1k and ICC3k agree with {@link icc } (irr's forms); the interval of ICC2k is psych's (ICC2's bounds\ntransformed by Spearman-Brown), not irr's (McGraw and Wong's average-agreement interval).\n\nWhere the residual mean square is 0 (ratings that differ between raters by constants), the F statistics of ICC2 and\nICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "ICC",
+      "source": "src/htest/iccPsych.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Agreement, reliability and factor analysis"
+      ],
+      "examples": [
+        "```ts\nconst r = ICC([[9, 2, 5, 8], [6, 1, 3, 2], [8, 4, 6, 8], [7, 1, 2, 6], [10, 5, 6, 9], [6, 2, 4, 7]]);\nr.results[1]!.ICC;   // 0.28976377952755905 (ICC2)\nr.results[4]!.lower; // 0.07113681530250335 (ICC2k)\n```"
+      ],
+      "returns": [
+        "See {@link ICCResult}."
+      ],
+      "throws": [
+        "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\nfalse`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\nor a level out of range."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-agree.test.ts",
+      "test/iccMissing.test.ts",
+      "test/iccPsych.test.ts",
+      "test/tests1443f.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/iccMissing.json",
+      "test/fixtures/iccPsych.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/iccPsych.test.ts",
+        "fixture": "test/fixtures/iccPsych.json"
+      },
+      {
+        "test": "test/iccMissing.test.ts",
+        "fixture": "test/fixtures/iccMissing.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-agree",
+        "rFunction": "ICC",
+        "cases": 54
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

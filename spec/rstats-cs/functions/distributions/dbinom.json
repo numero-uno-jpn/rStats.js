@@ -16,21 +16,33 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Count value(s)."
+            "description": "Count value(s).",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "size",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Number of trials."
+            "description": "Number of trials.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "prob",
             "position": 3,
             "type": "number",
             "required": true,
-            "description": "Probability of success on each trial, in [0, 1]."
+            "description": "Probability of success on each trial, in [0, 1].",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -45,11 +57,23 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Return log probability mass."
+                "description": "Return log probability mass.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DensityOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(x: T, size: number, prob: number, options?: DensityOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -121,7 +145,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "dbinom",
-      "source": "src/distributions/binomial.ts"
+      "source": "src/distributions/binomial.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -131,6 +162,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/dbinom.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "dbinom",
+        "cases": 203
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "dbinom",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndbinom(3, 10, 0.5);      // 0.1171875\ndbinom([0, 5], 10, 0.5); // [0.0009765625, 0.24609375]\n```"
+      ],
+      "returns": [
+        "The probability (or log probability)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

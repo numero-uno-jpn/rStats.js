@@ -1,0 +1,304 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.wp-rmanova",
+    "name": "wpRmanova",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "WpRmanovaOptions",
+            "description": "See {@link WpRmanovaOptions}; specifies the repeated-measures ANOVA design, effect size, and target power or sample size.",
+            "options": [
+              {
+                "id": "n",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "The sample size (the total over the groups).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ng",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The number of groups.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nm",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The number of measurements.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "f",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "Cohen's effect size f.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nscor",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level. Default 0.05.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "The power.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "number",
+                "required": false,
+                "tsType": "0 | 1 | 2",
+                "default": 0,
+                "description": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options: WpRmanovaOptions): WpRmanovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Power of the F tests of a repeated-measures analysis of variance (the between effect, the within effect, or their\ninteraction), or the sample size or effect size for a given power. Equivalent to `WebPower::wp.rmanova()` in R.\n\nThe power is that of a noncentral F with noncentrality f² n nscor and the degrees of freedom of the effect:\nng − 1 and n − ng (between, type 0, the default), (nm − 1) nscor and (n − ng)(nm − 1) nscor (within, type 1),\n(ng − 1)(nm − 1) nscor and (n − ng)(nm − 1) nscor (interaction, type 2). As in WebPower, the nonsphericity\ncorrection nscor scales the noncentrality of the between effect too. The help's description calls the within effect\nthe default; its argument list and its outputs make it the between effect, which is followed here.\n\nExactly one of `n`, `f` and `power` is left out and solved for, to the precision of the doubles (WebPower's solved\nvalues carry uniroot's tolerance, about 1e-4). Scalars only (a power curve is a map over the values). Unlike R, a\ndegenerate design is an error naming the cause: one group for the between effect or the interaction (R's NaN with\na warning from qf), n ≤ ng, nm < 2, or nscor outside [1/(nm − 1), 1].",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "wpRmanova",
+      "source": "src/htest/webPower.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nwpRmanova({ n: 30, ng: 3, nm: 4, f: 0.36, nscor: 0.7 }).power; // 0.26741666 (R's noncentral pf: 0.2674166631)\nwpRmanova({ ng: 3, nm: 4, f: 0.36, nscor: 0.7, power: 0.8 }).n; // 109.25\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-ssize-wp.test.ts",
+      "test/guide15.test.ts",
+      "test/ssize144.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/ssize.json",
+      "test/fixtures/ssize144.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ssize144.test.ts",
+        "fixture": "test/fixtures/ssize144.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/ssize.json",
+        "experiment": "fuzz1351-ssize-wp",
+        "rFunction": "wp.rmanova",
+        "cases": 167
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

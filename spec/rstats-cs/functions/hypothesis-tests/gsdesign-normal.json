@@ -1,0 +1,336 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.gsdesign-normal",
+    "name": "gsdesignNormal",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "ifrac",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "delta",
+            "position": 2,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "The difference of the means under the alternative, not 0.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GsdesignNormalOptions",
+            "default": {},
+            "description": "See {@link GsdesignNormalOptions}.",
+            "options": [
+              {
+                "id": "sd",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "The standard deviation, positive. Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "r",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1,
+                "description": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "sigLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The significance level (type I error), in (0, 1). Default `0.05`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.8,
+                "description": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "deltaEb",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "deltaFb",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"one.sided\" | \"two.sided\" | (string & {})",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(ifrac: readonly number[], delta: number, options?: GsdesignNormalOptions): GsdesignResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Group sequential design for comparing two means: the efficacy boundaries (and optional futility boundaries) of the\nlooks at the information fractions `ifrac`, and the total sample size. Equivalent to `clinfun::gsdesign.normal()`\nin R.\n\nThe efficacy boundary on the z scale is C t_k^(-deltaEb) (Wang and Tsiatis's family: `deltaEb` 0 is Pocock's, 0.5\nO'Brien and Fleming's), with C such that the probability of crossing it under the null hypothesis is `sigLevel`\n(both sides for `\"two.sided\"`). With `deltaFb`, a non-binding futility boundary θ sqrt(t_k) − C_f t_k^(-deltaFb)\n(Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (on Z itself, also two-sided: a\nstatistic below a positive bound stops, however far below 0, as clinfun; on |Z| before 1.35.1); it does not change\nthe efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for\ncrossing the upper boundary while continuing between the boundaries, and the total sample size of both arms is\nθ² sd² (1 + 1/r)(1 + r)/delta². The crossing probabilities are computed by recursive numerical integration (to about\n1e-10) and the roots to 1e-13; clinfun's roots have a tolerance of about 1e-4 (its values differ from these by up to\n4e-4) and, from three looks, its randomised pmvnorm (tolerance 1e-5) makes them vary between runs in the fourth\ndigit (relative differences up to 5e-3 with three or four looks at a level of 0.01). Two-sided, a futility bound at or\nbelow 0 never stops and is shown as -Infinity, as clinfun.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "gsdesignNormal",
+      "source": "src/htest/gsdesign.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nconst d = gsdesignNormal([0.5, 1], 0.5);\nd.efficacyBoundary; // [2.796509681287692, 1.9774309592923576] (clinfun: 1.97743278, its root tolerance)\nd.sampleSize;       // 126.55988983372674\n```"
+      ],
+      "returns": [
+        "See {@link GsdesignResult}."
+      ],
+      "throws": [
+        "TypeError if `ifrac` is not an array; RangeError for information fractions that do not increase to 1, a\n`delta` of 0, or an invalid option."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes.test.ts",
+      "test/fuzz1351-tests-power.test.ts",
+      "test/gsdesign.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/gsdesign.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/gsdesign.test.ts",
+        "fixture": "test/fixtures/gsdesign.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-power",
+        "rFunction": "gsdesign.normal",
+        "cases": 106
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

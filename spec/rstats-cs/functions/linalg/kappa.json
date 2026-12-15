@@ -1,0 +1,304 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.linalg.kappa",
+    "name": "kappa",
+    "area": "linalg",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "z",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "A matrix (array of rows).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "KappaOptions",
+            "default": {},
+            "description": "See {@link KappaOptions}.",
+            "options": [
+              {
+                "id": "exact",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Compute the condition number exactly instead of estimating it. Default: `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "norm",
+                "type": "string",
+                "required": false,
+                "tsType": "NormType",
+                "default": "O",
+                "description": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the estimates through a\ntriangular factor (`method: \"qr\"`, or `\"direct\"` with `triangular: true`) use the infinity norm only for `\"I\"`\nwritten exactly so and the 1-norm for any other norm, warning as R does for `\"2\"` (\"using 1-norm approximation\nfor approximate 2-norm\") and for norms other than `\"1\"`, `\"O\"` and `\"I\"` in either case (\"norm=... not available\nhere; using norm=\\\"1\\\"\"); `method: \"direct\"` without `triangular` on a square matrix accepts `\"1\"`, `\"O\"` and\n`\"I\"` in either case and throws for any other.",
+                "acceptedValues": [
+                  "f",
+                  "F",
+                  "M",
+                  "O",
+                  "o",
+                  "1",
+                  "I",
+                  "i",
+                  "E",
+                  "e",
+                  "m",
+                  "2"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"direct\" | \"qr\"",
+                "default": "qr",
+                "description": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`. A matrix\nthat is not square takes the `\"qr\"` route whatever the method and `triangular`, as in R.",
+                "acceptedValues": [
+                  "qr",
+                  "direct"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "triangular",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Treat `z` as triangular and use only its triangle given by `uplo`. Default: `false`. Has an effect only with `method: \"direct\"` (as in R).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "uplo",
+                "type": "string",
+                "required": false,
+                "tsType": "\"L\" | \"U\"",
+                "default": "U",
+                "description": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle. Default: `\"U\"`.",
+                "acceptedValues": [
+                  "U",
+                  "L"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(z: MatrixInput, options?: KappaOptions): number",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Condition number of a matrix, estimated or exact. Equivalent to R's `kappa()`.\n\nBy default (as in R) this is the LINPACK estimate of the one-norm condition number, computed on the\ntriangular factor `R` of the QR decomposition. With `exact: true` and the default `norm: \"2\"`, it is the ratio\nof the largest to the smallest singular value (computed with {@link svd }); `Infinity` if the matrix is singular.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "number",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "kappa",
+      "source": "src/linalg/kappa.ts",
+      "subpaths": [
+        ".",
+        "./linalg"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear algebra"
+      ],
+      "examples": [
+        "```ts\nkappa([[1, 2], [3, 4]]);                  // 17.85 (LINPACK estimate)\nkappa([[1, 2], [3, 4]], { exact: true }); // 14.933034373659272\n```"
+      ],
+      "returns": [
+        "The (estimated) condition number."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/fuzz1351-linalg-fns.test.ts",
+      "test/issue131.test.ts",
+      "test/issue56.test.ts",
+      "test/issue73.test.ts",
+      "test/review31.test.ts",
+      "test/svd.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/linalg.json",
+      "test/fixtures/kappa.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/svd.test.ts",
+        "fixture": "test/fixtures/kappa.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/linalg.json",
+        "experiment": "fuzz1351-linalg-fns",
+        "rFunction": "kappa",
+        "cases": 352
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

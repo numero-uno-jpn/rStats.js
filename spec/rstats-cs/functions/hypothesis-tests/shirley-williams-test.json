@@ -1,0 +1,270 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.shirley-williams-test",
+    "name": "shirleyWilliamsTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Response values (missing values are dropped).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "g",
+            "position": 2,
+            "type": "label-vector",
+            "required": true,
+            "tsType": "readonly GroupLabel[]",
+            "description": "Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being\nthe control. The groups are selected by label (R ranks the first observations in the data's order: the same when\nthe data are sorted by dose).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ShirleyWilliamsTestOptions",
+            "default": {},
+            "description": "See {@link ShirleyWilliamsTestOptions}.",
+            "options": [
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "default": "two.sided",
+                "description": "`\"two.sided\"` (default; it implies the permutation method, with R's message), `\"greater\"` or `\"less\"`.",
+                "acceptedValues": [
+                  "two.sided",
+                  "less",
+                  "greater",
+                  "two",
+                  "l",
+                  "g"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "\"boot\" | \"look-up\" | (string & {})",
+                "defaultExpression": "look-up",
+                "description": "`\"look-up\"` (default: Williams's critical values) or `\"boot\"` (permutation p-values, two-sided).",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nperm",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10000,
+                "description": "Number of permutations of `\"boot\"`. Default `10000`. Use `setSeed` for R's values.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: ShirleyWilliamsTestOptions): WilliamsTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "shirleyWilliamsTest",
+      "source": "src/htest/williams.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Multiple comparisons"
+      ],
+      "examples": [
+        "```ts\nconst x = [106, 114, 116, 127, 145, 110, 125, 143, 148, 151, 136, 139, 149, 160, 174];\nconst g = [\"0\", \"0\", \"0\", \"0\", \"0\", \"I\", \"I\", \"I\", \"I\", \"I\", \"II\", \"II\", \"II\", \"II\", \"II\"];\nshirleyWilliamsTest(x, g, { alternative: \"greater\" }).statistic; // [1.1489125293076055, 2.2627416997969516]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/guide06.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts",
+      "test/tests1443c.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/guide06.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/guide06.test.ts",
+        "fixture": "test/fixtures/guide06.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-group",
+        "rFunction": "shirleyWilliamsTest",
+        "cases": 18
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAmc",
+        "rFunction": "shirleyWilliamsTest",
+        "cases": 162
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

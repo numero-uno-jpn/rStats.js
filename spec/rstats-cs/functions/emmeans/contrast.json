@@ -1,0 +1,345 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.emmeans.contrast",
+    "name": "contrast",
+    "area": "emmeans",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "grid",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "EmmGrid",
+            "description": "A grid from {@link emmeans} (or any grid).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "method",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ContrastMethod | Record<string, readonly number[]>",
+            "default": "eff",
+            "description": "The method, or coefficients by name (one per mean of a `by` group).",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ContrastOptions",
+            "default": {},
+            "description": "`by`, `adjust`, `ref`, `reverse`, `interaction`, `simple`, `exclude`, `include`.",
+            "options": [
+              {
+                "id": "by",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "null | readonly string[] | string",
+                "description": "The `by` variables (default: those of the grid).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "adjust",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The default adjustment of the summaries (default: the method's).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "ref",
+                "type": "string-or-number",
+                "required": false,
+                "tsType": "number | string",
+                "default": 1,
+                "description": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "reverse",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "description": "Reverse the order of pairwise differences (pairs and pairwise only).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "interaction",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "ContrastMethod | readonly ContrastMethod[]",
+                "description": "Interaction contrasts: one method per variable (or one for all).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "simple",
+                "type": "string-scalar-or-vector",
+                "required": false,
+                "tsType": "readonly string[] | string",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "exclude",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[] | string",
+                "description": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "include",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "number | readonly (number | string)[] | string",
+                "description": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(grid: EmmGrid, method?: ContrastMethod | Record<string, readonly number[]>, options?: ContrastOptions): EmmGrid",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others.\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "contrast",
+      "source": "src/models/emmeans.ts",
+      "subpaths": [
+        "./emmeans"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Estimated marginal means"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nconst c = contrast(emmeans(lm(\"y ~ g\", d), \"g\"), \"trt.vs.ctrl\");\nemmSummary(c).data.contrast; // [\"b - a\", \"c - a\"]\n```"
+      ],
+      "returns": [
+        "The grid of the contrasts."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/debug144-emmeans.test.ts",
+      "test/degenerate134b-emmeans.test.ts",
+      "test/emmeans123.test.ts",
+      "test/emmeans123edge.test.ts",
+      "test/emmeans124.test.ts",
+      "test/emmeans124edge.test.ts",
+      "test/emmeans135.test.ts",
+      "test/fix135-emmixed.test.ts",
+      "test/guide02.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/emmeans123.json",
+      "test/fixtures/emmeans135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/emmeans123.test.ts",
+        "fixture": "test/fixtures/emmeans123.json"
+      },
+      {
+        "test": "test/emmeans135.test.ts",
+        "fixture": "test/fixtures/emmeans135.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

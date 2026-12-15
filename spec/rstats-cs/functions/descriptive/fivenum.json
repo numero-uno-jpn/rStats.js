@@ -19,9 +19,17 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Numeric observations; NaN values are always omitted."
+            "description": "Numeric observations; NaN values are always omitted.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample): [number, number, number, number, number]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -59,7 +67,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "fivenum",
-      "source": "src/descriptive/quantile.ts"
+      "source": "src/descriptive/quantile.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -69,6 +84,43 @@
       "test/degenerate134-descriptive.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/fivenum.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "fivenum",
+        "cases": 28
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "fivenum",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nfivenum([1, 2, 3, 4, 5, 6]); // [1, 2, 3.5, 5, 6]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

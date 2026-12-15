@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Probability value(s), or log probabilities when logP is true."
+            "description": "Probability value(s), or log probabilities when logP is true.",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Degrees of freedom; must be positive for a defined result."
+            "description": "Degrees of freedom; must be positive for a defined result.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -38,24 +46,44 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Use the lower tail when true."
+                "description": "Use the lower tail when true.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret or return log probabilities."
+                "description": "Interpret or return log probabilities.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Noncentrality parameter; omitted or zero selects the central distribution."
+                "description": "Noncentrality parameter; omitted or zero selects the central distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NoncentralOption & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -138,7 +166,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "qt",
-      "source": "src/distributions/t.ts"
+      "source": "src/distributions/t.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -148,6 +183,46 @@
       "test/core129distributions.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/beta.test.ts",
+        "fixture": "test/fixtures/qt.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "qt",
+        "cases": 161
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qt",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqt(0.975, 10);         // 2.228138851986274\nqt([0.025, 0.975], 5); // [-2.5705818356363155, 2.5705818356363146]\n```"
+      ],
+      "returns": [
+        "The quantile(s)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

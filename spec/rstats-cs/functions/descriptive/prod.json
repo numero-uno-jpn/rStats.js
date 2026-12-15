@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Ordered numeric observations."
+            "description": "Ordered numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,11 +35,23 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Remove NaN values before computing."
+                "description": "Remove NaN values before computing.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NaRmOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: NaRmOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -77,7 +93,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "prod",
-      "source": "src/descriptive/basic.ts"
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -87,6 +110,43 @@
       "test/degenerate134-descriptive.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/prod.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "prod",
+        "cases": 35
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "prod",
+        "cases": 21
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\nprod([1, 2, 3, 4]); // 24\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

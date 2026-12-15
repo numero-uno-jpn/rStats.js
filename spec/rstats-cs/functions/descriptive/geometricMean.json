@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Numeric observations."
+            "description": "Numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,11 +35,23 @@
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Remove NaN observations before computing."
+                "description": "Remove NaN observations before computing.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NaRmOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: NaRmOptions): number",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -79,7 +95,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "geometricMean",
-      "source": "src/descriptive/moments.ts"
+      "source": "src/descriptive/moments.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -88,6 +111,37 @@
       "test/fuzz1351-descriptive-basic.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/geometricMean.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "Gmean",
+        "cases": 36
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\ngeometricMean([1, 2, 4, 8]); // 2.82842712474619\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

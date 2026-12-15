@@ -1,0 +1,175 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.coxme-predict",
+    "name": "coxmePredict",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxmeResult",
+            "description": "A {@link coxme} fit.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "type",
+            "position": 2,
+            "type": "string",
+            "required": false,
+            "tsType": "\"lp\" | \"risk\"",
+            "default": "lp",
+            "description": "`\"lp\"` (default) or `\"risk\"`.",
+            "acceptedValues": [
+              "lp",
+              "risk"
+            ],
+            "provenance": {
+              "acceptedValues": "typescript",
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: CoxmeResult, type?: \"lp\" | \"risk\"): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used (`\"lp\"`, not centred, as R's) or their\nexponentials (`\"risk\"`). R does not support new data, nor does this. Equivalent to R's `coxme::predict.coxme()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "numeric-vector",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxmePredict",
+      "source": "src/models/coxme.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = {\n  time: [5, 8, 2, 9, 4, 7, 3, 6, 10, 1, 12, 11],\n  status: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],\n  x: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],\n  g: [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\", \"d\", \"d\"],\n};\nconst fit = coxme(\"Surv(time, status) ~ x + (1 | g)\", d, { vfixed: [0.5] });\ncoxmePredict(fit, \"risk\").length; // 12\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/fuzz1351-mixed-coxme.test.ts",
+      "test/survival126.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/mixed.json",
+      "test/fixtures/survival126.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survival126.test.ts",
+        "fixture": "test/fixtures/survival126.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/mixed.json",
+        "experiment": "fuzz1351-mixed-coxme",
+        "rFunction": "predict.coxme",
+        "cases": 45
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

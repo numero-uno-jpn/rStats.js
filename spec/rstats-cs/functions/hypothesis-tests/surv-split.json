@@ -1,0 +1,326 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.surv-split",
+    "name": "survSplit",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Such as `\"Surv(time, status) ~ .\"`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "The data frame: an object of columns.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SurvSplitOptions",
+            "description": "See {@link SurvSplitOptions}.",
+            "options": [
+              {
+                "id": "cut",
+                "type": "numeric-vector",
+                "required": true,
+                "tsType": "readonly number[]",
+                "description": "The times to cut at (finite numbers).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "start",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "tstart",
+                "description": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "end",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces\nit). Not given: the response's time variable when it is a plain variable, else `\"tstop\"`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "event",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "event",
+                "description": "The name of the event variable. When given, it holds the split events and the response's status variable keeps its\nvalues (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,\nelse `\"event\"`.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "episode",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ...",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "id",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "zero",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The start of the first interval of `Surv(time, status)` data. Default 0.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options: SurvSplitOptions): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's\nleft side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or\n`Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or\nstart are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing\nis split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "survSplit",
+      "source": "src/models/survSplit.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst d = { time: [5, 12], status: [1, 0], x: [1.5, 2] };\nconst s = survSplit(\"Surv(time, status) ~ .\", d, { cut: [4, 10] });\ns.tstart; // [0, 4, 0, 4, 10]\ns.time;   // [4, 5, 4, 10, 12]\ns.status; // [0, 1, 0, 0, 0]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p3u.test.ts",
+      "test/debug144-survival.test.ts",
+      "test/fuzz1351-tests-Csurv.test.ts",
+      "test/guide04.test.ts",
+      "test/survival126.test.ts",
+      "test/survival126edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/survival126.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/survival126.test.ts",
+        "fixture": "test/fixtures/survival126.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Csurv",
+        "rFunction": "survSplit",
+        "cases": 96
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

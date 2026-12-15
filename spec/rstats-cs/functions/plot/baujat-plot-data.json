@@ -1,0 +1,142 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.baujat-plot-data",
+    "name": "baujatPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "RmaMhResult | RmaResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: RmaMhResult | RmaResult): { layers: { studies: { x: number; y: number; id: number; label: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "baujatPlotData",
+      "source": "src/plot/meta.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/meta127.test.ts",
+      "test/metafor135.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/meta127.json",
+      "test/fixtures/metafor135.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/meta127.test.ts",
+        "fixture": "test/fixtures/meta127.json"
+      },
+      {
+        "test": "test/metafor135.test.ts",
+        "fixture": "test/fixtures/metafor135.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.wp-correlation",
+    "name": "wpCorrelation",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "WpCorrelationOptions",
+            "default": {},
+            "description": "See {@link WpCorrelationOptions}; specifies the correlation effect, sample size, and target power or significance level.",
+            "options": [
+              {
+                "id": "n",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "The sample size.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "r",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "The correlation under the alternative.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "power",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "description": "The power.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "p",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The number of variables partialled out. Default 0.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rho0",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The correlation under the null hypothesis. Default 0.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alpha",
+                "type": "number-or-null",
+                "required": false,
+                "tsType": "null | number",
+                "default": 0.05,
+                "description": "The significance level. Default 0.05; `null` to solve for it.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alternative",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | Alternative",
+                "defaultExpression": "two.sided",
+                "description": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options?: WpCorrelationOptions): WpCorrelationResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Power of the test of a (partial) correlation by Fisher's z transformation with finite-sample terms, or the sample\nsize, correlation or significance level for a given power. Equivalent to `WebPower::wp.correlation()` in R.\n\nWith m = n − 1 − p and d = n − 3 − p (p variables partialled out), the statistic is normal with mean\nμ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)] and standard\ndeviation s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]); the power is Φ((μ − z_{1−α})/s) for\n`\"greater\"`, Φ((−μ − z_{1−α})/s) for `\"less\"`, and the sum of both with z_{1−α/2} for `\"two.sided\"`, where the\nabsolute value of r is used. As in WebPower, the power under the null (r = ρ0) is not exactly alpha.\n\nExactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on\nWebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's\nsolved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the\nlimit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming\nthe cause.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "wpCorrelation",
+      "source": "src/htest/webPower.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nwpCorrelation({ n: 50, r: 0.3 }).power; // 0.5728731098934509\nwpCorrelation({ r: 0.3, power: 0.8 }).n; // 83.9493\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-ssize-wp.test.ts",
+      "test/guide15.test.ts",
+      "test/ssize144.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/ssize.json",
+      "test/fixtures/ssize144.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ssize144.test.ts",
+        "fixture": "test/fixtures/ssize144.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/ssize.json",
+        "experiment": "fuzz1351-ssize-wp",
+        "rFunction": "wp.correlation",
+        "cases": 189
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

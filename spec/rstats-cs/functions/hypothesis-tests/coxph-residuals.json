@@ -1,0 +1,238 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.coxph-residuals",
+    "name": "coxphResiduals",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphResult",
+            "description": "A fit of {@link coxph } (matrix or formula form; not one with a frailty or tt() term).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "CoxphResidualsOptions",
+            "description": "See {@link CoxphResidualsOptions}.",
+            "options": [
+              {
+                "id": "type",
+                "type": "string",
+                "required": true,
+                "tsType": "CoxphResidualType",
+                "description": "The kind of residual (R's `type`): `\"score\"`, `\"dfbeta\"` or `\"dfbetas\"`. Required.",
+                "acceptedValues": [
+                  "score",
+                  "dfbeta",
+                  "dfbetas"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "weighted",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Multiply by the case weights (R's `weighted`). Default `false` for `\"score\"` and `true` for `\"dfbeta\"` and\n`\"dfbetas\"`, as R.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "collapse",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "boolean | readonly GroupLabel[]",
+                "description": "Sum the rows over groups (R's `collapse`): `true` for the fit's clusters (its `cluster`, or the `id` of a\ncounting-process fit), or one label per row of the data (the fit's data rows, or only the rows used). The rows of\nthe result are then the groups, in sorted order of their labels (as R's).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: CoxphResult, options: CoxphResidualsOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The score, dfbeta or dfbetas residuals of a Cox fit. Equivalent to R's `residuals.coxph()`.\nOne row per observation used (in the order of the data; the rows of a formula fit are its `rows`) and one column\nper coefficient: `\"score\"` each observation's contribution to the score vector at the estimates (with Efron's or\nBreslow's handling of ties, within strata, on the (start, stop] risk sets of counting-process data); `\"dfbeta\"` the\napproximate change in the coefficients when the observation is left out, the score residual times the case weight\ntimes the model-based variance (`naiveVar` of a robust fit, else `var`); `\"dfbetas\"` the dfbeta residuals divided\nby the model-based standard errors. An aliased (NaN) coefficient has a dfbeta of 0 and a dfbetas of NaN, as R.\nWith `collapse` the rows are summed over groups: summed over the fit's clusters, the dfbeta residuals give the robust\nvariance (`var` = their cross-product).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "coxphResiduals",
+      "source": "src/models/coxphResiduals.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Survival analysis"
+      ],
+      "examples": [
+        "```ts\nconst fit = coxph([5, 3, 8, 1, 9, 4], [1, 1, 0, 1, 0, 1], [[1.2], [0.3], [-0.5], [2], [0.7], [0.1]]);\ncoxphResiduals(fit, { type: \"dfbeta\" })[0]; // [-0.18477]\n```"
+      ],
+      "returns": [
+        "The residuals, an array of rows."
+      ],
+      "throws": [
+        "RangeError for an unknown type, a fit not made by coxph or with a frailty or tt() term, `collapse: true`\nwithout clusters, and a collapsing vector of the wrong length."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/coxphResid.test.ts",
+      "test/diag135SurvivalEdge.test.ts",
+      "test/fitState.test.ts",
+      "test/fuzz1351-tests-surv.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/coxphResid.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/coxphResid.test.ts",
+        "fixture": "test/fixtures/coxphResid.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-surv",
+        "rFunction": "residuals.coxph",
+        "cases": 63
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

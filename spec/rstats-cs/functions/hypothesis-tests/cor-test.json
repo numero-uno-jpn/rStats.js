@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "First numeric sample."
+            "description": "First numeric sample.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "y",
             "position": 2,
             "type": "numeric-vector",
             "required": true,
-            "description": "Second numeric sample; must have the same length as x."
+            "description": "Second numeric sample; must have the same length as x.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -44,7 +52,11 @@
                   "spearman"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Correlation coefficient method."
+                "description": "Correlation coefficient method.",
+                "tsType": "(string & {}) | CorMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "alternative",
@@ -60,27 +72,43 @@
                   "g"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Alternative hypothesis."
+                "description": "Alternative hypothesis.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "exact",
                 "type": "boolean",
                 "required": false,
-                "description": "Request an exact p-value where the selected method supports it; omission uses method- and sample-dependent defaults."
+                "description": "Request an exact p-value where the selected method supports it; omission uses method- and sample-dependent defaults.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "confLevel",
                 "type": "number",
                 "required": false,
                 "default": 0.95,
-                "description": "Confidence level in [0, 1] for the Pearson correlation interval."
+                "description": "Confidence level in [0, 1] for the Pearson correlation interval.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "continuity",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Apply continuity correction to the normal approximation for rank correlations."
+                "description": "Apply continuity correction to the normal approximation for rank correlations.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naAction",
@@ -91,11 +119,23 @@
                   "omit",
                   "fail"
                 ],
-                "description": "Formula-form action for rows with missing values."
+                "description": "Formula-form action for rows with missing values.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "CorTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: CorTestOptions): CorTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       },
       {
         "id": "formula-data-frame",
@@ -106,14 +146,22 @@
             "position": 1,
             "type": "formula",
             "required": true,
-            "description": "Formula specifying exactly two variables."
+            "description": "Formula specifying exactly two variables.",
+            "tsType": "string",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "data",
             "position": 2,
             "type": "data-frame",
             "required": true,
-            "description": "Column-oriented data frame containing the formula variables."
+            "description": "Column-oriented data frame containing the formula variables.",
+            "tsType": "DataFrame",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -134,7 +182,11 @@
                   "spearman"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Correlation coefficient method."
+                "description": "Correlation coefficient method.",
+                "tsType": "(string & {}) | CorMethod",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "alternative",
@@ -150,27 +202,43 @@
                   "g"
                 ],
                 "acceptsUnambiguousAbbreviations": true,
-                "description": "Alternative hypothesis."
+                "description": "Alternative hypothesis.",
+                "tsType": "\"g\" | \"l\" | \"two\" | Alternative",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "exact",
                 "type": "boolean",
                 "required": false,
-                "description": "Request an exact p-value where the selected method supports it."
+                "description": "Request an exact p-value where the selected method supports it.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "confLevel",
                 "type": "number",
                 "required": false,
                 "default": 0.95,
-                "description": "Confidence level in [0, 1] for the Pearson correlation interval."
+                "description": "Confidence level in [0, 1] for the Pearson correlation interval.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "continuity",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Apply continuity correction to the normal approximation for rank correlations."
+                "description": "Apply continuity correction to the normal approximation for rank correlations.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "naAction",
@@ -181,11 +249,23 @@
                   "omit",
                   "fail"
                 ],
-                "description": "Action for rows with missing formula variables."
+                "description": "Action for rows with missing formula variables.",
+                "tsType": "\"fail\" | \"omit\"",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "CorTestOptions | undefined",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, options?: CorTestOptions): CorTestResult",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -435,7 +515,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "corTest",
-      "source": "src/htest/cor.ts"
+      "source": "src/htest/cor.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -445,6 +532,40 @@
     "fixtures": [
       "test/fixtures/corTest.json"
     ],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/cor.test.ts",
+        "fixture": "test/fixtures/corTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "cor.test",
+        "cases": 12
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = corTest([1, 2, 3, 4, 5, 6], [2, 1, 4, 3, 7, 8]);\nr.estimate;  // 0.9014600868406593\nr.statistic; // 4.165113148435108 (t, df = 4)\nr.pValue;    // 0.01408675480909387\n\ncorTest([1, 2, 3, 4, 5, 6], [2, 1, 4, 3, 7, 8], { method: \"spearman\" });\n```\n\nThere is also a formula form, `corTest(\"~ x + y\", data, options)` (next overload)."
+      ],
+      "returns": [
+        "The test result; see {@link CorTestResult}."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

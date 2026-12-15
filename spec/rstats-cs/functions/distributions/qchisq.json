@@ -16,14 +16,22 @@
             "position": 1,
             "type": "numeric-input",
             "required": true,
-            "description": "Probability value(s), or log probabilities when logP is true."
+            "description": "Probability value(s), or log probabilities when logP is true.",
+            "tsType": "T",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "df",
             "position": 2,
             "type": "number",
             "required": true,
-            "description": "Degrees of freedom."
+            "description": "Degrees of freedom.",
+            "tsType": "number",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -38,24 +46,44 @@
                 "type": "boolean",
                 "required": false,
                 "default": true,
-                "description": "Interpret p as a lower-tail probability when true; otherwise as an upper-tail probability."
+                "description": "Interpret p as a lower-tail probability when true; otherwise as an upper-tail probability.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "logP",
                 "type": "boolean",
                 "required": false,
                 "default": false,
-                "description": "Interpret p on the natural-log probability scale."
+                "description": "Interpret p on the natural-log probability scale.",
+                "tsType": "boolean",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "ncp",
                 "type": "number",
                 "required": false,
-                "description": "Optional noncentrality parameter; omitted selects the central distribution."
+                "description": "Optional noncentrality parameter; omitted selects the central distribution.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "NoncentralOption & TailOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "<T extends Vectorizable>(p: T, df: number, options?: NoncentralOption & TailOptions): VectorResult<T>",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -138,7 +166,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "qchisq",
-      "source": "src/distributions/chisq.ts"
+      "source": "src/distributions/chisq.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -150,6 +185,46 @@
     "fixtures": [],
     "oracle": [
       "oracle/_fuzz1351-distributions-dpq.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/gamma.test.ts",
+        "fixture": "test/fixtures/qchisq.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-dpq",
+        "rFunction": "qchisq",
+        "cases": 164
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "qchisq",
+        "cases": 4
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\nqchisq(0.95, 1);                   // 3.841458820694125\nqchisq(0.05, 3, { lowerTail: false }); // 7.814727903251181\n```"
+      ],
+      "returns": [
+        "The quantile(s)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

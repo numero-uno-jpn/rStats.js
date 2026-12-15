@@ -1,0 +1,230 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm-predict",
+    "name": "clmmPredict",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "ClmmResult",
+            "description": "A fit returned by {@link clmm}.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ClmmPredictOptions",
+            "default": {},
+            "description": "New data, the type and whether to include the random effects.",
+            "options": [
+              {
+                "id": "newdata",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "New data; omitted for the fitted rows.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "type",
+                "type": "string",
+                "required": false,
+                "tsType": "\"class\" | \"cum.prob\" | \"linear.predictor\" | \"prob\"",
+                "default": "prob",
+                "description": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
+                "acceptedValues": [
+                  "prob",
+                  "class",
+                  "cum.prob",
+                  "linear.predictor"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "conditional",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(fit: ClmmResult, options?: ClmmPredictOptions): ClmmPredictResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans\nuses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmmPredict",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nconst fit = clmm(\"y ~ x + (1 | s)\", d, { levels });\nclmmPredict(fit, { newdata: { x: [5] } }).values; // [[0.11877, 0.73133, 0.14990]]\n```"
+      ],
+      "returns": [
+        "The predictions."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/options134.test.ts",
+      "test/ordinal125edge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ordinal125.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ordinal125edge.test.ts",
+        "fixture": "test/fixtures/ordinal125.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

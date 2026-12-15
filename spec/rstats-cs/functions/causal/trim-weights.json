@@ -1,0 +1,345 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.trim-weights",
+    "name": "trimWeights",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "w",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "WeightitResult",
+            "description": "- a fitted `WeightitResult` or a vector of weights.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TrimWeightsOptions",
+            "description": "- the upper-tail trimming quantile, optional lower-tail trimming, and treatment groups.",
+            "options": [
+              {
+                "id": "at",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lower",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "treat",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (boolean | number)[]",
+                "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(w: WeightitResult, options: TrimWeightsOptions): WeightitResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "w",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "- the weights to trim, one per unit.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "TrimWeightsOptions",
+            "description": "- the trimming quantile, optional lower-tail trimming, and treatment groups.",
+            "options": [
+              {
+                "id": "at",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lower",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "treat",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (boolean | number)[]",
+                "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "numeric-vector",
+        "tsSignature": "(w: readonly number[], options: TrimWeightsOptions): number[]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.\nTrim a plain vector of weights using the same quantile rule as the fitted-result overload.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "trimWeights",
+      "source": "src/causal/weightit.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/check1351Fixes-p2c.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/iptwEdge.test.ts",
+      "test/weightit.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/causal.json",
+      "test/fixtures/weightit.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/weightit.test.ts",
+        "fixture": "test/fixtures/weightit.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "trim",
+        "cases": 51
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "weightit",
+        "cases": 472
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.mixed.clmm-anova",
+    "name": "clmmAnova",
+    "area": "mixed",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "OrdinalLikelihoodFit[]",
+            "description": "Two or more fits of {@link clmm} or clm.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(...fits: OrdinalLikelihoodFit[]): ClmAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to\nR's `ordinal::anova.clmm()`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "clmmAnova",
+      "source": "src/models/clmm.ts",
+      "subpaths": [
+        "./mixed"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Mixed models"
+      ],
+      "examples": [
+        "```ts\nconst d = { y: [\"mid\",\"lo\",\"mid\",\"lo\",\"hi\",\"mid\",\"lo\",\"lo\",\"hi\",\"mid\",\"hi\",\"mid\",\"mid\",\"mid\",\"lo\",\"lo\",\"hi\",\"hi\",\"mid\",\"mid\",\"hi\",\"hi\",\"hi\",\"mid\"], x: [0,1,2,3,4,5,6,7,8,9,10,11,0,1,2,3,4,5,6,7,8,9,10,11], s: [\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\",\"s1\",\"s2\",\"s3\",\"s4\"] };\nconst levels = { y: [\"lo\", \"mid\", \"hi\"] };\nclmmAnova(clmm(\"y ~ 1 + (1 | s)\", d, { levels }), clmm(\"y ~ x + (1 | s)\", d, { levels })).values[1]; // [4, 46.820, -19.410, 11.947, 1, 0.00054725]\n```"
+      ],
+      "returns": [
+        "The table: no.par, AIC, logLik, LR.stat, df, Pr(>Chisq)."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/degenerate134b-followups.test.ts",
+      "test/ordinal125.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ordinal125.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ordinal125.test.ts",
+        "fixture": "test/fixtures/ordinal125.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

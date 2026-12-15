@@ -21,9 +21,17 @@
             "type": "numeric-vector",
             "required": true,
             "description": "Sample observations. NaN values are omitted before the sample-size check.",
-            "allowNaN": true
+            "allowNaN": true,
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample): Omit<HTest, \"alternative\">",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -159,7 +167,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "shapiroTest",
-      "source": "src/htest/onewayTest.ts"
+      "source": "src/htest/onewayTest.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -173,6 +188,37 @@
     ],
     "oracle": [
       "oracle/_degenerate134-htest.R"
-    ]
+    ],
+    "comparisons": [
+      {
+        "test": "test/htest-basic.test.ts",
+        "fixture": "test/fixtures/shapiroTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "shapiro.test",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst x = [2.1, 3.4, 1.9, 5.6, 4.4, 3.3, 2.8, 4.1, 3.9, 6.2];\nconst r = shapiroTest(x);\nr.statistic; // 0.9586525103840963\nr.pValue;    // 0.7704047318146288\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

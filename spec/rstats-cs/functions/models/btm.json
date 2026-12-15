@@ -1,0 +1,334 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.btm",
+    "name": "btm",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "contests",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "one row per contest, or per pair with the numbers of wins",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "BtmOptions",
+            "options": [
+              {
+                "id": "outcome",
+                "type": "typescript-type",
+                "required": true,
+                "tsType": "readonly [string, string] | string",
+                "description": "The outcome: two columns of wins (`[win1, win2]`, as `cbind(win1, win2)`) or one column, 1 when player1 won.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "player1",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The column of the first player of each contest.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "player2",
+                "type": "string",
+                "required": true,
+                "tsType": "string",
+                "description": "The column of the second player.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "formula",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "~ ..",
+                "description": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by the player with random player\neffects, `\"~ x[..] + z[..] + (1 | ..)\"` (fitted by PQL; the covariates in `predictors`).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "predictors",
+                "type": "data-frame",
+                "required": false,
+                "tsType": "DataFrame",
+                "description": "Player covariates: one row per player, in the order of `levels`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "levels",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The players in order (default: the sorted distinct players of both columns).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "contestCovariates",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly [string, string]>>",
+                "description": "Contest-level variables specific to each player: name -> [column for player1, column for player2].",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "refcat",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The reference player, whose ability is 0 (default the first level).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "link",
+                "type": "string",
+                "required": false,
+                "tsType": "\"cauchit\" | \"logit\" | \"probit\"",
+                "default": "logit",
+                "description": "The link (default `\"logit\"`).",
+                "acceptedValues": [
+                  "logit",
+                  "probit",
+                  "cauchit"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(contests: DataFrame, options: BtmOptions): BtmResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is\n`link^-1(lambda_1 - lambda_2)`. With `\"~ ..\"` each player has an ability (the reference's is 0) and the model is the\nbinomial glm without intercept on the +1 / -1 design of the two players; contest-level variables add their\ndifference. With player covariates and random player effects (`\"~ x[..] + (1 | ..)\"`) the abilities are\n`x_j' beta + e_j`, `e ~ N(0, sigma^2)`, fitted by PQL to the fixed point where sigma maximizes the REML likelihood of\nthe working linear mixed model (BTm stops at its tolerance, about 1e-7 from it); sigma at the boundary 0 gives the\nglm. A player with a missing covariate gets an ability of its own (as BTm). With at least as many covariates as the\nplayers of the contests less one, the covariates fit every difference of abilities: the fit is the glm's, with\nBTm's warning \"Player ability saturated - equivalent to fitting separate abilities.\" (also with random effects,\nwhose sigma is then NaN).\n\nEquivalent to `BradleyTerry2::BTm()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "btm",
+      "source": "src/models/bradleyterry.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bradleyterry.test.ts",
+      "test/check1351Fixes-p3s.test.ts",
+      "test/fuzz1351-regression-btm.test.ts",
+      "test/qccbt118Edge.test.ts",
+      "test/regression1443b.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/bradleyterry.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bradleyterry.test.ts",
+        "fixture": "test/fixtures/bradleyterry.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

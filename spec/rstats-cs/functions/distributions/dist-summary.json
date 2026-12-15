@@ -1,0 +1,219 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.dist-summary",
+    "name": "distSummary",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "distribution",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "DistName",
+            "description": "Distribution name from the supported distribution catalog.",
+            "acceptedValues": [
+              "norm",
+              "lnorm",
+              "unif",
+              "exp",
+              "gamma",
+              "chisq",
+              "beta",
+              "t",
+              "f",
+              "cauchy",
+              "weibull",
+              "logis",
+              "binom",
+              "pois",
+              "geom",
+              "nbinom",
+              "hyper",
+              "invgamma",
+              "kumar",
+              "pareto",
+              "triang",
+              "laplace",
+              "arcsine"
+            ],
+            "provenance": {
+              "acceptedValues": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "params",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "Record<string, number | undefined>",
+            "default": {},
+            "description": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(distribution: DistName, params?: Record<string, number | undefined>): DistSummary",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Mean, variance, standard deviation, median, mode, skewness and excess kurtosis of a distribution, given by the\nname of its d/p/q/r functions and their parameters (with the same names and defaults; `gamma` takes `rate` or\n`scale`, `nbinom` takes `prob` or `mu`). Invalid parameters give NaN throughout. The distributions are the central\nones: `ncp` of `chisq`, `beta`, `t` and `f` is not taken (an unknown key, a RangeError).\nNot an R function. R has no function for these summaries; the R references are closed forms checked against\nnumerical moments.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "distSummary",
+      "source": "src/distributions/summary.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Distributions"
+      ],
+      "examples": [
+        "```ts\ndistSummary(\"gamma\", { shape: 2.5, rate: 2 }); // { mean: 1.25, variance: 0.625, ..., mode: 0.75, kurtosis: 2.4 }\ndistSummary(\"binom\", { size: 9, prob: 0.5 }).mode; // 5 (4 and 5 are equally likely: the larger)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/extradist.test.ts",
+      "test/format.test.ts",
+      "test/glm1443-deep-distsummary.test.ts",
+      "test/issue120.test.ts",
+      "test/issue144.test.ts",
+      "test/issue19.test.ts",
+      "test/issue235.test.ts",
+      "test/issue236.test.ts",
+      "test/issue237.test.ts",
+      "test/issue238.test.ts",
+      "test/issue239.test.ts",
+      "test/issue240.test.ts",
+      "test/issue241.test.ts",
+      "test/issue242.test.ts",
+      "test/issue243.test.ts",
+      "test/issue244.test.ts",
+      "test/issue245.test.ts",
+      "test/issue249.test.ts",
+      "test/issue34.test.ts",
+      "test/issue376.test.ts",
+      "test/issue377.test.ts",
+      "test/issue378.test.ts",
+      "test/issue379.test.ts",
+      "test/issue383.test.ts",
+      "test/issue385.test.ts",
+      "test/issue386.test.ts",
+      "test/jstat-replacement.test.ts",
+      "test/locationScaleExtremes.test.ts",
+      "test/nan1445.test.ts",
+      "test/review45.test.ts",
+      "test/review46.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/distSummary.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/extradist.test.ts",
+        "fixture": "test/fixtures/distSummary.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

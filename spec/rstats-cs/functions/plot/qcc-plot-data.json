@@ -1,0 +1,140 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.plot.qcc-plot-data",
+    "name": "qccPlotData",
+    "area": "plot",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "QccResult",
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints",
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: QccResult): { layers: { points: { x: number; y: number; label: string; phase: string; size: number; status: string; }[]; limits: { x: number; center: number; lcl: number; ucl: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; nsigmas: null | number; confidenceLevel: null | number; stdDev: number | number[]; beyondLimits: number; violatingRuns: number; }; }",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Plot data for a Shewhart control chart from {@link qcc } (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qccPlotData",
+      "source": "src/plot/quality.ts",
+      "subpaths": [
+        "./plot"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Plot data"
+      ],
+      "examples": [
+        "```ts\nconst q = qcc([[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48]], { type: \"xbar\" });\nqccPlotData(q).layers.limits[0].ucl; // 106.50002530759147\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/compare134.test.ts",
+      "test/quality128.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/qcc.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/compare134.test.ts",
+        "fixture": "test/fixtures/qcc.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.io.read-dta",
+    "name": "readDta",
+    "area": "io",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "bytes",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "FileBytes",
+            "description": "- the file's bytes",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ReadDtaOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "encoding",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (windows-1252 when none fits). By default UTF-8 for a file of format 118 or later\n(Stata 14 on: they are UTF-8), else as `\"auto\"`: the formats before 118 do not say their encoding, and Japanese\nStata wrote Shift_JIS (haven reads them as windows-1252: give `encoding: \"windows-1252\"` for haven's reading). A\nfile of 118 or later whose strings are not UTF-8 is read as `\"auto\"` too, with a warning. Not in R: the\nautomatic choice.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colSelect",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "skip",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dates",
+                "type": "string",
+                "required": false,
+                "tsType": "\"iso\" | \"number\"",
+                "description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2026-12-07T12:34:56Z\", \"12:34:56\"; a fraction of a second when there is one)",
+                "acceptedValues": [
+                  "number",
+                  "iso"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(bytes: FileBytes, options?: ReadDtaOptions): DataFileResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Reads a Stata data file (`.dta`, the formats of Stata 4 to Stata 19: 104 to 121), as haven's `read_dta` does: the\ndata, the variable labels, the value labels (in the file's order), the display formats; dates (%td) as days since\n1970-01-01, date-times (%tc, and %tC with its leap seconds taken out) as seconds since 1970 UTC. Stata's\nextended missing values `.a` to `.z` are null in the data, their letters in the column's `missingTags` (haven's\n`tagged_na`); their labels are kept with the others, and {@link asFactor} turns them into levels as haven does.\nLong strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them; the labels\nlose theirs, as in haven).\n\nThe formats before 118 do not say their encoding: the strings are read as UTF-8, Shift_JIS or EUC-JP, the one\ntheir bytes fit (with a warning for Shift_JIS and EUC-JP), unless `encoding` says it. Format 120 and 121 (Stata 18's\nalias variables) are read beyond haven; an alias's values are in another frame and are read as missing, with a\nwarning. Formats 102 and 103 (Stata 1 to 3) are not read. Equivalent to `haven::read_dta()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "readDta",
+      "source": "src/io/haven.ts",
+      "subpaths": [
+        "./io"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data files"
+      ],
+      "examples": [
+        "```js\n// (not run: it needs a file)\nimport { readFileSync } from \"node:fs\";\nconst auto = readDta(readFileSync(\"auto.dta\"));\nauto.data.price;                 // the prices\nasFactor(auto).levels.foreign;   // [\"Domestic\", \"Foreign\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-io-dta.test.ts",
+      "test/io/debug144-io.test.ts",
+      "test/io/demoSamples.test.ts",
+      "test/io/dta.test.ts",
+      "test/io/dtaHaven.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/io.json",
+      "test/fixtures/io-dta.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/io/dtaHaven.test.ts",
+        "fixture": "test/fixtures/io-dta.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/io.json",
+        "experiment": "fuzz1351-io-dta",
+        "rFunction": "as_factor",
+        "cases": 70
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/io.json",
+        "experiment": "fuzz1351-io-dta",
+        "rFunction": "read_dta",
+        "cases": 210
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

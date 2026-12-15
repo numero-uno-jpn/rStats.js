@@ -1,0 +1,226 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.bland-altman-regression",
+    "name": "blandAltmanRegression",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Measurements by the first method.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Measurements by the second method, paired with `x`.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BlandAltmanRegressionOptions",
+            "default": {},
+            "description": "See {@link BlandAltmanRegressionOptions}.",
+            "options": [
+              {
+                "id": "two",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1.96,
+                "description": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mode",
+                "type": "number",
+                "required": false,
+                "tsType": "1 | 2",
+                "description": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y: Sample, options?: BlandAltmanRegressionOptions): BlandAltmanRegressionResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Regression-based limits of agreement (Bland and Altman 1999, section 3.2): the bias and the standard deviation of\nthe differences as linear functions of the magnitude (the mean of the pair). Not an R function. The packages\nrStats.js follows have none; the values are those of R's lm used as the paper describes.\n\nThe differences D are regressed on the means A by least squares, D = b0 + b1 A (the bias), and the absolute\nresiduals of that fit on A, |R| = c0 + c1 A. Since the mean absolute deviation of a normal variable is σ sqrt(2/π),\nthe standard deviation of the differences at A is sqrt(π/2)(c0 + c1 A), and the limits of agreement are b0 + b1 A ±\n`two` sqrt(π/2)(c0 + c1 A). Pairs with a missing value are dropped. The paper gives no confidence interval of these\nlimits. Where the standard deviation line is not positive at some of the observed means (the limits cross there),\na warning is given.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "blandAltmanRegression",
+      "source": "src/htest/blandAltmanMore.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Agreement, reliability and factor analysis"
+      ],
+      "examples": [
+        "```ts\nconst x = [10.2, 12.9, 15.1, 20.4, 22.8, 30.1, 35.5, 41.0, 48.3, 55.2];\nconst y = [10.0, 13.5, 14.2, 21.9, 21.0, 32.6, 33.0, 44.8, 44.9, 60.1];\nconst r = blandAltmanRegression(x, y);\nr.bias.slope;   // -0.058171679856771734\nr.upper.slope;  // 0.11097321782920391 (the upper limit as a line of the mean)\n```"
+      ],
+      "returns": [
+        "See {@link BlandAltmanRegressionResult}."
+      ],
+      "throws": [
+        "TypeError if `x` and `y` differ in length or are not numeric; RangeError for infinite values, fewer than 3\ncomplete pairs, means that are all equal, or an invalid option."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/loaMore.test.ts",
+      "test/tests1443f.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/loaMore.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/loaMore.test.ts",
+        "fixture": "test/fixtures/loaMore.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

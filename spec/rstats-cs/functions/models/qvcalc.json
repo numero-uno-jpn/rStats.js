@@ -1,0 +1,157 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.qvcalc",
+    "name": "qvcalc",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "object",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "BtAbilitiesResult | { estimate: readonly number[]; vcov: readonly (readonly number[])[]; names?: readonly string[]; }",
+            "description": "Bradley–Terry ability result or a named estimate vector with its covariance matrix.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(object: BtAbilitiesResult | { estimate: readonly number[]; vcov: readonly (readonly number[])[]; names?: readonly string[]; }): QvcalcResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Quasi variances (Firth 2003). They are the q_j minimizing `sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2`,\nso that `q_i + q_j` approximates the variance of every simple contrast; the q_j range over all values with every\nq_i + q_j positive, so that one may be negative (its quasi standard error NaN), as qvcalc's. Accepts the abilities of a Bradley-Terry\nmodel or estimates with their covariance matrix.\n\nEquivalent to `qvcalc::qvcalc()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "qvcalc",
+      "source": "src/models/bradleyterry.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Regression"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bradleyterry.test.ts",
+      "test/check1351Fixes-p3s.test.ts",
+      "test/fuzz1351-regression-btm.test.ts",
+      "test/qccbt118Edge.test.ts",
+      "test/resultWarnings134b.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/bradleyterry.json",
+      "test/fixtures/fuzz1351/regression.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bradleyterry.test.ts",
+        "fixture": "test/fixtures/bradleyterry.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-btm",
+        "rFunction": "qvcalc",
+        "cases": 66
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-btm",
+        "rFunction": "worstErrors",
+        "cases": 66
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

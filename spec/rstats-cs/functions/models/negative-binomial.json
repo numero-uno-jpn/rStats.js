@@ -1,0 +1,179 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.negative-binomial",
+    "name": "negativeBinomial",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "theta",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "The shape (positive; `Infinity` is the Poisson limit).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "link",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GlmLink | undefined",
+            "defaultExpression": "log",
+            "description": "The link: `\"log\"` (default), `\"sqrt\"`, `\"identity\"`, another named link or a power link\n`{ power: lambda }` (R's `power(lambda)`).",
+            "provenance": {
+              "defaultExpression": "tsdoc",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(theta: number, link?: GlmLink): GlmFamilySpec",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The family of a negative binomial `glm` with a known shape. Equivalent to R's `MASS::negative.binomial(theta, link)`.\nThe variance is mu + mu^2 / theta. With it `glm` estimates the dispersion in its summary, as R does; {@link glmNb}\nestimates theta and holds the dispersion at 1.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "negativeBinomial",
+      "source": "src/models/glmNb.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst fit = glm([1, 2, 3, 4, 5, 6], [0, 3, 1, 9, 4, 20], { family: negativeBinomial(2) });\nfit.family; // \"negative.binomial\"\n```"
+      ],
+      "returns": [
+        "The family, for the `family` option of `glm`."
+      ],
+      "throws": [
+        "RangeError if `theta` is not positive."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/glmnb142.test.ts",
+      "test/glmnb142edge.test.ts",
+      "test/glmnb142generics.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/glmnb142.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmnb142.test.ts",
+        "fixture": "test/fixtures/glmnb142.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-glmnb",
+        "rFunction": "negative.binomial",
+        "cases": 228
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

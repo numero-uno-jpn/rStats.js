@@ -1,0 +1,244 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.mvrnorm",
+    "name": "mvrnorm",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "n",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "Number of draws (fractions are truncated, as in R).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "mu",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "readonly number[]",
+            "description": "The mean vector (length p).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "Sigma",
+            "position": 3,
+            "type": "matrix",
+            "required": true,
+            "tsType": "MatrixInput",
+            "description": "The covariance matrix (p x p, symmetric; only the lower triangle is read for 2 x 2, as R).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 4,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "MvrnormOptions",
+            "default": {},
+            "description": "See {@link MvrnormOptions}.",
+            "options": [
+              {
+                "id": "tol",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.000001,
+                "description": "Tolerance, relative to the largest eigenvalue, for a lack of positive definiteness of `Sigma` (default `1e-6`).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(n: number, mu: readonly number[], Sigma: MatrixInput, options?: MvrnormOptions): number[][]",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Random vectors from the multivariate normal distribution. Equivalent to R's `MASS::mvrnorm()`.\n\n`Sigma` is decomposed as `V diag(lambda) V'` and each draw is `mu + V diag(sqrt(lambda)) z` with `z` taken from\n`rnorm(n * p)` column by column (all `n` draws of the first component, then the second, ...), as in R. The values\ndepend on the signs of the eigenvectors: for 1 or 2 dimensions they are R's (LAPACK's closed form for 2 x 2), so the\ndraws equal R's under the same {@link setSeed }; for 3 or more dimensions rStats.js's eigenvectors may differ from\nLAPACK's in sign, and the draws then have R's distribution but not R's values.\n\nUnlike R, which returns a vector when `n` is 1, the result always has one row per draw. MASS's `empirical`\nargument is not offered.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "matrix",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "mvrnorm",
+      "source": "src/random/mvrnorm.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(42);\nmvrnorm(2, [0, 0], [[2, 0.6], [0.6, 1]]); // [[-1.7445, -1.1571], [0.99996, -0.12421]] (R: set.seed(42); MASS::mvrnorm(...))\n```"
+      ],
+      "returns": [
+        "An array of `n` rows of length p."
+      ],
+      "throws": [
+        "RangeError if the dimensions do not match (\"incompatible arguments\") or `Sigma` is not positive\nsemi-definite within `tol` (\"'Sigma' is not positive definite\")."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/glm1443-random.test.ts",
+      "test/mediationEdge.test.ts",
+      "test/mediationProcedures.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/mediation.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/mediationProcedures.test.ts",
+        "fixture": "test/fixtures/mediation.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-random",
+        "rFunction": "mvrnorm",
+        "cases": 103
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "mvrnorm",
+        "cases": 6
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

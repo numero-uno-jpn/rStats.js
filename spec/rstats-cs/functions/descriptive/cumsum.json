@@ -16,9 +16,17 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Ordered numeric observations."
+            "description": "Ordered numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -54,7 +62,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "cumsum",
-      "source": "src/descriptive/basic.ts"
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -64,6 +79,43 @@
       "test/degenerate134-descriptive.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/cumsum.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "cumsum",
+        "cases": 31
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "cumsum",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\ncumsum([1, 2, 3, 4]); // [1, 3, 6, 10]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

@@ -1,0 +1,157 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.resolve-text",
+    "name": "resolveText",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "text",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Text",
+            "description": "A text of a block (a string, `{ label }`, `{ term }`, `{ msg, params }`, `{ join, sep }` or `{ explain, family }`).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "locale",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FormatLocale | undefined",
+            "description": "The words: `localeJa()`, a locale of `/locales` or one's own. Default English ({@link localeEn }).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(text: Text, locale?: FormatLocale): string",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message\nwith its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.\nNot an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "string",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "resolveText",
+      "source": "src/format/index.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "examples": [
+        "```ts\nconst blocks = toBlocks(tTest([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 5.0, 4.8]));\nresolveText(blocks[0].type === \"title\" ? blocks[0].text : \"\", localeJa()); // \"Welch の 2 標本 t 検定\"\nresolveText({ label: \"pValue\" }); // \"p-value\"\n```"
+      ],
+      "returns": [
+        "The text in words."
+      ],
+      "throws": [
+        "TypeError if `locale` is not a locale object."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/format.test.ts",
+      "test/format1442.test.ts",
+      "test/guide12.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "A text of toBlocks' blocks in a locale's words, as format writes it; checked in test/format.test.ts and the analysis guide's chapter 12 (test/guide12.test.ts).",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

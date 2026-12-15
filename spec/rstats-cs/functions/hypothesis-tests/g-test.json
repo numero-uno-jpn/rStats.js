@@ -1,0 +1,237 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.g-test",
+    "name": "gTest",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector-or-matrix",
+            "required": true,
+            "tsType": "Counts | readonly Counts[]",
+            "description": "Counts (nonnegative, finite; not all 0), or a contingency table as an array of rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "GTestOptions",
+            "default": {},
+            "description": "See {@link GTestOptions}.",
+            "options": [
+              {
+                "id": "correct",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | GTestCorrection",
+                "defaultExpression": "none",
+                "description": "`\"none\"` (default), `\"williams\"` (Williams' correction q of the statistic) or `\"yates\"` (Yates' correction of the\ncounts by 0.5, 2 x 2 tables and two-category goodness of fit only). Unambiguous abbreviations are accepted.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "p",
+                "type": "numeric-vector",
+                "required": false,
+                "tsType": "readonly number[]",
+                "description": "Expected probabilities for the goodness-of-fit test. Default: equal probabilities. Ignored for a table.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rescaleP",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Rescale `p` to sum to 1. Default `false`, in which case `p` must sum to 1 (within sqrt(eps)).",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Counts | readonly Counts[], options?: GTestOptions): GTestResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Log-likelihood ratio (G) test of independence in a contingency table, or of goodness of fit of counts to given\nprobabilities. Equivalent to `DescTools::GTest()` in R.\n\nFor a table (an array of rows), `G = 2 sum x log(x / E) / q` with `E` the products of the margins over the total and\n`(r - 1)(c - 1)` degrees of freedom, counting empty rows and columns as DescTools; for a vector (or a table with one\nrow or column), `E = n p` and `k - 1` degrees of freedom. `correct: \"williams\"` divides by Williams' q\n(`1 + (n sum 1/R_i - 1)(n sum 1/C_j - 1) / (6 n (r - 1)(c - 1))` for a table, which is not defined with an empty\nrow or column: an error, where DescTools gives G = 0 and p = 1; and `1 + (k + 1) / (6n)` for a vector). `correct: \"yates\"` moves the counts of a 2 x 2 table by 0.5 toward\nindependence as DescTools does: the off-diagonal cells up and the diagonal down when `x11 x22 - x12 x21 > 0`, and\nthe other way otherwise, also when it is 0 (so that a table of exact independence gets a positive G), and without\nstopping at 0 (a cell that becomes negative makes G NaN, with the warning \"NaNs produced\"). For two counts it moves\nthem by 0.5 toward `E` when they differ from it by more than 0.25.\n\nThe p-value is the upper tail of chi-squared (DescTools computes `1 - pchisq` for a table, which is 0 below about\n1e-16). G is summed as a deviance, without the cancellation of the plain sum. The result also has the Freeman-Tukey\ndeviates `ftResiduals`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "gTest",
+      "source": "src/htest/tableTests.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\ngTest([[12, 5], [7, 9]]).statistic;                      // 2.4600430077307167\ngTest([[12, 5], [7, 9]], { correct: \"williams\" }).pValue; // 0.12530270793206313\ngTest([10, 20, 30], { p: [0.2, 0.3, 0.5] }).pValue;      // 0.7527706003419717\n```"
+      ],
+      "returns": [
+        "The test result, with `statisticName` `\"G\"`; see {@link GTestResult}."
+      ],
+      "throws": [
+        "RangeError for negative or non-finite counts, a total of 0, fewer than 2 counts, `p` of the wrong length,\nnegative or not summing to 1, `\"yates\"` for anything but a 2 x 2 table or two counts, and `\"williams\"` for a\ntable with an empty row or column."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestAprop.test.ts",
+      "test/tableTests.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/gTest.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/tableTests.test.ts",
+        "fixture": "test/fixtures/gTest.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestAprop",
+        "rFunction": "GTest",
+        "cases": 62
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

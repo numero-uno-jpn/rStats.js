@@ -1,0 +1,184 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.anova",
+    "name": "anova",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fit",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "LmFormulaResult",
+            "description": "A fit from {@link lm } (or {@link aov } without `Error()`) with a formula.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "fits",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "LmFormulaResult[]",
+            "description": "More fits to compare with the first.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(fit: LmFormulaResult, ...fits: LmFormulaResult[]): AnovaTable",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Analysis of variance of linear models fitted from a formula. Equivalent to R's `anova()`. With one fit, the table of sequential (type I) sums\nof squares, equivalent to R's `anova(fit)`: one row per term (the intercept left out), in the order of the model,\nand `Residuals`. With several fits, the comparison of the models in the order given, equivalent to R's\n`anova(fit1, fit2, ...)`: columns `Res.Df`, `RSS`, `Df`, `Sum of Sq`, `F`, `Pr(>F)`, the F tests scaled by the\nresidual mean square of the model with the fewest residual degrees of freedom.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "anova",
+      "source": "src/models/anovaSequential.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Linear models and ANOVA"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [4.2, 5.1, 6.3, 5.8, 7.9, 8.4], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nconst t = anova(lm(\"y ~ g\", data));\nt.rowNames; // [\"g\", \"Residuals\"]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/anova.test.ts",
+      "test/anovaLm.test.ts",
+      "test/check1351Fixes-p3v.test.ts",
+      "test/debug144.test.ts",
+      "test/degenerate134-models.test.ts",
+      "test/etaSquared.test.ts",
+      "test/fitState.test.ts",
+      "test/fix135-models.test.ts",
+      "test/format.test.ts",
+      "test/fuzz135-models.test.ts",
+      "test/fuzz1351-tests-Bes.test.ts",
+      "test/guide01.test.ts",
+      "test/issue350.test.ts",
+      "test/issue509.test.ts",
+      "test/nist.test.ts",
+      "test/review32.test.ts",
+      "test/review34.test.ts",
+      "test/review39.test.ts",
+      "test/review60.test.ts",
+      "test/reviewModels14.test.ts",
+      "test/scaleInvarianceAll.test.ts",
+      "test/scaleInvarianceModels.test.ts",
+      "test/warningHandler.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/etaSquared.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/etaSquared.test.ts",
+        "fixture": "test/fixtures/etaSquared.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

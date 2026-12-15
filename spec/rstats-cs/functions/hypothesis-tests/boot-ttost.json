@@ -1,0 +1,470 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.boot-ttost",
+    "name": "bootTTOST",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-vector",
+            "required": true,
+            "tsType": "Sample",
+            "description": "Sample (NaN values are dropped; for paired samples, the pairs with a NaN).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "numeric-vector",
+            "required": false,
+            "tsType": "Sample | undefined",
+            "description": "Second sample (omit for one sample).",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "BootTTOSTOptions",
+            "default": {},
+            "description": "See {@link BootTTOSTOptions}; the bounds are required.",
+            "options": [
+              {
+                "id": "eqb",
+                "type": "numeric-scalar-or-vector",
+                "required": false,
+                "tsType": "number | readonly number[]",
+                "description": "The bounds: a number `e` for `(-|e|, |e|)`, or two numbers `[low, high]` (in either order).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "lowEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The lower bound (with `highEqbound`, where `eqb` is not given).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "highEqbound",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The upper bound (with `lowEqbound`, where `eqb` is not given).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "hypothesis",
+                "type": "string",
+                "required": false,
+                "tsType": "\"EQU\" | \"MET\" | (string & {})",
+                "defaultExpression": "EQU",
+                "description": "`\"EQU\"` (default): equivalence, the effect lies inside the bounds; `\"MET\"`: minimal effect, outside them.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "paired",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples (the pairs are resampled together). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "varEqual",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Two samples: pooled variance (Student's t) instead of Welch's, in the observed and the resampled t. Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "alpha",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.05,
+                "description": "The level of each one-sided test, in (0, 0.5); the intervals are 1 − 2 alpha intervals. Default `0.05`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "mu",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The difference (or mean) of the two-sided test (the `tTest` row), subtracted from the effect. Default `0`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "eqboundType",
+                "type": "string",
+                "required": false,
+                "tsType": "\"SMD\" | \"raw\" | (string & {})",
+                "defaultExpression": "raw",
+                "description": "`\"raw\"` (default): the bounds are in the units of the data; `\"SMD\"`: in units of the standardised difference.",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "biasCorrection",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": true,
+                "description": "Hedges' small-sample correction J of the standardised difference (g instead of d). Default `true`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "rmCorrection",
+                "type": "boolean",
+                "required": false,
+                "tsType": "boolean",
+                "default": false,
+                "description": "Paired samples: standardise by the SD of the differences over sqrt(2(1 − r)) (d_rm). Default `false`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "glass",
+                "type": "string",
+                "required": false,
+                "tsType": "\"glass1\" | \"glass2\" | (string & {})",
+                "description": "`\"glass1\"` or `\"glass2\"`: Glass's delta, standardised by the SD of the first or second sample.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "R",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 1999,
+                "description": "The number of bootstrap replicates, an integer from 2 to 2^24. Default `1999`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "bootCi",
+                "type": "string",
+                "required": false,
+                "tsType": "\"basic\" | \"perc\" | \"stud\" | (string & {})",
+                "defaultExpression": "stud",
+                "description": "The bootstrap interval of the raw effect and of the standardised difference: `\"stud\"` (default, studentized),\n`\"basic\"` or `\"perc\"` (percentile).",
+                "provenance": {
+                  "defaultExpression": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: Sample, y?: Sample, options?: BootTTOSTOptions): BootTTOSTResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Two one-sided tests (TOST) of equivalence, or minimal-effect tests, by the bootstrap of the t statistic, for one\nsample, two samples or paired samples, with bootstrap intervals of the raw effect and of the standardised mean\ndifference. Equivalent to `TOSTER::boot_t_TOST()` in R.\n\nThe observed tests are those of {@link tTOST} (the effect is the difference minus `mu`; Welch's, pooled with\n`varEqual`, paired or one-sample t): t0 against `mu`, tL and tU against the bounds. The resamples are drawn as\nTOSTER does, so that the same seed gives the same resamples as R: R × n draws of each sample at once with the\nreplicate b taking the draws b, b + R, b + 2R, ... (one and two samples; the second sample after the first), or n\ndraws of the pairs per replicate (paired). Each resample is moved to the null as in Efron and Tibshirani's algorithm\n16.2 (each group's mean replaced by the mean of both groups; for one sample and pairs, the mean subtracted) and\nstudentized by its own standard error: T* = (d* − d) / se*. The p-values are proportions of the R replicates: of\nT* > tL and T* < tU (EQU; reversed for MET) and 2 min(#(T* ≤ t0), #(T* > t0)) / R for the two-sided test.\n\nThe intervals (1 − 2 alpha) of the raw effect and of the standardised difference (that of tTOST with the\nstandard error of its `\"z\"` interval) are studentized (`\"stud\"`: the quantiles of (θ* − θ)/se* by interpolation on\nthe normal scale, Davison and Hinkley 1997, eq. 5.8), basic (the same quantiles of θ*) or percentile (`\"perc\"`:\ntype-7 quantiles of θ*), as TOSTER; the standard errors are the standard deviations of the replicates.\n\nDifferences from TOSTER (oracle/methodcomparison-behaviour.md, section 4.6): TOSTER computes each resample's\nvariance about its mean moved to the null instead of about its own mean, so that its statistic depends on the\nlocation of the data (one sample and pairs) or on the observed difference (two samples); rStats.js studentizes each\nresample by its own standard error (Efron and Tibshirani; pooled where `varEqual`, as TOSTER). The p-values\ntherefore differ from TOSTER's; the resamples, replicates and intervals are the same. As tTOST, `mu` is subtracted\neverywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus\nmu); `glass` and `rmCorrection` apply to the standardised difference as in\ntTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose\ndifference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); TOSTER's notes\nare warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "bootTTOST",
+      "source": "src/htest/tostExtra.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nsetSeed(11);\nconst r = bootTTOST([5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1], [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0], { eqb: 0.5 });\nr.pValue;      // 0.06953476738369184 (139 of the 1999 replicates)\nr.raw.confInt; // [-0.1659689404902429, 0.5384665727426762] (90%, studentized)\n```"
+      ],
+      "returns": [
+        "See {@link BootTTOSTResult}."
+      ],
+      "throws": [
+        "The errors of {@link tTOST}; RangeError for an `R` that is not an integer from 2 to 2^24 or an unknown\n`bootCi`."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/bootTTOST.test.ts",
+      "test/bootTTOSTEdge.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/bootTTOST.json",
+      "test/fixtures/fuzz1351/tests.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/bootTTOST.test.ts",
+        "fixture": "test/fixtures/bootTTOST.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-boottost",
+        "rFunction": "boot_t_TOST",
+        "cases": 437
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

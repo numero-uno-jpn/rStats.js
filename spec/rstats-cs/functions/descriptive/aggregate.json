@@ -1,0 +1,275 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.descriptive.aggregate",
+    "name": "aggregate",
+    "area": "descriptive",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "formula",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "Formula describing the response columns and grouping variables.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "data",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame containing the formula variables.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "fun",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(values: number[]) => AggregateValue",
+            "description": "Function applied to each group's values in each response column.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "sig-02",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame whose numeric columns are summarised.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "by",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Readonly<Record<string, GroupingLabels>>",
+            "description": "Named grouping-label columns, one label per row.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "fun",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "(values: number[]) => AggregateValue",
+            "description": "Function applied to each group's values in each response column.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The function applied to the values of each group, as a data frame. Equivalent to R's `aggregate()`.\n\nFormula form, `aggregate(formula, data, fun)`: `\"y ~ g\"`, `\"y ~ g + h\"`, `\"cbind(y, z) ~ g\"` or `\". ~ g\"` (every\ncolumn not on the right). The grouping variables are all the variables of the right-hand side in order of first\nappearance, whatever its operators (`\"y ~ g:h\"` and `\"y ~ g * h\"` group by g and h); `\"y ~ .\"` groups by every\ncolumn not summarised, and `\"y ~ 1\"` gives one row without a grouping column. The rows with a missing value in any\nvariable of the formula are dropped first. Data frame form, `aggregate(x, by, fun)`: the columns of `x` summarised\nby the label columns of `by` (its keys name them); only the rows with a missing label are dropped, so `fun` sees the\nmissing values of `x`.\n\nThe result has the grouping columns first (with the labels as in the data), then one column per summarised column,\nand one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1\nvalues, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).\nData-frame form of aggregation by one or more label columns.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "data-frame",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "aggregate",
+      "source": "src/data/grouping.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data frames"
+      ],
+      "examples": [
+        "```ts\naggregate(\"y ~ g\", { y: [1, 2, 3, 4], g: [\"b\", \"a\", \"b\", \"a\"] }, mean); // { g: [\"a\", \"b\"], y: [3, 2] }\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/argumentErrorTypes.test.ts",
+      "test/formatData.test.ts",
+      "test/fuzz1351-descriptive-tables.test.ts",
+      "test/grouping.test.ts",
+      "test/guide.test.ts",
+      "test/issue35.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/grouping.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/grouping.test.ts",
+        "fixture": "test/fixtures/grouping.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-tables",
+        "rFunction": "aggregate",
+        "cases": 29
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-model",
+        "rFunction": "aggregate",
+        "cases": 18
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -16,7 +16,11 @@
             "position": 1,
             "type": "numeric-vector",
             "required": true,
-            "description": "Ordered numeric observations."
+            "description": "Ordered numeric observations.",
+            "tsType": "Sample",
+            "provenance": {
+              "tsType": "typescript"
+            }
           },
           {
             "id": "options",
@@ -31,18 +35,34 @@
                 "type": "integer",
                 "required": false,
                 "default": 1,
-                "description": "Positive integer lag."
+                "description": "Positive integer lag.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               },
               {
                 "id": "differences",
                 "type": "integer",
                 "required": false,
                 "default": 1,
-                "description": "Positive integer number of passes."
+                "description": "Positive integer number of passes.",
+                "tsType": "number",
+                "provenance": {
+                  "tsType": "typescript"
+                }
               }
-            ]
+            ],
+            "tsType": "DiffOptions",
+            "provenance": {
+              "tsType": "typescript"
+            }
           }
-        ]
+        ],
+        "tsSignature": "(x: Sample, options?: DiffOptions): number[]",
+        "provenance": {
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -102,7 +122,14 @@
     "typescript": {
       "status": "implemented",
       "symbol": "diff",
-      "source": "src/descriptive/basic.ts"
+      "source": "src/descriptive/basic.ts",
+      "subpaths": [
+        ".",
+        "./descriptive"
+      ],
+      "provenance": {
+        "subpaths": "typescript"
+      }
     }
   },
   "verification": {
@@ -112,6 +139,43 @@
       "test/degenerate134-descriptive.test.ts"
     ],
     "fixtures": [],
-    "oracle": []
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/descriptive.test.ts",
+        "fixture": "test/fixtures/diff.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "diff",
+        "cases": 92
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-vec",
+        "rFunction": "diff",
+        "cases": 14
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Descriptive statistics"
+      ],
+      "examples": [
+        "```ts\ndiff([1, 4, 9, 16]);                     // [3, 5, 7]\ndiff([1, 4, 9, 16], { differences: 2 }); // [2, 2]\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
   }
 }

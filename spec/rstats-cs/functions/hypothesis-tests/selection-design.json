@@ -1,0 +1,253 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.selection-design",
+    "name": "selectionDesign",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "options",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "SelectionDesignOptions",
+            "description": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics.",
+            "options": [
+              {
+                "id": "p",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The response rate of the k − 1 inferior arms.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "D",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The difference D of the best arm's response rate, p + D.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "k",
+                "type": "number",
+                "required": true,
+                "tsType": "number",
+                "description": "The number of arms (at least 2).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "n",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The number of patients per arm: given, the probability of a correct selection is computed.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "probability",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The target probability of a correct selection when `n` is left out: the smallest n reaching it is found. Default\n0.90.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 10000,
+                "description": "The largest n tried when solving for n. Default 10000.",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(options: SelectionDesignOptions): SelectionDesignResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The randomized phase II selection design (Simon, Wittes and Ellenberg 1985): k arms of n patients each, k − 1 with\nresponse rate p and the best with p + D; the arm with the most responses is selected, ties broken at random. Gives\nthe probability of selecting the best arm for a given n, or the smallest n ≥ 1 whose probability reaches the target\n(default 0.90).\n\nNot an R function. EZR's selection design counts the tie in which no arm has a response as a failure; here it is\nbroken at random like every other tie, as in the paper.\n\nThe probability is Σ_x P(X* = x) Σ_j C(k−1, j) P(X = x)^j P(X < x)^(k−1−j) / (j + 1), a sum over the best arm's\nnumber of responses (exact, not by simulation). It need not increase with n at every step, so n is the first\nthat reaches the target, found by trying n = 1, 2, ... up to `nMax`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "selectionDesign",
+      "source": "src/htest/selectionDesign.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Effect sizes and power"
+      ],
+      "examples": [
+        "```ts\nselectionDesign({ p: 0.2, D: 0.15, k: 3 }).n; // 44\nselectionDesign({ p: 0.2, D: 0.15, k: 3, n: 20 }).probability; // 0.7695876916937201\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/guide15.test.ts",
+      "test/ssize144.test.ts",
+      "test/tests1443e.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/ssize144.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/ssize144.test.ts",
+        "fixture": "test/fixtures/ssize144.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

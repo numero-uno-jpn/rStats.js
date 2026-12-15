@@ -1,0 +1,159 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.models.glm-nb-anova",
+    "name": "glmNbAnova",
+    "area": "regression",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "fits",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "rest": true,
+            "tsType": "(GlmNbFormulaResult | GlmNbResult)[]",
+            "description": "Two or more fits of {@link glmNb} to the same responses.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "rest": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(...fits: (GlmNbFormulaResult | GlmNbResult)[]): GlmNbAnovaResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Likelihood ratio tests between nested negative binomial fits, each with its own estimate of theta. Equivalent to\nR's `MASS::anova.negbin()`. That is `anova(fit1, fit2, ...)` of `glm.nb` fits. The fits are ordered by their\nresidual degrees of freedom (largest first), and each is tested against the one before. Two fits with the same\nresidual degrees of freedom give df 0 and the p value 0 for a positive statistic, as R. For the sequential table\nof one fit (theta held), use `glmAnova`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmNbAnova",
+      "source": "src/models/glmNb.ts",
+      "subpaths": [
+        "./regression"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Generalized linear models"
+      ],
+      "examples": [
+        "```ts\nconst data = { y: [0, 3, 1, 9, 4, 20, 2, 0, 7, 31], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };\nglmNbAnova(glmNb(\"y ~ 1\", data), glmNb(\"y ~ x\", data)).rows[1].pValue; // 0.06076\n```"
+      ],
+      "throws": [
+        "TypeError if fewer than two fits are given or one is not a fit of `glmNb`.",
+        "RangeError if the fits do not have the same number of observations."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-regression-glmnb.test.ts",
+      "test/glmnb142.test.ts",
+      "test/glmnb142edge.test.ts",
+      "test/guide13.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/regression.json",
+      "test/fixtures/glmnb142.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/glmnb142.test.ts",
+        "fixture": "test/fixtures/glmnb142.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/regression.json",
+        "experiment": "fuzz1351-regression-glmnb",
+        "rFunction": "anova.negbin",
+        "cases": 81
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

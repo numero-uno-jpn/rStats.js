@@ -1,0 +1,271 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.io.read-xpt",
+    "name": "readXpt",
+    "area": "io",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "bytes",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "FileBytes",
+            "description": "- the file's bytes",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ReadSasOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "encoding",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "description": "The character encoding of the strings (haven's `encoding` of read_sas; read_xpt has none): R's and iconv's names\n(\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\", \"latin1\") or TextDecoder's, or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP, the one\nthe strings' bytes fit (a few broken bytes are read as U+FFFD with a warning; windows-1252 when none fits). By\ndefault the encoding a .sas7bdat file declares, else (a transport file declares none) as `\"auto\"`; a file that\ndeclares UTF-8 with strings that are not is read as `\"auto\"` too, with a warning. Not in R: the automatic choice\n(haven reads a transport file's Shift_JIS strings as broken UTF-8).",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "colSelect",
+                "type": "string-vector",
+                "required": false,
+                "tsType": "readonly string[]",
+                "description": "The columns to read, by name (haven's `col_select` with names). The columns come in the file's order, as haven\ngives them. An unknown name is an error.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "skip",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0,
+                "description": "The number of rows to skip at the start (haven's `skip`; a negative number is 0, as in haven). Default 0",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "nMax",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "description": "The most rows to read (haven's `n_max`; a negative number or Infinity reads all, as in haven). Default all",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "dates",
+                "type": "string",
+                "required": false,
+                "tsType": "\"iso\" | \"number\"",
+                "description": "How dates, date-times and times are given: `\"number\"` (the default; days since 1970-01-01, seconds since\n1970-01-01 UTC, seconds, as R holds Date, POSIXct and hms) or `\"iso\"` (strings \"2026-12-07\",\n\"2026-12-07T12:34:56Z\", \"12:34:56\"; a fraction of a second when there is one)",
+                "acceptedValues": [
+                  "number",
+                  "iso"
+                ],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "description"
+            ]
+          }
+        ],
+        "tsSignature": "(bytes: FileBytes, options?: ReadSasOptions): DataFileResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Reads a SAS transport file (`.xpt`, version 5 or 8, told apart by its header), as haven's `read_xpt` does: the\nfirst member's data, labels and formats, with dates, date-times and times converted as in {@link readSas}.\n\nWhen the file ends in blanks that could be either padding or rows whose values are all blank strings, they are\nread as padding, as haven reads them, and a warning says so. Equivalent to `haven::read_xpt()` in R.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "readXpt",
+      "source": "src/io/haven.ts",
+      "subpaths": [
+        "./io"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Data files"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-io-haven.test.ts",
+      "test/io/debug144-io.test.ts",
+      "test/io/demoSamples.test.ts",
+      "test/io/haven.test.ts",
+      "test/io/io136.test.ts",
+      "test/io/japanese.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/io.json",
+      "test/fixtures/io-haven.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/io/haven.test.ts",
+        "fixture": "test/fixtures/io-haven.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/io.json",
+        "experiment": "fuzz1351-io-haven",
+        "rFunction": "read_xpt",
+        "cases": 130
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

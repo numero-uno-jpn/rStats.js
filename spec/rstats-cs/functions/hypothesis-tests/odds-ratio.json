@@ -1,0 +1,218 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.hypothesis.odds-ratio",
+    "name": "oddsRatio",
+    "area": "hypothesis-tests",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "table",
+            "position": 1,
+            "type": "matrix",
+            "required": true,
+            "tsType": "readonly Counts[]",
+            "description": "A 2 x 2 table of counts as an array of rows.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "OddsRatioOptions",
+            "default": {},
+            "description": "See {@link OddsRatioOptions}.",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | OddsRatioMethod",
+                "description": "`\"midp\"` (the default: median-unbiased estimate and mid-p exact interval), `\"fisher\"` (conditional MLE and\nFisher's exact interval), `\"wald\"` or `\"score\"` (epiR's score interval). Unambiguous abbreviations accepted.",
+                "provenance": {
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "pending": [
+                  "conditional",
+                  "constraints"
+                ]
+              }
+            ],
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(table: readonly Counts[], options?: OddsRatioOptions): OddsRatioResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Odds ratio of a 2 x 2 table with its confidence interval and three p-values of independence. Equivalent to\n`epitools::oddsratio()` in R.\n\nThe table is in epitools' orientation: rows are the exposure (row 1 the reference level) and columns the outcome\n(column 1 without the disease); the odds ratio x11 x22 / (x12 x21) is the same for the transposed table.\n\nMethods (`method`): `\"midp\"` (the default, as epitools: the median-unbiased estimate and the mid-p exact interval\nfrom Fisher's noncentral hypergeometric distribution of x11 given the margins), `\"fisher\"` (the conditional MLE and\nthe exact interval of {@link fisherTest}), `\"wald\"` (the sample odds ratio and Woolf's interval on the log scale;\nas epitools, no zero-cell correction: a zero cell gives an estimate of 0 or Infinity and NaN for the limit that is\nnot defined) and `\"score\"` (the sample odds ratio and the score interval of epiR's `epi.2by2`, Miettinen-Nurminen\nwithout the factor N/(N - 1)). The mid-p and score limits are the roots of their equations to the precision of the\ndoubles (epitools solves with uniroot's tolerance on [0, 1000] and fails beyond and for zero cells; epiR steps by\n0.1%). With a zero cell the mid-p estimate and limits follow the conventions of exact2x2: 0 or Infinity at the end\nof the support.\n\n`pValue` has epitools' three p-values: the two-sided mid-p (twice the smaller one-sided mid-p value), Fisher's\nexact test and Pearson's chi-squared without continuity correction (with R's warning \"Chi-squared approximation may\nbe incorrect\" where an expected count is below 5).",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    },
+    "pending": [
+      "fields"
+    ]
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "oddsRatio",
+      "source": "src/htest/twoByTwo.ts",
+      "subpaths": [
+        ".",
+        "./tests"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Hypothesis tests"
+      ],
+      "examples": [
+        "```ts\nconst r = oddsRatio([[56, 14], [48, 32]]);\nr.estimate; // 2.6364237331551914\nr.confInt;  // [1.276159154292712, 5.670866460839431]\nr.pValue;   // { midp: 0.008449442679452648, fisher: 0.012521129749209155, chiSquare: 0.00804508136819659 }\n```"
+      ],
+      "returns": [
+        "See {@link OddsRatioResult}.\nLimits: the exact methods (`\"midp\"`, `\"fisher\"`) need the support of x11 given the margins (min(x11, x22) +\nmin(x12, x21) + 1 values) to be at most 2^23 (about 6 s), and `\"fisher\"` counts of at most 2^31 - 1 (as\n`fisherTest`); the p-values of every method need phyper within its 2^26 terms (counts up to about 1e12)."
+      ],
+      "throws": [
+        "TypeError if the table is not 2 x 2; RangeError for negative or non-integer counts, a table of zeros, a\nlevel outside (0, 1), an unknown method, or a table beyond the limits above."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/fuzz1351-tests-htestA2.test.ts",
+      "test/tests1443b.test.ts",
+      "test/twoByTwo.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/oddsRatio.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/twoByTwo.test.ts",
+        "fixture": "test/fixtures/oddsRatio.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-htestA2",
+        "rFunction": "oddsratio",
+        "cases": 121
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

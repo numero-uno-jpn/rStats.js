@@ -1,0 +1,335 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.distribution.set-seed",
+    "name": "setSeed",
+    "area": "distributions",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "seed",
+            "position": 1,
+            "type": "number",
+            "required": true,
+            "tsType": "number",
+            "description": "A 32-bit integer. Fractions are truncated toward zero.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(seed: number): void",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Seeds the random number generator. Equivalent to R's `set.seed()`.\n\nSeeds the current generator, R's default `RNGkind(\"Mersenne-Twister\", \"Inversion\", \"Rejection\")`\nunless {@link RNGkind} chose another, so every `r*` function and `sample`/`sampleInt` produce the\nsame numbers as in R after the same seed. R's `set.seed(seed, kind, sample.kind = ...)` is\n`RNGkind({ kind, sampleKind })` followed by `setSeed(seed)` (R itself does the same). As in R\nthere is a single global stream shared by all functions; if no seed is set, one is chosen from\nthe clock or `crypto.getRandomValues`.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "undefined",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions",
+      "warnings"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "setSeed",
+      "source": "src/random/rng.ts",
+      "subpaths": [
+        ".",
+        "./distributions"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Random numbers"
+      ],
+      "examples": [
+        "```ts\nsetSeed(1);\nrnorm(3); // [-0.6264538107423324, 0.18364332422208224, -0.8356286124100472]\n// R: set.seed(1); rnorm(3)\n```"
+      ],
+      "throws": [
+        "RangeError if `seed` is not finite or does not fit in a 32-bit integer."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/acf.test.ts",
+      "test/balance.test.ts",
+      "test/bootTTOST.test.ts",
+      "test/bootTTOSTEdge.test.ts",
+      "test/causalEdge.test.ts",
+      "test/check1351Fixes-p2.test.ts",
+      "test/check1351Fixes-p3a.test.ts",
+      "test/check1351Fixes-p3t.test.ts",
+      "test/check1351Fixes-p3u.test.ts",
+      "test/check1351Fixes.test.ts",
+      "test/chisq.test.ts",
+      "test/ciCoords.test.ts",
+      "test/cluster138.test.ts",
+      "test/core129distributions.test.ts",
+      "test/debug144-na-options.test.ts",
+      "test/degenerate134b-causal.test.ts",
+      "test/degenerate134c-dist.test.ts",
+      "test/degenerate134c-numla.test.ts",
+      "test/diag135RocEdge.test.ts",
+      "test/docExamples.test.ts",
+      "test/edge116117Third.test.ts",
+      "test/errors.test.ts",
+      "test/extradist.test.ts",
+      "test/fisher.test.ts",
+      "test/fuzz1351-causal-fns.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/fuzz1351-distributions-extra.test.ts",
+      "test/fuzz1351-distributions-random.test.ts",
+      "test/fuzz1351-multivariate-models.test.ts",
+      "test/fuzz1351-na-elem.test.ts",
+      "test/fuzz1351-numerics-nlm.test.ts",
+      "test/fuzz1351-numerics-optim.test.ts",
+      "test/fuzz1351-regression-mle.test.ts",
+      "test/fuzz1351-tests-Croc.test.ts",
+      "test/fuzz1351-tests-Ctdroc.test.ts",
+      "test/fuzz1351-tests-boottost.test.ts",
+      "test/fuzz1351-tests-cicoords.test.ts",
+      "test/fuzz1351-tests-htestA2fw.test.ts",
+      "test/fuzz1351-tests-roc.test.ts",
+      "test/fuzz1351-timeseries-arsim.test.ts",
+      "test/guide06.test.ts",
+      "test/guide07.test.ts",
+      "test/guide10.test.ts",
+      "test/guide11.test.ts",
+      "test/htestWarnings.test.ts",
+      "test/issue219.test.ts",
+      "test/issue233.test.ts",
+      "test/issue234.test.ts",
+      "test/issue278.test.ts",
+      "test/issue285.test.ts",
+      "test/issue286.test.ts",
+      "test/issue287.test.ts",
+      "test/issue30.test.ts",
+      "test/issue31.test.ts",
+      "test/issue336.test.ts",
+      "test/issue396.test.ts",
+      "test/issue405.test.ts",
+      "test/issue407.test.ts",
+      "test/issue408.test.ts",
+      "test/issue409.test.ts",
+      "test/issue410.test.ts",
+      "test/issue412.test.ts",
+      "test/issue413.test.ts",
+      "test/issue414.test.ts",
+      "test/issue420.test.ts",
+      "test/issue424.test.ts",
+      "test/issue425.test.ts",
+      "test/issue428.test.ts",
+      "test/issue475.test.ts",
+      "test/issue485.test.ts",
+      "test/issue488.test.ts",
+      "test/issue489.test.ts",
+      "test/issue90.test.ts",
+      "test/issue92.test.ts",
+      "test/issue93.test.ts",
+      "test/issue94.test.ts",
+      "test/kmeans.test.ts",
+      "test/linalg-invariants.test.ts",
+      "test/match.test.ts",
+      "test/mcreg.test.ts",
+      "test/mcregScale.test.ts",
+      "test/mediate.test.ts",
+      "test/mediationEdge.test.ts",
+      "test/mediationProcedures.test.ts",
+      "test/mixedInvGauss.test.ts",
+      "test/mixedSimulate.test.ts",
+      "test/multinomreg.test.ts",
+      "test/optim131edge.test.ts",
+      "test/optim131selfstart.test.ts",
+      "test/optimSANN.test.ts",
+      "test/options134.test.ts",
+      "test/random-kinds.test.ts",
+      "test/random.test.ts",
+      "test/rest133powerfree1way.test.ts",
+      "test/rest133tukey.test.ts",
+      "test/resultWarnings134c.test.ts",
+      "test/rev12.test.ts",
+      "test/rev24.test.ts",
+      "test/review18.test.ts",
+      "test/review19.test.ts",
+      "test/review20.test.ts",
+      "test/review21.test.ts",
+      "test/review48.test.ts",
+      "test/review50.test.ts",
+      "test/review58.test.ts",
+      "test/rocTest.test.ts",
+      "test/smooth130spline.test.ts",
+      "test/stepEdge.test.ts",
+      "test/tdroc119Edge.test.ts",
+      "test/tests128.test.ts",
+      "test/tests128edge.test.ts",
+      "test/tests1443d.test.ts",
+      "test/timeROC.test.ts",
+      "test/ts132arma.test.ts",
+      "test/ts132edge.test.ts",
+      "test/ts132fft.test.ts",
+      "test/ts132spectrum.test.ts",
+      "test/unknownOptions.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/fuzz1351/causal.json",
+      "test/fixtures/fuzz1351/descriptive.json",
+      "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/multivariate.json",
+      "test/fixtures/fuzz1351/na.json",
+      "test/fixtures/fuzz1351/numerics.json",
+      "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/fuzz1351/timeseries.json",
+      "test/fixtures/kmeans.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/kmeans.test.ts",
+        "fixture": "test/fixtures/kmeans.json"
+      }
+    ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/causal.json",
+        "experiment": "fuzz1351-causal-fns",
+        "rFunction": "mediate",
+        "cases": 120
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/descriptive.json",
+        "experiment": "fuzz1351-descriptive-basic",
+        "rFunction": "rank",
+        "cases": 89
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/distributions.json",
+        "experiment": "fuzz1351-distributions-random",
+        "rFunction": "set.seed",
+        "cases": 84
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/multivariate.json",
+        "experiment": "fuzz1351-multivariate-models",
+        "rFunction": "kmeans",
+        "cases": 220
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/na.json",
+        "experiment": "fuzz1351-na-elem",
+        "rFunction": "mvrnorm",
+        "cases": 6
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/numerics.json",
+        "experiment": "fuzz1351-numerics-nlm",
+        "rFunction": "constrOptim",
+        "cases": 950
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-cicoords",
+        "rFunction": "ci.coords",
+        "cases": 79
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Ctdroc",
+        "rFunction": "confint.timeROC",
+        "cases": 63
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-Ctdroc",
+        "rFunction": "plotAUCcurve",
+        "cases": 73
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/tests.json",
+        "experiment": "fuzz1351-tests-roc",
+        "rFunction": "roc.test",
+        "cases": 174
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/timeseries.json",
+        "experiment": "fuzz1351-timeseries-arsim",
+        "rFunction": "arima.sim",
+        "cases": 99
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "fuzz": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}
