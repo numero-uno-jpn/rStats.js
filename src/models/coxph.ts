@@ -818,6 +818,8 @@ export function coxph(
  * @param formula A formula such as `"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)"`.
  * @param data The data frame: an object of columns.
  *
+ * @param options See {@link CoxphFormulaOptions}.
+ *
  * @example
  * ```ts
  * const d = { time: [5, 3, 8, 1, 9, 4], status: [2, 2, 1, 2, 1, 2], x: [1.2, 0.3, -0.5, 2, 0.7, 0.1] };
