@@ -240,7 +240,27 @@ const PO_TABLE: Record<"demean" | "plain", number[][]> = {
  *
  * @category Time series
  */
-export function poTest(x: readonly (readonly number[])[], options: { demean?: boolean; lshort?: boolean } = {}): TseriesTest {
+/** Options of {@link poTest}. */
+interface PoTestOptions {
+  /** Include an intercept when regressing the first series on the remaining series. Default true. */
+  demean?: boolean;
+  /** Use the short lag-truncation rule (division by 100); false uses division by 30. Default true. */
+  lshort?: boolean;
+}
+
+/** Options of {@link terasvirtaTest}. */
+interface TerasvirtaTestOptions {
+  /** Number of autoregressive lags. Default 1. */
+  lag?: number;
+  /** Reference distribution for the test statistic: chi-squared (default) or F. */
+  type?: "Chisq" | "F";
+  /** Center and scale the series before constructing lag products. Default true. * @param x Multivariate time series as a matrix of observations by variables (2 to 6 columns).
+ * @param options See {@link PoTestOptions}.
+ */
+  scale?: boolean;
+}
+
+export function poTest(x: readonly (readonly number[])[], options: PoTestOptions = {}): TseriesTest {
   checkOptions(options, PO_TEST_KEYS, "poTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const X1 = x.map((r) => finite(r, "poTest")); const n = X1.length; const k = X1[0]?.length ?? 0;
@@ -336,9 +356,11 @@ function nonlinearityResult(n: number, m: number, df: number, ssr0: number, ssr1
  * F on (df, n - lag - df) (log 14). The series is standardised when `scale` (default).
  * Equivalent to `tseries::terasvirta.test()` in R. A lag below 1 is an error and a constant series gives NaN, as R.
  *
+ * @param x Numeric univariate time series.
+ * @param options See {@link TerasvirtaTestOptions}.
  * @category Time series
  */
-export function terasvirtaTest(x: readonly number[], options: { lag?: number; type?: "Chisq" | "F"; scale?: boolean } = {}): TseriesTest {
+export function terasvirtaTest(x: readonly number[], options: TerasvirtaTestOptions = {}): TseriesTest {
   checkOptions(options, TERASVIRTA_TEST_KEYS, "terasvirtaTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "terasvirtaTest"); const lag = options.lag ?? 1;
