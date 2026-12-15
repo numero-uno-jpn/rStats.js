@@ -1,10 +1,11 @@
 # UI 自動生成サンプル
 
-このサンプルは、生成済み UI metadata から `mean`、`tTest` formula overload、`princomp`、`princompPredict` の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
+このサンプルは、生成済み UI metadata から `mean`、`tTest` formula overload、LMM / GLMM の推定・比較、`princomp`、`princompPredict` の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
 
 - `mean`: built-in numeric-vector input
 - `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
-- `lmer`: DataFrame adapter で反復測定データを選び、混合モデル fit を作成
+- `lmer` / `lmerAnova`: DataFrame adapter で反復測定データを選び、入れ子の2モデルを推定して multi-fit picker から尤度比比較を実行
+- `glmer` / `glmerAnova`: binomial の grouped data で入れ子の GLMM を推定し、multi-fit picker から尤度比比較を実行
 - `emmeans`: `model-registry.ts` の kind registry を通じ、元の lmer fit object を選び、推定周辺平均を計算
 - `princomp` / `varimax`: 同じ `matrix-picker` adapter で観測データ行列と矩形の因子負荷量行列を入力
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
@@ -132,7 +133,12 @@ In the current generated inventory, 156 of the 166 model-result-picker controls 
 The sample also provides `createModelResultMultiPickerAdapter` for array-of-fits overloads. It filters candidates by the overload-specific allowlist, preserves the original fitted-object references, returns selections in registry order, and marks fewer than the required minimum (two by default) as invalid. It is covered by the adapter test suite; the `lmerAnova` / `glmerAnova` comparison forms have not yet been added to the visible demo.
 
 
-The visible lmerAnova example fits two nested LmerResult objects from the same data and feeds them through the multi-select adapter into the array overload. REML fits are refitted with ML by the function's default comparison behavior. The fits control uses the multi-select adapter; the optional names array remains an editable JSON array. The adapter does not emit onChange during initial rendering, avoiding recursive form renders.
+The visible `lmerAnova` and `glmerAnova` forms fit nested models on the same data object and pass the original fit references through the multi-select adapter to each array overload. LMM REML fits are refitted with ML by the default comparison behavior. The adapter enforces the two-fit minimum and does not emit onChange during initial rendering.
 
 
-The glmerAnova form uses the documented binomial example data and compares the nested formulas `y ~ x + (1 | g)` and `y ~ x + f + (1 | g)`. Both fits share the same data object, response, family, link, and other comparison-relevant options. The GLMM registry is separate from the LMM registry so that the picker does not offer fits built on a different data object; the allowlist still permits glmer/lmer/glm for future compatible registrations. GLMM fits are also included in the emmeans picker.
+The GLMM registry is separate from the LMM registry so that the picker does not offer fits built on a different data object. The GLMM comparison allowlist follows the public overload contract (`glmer`, `lmer`, `glm`), while the sample itself registers only the two compatible GLMM fits.
+
+
+### Mixed-model comparison regression tests
+
+`test/ui-mixed-integration.test.ts` fits the same nested LMM / GLMM examples used by the sample, invokes each comparison overload through `invokeUiFunction`, and checks finite likelihood-ratio statistics and p-values. It also exercises the multi-fit adapter's selection validity, allowed-kind filtering, registry ordering, and object identity. `test/ui-generated-app.browser.mjs` drives the actual sample in Chromium, including the zero / one / two selection states and both comparison actions; the UI metadata workflow runs both test files after building the example.
