@@ -745,7 +745,7 @@ async function testPower(page) {
   // its examples, and those of the other tabs that call its functions
   const ids = await page.$$eval(`${tid("panel-power")} [data-testid="example-card"]`, (cs) => cs.map((c) => c.dataset.id));
   const own = all.filter((e) => e.tab === "power").map((e) => e.id);
-  check("power: its 9 examples", own.length === 9 && own.every((id) => ids.includes(id)), ids.join());
+  check("power: its 14 examples", own.length === 14 && own.every((id) => ids.includes(id)), ids.join());
   check("power: the examples of other tabs that call its functions", ["roc-partial-var-power", "free1way-power-133"].every((id) => ids.includes(id)), ids.join());
   // the moved examples are no longer on the tests tab (nor survival's on the survival tab)
   const testIds = await page.$$eval(`${tid("panel-tests")} [data-testid="example-card"]`, (cs) => cs.map((c) => c.dataset.id));
