@@ -7,7 +7,7 @@ import { formatCode } from "./codeFormat.js";
 import { makeRunner } from "./exampleEval.js";
 import { loadDataset } from "./datasetSource.js";
 
-export const TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
+export const TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "power", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots"];
 
 /** Parses one of R's "%.17g" strings. */
 export function parseR(s) {
@@ -330,12 +330,17 @@ function card(ctx, entry) {
 /** The code of an example without its string literals (so that a formula's "bs(x)" is not a call) */
 const codeOnly = (js) => js.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""');
 
-/** Whether an example is shown on a tab: its own, and on the smoothing tab also those that call a smoothing function */
+/**
+ * Whether an example is shown on a tab: its own, and on a tab with names of its own (ctx.crossTab: the smoothing
+ * functions, the sample size and power functions) also the examples of other tabs that call one of them, so that a tab
+ * gathers its functions' examples without moving them from the tab of their main subject
+ */
 function inTab(ctx, ex, tab) {
   if (ex.tab === tab) return true;
-  if (tab !== "smoothing" || !ctx.smoothingNames?.size) return false;
+  const names = ctx.crossTab?.[tab];
+  if (!names?.size) return false;
   const code = codeOnly(ex.js);
-  return [...ctx.smoothingNames].some((n) => new RegExp(`(?<![.\\w])${n}\\(`).test(code));
+  return [...names].some((n) => new RegExp(`(?<![.\\w])${n}\\(`).test(code));
 }
 
 /** How to read an example's card: what each part is and what the labels mean (closed until opened) */

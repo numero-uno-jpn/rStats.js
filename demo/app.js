@@ -12,6 +12,7 @@ import { createTestsTab } from "./tests.js";
 import { createLinalgTab } from "./linalg.js";
 import { createPlotsTab } from "./plots.js";
 import { createAreaTab } from "./areas.js";
+import { POWER_NAMES } from "./powerForms.js";
 import { createDescriptiveTab } from "./descriptive.js";
 import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
@@ -57,14 +58,14 @@ function useRelease(version) {
 }
 useRelease(VERSION);
 
-const ALL_TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
+const ALL_TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "power", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
 /**
  * Tabs that need functions newer than some builds: shown only when the loaded build has them (the area tabs need
  * their area files, which older builds lack: mixed and regression from 1.7.0, timeseries from 1.11.0, causal from
  * 1.12.0, plot from 1.21.0, smoothing from 1.30.0, io from 1.36.0; the Sample datasets tab reads its files with io's
- * readCsv)
+ * readCsv; the Sample size and power tab is in every release from 1.44.0, with powerTTest as its sign)
  */
-const NEEDS = { files: "readCsv", datasets: "readCsv", descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
+const NEEDS = { files: "readCsv", datasets: "readCsv", descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match", power: "powerTTest" };
 let TAB_IDS = ALL_TABS;
 
 const statusEl = document.getElementById("status");
@@ -189,6 +190,7 @@ function buildTabs(ctx) {
     special: createSpecialTab,
     random: createRandomTab,
     tests: createTestsTab,
+    power: (c) => createAreaTab(c, "power"),
     linalg: createLinalgTab,
     plots: createPlotsTab,
     models: (c) => createAreaTab(c, "models"),
@@ -319,8 +321,9 @@ async function start() {
     display: display ?? {},
     rResults: rResults?.results ? rResults : null,
     refreshers: [],
-    // the functions only the smoothing area has: the smoothing tab shows the examples that call them
-    smoothingNames,
+    // the tabs that also show the examples of other tabs calling their functions: the functions only the smoothing area
+    // has, and the sample size and power functions (demo/powerForms.js) of the loaded build
+    crossTab: { smoothing: smoothingNames, power: new Set(POWER_NAMES.filter((n) => n in lib)) },
     importLine: (names) => {
       const unique = [...new Set(names)];
       const fromMixed = unique.filter((n) => mixedNames.has(n));

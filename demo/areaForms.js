@@ -7,8 +7,12 @@
 //   code(d) -> { r, js } (after the data declarations), view(result, d) -> Node }.
 // Input kinds: vec (numbers), strs (words), num, int, select (options), check, mat (a matrix, one row per line), csv
 // (a header line and rows: a data frame; numeric columns become numbers).
+// Optional parts (the forms of the Sample size and power tab, demo/powerForms.js): a spec's `title` names it in the list
+// by forms.<id>.title instead of its id; an input's `when(d)` (d: the values of the selects) shows it only when true,
+// as the inputs of one "solve for" choice; a select's `optionI18n` (a key prefix) translates its options.
 
 import { t } from "./i18n.js";
+import { POWER } from "./powerForms.js";
 import {
   checkbox, codePanel, debounce, errorBox, field, fmt, h, jsArr, jsMat, jsNum, jsStr, jsonDetails, parseMatrix, parseNumber, parseNumbers,
   rMat, rNum, rStr, rVec, select, setChildren, table, textArea, textInput,
@@ -76,15 +80,18 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
   const view = h("div", { class: "output", "data-testid": `${key}-view` });
   const jsonHost = h("div");
   const code = codePanel(`${key}-code`);
-  const which = select(available.map((s) => ({ value: s.id, text: s.id })), { testid: `${key}-fn`, onChange: () => change() });
+  const which = select(available.map((s) => (s.title ? { value: s.id, i18n: `forms.${s.id}.title` } : { value: s.id, text: s.id })), { testid: `${key}-fn`, onChange: () => change() });
   const desc = h("p", { class: "hint", "data-testid": `${key}-desc` });
   const inputsHost = h("div", { class: "forms-inputs" });
   const run = debounce(update, 150);
   let spec = available[0];
   let controls = {};
+  // the field of each input and the rows they are laid out in (shown or hidden by the inputs' `when`)
+  let fields = {};
+  let rowEls = [];
 
   function control(i) {
-    if (i.kind === "select") return select(i.options.map((o) => ({ value: String(o), text: String(o) })), { value: String(i.def), testid: `${key}-${i.key}`, onChange: update });
+    if (i.kind === "select") return select(i.options.map((o) => (i.optionI18n ? { value: String(o), i18n: `${i.optionI18n}.${o}` } : { value: String(o), text: String(o) })), { value: String(i.def), testid: `${key}-${i.key}`, onChange: update });
     if (i.kind === "check") return checkbox(null, { checked: i.def, testid: `${key}-${i.key}`, onChange: update });
     if (i.kind === "mat" || i.kind === "csv") {
       const ta = textArea({ value: i.def, rows: i.rows ?? 6, testid: `${key}-${i.key}`, onInput: run });
@@ -99,6 +106,7 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
     desc.textContent = t(`forms.${spec.id}.desc`);
     desc.dataset.i18n = `forms.${spec.id}.desc`;
     controls = {};
+    fields = {};
     const rows = [];
     let pair = [];
     const flush = () => {
@@ -115,9 +123,11 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
         box.el.querySelector("span").textContent = t(`forms.lbl.${i.label}`);
         controls[i.key] = box.input;
         rows.push(h("div", { class: "checks" }, box.el));
+        fields[i.key] = box.el;
         continue;
       }
       const f = field(`forms.lbl.${i.label}`, c, { hintKey: i.hint });
+      fields[i.key] = f;
       if (i.kind === "num" || i.kind === "int" || i.kind === "select") pair.push(f);
       else {
         flush();
@@ -126,13 +136,32 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
       if (pair.length === 2) flush();
     }
     flush();
+    rowEls = rows;
     setChildren(inputsHost, rows);
     update();
   }
 
+  /** The values of the selects, which decide the inputs shown (`when`) */
+  function choices() {
+    const d = {};
+    for (const i of spec.inputs) if (i.kind === "select") d[i.key] = i.options.find((o) => String(o) === controls[i.key].value);
+    return d;
+  }
+
+  /** Shows the inputs whose `when` holds for the current choices (and a row only while one of its fields is shown) */
+  function visibility() {
+    const d = choices();
+    for (const i of spec.inputs) if (i.when) fields[i.key].hidden = !i.when(d);
+    for (const row of rowEls) row.hidden = [...row.children].every((c) => c.hidden);
+  }
+
+  /** Whether an input is in use: a hidden one is not read (a stale entry there is no error) */
+  const shown = (i) => !i.when || !fields[i.key].hidden;
+
   function read() {
     const d = {};
     for (const i of spec.inputs) {
+      if (!shown(i)) continue;
       const el = controls[i.key];
       if (i.kind === "vec") d[i.key] = parseNumbers(el.value);
       else if (i.kind === "strs") d[i.key] = parseStrs(el.value);
@@ -152,6 +181,7 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
 
   function update() {
     err.clear();
+    visibility();
     try {
       const d = read();
       const result = spec.run(ctx.lib, d);
@@ -753,6 +783,7 @@ export function createAreaForms(ctx, area) {
     causal: [CAUSAL, "forms.causal.title", "forms.causal.intro"],
     smoothing: [SMOOTHING, "forms.smoothing.title", "forms.smoothing.intro"],
     models: [MODELS, "forms.models.title", "forms.models.intro"],
+    power: [POWER, "forms.power.title", "forms.power.intro"],
   };
   const set = sets[area];
   return set ? formsSection(ctx, area, set[0], { titleKey: set[1], introKey: set[2] }) : null;

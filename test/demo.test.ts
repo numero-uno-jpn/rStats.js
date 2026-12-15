@@ -24,7 +24,7 @@ import { FETCH_TEXT, PAGES_DATASETS, READ_OPTIONS, fetchedName } from "../demo/d
 
 interface Example {
   id: string;
-  tab: "distributions" | "descriptive" | "files" | "datasets" | "special" | "random" | "tests" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
+  tab: "distributions" | "descriptive" | "files" | "datasets" | "special" | "random" | "tests" | "power" | "models" | "survival" | "meta" | "multivariate" | "timeseries" | "smoothing" | "causal" | "linalg" | "numerics" | "plots";
   title: { en: string; ja: string };
   js: string;
   r: string;
