@@ -31,6 +31,25 @@ export const EMMEANS_CONSUMER_MODEL_KINDS = {
   emtrends: EMTRENDS_FIT_KINDS,
   refGrid: REF_GRID_FIT_KINDS,
   jointTests: JOINT_TESTS_OBJECT_KINDS,
+  emmipData: EMMEANS_OBJECT_KINDS,
+} as const;
+
+/**
+ * naResid consumes a fitted model's optional naAction metadata. Keep the
+ * picker limited to fitted results, excluding EmmGrid/emmprep and plot-only
+ * objects that are not model fits.
+ */
+export const NA_RESID_FIT_KINDS = [
+  ...EMMEANS_FIT_KINDS,
+  "ar", "arima", "betareg", "btm", "crr", "cuminc", "ets", "forecastArima",
+  "free1way", "gee", "glmnet", "hclust", "holtWinters", "lda", "loglm",
+  "loess", "mle", "multinom", "naiveBayes", "netmeta", "nls", "ppr",
+  "prcomp", "princomp", "rlm", "rma", "rmaMh", "rmaMv", "rq",
+  "smoothSpline", "stlm", "structTS", "survfit", "survreg", "tobit",
+] as const satisfies readonly AppModelResultKind[];
+
+export const NA_RESID_CONSUMER_MODEL_KINDS = {
+  naResid: NA_RESID_FIT_KINDS,
 } as const;
 
 export const APP_MODEL_RESULT_KINDS = [
