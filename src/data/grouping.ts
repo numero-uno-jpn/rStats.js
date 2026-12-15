@@ -225,6 +225,10 @@ function rowCount(data: DataFrame): number {
  * first factor varying fastest), named by joining the levels with `sep`, the empty ones included unless `drop`.
  * Values whose label is missing are left out.
  *
+ * @param x Values or data-frame rows to partition into groups.
+ * @param f One grouping-label vector, or one label vector per grouping factor.
+ * @param options Whether to drop empty combinations and the separator used to join multi-factor group names.
+ *
  * @example
  * ```ts
  * split([1, 2, 3], ["b", "a", "b"]); // Map { "a" => [2], "b" => [1, 3] }
@@ -233,6 +237,12 @@ function rowCount(data: DataFrame): number {
  * @category Data frames
  */
 export function split(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>;
+/** Split a typed numeric vector into groups.
+ * @param x Numeric values to partition into groups.
+ * @param f Group labels, or one label vector per grouping factor.
+ * @param options Whether to drop empty combinations and the separator used to join multi-factor group names.
+ * @category Data frames
+ */
 export function split(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>;
 export function split<T>(x: readonly T[], f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, T[]>;
 export function split<T>(
