@@ -332,6 +332,8 @@ const blockLayout = (b: Blocks): Layout => ({ labels: b.labels, groups: [], n: [
  * @param y A blocks-by-groups matrix (rows the blocks; the groups are labelled "1", "2", ...), or the responses with
  *   `groups` and `blocks`.
  *
+ * @param options See {@link ConoverTestOptions}; `pAdjustMethod` controls the simultaneous or adjusted p-values.
+ *
  * @example
  * ```ts
  * const y = [[1.2, 3.4, 2.2], [0.8, 2.9, 1.9], [1.5, 3.1, 2.5], [2.0, 3.3, 2.1], [0.9, 2.2, 3.0]];
@@ -343,6 +345,10 @@ const blockLayout = (b: Blocks): Layout => ({ labels: b.labels, groups: [], n: [
 export function frdAllPairsConoverTest(y: readonly (readonly number[])[], options?: ConoverTestOptions): PMCMRResult;
 /**
  * Conover's all-pairs test from long data: responses, group labels and block labels (each combination once).
+ * @param y Response values, one per block-by-group combination.
+ * @param groups Group label for each response.
+ * @param blocks Block label for each response; each group/block combination occurs once.
+ * @param options See {@link ConoverTestOptions}.
  */
 export function frdAllPairsConoverTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: ConoverTestOptions): PMCMRResult;
 export function frdAllPairsConoverTest(
@@ -423,6 +429,8 @@ export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[] | Sampl
  * @param y A blocks-by-groups matrix (rows the blocks; the groups are labelled "1", "2", ...; the first column is the
  *   control), or the responses with `groups` and `blocks`.
  *
+ * @param options See {@link FrdManyOneNemenyiTestOptions}; `alternative` sets the direction of each comparison with the first group.
+ *
  * @example
  * ```ts
  * const y = [[1.2, 3.4, 2.2], [0.8, 2.9, 1.9], [1.5, 3.1, 2.5], [2.0, 3.3, 2.1], [0.9, 2.2, 3.0]];
@@ -434,6 +442,10 @@ export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[] | Sampl
 export function frdManyOneNemenyiTest(y: readonly (readonly number[])[], options?: FrdManyOneNemenyiTestOptions): PMCMRResult;
 /**
  * Nemenyi's many-to-one test from long data: responses, group labels and block labels (each combination once).
+ * @param y Response values, one per block-by-group combination.
+ * @param groups Group label for each response.
+ * @param blocks Block label for each response; each group/block combination occurs once.
+ * @param options See {@link FrdManyOneNemenyiTestOptions}.
  */
 export function frdManyOneNemenyiTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: FrdManyOneNemenyiTestOptions): PMCMRResult;
 export function frdManyOneNemenyiTest(
