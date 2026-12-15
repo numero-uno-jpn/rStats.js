@@ -143,6 +143,9 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
 /**
  * Moving-average smoother (forecast's `ma()`): order k, centred (a 2 x k average) for even k when `centre`. Equivalent to `forecast::ma()` in R.
  *
+ * @param x Numeric time series to smooth.
+ * @param order Moving-average window length.
+ * @param options Set `centre` to use a centered 2-by-order average for even orders.
  * @category Time series
  */
 export function ma(x: readonly number[], order: number, options: { centre?: boolean } = {}): number[] {
@@ -551,6 +554,8 @@ function invertSmall(A: number[][]): number[][] {
  * ends are dropped and those inside interpolated ({@link naInterp}), as R's. A frequency of 0 or below and a negative `df` are errors.
  * Equivalent to `forecast::checkresiduals()` in R.
  *
+ * @param residuals Model residuals or a numeric residual series.
+ * @param options Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.
  * @category Time series
  */
 export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): {
@@ -594,6 +599,9 @@ export function armaCoefficients(fit: ArimaResult): number { return fit.arma[0] 
  * to y_1..y_t, stored in row t (NaN where unavailable).
  * Equivalent to `forecast::tsCV()` in R.
  *
+ * @param y Numeric time series to cross-validate.
+ * @param forecastFun Function that fits to a training prefix and returns the next h forecasts.
+ * @param options Set `h` to the forecast horizon (default 1).
  * @category Time series
  */
 export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { h?: number } = {}): number[][] {
@@ -833,6 +841,8 @@ function outlierPass(x: readonly number[], m: number): number[] {
  * Equivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,
  * as is a frequency of 0 or below (R's ts()).
  *
+ * @param x Numeric time series to inspect for outliers.
+ * @param options Seasonal frequency and number of detection passes; `iterate` defaults to 2.
  * @category Time series
  */
 export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): {
