@@ -1167,3 +1167,10 @@ main への統合、merge、PR 作成は行わない。
 - src/smoothing/loess.ts: added input help for matrix and formula/data-frame overloads, referencing the existing property-documented LoessOptions.
 - src/smoothing/ppr.ts: added input help for matrix and formula/data-frame overloads, referencing PprOptions and its required nterms setting.
 - Commits: 8bcdd53, 918d800, 8973333. Documentation-only; no aggregation or smoothing behavior changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — CI verification: meta-analysis parameter help
+
+- UI metadata run 49440967074 passed on 57247dd (artifact 16834700093): 1,061 controls without help overall and 884 analysis-role controls, down from 1,070 / 893.
+- The generated inventory grew by 10 controls because the newly explicit internal option interfaces expose their nested controls to metadata extraction; the missing-help total still fell by 9. The package's exported API inventory was not expanded.
+- TypeScript typecheck, UI tests, localization and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interaction tests passed.
