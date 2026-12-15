@@ -157,6 +157,9 @@ function parseXtabsFormula(formula: string): { lhs: string | undefined; rhs: str
  * ```
  *
  * @throws RangeError for a malformed formula, an unknown column, or both a left-hand side and `weights`.
+ * @param formula Formula specifying the table dimensions and optional frequency weights.
+ * @param data Data frame containing the variables named in `formula`.
+ * @param options See {@link XtabsOptions}; controls sparse output, missing values, and weighting.
  * @category Descriptive statistics
  */
 export function xtabs(formula: string, data: DataFrame, options: XtabsOptions = {}): ContingencyTable {
@@ -266,6 +269,8 @@ export interface FlatTable {
  * ftable(t).values; // rows a x b (b fastest), columns c: [[1, 5], [3, 7], [2, 6], [4, 8]]
  * ```
  *
+ * @param table Contingency table to flatten for display.
+ * @param options See {@link FtableOptions}; controls the displayed margins and row / column arrangement.
  * @category Descriptive statistics
  */
 export function ftable(table: TableInput, options: FtableOptions = {}): FlatTable {
@@ -317,6 +322,8 @@ export interface AddmarginsOptions {
  * addmargins(t).counts; // [3, 4, 5, 12, 4, 1, 0, 5, 7, 5, 5, 17]
  * ```
  *
+ * @param table Contingency table to augment with marginal totals.
+ * @param options See {@link AddmarginsOptions}; selects the margins and summary functions.
  * @category Descriptive statistics
  */
 export function addmargins(table: TableInput, options: AddmarginsOptions = {}): ContingencyTable {
@@ -367,6 +374,8 @@ export function addmargins(table: TableInput, options: AddmarginsOptions = {}): 
  * marginTable(t).counts; // [17]
  * ```
  *
+ * @param table Contingency table to aggregate.
+ * @param margin Margins to retain, by dimension name or index; omitted to sum over all dimensions.
  * @category Descriptive statistics
  */
 export function marginTable(table: TableInput, margin?: readonly (string | number)[] | string | number): ContingencyTable {
@@ -393,6 +402,8 @@ export function marginTable(table: TableInput, margin?: readonly (string | numbe
  * propTable(t, 1).counts; // rows sum to 1: [0.42857, 0.8, 1, 0.57143, 0.2, 0]
  * ```
  *
+ * @param table Contingency table to convert to proportions.
+ * @param margin Margins over which proportions are computed, by dimension name or index.
  * @category Descriptive statistics
  */
 export function propTable(table: TableInput, margin?: readonly (string | number)[] | string | number): ContingencyTable {

@@ -105,6 +105,7 @@ function finiteValues(x: Sample, fn: string): number[] {
  * ```
  *
  * @throws RangeError for fewer than 2 values, a missing value or an infinite value.
+ * @param x Numeric sample used to estimate the normal-reference bandwidth.
  * @category Descriptive statistics
  */
 export function bwNrd0(x: Sample): number {
@@ -128,6 +129,7 @@ export function bwNrd0(x: Sample): number {
  * ```
  *
  * @throws RangeError for fewer than 2 values, a missing value or an infinite value.
+ * @param x Numeric sample used to estimate the normal-reference bandwidth.
  * @category Descriptive statistics
  */
 export function bwNrd(x: Sample): number {
@@ -203,6 +205,8 @@ function matchKernel(k: unknown): DensityKernel {
  *
  * @throws RangeError for a missing value without `naRm`, fewer than 2 values with an automatic bandwidth, a bandwidth
  *   that is not positive, invalid weights or an unknown kernel.
+ * @param x Numeric sample for kernel density estimation.
+ * @param options See {@link KernelDensityOptions}; controls bandwidth, kernel, evaluation grid, and weights.
  * @category Descriptive statistics
  */
 export function density(x: Sample, options: KernelDensityOptions = {}): KernelDensityResult {

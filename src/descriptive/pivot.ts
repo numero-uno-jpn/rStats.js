@@ -270,6 +270,8 @@ interface LongValue {
  * // { id: ["s1", "s1", "s2", "s2"], time: ["t1", "t2", "t1", "t2"], score: [5.1, 6.3, 4.8, 7.2] }
  * ```
  *
+ * @param data Wide data frame to reshape into longer form.
+ * @param options See {@link PivotLongerOptions}; selects columns to pivot and the names of the output columns.
  * @category Data frames
  */
 export function pivotLonger(data: DataFrame, options: PivotLongerOptions): DataFrame {
@@ -450,6 +452,8 @@ function perColumn<T>(
  * // { id: ["s1", "s2"], t1: [5.1, 4.8], t2: [6.3, null] }
  * ```
  *
+ * @param data Long data frame to reshape into wider form.
+ * @param options See {@link PivotWiderOptions}; selects identifier, name, and value columns.
  * @category Data frames
  */
 export function pivotWider(data: DataFrame, options: PivotWiderOptions = {}): DataFrame {

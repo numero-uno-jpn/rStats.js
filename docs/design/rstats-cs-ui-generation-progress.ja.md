@@ -1388,3 +1388,11 @@ main への統合、merge、PR 作成は行わない。
 - Documented inputs and controls for KPSS statistic / p-value helpers, AR spectral analysis, linear-model cross-validation, frequency estimation, missing-value interpolation, and MSTL component accessors.
 - Documented the inputs for `supsmu`, seasonal adjustment, OCSB critical values, AR polynomial root-modulus calculation, automatic ARIMA selection, structural time-series fitting / smoothing / diagnostics, periodogram and spectrum functions, and ACF / PACF / CCF.
 - The changes are TSDoc-only. Time-series filters, model selection, smoothing, spectral estimates, and inference algorithms were not changed.
+
+
+## 2026-12-15 — descriptive statistics and data-frame control help
+
+- Added parameter help to core descriptive functions: sums / products, means, weighted means, variance, standard deviation, median, range, cumulative operations, and differences.
+- Documented boxplot summaries, data-frame joins / subsets / row conversion, kernel-density bandwidth and density estimation, pretty breaks, histograms, empirical CDFs, LOWESS, missing-value omission, moments, geometric means, modes, mean absolute deviation, coefficient of variation, and scaling.
+- Added input and option descriptions for pivot-longer / pivot-wider, multivariate QCC, overdispersion tests, Pareto charts, QCC grouping, plotting positions, normal Q-Q helpers, IQR / five-number / MAD summaries, ranking, frequency tables, interval lookup, contingency-table construction, flattening, margins, and proportions.
+- Overloads share parameter documentation where the overloads have the same semantic input. Changes are TSDoc-only; numerical definitions, missing-value rules, and data-frame operations are unchanged.

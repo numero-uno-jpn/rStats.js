@@ -145,6 +145,8 @@ export function quantile(
  * IQR([1, 2, 3, 4, 5, 6]); // 2.5
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link QuantileOptions}; controls quantile type and missing-value handling.
  * @category Descriptive statistics
  */
 export function IQR(x: Sample, options: QuantileOptions = {}): number
@@ -164,6 +166,7 @@ export function IQR(x: Sample, options: QuantileOptions = {}): number
  * fivenum([1, 2, 3, 4, 5, 6]); // [1, 2, 3.5, 5, 6]
  * ```
  *
+ * @param x Numeric sample for the five-number summary.
  * @category Descriptive statistics
  */
 export function fivenum(x: Sample): [number, number, number, number, number]
@@ -210,6 +213,8 @@ export interface MadOptions extends NaRmOptions {
  * mad([1, 2, 3, 4, 100], { constant: 1 }); // 1 (jStat's meddev)
  * ```
  *
+ * @param x Numeric sample.
+ * @param options See {@link MadOptions}; controls the center and scaling constant.
  * @category Descriptive statistics
  */
 export function mad(x: Sample, options: MadOptions = {}): number
