@@ -83,14 +83,7 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: Ts
 // ---------------------------------------------------------------------------------------------------------------
 // Box.test
 
-/**
- * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
- * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
- * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
- * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
- *
- * @category Time series
- */
+
 /** Options of {@link boxTest}. */
 interface BoxTestOptions {
   /** Number of autocorrelation lags included. Default 1. */
@@ -113,6 +106,16 @@ interface DecomposeOptions {
   filter?: readonly number[];
 }
 
+/**
+ * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
+ * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
+ * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
+ * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
+ *
+ * @param x Numeric time-series observations.
+ * @param options See {@link BoxTestOptions}.
+ * @category Time series
+ */
 export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
   /** The test statistic Q. */
   statistic: number;
@@ -157,25 +160,27 @@ export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
 // ---------------------------------------------------------------------------------------------------------------
 // diffinv
 
-/**
- * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
- * times, starting from `xi` (zeros by default).
- * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
- *
- * @category Time series
- */
+
 /** Options of {@link diffinv}. */
 interface DiffInvOptions {
   /** Lag of the differencing operation. Default 1. */
   lag?: number;
   /** Number of times differencing was applied. Default 1. */
   differences?: number;
-  /** Initial values for the inverse operation; length must equal lag * differences. Default all zeros. * @param x Differenced time-series values.
- * @param options See {@link DiffInvOptions}.
+  /** Initial values for the inverse operation; length must equal lag * differences. Default all zeros.
  */
   xi?: readonly number[];
 }
 
+/**
+ * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
+ * times, starting from `xi` (zeros by default).
+ * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
+ *
+ * @param x Differenced time-series values.
+ * @param options See {@link DiffInvOptions}.
+ * @category Time series
+ */
 export function diffinv(x: readonly number[], options: DiffInvOptions = {}): number[] {
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
