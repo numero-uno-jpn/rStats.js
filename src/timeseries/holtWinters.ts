@@ -188,7 +188,19 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
  *
  * @category Time series
  */
-export function predictHoltWinters(fit: HoltWintersResult, options: { nAhead?: number; predictionInterval?: boolean; level?: number } = {}): {
+/** Options of {@link predictHoltWinters}. */
+interface PredictHoltWintersOptions {
+  /** Number of future observations to predict. Default 1. */
+  nAhead?: number;
+  /** Include prediction intervals. Default false. */
+  predictionInterval?: boolean;
+  /** Confidence level of the prediction intervals. Default 0.95. * @param fit A fitted Holt-Winters model returned by {@link holtWinters}.
+ * @param options See {@link PredictHoltWintersOptions}.
+ */
+  level?: number;
+}
+
+export function predictHoltWinters(fit: HoltWintersResult, options: PredictHoltWintersOptions = {}): {
   /** The point predictions. */
   fit: number[];
   /** The upper limits of the prediction intervals (with `predictionInterval`). */
