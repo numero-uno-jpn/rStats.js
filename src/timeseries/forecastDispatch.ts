@@ -149,6 +149,14 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
  * @param options See {@link ForecastStlmOptions}.
  * @category Time series
  */
+/** Options of {@link forecastStlm}. */
+interface ForecastStlmOptions {
+  /** Number of future observations to forecast. Default twice the fitted seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
 export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {}): ForecastOutput {
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
