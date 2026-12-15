@@ -297,6 +297,7 @@ export function poTest(x: readonly (readonly number[])[], options: PoTestOptions
  * chi-squared with 2 df.
  * Equivalent to `tseries::jarque.bera.test()` in R.
  *
+ * @param x Numeric time-series observations to test for normality.
  * @category Time series
  */
 export function jarqueBeraTest(x: readonly number[]): TseriesTest {
@@ -314,6 +315,8 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
  * "greater".
  * Equivalent to `tseries::runs.test()` in R. A missing value is an error, as R.
  *
+ * @param x Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.
+ * @param options Select the alternative hypothesis: two-sided (default), less, or greater.
  * @category Time series
  */
 export function runsTest(x: readonly (boolean | number | string)[], options: { alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
