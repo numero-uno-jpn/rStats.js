@@ -94,8 +94,10 @@ Python 3 本、test/synthetic-air-quality.test.ts、README 英日の末尾の節
   (catalog の id) で変数 `d` を受け、R 4.6.2 と一致 (oracle は datasets/ を /datasets に読み取り専用で mount)。ページを開いた
   だけでは CSV を落とさない (タブか比較タブが求めたときだけ)。src は変えていないので npm の公開なし。試験: demo の vitest 528、
   test:browser (run 16・demo 1613) 通過。
-- 所見 (未対応、ユーザーに相談): numerical-stress の `near_constant` は 256 行すべて 1e+12 (生成の `.12g` で揺らぎが消え、
-  そもそも 1e-4 は 1e12 での double の間隔 1.2e-4 より小さい)。文書の「ほぼ定数」と合わない。
+- numerical-stress の `near_constant` は 256 行すべて 1e+12 だった (生成の `.12g` で揺らぎが消え、そもそも 1e-4 は 1e12 での
+  double の間隔 1.2e-4 より小さい)。ユーザーの指示で生成を直し作り直した: 1e12 + 0, 0.5, …, 3 (double で正確、repr で書く)。
+  他の列とほかの合成データは不変。rStats.js の variance は有理数での正確な値 1.0018229166666666 と一致。metadata の
+  tiny_scale・huge_scale の範囲の説明も実際の値 (1e-150〜2.56e-148、1e150〜2.56e152) に直した。
 
 **次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。

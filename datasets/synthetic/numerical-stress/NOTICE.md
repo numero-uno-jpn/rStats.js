@@ -4,7 +4,7 @@
 - Generator: scripts/generate-synthetic-datasets.py
 - Random seed: 20261213
 - Rows × columns: 256 × 8
-- CSV SHA-256: 541043077660138b1afa68dfdd70b0b9dc6237694d796c0010d5d9841bd377a3
+- CSV SHA-256: aba4b65ab436ec2126094ab964eb2a45b0f478124e6174d56fdc1a95d8f66c27
 
 ## License
 
@@ -18,9 +18,10 @@ License: https://creativecommons.org/publicdomain/zero/1.0/
   "n": 256,
   "seed": 20261213,
   "near_constant_base": 1000000000000.0,
+  "near_constant_perturbation": "deterministic (row_id - 1) mod 7 times 0.5 (0 to 3), exact in binary64",
   "near_duplicate_perturbation": "deterministic +/- 2e-10",
-  "tiny_scale": "3.125e-152 to 8e-150",
-  "huge_scale": "3.125e147 to 8e149",
+  "tiny_scale": "row_id times 1e-150 (1e-150 to 2.56e-148)",
+  "huge_scale": "row_id times 1e150 (1e150 to 2.56e152)",
   "response_outlier_rows_1_based": [
     18,
     204

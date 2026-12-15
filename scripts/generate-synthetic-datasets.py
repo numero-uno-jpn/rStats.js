@@ -167,9 +167,13 @@ def make_numerical(rng):
         y=3+2*x+rng.gauss(0,0.15)
         if i in {17,203}: y += 35
         response="NA" if i in {9,44,111,190} else f"{y:.12g}"
+        # near_constant: 1e12 plus 0, 0.5, ..., 3. The steps are exact in binary64 (whose spacing near 1e12 is
+        # 2^-13, about 1.2e-4) and repr writes them exactly, so the column varies by a relative 3e-12 (sd about 1):
+        # a one-pass sum of squares loses it, a two-pass variance keeps it. (A step of 1e-4 is below that spacing
+        # and was also rounded away by 12 significant digits: the first version of this column was constant.)
         rows.append([i+1,["A","B","C"][i%3],f"{x:.12g}",
                      f"{x+((i%5)-2)*1e-10:.12g}",
-                     f"{1e12+(i%7)*1e-4:.12g}",f"{(i+1)*1e-150:.12g}",
+                     repr(1e12+(i%7)*0.5),f"{(i+1)*1e-150:.12g}",
                      f"{(i+1)*1e150:.12g}",response])
     return write_dataset(
         "numerical-stress","Synthetic numerical stress-test data",
@@ -178,8 +182,9 @@ def make_numerical(rng):
         ["numerical stability checks","missing-data handling","outlier diagnostics",
          "collinearity and rank detection","scale sensitivity","group summaries"],
         {"n":n,"seed":SEED,"near_constant_base":1e12,
+         "near_constant_perturbation":"deterministic (row_id - 1) mod 7 times 0.5 (0 to 3), exact in binary64",
          "near_duplicate_perturbation":"deterministic +/- 2e-10",
-         "tiny_scale":"3.125e-152 to 8e-150","huge_scale":"3.125e147 to 8e149",
+         "tiny_scale":"row_id times 1e-150 (1e-150 to 2.56e-148)","huge_scale":"row_id times 1e150 (1e150 to 2.56e152)",
          "response_outlier_rows_1_based":[18,204],"response_missing_rows_1_based":[10,45,112,191]},
         ["Extreme-scale columns are separate stress-test variables and should not be blindly combined in one model.",
          "Near-duplicate columns are intentionally ill-conditioned; rank and tolerance policies affect results.",

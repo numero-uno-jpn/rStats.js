@@ -100,3 +100,12 @@ meta-rma (rma REML and FE, predictRma), meta-mh (rmaMh), stress-rank (lm with an
   a comma after the URL): the checks now compare without white space, and `FETCH_TEXT` accepts the comma (the [Run]
   of an example card had failed to replace the fetch for the same reason).
 - `npm run test:browser` (build, run.mjs 16 / 16, demo.mjs 1613 / 1613).
+
+## Afterwards: near_constant regenerated (2026-12-15, the user's request)
+
+The generator now writes `near_constant` as 1e12 + 0, 0.5, ..., 3 ((row_id - 1) mod 7 times 0.5): steps exact in
+binary64 (spacing 2^-13 near 1e12) and written exactly by repr, so the column is no longer constant. The other columns
+and the other synthetic datasets are unchanged (checked by diffing the CSV without column 5). rStats.js's `variance`
+gives 1.0018229166666666, equal to the exact rational value. The metadata's descriptions of tiny_scale and huge_scale
+were wrong (3.125e-152 to 8e-150, 3.125e147 to 8e149) and now give the real ranges (1e-150 to 2.56e-148, 1e150 to
+2.56e152). No demo example used near_constant, so r-results.json is unchanged; test/demo.test.ts passes (526).
