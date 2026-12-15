@@ -472,8 +472,7 @@ interface OcsbTestOptions {
   frequency: number;
   /** Maximum autoregressive lag considered. Default 0. */
   maxlag?: number;
-  /** Lag selection: fixed (default), AIC, BIC or AICc. * @param x Numeric time series to decompose.
- * @param options See {@link MstlOptions}.
+  /** Lag selection: fixed (default), AIC, BIC or AICc.
  */
   lagMethod?: "fixed" | "AIC" | "BIC" | "AICc";
 }
