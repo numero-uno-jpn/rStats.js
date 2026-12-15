@@ -152,11 +152,11 @@ describe("generated mixed-model comparison workflow", () => {
 
     expect(select.multiple).toBe(true);
     expect(select.options.map((option) => option.value)).toEqual(["one", "two"]);
-    expect(select.validity).toContain("at least 2");
+    expect(select.validity).toContain("At least 2");
 
     select.options[0]!.selected = true;
     select.listener?.();
-    expect(select.validity).toContain("at least 2");
+    expect(select.validity).toContain("At least 2");
     expect(emitted).toEqual([first]);
 
     select.options[1]!.selected = true;
