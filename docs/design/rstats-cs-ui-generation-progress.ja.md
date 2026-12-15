@@ -1219,3 +1219,9 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run 49441926215 passed on 160e49e (artifact 16833861530): 1,009 controls without help overall and 832 analysis-role controls, down from 1,031 / 854.
 - This validates the corrected ForecastStlmOptions declaration, the forecast dispatch / cleaning / differencing / theta / tslm option interfaces, the Cox survival help, and the Smirnov distribution parameter docs.
 - TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack verification, generated sample build, and Chromium LMM / GLMM interactions all passed.
+
+
+## 2026-12-15 — negative-binomial theta estimator overload help
+
+- src/models/glmNb.ts: separated fitted-GLM and vector-input TSDoc for thetaMl, thetaMd, and thetaMm. The fitted-model overloads now describe the fit object; data overloads document y, mu, residual degrees of freedom where applicable, and ThetaOptions.
+- Commit: 425d55e. Estimation algorithms and overload signatures were not changed. CI / metadata counts are pending.
