@@ -28,3 +28,15 @@ tab, and the R check of every form's R code. In time order, failed attempts incl
   on the tests tab (reported to the owner: move them too, or keep them as they are).
 - A first try named two forms `survival` and `survivalNI`: forms.survival.title is already the title of the survival
   tab's forms. Renamed to `survCurves` and `survNI`.
+
+## 2. Forms 1 to 5 (phase2, propCI, oneProp, twoProps, propNI)
+
+- The forms take their R calls from the guide's R column and from the R of the examples (epiR's functions with every
+  argument written out, as the examples do). TrialSize's beta is written `1 - power` in both languages, so that the
+  R and the JS code compute the same double.
+- At the defaults the guide's numbers are shown: Simon's minimax r1 4, n1 18, r 10, n 33 and optimal n1 13, n 43, EN
+  20.58; power.prop.test 72.39, pwr.2p.test 70.85, TwoSampleProportion.Equality 69.66; TwoSampleProportion.NIS 157.66.
+  epiSssimpleestb(0.15, 0.2) is 545 (TSDoc's example) and pwrPTest's default is the pwr-proportions example (38.33).
+- The TrialSize functions return a bare number and report their warnings (the null side, D1451) only to the warning
+  handler: the forms collect them with setWarningHandler around run() and show them above the table.
+- twoProps in "solve for power" shows power.prop.test only for equal groups (it has one n).
