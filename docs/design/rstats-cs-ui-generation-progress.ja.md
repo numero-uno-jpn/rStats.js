@@ -1299,3 +1299,9 @@ main への統合、merge、PR 作成は行わない。
 - This run validates the moved function-level TSDoc for time-series and meta-analysis functions, clean option-property comments, thetaMl/thetaMd/thetaMm overload help, conditional logistic and polychoric inputs, and the earlier model / forecast batches.
 - TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interactions all passed.
 - Cumulative verified reduction from the original 1,262 / 1,085 baseline is 390 missing-help controls overall and 390 analysis-role controls.
+
+
+## 2026-12-15 — CI verification: cointegration, normality, and runs tests
+
+- UI metadata run 49444399922 passed on 9d8b6f9 (artifact 16834483680): 869 controls without help overall and 692 analysis-role controls, down from 872 / 695.
+- poTest, jarqueBeraTest, and runsTest parameter help passed typecheck, 69 UI tests, metadata/schema validation, package checks, generated sample build, and Chromium LMM / GLMM interactions.
