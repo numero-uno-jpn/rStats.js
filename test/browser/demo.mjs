@@ -654,6 +654,8 @@ async function testAreas(page) {
   check("tests: example cards only of tests", testCards.length === all.filter((e) => e.tab === "tests").length, String(testCards.length));
 }
 
+/** The text of a result view, its cells apart (textContent runs the cells of a table together) */
+const viewText = (page, testid) => page.$$eval(`[data-testid="${testid}"] :is(th, td, p, div.notice)`, (cs) => cs.map((c) => c.textContent).join(" | "));
 /** The numbers of a result view (every number in its text) */
 const viewNumbers = (text) => [...text.matchAll(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g)].map((m) => Number(m[0]));
 /** Whether some number of the text, rounded as the guide prints it, is that number */
@@ -688,29 +690,34 @@ async function testPower(page) {
     await page.selectOption(tid(`${key}-fn`), fn);
     await settle(page);
     await noErrors(page, `power form ${fn}`, tid("panel-power"));
-    const view = await page.textContent(tid(`${key}-view`));
+    const view = await viewText(page, `${key}-view`);
     const jsCode = await page.textContent(`${tid(`${key}-code-js`)} code`);
     const rCode = await page.textContent(`${tid(`${key}-code-r`)} code`);
     check(`power form ${fn}: a table of the methods`, (await page.$$(`${tid(`${key}-view`)} ${tid("forms-power-table")} tbody tr`)).length > 0 && !view.includes("NaN"), view.slice(0, 80));
     check(`power form ${fn}: JS and R code shown`, jsCode.length > 20 && rCode.length > 20, jsCode.slice(0, 60));
     check(`power form ${fn}: its title and description`, (await page.textContent(tid(`${key}-desc`))).length > 40 && !(await page.textContent(`${tid(`${key}-fn`)} option:checked`)).startsWith("forms."));
     for (const want of guide[fn] ?? []) check(`power form ${fn}: the guide's ${want}`, showsGuide(view, want), view.slice(0, 200));
-    // every choice of every select (what to solve for, the hypothesis, the alternative, ...) runs without an error
+    // every choice of what to solve for and of the hypothesis runs without an error; the other selects (the alternative,
+    // the effect of the repeated measures) may meet an input with no answer, as in R (an alternative against the
+    // direction of the effect; a between-group effect with one group): a message then, never an uncaught error
     const selects = await page.$$eval(`${tid("panel-power")} .forms-inputs select`, (ss) => ss.map((s) => ({ id: s.dataset.testid, values: [...s.options].map((o) => o.value), value: s.value })));
     for (const s of selects) {
       for (const v of s.values) {
         await page.selectOption(tid(s.id), v);
         await settle(page);
-        await noErrors(page, `power form ${fn}: ${s.id} ${v}`, tid("panel-power"));
-        const shown = await page.textContent(tid(`${key}-view`));
-        check(`power form ${fn}: ${s.id} ${v} shows a result`, shown.trim().length > 10, shown.slice(0, 80));
+        const shown = await viewText(page, `${key}-view`);
+        const errs = await shownErrors(page, tid("panel-power"));
+        if ([`${key}-solve`, `${key}-hypothesis`].includes(s.id)) {
+          check(`power form ${fn}: ${s.id} ${v}: no error shown`, errs.length === 0, errs.join(" | "));
+          check(`power form ${fn}: ${s.id} ${v} shows a result`, shown.trim().length > 10, shown.slice(0, 80));
+        } else check(`power form ${fn}: ${s.id} ${v}: a result or a message`, (shown.trim().length > 10) !== (errs.length === 1), `${shown.slice(0, 60)} / ${errs.join(" | ")}`);
         if (s.id === `${key}-solve` && v === "power") for (const want of guidePower[fn] ?? []) check(`power form ${fn}: the guide's power ${want}`, showsGuide(shown, want), shown.slice(0, 200));
       }
       await page.selectOption(tid(s.id), s.value);
       await settle(page);
     }
     // the inputs of the other choice are hidden: "solve for power" shows n and hides the target power
-    if (selects.some((s) => s.id === `${key}-solve`)) {
+    if (selects.some((s) => s.id === `${key}-solve`) && (await page.$$(tid(`${key}-power`))).length) {
       const visible = async (k) => page.$eval(tid(`${key}-${k}`), (e) => e.offsetParent !== null).catch(() => false);
       check(`power form ${fn}: the power input only when solving for n`, await visible("power"), "power hidden");
       await page.selectOption(tid(`${key}-solve`), "power");
@@ -752,7 +759,7 @@ async function testPower(page) {
   check("power in Japanese: the form's title", (await page.textContent(`${tid(`${key}-fn`)} option:checked`)) === "2 群の平均 (I、J、Q)");
   check("power in Japanese: the description", /[ぁ-んァ-ヶ一-龠]/.test(await page.textContent(tid(`${key}-desc`))));
   check("power in Japanese: the menus", (await page.textContent(tid("power-menus"))).includes("単群の第 II 相試験"));
-  const jaView = await page.textContent(tid(`${key}-view`));
+  const jaView = await viewText(page, `${key}-view`);
   check("power in Japanese: the table's headings", jaView.includes("切り上げ") && showsGuide(jaView, 63.77), jaView.slice(0, 120));
   await page.selectOption(tid(`${key}-solve`), "power");
   await settle(page);
