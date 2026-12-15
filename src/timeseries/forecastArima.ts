@@ -469,12 +469,7 @@ export function ppStatisticConst(y: readonly number[], type: "level" | "trend"):
   return Math.sqrt(su2 / lam) * tr - ((lam - su2) * nn) / (2 * Math.sqrt(lam) * Math.sqrt(sxx));
 }
 
-/**
- * The number of first differences needed for stationarity by a unit root test. Equivalent to `forecast::ndiffs()` in R.
- * As forecast, alpha is limited to [0.01, 0.1] (the tables' range) with a warning.
- *
- * @category Time series
- */
+
 /** Options of {@link ndiffs}. */
 interface NdiffsOptions {
   /** Significance level for the unit-root test. Default 0.05 (clamped to the supported table range). */
@@ -497,6 +492,14 @@ interface InvBoxCoxOptions {
   fvar?: number | readonly number[];
 }
 
+/**
+ * The number of first differences needed for stationarity by a unit root test. Equivalent to `forecast::ndiffs()` in R.
+ * As forecast, alpha is limited to [0.01, 0.1] (the tables' range) with a warning.
+ *
+ * @param x Numeric time series to difference until the selected stationarity test no longer rejects.
+ * @param options See {@link NdiffsOptions}.
+ * @category Time series
+ */
 export function ndiffs(x: readonly number[], options: NdiffsOptions = {}): number {
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
