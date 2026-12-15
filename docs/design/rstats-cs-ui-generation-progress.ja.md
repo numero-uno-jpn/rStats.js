@@ -1318,3 +1318,9 @@ main への統合、merge、PR 作成は行わない。
 
 - UI metadata run 49444700975 passed on d3819eb (artifact 16835133797): 854 controls without help overall and 677 analysis-role controls, down from 869 / 692.
 - rtriang, rarcsine, rlaplace, rpareto, shewhartRules, and ewmaSmooth parameter help passed typecheck, 69 UI tests, metadata/schema validation, package checks, generated sample build, and Chromium LMM / GLMM interactions.
+
+
+## 2026-12-15 — polychoric result-overload coverage
+
+- src/htest/polycor.ts: added explicit TSDoc for the no-standard-error table and vector overloads. The earlier documentation covered the stdErr:true overloads, but the generated gap report showed that the parallel default-result overloads still lacked help.
+- Commit: e8704af. No polychoric estimation behavior changed; the next metadata run will verify all four overloads.
