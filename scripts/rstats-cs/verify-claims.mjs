@@ -106,7 +106,7 @@ class Runner {
 // ---------------------------------------------------------------------------------------------------------------
 // fuzz1351 recordings.
 
-async function recordFuzz(spec, n = 3) {
+export async function recordFuzz(spec, n = 3) {
   const impl = spec.implementations.typescript;
   const experiments = [...new Set((spec.verification?.fuzz ?? []).map((f) => f.experiment))];
   const tests = readdirSync(join(ROOT, "test"));

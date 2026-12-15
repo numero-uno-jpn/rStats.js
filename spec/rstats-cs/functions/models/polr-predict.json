@@ -67,7 +67,6 @@
                 "type": "string-vector",
                 "required": false,
                 "tsType": "readonly string[]",
-                "default": "1",
                 "description": "Row labels for a new data frame (default: \"1\", \"2\", ...).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -75,7 +74,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

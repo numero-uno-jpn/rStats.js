@@ -126,7 +126,6 @@
                 "type": "string-vector",
                 "required": false,
                 "tsType": "readonly string[]",
-                "default": "xreg",
                 "description": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ...",
                 "conditional": "xreg != null",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -134,7 +133,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

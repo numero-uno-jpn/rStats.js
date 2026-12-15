@@ -334,7 +334,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 8,
                 "description": "Hampel rejection point or bisquare tuning constant. Default 8 or 4.685. With method \"MM\" a value below the S\nstart's 1.548 is ignored with a warning (the default 4.685 is used), as MASS.",
                 "conditional": "psi == \"hampel\" or psi == \"bisquare\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -354,7 +353,6 @@
                 "provenance": {
                   "conditional": "verified",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

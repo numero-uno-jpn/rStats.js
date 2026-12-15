@@ -40,7 +40,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "RCompatibleOptions | undefined",
-            "default": true,
             "description": "- `rCompatible` (default `true`).",
             "options": [
               {
@@ -66,7 +65,6 @@
               }
             ],
             "provenance": {
-              "default": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",

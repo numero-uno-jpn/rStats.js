@@ -125,7 +125,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "Sample",
-                "default": 1,
                 "description": "Prior weights, one per observation (non-negative). Default: 1.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -145,7 +144,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

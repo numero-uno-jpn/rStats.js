@@ -66,7 +66,6 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "Record<string, ContrastName>",
-                "default": "contr.treatment",
                 "description": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -74,7 +73,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

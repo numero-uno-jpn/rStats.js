@@ -124,7 +124,6 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "Record<string, ContrastName>",
-                "default": "contr.treatment",
                 "description": "A contrast per factor of the fixed part (default `\"contr.treatment\"`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -132,7 +131,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

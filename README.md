@@ -279,6 +279,9 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
   (JSON contracts checked against the TypeScript declarations; labels, option applicability, ranges and error conditions
   for building user interfaces; each field marked with where it came from and whether it was checked by running the
   library). In the repository only, not in the npm package.
+- [rstats-ui](https://github.com/numero-uno-jpn/rstats-ui): an experimental companion package that generates settings
+  forms for these functions from rStats-CS (labels and help in eight languages, a framework-neutral DOM renderer and a
+  sample app).
 - [llms.txt](llms.txt): how R code translates to rStats.js calls, for AI coding assistants (also in the npm package and
   at <https://numero-uno-jpn.github.io/rStats.js/llms.txt>).
 - [Demo](https://numero-uno-jpn.github.io/rStats.js/demo/): every function in the browser, compared with R.

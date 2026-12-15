@@ -5,14 +5,22 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 83: 1.45.0 = 共通仕様 (rStats-CS) を全関数に、公開済み)
+## 今の状態 (2026-12-16、セッション 83: 1.45.0 公開済み、B = rstats-ui 0.1.0 は公開の準備まで)
 
 **1.45.0 を 2026-12-16 に公開** (main 6bdc1857、タグ v1.45.0、npm 承認済み (staged 4fc0e032))。main とタグの push はユーザーが
 `!` で。CI 緑 (Node 22・24・browser)。公開後の確認: npm の latest 1.45.0、jsDelivr の入口 18 (ESM) と browser + chunk 98 すべて 200、
 Pages の API 英日 1.45.0、公開中のデモ (playwright: 1.45.0、退避なし、エラー 0)。
 
-**再開したら最初に: B (UI のパッケージ) の準備** (repo の名前・場所・npm の名前をユーザーに確かめる)。作業ブランチ dev/cs-1.45 を
-archive/cs-1.45 に push するか・手元のブランチと worktree を消すか、元のブランチ docs/rstats-common-spec-plan の扱いはユーザーに聞く。
+**再開したら最初に: B (rstats-ui 0.1.0) の公開** (2026-12-16 の夜にユーザーの離席中、推奨で自律に進めた。手元のコミットまで)。
+- rstats-ui: `~/repos/EMUYN/rstats-ui` (main、手元だけ、記録 experiments/log.md)。923 関数のメタデータ (約 3MB、17 分野)、8 言語
+  (en・ja・zh-Hans・ko・es・de・fr・pt-BR、haiku-5.5 で $1.67)、往復の試験 815 関数、独立レビュー (Sonnet) の 14 件を修正、
+  試験 139・ブラウザ 45。公開の順: GitHub の repo の作成と push (ユーザー) → Pages の設定 → `npm publish --access public`
+  (0.1.0 は手で) → npm の trusted publishing の設定 (0.1.1 から release.yml)。
+- rStats.js: dev/ui-meta (worktree `.claude/worktrees/uimeta`) に抽出の直し (overload の対応・入れ物の表示名・既定値の読み違い・
+  欠測とパラメータの表記)、export-base-calls.mjs、README の rstats-ui の行。main に載せるのは rstats-ui の公開の後 (README の
+  リンクのため)。npm の版は上げない (scripts と仕様だけ)。
+- 元のブランチ docs/rstats-common-spec-plan: UI を移し終えたので archive のタグにして消す (ユーザーの了承済み、push と削除は
+  ユーザー)。dev/cs-1.45 は archive/cs-1.45 に push 済み・削除済み。
 計画 ~/.claude/plans/expressive-splashing-quilt.md、作業ブランチ dev/cs-1.45 (手元だけ、worktree `.claude/worktrees/cs145`)、
 記録 **experiments/cs145-log.md** (A1〜A4・候補の仕分け・独立レビュー・訳) と experiments/cs145-lib-log.md (R の実験)。
 - 元は外部のエージェントのブランチ docs/rstats-common-spec-plan (1543 コミット)。ユーザーの決定: 全関数の中身まで・使い手は

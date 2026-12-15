@@ -20,6 +20,8 @@ const noInputFunctions = [];
 const excludedControls = [];
 const gapCounts = new Map();
 const gapCountsByRole = new Map();
+// how much of the contracts reached the manifest: overload matching, conditions (visibleWhen) and value ranges
+const contractCoverage = { contractMatch: {}, visibleWhen: 0, ranges: 0 };
 const controlsWithGapsByRole = new Map();
 
 function addGap(fn, overload, control, code) {
@@ -71,6 +73,15 @@ for (const fn of manifest.functions) {
       if (!control.help?.trim()) addGap(fn, overload, control, "missing-help");
       if (control.source === "typescript") addGap(fn, overload, control, "type-only-metadata");
       if (control.defaultConflict === true) addGap(fn, overload, control, "default-conflict");
+      if (!control.localized?.ja?.label) addGap(fn, overload, control, "missing-ja-label");
+      if (control.help?.trim() && !control.localized?.ja?.help) addGap(fn, overload, control, "missing-ja-help");
+      contractCoverage.visibleWhen += control.visibleWhen ? 1 : 0;
+      contractCoverage.ranges += control.constraintSource ? 1 : 0;
+    }
+    contractCoverage.contractMatch[overload.contractMatch ?? "none"] = (contractCoverage.contractMatch[overload.contractMatch ?? "none"] ?? 0) + 1;
+    for (const diagnostic of overload.diagnostics ?? []) {
+      const control = overload.controls.find((item) => item.path === diagnostic.path) ?? { path: diagnostic.path, widget: "?" };
+      addGap(fn, overload, control, diagnostic.code);
     }
   }
 }
@@ -156,6 +167,7 @@ const report = {
     noInputFunctions: noInputFunctions.length,
     unclassifiedFunctions: functionGaps.filter((item) => item.code === "unclassified-role").length,
     overloadExcludedControls: excludedControls.length,
+    contractCoverage,
     adapterRequiredControls: adapterRequiredControls.length,
     adapterRequiredByPriority,
     adapterRequiredByRole,
