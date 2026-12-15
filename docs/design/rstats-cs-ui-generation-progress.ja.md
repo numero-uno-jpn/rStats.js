@@ -1492,3 +1492,10 @@ main への統合、merge、PR 作成は行わない。
 - Tightened the consumer registry to use actual exported function names rather than internal row-helper names or artificial overload suffixes.
 - The public keys now include `nlsAnova`, `multinomAnova`, and `rqAnova` as the single consumer name for their overload sets; beta / multinomial prediction maps reference only exported methods.
 - This keeps the registry suitable for direct manifest lookup and avoids exposing private helper names as UI consumers.
+
+
+## 2026-12-15 — NLS browser form control targeting
+
+- The second Chromium attempt confirmed that the NLS sample rendered four textareas and that index-based selection wrote the formula and starting-value JSON into the wrong controls.
+- Updated the browser test to address the generated controls by their accessible labels (`Formula` and `Start`) and to print the actual form labels on failure.
+- This is a test-selector correction; the NLS data, validated nested formulas, and model-result registry behavior are unchanged.
