@@ -1533,3 +1533,10 @@ main への統合、merge、PR 作成は行わない。
 - The NLS test now targets generated field wrappers by visible label, avoiding assumptions about input element type or control path. The NLS sample includes both single-fit and multi-fit model-result consumers.
 - The generated UI metadata and gap report artifact was uploaded as `rstats-cs-ui-api-metadata` (run 798, artifact ID `16841430056`).
 - Next refinement: use the numeric-record adapter for NLS start values (rather than the generic JSON-record adapter), then expand actual-invocation coverage for matrix and remaining record adapters. No merge to `main` or PR was performed.
+
+
+## 2026-12-15 — Matrix adapter actual-invocation coverage
+
+- Added `test/ui-matrix-invocation.test.ts` to exercise the shared matrix-picker parser through its real `createAnalysisMatrixAdapters` dispatch, then pass the parsed matrix to each declared numerical API.
+- Coverage includes all 10 registered functions: `cov2cor`, `covWt`, `glm`, `mahalanobis`, `mauchlyTest`, `mvrnorm`, `promax`, `rWishart`, `princomp`, and `varimax`. The optional `princomp.options.covmat` path is separately exercised, covering all 11 declared matrix paths.
+- Assertions check finite numerical outputs and expected dimensions, not just adapter registration. CI execution is pending.
