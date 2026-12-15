@@ -214,7 +214,7 @@ const matOf = (trts: readonly string[], f: (i: number, j: number) => number): Tr
  * Options for a frequentist network meta-analysis.
  * @category Meta-analysis
  */
-export interface NetmetaOptions {
+interface NetmetaOptions {
   /** Treatment used as the reference for relative treatment effects. */
   referenceGroup?: string;
   /** Confidence level used for heterogeneity intervals. */
