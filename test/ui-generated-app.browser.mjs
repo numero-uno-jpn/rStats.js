@@ -48,10 +48,23 @@ try {
   const emmeansPicker = page.locator('#emmeans-settings [data-path="object"] select');
   await emmeansPicker.waitFor();
   await emmeansPicker.selectOption("lmer-treatment-1");
+  const selectedLmerModel = await emmeansPicker.inputValue();
+  if (selectedLmerModel !== "lmer-treatment-1") {
+    throw new Error("emmeans picker did not retain the LMM result: " + selectedLmerModel);
+  }
   await page.click("#run-emmeans");
-  await page.waitForTimeout(100);
+  await page.waitForFunction(() =>
+    (document.querySelector("#emmeans-result")?.textContent ?? "") !== "先に混合モデルを推定してください。",
+    { timeout: 5000 },
+  );
   const lmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
-  const lmerEmmeans = JSON.parse(lmerEmmeansText);
+  let lmerEmmeans;
+  try {
+    lmerEmmeans = JSON.parse(lmerEmmeansText);
+  } catch {
+    throw new Error("LMM emmeans output was not JSON: " + lmerEmmeansText +
+      "; selected=" + selectedLmerModel + "; browser errors=" + pageErrors.join(" | "));
+  }
   const lmerEmmeansNumbers = Object.values(lmerEmmeans.data ?? {}).flat()
     .filter((value) => typeof value === "number" && Number.isFinite(value));
   check("emmeans consumes a registered LmerResult",
@@ -84,9 +97,18 @@ try {
   }
   await emmeansPicker.selectOption("glmer-full-1");
   await page.click("#run-emmeans");
-  await page.waitForTimeout(100);
+  await page.waitForFunction(() =>
+    (document.querySelector("#emmeans-result")?.textContent ?? "") !== "先に混合モデルを推定してください。",
+    { timeout: 5000 },
+  );
   const glmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
-  const glmerEmmeans = JSON.parse(glmerEmmeansText);
+  let glmerEmmeans;
+  try {
+    glmerEmmeans = JSON.parse(glmerEmmeansText);
+  } catch {
+    throw new Error("GLMM emmeans output was not JSON: " + glmerEmmeansText +
+      "; browser errors=" + pageErrors.join(" | "));
+  }
   const glmerEmmeansNumbers = Object.values(glmerEmmeans.data ?? {}).flat()
     .filter((value) => typeof value === "number" && Number.isFinite(value));
   check("emmeans consumes a registered GlmerResult",

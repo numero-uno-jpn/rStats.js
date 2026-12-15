@@ -1566,3 +1566,6 @@ main への統合、merge、PR 作成は行わない。
 - Remaining gaps are explicit: 400 adapter-required controls (331 analysis), 373 missing-help controls (230 analysis), 5,397 fallback labels, 5,012 type-only metadata controls, and 3 unknown widgets. The analysis role accounts for 4,656 controls with at least one gap.
 - Added parameter-level TSDoc for both overloads where needed across `naiveBayes`, `naiveBayesPredict`, and `trimWeights`, plus `weightit`, `balTab`, `tableOneSmd`, and the formula overload of `survreg`. This targets 20 high-use causal, classification, and survival-analysis help gaps without changing runtime behavior.
 - Next metadata run will measure the actual reduction; then continue with `convolve`, `cvGlmnet`, smoothing, ROC, and nonparametric test parameter documentation.
+
+
+- Workflow run 804 passed every non-browser stage but the emmeans browser assertion read the unchanged initial output placeholder after clicking the LMM emmeans button. The selected model picker value was not yet asserted and page errors were not included, so the cause is undetermined. The next test revision asserts the selected LMM result ID, waits for the output to change, and includes browser errors if the result is not JSON; the GLMM check uses the same output-change wait.
