@@ -254,6 +254,13 @@ function staticLiteral(node) {
 function documentedDefault(rawDescription, type) {
   // R's default is not this function's ("\`"lp"\` (default) ... R's default "response""): leave such phrases out
   const description = rawDescription.replace(/\bR(?:'s|’s)?\s+(?:own\s+)?defaults?\b[^.;)\n]*/gi, "");
+  // several defaults that differ ("readTable's default false, readCsv's and readDelim's true", a type shared by
+  // functions with different defaults): none is this function's
+  const stated = [...description.matchAll(/\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(`[^`]+`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/gi)]
+    .map((match) => match[1].replace(/^`|`$/g, ""));
+  if (new Set(stated).size > 1) return { known: false };
+  // another function's default ("readTable's default false"): the default depends on the function
+  if (/\b[A-Za-z][\w.]*(?:'s|’s)\s+defaults?\b/.test(description)) return { known: false };
   const explicit = /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+`([^`]+)`/i.exec(description) ??
     /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
   const quotedBeforeDefault = /["']([^"']+)["']\s*,?\s*\(?\s*default\b/i.exec(description.replace(/`/g, ""));
