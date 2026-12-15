@@ -16,6 +16,7 @@ import { createDescriptiveTab } from "./descriptive.js";
 import { createNumericsTab } from "./numerics.js";
 import { createCompareTab } from "./examples.js";
 import { createDataFilesTab } from "./dataFiles.js";
+import { createDatasetsTab } from "./datasets.js";
 import { mergeLib } from "./exampleEval.js";
 
 /** The release whose build is loaded from jsDelivr. */
@@ -56,13 +57,14 @@ function useRelease(version) {
 }
 useRelease(VERSION);
 
-const ALL_TABS = ["distributions", "descriptive", "files", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
+const ALL_TABS = ["distributions", "descriptive", "files", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"];
 /**
  * Tabs that need functions newer than some builds: shown only when the loaded build has them (the area tabs need
  * their area files, which older builds lack: mixed and regression from 1.7.0, timeseries from 1.11.0, causal from
- * 1.12.0, plot from 1.21.0, smoothing from 1.30.0, io from 1.36.0)
+ * 1.12.0, plot from 1.21.0, smoothing from 1.30.0, io from 1.36.0; the Sample datasets tab reads its files with io's
+ * readCsv)
  */
-const NEEDS = { files: "readCsv", descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
+const NEEDS = { files: "readCsv", datasets: "readCsv", descriptive: "quantile", numerics: "integrate", plots: "survPlotData", models: "lm", survival: "survfit", meta: "rma", multivariate: "hclust", timeseries: "acf", smoothing: "loess", causal: "match" };
 let TAB_IDS = ALL_TABS;
 
 const statusEl = document.getElementById("status");
@@ -182,6 +184,7 @@ function buildTabs(ctx) {
     distributions: createDistributionsTab,
     descriptive: createDescriptiveTab,
     files: createDataFilesTab,
+    datasets: createDatasetsTab,
     numerics: createNumericsTab,
     special: createSpecialTab,
     random: createRandomTab,
@@ -233,6 +236,8 @@ function buildTabs(ctx) {
     }
     if (focus) buttons[id].focus();
     if (location.hash !== `#${id}`) history.replaceState(null, "", `${location.search}#${id}`);
+    // a tab that fetches what it shows when first opened (the Sample datasets tab's catalog)
+    tabs[id]?.show?.();
     // the examples of the tab just opened are computed next
     ctx.frontExamples?.(id);
   }

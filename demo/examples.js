@@ -349,9 +349,12 @@ function guide() {
   );
 }
 
-/** The examples section shown at the bottom of a tab. */
-export function exampleSection(ctx, tab) {
-  const body = h("div", { class: "example-grid" });
+/**
+ * The examples section shown at the bottom of a tab. With `group` (an example to its group's key, such as its dataset)
+ * the cards are shown in groups, in the order the groups first appear, each under groupTitle(key)
+ */
+export function exampleSection(ctx, tab, { group, groupTitle } = {}) {
+  const body = h("div", { class: group ? "example-groups" : "example-grid" });
   const count = h("span", { class: "count" });
   const el = h(
     "section",
@@ -374,7 +377,23 @@ export function exampleSection(ctx, tab) {
     const list = evaluateAll(ctx).filter((e) => inTab(ctx, e.ex, tab));
     count.textContent = `(${list.length})`;
     cards = new Map(list.map((e) => [e, card(ctx, e)]));
-    setChildren(body, list.length ? [...cards.values()].map((c) => c.el) : h("p", { class: "notice", i18n: "examples.none" }));
+    if (!list.length) setChildren(body, h("p", { class: "notice", i18n: "examples.none" }));
+    else if (!group) setChildren(body, [...cards.values()].map((c) => c.el));
+    else {
+      const groups = new Map();
+      for (const e of list) {
+        const key = group(e.ex);
+        groups.set(key, [...(groups.get(key) ?? []), e]);
+      }
+      setChildren(
+        body,
+        [...groups].map(([key, entries]) =>
+          h("div", { class: "example-group", "data-testid": "example-group", "data-group": key },
+            h("h3", { class: "example-group-title", text: groupTitle?.(key) ?? String(key) }),
+            h("div", { class: "example-grid" }, entries.map((e) => cards.get(e).el))),
+        ),
+      );
+    }
   }
   let cards = new Map();
   ctx.refreshers.push(render);

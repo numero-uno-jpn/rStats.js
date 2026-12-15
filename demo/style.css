@@ -615,6 +615,62 @@ thead th {
   align-items: center;
   gap: 12px;
 }
+/* the datasets of the Sample datasets tab: a card each, as many columns as fit */
+.dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.dataset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.dataset-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dataset-name {
+  margin: 0;
+  font-size: 1rem;
+}
+.dataset-meta,
+.dataset-credit {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.dataset-note {
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--warn-soft);
+}
+.dataset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.dataset-actions .btn {
+  margin-left: auto;
+}
+/* the examples of the Sample datasets tab, one group per dataset */
+.example-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.example-group-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
 .files-warning-list {
   margin: 4px 0 0;
   padding-left: 1.2em;
@@ -1190,7 +1246,8 @@ tr.status-fail th {
   .card {
     padding: 16px;
   }
-  .example-grid {
+  .example-grid,
+  .dataset-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .tab {
