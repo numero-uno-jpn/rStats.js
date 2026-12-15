@@ -137,6 +137,10 @@ function moments(v: readonly number[], w: readonly number[] | null, g: readonly 
  * `sum w − sum w² / sum w`). For a binary covariate (with `binary: "std"`) `p(1 − p)` takes the place of the variance.
  * As cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (in the covariate's units) is replaced by that of the whole sample.
  * Variance ratios are treated / control. A string covariate is a factor: one binary row per level.
+ *
+ * @param tr - the binary treatment assignment, one value per unit.
+ * @param covariates - named numeric or categorical covariate columns to assess.
+ * @param options - an optional matching or weighting result and balance-display settings.
  * @category Causal inference
  * @example
  * ```ts
@@ -282,6 +286,10 @@ export interface TableOneSmdOptions {
  * `NA`) for numbers when a group has fewer than two values (no SD). When `S` is
  * singular (a level in one group only) the generalised inverse is used, as tableone; when `S` is 0 (one level in each
  * group) the result is NaN, as tableone.
+ *
+ * @param x - the variable values for the two groups.
+ * @param group - the two group labels, one per observation.
+ * @param options - set `factor: true` when the variable is categorical.
  * @category Causal inference
  * @example
  * ```ts

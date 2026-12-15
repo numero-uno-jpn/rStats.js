@@ -872,6 +872,10 @@ export function survreg(
  * model formula (calls, factors, interactions, `.`) and `strata(g)` (one scale per stratum, named as R: `"sex=1"`).
  * Rows with a missing value are dropped (`rows` lists those used).
  *
+ * @param formula - a `Surv(time, status) ~ predictors` model formula.
+ * @param data - the columns referenced by the response and predictor terms.
+ * @param options - distribution, censoring, weights, strata, scale, and fitting controls.
+ *
  * @example
  * ```ts
  * const d = { time: [1, 2, 3, 4, 5, 6], status: [1, 1, 0, 1, 0, 1], x: [0, 1, 0, 1, 0, 1] };

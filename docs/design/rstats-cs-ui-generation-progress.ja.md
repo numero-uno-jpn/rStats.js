@@ -1558,3 +1558,11 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Workflow run 803 passed typecheck, UI Vitest (including all matrix adapter invocations), localization, metadata validation, npm package/prepack, and example build. Browser execution stopped immediately because the emmeans picker locator matched all six selects in the form (model plus five options). Narrowed the selector to the model-result field at `data-path="object"`; this is a browser-test locator correction, not a consumer or numerical failure.
+
+
+## 2026-12-15 — Incremental help coverage batch 1
+
+- The run-802 metadata artifact reports 923 functions / 1,036 overloads / 5,648 controls; 9 functions have no inputs and 0 functions are missing control definitions.
+- Remaining gaps are explicit: 400 adapter-required controls (331 analysis), 373 missing-help controls (230 analysis), 5,397 fallback labels, 5,012 type-only metadata controls, and 3 unknown widgets. The analysis role accounts for 4,656 controls with at least one gap.
+- Added parameter-level TSDoc for both overloads where needed across `naiveBayes`, `naiveBayesPredict`, and `trimWeights`, plus `weightit`, `balTab`, `tableOneSmd`, and the formula overload of `survreg`. This targets 20 high-use causal, classification, and survival-analysis help gaps without changing runtime behavior.
+- Next metadata run will measure the actual reduction; then continue with `convolve`, `cvGlmnet`, smoothing, ROC, and nonparametric test parameter documentation.
