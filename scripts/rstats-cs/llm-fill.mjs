@@ -377,6 +377,10 @@ export function applyAnswer(spec, answer, model) {
 // ---------------------------------------------------------------------------------------------------------------
 // Run.
 
+// the answer file of a catalogue entry: named after its spec path, since anova/Anova and icc/ICC would be one file on a
+// case-insensitive file system (macOS)
+const answerFile = (e) => `${e.spec.replace(/^functions\//, "").replace(/\.json$/, "").replaceAll("/", "__")}.json`;
+
 async function main() {
   const model = flag("model");
   const catalog = JSON.parse(readFileSync(join(SPEC, "catalog.json"), "utf8")).catalog;
@@ -390,7 +394,7 @@ async function main() {
     // write the saved answers (<out-dir>/answers) again into fresh copies of the contracts, without calls
     if (!outDir) throw new Error("--reapply needs --out-dir");
     for (const e of entries) {
-      const recPath = join(outDir, "answers", `${e.name}.json`);
+      const recPath = join(outDir, "answers", answerFile(e));
       if (!existsSync(recPath)) continue;
       const rec = JSON.parse(readFileSync(recPath, "utf8"));
       if (!rec.ok) continue;
@@ -442,7 +446,7 @@ async function main() {
       } catch (err) {
         Object.assign(rec, { ok: false, error: err.message, unparsable: err.unparsable === true, ms: Date.now() - t0 });
       }
-      writeFileSync(join(base, "answers", `${e.name}.json`), `${JSON.stringify(rec, null, 1)}\n`);
+      writeFileSync(join(base, "answers", answerFile(e)), `${JSON.stringify(rec, null, 1)}\n`);
       summary.push({ name: e.name, ok: rec.ok, finish: rec.finish, cost: rec.cost, ms: rec.ms, written: rec.written, rejected: rec.rejected?.length, error: rec.error });
       console.log(`${e.name}: ${rec.ok ? `ok (${rec.finish}, $${(rec.cost ?? 0).toFixed(5)}, ${rec.ms} ms)` : `FAILED ${rec.error}`}`);
     }

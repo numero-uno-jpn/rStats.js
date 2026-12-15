@@ -236,6 +236,7 @@
       "test/review21.test.ts",
       "test/review50.test.ts",
       "test/rocTest.test.ts",
+      "test/sampleIntAlloc145.test.ts",
       "test/smooth130spline.test.ts",
       "test/stepEdge.test.ts",
       "test/ts132arma.test.ts"

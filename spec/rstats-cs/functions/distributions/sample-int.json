@@ -206,7 +206,8 @@
       "test/issue414.test.ts",
       "test/issue94.test.ts",
       "test/kmeans.test.ts",
-      "test/random-kinds.test.ts"
+      "test/random-kinds.test.ts",
+      "test/sampleIntAlloc145.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/distributions.json",

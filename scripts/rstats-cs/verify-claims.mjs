@@ -434,8 +434,12 @@ async function main() {
     const path = join(dir === SPEC ? SPEC : dir, entry.spec);
     if (!existsSync(path)) { results.push({ name: n, missing: true, claims: [] }); continue; }
     const spec = JSON.parse(readFileSync(path, "utf8"));
-    const answerPath = join(dir, "answers", `${n}.json`);
-    const answers = existsSync(answerPath) ? JSON.parse(readFileSync(answerPath, "utf8")) : {};
+    // llm-fill.mjs writes the answers next to its out-dir, or to generated/llm-fill when it wrote into the specs; the
+    // file is named after the spec path (anova/Anova on a case-insensitive file system), by name in the pilot's dirs
+    const answersDir = join(dir === SPEC ? join(SPEC, "generated/llm-fill") : dir, "answers");
+    const answerPath = [join(answersDir, `${entry.spec.replace(/^functions\//, "").replace(/\.json$/, "").replaceAll("/", "__")}.json`),
+      join(answersDir, `${n}.json`)].find((f) => existsSync(f));
+    const answers = answerPath ? JSON.parse(readFileSync(answerPath, "utf8")) : {};
     const t0 = Date.now();
     const r = await verifyFunction(spec, answers, bundlePath, { fuzz: !has("no-fuzz"), write: !has("no-write") });
     r.ms = Date.now() - t0;
