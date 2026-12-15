@@ -1110,3 +1110,17 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the current time-series and survival documentation batches through typecheck, metadata generation, package build, and Chromium sample tests.
 2. Compare missing-help totals to the last verified 1,166 overall / 989 analysis-role baseline; preserve the public API coverage gate.
 3. Continue from the generated report with the remaining high-use analysis functions, especially survfitCoxph, forecast dispatch, and mixed-model result consumers.
+
+
+## 2026-12-15 — CI verification: first time-series option batch
+
+- UI metadata run 49439978204 passed on 90b7ced (artifact 16832518872): 1,133 controls without help overall and 956 analysis-role controls, down from 1,166 / 989. This validates the simple-forecast option interfaces and parameter docs.
+- UI metadata run 49440187065 passed on e6f9320 (artifact 16832723955): 1,092 controls without help overall and 915 analysis-role controls, down from 1,133 / 956. This includes BoxTest, decompose, ndiffs, invBoxCox, mstl, nsdiffs, ocsbTest, adfTest, kpssTest and ppTest.
+- Both runs passed typecheck, UI tests, localization and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interaction tests.
+- Separate public API inventory runs for these commits still fail only at the independent coverage threshold (unchanged 176/1,339 export paths and 88/850 unique symbols); the inventory and contract checks themselves pass. Do not weaken the threshold.
+
+### 次の段階
+
+1. Verify the current survival / forecast utility batch (survfitCoxph, forecast, predictHoltWinters, fourier, seasonaldummy, bizdays, easter, monthdays).
+2. Record the updated missing-help counts and inspect any schema / declaration issues from the non-exported option interfaces.
+3. Continue with the next highest-value analysis functions from the generated gap report.
