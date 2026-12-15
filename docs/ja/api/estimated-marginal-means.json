@@ -659,6 +659,16 @@
     "en": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others.\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
     "ja": "推定周辺平均の対比です。R の `contrast(emm, method)` と同じで、\"pairwise\" (すべての組の \"a - b\")、\n\"revpairwise\"、\"trt.vs.ctrl\" (各水準から参照水準 `ref` を引いたもの。既定は最初の水準。\"trt.vs.ctrlk\" は最後の水準)、\n\"dunnett\" (同じ)、\"consec\" (各水準から直前の水準を引いたもの)、\"poly\" (直交多項式、整数の係数)、\"eff\" (各水準から全体の平均を引いたもの)、\"del.eff\" (他の水準の平均を引いたもの)、\"mean_chg\" (後の水準の平均から前の水準の平均を引いたもの)、\"identity\"、または名前付きの係数ベクトルを指定できます。各 `by` の群が 1 つの族になります。`interaction` は複数の変数の交互作用の対比を作ります (方法の積)。`simple` は、ある変数を他の変数の水準ごとに対比します。\n\n既定の p 値の調整は方法によって異なります: 対比較 (pairwise) は tukey、trt.vs.ctrl は dunnettx、consec と mean_chg は mvt、eff と del.eff は fdr、それ以外は none です。R の `emmeans::contrast()` と同等です。"
   },
+  "emmConfint#@param grid": {
+    "hash": "75408c5b4b93",
+    "en": "An estimated-marginal-means grid.",
+    "ja": "推定周辺平均のグリッドです。"
+  },
+  "emmConfint#@param options": {
+    "hash": "692a6ea49b20",
+    "en": "Summary options other than `infer`; see {@link EmmSummaryOptions}.",
+    "ja": "`infer` 以外の要約オプションです。{@link EmmSummaryOptions} を参照してください。"
+  },
   "emmConfint#summary": {
     "hash": "ad554a3998e3",
     "en": "The intervals of a grid: {@link emmSummary} with `infer: [true, false]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.",
@@ -683,6 +693,16 @@
     "hash": "1958c59aeb67",
     "en": "The summary of a grid: one row per row of the grid with the estimate (back-transformed with `type: \"response\"`),\nits standard error, df, confidence interval and/or test, as R's `summary(emm, infer, level, adjust, type, null,\nside)` (columns named as R's). Adjustments apply within each `by` group. Intervals are computed on the\nlinear-predictor scale and back-transformed; tests stay on that scale. Equivalent to `emmeans::summary.emmGrid()` in R.",
     "ja": "グリッドの要約です。グリッドの各行に 1 行ずつ、推定値 (`type: \"response\"` で逆変換したもの)、その標準誤差、自由度、信頼区間や検定を並べます。R の `summary(emm, infer, level, adjust, type, null,\nside)` と同じく (列名も R と同じ)、調整は各 `by` の群の中で適用されます。区間は線形予測子の尺度で計算してから逆変換し、検定はその尺度のまま行います。R の `emmeans::summary.emmGrid()` と同等です。"
+  },
+  "emmTest#@param grid": {
+    "hash": "14ca5be0748a",
+    "en": "An estimated-marginal-means grid returned by {@link emmeans} or another grid constructor.",
+    "ja": "{@link emmeans} または別のグリッドのコンストラクタが返す推定周辺平均のグリッドです。"
+  },
+  "emmTest#@param options": {
+    "hash": "331a2efa8ad4",
+    "en": "See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.",
+    "ja": "{@link EmmTestOptions} を参照してください。`joint` を指定すると、各 `by` 群の内部で同時検定を行います。"
   },
   "emmTest#summary": {
     "hash": "6bcc272acb62",
@@ -724,6 +744,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "emmeans(1)#@param object": {
+    "hash": "f3e7e066fe91",
+    "en": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+    "ja": "対応している当てはめモデルの結果、準備済みの emmeans オブジェクト、または既存の周辺平均のグリッドです。"
+  },
+  "emmeans(1)#@param options": {
+    "hash": "788da04b726f",
+    "en": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+    "ja": "参照グリッドの構築、平均化の重み、対比の調整の設定です。"
+  },
+  "emmeans(1)#@param specs": {
+    "hash": "dbeaea129987",
+    "en": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+    "ja": "周辺平均を定める変数です。両側の式では、左辺に対比の方法、右辺に因子を指定します。"
+  },
   "emmeans(1)#summary": {
     "hash": "6df8c8780afd",
     "en": "Estimated marginal means and their contrasts, with a two-sided formula `\"method ~ specs\"` or `\"method ~ specs | by\"`\n(R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the\nmethod on the left; `adjust` is the contrasts' default adjustment.",
@@ -733,6 +768,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "emmeans(2)#@param object": {
+    "hash": "f3e7e066fe91",
+    "en": "Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.",
+    "ja": "対応している当てはめモデルの結果、準備済みの emmeans オブジェクト、または既存の周辺平均のグリッドです。"
+  },
+  "emmeans(2)#@param options": {
+    "hash": "788da04b726f",
+    "en": "Reference-grid construction, averaging weights, and contrast adjustment settings.",
+    "ja": "参照グリッドの構築、平均化の重み、対比の調整の設定です。"
+  },
+  "emmeans(2)#@param specs": {
+    "hash": "dbeaea129987",
+    "en": "Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.",
+    "ja": "周辺平均を定める変数です。両側の式では、左辺に対比の方法、右辺に因子を指定します。"
   },
   "emmeans(2)#summary": {
     "hash": "fcbf89dcf3b0",
@@ -799,6 +849,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "emtrends(1)#@param fit": {
+    "hash": "845bb194bfb5",
+    "en": "Supported fitted-model result used to estimate the marginal trends.",
+    "ja": "周辺的な傾きを推定するために使う、対応している当てはめモデルの結果です。"
+  },
+  "emtrends(1)#@param options": {
+    "hash": "e590e15c41b1",
+    "en": "Required trend variable (`var`), finite-difference settings, and reference-grid options.",
+    "ja": "必須の傾きの変数 (`var`)、有限差分の設定、参照グリッドのオプションです。"
+  },
+  "emtrends(1)#@param specs": {
+    "hash": "fd4d9006ee76",
+    "en": "Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.",
+    "ja": "傾きを推定する群を定める変数です。両側の式を指定すると、対比も求めます。"
+  },
   "emtrends(1)#summary": {
     "hash": "1c684f8331a3",
     "en": "Trends and their contrasts, with a two-sided formula `\"method ~ specs\"` (R's `emtrends(fit, pairwise ~ A, var)`):\n{@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is\nthe contrasts' default adjustment.",
@@ -808,6 +873,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "emtrends(2)#@param fit": {
+    "hash": "845bb194bfb5",
+    "en": "Supported fitted-model result used to estimate the marginal trends.",
+    "ja": "周辺的な傾きを推定するために使う、対応している当てはめモデルの結果です。"
+  },
+  "emtrends(2)#@param options": {
+    "hash": "e590e15c41b1",
+    "en": "Required trend variable (`var`), finite-difference settings, and reference-grid options.",
+    "ja": "必須の傾きの変数 (`var`)、有限差分の設定、参照グリッドのオプションです。"
+  },
+  "emtrends(2)#@param specs": {
+    "hash": "fd4d9006ee76",
+    "en": "Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.",
+    "ja": "傾きを推定する群を定める変数です。両側の式を指定すると、対比も求めます。"
   },
   "emtrends(2)#summary": {
     "hash": "a1e0850fba6e",
@@ -859,6 +939,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pairs#@param grid": {
+    "hash": "75408c5b4b93",
+    "en": "An estimated-marginal-means grid.",
+    "ja": "推定周辺平均のグリッドです。"
+  },
+  "pairs#@param options": {
+    "hash": "90ba8971864b",
+    "en": "See {@link ContrastOptions} (without `interaction`).",
+    "ja": "{@link ContrastOptions} を参照してください (`interaction` を除く)。"
+  },
   "pairs#summary": {
     "hash": "0c5708d681cb",
     "en": "Pairwise comparisons of estimated marginal means: {@link contrast} with \"pairwise\" (\"revpairwise\" with `reverse`),\nas R's `pairs(emm)`. Default adjustment tukey. Equivalent to `emmeans::pairs.emmGrid()` in R.",
@@ -888,6 +978,16 @@
     "hash": "6401be6de29b",
     "en": "The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced\n(by default to their means; a covariate with at most two distinct values is kept as a factor), as R's\n`ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the\nrows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.",
     "ja": "当てはめたモデルの参照グリッドです。因子の水準のすべての組み合わせを並べ、共変量は縮約します (既定では平均に縮約し、相異なる値が高々 2 つの共変量は因子として残します)。R の `ref_grid(fit)` と同じです。行は最初の変数が最も速く変わる順に並び、`weights` はデータにおける行の因子の組み合わせの度数です。要約は R の `prediction` を与えます ({@link emmSummary} を参照)。R の `emmeans::ref_grid()` と同等です。"
+  },
+  "regrid#@param grid": {
+    "hash": "f1a451293100",
+    "en": "An estimated-marginal-means grid to re-express on another scale.",
+    "ja": "別の尺度に再表現する推定周辺平均のグリッドです。"
+  },
+  "regrid#@param options": {
+    "hash": "dda233a44b75",
+    "en": "See {@link RegridOptions}.",
+    "ja": "{@link RegridOptions} を参照してください。"
   },
   "regrid#summary": {
     "hash": "24db5019b663",

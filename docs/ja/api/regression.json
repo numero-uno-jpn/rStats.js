@@ -4579,6 +4579,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "SSasymp#@param Asym": {
+    "hash": "d11db3235c61",
+    "en": "Horizontal asymptote as the predictor increases.",
+    "ja": "説明変数が増加するときの水平漸近線。"
+  },
+  "SSasymp#@param R0": {
+    "hash": "0b039642c43b",
+    "en": "Model response at input equal to zero.",
+    "ja": "入力が 0 のときのモデルの応答。"
+  },
+  "SSasymp#@param input": {
+    "hash": "96cf4be4d260",
+    "en": "Predictor values.",
+    "ja": "説明変数の値。"
+  },
+  "SSasymp#@param lrc": {
+    "hash": "1b3d28d80aff",
+    "en": "Log rate constant controlling the approach to the asymptote.",
+    "ja": "漸近線への近づき方を制御する対数の率定数。"
+  },
   "SSasymp#summary": {
     "hash": "dc79f93b07c5",
     "en": "The asymptotic regression model Asym + (R0 - Asym) exp(-exp(lrc) input) with its gradient. Equivalent to R's\n`SSasymp()`.",
@@ -4588,6 +4608,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "SSasympOff#@param Asym": {
+    "hash": "d11db3235c61",
+    "en": "Horizontal asymptote as the predictor increases.",
+    "ja": "説明変数が増加するときの水平漸近線。"
+  },
+  "SSasympOff#@param c0": {
+    "hash": "a0580ab9c5f2",
+    "en": "Horizontal offset of the predictor.",
+    "ja": "説明変数の水平方向のずれ。"
+  },
+  "SSasympOff#@param input": {
+    "hash": "96cf4be4d260",
+    "en": "Predictor values.",
+    "ja": "説明変数の値。"
+  },
+  "SSasympOff#@param lrc": {
+    "hash": "1b3d28d80aff",
+    "en": "Log rate constant controlling the approach to the asymptote.",
+    "ja": "漸近線への近づき方を制御する対数の率定数。"
   },
   "SSasympOff#summary": {
     "hash": "dbe9ea1b8ade",
@@ -4599,6 +4639,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "SSasympOrig#@param Asym": {
+    "hash": "7ee7493156d7",
+    "en": "Horizontal asymptote.",
+    "ja": "水平漸近線。"
+  },
+  "SSasympOrig#@param input": {
+    "hash": "5f8ca8353975",
+    "en": "Predictor values at which the original asymptotic curve is evaluated.",
+    "ja": "元の漸近曲線を評価する説明変数の値。"
+  },
+  "SSasympOrig#@param lrc": {
+    "hash": "6bb44941e109",
+    "en": "Natural logarithm of the rate constant.",
+    "ja": "率定数の自然対数。"
+  },
   "SSasympOrig#summary": {
     "hash": "09f182143cf3",
     "en": "The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. Equivalent to\nR's `SSasympOrig()`.",
@@ -4608,6 +4663,31 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "SSbiexp#@param A1": {
+    "hash": "9289c0109c45",
+    "en": "Amplitude of the first exponential component.",
+    "ja": "第 1 指数成分の振幅。"
+  },
+  "SSbiexp#@param A2": {
+    "hash": "cd4b7f60a6f5",
+    "en": "Amplitude of the second exponential component.",
+    "ja": "第 2 指数成分の振幅。"
+  },
+  "SSbiexp#@param input": {
+    "hash": "1d777085a28e",
+    "en": "Predictor values, typically time.",
+    "ja": "説明変数の値。通常は時間です。"
+  },
+  "SSbiexp#@param lrc1": {
+    "hash": "0e1836f8f426",
+    "en": "Log rate constant of the first exponential component.",
+    "ja": "第 1 指数成分の対数の率定数。"
+  },
+  "SSbiexp#@param lrc2": {
+    "hash": "e935778572ae",
+    "en": "Log rate constant of the second exponential component.",
+    "ja": "第 2 指数成分の対数の率定数。"
   },
   "SSbiexp#summary": {
     "hash": "28a52ef4bb14",
@@ -4619,6 +4699,31 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "SSfol#@param Dose": {
+    "hash": "e3e3546e3524",
+    "en": "Administered dose, as a scalar or one value per observation.",
+    "ja": "投与量。スカラーまたは観測値ごとの値。"
+  },
+  "SSfol#@param input": {
+    "hash": "672b23286e9e",
+    "en": "Time since dose for each observation.",
+    "ja": "各観測値の投与後の時間。"
+  },
+  "SSfol#@param lCl": {
+    "hash": "14ef6c888908",
+    "en": "Log clearance parameter.",
+    "ja": "対数のクリアランスパラメータ。"
+  },
+  "SSfol#@param lKa": {
+    "hash": "764dbbef7acf",
+    "en": "Log absorption rate constant.",
+    "ja": "対数の吸収速度定数。"
+  },
+  "SSfol#@param lKe": {
+    "hash": "5d5d69d346a0",
+    "en": "Log elimination rate constant.",
+    "ja": "対数の消失速度定数。"
+  },
   "SSfol#summary": {
     "hash": "6e13cfe587dd",
     "en": "The first-order compartment model Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) /\n(exp(lKa) - exp(lKe)) with its gradient with respect to lKe, lKa and lCl. Equivalent to R's `SSfol()`.",
@@ -4628,6 +4733,31 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "SSfpl#@param A": {
+    "hash": "ff94fa3137a1",
+    "en": "Lower asymptote.",
+    "ja": "下側の漸近線。"
+  },
+  "SSfpl#@param B": {
+    "hash": "8bfb3622fef7",
+    "en": "Upper asymptote.",
+    "ja": "上側の漸近線。"
+  },
+  "SSfpl#@param input": {
+    "hash": "96cf4be4d260",
+    "en": "Predictor values.",
+    "ja": "説明変数の値。"
+  },
+  "SSfpl#@param scal": {
+    "hash": "508a54d309ec",
+    "en": "Scale parameter controlling the transition width.",
+    "ja": "移行の幅を制御する尺度パラメータ。"
+  },
+  "SSfpl#@param xmid": {
+    "hash": "fd86379fd9c5",
+    "en": "Midpoint of the transition.",
+    "ja": "移行の中点。"
   },
   "SSfpl#summary": {
     "hash": "c383397a88ee",
@@ -4639,6 +4769,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "SSgompertz#@param Asym": {
+    "hash": "3654ddc77db3",
+    "en": "Upper asymptote of the response.",
+    "ja": "応答の上側漸近値です。"
+  },
+  "SSgompertz#@param b2": {
+    "hash": "338aed813b80",
+    "en": "Scale parameter inside the outer exponential.",
+    "ja": "外側の指数関数の中にあるスケールパラメータです。"
+  },
+  "SSgompertz#@param b3": {
+    "hash": "3e21f8aae2fd",
+    "en": "Base parameter raised to the predictor; controls the growth shape.",
+    "ja": "説明変数で累乗される底のパラメータです。成長の形状を制御します。"
+  },
+  "SSgompertz#@param input": {
+    "hash": "96cf4be4d260",
+    "en": "Predictor values.",
+    "ja": "説明変数の値です。"
+  },
   "SSgompertz#summary": {
     "hash": "a7a33c45c4a0",
     "en": "The Gompertz model Asym exp(-b2 b3^input) with its gradient. Equivalent to R's `SSgompertz()`.",
@@ -4648,6 +4798,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "SSlogis#@param Asym": {
+    "hash": "3654ddc77db3",
+    "en": "Upper asymptote of the response.",
+    "ja": "応答の上側漸近値です。"
+  },
+  "SSlogis#@param input": {
+    "hash": "96cf4be4d260",
+    "en": "Predictor values.",
+    "ja": "説明変数の値です。"
+  },
+  "SSlogis#@param scal": {
+    "hash": "508a54d309ec",
+    "en": "Scale parameter controlling the transition width.",
+    "ja": "遷移の幅を制御するスケールパラメータです。"
+  },
+  "SSlogis#@param xmid": {
+    "hash": "d0e96208d38d",
+    "en": "Midpoint of the logistic transition.",
+    "ja": "ロジスティック遷移の中点です。"
   },
   "SSlogis#summary": {
     "hash": "643c6ad157a6",
@@ -4659,6 +4829,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "SSmicmen#@param K": {
+    "hash": "d2b23ff889ad",
+    "en": "Michaelis constant.",
+    "ja": "ミカエリス定数です。"
+  },
+  "SSmicmen#@param Vm": {
+    "hash": "cfd864240c1d",
+    "en": "Maximum response (asymptote).",
+    "ja": "最大の応答 (漸近値) です。"
+  },
+  "SSmicmen#@param input": {
+    "hash": "0c97861d1242",
+    "en": "Predictor values at which the Michaelis–Menten curve is evaluated.",
+    "ja": "Michaelis–Menten 曲線を評価する説明変数の値です。"
+  },
   "SSmicmen#summary": {
     "hash": "2788e13a12fe",
     "en": "The Michaelis-Menten model Vm input / (K + input) with its gradient. Equivalent to R's `SSmicmen()`.",
@@ -4668,6 +4853,31 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "SSweibull#@param Asym": {
+    "hash": "3654ddc77db3",
+    "en": "Upper asymptote of the response.",
+    "ja": "応答の上側漸近値です。"
+  },
+  "SSweibull#@param Drop": {
+    "hash": "a7954d340ec8",
+    "en": "Difference between the upper asymptote and the lower starting level.",
+    "ja": "上側漸近値と下側の開始水準の差です。"
+  },
+  "SSweibull#@param input": {
+    "hash": "d57ac7da10dd",
+    "en": "Predictor values, typically time or dose.",
+    "ja": "説明変数の値です。通常は時間または用量です。"
+  },
+  "SSweibull#@param lrc": {
+    "hash": "3acda365b16c",
+    "en": "Log rate parameter in the exponential term.",
+    "ja": "指数項の対数の率パラメータです。"
+  },
+  "SSweibull#@param pwr": {
+    "hash": "0600bd4361b1",
+    "en": "Power applied to the predictor.",
+    "ja": "説明変数に適用する累乗です。"
   },
   "SSweibull#summary": {
     "hash": "e18e17ffe864",
@@ -4884,6 +5094,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "betareg#@param data": {
+    "hash": "82dedaee0723",
+    "en": "Data frame containing the response and predictor columns.",
+    "ja": "応答変数と説明変数の列を含むデータフレームです。"
+  },
+  "betareg#@param formula": {
+    "hash": "44931c3ed810",
+    "en": "Formula with a response in (0, 1); optionally `response ~ mean predictors | precision predictors` to model precision.",
+    "ja": "応答が (0, 1) の範囲にある式です。精度をモデル化するには、必要に応じて `response ~ mean predictors | precision predictors` とします。"
+  },
+  "betareg#@param options": {
+    "hash": "1bd346d52d82",
+    "en": "See {@link BetaregOptions}.",
+    "ja": "{@link BetaregOptions} を参照してください。"
+  },
   "betareg#summary": {
     "hash": "924598dda351",
     "en": "Beta regression for rates and proportions in (0, 1): the mean linked to a linear predictor, the precision phi\nconstant (`y ~ x`) or linked to its own regressors (`y ~ x | z`), fitted by maximum likelihood, or bias-corrected or\nbias-reduced (Kosmidis and Firth 2010). Equivalent to R's `betareg::betareg()`.\n\nThe response must lie strictly between 0 and 1 (R fits an extended-support distribution to 0 and 1; rStats.js does\nnot). rStats.js maximises the likelihood to convergence by Fisher scoring; R stops its optimiser slightly earlier,\nso estimates agree with R's to about 1e-7 relative.",
@@ -4893,6 +5118,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "betaregConfint#@param fit": {
+    "hash": "848100ecbe44",
+    "en": "Result returned by {@link betareg}.",
+    "ja": "{@link betareg} が返す結果です。"
+  },
+  "betaregConfint#@param options": {
+    "hash": "45c80b7b107b",
+    "en": "See {@link BetaregConfintOptions}; `level` is the confidence level.",
+    "ja": "{@link BetaregConfintOptions} を参照してください。`level` は信頼水準です。"
   },
   "betaregConfint#summary": {
     "hash": "61efdbda81c8",
@@ -4904,6 +5139,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "betaregPredict#@param fit": {
+    "hash": "848100ecbe44",
+    "en": "Result returned by {@link betareg}.",
+    "ja": "{@link betareg} が返す結果です。"
+  },
+  "betaregPredict#@param options": {
+    "hash": "8386c6ca830f",
+    "en": "See {@link BetaregPredictOptions}; may include `newdata`, prediction `type`, and evaluation points `at`.",
+    "ja": "{@link BetaregPredictOptions} を参照してください。`newdata`、予測の `type`、評価点 `at` を含めることができます。"
+  },
   "betaregPredict#summary": {
     "hash": "4dd0726c5faa",
     "en": "Predictions of a {@link betareg} fit: means, linear predictors, precisions, variances, or the density,\ndistribution function or quantiles of the fitted beta distributions. Equivalent to\n`betareg::predict.betareg()` in R.",
@@ -4913,6 +5158,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "betaregResiduals#@param fit": {
+    "hash": "848100ecbe44",
+    "en": "Result returned by {@link betareg}.",
+    "ja": "{@link betareg} が返す結果です。"
+  },
+  "betaregResiduals#@param options": {
+    "hash": "7b366d20fe17",
+    "en": "See {@link BetaregResidualsOptions}; selects the residual definition.",
+    "ja": "{@link BetaregResidualsOptions} を参照してください。残差の定義を選びます。"
   },
   "betaregResiduals#summary": {
     "hash": "80643074000d",
@@ -4924,10 +5179,20 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "betaregSummary#@param fit": {
+    "hash": "848100ecbe44",
+    "en": "Result returned by {@link betareg}.",
+    "ja": "{@link betareg} が返す結果です。"
+  },
   "betaregSummary#summary": {
     "hash": "c548b26673d4",
     "en": "Summary of a {@link betareg} fit: Wald tests of the mean and precision coefficients. Equivalent to\n`betareg::summary.betareg()` in R.",
     "ja": "{@link betareg} の当てはめの要約です: 平均と精度の係数の Wald 検定です。R の `betareg::summary.betareg()` と同等です。"
+  },
+  "btAbilities#@param fit": {
+    "hash": "c4a33be50c42",
+    "en": "Bradley–Terry model result returned by the fitting function.",
+    "ja": "当てはめ関数が返す Bradley–Terry モデルの結果です。"
   },
   "btAbilities#summary": {
     "hash": "fc10f10f257d",
@@ -5139,6 +5404,16 @@
     "en": "Covariance of the estimated coefficients (the inverse of the observed information). Equivalent to R's `ordinal::vcov.clm()`.",
     "ja": "推定係数の共分散です (観測情報の逆行列)。R の `ordinal::vcov.clm()` と同等です。"
   },
+  "countsToBinomial#@param levels": {
+    "hash": "074e5fdd0322",
+    "en": "Ordered item or team labels corresponding to the rows and columns of `table`.",
+    "ja": "`table` の行と列に対応する、順序付きの項目またはチームのラベルです。"
+  },
+  "countsToBinomial#@param table": {
+    "hash": "e27d9b451c22",
+    "en": "Pairwise outcome-count table.",
+    "ja": "対戦の結果の度数表です。"
+  },
   "countsToBinomial#summary": {
     "hash": "e75618ba03d1",
     "en": "The wins of each pair of players from a table of wins. The rows of the table are the winners, the columns the\nlosers. One row per pair i < j (in the order of the levels) that met at least once.\n\nEquivalent to `BradleyTerry2::countsToBinomial()` in R.",
@@ -5154,30 +5429,90 @@
     "en": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
     "ja": "ペナルティ付き一般化線形モデルの交差検証を行います。R の `cv.glmnet()` と同等です。"
   },
+  "geeAnova#@param fit": {
+    "hash": "f30e2e1e8eac",
+    "en": "Full GEE fit to summarize or compare.",
+    "ja": "要約または比較する、完全な GEE の当てはめ結果です。"
+  },
+  "geeAnova#@param options": {
+    "hash": "927fa54069b3",
+    "en": "Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test.",
+    "ja": "同じ観測値とクラスターを用いる、縮小したネストされた GEE の当てはめ結果、または項ごとの Wald 検定のための {@link GeeAnovaOptions} です。"
+  },
   "geeAnova#summary": {
     "hash": "c2d9d329e02e",
     "en": "Compare GEE terms or nested models using Wald tests.\nEquivalent to R's `anova()`.",
     "ja": "Wald 検定を使用して GEE の項または入れ子モデルを比較します。\nR の `anova()` と同等です。"
+  },
+  "geePredict#@param fit": {
+    "hash": "09b579a5e9bf",
+    "en": "Result returned by {@link geeglm}.",
+    "ja": "{@link geeglm} が返す結果です。"
+  },
+  "geePredict#@param options": {
+    "hash": "c43191d0c394",
+    "en": "See {@link GeePredictOptions}; may provide new data, prediction scale, and a new offset.",
+    "ja": "{@link GeePredictOptions} を参照してください。新しいデータ、予測のスケール、新しいオフセットを指定できます。"
   },
   "geePredict#summary": {
     "hash": "a31572eafa8a",
     "en": "Predict marginal means on the link or response scale.\nEquivalent to R's `predict.geeglm()`.",
     "ja": "リンク尺度または応答尺度で周辺平均を予測します。\nR の `predict.geeglm()` と同等です。"
   },
+  "geeQIC#@param fit": {
+    "hash": "09b579a5e9bf",
+    "en": "Result returned by {@link geeglm}.",
+    "ja": "{@link geeglm} が返す結果です。"
+  },
   "geeQIC#summary": {
     "hash": "b6947939598c",
     "en": "Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).\nEquivalent to `geepack::QIC()` in R.",
     "ja": "GEE の当てはめに対する準尤度情報量規準を計算します (Pan, 2001)。\nR の `geepack::QIC()` と同等です。"
+  },
+  "geeSummary#@param fit": {
+    "hash": "09b579a5e9bf",
+    "en": "Result returned by {@link geeglm}.",
+    "ja": "{@link geeglm} が返す結果です。"
+  },
+  "geeSummary#@param options": {
+    "hash": "518c3ad42bce",
+    "en": "Reserved empty options object; no summary options are currently supported.",
+    "ja": "予約されている空のオプションオブジェクトです。現在、要約のオプションはサポートされていません。"
   },
   "geeSummary#summary": {
     "hash": "10a9373ff5a0",
     "en": "Summarize the coefficient estimates of a GEE fit.\nEquivalent to R's `summary.geeglm()`.",
     "ja": "GEE の当てはめの係数推定値を要約します。\nR の `summary.geeglm()` と同等です。"
   },
+  "geeVcov#@param fit": {
+    "hash": "09b579a5e9bf",
+    "en": "Result returned by {@link geeglm}.",
+    "ja": "{@link geeglm} が返す結果です。"
+  },
+  "geeVcov#@param options": {
+    "hash": "84f348305048",
+    "en": "Selects robust or model-based coefficient covariance.",
+    "ja": "ロバストな係数の共分散か、モデルに基づく係数の共分散かを選びます。"
+  },
   "geeVcov#summary": {
     "hash": "6b4db336344d",
     "en": "Return robust or model-based coefficient covariance.\nEquivalent to R's `vcov()`.",
     "ja": "ロバストまたはモデルベースの係数共分散を返します。\nR の `vcov()` と同等です。"
+  },
+  "geeglm#@param data": {
+    "hash": "812950616935",
+    "en": "Data frame containing the response, predictors, and any named cluster or wave columns.",
+    "ja": "応答、説明変数、および名前付きのクラスター列やウェーブ列を含むデータフレームです。"
+  },
+  "geeglm#@param formula": {
+    "hash": "ddf857fabb2c",
+    "en": "Formula specifying the response and marginal mean predictors.",
+    "ja": "応答と周辺平均の説明変数を指定する式です。"
+  },
+  "geeglm#@param options": {
+    "hash": "ebbfbe4597a5",
+    "en": "See {@link GeeOptions}; `id` identifies clusters and the remaining fields configure the working correlation, family, weights, offsets, and fitting controls.",
+    "ja": "{@link GeeOptions} を参照してください。`id` はクラスターを識別し、残りのフィールドは作業相関、分布族、重み、オフセット、当てはめの制御を設定します。"
   },
   "geeglm#summary": {
     "hash": "ad312ae80d7f",
@@ -5188,6 +5523,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "getInitial#@param data": {
+    "hash": "133fcda7be4d",
+    "en": "Data frame supplying the variables used by the formula.",
+    "ja": "式で使われる変数を与えるデータフレームです。"
+  },
+  "getInitial#@param formula": {
+    "hash": "a928c37ef6e8",
+    "en": "Nonlinear-model formula containing a self-starting model.",
+    "ja": "自己開始モデルを含む非線形モデルの式です。"
   },
   "getInitial#@throws": {
     "hash": "74c15d376807",
@@ -5244,6 +5589,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "line#@param options": {
+    "hash": "0fe9c0134ebb",
+    "en": "Controls the number of robust fitting iterations (`iter`).",
+    "ja": "ロバストな当てはめの反復回数 (`iter`) を制御します。"
+  },
+  "line#@param x": {
+    "hash": "781eeee27120",
+    "en": "Numeric predictor values.",
+    "ja": "数値の説明変数の値です。"
+  },
+  "line#@param y": {
+    "hash": "771362c6eb93",
+    "en": "Optional numeric response values corresponding to `x`; omitted for a one-variable resistant line.",
+    "ja": "`x` に対応する数値の応答の値です。省略すると、変数が 1 つの抵抗性のある直線になります。"
+  },
   "line#@throws": {
     "hash": "c052767cb028",
     "en": "RangeError for fewer than 2 pairs, lengths that differ, or iter not a positive integer.",
@@ -5259,6 +5619,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "loglin#@param margin": {
+    "hash": "41686e33939a",
+    "en": "Margins defining the log-linear model, by dimension name or index.",
+    "ja": "対数線形モデルを定める周辺を、次元の名前または添字で指定します。"
+  },
+  "loglin#@param options": {
+    "hash": "5b17fb8cb394",
+    "en": "See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.",
+    "ja": "{@link LoglinOptions} を参照してください。当てはめ、収束、返される当てはめ値を制御します。"
+  },
+  "loglin#@param table": {
+    "hash": "34bd475abe6e",
+    "en": "Contingency table, as an array or nested table.",
+    "ja": "配列またはネストされた表としての分割表です。"
+  },
   "loglin#summary": {
     "hash": "7cf66f054de2",
     "en": "Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting (Haberman 1972),\ngiven the margins to fit (the maximal terms, e.g. `[[\"A\", \"B\"], [\"A\", \"C\"]]` for [AB][AC]). Margins are names of\ndimensions or 1-based numbers, as in R. Equivalent to R's `loglin()`. It returns the fit and\nthe parameters (R's `fit = TRUE, param = TRUE`).\n\nThe iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`\n(0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and\nthe parameters NaN, as R's NA; a negative count is an error.",
@@ -5268,6 +5643,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "loglm#@param data": {
+    "hash": "55fa974a15dc",
+    "en": "Contingency table or data frame containing the variables.",
+    "ja": "変数を含む分割表またはデータフレームです。"
+  },
+  "loglm#@param formula": {
+    "hash": "bf1a2e6df441",
+    "en": "Log-linear model formula describing the margins to fit.",
+    "ja": "当てはめる周辺を記述する対数線形モデルの式です。"
+  },
+  "loglm#@param options": {
+    "hash": "f880367d5cc9",
+    "en": "See {@link LoglmOptions}; controls fitting and model-matrix construction.",
+    "ja": "{@link LoglmOptions} を参照してください。当てはめとモデル行列の構築を制御します。"
   },
   "loglm#summary": {
     "hash": "6b0e4914927e",
@@ -5279,6 +5669,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "loglmAnova#@param fits": {
+    "hash": "cbc5d31578cf",
+    "en": "Two or more nested log-linear model fits to compare.",
+    "ja": "比較する、2 つ以上のネストされた対数線形モデルの当てはめ結果です。"
+  },
   "loglmAnova#summary": {
     "hash": "4fc92603a701",
     "en": "Likelihood-ratio tests between nested {@link loglm} fits and of the last against the saturated model. Equivalent\nto `MASS::anova.loglm()` in R.",
@@ -5289,6 +5684,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "loglmResiduals#@param fit": {
+    "hash": "e5cbd5ab3ebf",
+    "en": "Result returned by {@link loglm}.",
+    "ja": "{@link loglm} が返す結果です。"
+  },
+  "loglmResiduals#@param options": {
+    "hash": "926a266d6e96",
+    "en": "See {@link LoglmResidualsOptions}; selects the residual definition.",
+    "ja": "{@link LoglmResidualsOptions} を参照してください。残差の定義を選びます。"
+  },
   "loglmResiduals#summary": {
     "hash": "4c23ec7c5177",
     "en": "Residuals of a {@link loglm} fit, one per cell (R's order). Equivalent to `MASS::residuals.loglm()` in R.",
@@ -5298,6 +5703,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "mle#@param minuslogl": {
+    "hash": "efa7814ffe53",
+    "en": "Negative log-likelihood function evaluated at a named parameter record.",
+    "ja": "名前付きのパラメータの記録で評価する、負の対数尤度関数です。"
+  },
+  "mle#@param options": {
+    "hash": "7613e8539734",
+    "en": "See {@link MleOptions}; supplies starting values, bounds, fixed parameters, and optimizer controls.",
+    "ja": "{@link MleOptions} を参照してください。初期値、境界、固定パラメータ、最適化の制御を指定します。"
   },
   "mle#@throws": {
     "hash": "80e36a812ce6",
@@ -5313,6 +5728,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "mleConfint#@param fit": {
+    "hash": "aecec8a88c00",
+    "en": "Result returned by {@link mle}.",
+    "ja": "{@link mle} が返す結果です。"
+  },
+  "mleConfint#@param options": {
+    "hash": "862e4f73990d",
+    "en": "See {@link MleConfintOptions}; selects parameters and the confidence level.",
+    "ja": "{@link MleConfintOptions} を参照してください。パラメータと信頼水準を選びます。"
   },
   "mleConfint#summary": {
     "hash": "47ce79f74ee2",
@@ -5344,6 +5769,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "mleProfile#@param fit": {
+    "hash": "aecec8a88c00",
+    "en": "Result returned by {@link mle}.",
+    "ja": "{@link mle} が返す結果です。"
+  },
+  "mleProfile#@param options": {
+    "hash": "6c2357625380",
+    "en": "See {@link MleProfileOptions}; selects the parameter and profile-likelihood evaluation range.",
+    "ja": "{@link MleProfileOptions} を参照してください。パラメータと、プロファイル尤度の評価範囲を選びます。"
+  },
   "mleProfile#summary": {
     "hash": "575fa154ccb4",
     "en": "The likelihood profiles of the free parameters of an mle fit, on R's grid (steps of del standard errors until |z|\nreaches zmax). Equivalent to `stats4::profile()` in R. For an mle fit.",
@@ -5353,6 +5788,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "mleSummary#@param fit": {
+    "hash": "aecec8a88c00",
+    "en": "Result returned by {@link mle}.",
+    "ja": "{@link mle} が返す結果です。"
   },
   "mleSummary#summary": {
     "hash": "17f66c7b15b3",
@@ -5389,30 +5829,80 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "multinom#@param data": {
+    "hash": "82dedaee0723",
+    "en": "Data frame containing the response and predictor columns.",
+    "ja": "応答変数と説明変数の列を含むデータフレームです。"
+  },
+  "multinom#@param formula": {
+    "hash": "016f6be7b9f2",
+    "en": "Model formula with a categorical response and predictor terms.",
+    "ja": "カテゴリカルな応答変数と説明変数の項をもつモデル式です。"
+  },
+  "multinom#@param options": {
+    "hash": "b3de5bca9443",
+    "en": "See {@link MultinomOptions}; includes weights, level order, contrasts, decay, and iteration limit.",
+    "ja": "{@link MultinomOptions} を参照してください。重み、水準の順序、対比、decay、反復回数の上限を含みます。"
+  },
   "multinom#summary": {
     "hash": "8187361a2f6e",
     "en": "Multinomial logistic regression: baseline-category logits for a response with two or more levels, the first level\nthe reference. Equivalent to `nnet::multinom()` in R. The call followed is\n`multinom(y ~ ..., data, weights, decay, Hess = TRUE)`.\n\nThe coefficients maximise the (weighted) log-likelihood less `decay` times the sum of squares of all coefficients,\nby Newton's method to machine precision; R's BFGS stops earlier (by default about 1e-5 from the maximum). The\nstandard errors come from the Hessian of −log L (without the decay term, as R). A numeric response is made a factor;\nan unused level is dropped with R's warning; rows with missing values are dropped.",
     "ja": "多項ロジスティック回帰: 2 つ以上の水準を持つ応答に対する基準カテゴリロジットで、最初の水準が基準です。R の `nnet::multinom()` と同等です。`multinom(y ~ ..., data, weights, decay, Hess = TRUE)` の呼び方に従います。\n\n係数は、(重み付きの) 対数尤度から全係数の 2 乗和の `decay` 倍を引いたものを、Newton 法で機械精度まで最大化します。R の BFGS はそれより早く止まります (既定では最大値から 1e-5 程度手前)。標準誤差は −log L の Hessian から求めます (R と同じく decay の項を含みません)。数値の応答は因子にし、使われない水準は R の警告とともに除き、欠測値のある行は除きます。"
+  },
+  "multinomAnova#@param fits": {
+    "hash": "1a5c5108afe1",
+    "en": "At least two nested multinomial-model fits made from the same observations and response levels.",
+    "ja": "同じ観測値と応答の水準から作られた、ネストしている多項モデルの当てはめ結果が 2 つ以上必要です。"
   },
   "multinomAnova#summary": {
     "hash": "afcb174371d1",
     "en": "Likelihood-ratio tests of nested multinomial logistic regressions. Equivalent to `nnet::anova.multinom()` in R. The\nmodels are ordered by their residual degrees of freedom (largest first), whatever the order given.",
     "ja": "入れ子の多項ロジスティック回帰の尤度比検定です。R の `nnet::anova.multinom()` と同等です。モデルは与えた順にかかわらず、残差自由度の大きい順に並べます。"
   },
+  "multinomConfint#@param fit": {
+    "hash": "7fc1ecc14970",
+    "en": "Result returned by {@link multinom}.",
+    "ja": "{@link multinom} が返す結果です。"
+  },
+  "multinomConfint#@param options": {
+    "hash": "b57d09a00e46",
+    "en": "See {@link MultinomConfintOptions}; sets the confidence level.",
+    "ja": "{@link MultinomConfintOptions} を参照してください。信頼水準を設定します。"
+  },
   "multinomConfint#summary": {
     "hash": "860f6b5a1871",
     "en": "Wald confidence intervals of the coefficients of a multinomial logistic regression. Equivalent to\n`nnet::confint.multinom()` in R. The limits are coefficient ± qnorm((1 + level) / 2) se.",
     "ja": "多項ロジスティック回帰の係数の Wald 信頼区間です。R の `nnet::confint.multinom()` と同等です。信頼限界は 係数 ± qnorm((1 + level) / 2) se です。"
+  },
+  "multinomPredict#@param fit": {
+    "hash": "7fc1ecc14970",
+    "en": "Result returned by {@link multinom}.",
+    "ja": "{@link multinom} が返す結果です。"
+  },
+  "multinomPredict#@param options": {
+    "hash": "e76d4ed38ba2",
+    "en": "See {@link MultinomPredictOptions}; may supply new data and choose class or probability output.",
+    "ja": "{@link MultinomPredictOptions} を参照してください。新しいデータを指定したり、クラスと確率のどちらを出力するかを選んだりできます。"
   },
   "multinomPredict#summary": {
     "hash": "617916db9b47",
     "en": "Predictions of a multinomial logistic regression: probabilities of the levels, or the most probable level. Equivalent\nto `nnet::predict.multinom()` in R.\n\nTies are broken as R's `max.col`: probabilities within 1e-5 (relative) of the row's largest are tied, and the k-th\ntied level replaces the choice when k u < 1, u a uniform of {@link runif} (one per tie after the first), so the\nclasses are R's after the same `setSeed`. A row of `newdata` with a missing value gives NaN probabilities and the\nclass `null` (R's NA).",
     "ja": "多項ロジスティック回帰の予測です: 水準の確率、または最も確率の高い水準です。R の `nnet::predict.multinom()` と同等です。\n\n同点は R の `max.col` と同じく決めます: 行の最大値から相対 1e-5 以内の確率を同点とし、k 番目の同点の水準は k u < 1 のとき選び直します (u は {@link runif} の一様乱数で、最初の後の同点ごとに 1 つ)。そのため同じ `setSeed` の後では R と同じクラスになります。`newdata` の欠測のある行は、確率が NaN、クラスが `null` (R の NA) です。"
   },
+  "multinomSummary#@param fit": {
+    "hash": "7fc1ecc14970",
+    "en": "Result returned by {@link multinom}.",
+    "ja": "{@link multinom} が返す結果です。"
+  },
   "multinomSummary#summary": {
     "hash": "97cc09c5eb08",
     "en": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number\nof rows of positive weight).",
     "ja": "多項ロジスティック回帰の要約です: 係数の Wald 検定、オッズ比、擬似 R² です。R の `nnet::summary.multinom()` と同等です。`summary(fit, Wald.ratios = TRUE)` の呼び方に従い、p 値・オッズ比・擬似 R² は ReactiveStat の計算と同じです (null モデル `multinom(y ~ 1)` は同じ行で当てはめ、n は重みが正の行の数です)。"
+  },
+  "multinomVcov#@param fit": {
+    "hash": "7fc1ecc14970",
+    "en": "Result returned by {@link multinom}.",
+    "ja": "{@link multinom} が返す結果です。"
   },
   "multinomVcov#summary": {
     "hash": "70e2fc356daa",
@@ -5764,6 +6254,11 @@
     "en": "Huber's psi function. Equivalent to R's `MASS::psi.huber()`.",
     "ja": "Huber の ψ 関数です。R の `MASS::psi.huber()` と同等です。"
   },
+  "qvcalc#@param object": {
+    "hash": "3afe797d8825",
+    "en": "Bradley–Terry ability result or a named estimate vector with its covariance matrix.",
+    "ja": "Bradley–Terry の能力の結果、または共分散行列をもつ名前付きの推定値ベクトルです。"
+  },
   "qvcalc#summary": {
     "hash": "103104fbde66",
     "en": "Quasi variances (Firth 2003). They are the q_j minimizing `sum_{i<j} (log(q_i + q_j) - log var(b_i - b_j))^2`,\nso that `q_i + q_j` approximates the variance of every simple contrast; the q_j range over all values with every\nq_i + q_j positive, so that one may be negative (its quasi standard error NaN), as qvcalc's. Accepts the abilities of a Bradley-Terry\nmodel or estimates with their covariance matrix.\n\nEquivalent to `qvcalc::qvcalc()` in R.",
@@ -5909,6 +6404,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "tobit#@param data": {
+    "hash": "82dedaee0723",
+    "en": "Data frame containing the response and predictor columns.",
+    "ja": "応答変数と説明変数の列を含むデータフレームです。"
+  },
+  "tobit#@param formula": {
+    "hash": "e26e130a5bab",
+    "en": "Regression formula for the latent response and predictors.",
+    "ja": "潜在応答変数と説明変数に対する回帰式です。"
+  },
+  "tobit#@param options": {
+    "hash": "1614e33d3da5",
+    "en": "See {@link TobitOptions}; specifies censoring limits, error distribution, weights, contrasts, and fit controls.",
+    "ja": "{@link TobitOptions} を参照してください。打ち切りの限界、誤差分布、重み、対比、当てはめの制御を指定します。"
+  },
   "tobit#summary": {
     "hash": "e6b5d2807e9b",
     "en": "Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood\nwith {@link survreg} on the response clipped to [left, right]. Equivalent to R's `AER::tobit()`.\n\nA response at or below `left` is left censored at `left`, at or above `right` right censored at `right`. The\nclassical tobit model is the default (left censoring at 0, gaussian errors). `loglik` holds the log-likelihoods of\nthe intercept-only model and of the model (McFadden's R² is `1 - loglik[1] / loglik[0]`), and `chi`, `chiDf`, `chiP`\ntheir likelihood-ratio test.",
@@ -5919,10 +6429,20 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "tobitSummary#@param fit": {
+    "hash": "f46dcd27d9f4",
+    "en": "Result returned by {@link tobit}.",
+    "ja": "{@link tobit} が返す結果です。"
+  },
   "tobitSummary#summary": {
     "hash": "ee29ea21709b",
     "en": "Summary of a {@link tobit} fit: the Wald table with the scale and the Wald test of the regression. Equivalent to\n`AER::summary.tobit()` in R.",
     "ja": "{@link tobit} の当てはめの要約です: 尺度を含む Wald 表と、回帰の Wald 検定です。R の `AER::summary.tobit()` と同等です。"
+  },
+  "worstErrors#@param qv": {
+    "hash": "58acd4c03ad8",
+    "en": "Quasi-variance result returned by {@link qvcalc}.",
+    "ja": "{@link qvcalc} が返す準分散の結果です。"
   },
   "worstErrors#summary": {
     "hash": "6b6c4aabf39e",

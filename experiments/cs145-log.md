@@ -167,3 +167,11 @@
   点の数で切る、与えた idN の範囲外はエラー (R の plot.lm は既定でも止まる)。
 - 試験 test/cs145Lib.test.ts に 2 件、plot の試験 5 ファイル通過。
 - 日本語の API の訳: A1 の @param で未訳 899・古い 17 (21 ファイル)。訳し方はユーザーに確認中 (作業ツリーに extract の結果、未コミット)。
+
+## 2026-12-15 (セッション 83) — 日本語の API の訳 (claude-haiku-5.5、ユーザーの決定)
+
+- scripts/translate-api-ja.mjs (TRANSLATING.md と用語集を cache される system prompt に、60 件ずつ、記号の一致しない訳は書かない)。
+  916 件 (未訳 899・古い 17) のうち 915 件、$0.0744。退けた 1 件 (glmerAnova の fits: 原文にないコードの印を付けた) は手で訳した。
+  「X を参照。」8 件を既存の 184 件の「X を参照してください。」にそろえた。api-ja-extract: stale 0・未訳 0。記号の不一致 4 件は
+  main からのもの (ewma・qcc・ScheffePostHocResult.names・mleConfint、今回は触れない)。新しい訳語 94 件は
+  experiments/cs145-translate-ja-report.json (用語集への追加は未決)。抜き取り 12 件を読んで問題なし。

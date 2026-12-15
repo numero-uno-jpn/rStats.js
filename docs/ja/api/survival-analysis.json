@@ -2999,6 +2999,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "clogit#@param options": {
+    "hash": "1a4913ddf652",
+    "en": "See {@link ClogitOptions}; selects exact or approximate conditional likelihood.",
+    "ja": "{@link ClogitOptions} を参照してください。厳密な条件付き尤度か近似の条件付き尤度かを選びます。"
+  },
+  "clogit#@param strata": {
+    "hash": "9835fc3f9016",
+    "en": "Matched-set label for each observation.",
+    "ja": "各観測値の、マッチした集合のラベル。"
+  },
+  "clogit#@param x": {
+    "hash": "6c763ca698d3",
+    "en": "Numeric covariate matrix, one row per observation.",
+    "ja": "数値の共変量行列。1 行が 1 つの観測値に対応します。"
+  },
+  "clogit#@param y": {
+    "hash": "c8c32f8448e4",
+    "en": "Binary case/control outcome, with 1 for cases and 0 for controls.",
+    "ja": "二値の症例・対照の結果。症例は 1、対照は 0 です。"
+  },
   "clogit#summary": {
     "hash": "df618f9f5735",
     "en": "Conditional logistic regression for matched sets (1:1, 1:M or several cases per set). Equivalent to\n`survival::clogit()` in R. The call followed is `clogit(y ~ x1 + ... + strata(set), method)`.\n\n`y` is 1 for a case and 0 for a control, `x` one row of covariates per observation, `strata` the matched set of\neach observation (for matched pairs from {@link match}, the pair number). Sets with only cases or only controls\ncarry no information. `\"exact\"` (R's default) uses the exact conditional likelihood, summing over the subsets of each\nset with as many members as it has cases; `\"approximate\"` is Breslow's approximation, the same as {@link coxph}\nwith equal times, `ties: \"breslow\"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`\nor NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.",
@@ -3073,6 +3093,11 @@
     "hash": "ba4161935245",
     "en": "A formula such as `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`.",
     "ja": "式です。例: `\"Surv(time, status) ~ age + factor(ph.ecog) + strata(sex)\"`。"
+  },
+  "coxph(1)#@param options": {
+    "hash": "baf14fcc58e1",
+    "en": "See {@link CoxphFormulaOptions}.",
+    "ja": "{@link CoxphFormulaOptions} を参照してください。"
   },
   "coxph(1)#summary": {
     "hash": "c1d31c34efc3",
@@ -3389,6 +3414,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "survfitCoxph(0)#@param options": {
+    "hash": "61805f9105d1",
+    "en": "See {@link SurvfitCoxphOptions}; `newdata` supplies covariate profiles for the predicted curves.",
+    "ja": "{@link SurvfitCoxphOptions} を参照してください。`newdata` は予測曲線に使う共変量のプロファイルを指定します。"
+  },
+  "survfitCoxph(0)#@param status": {
+    "hash": "25e1196df226",
+    "en": "Event indicator for each observation (1 for event, 0 for censoring).",
+    "ja": "各観測値のイベント指示変数 (イベントは 1、打ち切りは 0)。"
+  },
+  "survfitCoxph(0)#@param time": {
+    "hash": "9a806241583c",
+    "en": "Follow-up times for the Cox model.",
+    "ja": "Cox モデルの追跡時間。"
+  },
+  "survfitCoxph(0)#@param x": {
+    "hash": "6c763ca698d3",
+    "en": "Numeric covariate matrix, one row per observation.",
+    "ja": "数値の共変量行列。1 行が 1 つの観測値に対応します。"
+  },
   "survfitCoxph(0)#summary": {
     "hash": "660cb9bfe971",
     "en": "Predicted survival curves of a Cox model for covariate profiles (adjusted survival curves). Equivalent to R's\n`survival::survfit.coxph()`. The call followed is\n`survfit(coxph(Surv(time, status) ~ ..., weights, robust = TRUE), newdata)`.\n\nThe baseline cumulative hazard is Breslow's (with `ties: \"breslow\"`) or its Efron form for tied events (the default\n`\"efron\"`), with case weights; the curve of a profile z is exp(−exp((z − means) b) Λ0(t)). The standard error is\nthat of the cumulative hazard (Tsiatis), with the fit's variance of the coefficients (the robust one when the fit\nuses it, as R; with non-integer weights coxph uses it by default). Strata and counting-process data are not supported.",
@@ -3398,6 +3443,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "survfitCoxph(1)#@param fit": {
+    "hash": "69e82c4d0681",
+    "en": "A Cox model fitted from a formula.",
+    "ja": "式から当てはめた Cox モデル。"
+  },
+  "survfitCoxph(1)#@param options": {
+    "hash": "3cb075ff62b8",
+    "en": "See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.",
+    "ja": "{@link SurvfitCoxphFitOptions} を参照してください。`newdata` は共変量のプロファイルをデータフレームとして指定します。"
   },
   "survfitCoxph(1)#summary": {
     "hash": "079483ba037c",
@@ -3473,6 +3528,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "survreg(1)#@param data": {
+    "hash": "5bb3fa38c08c",
+    "en": "the columns referenced by the response and predictor terms.",
+    "ja": "応答と説明変数の項で参照される列。"
+  },
+  "survreg(1)#@param formula": {
+    "hash": "ca4ef02e8094",
+    "en": "a `Surv(time, status) ~ predictors` model formula.",
+    "ja": "`Surv(time, status) ~ predictors` の形のモデル式。"
+  },
+  "survreg(1)#@param options": {
+    "hash": "b02735a93e39",
+    "en": "distribution, censoring, weights, strata, scale, and fitting controls.",
+    "ja": "分布、打ち切り、重み、層、尺度、当てはめの制御。"
   },
   "survreg(1)#summary": {
     "hash": "b20227384c0b",
@@ -3678,6 +3748,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "tmergeCounts#@param x": {
+    "hash": "ff96d6aceec6",
+    "en": "Data frame returned by {@link tmerge}, containing the time-dependent event and covariate columns.",
+    "ja": "{@link tmerge} が返すデータフレーム。時間依存のイベント列と共変量列を含みます。"
   },
   "tmergeCounts#summary": {
     "hash": "66839b92789f",

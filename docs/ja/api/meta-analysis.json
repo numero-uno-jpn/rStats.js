@@ -2974,6 +2974,11 @@
     "en": "Warnings for clusters whose block is not positive definite.",
     "ja": "ブロックが正定値でないクラスタに対する警告です。"
   },
+  "baujat#@param m": {
+    "hash": "98156b48b3df",
+    "en": "Meta-analysis result for which study-level heterogeneity and influence coordinates are computed.",
+    "ja": "研究単位の異質性と影響の座標を計算する、メタ分析の結果。"
+  },
   "baujat#summary": {
     "hash": "606ffb0aac92",
     "en": "The coordinates of Baujat's plot (meta's `baujat()`): x = each study's contribution to Q, w (TE - TE.common)^2;\ny = its influence on the common estimate, (TE.common - TE.common without it)^2 / seTE.common without it^2.\nEquivalent to `meta::baujat()` in R.",
@@ -2993,6 +2998,16 @@
     "hash": "71478f650348",
     "en": "Each study's influence on the common estimate.",
     "ja": "各研究の共通効果推定値への影響です。"
+  },
+  "confintRma#@param object": {
+    "hash": "1e8c93cb5b61",
+    "en": "A fitted meta-analysis model returned by {@link rma}.",
+    "ja": "{@link rma} が返した、当てはめ済みのメタ分析モデル。"
+  },
+  "confintRma#@param options": {
+    "hash": "7325a66f4bbf",
+    "en": "See {@link ConfintRmaOptions}.",
+    "ja": "{@link ConfintRmaOptions} を参照してください。"
   },
   "confintRma#summary": {
     "hash": "4af2851177f3",
@@ -3074,10 +3089,45 @@
     "en": "Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the\nvalues where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the\nparameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1). Equivalent to\n`metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search\nstops.",
     "ja": "{@link rmaMv} の当てはめの分散成分と相関成分について、プロファイル尤度に基づく信頼区間を求めます。\n(制限付き) 対数尤度が最大値より qchisq(level, 1) / 2 低い値、またはパラメータ空間の境界 (分散と空間構造の\n範囲: 0 と Inf、相関: -1 と 1、CAR では 0 と 1) を返します。R の `metafor::confint.rma.mv()` と同等です。\nR の空間構造の範囲の区間は、探索が止まる est / 10 と 10 est で終わります。"
   },
+  "decompDesign#@param fit": {
+    "hash": "964a49e85560",
+    "en": "Result returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返した結果。"
+  },
   "decompDesign#summary": {
     "hash": "3645fd16576f",
     "en": "Q decomposed by design (netmeta's `decomp.design()`): the Q of each design = that of the network fitted to its\nstudies alone, df (studies - 1)(arms - 1); within = their sum, between = total - within. Designs are listed by their\nnumber of arms, then alphabetically.\nEquivalent to `netmeta::decomp.design()` in R.",
     "ja": "デザインごとに Q を分解します (netmeta の `decomp.design()`): 各デザインの Q は、そのデザインの研究だけに当てはめたネットワークの Q です。自由度は (studies - 1)(arms - 1) です。within はそれらの合計、between は全体から within を引いた値です。デザインはアーム数、次にアルファベット順で並びます。\nR の `netmeta::decomp.design()` と同等です。"
+  },
+  "discomb#@param TE": {
+    "hash": "b3f3749e7f57",
+    "en": "Direct treatment-effect estimates for each comparison.",
+    "ja": "各比較の直接の治療効果の推定値。"
+  },
+  "discomb#@param options": {
+    "hash": "a62261bdce43",
+    "en": "Inactive component and separator used in combination-treatment labels.",
+    "ja": "組み合わせ治療のラベルで使う、不活性成分と区切り文字。"
+  },
+  "discomb#@param seTE": {
+    "hash": "4c20bbbb47d5",
+    "en": "Standard errors corresponding to the treatment-effect estimates.",
+    "ja": "治療効果の推定値に対応する標準誤差。"
+  },
+  "discomb#@param studlab": {
+    "hash": "6953504df196",
+    "en": "Study identifier for each direct comparison.",
+    "ja": "各直接比較の研究識別子。"
+  },
+  "discomb#@param treat1": {
+    "hash": "42fdf794fab5",
+    "en": "First treatment label for each comparison; combination labels are split into components.",
+    "ja": "各比較の第 1 治療のラベル。組み合わせのラベルは成分に分けられます。"
+  },
+  "discomb#@param treat2": {
+    "hash": "177ea881bb05",
+    "en": "Second treatment label for each comparison; combination labels are split into components.",
+    "ja": "各比較の第 2 治療のラベル。組み合わせのラベルは成分に分けられます。"
   },
   "discomb#summary": {
     "hash": "70b4b71459e0",
@@ -3103,6 +3153,26 @@
     "hash": "fe5541380563",
     "en": "Computes study-level effect sizes and sampling variances. Equivalent to `metafor::escalc()` in R.",
     "ja": "研究ごとの効果量と、推定値の分散 (sampling variance) を計算します。R の `metafor::escalc()` と同等です。"
+  },
+  "genqInterval#@param a": {
+    "hash": "708c98e513e8",
+    "en": "Nonnegative study weights used in the generalized Q statistic.",
+    "ja": "一般化 Q 統計量で使う、非負の研究の重み。"
+  },
+  "genqInterval#@param level": {
+    "hash": "9d62a6278019",
+    "en": "Confidence level for the interval.",
+    "ja": "区間の信頼水準。"
+  },
+  "genqInterval#@param v": {
+    "hash": "dad84b16280f",
+    "en": "Study-level sampling variances corresponding to `y`.",
+    "ja": "`y` に対応する、研究単位の推定値の分散。"
+  },
+  "genqInterval#@param y": {
+    "hash": "74ba0412bb0a",
+    "en": "Study-level effect estimates.",
+    "ja": "研究単位の効果の推定値。"
   },
   "genqInterval#summary": {
     "hash": "5770b90c2503",
@@ -3144,35 +3214,165 @@
     "en": "The upper bound of the I2 interval, from the H bound.",
     "ja": "I2 の区間の上限です。H の上限から求めます。"
   },
+  "metaSubgroup#@param options": {
+    "hash": "aaf01707cd90",
+    "en": "Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.",
+    "ja": "共通のメタ分析の設定。`tauCommon` を指定すると、サブグループ間で共通の研究間分散を求めます。"
+  },
+  "metaSubgroup#@param overall": {
+    "hash": "0bf384f6d87d",
+    "en": "Overall meta-analysis result.",
+    "ja": "全体のメタ分析の結果。"
+  },
+  "metaSubgroup#@param refit": {
+    "hash": "60a50c5be9e1",
+    "en": "Callback that refits the same meta-analysis using the supplied zero-based study-row indices.",
+    "ja": "与えられた 0 始まりの研究行のインデックスを使って、同じメタ分析を当てはめ直すコールバック。"
+  },
+  "metaSubgroup#@param subgroup": {
+    "hash": "e21669d18343",
+    "en": "Subgroup label for each study in `overall`.",
+    "ja": "`overall` の各研究のサブグループのラベル。"
+  },
   "metaSubgroup#summary": {
     "hash": "bd4535abd63f",
     "en": "Subgroup analysis (meta's `subgroup` argument): `refit(rows)` fits the same meta-analysis to the given study rows\n(for example `(r) => metabin(pick(e1, r), ...)`). Within each subgroup the common and random effects; Q.b = Q of the\nsubgroup estimates with weights 1/se^2 (common and random), Q.w = the within-subgroup Q. With `tauCommon`, one tau2\nfor all subgroups: that of the meta-regression on the subgroup (rma with the subgroup as a factor); the overall\nestimates stay those of `overall`.\nNot an R function. R: the `subgroup` argument of meta's functions.",
     "ja": "サブグループ解析です (meta 関数の `subgroup` 引数): `refit(rows)` は、指定した研究行に同じメタ分析を再度当てはめます (例: `(r) => metabin(pick(e1, r), ...)`)。各サブグループ内で共通効果と変量効果を求めます。Q.b は重み 1/se^2 (共通効果と変量効果) を用いたサブグループ推定値の Q、Q.w はサブグループ内の Q です。`tauCommon` を指定すると、すべてのサブグループに共通の tau2 を使用します。これはサブグループを因子とするメタ回帰 (rma) の tau2 です。全体の推定値は `overall` の値のままです。\nR の関数ではありません。R では meta の各関数の `subgroup` 引数に相当します。"
+  },
+  "metabias#@param m": {
+    "hash": "91f662c8ec36",
+    "en": "Meta-analysis result containing the study effect estimates, standard errors, and pooling method.",
+    "ja": "研究単位の効果の推定値、標準誤差、統合の方法を含むメタ分析の結果。"
+  },
+  "metabias#@param options": {
+    "hash": "c0d24c7c39f7",
+    "en": "Choice of asymmetry test and, for Harbord/Peters, per-study binary event counts.",
+    "ja": "非対称性の検定の選択と、Harbord/Peters の場合は研究単位の二値の事象数。"
   },
   "metabias#summary": {
     "hash": "ec090f56e297",
     "en": "Tests for funnel plot asymmetry (meta's `metabias()`): \"Egger\" (default for continuous outcomes: the intercept of\nTE/seTE on 1/seTE, t on k - 2), \"Begg\" (Kendall's S of the standardised deviations against the variances, no\ncontinuity correction), \"Thompson\" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),\n\"Harbord\" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance; for a metabin fit with\nsm \"RR\" the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), as meta) and \"Peters\" (binary:\nlm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).\nEquivalent to `meta::metabias()` in R.",
     "ja": "ファンネルプロットの非対称性を検定します (meta の `metabias()`): \"Egger\" (連続アウトカムの既定。TE/seTE を 1/seTE に回帰した切片を、自由度 k - 2 の t 分布で検定)、\"Begg\" (標準化偏差と分散の Kendall の S。連続性補正なし)、\"Thompson\" (Thompson-Sharp: seTE に対する REML メタ回帰。その z 値の p 値は自由度 k - 2 の t 分布で求めます)、\"Harbord\" (二値アウトカム: Z = O - E、V は超幾何分散として lm(Z/sqrt(V) ~ sqrt(V))。sm が \"RR\" の metabin の当てはめでは、meta と同じく対数リスク比のスコア Z = (a n2 - c n1) / F と V = N E / (4 F))、\"Peters\" (二値アウトカム: 重み 1/(1/(a + c) + 1/(b + d)) を用いた lm(TE ~ 1/N)) です。Harbord と Peters には 2 x 2 の度数 (`counts`) が必要です。\nR の `meta::metabias()` と同等です。"
   },
+  "metabin#@param e1": {
+    "hash": "f1bef590125a",
+    "en": "Number of events in the first group for each study.",
+    "ja": "各研究の第 1 群の事象数。"
+  },
+  "metabin#@param e2": {
+    "hash": "c67139d65344",
+    "en": "Number of events in the second group for each study.",
+    "ja": "各研究の第 2 群の事象数。"
+  },
+  "metabin#@param n1": {
+    "hash": "99ef277dd703",
+    "en": "Total number of participants in the first group for each study.",
+    "ja": "各研究の第 1 群の参加者の総数。"
+  },
+  "metabin#@param n2": {
+    "hash": "8f478fcf0a92",
+    "en": "Total number of participants in the second group for each study.",
+    "ja": "各研究の第 2 群の参加者の総数。"
+  },
+  "metabin#@param options": {
+    "hash": "c5c1b5169228",
+    "en": "See {@link MetabinOptions}.",
+    "ja": "{@link MetabinOptions} を参照してください。"
+  },
   "metabin#summary": {
     "hash": "44ae0cb3a90d",
     "en": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen} on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR, and\nstudies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and\nthe standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).\n{@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nEquivalent to `meta::metabin()` in R.",
     "ja": "二値アウトカムのメタ分析です (meta の `metabin()`): 総数 n1 / n2 に対するイベント数 e1 / e2 です。Mantel-Haenszel 法による共通効果 (OR は Robins-Breslow-Greenland の分散、RR と RD は Greenland と Robins の分散)、Peto の (O - E) / V、または逆分散法で推定します。変量効果と異質性は、研究ごとの値に {@link metagen} を適用して求めます。ゼロセルのある研究には `incr` (0.5) を加えます。両群ともイベントがない、または全例がイベントである研究は OR から除外し、RR では両群ともイベントがない研究を除外します (1.34.1 より前は全例がイベントである研究も除外していました。R はそれらを残し、TE は 0、標準誤差は sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr)) です)。\n{@link metacum} と {@link metainf} は、meta と同じく、Mantel-Haenszel 法または Peto 法による当てはめの各ステップを、その方法で統合します。\nR の `meta::metabin()` と同等です。"
+  },
+  "metacont#@param m1": {
+    "hash": "a0c79a7d21cd",
+    "en": "Means in the first group, one value per study.",
+    "ja": "第 1 群の平均。研究ごとに 1 つの値。"
+  },
+  "metacont#@param m2": {
+    "hash": "2cacab220112",
+    "en": "Means in the second group, one value per study.",
+    "ja": "第 2 群の平均。研究ごとに 1 つの値。"
+  },
+  "metacont#@param n1": {
+    "hash": "006f59bce977",
+    "en": "Sample sizes in the first group, one value per study.",
+    "ja": "第 1 群の標本サイズ。研究ごとに 1 つの値。"
+  },
+  "metacont#@param n2": {
+    "hash": "0262bc2ed060",
+    "en": "Sample sizes in the second group, one value per study.",
+    "ja": "第 2 群の標本サイズ。研究ごとに 1 つの値。"
+  },
+  "metacont#@param options": {
+    "hash": "e63351819f3d",
+    "en": "Effect measure and common meta-analysis estimation settings.",
+    "ja": "効果の指標と、共通のメタ分析の推定の設定。"
+  },
+  "metacont#@param sd1": {
+    "hash": "dfb9b070c8e9",
+    "en": "Standard deviations in the first group, one value per study.",
+    "ja": "第 1 群の標準偏差。研究ごとに 1 つの値。"
+  },
+  "metacont#@param sd2": {
+    "hash": "fe271cdac4a4",
+    "en": "Standard deviations in the second group, one value per study.",
+    "ja": "第 2 群の標準偏差。研究ごとに 1 つの値。"
   },
   "metacont#summary": {
     "hash": "d61bb5b610a4",
     "en": "Meta-analysis of continuous outcomes (meta's `metacont()`): sm \"MD\" (default), \"SMD\" (Hedges' g with the exact J;\nvariance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or \"ROM\" (log ratio of means).\nA study with a standard deviation of 0 in either group gets no weight, as in meta: its seTE is NaN (R's NA; its TE\ntoo with \"SMD\"), it is left out of the pooled values and of k, and R's note \"Note, studies with non-positive values\nfor sd.e or sd.c get no weight in meta-analysis.\" is returned in `warnings` (before 1.34.0 its standard error was\nformed from the other group's sd and the study was pooled). With \"ROM\", a study whose means have opposite signs\nhas TE and seTE NaN (R's NA, with R's warning \"NaNs produced\"; before 1.34.0 its seTE was a number) and no weight.\nEquivalent to `meta::metacont()` in R.",
     "ja": "連続アウトカムのメタ分析です (meta の `metacont()`): sm は \"MD\" (既定)、\"SMD\" (正確な J を用いた Hedges の g。分散は 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2。log 69)、または \"ROM\" (平均の対数比) です。\nどちらかの群で標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。\"SMD\" では TE も) になり、統合値と k から除かれ、R の注記 \"Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.\" が `warnings` に返ります (1.34.0 より前は、標準誤差をもう一方の群の sd から求め、その研究を統合していました)。\"ROM\" では、平均の符号が逆の研究は TE と seTE が NaN (R の NA で、R の警告 \"NaNs produced\" が付く。1.34.0 より前は seTE が数値でした) になり、重みが付きません。\nR の `meta::metacont()` と同等です。"
   },
+  "metacor#@param cor": {
+    "hash": "6c14eadd32b2",
+    "en": "Study-level correlations, one per study.",
+    "ja": "研究単位の相関係数。研究ごとに 1 つ。"
+  },
+  "metacor#@param n": {
+    "hash": "de2612d25c69",
+    "en": "Sample sizes corresponding to `cor`.",
+    "ja": "`cor` に対応する標本サイズ。"
+  },
+  "metacor#@param options": {
+    "hash": "102b72fbbafe",
+    "en": "Effect-measure and meta-analysis settings; `sm` selects Fisher-z (`\"ZCOR\"`) or raw-correlation (`\"COR\"`) scale.",
+    "ja": "効果の指標とメタ分析の設定。`sm` で Fisher の z (`\"ZCOR\"`) か、生の相関 (`\"COR\"`) の尺度を選びます。"
+  },
   "metacor#summary": {
     "hash": "6a5a6b8e12cc",
     "en": "Meta-analysis of correlations (meta's `metacor()`): sm \"ZCOR\" (Fisher's z, variance 1/(n - 3), default) or \"COR\"\n(variance (1 - r^2)^2 / (n - 1)). With \"ZCOR\" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite\n(R pools it to an infinite estimate).\nEquivalent to `meta::metacor()` in R.",
     "ja": "相関のメタ分析です (meta の `metacor()`): sm は \"ZCOR\" (Fisher の z、分散 1/(n - 3)、既定)、または \"COR\" (分散 (1 - r^2)^2 / (n - 1)) です。\"ZCOR\" では、相関が 1 または -1 のときは RangeError です。その Fisher の z が無限大になるためです (R は無限大の推定値に統合します)。\nR の `meta::metacor()` と同等です。"
   },
+  "metacum#@param m": {
+    "hash": "ace0866b4f6b",
+    "en": "Meta-analysis result to analyze cumulatively in study order.",
+    "ja": "研究の順に累積的に分析する、メタ分析の結果。"
+  },
+  "metacum#@param options": {
+    "hash": "e7016a86d9d9",
+    "en": "Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.",
+    "ja": "共通のメタ分析の設定と、各段階で報告する統合推定値 (`common` または `random`)。"
+  },
   "metacum#summary": {
     "hash": "1fb5efddf36b",
     "en": "Cumulative meta-analysis (meta's `metacum()`): the pooled estimate of the first 1, 2, ... studies; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: adding a study without weight (an NA estimate or standard\nerror) repeats the step before, NaN when no study with weight comes before it. Each step is pooled with the method\nof `m`, as meta: a {@link metabin} fit by Mantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are\nrefitted on the studies of the step (before 1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metacum()` in R.",
     "ja": "累積メタ分析です (meta の `metacum()`): 最初の 1、2、... 件の研究を統合した推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を加えると、その前のステップを繰り返します。それより前に重みのある研究がなければ NaN です。各ステップは、meta と同じく `m` の方法で統合します: Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metacum()` と同等です。"
+  },
+  "metagen#@param TE": {
+    "hash": "a2241dff6f85",
+    "en": "Study-level effect estimates, one per study.",
+    "ja": "研究単位の効果の推定値。研究ごとに 1 つ。"
+  },
+  "metagen#@param options": {
+    "hash": "d8eb0d8ec16f",
+    "en": "Common- and random-effects estimation, confidence-interval, and prediction settings.",
+    "ja": "共通効果モデルと変量効果モデルの推定、信頼区間、予測の設定。"
+  },
+  "metagen#@param seTE": {
+    "hash": "23b6e55063ba",
+    "en": "Standard errors corresponding to `TE`.",
+    "ja": "`TE` に対応する標準誤差。"
   },
   "metagen#@throws": {
     "hash": "73ebf8c3dc73",
@@ -3184,45 +3384,180 @@
     "en": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the\npooled values and of k, and R's warning \"Zero values in seTE replaced by NAs.\" is returned in `warnings` (before\n1.34.0 a seTE of 0 was an error).\nEquivalent to `meta::metagen()` in R.",
     "ja": "一般逆分散法によるメタ分析です (meta の `metagen()`): 研究ごとの推定値 TE と標準誤差 seTE を入力し、共通効果、`methodTau` (既定 REML) による tau2 を用いた変量効果、古典的区間または Hartung-Knapp 区間、予測区間 (自由度 k - 1 の t 分布)、Q、tau2 の区間 (QP、または DL の場合は J)、H、Higgins と Thompson の区間を伴う I2 を求めます。seTE が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA) になり、統合値と k から除かれ、R の警告 \"Zero values in seTE replaced by NAs.\" が `warnings` に返ります (1.34.0 より前は、seTE が 0 だとエラーでした)。\nR の `meta::metagen()` と同等です。"
   },
+  "metainc#@param e1": {
+    "hash": "f1bef590125a",
+    "en": "Number of events in the first group for each study.",
+    "ja": "各研究の第 1 群の事象数。"
+  },
+  "metainc#@param e2": {
+    "hash": "c67139d65344",
+    "en": "Number of events in the second group for each study.",
+    "ja": "各研究の第 2 群の事象数。"
+  },
+  "metainc#@param options": {
+    "hash": "5488831f8bff",
+    "en": "See {@link MetaincOptions} and {@link MetaCommonOptions}.",
+    "ja": "{@link MetaincOptions} と {@link MetaCommonOptions} を参照。"
+  },
+  "metainc#@param t1": {
+    "hash": "6719e7d85988",
+    "en": "Person-time at risk in the first group for each study.",
+    "ja": "各研究の第 1 群のリスクにさらされている人時。"
+  },
+  "metainc#@param t2": {
+    "hash": "5126959e7d16",
+    "en": "Person-time at risk in the second group for each study.",
+    "ja": "各研究の第 2 群のリスクにさらされている人時。"
+  },
   "metainc#summary": {
     "hash": "4e0774eb788b",
     "en": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67). {@link metacum} and {@link metainf} pool the steps of an MH fit with MH,\nas meta.\nEquivalent to `meta::metainc()` in R.",
     "ja": "発生率のメタ分析です (meta の `metainc()`): 人時間 t1 / t2 に対するイベント数 e1 / e2 を入力します。sm は \"IRR\" (既定) または \"IRD\"、method は \"MH\" (既定。Greenland と Robins 1985、補正値なし) または \"Inverse\" です。研究ごとの値では、イベント数が 0 の場合に 0.5 を加えます (log 67)。{@link metacum} と {@link metainf} は、meta と同じく、MH 法による当てはめの各ステップを MH 法で統合します。\nR の `meta::metainc()` と同等です。"
+  },
+  "metainf#@param m": {
+    "hash": "61fe679db354",
+    "en": "Meta-analysis result to analyze by leaving out one study at a time.",
+    "ja": "1 つの研究ずつ除外して分析する、メタ分析の結果です。"
+  },
+  "metainf#@param options": {
+    "hash": "e7016a86d9d9",
+    "en": "Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.",
+    "ja": "メタ分析の共通の設定と、各段階で報告する統合推定値 (`common` または `random`) です。"
   },
   "metainf#summary": {
     "hash": "b7a04714b36e",
     "en": "Leave-one-out meta-analysis (meta's `metainf()`): the pooled estimate without each study in turn; `pooled` \"common\"\n(default) or \"random\". One step per study as in meta: omitting a study without weight (an NA estimate or standard\nerror) gives the full fit. Each step is pooled with the method of `m`, as meta: a {@link metabin} fit by\nMantel-Haenszel or Peto and a {@link metainc} fit by Mantel-Haenszel are refitted on the studies of the step (before\n1.34.0 every step was pooled by the inverse variance).\nEquivalent to `meta::metainf()` in R.",
     "ja": "1 件除外メタ分析です (meta の `metainf()`): 各研究を順に 1 件ずつ除いた統合推定値を求めます。`pooled` は \"common\" (既定) または \"random\" です。meta と同じく、研究ごとに 1 ステップです。重みのない (推定値または標準誤差が NA の) 研究を除くと、全体の当てはめになります。各ステップは、meta と同じく `m` の方法で統合します: Mantel-Haenszel 法または Peto 法による {@link metabin} の当てはめと、Mantel-Haenszel 法による {@link metainc} の当てはめは、そのステップの研究で当てはめ直します (1.34.0 より前は、すべてのステップが逆分散法で統合されていました)。\nR の `meta::metainf()` と同等です。"
   },
+  "metamean#@param mean": {
+    "hash": "82e88c80e466",
+    "en": "Study-level means, corresponding to `n`.",
+    "ja": "研究ごとの平均で、`n` に対応します。"
+  },
+  "metamean#@param n": {
+    "hash": "fa74600f9a0e",
+    "en": "Study sample sizes.",
+    "ja": "研究ごとの標本サイズです。"
+  },
+  "metamean#@param options": {
+    "hash": "9c6069ed22b3",
+    "en": "Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`\"MRAW\"`) or log means (`\"MLN\"`).",
+    "ja": "効果の尺度、帰無効果、メタ分析の設定です。`sm` で生の平均 (`\"MRAW\"`) または対数平均 (`\"MLN\"`) を選びます。"
+  },
+  "metamean#@param sd": {
+    "hash": "b643f8f8f1b9",
+    "en": "Study-level standard deviations, corresponding to `n`.",
+    "ja": "研究ごとの標準偏差で、`n` に対応します。"
+  },
   "metamean#summary": {
     "hash": "c9c02460ade8",
     "en": "Meta-analysis of single means (meta's `metamean()`): sm \"MRAW\" (default; variance sd^2/n) or \"MLN\" (log mean,\nvariance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN\n(R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note \"Studies with\nnon-positive standard deviation get no weight in meta-analysis.\" is returned in `warnings`.\nEquivalent to `meta::metamean()` in R.",
     "ja": "単一平均のメタ分析です (meta の `metamean()`): sm は \"MRAW\" (既定。分散 sd^2/n) または \"MLN\" (対数平均。分散 sd^2 / (n mean^2)) です。標準偏差が 0 の研究には、meta と同じく重みが付きません: seTE は NaN (R の NA。1.34.0 より前は 0 でした) になり、統合値と k から除かれ、R の注記 \"Studies with non-positive standard deviation get no weight in meta-analysis.\" が `warnings` に返ります。\nR の `meta::metamean()` と同等です。"
+  },
+  "metaprop#@param event": {
+    "hash": "6b4321dc9521",
+    "en": "Study-level event counts.",
+    "ja": "研究ごとの事象の数です。"
+  },
+  "metaprop#@param n": {
+    "hash": "e3d1d48cd4a7",
+    "en": "Study sample sizes corresponding to `event`.",
+    "ja": "`event` に対応する研究ごとの標本サイズです。"
+  },
+  "metaprop#@param options": {
+    "hash": "182497edce8e",
+    "en": "Effect-measure, null-proportion, and meta-analysis settings; `sm` selects the proportion transformation and `incr` the continuity correction.",
+    "ja": "効果の尺度、帰無比率、メタ分析の設定です。`sm` で比率の変換を、`incr` で連続性補正を選びます。"
   },
   "metaprop#summary": {
     "hash": "165465ea64a9",
     "en": "Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = \"Inverse\")`): sm \"PLOGIT\"\n(default; (x + 0.5)/(n + 1) for 0 or n events), \"PFT\" (Freeman-Tukey), \"PAS\" (arcsine), \"PRAW\" or \"PLN\"\n(log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.\nEquivalent to `meta::metaprop()` in R.",
     "ja": "逆分散法による単一割合のメタ分析です (meta の `metaprop(method = \"Inverse\")`): sm は \"PLOGIT\" (既定。イベント数が 0 または n の場合は (x + 0.5)/(n + 1))、\"PFT\" (Freeman-Tukey)、\"PAS\" (逆正弦)、\"PRAW\"、または \"PLN\" (0 件の場合は log((x + 0.5)/(n + 0.5))。n 件の場合の分散は 1/x - 1/(n + 0.5)) です。meta の既定の方法である GLMM は {@link metapropGlmm} です。\nR の `meta::metaprop()` と同等です。"
   },
+  "metapropGlmm#@param event": {
+    "hash": "6b4321dc9521",
+    "en": "Study-level event counts.",
+    "ja": "研究ごとの事象の数です。"
+  },
+  "metapropGlmm#@param n": {
+    "hash": "e3d1d48cd4a7",
+    "en": "Study sample sizes corresponding to `event`.",
+    "ja": "`event` に対応する研究ごとの標本サイズです。"
+  },
+  "metapropGlmm#@param options": {
+    "hash": "f81b8d85c953",
+    "en": "GLMM estimation and confidence-interval settings.",
+    "ja": "GLMM の推定と信頼区間の設定です。"
+  },
   "metapropGlmm#summary": {
     "hash": "45d571e674bc",
     "en": "Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method\n\"GLMM\"; log 75-76): glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7) for the random effect and tau2,\nglm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the\ncommon glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones.\nEquivalent to `meta::metaprop()` in R.",
     "ja": "ランダム切片ロジスティックモデルによる単一割合のメタ分析です (meta の `metaprop()` の既定、method \"GLMM\"。log 75-76): 変量効果と tau2 には glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7)、共通効果には glm(x/n ~ 1) を使用します。Q = [Wald, LRT] は、glm(x/n ~ study) における研究効果の等しさの Wald 検定と、共通効果の glm の逸脱度です。H と I2 は Wald Q から求めます。研究ごとの値には PLOGIT を使用します。\nR の `meta::metaprop()` と同等です。"
+  },
+  "metarate#@param event": {
+    "hash": "6b4321dc9521",
+    "en": "Study-level event counts.",
+    "ja": "研究ごとの事象の数です。"
+  },
+  "metarate#@param options": {
+    "hash": "4a7cab18a467",
+    "en": "Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.",
+    "ja": "効果の尺度、帰無率、メタ分析の設定です。`sm` で率の変換を、`incr` でゼロ度数の補正を選びます。"
+  },
+  "metarate#@param time": {
+    "hash": "9f10b8bb9de9",
+    "en": "Study-level person-time denominators, corresponding to `event`.",
+    "ja": "研究ごとの人時の分母で、`event` に対応します。"
   },
   "metarate#summary": {
     "hash": "bcc25d6aadb6",
     "en": "Meta-analysis of single incidence rates (meta's `metarate()`): sm \"IRLN\" (log rate, default), \"IR\", \"IRS\" (square\nroot) or \"IRFT\" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.\nEquivalent to `meta::metarate()` in R.",
     "ja": "単一発生率のメタ分析です (meta の `metarate()`): sm は \"IRLN\" (対数発生率、既定)、\"IR\"、\"IRS\" (平方根)、または \"IRFT\" (Freeman-Tukey) です。IR と IRLN では、イベント数が 0 の場合に 0.5 を加えます。\nR の `meta::metarate()` と同等です。"
   },
+  "metareg#@param m": {
+    "hash": "1ee968f4d3fc",
+    "en": "Meta-analysis result whose study effects are regressed on moderators.",
+    "ja": "研究の効果をモデレーターに回帰する、メタ分析の結果です。"
+  },
+  "metareg#@param mods": {
+    "hash": "19c407d632ad",
+    "en": "Moderator matrix with one row per study in `m`.",
+    "ja": "`m` の研究ごとに 1 行を持つモデレーターの行列です。"
+  },
   "metareg#summary": {
     "hash": "f826ec7d0d10",
     "en": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without\nweight or with a missing (NaN) moderator are left out with metafor's note \"n study / studies with NAs omitted from\nmodel fitting.\" in `warnings`; an infinite moderator is an error, as in R.\nEquivalent to `meta::metareg()` in R.",
     "ja": "メタ回帰です (meta の `metareg()`): 有限値を持つ研究に対して、rma(TE, seTE^2, mods, method = メタ分析の tau2 推定方法) を当てはめます。`mods` は研究ごとに 1 行を持ち、メタ分析関数に渡されたすべての研究を含みます。重みのない研究とモデレーターが欠測 (NaN) の研究は除かれ、metafor の注記 \"n study / studies with NAs omitted from model fitting.\" が `warnings` に入ります。モデレーターが無限大ならエラーです (R と同じ)。\nR の `meta::metareg()` と同等です。"
   },
+  "netcomb#@param fit": {
+    "hash": "964a49e85560",
+    "en": "Result returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返す結果です。"
+  },
+  "netcomb#@param options": {
+    "hash": "a9f367b6436d",
+    "en": "Controls the display of inactive treatments and comparison labels.",
+    "ja": "使用されていない処理と比較のラベルの表示を制御します。"
+  },
   "netcomb#summary": {
     "hash": "611b32cfd73f",
     "en": "{@link discomb} for a fitted network (netmeta's `netcomb()`). Equivalent to `netmeta::netcomb()` in R.",
     "ja": "当てはめ済みネットワークに対する {@link discomb} です (netmeta の `netcomb()`)。\nR の `netmeta::netcomb()` と同等です。"
+  },
+  "netconnection#@param studlab": {
+    "hash": "a927f358b4b3",
+    "en": "Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.",
+    "ja": "省略可能な研究のラベルで、処理のベクトルと対応します。既定では対比ごとに 1 つの異なるラベルになります。"
+  },
+  "netconnection#@param treat1": {
+    "hash": "e5fcba3270af",
+    "en": "First treatment label for each study contrast.",
+    "ja": "研究の対比ごとの 1 つ目の処理のラベルです。"
+  },
+  "netconnection#@param treat2": {
+    "hash": "49f364cf5c2f",
+    "en": "Second treatment label for each study contrast, parallel to `treat1`.",
+    "ja": "研究の対比ごとの 2 つ目の処理のラベルで、`treat1` に対応します。"
   },
   "netconnection#summary": {
     "hash": "3fb7cc450fa6",
@@ -3259,10 +3594,30 @@
     "en": "The subnet number (from 1) of each treatment.",
     "ja": "各治療のサブネット番号です (1 から)。"
   },
+  "netleague#@param fit": {
+    "hash": "709b814758b0",
+    "en": "A fitted network meta-analysis returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返す、当てはめ済みのネットワークメタ分析です。"
+  },
+  "netleague#@param options": {
+    "hash": "f1bfabbf4e99",
+    "en": "See {@link NetleagueOptions}.",
+    "ja": "{@link NetleagueOptions} を参照してください。"
+  },
   "netleague#summary": {
     "hash": "0696c4c5f467",
     "en": "The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network\nestimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct\nestimates (TE[i][j]; \".\" where there is none); \"est (lower to upper)\" by default (netmeta's defaults are \"[\", \"; \" and\n4 digits), the estimate with `digits` decimals (default 2) and the bounds as netmeta prints them: rounded to `digits` and formatted as R's format() does\na vector, one for the lower bounds and one for the upper bounds of the network estimates (all pairs, both ways, the\ndiagonal 0) and of the direct ones (all pairs, both ways, NA on the diagonal and where there is no direct evidence):\ncommon decimals with trailing zeros dropped, a common width, scientific notation where it is narrower (1e+08).\nEquivalent to `netmeta::netleague()` in R.",
     "ja": "リーグテーブルです (netmeta の `netleague()`): 対角には治療名、下三角 [i][j] には列の治療と行の治療のネットワーク推定値 (TE[j][i]) とその区間、上三角には直接推定値 (TE[i][j]。存在しない場合は \".\") を表示します。既定は \"est (lower to upper)\" の形式で (netmeta の既定は \"[\"、\"; \"、4 桁)、推定値は `digits` 桁の小数 (既定 2) で表し、境界は netmeta が表示するとおりにします: `digits` に丸め、R の format() がベクトルに対して行うように整形します。これを、ネットワーク推定値 (すべての対、両方向、対角は 0) と直接推定値 (すべての対、両方向、対角と直接のエビデンスがないところは NA) のそれぞれについて、下限に 1 つ、上限に 1 つ行います: 共通の小数桁数にして末尾の 0 は落とし、共通の幅にし、その方が狭いときは科学表記 (1e+08) にします。\nR の `netmeta::netleague()` と同等です。"
+  },
+  "netmeasures#@param fit": {
+    "hash": "964a49e85560",
+    "en": "Result returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返す結果です。"
+  },
+  "netmeasures#@param options": {
+    "hash": "4991ee827f69",
+    "en": "Selects random effects (default) or common effects.",
+    "ja": "変量効果 (既定) または共通効果を選びます。"
   },
   "netmeasures#summary": {
     "hash": "637de985ace7",
@@ -3279,30 +3634,100 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. netmeta gives none\nof its own here (experiments/check134-C-net.json).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告です。ここでは netmeta 自身の警告はありません (experiments/check134-C-net.json)。"
   },
+  "netmeta#@param TE": {
+    "hash": "c1dfb90439a8",
+    "en": "Direct treatment-effect estimates, each comparing the treatment in `treat1` with the treatment in `treat2`.",
+    "ja": "直接の処理効果の推定値です。それぞれ `treat1` の処理と `treat2` の処理を比較します。"
+  },
+  "netmeta#@param options": {
+    "hash": "042cefc36b23",
+    "en": "Reference treatment, confidence levels, and optional prespecified heterogeneity variance.",
+    "ja": "基準の処理、信頼水準、および任意で事前に指定した異質性分散です。"
+  },
+  "netmeta#@param seTE": {
+    "hash": "6502d8732a46",
+    "en": "Standard errors corresponding to the direct treatment-effect estimates in `TE`.",
+    "ja": "`TE` の直接の処理効果の推定値に対応する標準誤差です。"
+  },
+  "netmeta#@param studlab": {
+    "hash": "455950a2a9a4",
+    "en": "Study identifier for each direct comparison; comparisons with the same identifier belong to the same study.",
+    "ja": "直接の比較ごとの研究の識別子です。同じ識別子を持つ比較は同じ研究に属します。"
+  },
+  "netmeta#@param treat1": {
+    "hash": "c927f2d2ea39",
+    "en": "First treatment label for each direct comparison.",
+    "ja": "直接の比較ごとの 1 つ目の処理のラベルです。"
+  },
+  "netmeta#@param treat2": {
+    "hash": "61bb8e460149",
+    "en": "Second treatment label for each direct comparison.",
+    "ja": "直接の比較ごとの 2 つ目の処理のラベルです。"
+  },
   "netmeta#summary": {
     "hash": "f8c3edfa4903",
     "en": "Frequentist network meta-analysis (netmeta's `netmeta()`): contrasts TE (treat1 versus treat2) with standard errors\nseTE from studies studlab; the common effects by weighted least squares on the network graph (Ruecker 2012; multi-arm\nstudies by the effective resistances of their comparisons), Q on sum(arms - 1) - (n - 1) df, tau2 by the DL\ngeneralisation of Jackson, White and Riley (2012), the random effects with seTE^2 + tau2, the direct estimates, the\nprediction interval (t on df.Q), and Q split into heterogeneity (within designs) and inconsistency (between).\nEquivalent to `netmeta::netmeta()` in R.",
     "ja": "頻度論的ネットワーク・メタアナリシスです (netmeta の `netmeta()`): 研究 studlab の比較から、対比 TE (treat1 対 treat2) と標準誤差 seTE を入力します。ネットワークグラフ上の重み付き最小二乗法で共通効果を求めます (Ruecker 2012。多群研究では各比較の有効抵抗を使用)。Q の自由度は sum(arms - 1) - (n - 1) です。Jackson、White、Riley (2012) の一般化 DL 法で tau2 を求め、seTE^2 + tau2 による変量効果、直接推定値、予測区間 (df.Q の t 分布) を求めます。Q は異質性 (デザイン内) と不整合性 (デザイン間) に分解します。\nR の `netmeta::netmeta()` と同等です。"
+  },
+  "netposet#@param P": {
+    "hash": "a482bc4d3df3",
+    "en": "Matrix of treatment ranking scores, with treatments in rows and outcomes in columns; scores must lie in [0, 1] or be missing.",
+    "ja": "処理の順位スコアの行列です。行が処理、列がアウトカムです。スコアは [0, 1] の範囲にあるか、欠測している必要があります。"
   },
   "netposet#summary": {
     "hash": "61db0fe6c479",
     "en": "The partial order of treatments over several outcomes (netmeta's `netposet()`): P the treatments by outcomes matrix of\nranking scores; M0 the covering relation (Hasse diagram) of \"i at least as good as j in every outcome and better in\none\" (M0[i][j] = 1: i directly above j).\nEquivalent to `netmeta::netposet()` in R.",
     "ja": "複数アウトカムにおける治療の半順序です (netmeta の `netposet()`): P は治療 x アウトカムの順位スコア行列、M0 は被覆関係 (Hasse 図) です。「すべてのアウトカムで i が j 以上に良く、少なくとも 1 つでより良い」という関係を表します (M0[i][j] = 1 は i が j の直上にあることを示します)。\nR の `netmeta::netposet()` と同等です。"
   },
+  "netrank#@param fit": {
+    "hash": "964a49e85560",
+    "en": "Result returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返す結果です。"
+  },
+  "netrank#@param options": {
+    "hash": "5b3337eba0c1",
+    "en": "Selects common or random effects and whether smaller or larger values are desirable.",
+    "ja": "共通効果か変量効果かを選び、小さい値と大きい値のどちらが望ましいかを指定します。"
+  },
   "netrank#summary": {
     "hash": "165104d594a0",
     "en": "P-scores (netmeta's `netrank()`, Ruecker and Schwarzer 2015): for each treatment the mean over the others of the\nprobability that it is better, pnorm((TE_j - TE_i) / se_ij) when small values are desirable (default) or\npnorm((TE_i - TE_j) / se_ij) when undesirable.\nEquivalent to `netmeta::netrank()` in R.",
     "ja": "P スコアです (netmeta の `netrank()`、Ruecker と Schwarzer 2015): 各治療について、他の治療に対して優れている確率の平均を求めます。値が小さいほど望ましい場合 (既定) は pnorm((TE_j - TE_i) / se_ij)、望ましくない場合は pnorm((TE_i - TE_j) / se_ij) です。\nR の `netmeta::netrank()` と同等です。"
+  },
+  "netsplit#@param fit": {
+    "hash": "964a49e85560",
+    "en": "Result returned by {@link netmeta}.",
+    "ja": "{@link netmeta} が返す結果です。"
   },
   "netsplit#summary": {
     "hash": "eb696d2eb921",
     "en": "Direct and indirect evidence for each comparison (netmeta's `netsplit()`, back-calculation): the direct estimate (the\ninverse-variance pooling of the comparison's contrasts), the indirect one from the network estimate and the direct\none, their difference, and the direct evidence proportion v_network / v_direct. The comparisons are the pairs of\ntreatments in treatment order, \"first:second\", except that a pair with the reference group (the first treatment\nwhen the fit has none) is written \"other:reference\", as netmeta.\nEquivalent to `netmeta::netsplit()` in R.",
     "ja": "各比較の直接エビデンスと間接エビデンスです (netmeta の `netsplit()`、back-calculation): 直接推定値 (その比較の対比を逆分散で統合)、ネットワーク推定値と直接推定値から得られる間接推定値、その差、および直接エビデンス割合 v_network / v_direct を求めます。比較は治療の順に並べた治療の対 \"first:second\" ですが、参照群 (当てはめにないときは最初の治療) との対は、netmeta と同じく \"other:reference\" と書きます。\nR の `netmeta::netsplit()` と同等です。"
   },
+  "pWeightedChisq#@param lambda0": {
+    "hash": "e1bb3a022b54",
+    "en": "Nonnegative eigenvalue weights, one per chi-squared component.",
+    "ja": "非負の固有値の重みです。カイ二乗成分ごとに 1 つあります。"
+  },
+  "pWeightedChisq#@param q0": {
+    "hash": "b4ad878c5bbc",
+    "en": "Threshold for the weighted chi-squared sum.",
+    "ja": "重み付きカイ二乗和の閾値です。"
+  },
   "pWeightedChisq#summary": {
     "hash": "82feb07b4414",
     "en": "P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0: Ruben's (1962) series sum_k c_k P(chi2_{r + 2k} <= q / beta) with\nbeta = 2 lmin lmax / (lmin + lmax), or Imhof's (1961) integral when the series would be long.\nNot an R function.",
     "ja": "lambda_j >= 0 に対する P(sum_j lambda_j chi2_1 <= q) です。Ruben (1962) の級数 sum_k c_k P(chi2_{r + 2k} <= q / beta) を使用します。beta = 2 lmin lmax / (lmin + lmax) です。級数が長くなる場合は Imhof (1961) の積分を使用します。\nR の関数ではありません。"
+  },
+  "pairwise#@param data": {
+    "hash": "c1e665841fa0",
+    "en": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.",
+    "ja": "群ごとの研究データです。処理のラベルと研究のラベル、標本サイズ、そして事象の数、または平均と標準偏差を含みます。"
+  },
+  "pairwise#@param options": {
+    "hash": "ab643b407fa3",
+    "en": "Selects the effect measure for binary or continuous outcomes and the continuity correction for zero cells.",
+    "ja": "二値または連続のアウトカムに対する効果の尺度と、ゼロのセルに対する連続性補正を選びます。"
   },
   "pairwise#summary": {
     "hash": "a269ddcf119b",
@@ -3333,6 +3758,16 @@
     "hash": "21e9a16bbb9d",
     "en": "The second treatment of each contrast.",
     "ja": "各対比の 2 番目の治療です。"
+  },
+  "predictRma#@param object": {
+    "hash": "1e8c93cb5b61",
+    "en": "A fitted meta-analysis model returned by {@link rma}.",
+    "ja": "{@link rma} が返す、当てはめ済みのメタ分析モデルです。"
+  },
+  "predictRma#@param options": {
+    "hash": "25cb0abd3c36",
+    "en": "See {@link PredictRmaOptions}; `newmods` supplies moderator values for prediction.",
+    "ja": "{@link PredictRmaOptions} を参照してください。`newmods` は予測に使うモデレーターの値を指定します。"
   },
   "predictRma#summary": {
     "hash": "0d7cd5a86e03",
@@ -3483,6 +3918,21 @@
     "hash": "5457307cc29c",
     "en": "The rank correlation test of funnel plot asymmetry of Begg and Mazumdar: Kendall's tau between the deviations of\nthe estimates from the equal-effects estimate, standardized by sqrt(v_i - 1 / sum(1/v)), and the variances.\nEquivalent to `metafor::ranktest()` in R. It does not depend on a fitted model (a fit only gives its yi and vi).",
     "ja": "Begg と Mazumdar のファンネルプロットの非対称性の順位相関検定です。推定値の等効果推定値からの偏差を sqrt(v_i - 1 / sum(1/v)) で標準化したものと、分散との間の Kendall の tau を求めます。R の `metafor::ranktest()` と同等です。モデルの当てはめには依存しません (当てはめは yi と vi のみを与えます)。"
+  },
+  "regtest#@param maybeOptions": {
+    "hash": "393df5fc0dd8",
+    "en": "Regression-test options when sampling variances are supplied.",
+    "ja": "推定値の分散が与えられる場合の回帰検定のオプションです。"
+  },
+  "regtest#@param viOrOptions": {
+    "hash": "a4da006161c7",
+    "en": "Sampling variances, or the options when `x` is a fitted model.",
+    "ja": "推定値の分散、または `x` が当てはめ済みモデルの場合はオプションです。"
+  },
+  "regtest#@param x": {
+    "hash": "5ea19556ef49",
+    "en": "Study effect estimates or a fitted meta-analysis model.",
+    "ja": "研究の効果の推定値、または当てはめ済みのメタ分析モデルです。"
   },
   "regtest#summary": {
     "hash": "4b289b248883",
@@ -3683,6 +4133,16 @@
     "hash": "7f390c53dd76",
     "en": "Cluster-robust tests and confidence intervals of the coefficients of an {@link rma} or {@link rmaMv} fit (the\nsandwich estimator, CR1 by default; CR2 with Satterthwaite and HTZ tests with `clubSandwich`). Equivalent to `metafor::robust()` in R.",
     "ja": "{@link rma} または {@link rmaMv} の当てはめの係数について、クラスタロバストな検定と信頼区間を求めます (サンドイッチ推定量。既定は CR1、`clubSandwich` では CR2 と Satterthwaite の検定・HTZ 検定)。R の `metafor::robust()` と同等です。"
+  },
+  "trimfill#@param m": {
+    "hash": "4a7aa77b1a9a",
+    "en": "Meta-analysis result to assess and adjust for funnel-plot asymmetry.",
+    "ja": "ファンネルプロットの非対称性を評価して調整する、メタ分析の結果です。"
+  },
+  "trimfill#@param options": {
+    "hash": "afb694fbf2c3",
+    "en": "Common meta-analysis settings plus the side to fill and maximum iteration count.",
+    "ja": "メタ分析の共通の設定に加え、補填する側と反復回数の上限を指定します。"
   },
   "trimfill#@throws": {
     "hash": "cc66de476f76",

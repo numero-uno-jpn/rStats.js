@@ -2359,6 +2359,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cohenES(0)#@param size": {
+    "hash": "ad428b2ed2bb",
+    "en": "Conventional effect-size category: `\"small\"`, `\"medium\"` or `\"large\"` (default `\"small\"`).",
+    "ja": "慣例的な効果量の区分です。`\"small\"`、`\"medium\"`、`\"large\"` のいずれかです (既定は `\"small\"`)。"
+  },
+  "cohenES(0)#@param test": {
+    "hash": "6256a19ac137",
+    "en": "Test family (`\"p\"`, `\"t\"`, `\"r\"`, `\"anov\"`, `\"chisq\"` or `\"f2\"`); defaults to `\"p\"`.",
+    "ja": "検定の種類 (`\"p\"`、`\"t\"`、`\"r\"`、`\"anov\"`、`\"chisq\"`、`\"f2\"` のいずれか) です。既定は `\"p\"` です。"
+  },
   "cohenES(0)#summary": {
     "hash": "ce6006eb079c",
     "en": "Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument\nor the option `size` (giving both is a RangeError).",
@@ -2369,6 +2379,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cohenES(1)#@param options": {
+    "hash": "6208decdeb4a",
+    "en": "See {@link CohenESOptions}.",
+    "ja": "{@link CohenESOptions} を参照してください。"
+  },
+  "cohenES(1)#@param test": {
+    "hash": "b134daa5a3e8",
+    "en": "Test family; defaults to `\"p\"` when omitted.",
+    "ja": "検定の種類です。省略した場合は `\"p\"` になります。"
+  },
   "cohenES(1)#summary": {
     "hash": "a994d5ac6a86",
     "en": "Cohen's conventional effect sizes, with the size in the options: `cohenES(\"anov\", { size: \"medium\" })`.",
@@ -2378,6 +2398,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "cohensD#@param options": {
+    "hash": "6f94a1f3e53b",
+    "en": "See {@link CohensDOptions}.",
+    "ja": "{@link CohensDOptions} を参照してください。"
+  },
+  "cohensD#@param x": {
+    "hash": "0e99bf7f91db",
+    "en": "Numeric sample; `NaN` values are omitted.",
+    "ja": "数値の標本です。`NaN` の値は除外されます。"
+  },
+  "cohensD#@param y": {
+    "hash": "7015fa1f78f8",
+    "en": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+    "ja": "省略可能な 2 つ目の標本です。省略した場合は、`x` を `mu` と比較します。`paired` が true の場合は、完全な対を使います。"
   },
   "cohensD#summary": {
     "hash": "db855b410b00",
@@ -2799,6 +2834,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "epsilonSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "epsilonSquared#@param options": {
+    "hash": "9770eaf61386",
+    "en": "See {@link AnovaEffectSizeOptions}.",
+    "ja": "{@link AnovaEffectSizeOptions} を参照してください。"
+  },
   "epsilonSquared#summary": {
     "hash": "c2bbd6dcf2d5",
     "en": "Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see\n{@link etaSquared}). Equivalent to `effectsize::epsilon_squared()` in R.",
@@ -2808,6 +2853,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "esH#@param p1": {
+    "hash": "6d4b29fc949c",
+    "en": "Probability in the first group, in [0, 1].",
+    "ja": "第 1 群の確率です。[0, 1] の値です。"
+  },
+  "esH#@param p2": {
+    "hash": "d50468fb0d5f",
+    "en": "Probability in the second group, in [0, 1].",
+    "ja": "第 2 群の確率です。[0, 1] の値です。"
   },
   "esH#summary": {
     "hash": "d4ce230cb060",
@@ -2819,6 +2874,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "esW1#@param p0": {
+    "hash": "e786247a83c7",
+    "en": "Expected category probabilities.",
+    "ja": "期待されるカテゴリの確率です。"
+  },
+  "esW1#@param p1": {
+    "hash": "54e1a7ec7619",
+    "en": "Observed or alternative category probabilities, parallel to `p0`.",
+    "ja": "観測されたカテゴリの確率、または対立仮説のカテゴリの確率です。`p0` と対応する並びです。"
+  },
   "esW1#summary": {
     "hash": "2a907b12d360",
     "en": "Effect size w of a goodness-of-fit test, `sqrt(sum((p1 - p0)^2 / p0))`. Equivalent to `pwr::ES.w1()` in R.",
@@ -2829,6 +2894,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "esW2#@param p": {
+    "hash": "7a6c691b69e4",
+    "en": "Joint cell-probability matrix, with rows and columns representing the two classifications.",
+    "ja": "同時セル確率の行列です。行と列が 2 つの分類を表します。"
+  },
   "esW2#summary": {
     "hash": "e367e69ad8bd",
     "en": "Effect size w of a test of association, for a matrix of cell probabilities (an array of rows): with the row sums\nr and column sums c, `p0 = r c'` and `sqrt(sum((p - p0)^2 / p0))`. Equivalent to `pwr::ES.w2()` in R.",
@@ -2838,6 +2908,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "etaSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "etaSquared#@param options": {
+    "hash": "6e9b8db5c4f6",
+    "en": "See {@link EtaSquaredOptions}.",
+    "ja": "{@link EtaSquaredOptions} を参照してください。"
   },
   "etaSquared#summary": {
     "hash": "d851f7203e21",
@@ -2959,6 +3039,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "hedgesG#@param options": {
+    "hash": "d0e6b467c9cf",
+    "en": "See {@link CohensDOptions} (without `adjust`).",
+    "ja": "{@link CohensDOptions} を参照してください (`adjust` を除く)。"
+  },
+  "hedgesG#@param x": {
+    "hash": "0e99bf7f91db",
+    "en": "Numeric sample; `NaN` values are omitted.",
+    "ja": "数値の標本です。`NaN` の値は除外されます。"
+  },
+  "hedgesG#@param y": {
+    "hash": "7015fa1f78f8",
+    "en": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+    "ja": "省略可能な 2 つ目の標本です。省略した場合は、`x` を `mu` と比較します。`paired` が true の場合は、完全な対を使います。"
+  },
   "hedgesG#summary": {
     "hash": "2e24022ea1c1",
     "en": "Hedges' g: Cohen's d and its interval multiplied by the small-sample correction J(df). Equivalent to\n`effectsize::hedges_g()` in R.",
@@ -3079,6 +3174,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "omegaSquared#@param model": {
+    "hash": "0274ea87fdec",
+    "en": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+    "ja": "分散分析表、または対応している分散分析の当てはめ / 要約です。{@link AnovaEffectSizeModel} を参照してください。"
+  },
+  "omegaSquared#@param options": {
+    "hash": "9770eaf61386",
+    "en": "See {@link AnovaEffectSizeOptions}.",
+    "ja": "{@link AnovaEffectSizeOptions} を参照してください。"
+  },
   "omegaSquared#summary": {
     "hash": "5dfb30e822cf",
     "en": "Omega squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see\n{@link etaSquared}). Equivalent to `effectsize::omega_squared()` in R.",
@@ -3168,6 +3273,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "powerAnovaTest#@param options": {
+    "hash": "0ecc16c18972",
+    "en": "See {@link PowerAnovaTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerAnovaTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "powerAnovaTest#summary": {
     "hash": "89745225507f",
@@ -3414,6 +3524,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "powerPropTest#@param options": {
+    "hash": "3794baff9f3b",
+    "en": "See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerPropTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "powerPropTest#summary": {
     "hash": "9286026b71a2",
     "en": "Power of the test of two proportions, or the sample size, a probability or the significance level for a given\npower. Equivalent to R's `power.prop.test()`.",
@@ -3469,6 +3584,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "powerTTest#@param options": {
+    "hash": "bf98ed9a45a7",
+    "en": "See {@link PowerTTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PowerTTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "powerTTest#summary": {
     "hash": "f3f21e93f64b",
     "en": "Power of a one- or two-sample t test, or the sample size, difference, standard deviation or significance level\nfor a given power. Equivalent to R's `power.t.test()`.",
@@ -3478,6 +3598,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pwr2p2nTest#@param options": {
+    "hash": "c3fee0da008e",
+    "en": "See {@link Pwr2p2nTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2p2nTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "pwr2p2nTest#summary": {
     "hash": "df4fbe134206",
@@ -3489,6 +3614,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pwr2pTest#@param options": {
+    "hash": "384dbe0a1fcb",
+    "en": "See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2pTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "pwr2pTest#summary": {
     "hash": "7b05faf9b575",
     "en": "Power of the test of two proportions with equal sample sizes (arcsine transformation), or the effect size, sample\nsize or significance level for a given power. Equivalent to `pwr::pwr.2p.test()` in R.",
@@ -3498,6 +3628,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pwrAnovaTest#@param options": {
+    "hash": "97b33e205217",
+    "en": "See {@link PwrAnovaTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrAnovaTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "pwrAnovaTest#summary": {
     "hash": "41b094e5671f",
@@ -3509,6 +3644,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pwrChisqTest#@param options": {
+    "hash": "8c246564e0ba",
+    "en": "See {@link PwrChisqTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrChisqTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "pwrChisqTest#summary": {
     "hash": "8151f794884b",
     "en": "Power of a chi-squared test, or the effect size, number of observations or significance level for a given power.\nEquivalent to `pwr::pwr.chisq.test()` in R.",
@@ -3518,6 +3658,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pwrF2Test#@param options": {
+    "hash": "4bed47a4e9bb",
+    "en": "See {@link PwrF2TestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrF2TestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "pwrF2Test#summary": {
     "hash": "0a1cde1d8f5b",
@@ -3529,6 +3674,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pwrNormTest#@param options": {
+    "hash": "2f03b428933a",
+    "en": "See {@link PwrNormTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrNormTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "pwrNormTest#summary": {
     "hash": "adc7b38b79e5",
     "en": "Power of the test of a mean of a normal distribution with known variance, or the effect size, sample size or\nsignificance level for a given power. Equivalent to `pwr::pwr.norm.test()` in R.",
@@ -3538,6 +3688,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pwrPTest#@param options": {
+    "hash": "384dbe0a1fcb",
+    "en": "See {@link Pwr2pTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link Pwr2pTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "pwrPTest#summary": {
     "hash": "c383ca25a309",
@@ -3549,6 +3704,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pwrRTest#@param options": {
+    "hash": "45251a54b9b4",
+    "en": "See {@link PwrRTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrRTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "pwrRTest#summary": {
     "hash": "9e20aaf7be6c",
     "en": "Power of the test of a correlation (Fisher's z transformation), or the sample size, correlation or significance\nlevel for a given power. Equivalent to `pwr::pwr.r.test()` in R. As in pwr, the power computed for `\"less\"` reports\n`r` negated.",
@@ -3558,6 +3718,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pwrT2nTest#@param options": {
+    "hash": "219b58942187",
+    "en": "See {@link PwrT2nTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrT2nTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
   "pwrT2nTest#summary": {
     "hash": "55d15f9ea854",
@@ -3569,6 +3734,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pwrTTest#@param options": {
+    "hash": "b7b668f9e08d",
+    "en": "See {@link PwrTTestOptions}; provide all but one quantity to solve for the remaining one.",
+    "ja": "{@link PwrTTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
+  },
   "pwrTTest#summary": {
     "hash": "da4f243182e5",
     "en": "Power of a t test of means, or the sample size, effect size or significance level for a given power.\nEquivalent to `pwr::pwr.t.test()` in R.",
@@ -3578,6 +3748,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "selectionDesign#@param options": {
+    "hash": "1e2ffe09bf48",
+    "en": "See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics.",
+    "ja": "{@link SelectionDesignOptions} を参照してください。選択ルール、効果量、標本サイズ、目標とする動作特性を指定します。"
   },
   "selectionDesign#summary": {
     "hash": "f37a49f55787",
@@ -4309,6 +4484,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "wpCorrelation#@param options": {
+    "hash": "9ee2981657de",
+    "en": "See {@link WpCorrelationOptions}; specifies the correlation effect, sample size, and target power or significance level.",
+    "ja": "{@link WpCorrelationOptions} を参照してください。相関の効果、標本サイズ、目標とする検出力または有意水準を指定します。"
+  },
   "wpCorrelation#summary": {
     "hash": "29961c4f5abb",
     "en": "Power of the test of a (partial) correlation by Fisher's z transformation with finite-sample terms, or the sample\nsize, correlation or significance level for a given power. Equivalent to `WebPower::wp.correlation()` in R.\n\nWith m = n − 1 − p and d = n − 3 − p (p variables partialled out), the statistic is normal with mean\nμ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)] and standard\ndeviation s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]); the power is Φ((μ − z_{1−α})/s) for\n`\"greater\"`, Φ((−μ − z_{1−α})/s) for `\"less\"`, and the sum of both with z_{1−α/2} for `\"two.sided\"`, where the\nabsolute value of r is used. As in WebPower, the power under the null (r = ρ0) is not exactly alpha.\n\nExactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on\nWebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's\nsolved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the\nlimit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming\nthe cause.",
@@ -4318,6 +4498,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "wpRmanova#@param options": {
+    "hash": "25d95063e9c3",
+    "en": "See {@link WpRmanovaOptions}; specifies the repeated-measures ANOVA design, effect size, and target power or sample size.",
+    "ja": "{@link WpRmanovaOptions} を参照してください。反復測定の分散分析の計画、効果量、目標とする検出力または標本サイズを指定します。"
   },
   "wpRmanova#summary": {
     "hash": "dff28733734f",

@@ -769,6 +769,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "distSummary#@param distribution": {
+    "hash": "511925eb4af9",
+    "en": "Distribution name from the supported distribution catalog.",
+    "ja": "分布カタログに含まれる分布名。"
+  },
+  "distSummary#@param params": {
+    "hash": "b407655b645a",
+    "en": "Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.",
+    "ja": "選択した分布の名前付きの数値パラメータ。省略したパラメータは、その分布の既定値を使います。"
+  },
   "distSummary#summary": {
     "hash": "e86ea10b03d9",
     "en": "Mean, variance, standard deviation, median, mode, skewness and excess kurtosis of a distribution, given by the\nname of its d/p/q/r functions and their parameters (with the same names and defaults; `gamma` takes `rate` or\n`scale`, `nbinom` takes `prob` or `mu`). Invalid parameters give NaN throughout. The distributions are the central\nones: `ncp` of `chisq`, `beta`, `t` and `f` is not taken (an unknown key, a RangeError).\nNot an R function. R has no function for these summaries; the R references are closed forms checked against\nnumerical moments.",
@@ -1214,6 +1224,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "parcsine#@param options": {
+    "hash": "5fe9c290535d",
+    "en": "See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.",
+    "ja": "詳細は {@link ArcsineParams} と {@link TailOptions} を参照してください。台の端点、および裾と対数確率の扱いを設定します。"
+  },
+  "parcsine#@param q": {
+    "hash": "a6ab9d4b172a",
+    "en": "Quantiles at which to evaluate the arcsine distribution function.",
+    "ja": "逆正弦分布の分布関数を評価する分位点。"
+  },
   "parcsine#summary": {
     "hash": "c6aa7e3821da",
     "en": "Distribution function of the arcsine distribution on (a, b): `pbeta((q - a) / (b - a), 0.5, 0.5)`.\nNot an R function. Neither base R nor extraDistr has the arcsine distribution.",
@@ -1293,6 +1313,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pbirthday#@param n": {
+    "hash": "0aa3b44d93fe",
+    "en": "Number of people in the birthday problem.",
+    "ja": "誕生日問題における人数。"
+  },
+  "pbirthday#@param options": {
+    "hash": "3beb1584d6e7",
+    "en": "See {@link BirthdayOptions}; sets the number of coincident birthdays required.",
+    "ja": "詳細は {@link BirthdayOptions} を参照してください。必要な同日誕生の数を設定します。"
   },
   "pbirthday#summary": {
     "hash": "d0cc0f0068f1",
@@ -1569,6 +1599,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pinvgamma#@param alpha": {
+    "hash": "a5d2f784dabf",
+    "en": "Shape parameter of the inverse-gamma distribution.",
+    "ja": "逆ガンマ分布の形状パラメータ。"
+  },
+  "pinvgamma#@param options": {
+    "hash": "db753e0190fe",
+    "en": "See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.",
+    "ja": "詳細は {@link InvgammaParams} と {@link TailOptions} を参照してください。尺度と、裾と対数確率の扱いを設定します。"
+  },
+  "pinvgamma#@param q": {
+    "hash": "9025f133b58a",
+    "en": "Quantiles at which to evaluate the inverse-gamma distribution function.",
+    "ja": "逆ガンマ分布の分布関数を評価する分位点。"
+  },
   "pinvgamma#summary": {
     "hash": "7fd2eb2a03b7",
     "en": "Distribution function of the inverse gamma distribution. Equivalent to\n`extraDistr::pinvgamma(q, alpha, beta = 1, lower.tail = TRUE, log.p = FALSE)` in R.",
@@ -1579,6 +1624,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pkumar#@param a": {
+    "hash": "2172aa2d0053",
+    "en": "First positive shape parameter.",
+    "ja": "第 1 の正の形状パラメータ。"
+  },
+  "pkumar#@param b": {
+    "hash": "83d690c1146e",
+    "en": "Second positive shape parameter.",
+    "ja": "第 2 の正の形状パラメータ。"
+  },
+  "pkumar#@param options": {
+    "hash": "af36fcbeaf9f",
+    "en": "See {@link TailOptions}; selects lower / upper tail and log-probability handling.",
+    "ja": "詳細は {@link TailOptions} を参照してください。下側・上側の裾の選択と、対数確率の扱いを指定します。"
+  },
+  "pkumar#@param q": {
+    "hash": "5185fc6ccb81",
+    "en": "Quantiles at which to evaluate the Kumaraswamy distribution function.",
+    "ja": "クマラスワミ分布の分布関数を評価する分位点。"
+  },
   "pkumar#summary": {
     "hash": "975fb6740203",
     "en": "Distribution function of the Kumaraswamy distribution. Equivalent to `extraDistr::pkumar(q, a, b, lower.tail, log.p)` in R.",
@@ -1588,6 +1653,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "plaplace#@param options": {
+    "hash": "713340c9acb4",
+    "en": "See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.",
+    "ja": "詳細は {@link LaplaceParams} と {@link TailOptions} を参照してください。位置、尺度、裾と対数確率の扱いを設定します。"
+  },
+  "plaplace#@param q": {
+    "hash": "97346b08f231",
+    "en": "Quantiles at which to evaluate the Laplace distribution function.",
+    "ja": "ラプラス分布の分布関数を評価する分位点。"
   },
   "plaplace#summary": {
     "hash": "ff2e00bc2790",
@@ -1648,6 +1723,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "pmvnorm#@param lower": {
+    "hash": "22b3cbcce05b",
+    "en": "Lower integration bounds, one per dimension.",
+    "ja": "各次元の積分の下限。"
+  },
+  "pmvnorm#@param options": {
+    "hash": "98e93baac0f5",
+    "en": "See {@link MvtOptions}; specifies the correlation or covariance structure and numerical integration controls.",
+    "ja": "詳細は {@link MvtOptions} を参照してください。相関または共分散の構造と、数値積分の制御を指定します。"
+  },
+  "pmvnorm#@param upper": {
+    "hash": "a3a0d6322b38",
+    "en": "Upper integration bounds, one per dimension.",
+    "ja": "各次元の積分の上限。"
   },
   "pmvnorm#summary": {
     "hash": "2c1b3461d072",
@@ -1754,6 +1844,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "ppareto#@param options": {
+    "hash": "b2594006ae26",
+    "en": "See {@link ParetoParams} and {@link TailOptions}; sets the minimum, shape, and tail / log-probability convention.",
+    "ja": "詳細は {@link ParetoParams} と {@link TailOptions} を参照してください。最小値、形状、裾と対数確率の扱いを設定します。"
+  },
+  "ppareto#@param q": {
+    "hash": "95a0133b346d",
+    "en": "Quantiles at which to evaluate the Pareto distribution function.",
+    "ja": "パレート分布の分布関数を評価する分位点。"
+  },
   "ppareto#summary": {
     "hash": "343b2786aacd",
     "en": "Distribution function of the Pareto distribution. Equivalent to `extraDistr::ppareto(q, a = 1, b = 1, lower.tail, log.p)` in R.",
@@ -1829,6 +1929,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "psmirnov(0)#@param options": {
+    "hash": "b1dbe9296f68",
+    "en": "See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+    "ja": "詳細は {@link PsmirnovOptions} を参照してください。同順位がある場合、`z` でプールした観測値を与えます。"
+  },
+  "psmirnov(0)#@param q": {
+    "hash": "3db0dcac8ed1",
+    "en": "Observed two-sample Smirnov statistic, as a scalar or vector of values.",
+    "ja": "観測された 2 標本の Smirnov 統計量。スカラーまたはベクトルです。"
+  },
+  "psmirnov(0)#@param sizes": {
+    "hash": "38abc8763eeb",
+    "en": "The two sample sizes, in the order m and n.",
+    "ja": "2 つの標本サイズ。m、n の順です。"
+  },
   "psmirnov(0)#summary": {
     "hash": "912dfb4c1397",
     "en": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
@@ -1838,6 +1953,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "psmirnov(1)#@param options": {
+    "hash": "b1dbe9296f68",
+    "en": "See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+    "ja": "詳細は {@link PsmirnovOptions} を参照してください。同順位がある場合、`z` でプールした観測値を与えます。"
+  },
+  "psmirnov(1)#@param q": {
+    "hash": "3db0dcac8ed1",
+    "en": "Observed two-sample Smirnov statistic, as a scalar or vector of values.",
+    "ja": "観測された 2 標本の Smirnov 統計量。スカラーまたはベクトルです。"
+  },
+  "psmirnov(1)#@param sizes": {
+    "hash": "38abc8763eeb",
+    "en": "The two sample sizes, in the order m and n.",
+    "ja": "2 つの標本サイズ。m、n の順です。"
   },
   "psmirnov(1)#summary": {
     "hash": "912dfb4c1397",
@@ -1878,6 +2008,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ptriang#@param options": {
+    "hash": "66bca66732d8",
+    "en": "See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.",
+    "ja": "詳細は {@link TriangParams} と {@link TailOptions} を参照してください。下端、上端、最頻値、裾と対数確率の扱いを設定します。"
+  },
+  "ptriang#@param q": {
+    "hash": "569197caabb4",
+    "en": "Quantiles at which to evaluate the triangular distribution function.",
+    "ja": "三角分布の分布関数を評価する分位点。"
   },
   "ptriang#summary": {
     "hash": "7584f38ec268",
@@ -2019,6 +2159,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qarcsine#@param options": {
+    "hash": "5fe9c290535d",
+    "en": "See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.",
+    "ja": "詳細は {@link ArcsineParams} と {@link TailOptions} を参照してください。台の端点、および裾と対数確率の扱いを設定します。"
+  },
+  "qarcsine#@param p": {
+    "hash": "3f69a11f1b5e",
+    "en": "Probabilities at which to evaluate the arcsine quantile function.",
+    "ja": "逆正弦分布の分位関数を評価する確率。"
+  },
   "qarcsine#summary": {
     "hash": "4f4c2574d309",
     "en": "Quantile function of the arcsine distribution on (a, b): `a + (b - a) qbeta(p, 0.5, 0.5)`.\nNot an R function. Neither base R nor extraDistr has the arcsine distribution.",
@@ -2098,6 +2248,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qbirthday#@param options": {
+    "hash": "3beb1584d6e7",
+    "en": "See {@link BirthdayOptions}; sets the number of coincident birthdays required.",
+    "ja": "詳細は {@link BirthdayOptions} を参照してください。必要な同日誕生の数を設定します。"
+  },
+  "qbirthday#@param prob": {
+    "hash": "4961402e2299",
+    "en": "Target probability for the birthday coincidence event.",
+    "ja": "誕生日の一致事象に対する目標確率。"
   },
   "qbirthday#@throws": {
     "hash": "44f140d502d8",
@@ -2354,6 +2514,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qinvgamma#@param alpha": {
+    "hash": "a5d2f784dabf",
+    "en": "Shape parameter of the inverse-gamma distribution.",
+    "ja": "逆ガンマ分布の形状パラメータ。"
+  },
+  "qinvgamma#@param options": {
+    "hash": "db753e0190fe",
+    "en": "See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.",
+    "ja": "詳細は {@link InvgammaParams} と {@link TailOptions} を参照してください。尺度と、裾と対数確率の扱いを設定します。"
+  },
+  "qinvgamma#@param p": {
+    "hash": "6c60bd9db0d2",
+    "en": "Probabilities at which to evaluate the inverse-gamma quantile function.",
+    "ja": "逆ガンマ分布の分位関数を評価する確率。"
+  },
   "qinvgamma#summary": {
     "hash": "e491ca6c1dc5",
     "en": "Quantile function of the inverse gamma distribution. Equivalent to\n`extraDistr::qinvgamma(p, alpha, beta = 1, lower.tail = TRUE, log.p = FALSE)` in R.",
@@ -2364,6 +2539,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qkumar#@param a": {
+    "hash": "2172aa2d0053",
+    "en": "First positive shape parameter.",
+    "ja": "第 1 の正の形状パラメータ。"
+  },
+  "qkumar#@param b": {
+    "hash": "83d690c1146e",
+    "en": "Second positive shape parameter.",
+    "ja": "第 2 の正の形状パラメータ。"
+  },
+  "qkumar#@param options": {
+    "hash": "af36fcbeaf9f",
+    "en": "See {@link TailOptions}; selects lower / upper tail and log-probability handling.",
+    "ja": "詳細は {@link TailOptions} を参照してください。下側・上側の裾の選択と、対数確率の扱いを指定します。"
+  },
+  "qkumar#@param p": {
+    "hash": "5e7d9b18eae3",
+    "en": "Probabilities at which to evaluate the Kumaraswamy quantile function.",
+    "ja": "クマラスワミ分布の分位関数を評価する確率。"
+  },
   "qkumar#summary": {
     "hash": "47f90a52c1db",
     "en": "Quantile function of the Kumaraswamy distribution. Equivalent to `extraDistr::qkumar(p, a, b, lower.tail, log.p)` in R.",
@@ -2373,6 +2568,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qlaplace#@param options": {
+    "hash": "713340c9acb4",
+    "en": "See {@link LaplaceParams} and {@link TailOptions}; sets location, scale, and tail / log-probability handling.",
+    "ja": "詳細は {@link LaplaceParams} と {@link TailOptions} を参照してください。位置、尺度、裾と対数確率の扱いを設定します。"
+  },
+  "qlaplace#@param p": {
+    "hash": "e26bcf3170ba",
+    "en": "Probabilities at which to evaluate the Laplace quantile function.",
+    "ja": "ラプラス分布の分位関数を評価する確率。"
   },
   "qlaplace#summary": {
     "hash": "330651e0cfd4",
@@ -2434,6 +2639,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qmvnorm#@param options": {
+    "hash": "320e8449574d",
+    "en": "See {@link QmvtOptions}; specifies the correlation structure and integration controls.",
+    "ja": "詳細は {@link QmvtOptions} を参照してください。相関構造と積分の制御を指定します。"
+  },
+  "qmvnorm#@param p": {
+    "hash": "8e85593f9e67",
+    "en": "Target probability for the multivariate normal quantile.",
+    "ja": "多変量正規分位点の目標確率。"
+  },
   "qmvnorm#summary": {
     "hash": "0d0ea8a04aeb",
     "en": "The equicoordinate quantile of the multivariate normal, as mvtnorm's `qmvnorm(p, tail, corr)`. See {@link qmvt}. Equivalent to `mvtnorm::qmvnorm()` in R.",
@@ -2443,6 +2658,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qmvt#@param df": {
+    "hash": "48085876234c",
+    "en": "Degrees of freedom of the multivariate t distribution.",
+    "ja": "多変量 t 分布の自由度。"
+  },
+  "qmvt#@param options": {
+    "hash": "320e8449574d",
+    "en": "See {@link QmvtOptions}; specifies the correlation structure and integration controls.",
+    "ja": "詳細は {@link QmvtOptions} を参照してください。相関構造と積分の制御を指定します。"
+  },
+  "qmvt#@param p": {
+    "hash": "0ace2ec4ab12",
+    "en": "Target probability for the multivariate t quantile.",
+    "ja": "多変量 t 分位点の目標確率。"
   },
   "qmvt#summary": {
     "hash": "4cc619ec98d2",
@@ -2513,6 +2743,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qpareto#@param options": {
+    "hash": "b2594006ae26",
+    "en": "See {@link ParetoParams} and {@link TailOptions}; sets the minimum, shape, and tail / log-probability convention.",
+    "ja": "詳細は {@link ParetoParams} と {@link TailOptions} を参照してください。最小値、形状、裾と対数確率の扱いを設定します。"
+  },
+  "qpareto#@param p": {
+    "hash": "6692ca044b29",
+    "en": "Probabilities at which to evaluate the Pareto quantile function.",
+    "ja": "パレート分布の分位関数を評価する確率。"
   },
   "qpareto#summary": {
     "hash": "ce3c9fa3bfc2",
@@ -2589,6 +2829,21 @@
     "en": "⟦code1⟧\n\nA probability outside [0, 1] gives NaN, as R.",
     "ja": "⟦code1⟧\n\n[0, 1] の外の確率は、R と同じく NaN になります。"
   },
+  "qsmirnov(0)#@param options": {
+    "hash": "738669888756",
+    "en": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+    "ja": "{@link QsmirnovOptions} を参照してください。同順位がある場合は、`z` にプールした観測値を指定します。"
+  },
+  "qsmirnov(0)#@param p": {
+    "hash": "d3f0e34c6064",
+    "en": "Cumulative probability, as a scalar or vector of values.",
+    "ja": "累積確率です。スカラーまたは値のベクトルです。"
+  },
+  "qsmirnov(0)#@param sizes": {
+    "hash": "38abc8763eeb",
+    "en": "The two sample sizes, in the order m and n.",
+    "ja": "2 つの標本サイズです。順に m と n です。"
+  },
   "qsmirnov(0)#summary": {
     "hash": "6d6c5e303c6e",
     "en": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
@@ -2598,6 +2853,21 @@
     "hash": "f0f4af682918",
     "en": "⟦code1⟧\n\nA probability outside [0, 1] gives NaN, as R.",
     "ja": "⟦code1⟧\n\n[0, 1] の外の確率は、R と同じく NaN になります。"
+  },
+  "qsmirnov(1)#@param options": {
+    "hash": "738669888756",
+    "en": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",
+    "ja": "{@link QsmirnovOptions} を参照してください。同順位がある場合は、`z` にプールした観測値を指定します。"
+  },
+  "qsmirnov(1)#@param p": {
+    "hash": "d3f0e34c6064",
+    "en": "Cumulative probability, as a scalar or vector of values.",
+    "ja": "累積確率です。スカラーまたは値のベクトルです。"
+  },
+  "qsmirnov(1)#@param sizes": {
+    "hash": "38abc8763eeb",
+    "en": "The two sample sizes, in the order m and n.",
+    "ja": "2 つの標本サイズです。順に m と n です。"
   },
   "qsmirnov(1)#summary": {
     "hash": "6d6c5e303c6e",
@@ -2638,6 +2908,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "qtriang#@param options": {
+    "hash": "66bca66732d8",
+    "en": "See {@link TriangParams} and {@link TailOptions}; sets the lower endpoint, upper endpoint, mode, and tail / log-probability convention.",
+    "ja": "{@link TriangParams} と {@link TailOptions} を参照してください。下端、上端、最頻値、および裾と対数確率の規約を設定します。"
+  },
+  "qtriang#@param p": {
+    "hash": "c2065592339e",
+    "en": "Probabilities at which to evaluate the triangular quantile function.",
+    "ja": "三角分布の分位点関数を評価する確率です。"
   },
   "qtriang#summary": {
     "hash": "15783f9842d4",

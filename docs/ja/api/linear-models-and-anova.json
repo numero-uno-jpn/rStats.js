@@ -1254,6 +1254,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "alias#@param fit": {
+    "hash": "b044c7af96c8",
+    "en": "Fitted linear model whose coefficient aliasing is examined.",
+    "ja": "係数の別名関係を調べる当てはめた線形モデル。"
+  },
+  "alias#@param options": {
+    "hash": "8e402213066d",
+    "en": "Set `complete` and `partial` to request exact dependencies and estimate correlations.",
+    "ja": "`complete` と `partial` を設定すると、厳密な従属関係と推定相関を求めます。"
+  },
   "alias#summary": {
     "hash": "7faaae4cfdde",
     "en": "The aliasing of a linear model: the coefficients that are exact linear combinations of others (Complete) and,\noptionally, the correlations of the estimates (Partial). Equivalent to R's `alias()`. R prints Complete as\nfractions; these are the numbers.",
@@ -1414,6 +1424,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "confint#@param fit": {
+    "hash": "dd3000e9c4d1",
+    "en": "The fitted linear model.",
+    "ja": "当てはめた線形モデル。"
+  },
+  "confint#@param options": {
+    "hash": "ef45f9a978dc",
+    "en": "See {@link ConfintOptions}.",
+    "ja": "{@link ConfintOptions} を参照してください。"
+  },
   "confint#summary": {
     "hash": "e81add50d3fb",
     "en": "Confidence intervals for the coefficients of a linear model (NaN for aliased columns), for an `lm` fit.\nEquivalent to R's `confint()`.",
@@ -1433,6 +1453,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "dummyCoef#@param data": {
+    "hash": "65f0b0fe8b0d",
+    "en": "Data frame used to construct the model matrix.",
+    "ja": "モデル行列を構成するために使うデータフレーム。"
+  },
+  "dummyCoef#@param fit": {
+    "hash": "c1ba8014e045",
+    "en": "Linear-model fit returned by {@link lm} using a formula.",
+    "ja": "式を使った {@link lm} が返す線形モデルの当てはめ結果。"
+  },
+  "dummyCoef#@param options": {
+    "hash": "155ec8a8158f",
+    "en": "See {@link DummyCoefOptions}; controls the factor and coefficient coding.",
+    "ja": "{@link DummyCoefOptions} を参照。因子と係数の符号化を制御します。"
   },
   "dummyCoef#summary": {
     "hash": "1177c4e7a0e9",
@@ -1454,6 +1489,11 @@
     "en": "A formula such as `\"y ~ A * B + x\"`.",
     "ja": "`\"y ~ A * B + x\"` などの式です。"
   },
+  "lm(0)#@param options": {
+    "hash": "aa26b8e03269",
+    "en": "See {@link LmFormulaOptions}.",
+    "ja": "{@link LmFormulaOptions} を参照してください。"
+  },
   "lm(0)#summary": {
     "hash": "77668dea8ee8",
     "en": "Fit a linear model from a formula. Equivalent to R's `lm(formula, data)`. With `weights` and `contrasts`, and the\nquantities of `summary()`.\n\nThe model matrix is that of {@link modelMatrix} (but the levels given by `levels` that have no row left are\ndropped, as R's `drop.unused.levels`; a boolean column keeps both levels FALSE and TRUE); the fit is that of the matrix form (same pivoting and tolerance), its sums of squares computed\nin double-double so that data with a large mean keep their accuracy. Rows with a missing value in a variable of the\nformula or in the weights are dropped (`rows` lists those used).",
@@ -1463,6 +1503,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lm(1)#@param options": {
+    "hash": "02367f0b2e9a",
+    "en": "See {@link LmOptions}.",
+    "ja": "{@link LmOptions} を参照してください。"
   },
   "lm(1)#@param x": {
     "hash": "2c0cb8e44efa",
@@ -1484,6 +1529,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmCooksDistance#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
   "lmCooksDistance#summary": {
     "hash": "8400dd272ce6",
     "en": "Cook's distances of a linear model, one per row of non-zero weight. Equivalent to R's `cooks.distance()`. For an\n`lm` fit; NaN for a row of leverage 1.",
@@ -1493,6 +1543,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lmCovratio#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
   },
   "lmCovratio#summary": {
     "hash": "4e76477aad50",
@@ -1504,6 +1559,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmDfbeta#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
   "lmDfbeta#summary": {
     "hash": "78cced331e82",
     "en": "The change of each coefficient when each row is left out (one row per observation of non-zero weight, one column per\ncoefficient that is not aliased). Equivalent to R's `dfbeta()`. For an `lm` fit.",
@@ -1513,6 +1573,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lmDfbetas#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
   },
   "lmDfbetas#summary": {
     "hash": "030c80f57985",
@@ -1524,6 +1589,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmDffits#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
   "lmDffits#summary": {
     "hash": "e4fecb3abd82",
     "en": "The change of each fitted value when its row is left out, in units of its standard error (DFFITS), one per row of\nnon-zero weight. Equivalent to R's `dffits()`. For an `lm` fit; NaN for a row of leverage 1 and with one residual\ndegree of freedom.",
@@ -1533,6 +1603,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lmHatvalues#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
   },
   "lmHatvalues#summary": {
     "hash": "c227b0c2f9aa",
@@ -1544,6 +1619,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmInfluence#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
   "lmInfluence#summary": {
     "hash": "c6179e29cfae",
     "en": "The basic quantities of the influence diagnostics of a linear model: the leverages, the change of the coefficients\nwhen each row is left out, the residual standard error without each row and the weighted residuals, one entry per\nrow of non-zero weight. Equivalent to R's `lm.influence()` and `influence()`. For an `lm` fit; with one residual\ndegree of freedom `sigma` is NaN.",
@@ -1554,6 +1634,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmInfluenceMeasures#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
   "lmInfluenceMeasures#summary": {
     "hash": "5dc42ae690c4",
     "en": "The influence diagnostics of a linear model in one table: dfbetas, DFFITS, COVRATIO, Cook's distances and the\nleverages, with R's flags of the influential values. Equivalent to R's `influence.measures()`. For an `lm` fit.",
@@ -1563,6 +1648,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lmRstandard#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
+  },
+  "lmRstandard#@param options": {
+    "hash": "82b60901b7f8",
+    "en": "See {@link LmRstandardOptions}; selects the standardized-residual type.",
+    "ja": "{@link LmRstandardOptions} を参照。標準化残差の種類を選択します。"
   },
   "lmRstandard#@throws": {
     "hash": "0922a6021cfc",
@@ -1578,6 +1673,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "lmRstudent#@param fit": {
+    "hash": "1b390b7b9ffe",
+    "en": "Result returned by {@link lm}.",
+    "ja": "{@link lm} が返す結果。"
   },
   "lmRstudent#summary": {
     "hash": "ecd31b823f68",
@@ -1624,6 +1724,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "modelTables#@param data": {
+    "hash": "2a091d8916ed",
+    "en": "Data frame containing the observations used for the fit.",
+    "ja": "当てはめに使った観測値を含むデータフレーム。"
+  },
+  "modelTables#@param fit": {
+    "hash": "878bfaffb85e",
+    "en": "Linear-model or stratified-ANOVA fit returned by the corresponding fitting function.",
+    "ja": "対応する当てはめ関数が返した線形モデルまたは層別 ANOVA の当てはめ。"
+  },
+  "modelTables#@param options": {
+    "hash": "f651c1ccd3b3",
+    "en": "See {@link ModelTablesOptions}; selects the terms and table statistics to report.",
+    "ja": "{@link ModelTablesOptions} を参照。報告する項と表の統計量を選びます。"
+  },
   "modelTables#@throws": {
     "hash": "872b83b6fc56",
     "en": "RangeError for a weighted fit, unknown `cterms`, or data that do not give the fit's rows.",
@@ -1664,10 +1779,20 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "predict#@param fit": {
+    "hash": "dd3000e9c4d1",
+    "en": "The fitted linear model.",
+    "ja": "当てはめた線形モデル。"
+  },
   "predict#@param newdata": {
     "hash": "f4cd15c96d2b",
     "en": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\n  frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n  `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;\n  rows with a missing value give NaN.",
     "ja": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。式で当てはめた fit のときは、式の\n  変数の列を持つデータフレームで、その呼び出し (`log(x)`、`poly(x, 2)`、`scale(x)`、`ns(x)`、\n  `factor(g)` など) は当てはめで学んだ値を使い回し (R の safe prediction)、`offset()` の項は足します。\n  欠測値のある行は NaN になります。"
+  },
+  "predict#@param options": {
+    "hash": "3af0bdf359cc",
+    "en": "See {@link PredictOptions}; `interval` selects confidence or prediction intervals.",
+    "ja": "{@link PredictOptions} を参照。`interval` で信頼区間か予測区間かを選びます。"
   },
   "predict#summary": {
     "hash": "81001f86b293",
@@ -1709,20 +1834,50 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "proj(0)#@param fit": {
+    "hash": "a7008a27957d",
+    "en": "Fitted linear-model or ANOVA-strata result.",
+    "ja": "当てはめた線形モデル、または ANOVA の層別の結果。"
+  },
+  "proj(0)#@param options": {
+    "hash": "3e334ecaabee",
+    "en": "See {@link ProjOptions}; controls the projection calculation.",
+    "ja": "{@link ProjOptions} を参照。射影の計算を制御します。"
+  },
   "proj(0)#summary": {
     "hash": "abc8c1ba161d",
     "en": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).",
     "ja": "線形モデルまたは aov の当てはめについて、応答を各項へ射影したものです (分散分析表と同じく逐次)。列を足し合わせると応答になり、列の平方和は逐次平方和になります。R の `proj()` と同等です。重みが 0 の観測値は 0 の行になります (R ではここで失敗します)。"
   },
+  "proj(1)#@param fit": {
+    "hash": "86ee7d0279b1",
+    "en": "ANOVA-strata fit returned by {@link aov} with an Error() term.",
+    "ja": "Error() の項を持つ {@link aov} が返した、ANOVA の層別の当てはめ。"
+  },
+  "proj(1)#@param options": {
+    "hash": "d7ed8c1ad88c",
+    "en": "See {@link ProjOptions}.",
+    "ja": "{@link ProjOptions} を参照してください。"
+  },
   "proj(1)#summary": {
-    "hash": "59eb045c5faa",
-    "en": "The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table\nper stratum (\"(Intercept)\", the strata of the Error() terms, \"Within\"), the columns of all strata adding up to the\nresponse, as R's proj of an aovlist.",
-    "ja": "Error() 項のある aov の当てはめについて、応答を誤差の各層の項へ射影したものです。層ごとに 1 つの表を返し (\"(Intercept)\"、Error() の項の層、\"Within\")、すべての層の列を足し合わせると応答になります。R の aovlist に対する proj と同じです。"
+    "hash": "3fbbe90ea429",
+    "en": "Projections for an ANOVA fit with multiple error strata.",
+    "ja": "誤差層が複数ある ANOVA の当てはめに対する射影。"
   },
   "replications#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "replications#@param data": {
+    "hash": "bb0b44c214f1",
+    "en": "Data frame containing the factor columns.",
+    "ja": "因子の列を含むデータフレーム。"
+  },
+  "replications#@param formula": {
+    "hash": "be625e89a6c9",
+    "en": "Formula describing the factors whose cell replication counts are requested.",
+    "ja": "セルの反復数を求める因子を記述する式。"
   },
   "replications#summary": {
     "hash": "6baf63e9e382",
@@ -1733,6 +1888,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "seContrast#@param contrast": {
+    "hash": "e1e8f2949014",
+    "en": "One or more coefficient-contrast vectors or indicator rows.",
+    "ja": "係数の対比ベクトルまたは指示行を 1 つ以上。"
+  },
+  "seContrast#@param fit": {
+    "hash": "fe02e2c4fb2c",
+    "en": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted.",
+    "ja": "係数を対比する線形モデル、または層別 ANOVA の当てはめ。"
+  },
+  "seContrast#@param options": {
+    "hash": "aa2308d74537",
+    "en": "See {@link SeContrastOptions}; controls the contrast covariance and standard-error calculation.",
+    "ja": "{@link SeContrastOptions} を参照。対比の共分散と標準誤差の計算を制御します。"
   },
   "seContrast#@throws": {
     "hash": "38f93883891f",

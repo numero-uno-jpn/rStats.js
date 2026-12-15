@@ -2344,6 +2344,16 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the regression.",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 回帰の警告です。"
   },
+  "accuracy#@param options": {
+    "hash": "a3dc86cbe4a9",
+    "en": "Seasonal period for MASE and an optional test set for out-of-sample accuracy.",
+    "ja": "MASE に使う季節の周期と、標本外の精度に使う任意のテストセット。"
+  },
+  "accuracy#@param training": {
+    "hash": "0a36af47bc19",
+    "en": "Training observations and fitted values used to calculate in-sample accuracy measures.",
+    "ja": "標本内の精度の測度を計算するために使う、訓練観測値と当てはめ値。"
+  },
   "accuracy#summary": {
     "hash": "e1d87d5c0c72",
     "en": "Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean\n|y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded\n(half to even, as R's); a frequency below 1 is an error (R's ts() stops at 0 and below, and R's lag rounds 0.5 to 0),\nas is a row without an observed error (R stops).\nEquivalent to `forecast::accuracy()` in R.",
@@ -2358,6 +2368,16 @@
     "hash": "4a6ca6c08ade",
     "en": "The measures on the training data.",
     "ja": "訓練データでの指標です。"
+  },
+  "acf#@param input": {
+    "hash": "3179abad8b67",
+    "en": "Numeric time series (a vector or the matrix form accepted by the API).",
+    "ja": "数値の時系列 (ベクトル、または API が受け付ける行列の形)。"
+  },
+  "acf#@param options": {
+    "hash": "3f09a079810f",
+    "en": "See {@link AcfOptions}; selects autocorrelation, autocovariance, lag, and missing-value handling.",
+    "ja": "{@link AcfOptions} を参照してください。自己相関、自己共分散、ラグ、欠測値の扱いを選びます。"
   },
   "acf#summary": {
     "hash": "8950bb5836c9",
@@ -2379,10 +2399,30 @@
     "en": "The autoregressive coefficients of orders 1..n-1 fitted by the Yule-Walker equations to an autocorrelation (or\nautocovariance) sequence acf[0..n-1]: row p holds the AR(p) coefficients (zeros after them); the diagonal is the\npartial autocorrelation. Equivalent to R's `acf2AR()`. Unlike R, a sequence that is not positive definite (a partial\nautocorrelation of modulus 1 or more) is an error.",
     "ja": "自己相関 (または自己共分散) の系列 acf[0..n-1] に Yule-Walker 方程式で当てはめた、次数 1..n-1 の自己回帰係数です: 行 p が AR(p) の係数を持ちます (その後ろはゼロ)。対角成分は偏自己相関です。R の `acf2AR()` と同等です。R と違い、正定値でない系列 (絶対値が 1 以上の偏自己相関を持つもの) はエラーです。"
   },
+  "adfTest#@param options": {
+    "hash": "2ed2380c16d7",
+    "en": "See {@link AdfTestOptions}.",
+    "ja": "{@link AdfTestOptions} を参照してください。"
+  },
+  "adfTest#@param x": {
+    "hash": "1108679092e3",
+    "en": "Numeric observations of the time series.",
+    "ja": "時系列の数値の観測値。"
+  },
   "adfTest#summary": {
     "hash": "87070922ba34",
     "en": "The augmented Dickey-Fuller test (tseries' `adf.test()`): Delta y_t on 1, t, y_{t-1} and k lagged differences\n(default k = trunc((n - 1)^(1/3))), the t value of y_{t-1}; p from Fuller's tau_tau table at n - 1 (clamped to\n[0.01, 0.99]); \"explosive\" gives 1 - p.\nEquivalent to `tseries::adf.test()` in R.",
     "ja": "拡張 Dickey-Fuller 検定です (tseries の `adf.test()`): 1、t、y_{t-1} および k 個のラグ付き差分に対する Delta y_t の回帰 (既定 k = trunc((n - 1)^(1/3))) を行い、y_{t-1} の t 値を検定統計量とします。p 値は n - 1 における Fuller の tau_tau 表から求めます ([0.01, 0.99] に制限)。\"explosive\" の場合は 1 - p です。\nR の `tseries::adf.test()` と同等です。"
+  },
+  "ar#@param options": {
+    "hash": "e1515c16845f",
+    "en": "Estimation method, maximum candidate order, AIC selection, centering, and autocovariance convention.",
+    "ja": "推定法、候補となる最大次数、AIC による選択、中心化、自己共分散の規約。"
+  },
+  "ar#@param x": {
+    "hash": "76f386ae94ef",
+    "en": "Univariate time-series observations used to fit the autoregressive process.",
+    "ja": "自己回帰過程の当てはめに使う、1 変量の時系列の観測値。"
   },
   "ar#summary": {
     "hash": "a5f0ca4dc64d",
@@ -2394,10 +2434,30 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "arima#@param options": {
+    "hash": "26c0319bf8e0",
+    "en": "See {@link ArimaOptions}.",
+    "ja": "{@link ArimaOptions} を参照してください。"
+  },
+  "arima#@param xIn": {
+    "hash": "9193b7942386",
+    "en": "Numeric time series; missing observations are represented by `NaN`.",
+    "ja": "数値の時系列。欠測の観測値は `NaN` で表します。"
+  },
   "arima#summary": {
     "hash": "f4e8eb03d083",
     "en": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
     "ja": "正確な最尤法 (Kalman フィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。"
+  },
+  "arima0#@param options": {
+    "hash": "70848546ec3e",
+    "en": "Nonseasonal and seasonal orders, seasonal period, mean inclusion, and the fast-recursion threshold.",
+    "ja": "非季節と季節の次数、季節の周期、平均を含めるかどうか、高速再帰の閾値。"
+  },
+  "arima0#@param x": {
+    "hash": "a545fa1df464",
+    "en": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.",
+    "ja": "時系列の観測値。高速再帰を指定した場合、欠測値があると厳密尤度に切り替えます。"
   },
   "arima0#summary": {
     "hash": "a93a74640487",
@@ -2408,6 +2468,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "arimaSim#@param model": {
+    "hash": "9e25546d2314",
+    "en": "ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process.",
+    "ja": "ARIMA の次数と係数。`ar`、`ma`、`d` で過程を指定します。"
+  },
+  "arimaSim#@param n": {
+    "hash": "f3364c32a5c7",
+    "en": "Number of innovations to generate (before integration adds the initial differencing values).",
+    "ja": "生成する撹乱項の数 (積分で初期の差分の値が加わる前の数)。"
+  },
+  "arimaSim#@param options": {
+    "hash": "f80b55d84c68",
+    "en": "See {@link ArimaSimOptions}; controls burn-in and optional supplied innovations.",
+    "ja": "{@link ArimaSimOptions} を参照してください。助走期間 (burn-in) と、任意で与える撹乱項を制御します。"
   },
   "arimaSim#@throws": {
     "hash": "2dfca1e97eb7",
@@ -2429,6 +2504,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "armaAcf#@param ar": {
+    "hash": "3e9b9da851a8",
+    "en": "Autoregressive coefficients.",
+    "ja": "自己回帰係数。"
+  },
+  "armaAcf#@param ma": {
+    "hash": "3faef11a2dd7",
+    "en": "Moving-average coefficients.",
+    "ja": "移動平均係数。"
+  },
+  "armaAcf#@param options": {
+    "hash": "7d21a8b1b0b7",
+    "en": "See {@link ArmaAcfOptions}; selects the maximum lag and ACF versus PACF.",
+    "ja": "{@link ArmaAcfOptions} を参照してください。最大ラグと、ACF か PACF かを選びます。"
+  },
   "armaAcf#@throws": {
     "hash": "10ec67794ec6",
     "en": "RangeError for an empty model, missing coefficients, a non-stationary AR part or a negative lagMax.",
@@ -2444,6 +2534,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "armaToMa#@param ar": {
+    "hash": "3e9b9da851a8",
+    "en": "Autoregressive coefficients.",
+    "ja": "自己回帰係数。"
+  },
+  "armaToMa#@param lagMax": {
+    "hash": "e6b933308e2d",
+    "en": "Number of MA-infinity weights to return.",
+    "ja": "返す MA(∞) の重みの数。"
+  },
+  "armaToMa#@param ma": {
+    "hash": "3faef11a2dd7",
+    "en": "Moving-average coefficients.",
+    "ja": "移動平均係数。"
+  },
   "armaToMa#@throws": {
     "hash": "669ac48ec72b",
     "en": "RangeError for lagMax below 1.",
@@ -2453,6 +2558,16 @@
     "hash": "baf1be489ff7",
     "en": "The weights psi_1..psi_lagMax of the MA(infinity) representation of an ARMA process (psi_0 = 1 is not returned).\nEquivalent to R's `ARMAtoMA()`. As R, there is no stationarity check (a non-stationary AR part gives growing weights).",
     "ja": "ARMA 過程の無限 MA 表現の重み psi_1..psi_lagMax です (psi_0 = 1 は返しません)。R の `ARMAtoMA()` と同等です。R と同じく、定常性は確認しません (非定常な AR 部では重みが増大します)。"
+  },
+  "autoArima#@param options": {
+    "hash": "f2074d20c818",
+    "en": "See {@link AutoArimaOptions}; controls differencing, seasonal terms, candidate search, and approximation.",
+    "ja": "{@link AutoArimaOptions} を参照してください。差分、季節項、候補の探索、近似を制御します。"
+  },
+  "autoArima#@param y": {
+    "hash": "0aa31d3b8308",
+    "en": "Numeric time series to model.",
+    "ja": "モデルを当てはめる数値の時系列。"
   },
   "autoArima#summary": {
     "hash": "3503a36d812d",
@@ -2469,20 +2584,55 @@
     "en": "The bandwidth of a smoothing kernel, sqrt(sum (1/12 + i^2) k[i]) (Bloomfield, with a continuity correction). NaN when\nthe sum is negative (some Dirichlet kernels), as R (which also warns). Equivalent to R's `bandwidth.kernel()`.",
     "ja": "平滑化の核の帯域幅 sqrt(sum (1/12 + i^2) k[i]) です (Bloomfield、連続性補正付き)。和が負の場合 (一部の Dirichlet 核) は、R と同じく NaN になります (R は警告も出します)。R の `bandwidth.kernel()` と同等です。"
   },
+  "bizdays#@param options": {
+    "hash": "fbff3db6e653",
+    "en": "See {@link BizdaysOptions}.",
+    "ja": "{@link BizdaysOptions} を参照してください。"
+  },
   "bizdays#summary": {
     "hash": "9d793124be71",
     "en": "Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre\n(\"New York\" (NYSE, default), \"London\", \"NERC\", \"Toronto\", \"Zurich\"; the rules of log 30-32).\nEquivalent to `forecast::bizdays()` in R.",
     "ja": "各月または四半期の営業日数です (forecast の `bizdays()`): 金融センターの祝日を除いた平日です (\"New York\" (NYSE、既定)、\"London\"、\"NERC\"、\"Toronto\"、\"Zurich\"。規則は log 30-32)。\nR の `forecast::bizdays()` と同等です。"
+  },
+  "boxCox#@param lambda": {
+    "hash": "0d9927b32ea3",
+    "en": "Box-Cox power parameter; zero selects the logarithm.",
+    "ja": "Box-Cox のべき乗パラメータ。0 の場合は対数を選びます。"
+  },
+  "boxCox#@param x": {
+    "hash": "f17c74d1d459",
+    "en": "Numeric values to transform.",
+    "ja": "変換する数値。"
   },
   "boxCox#summary": {
     "hash": "301b88693980",
     "en": "The Box-Cox transformation: log(x) for lambda = 0, (sign(x) |x|^lambda - 1) / lambda otherwise. Equivalent to\n`forecast::BoxCox()` in R.",
     "ja": "Box-Cox 変換です。lambda = 0 の場合は log(x)、それ以外の場合は (sign(x) |x|^lambda - 1) / lambda です。\nR の `forecast::BoxCox()` と同等です。"
   },
+  "boxCoxLambda#@param options": {
+    "hash": "1bf3f33acdac",
+    "en": "Selection method, lambda search bounds, and seasonal frequency.",
+    "ja": "選択法、lambda の探索範囲、季節の頻度。"
+  },
+  "boxCoxLambda#@param x": {
+    "hash": "395d7a98a932",
+    "en": "Positive time-series observations to transform or use for lambda selection.",
+    "ja": "変換、または lambda の選択に使う正の時系列の観測値。"
+  },
   "boxCoxLambda#summary": {
     "hash": "aca0c099cf69",
     "en": "Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data\nthat are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two\nperiods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns\na value there), as is a frequency of 0 or below.\nEquivalent to `forecast::BoxCox.lambda()` in R.",
     "ja": "Guerrero の方法 (既定) またはプロファイル対数尤度によって Box-Cox の lambda を選択します。厳密に正でないデータでの Guerrero の探索 (R の警告) は、R と同じく最も低くて 0 から始まります。2 周期以下の系列 (欠測値を含む) は、R と同じく 1 を返します。`lower` が `upper` より大きいときはエラーです (R の Guerrero の探索はそこで値を返します)。0 以下の frequency もエラーです。\nR の `forecast::BoxCox.lambda()` と同等です。"
+  },
+  "boxTest#@param options": {
+    "hash": "88a1259239e4",
+    "en": "See {@link BoxTestOptions}.",
+    "ja": "{@link BoxTestOptions} を参照してください。"
+  },
+  "boxTest#@param x": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値。"
   },
   "boxTest#summary": {
     "hash": "353f7d9b99e2",
@@ -2514,10 +2664,35 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
+  "ccf#@param options": {
+    "hash": "2e535ba6b615",
+    "en": "See {@link CcfOptions}; controls the lag range and missing-value handling.",
+    "ja": "{@link CcfOptions} を参照してください。ラグの範囲と欠測値の扱いを制御します。"
+  },
+  "ccf#@param xInput": {
+    "hash": "67636c091a27",
+    "en": "First numeric time series.",
+    "ja": "1 つ目の数値の時系列。"
+  },
+  "ccf#@param yInput": {
+    "hash": "9023ccb50e37",
+    "en": "Second numeric time series, paired by observation index with `xInput`.",
+    "ja": "2 つ目の数値の時系列。`xInput` と観測の位置 (インデックス) で対応します。"
+  },
   "ccf#summary": {
     "hash": "54ffa675f482",
     "en": "Computes cross-correlation or cross-covariance of two equal-length series. Lag k pairs x[t+k] with y[t].\nEquivalent to R's `stats::ccf()`.",
     "ja": "長さが等しい 2 つの時系列の相互相関または相互共分散を計算します。ラグ k では x[t+k] と y[t] を組み合わせます。\nR の `stats::ccf()` と同等です。"
+  },
+  "checkresiduals#@param options": {
+    "hash": "1ca1baa3e948",
+    "en": "Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.",
+    "ja": "任意の季節の頻度とモデルの自由度。Ljung-Box のラグの規則はこの説明を参照してください。"
+  },
+  "checkresiduals#@param residuals": {
+    "hash": "a513e429c2a3",
+    "en": "Model residuals or a numeric residual series.",
+    "ja": "モデルの残差、または数値の残差の系列。"
   },
   "checkresiduals#summary": {
     "hash": "e7c80b1dea06",
@@ -2569,6 +2744,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cpgram#@param options": {
+    "hash": "b8ad8ff4c5e8",
+    "en": "See {@link CpgramOptions}; controls tapering and frequency.",
+    "ja": "{@link CpgramOptions} を参照してください。テーパーと周波数を制御します。"
+  },
+  "cpgram#@param x": {
+    "hash": "287caa0465c1",
+    "en": "Numeric time series for the cumulative periodogram.",
+    "ja": "累積ピリオドグラムに使う数値の時系列。"
+  },
   "cpgram#@throws": {
     "hash": "4e24c4e15dbe",
     "en": "RangeError for fewer than 4 values.",
@@ -2578,6 +2763,16 @@
     "hash": "a6fd40115c89",
     "en": "The cumulative periodogram of a series and the 95% Kolmogorov-Smirnov band of a white noise, as R's `cpgram()` draws\nthem (the numbers; nothing is drawn). Missing values are dropped, the series demeaned and tapered; the\nperiodogram at the Fourier frequencies 0..n %/% 2, the Nyquist frequency left out when n is even; the band 1.358 /\n(sqrt(m) + 0.12 + 0.11 / sqrt(m)) for m the number of frequencies less 1. (R drops the last frequency when their count\nis even: one frequency more or fewer for n = 0, 3 mod 4; 1.44.4.) Equivalent to R's `cpgram()`.",
     "ja": "系列の累積ピリオドグラムと、ホワイトノイズに対する 95% の Kolmogorov-Smirnov 帯です。R の `cpgram()` が描くものと同じ数値です (数値のみで、何も描画しません)。欠測値は除き、系列から平均を引いてテーパーをかけます。ピリオドグラムは Fourier 周波数 0..n %/% 2 で求め、n が偶数のときは Nyquist 周波数を除きます。帯は m を周波数の個数から 1 を引いた数として 1.358 / (sqrt(m) + 0.12 + 0.11 / sqrt(m)) です。(R は周波数の個数が偶数のとき最後の周波数を除きます。n ≡ 0, 3 (mod 4) で周波数が 1 つ多いか少なくなります。1.44.4。) R の `cpgram()` と同等です。"
+  },
+  "croston#@param options": {
+    "hash": "60ea453f1104",
+    "en": "See {@link CrostonOptions}.",
+    "ja": "{@link CrostonOptions} を参照してください。"
+  },
+  "croston#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値。"
   },
   "croston#summary": {
     "hash": "6e0752a2f9f7",
@@ -2603,6 +2798,16 @@
     "hash": "f41315c05954",
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
+  },
+  "cvLm#@param x": {
+    "hash": "d0ecbad7bc08",
+    "en": "Numeric predictor matrix, one row per observation and one column per predictor.",
+    "ja": "数値の説明変数行列。1 行が 1 つの観測値、1 列が 1 つの説明変数に対応します。"
+  },
+  "cvLm#@param y0": {
+    "hash": "0b218198e072",
+    "en": "Numeric response vector, one value per row of `x`.",
+    "ja": "数値の応答ベクトル。`x` の各行に対応する値が 1 つずつあります。"
   },
   "cvLm#summary": {
     "hash": "ba86fff5afcd",
@@ -2634,6 +2839,16 @@
     "en": "The cross-validation statistic: the mean of the squared leave-one-out errors.",
     "ja": "クロスバリデーションの統計量です: 1 個抜き (leave-one-out) 誤差の二乗の平均です。"
   },
+  "decompose#@param options": {
+    "hash": "bed3775eb310",
+    "en": "See {@link DecomposeOptions}.",
+    "ja": "{@link DecomposeOptions} を参照してください。"
+  },
+  "decompose#@param x": {
+    "hash": "1a8bac87103e",
+    "en": "Numeric seasonal time series with at least two complete periods.",
+    "ja": "少なくとも 2 周期分そろった数値の季節性のある時系列。"
+  },
   "decompose#summary": {
     "hash": "f709008c8efd",
     "en": "Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)\nof the first observation in the cycle; `figure` starts at that position, as R's.\nEquivalent to R's `decompose()`.",
@@ -2649,10 +2864,35 @@
     "en": "The equivalent degrees of freedom of a smoothing kernel, 2 / sum k[i]^2. Equivalent to R's `df.kernel()`.",
     "ja": "平滑化の核の等価自由度 2 / sum k[i]^2 です。R の `df.kernel()` と同等です。"
   },
+  "diffinv#@param options": {
+    "hash": "c944a4a75fea",
+    "en": "See {@link DiffInvOptions}.",
+    "ja": "{@link DiffInvOptions} を参照してください。"
+  },
+  "diffinv#@param x": {
+    "hash": "a166f999d0c2",
+    "en": "Differenced time-series values.",
+    "ja": "差分された時系列の値。"
+  },
   "diffinv#summary": {
     "hash": "ee3e0a638a9e",
     "en": "The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`\ntimes, starting from `xi` (zeros by default).\nEquivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.",
     "ja": "差分の逆演算です (stats の `diffinv()`): 指定されたラグでの累積和を `differences` 回繰り返します。`xi` (既定では 0) から開始します。\nR の `diffinv()` と同等です。R と同じく、1 未満のラグまたは差分の回数はエラーです。"
+  },
+  "dmTest#@param e1": {
+    "hash": "167bf94366c2",
+    "en": "Forecast errors from the first forecasting method, aligned by observation.",
+    "ja": "1 つ目の予測法による予測誤差。観測ごとに揃えられています。"
+  },
+  "dmTest#@param e2": {
+    "hash": "c8795018ed19",
+    "en": "Forecast errors from the second forecasting method, aligned with `e1`.",
+    "ja": "2 つ目の予測法による予測誤差で、`e1` と対応しています。"
+  },
+  "dmTest#@param options": {
+    "hash": "fe270cc42df1",
+    "en": "Alternative hypothesis, forecast horizon, and absolute-error power.",
+    "ja": "対立仮説、予測期間、絶対誤差の累乗。"
   },
   "dmTest#summary": {
     "hash": "d3af9cf0ed06",
@@ -2679,15 +2919,35 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
+  "easter#@param options": {
+    "hash": "4bf3d4331388",
+    "en": "See {@link EasterOptions}.",
+    "ja": "{@link EasterOptions} を参照してください。"
+  },
   "easter#summary": {
     "hash": "c90ee5aef50f",
     "en": "The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..\nMonday with `easterMon`) falling in the period, rounded to two decimals (as R). Departs from R for quarterly data\nwith `easterMon` when the holidays span two quarters: R's shares are shifted there (it warns about a replacement\nlength; log 91), rStats.js gives each quarter its share.\nEquivalent to `forecast::easter()` in R.",
     "ja": "各月または四半期におけるイースター休暇の日数割合です (forecast の `easter()`): Good Friday から Easter Sunday ( `easterMon` の場合は月曜日) までのうち、その期間に含まれる割合を小数第 2 位に丸めます (R と同じ)。`easterMon` を指定し、祝日が 2 つの四半期にまたがる四半期データでは R と異なります。R の割合はずれてしまいます (置換する長さについて警告します。log 91)。rStats.js は各四半期にそれぞれの割合を割り当てます。\nR の `forecast::easter()` と同等です。"
   },
+  "easterSunday#@param Y": {
+    "hash": "ae1a4469b498",
+    "en": "Gregorian calendar year.",
+    "ja": "グレゴリオ暦の年。"
+  },
   "easterSunday#summary": {
     "hash": "531409c145da",
     "en": "Easter Sunday of year Y (anonymous Gregorian algorithm) as [month, day]. Not an R function.",
     "ja": "年 Y のイースターの日曜日を [月, 日] として返します (匿名のグレゴリオ暦アルゴリズム)。R の関数ではありません。"
+  },
+  "ets#@param options": {
+    "hash": "2b67c99d0e37",
+    "en": "See {@link EtsOptions}.",
+    "ja": "{@link EtsOptions} を参照してください。"
+  },
+  "ets#@param y": {
+    "hash": "9193b7942386",
+    "en": "Numeric time series; missing observations are represented by `NaN`.",
+    "ja": "数値の時系列。欠測の観測値は `NaN` で表されます。"
   },
   "ets#summary": {
     "hash": "a24c25f14309",
@@ -2704,35 +2964,95 @@
     "en": "The discrete Fourier transform y[h] = sum_k z[k] exp(-2 pi i k h / n) of a real or complex vector of any length (the\ninverse with +, not divided by n). Equivalent to R's `fft()`. A vector only; agrees with R to 1e-12 relative (R's\nerror for a length with a large prime factor is about 1e-13; rStats.js's stays about 1e-15). A missing value makes\nevery value NaN (R leaves some values finite).",
     "ja": "実数または複素数の任意の長さのベクトル z の離散フーリエ変換 y[h] = sum_k z[k] exp(-2 pi i k h / n) です (逆変換は符号 + で、n で割りません)。R の `fft()` と同等です。ベクトルのみを扱います。R と相対誤差 1e-12 以内で一致します (大きな素因数を含む長さでの R の誤差は約 1e-13 で、rStats.js の誤差は約 1e-15 にとどまります)。欠測値があると、すべての値が NaN になります (R は一部の値を有限のままにします)。"
   },
+  "findfrequency#@param x": {
+    "hash": "54bb56ca949f",
+    "en": "Numeric time series, with missing observations allowed.",
+    "ja": "数値の時系列。欠測の観測値を含めることができます。"
+  },
   "findfrequency#summary": {
     "hash": "26aaf820082a",
     "en": "The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the\ndetrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at\nthe largest value after the spectrum first rises (1 if that is the last frequency).\nEquivalent to `forecast::findfrequency()` in R.",
     "ja": "系列の卓越周期です (forecast の `findfrequency()`): トレンド除去後の系列の AR スペクトルの最大値が 10 を超えなければ 1 です。超える場合は、その最大位置の f に対して round(1 / f) とします。最大値が最低周波数にある場合は、スペクトルが最初に上昇した後の最大値の位置を使います (それが最後の周波数なら 1)。\nR の `forecast::findfrequency()` と同等です。"
+  },
+  "forecast#@param object": {
+    "hash": "cf1a24e4bd1c",
+    "en": "Numeric time series or a supported fitted time-series model.",
+    "ja": "数値の時系列、またはサポートされている当てはめ済みの時系列モデル。"
+  },
+  "forecast#@param options": {
+    "hash": "80ff6f36f15b",
+    "en": "See {@link ForecastOptions}.",
+    "ja": "{@link ForecastOptions} を参照してください。"
   },
   "forecast#summary": {
     "hash": "9bb093595d18",
     "en": "Forecasts from a series or a fitted model (forecast's `forecast()`):\n- a series (`frequency` in the options): ets, or stlf when the period is 13 or more and the series is longer than\n  two periods (forecast's help; log 93), and {@link meanf} for a series of at most three values (as R's);\n- an {@link ets} fit, a {@link forecastArima} / {@link autoArima} fit, a stats {@link arima} fit (with its MLE\n  innovations variance), an {@link stlm} fit, a {@link holtWinters} fit (stats' prediction intervals) or an\n  {@link ar} fit (normal intervals from the prediction standard errors).\n`h` defaults to twice the period for seasonal data, else 10.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "系列または当てはめ済みモデルから予測します (forecast の `forecast()`):\n- 系列 (`frequency` はオプションで指定): ets、または周期が 13 以上で系列が 2 周期より長い場合は stlf (forecast のヘルプ。log 93)。値が 3 個以下の系列は、R と同じく {@link meanf} です。\n- {@link ets} の当てはめ、{@link forecastArima} / {@link autoArima} の当てはめ、stats の {@link arima} の当てはめ (イノベーション分散は最尤推定値)、{@link stlm} の当てはめ、{@link holtWinters} の当てはめ (stats の予測区間)、または {@link ar} の当てはめ (予測標準誤差に基づく正規区間)。\n季節データでは `h` の既定値は周期の 2 倍、それ以外では 10 です。\nR の `forecast::forecast()` と同等です。"
   },
+  "forecastArima#@param options": {
+    "hash": "4fcbf417700b",
+    "en": "See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.",
+    "ja": "{@link ForecastArimaOptions} を参照してください。ARIMA の次数、季節次数、ドリフト、変換の設定を指定します。"
+  },
+  "forecastArima#@param y": {
+    "hash": "b108273a5a4c",
+    "en": "Numeric time series to fit.",
+    "ja": "当てはめる数値の時系列。"
+  },
   "forecastArima#summary": {
     "hash": "a1caeeafad12",
     "en": "Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and\nforecast's innovations variance, AICc and BIC.\nEquivalent to `forecast::Arima()` in R.",
     "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。"
+  },
+  "forecastEts#@param fit": {
+    "hash": "c8b07bf0f3db",
+    "en": "Fitted exponential-smoothing model returned by {@link ets}.",
+    "ja": "{@link ets} が返す、当てはめ済みの指数平滑化モデル。"
+  },
+  "forecastEts#@param options": {
+    "hash": "9be954965791",
+    "en": "Forecast horizon, interval levels, simulation count and seed, and Box-Cox bias adjustment.",
+    "ja": "予測期間、予測区間の水準、シミュレーションの回数と乱数の種、Box-Cox のバイアス補正。"
   },
   "forecastEts#summary": {
     "hash": "31403a087f8f",
     "en": "Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic\nvariances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths\npaths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and\nthe intervals the type 8 quantiles of the paths, as forecast). Two departures from R's forecast.ets (the\nmodel's formulas are used): damped class 3 forecasts use l + phi b at h = 1, and ANA / MNA put the seasonal term\nof c_j at j mod m = 0.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "{@link ets} の当てはめから点予測と予測区間を求めます (forecast の `forecast.ets()`): クラス 1 と 2 では解析的な分散、クラス 3 (MNM、MAM、MAdM) では正確なモーメント、それ以外ではシミュレーションを使用します (npaths 個の経路を rStats.js の R 互換乱数生成器で生成し、`seed` で初期化します。`set.seed(seed)` の後の R と同じ乱数で、区間は forecast と同じく経路のタイプ 8 の分位点です)。R の forecast.ets とは 2 点で異なります (モデルの式を使用します): 減衰したクラス 3 の予測では h = 1 において l + phi b を使用し、ANA / MNA では c_j の季節項を j mod m = 0 に配置します。\nR の `forecast::forecast()` と同等です。"
   },
+  "forecastFromArima#@param fit": {
+    "hash": "52bda75f7794",
+    "en": "Fitted ARIMA result returned by {@link forecastArima}.",
+    "ja": "{@link forecastArima} が返す、当てはめ済みの ARIMA の結果。"
+  },
+  "forecastFromArima#@param options": {
+    "hash": "45de41713f9c",
+    "en": "Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.",
+    "ja": "予測期間、予測区間の水準、将来の外生回帰変数、Box-Cox のバイアス補正。"
+  },
   "forecastFromArima#summary": {
     "hash": "f80f4984c554",
     "en": "Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "{@link forecastArima} の当てはめから点予測と予測区間を求めます (forecast の `forecast.Arima()`)。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
   },
+  "forecastStlm#@param fit": {
+    "hash": "6450ffa18f85",
+    "en": "An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}.",
+    "ja": "{@link stlm} が返す、季節調整済みのモデルを当てはめた STL 分解。"
+  },
+  "forecastStlm#@param options": {
+    "hash": "129783650db8",
+    "en": "See {@link ForecastStlmOptions}.",
+    "ja": "{@link ForecastStlmOptions} を参照してください。"
+  },
   "forecastStlm#summary": {
     "hash": "ec2aca7e02e1",
     "en": "Forecasts from an {@link stlm} fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted\nseries plus the last cycle of the seasonal component, back-transformed with the fit's lambda.\nEquivalent to `forecast::forecast()` in R.",
     "ja": "{@link stlm} の当てはめから予測します (forecast の `forecast.stlm()`): 季節調整済み系列に対するモデルの予測値に季節成分の最後の周期を加え、当てはめの lambda で逆変換します。\nR の `forecast::forecast()` と同等です。"
+  },
+  "fourier#@param options": {
+    "hash": "fca184940121",
+    "en": "See {@link FourierOptions}.",
+    "ja": "{@link FourierOptions} を参照してください。"
   },
   "fourier#summary": {
     "hash": "dc2cae1f7f36",
@@ -2749,25 +3069,75 @@
     "en": "The column names, \"S1-12\", \"C1-12\", ...",
     "ja": "列の名前です。\"S1-12\"、\"C1-12\"、..."
   },
+  "holt#@param options": {
+    "hash": "ce76a47a2830",
+    "en": "Forecast horizon, interval levels, trend damping, trend form, and initialization method.",
+    "ja": "予測期間、予測区間の水準、トレンドの減衰、トレンドの形式、初期化の方法。"
+  },
+  "holt#@param y": {
+    "hash": "ed0cea89dce9",
+    "en": "Time-series observations used to estimate the level and trend components.",
+    "ja": "水準とトレンドの成分を推定するために使う時系列の観測値。"
+  },
   "holt#summary": {
     "hash": "a3d37164e2a3",
     "en": "Holt's linear trend method (forecast's `holt()`): ets AAN (AAdN damped, MMN exponential); `initial: \"simple\"`\nstarts at l = y_1, b = y_2 - y_1.\nEquivalent to `forecast::holt()` in R.",
     "ja": "Holt の線形トレンド法です (forecast の `holt()`): ets AAN (減衰の場合は AAdN、指数トレンドの場合は MMN) です。`initial: \"simple\"` の場合は l = y_1、b = y_2 - y_1 から開始します。\nR の `forecast::holt()` と同等です。"
+  },
+  "holtWinters#@param options": {
+    "hash": "e6e649adb0c8",
+    "en": "See {@link HoltWintersOptions}; controls trend and seasonal components, initialization, and smoothing parameters.",
+    "ja": "{@link HoltWintersOptions} を参照してください。トレンドと季節成分、初期化、平滑化パラメータを制御します。"
+  },
+  "holtWinters#@param x": {
+    "hash": "52db348ca6eb",
+    "en": "Numeric time series to smooth.",
+    "ja": "平滑化する数値の時系列。"
   },
   "holtWinters#summary": {
     "hash": "f906a09a760c",
     "en": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.\nEquivalent to R's `HoltWinters()`.",
     "ja": "Holt-Winters フィルタリングです (stats の `HoltWinters()`): トレンド成分と季節成分を任意に含む指数平滑化です。最初の start.periods 周期から decompose() で初期値を求め、SSE を最小化するパラメータを推定します。R と同じく、季節の当てはめ (gamma が `false` でない) には 1 を超える frequency が必要で、0 以下の frequency はエラーです。\nR の `HoltWinters()` と同等です。"
   },
+  "hw#@param options": {
+    "hash": "c14f9223be16",
+    "en": "Seasonal period, forecast horizon, interval levels, seasonal form, trend damping, and initialization method.",
+    "ja": "季節周期、予測期間、予測区間の水準、季節の形式、トレンドの減衰、初期化の方法。"
+  },
+  "hw#@param y": {
+    "hash": "72bc3cf879d0",
+    "en": "Seasonal time-series observations used to estimate the level, trend, and seasonal components.",
+    "ja": "水準、トレンド、季節成分を推定するために使う季節性のある時系列の観測値。"
+  },
   "hw#summary": {
     "hash": "f8d94b2a571d",
     "en": "Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped: AAdA, MAdM); `initial: \"simple\"` starts at\nl = mean(y[1:m]), b = (mean(y[m+1:2m]) - mean(y[1:m]))/m, s = y[1:m] - l (or / l).\nEquivalent to `forecast::hw()` in R.",
     "ja": "Holt-Winters の季節法です (forecast の `hw()`): ets AAA または MAM (減衰の場合は AAdA、MAdM) です。`initial: \"simple\"` の場合は l = mean(y[1:m])、b = (mean(y[m+1:2m]) - mean(y[1:m]))/m、s = y[1:m] - l (または / l) から開始します。\nR の `forecast::hw()` と同等です。"
   },
+  "invBoxCox#@param lambda": {
+    "hash": "dab9f01a9a28",
+    "en": "Box-Cox transformation parameter.",
+    "ja": "Box-Cox 変換のパラメータ。"
+  },
+  "invBoxCox#@param options": {
+    "hash": "6250ef967da9",
+    "en": "See {@link InvBoxCoxOptions}.",
+    "ja": "{@link InvBoxCoxOptions} を参照してください。"
+  },
+  "invBoxCox#@param z": {
+    "hash": "8670cfa87a27",
+    "en": "Values on the Box-Cox transformed scale.",
+    "ja": "Box-Cox 変換後の尺度上の値。"
+  },
   "invBoxCox#summary": {
     "hash": "2f17c8da6f38",
     "en": "The inverse Box-Cox transformation, with forecast's bias adjustment when `biasadj` is true (`fvar`, the forecast\nvariances on the transformed scale, is then required, as R's). Where lambda z + 1 < 0 the transformation is\nsign-preserving for lambda > 0 and NaN for lambda < 0 (R's NA). The bias adjustment is\nb (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) for the back-transformed value b; it departs from R where\nlambda z + 1 < 0: R's adjustment there divides by b^(2 lambda), whose sign (or NaN) is wrong.\nEquivalent to `forecast::InvBoxCox()` in R.",
     "ja": "逆 Box-Cox 変換です。`biasadj` が true の場合は forecast のバイアス調整を行います (そのとき `fvar` (変換後の尺度における予測分散) は、R と同じく必須です)。lambda z + 1 < 0 のところでは、変換は lambda > 0 で符号を保持し、lambda < 0 では NaN (R の NA) です。バイアス調整は、逆変換した値 b に対して b (1 + fvar (1 - lambda) / (2 (lambda z + 1)^2)) です。lambda z + 1 < 0 のところでは R と異なります: R の調整はそこで b^(2 lambda) で割りますが、その符号 (または NaN) は誤りです。\nR の `forecast::InvBoxCox()` と同等です。"
+  },
+  "jarqueBeraTest#@param x": {
+    "hash": "f4758134a99e",
+    "en": "Numeric time-series observations to test for normality.",
+    "ja": "正規性を検定する数値の時系列の観測値。"
   },
   "jarqueBeraTest#summary": {
     "hash": "705a1309f50d",
@@ -2778,6 +3148,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "kalmanForecast#@param mod": {
+    "hash": "e7841a004a70",
+    "en": "State-space model containing the current filtered state and covariance.",
+    "ja": "現在のフィルタ後の状態と共分散を含む状態空間モデル。"
+  },
+  "kalmanForecast#@param nAhead": {
+    "hash": "cabbd571fc5b",
+    "en": "Number of future observations to forecast.",
+    "ja": "予測する将来の観測値の数。"
+  },
+  "kalmanForecast#@param options": {
+    "hash": "32da904caea3",
+    "en": "Set `update` to write the forecasted state back into the model.",
+    "ja": "`update` を設定すると、予測した状態をモデルに書き戻します。"
   },
   "kalmanForecast#@throws": {
     "hash": "68c8137e8cf8",
@@ -2794,6 +3179,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kalmanLike#@param mod": {
+    "hash": "9e30058a2cf1",
+    "en": "State-space model containing transition, observation, and covariance matrices.",
+    "ja": "推移行列、観測行列、共分散行列を含む状態空間モデル。"
+  },
+  "kalmanLike#@param options": {
+    "hash": "1f65175896bf",
+    "en": "See {@link KalmanOptions}; controls the diffuse-initialization mode.",
+    "ja": "{@link KalmanOptions} を参照してください。拡散初期化のモードを制御します。"
+  },
+  "kalmanLike#@param y": {
+    "hash": "e983beb15b75",
+    "en": "Observed time series; missing values are skipped by the filter.",
+    "ja": "観測された時系列。欠測値はフィルタにより読み飛ばされます。"
+  },
   "kalmanLike#@throws": {
     "hash": "ac49093815af",
     "en": "RangeError for a model of inconsistent shapes or nit other than -1 and 0.",
@@ -2809,6 +3209,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kalmanRun#@param mod": {
+    "hash": "9e30058a2cf1",
+    "en": "State-space model containing transition, observation, and covariance matrices.",
+    "ja": "推移行列、観測行列、共分散行列を含む状態空間モデル。"
+  },
+  "kalmanRun#@param options": {
+    "hash": "1f65175896bf",
+    "en": "See {@link KalmanOptions}; controls the diffuse-initialization mode.",
+    "ja": "{@link KalmanOptions} を参照してください。拡散初期化のモードを制御します。"
+  },
+  "kalmanRun#@param y": {
+    "hash": "e983beb15b75",
+    "en": "Observed time series; missing values are skipped by the filter.",
+    "ja": "観測された時系列。欠測値はフィルタにより読み飛ばされます。"
+  },
   "kalmanRun#@throws": {
     "hash": "ac49093815af",
     "en": "RangeError for a model of inconsistent shapes or nit other than -1 and 0.",
@@ -2823,6 +3238,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "kalmanSmooth#@param mod": {
+    "hash": "13c082a13f56",
+    "en": "State-space model with transition, observation, and covariance matrices.",
+    "ja": "推移行列、観測行列、共分散行列を持つ状態空間モデル。"
+  },
+  "kalmanSmooth#@param options": {
+    "hash": "2b7e56f2437e",
+    "en": "`nit` selects the initialization / iteration mode (-1 or 0).",
+    "ja": "`nit` は初期化 / 反復のモード (-1 または 0) を選びます。"
+  },
+  "kalmanSmooth#@param y": {
+    "hash": "902945b111a7",
+    "en": "Observed time series to smooth.",
+    "ja": "平滑化する観測された時系列。"
   },
   "kalmanSmooth#@throws": {
     "hash": "ac49093815af",
@@ -2914,20 +3344,70 @@
     "en": "The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Not an R\nfunction. R indexes a tskernel as `k[i]`.",
     "ja": "核の係数 k[i] です (k[-i] = k[i]。-m..m の外は NaN。i は R と同じく整数に切り捨てます)。R の関数ではありません。R では tskernel を `k[i]` で添字づけします。"
   },
+  "kpssPValue#@param stat": {
+    "hash": "05e5f1e0abdf",
+    "en": "KPSS test statistic.",
+    "ja": "KPSS 検定統計量。"
+  },
+  "kpssPValue#@param type": {
+    "hash": "5bf970c4eb69",
+    "en": "Deterministic component used for the level or trend critical-value table.",
+    "ja": "水準またはトレンドの臨界値表で使う決定的な成分。"
+  },
   "kpssPValue#summary": {
     "hash": "71b5702bfaba",
     "en": "The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. Not an R function.",
     "ja": "KPSS 表の p 値です。検定統計量が 10%、5%、2.5%、1% の各点の間にある場合は線形補間し、[0.01, 0.10] に制限します。R の関数ではありません。"
+  },
+  "kpssStatistic#@param lag": {
+    "hash": "d22edfabac02",
+    "en": "Truncation lag used in the long-run variance estimate.",
+    "ja": "長期分散の推定で使う打ち切りラグ。"
+  },
+  "kpssStatistic#@param type": {
+    "hash": "1a99825c2635",
+    "en": "Deterministic component in the KPSS regression: level or level plus trend.",
+    "ja": "KPSS 回帰における決定的な成分。水準、または水準とトレンド。"
+  },
+  "kpssStatistic#@param x": {
+    "hash": "742836638dd2",
+    "en": "Time-series observations.",
+    "ja": "時系列の観測値。"
   },
   "kpssStatistic#summary": {
     "hash": "1b2fe8688a9d",
     "en": "The KPSS statistic with a given truncation lag (residuals on 1, or on 1 and t). Not an R function.",
     "ja": "指定された打ち切りラグに対する KPSS 統計量です (残差は 1、または 1 と t に回帰して求めます)。R の関数ではありません。"
   },
+  "kpssTest#@param options": {
+    "hash": "0e59a8b4bb59",
+    "en": "See {@link KpssTestOptions}.",
+    "ja": "{@link KpssTestOptions} を参照してください。"
+  },
+  "kpssTest#@param x": {
+    "hash": "1108679092e3",
+    "en": "Numeric observations of the time series.",
+    "ja": "時系列の数値の観測値。"
+  },
   "kpssTest#summary": {
     "hash": "f62986032783",
     "en": "The KPSS test (tseries' `kpss.test()`): the null \"Level\" or \"Trend\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p interpolated in the KPSS table (clamped to [0.01, 0.10]).\nEquivalent to `tseries::kpss.test()` in R. A constant series gives NaN.",
     "ja": "KPSS 検定です (tseries の `kpss.test()`): 帰無仮説は \"Level\" または \"Trend\" です。打ち切りラグは trunc(4 (n/100)^0.25) (`lshort`) または trunc(12 (n/100)^0.25) とします。p 値は KPSS 表で補間し、[0.01, 0.10] に制限します。\nR の `tseries::kpss.test()` と同等です。定数の系列は NaN を返します。"
+  },
+  "ma#@param options": {
+    "hash": "da0a609caf37",
+    "en": "Set `centre` to use a centered 2-by-order average for even orders.",
+    "ja": "偶数次数の場合に、中心化された 2 × order の平均を使うには `centre` を設定します。"
+  },
+  "ma#@param order": {
+    "hash": "536993f32d0d",
+    "en": "Moving-average window length.",
+    "ja": "移動平均の窓の長さ。"
+  },
+  "ma#@param x": {
+    "hash": "52db348ca6eb",
+    "en": "Numeric time series to smooth.",
+    "ja": "平滑化する数値の時系列。"
   },
   "ma#summary": {
     "hash": "5353ff57b529",
@@ -2939,6 +3419,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "makeArima#@param delta": {
+    "hash": "13aa558039c7",
+    "en": "Differencing polynomial coefficients.",
+    "ja": "差分の多項式の係数。"
+  },
+  "makeArima#@param options": {
+    "hash": "97f1ebb5735b",
+    "en": "See {@link MakeArimaOptions}; includes the state initialization method and diffuse variance.",
+    "ja": "{@link MakeArimaOptions} を参照してください。状態の初期化の方法と拡散分散を含みます。"
+  },
+  "makeArima#@param phi": {
+    "hash": "3e9b9da851a8",
+    "en": "Autoregressive coefficients.",
+    "ja": "自己回帰係数。"
+  },
+  "makeArima#@param theta": {
+    "hash": "3faef11a2dd7",
+    "en": "Moving-average coefficients.",
+    "ja": "移動平均係数。"
+  },
   "makeArima#@throws": {
     "hash": "a432cfbfa63c",
     "en": "RangeError for a non-stationary AR part, missing coefficients or an unknown ssInit.",
@@ -2949,20 +3449,50 @@
     "en": "The state-space form of an ARIMA model (Harvey's, as R's arima): r = max(p, q + 1) ARMA states and d differencing\nstates; Pn is the stationary covariance of the ARMA part and kappa on the differencing states. Equivalent to R's\n`makeARIMA()`. `delta` is the differencing polynomial as R's Delta (d = 1: [1]; d = 2: [2, -1]).",
     "ja": "ARIMA モデルの状態空間表現です (R の arima と同じ Harvey の形): r = max(p, q + 1) 個の ARMA の状態と d 個の差分の状態を持ちます。Pn は、ARMA 部では定常な共分散、差分の状態では kappa です。R の `makeARIMA()` と同等です。`delta` は R の Delta と同じ差分の多項式です (d = 1: [1]、d = 2: [2, -1])。"
   },
+  "meanf#@param options": {
+    "hash": "1dba8ba21ae9",
+    "en": "See {@link SimpleForecastOptions}.",
+    "ja": "{@link SimpleForecastOptions} を参照してください。"
+  },
+  "meanf#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値。"
+  },
   "meanf#summary": {
     "hash": "4b3f6c1e3cc7",
     "en": "Forecasts by the mean (forecast's `meanf()`): intervals mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n). A horizon `h`\nbelow 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::meanf()` in R.",
     "ja": "平均による予測です (forecast の `meanf()`): 区間は mean +- qt(level, n - 1) sd(y) sqrt(1 + 1/n) です。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::meanf()` と同等です。"
+  },
+  "minRootModulus#@param c": {
+    "hash": "ce0ee8d264e4",
+    "en": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
+    "ja": "多項式 `1 + c[0] z + c[1] z² + ...` の定数項の後の係数。"
   },
   "minRootModulus#summary": {
     "hash": "244b7d0a919d",
     "en": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's\n`min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which\nis accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count\nas one, as in R. Not an R function.",
     "ja": "1 + c_1 z + ... + c_k z^k の根の絶対値の最小値です (定数の場合は Infinity)。R の `min(Mod(polyroot(c(1, c))))` と同じく、重根 (作業精度の範囲で) は重心の絶対値で数えます。2 重根について計算された根が約 1e-8 ばらつくところでも、これは正確です。約 1e-7 より近い 2 つの根は、R と同じく 1 つとして数えます。R の関数ではありません。"
   },
+  "monthdays#@param options": {
+    "hash": "071251a56f67",
+    "en": "See {@link MonthdaysOptions}.",
+    "ja": "{@link MonthdaysOptions} を参照してください。"
+  },
   "monthdays#summary": {
     "hash": "918336d6d17c",
     "en": "Days in each month or quarter (forecast's `monthdays()`). Equivalent to `forecast::monthdays()` in R.",
     "ja": "各月または四半期の日数です (forecast の `monthdays()`)。\nR の `forecast::monthdays()` と同等です。"
+  },
+  "mstl#@param options": {
+    "hash": "bed0f97f242b",
+    "en": "See {@link MstlOptions}.",
+    "ja": "{@link MstlOptions} を参照してください。"
+  },
+  "mstl#@param x": {
+    "hash": "7681bdf7a422",
+    "en": "Numeric time series to decompose.",
+    "ja": "分解する数値の時系列です。"
   },
   "mstl#summary": {
     "hash": "0a740823afeb",
@@ -2984,15 +3514,45 @@
     "en": "The transform of each column (given as arrays, real or complex). Equivalent to R's `mvfft()`.",
     "ja": "各列の変換です (配列で渡します。実数または複素数)。R の `mvfft()` と同等です。"
   },
+  "naInterp#@param options": {
+    "hash": "79f548e89527",
+    "en": "Optional seasonal frequency used for the seasonal adjustment before interpolation.",
+    "ja": "補間の前の季節調整に使う、省略可能な季節周期です。"
+  },
+  "naInterp#@param x": {
+    "hash": "6789273bcabb",
+    "en": "Numeric time series in which missing values are to be interpolated.",
+    "ja": "欠測値を補間する数値の時系列です。"
+  },
   "naInterp#summary": {
     "hash": "d71749a8d37f",
     "en": "Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods\nobserved); for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K =\nmin(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated\nlinearly.\nEquivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).",
     "ja": "欠測値の補間です (forecast の `na.interp()`): 非季節系列 (または観測された周期が 2 以下) では線形補間します。季節系列では、最初に補完した系列に対するロバストな mstl の季節成分を使用します (Fourier 項 K = min(5, floor(m/2)) と次数 min(6, floor(n/10)) の多項式による lm)。季節調整済み系列は線形補間します。\nR の `forecast::na.interp()` と同等です。0 以下の frequency はエラーです (R の ts())。"
   },
+  "naive#@param options": {
+    "hash": "1dba8ba21ae9",
+    "en": "See {@link SimpleForecastOptions}.",
+    "ja": "{@link SimpleForecastOptions} を参照してください。"
+  },
+  "naive#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
+  },
   "naive#summary": {
     "hash": "b2c851fbb1f6",
     "en": "Naive forecasts (forecast's `naive()`): {@link rwf} without a drift. Equivalent to `forecast::naive()` in R.",
     "ja": "ナイーブ予測です (forecast の `naive()`): ドリフトなしの {@link rwf} です。\nR の `forecast::naive()` と同等です。"
+  },
+  "ndiffs#@param options": {
+    "hash": "e8c4e58953b0",
+    "en": "See {@link NdiffsOptions}.",
+    "ja": "{@link NdiffsOptions} を参照してください。"
+  },
+  "ndiffs#@param x": {
+    "hash": "038612dcfd2a",
+    "en": "Numeric time series to difference until the selected stationarity test no longer rejects.",
+    "ja": "選択した定常性検定が棄却されなくなるまで階差を取る数値の時系列です。"
   },
   "ndiffs#summary": {
     "hash": "ab24c7623f25",
@@ -3014,15 +3574,40 @@
     "en": "The smallest integer not less than n that is a product of powers of the factors. Equivalent to R's `nextn()`. Unlike R,\nn must be a non-negative integer (R truncates 10.5 to 10 and returns 1 for negative n) and the factors integers of at\nleast 2, and the result is the true smallest product also for factors that are not coprime (R: nextn(91, c(2, 6)) is\n128, the smallest is 96). nextn(0) is 1, as R.",
     "ja": "因数のべき乗の積で表せる、n 以上の最小の整数です。R の `nextn()` と同等です。R と違い、n は非負の整数で、因数は 2 以上の整数でなければなりません (R は 10.5 を 10 に切り捨て、負の n に対しては 1 を返します)。また、因数が互いに素でない場合も、結果は真に最小の積です (R では nextn(91, c(2, 6)) は 128 ですが、最小は 96 です)。nextn(0) は R と同じく 1 です。"
   },
+  "nsdiffs#@param options": {
+    "hash": "22e86a2b16bf",
+    "en": "See {@link NsdiffsOptions}.",
+    "ja": "{@link NsdiffsOptions} を参照してください。"
+  },
+  "nsdiffs#@param x": {
+    "hash": "a9948ba57f05",
+    "en": "Numeric seasonal time series.",
+    "ja": "数値の季節時系列です。"
+  },
   "nsdiffs#summary": {
     "hash": "2543e0110ef7",
     "en": "The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /\nvar(seasonal + remainder)), exceeds 0.64 (test \"seas\"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.\nAs forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to\nthe first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error (\"Non seasonal data\"), a frequency\nbelow 1 gives 0 with forecast's warning, and one of 0 or below is an error.",
     "ja": "季節差分の回数です。mstl の季節強度 max(0, 1 - var(remainder) / var(seasonal + remainder)) が 0.64 を超える場合 (検定 \"seas\") は 1、そうでなければ OCSB 検定で決めます。R の `forecast::nsdiffs()` と同等です。\nforecast と同じく、定数の系列 (欠測値なし。all.equal の許容誤差、最初の値に対する相対 1.5e-8 の範囲で定数。R の比較はそれより小さいところでは絶対的なので、R は 1e-305 付近のどの系列でも 0 を返します) は 0 を返し、frequency が 1 ならエラー (\"Non seasonal data\")、frequency が 1 未満なら forecast の警告つきで 0 を返し、0 以下ならエラーです。"
   },
+  "ocsbCritical#@param m": {
+    "hash": "d005e7bdbd5d",
+    "en": "Seasonal period for which the 5% OCSB critical value is required.",
+    "ja": "5% の OCSB 臨界値が必要な季節周期です。"
+  },
   "ocsbCritical#summary": {
     "hash": "a60a71d0e9ea",
     "en": "The 5% critical value of the OCSB test for period m. As forecast's `ocsb.test`, a smooth function of log m,\nd - exp(a + b log m + c log^2 m), which tends to d = -1.652202 for large m (R's own values at m = 2..400, 500, 730,\n1000 and 8766); a non-integer m is rounded half to even first. Not an R function.",
     "ja": "周期 m に対する OCSB 検定の 5% 臨界値です。forecast の `ocsb.test` と同じく、log m の滑らかな関数 d - exp(a + b log m + c log^2 m) で、m が大きいとき d = -1.652202 に近づきます (R 自身の値は m = 2..400、500、730、1000、8766 の場合)。整数でない m は、先に偶数への丸め (四捨五入で .5 は偶数側) をします。R の関数ではありません。"
+  },
+  "ocsbTest#@param options": {
+    "hash": "768ffc533708",
+    "en": "See {@link OcsbTestOptions}.",
+    "ja": "{@link OcsbTestOptions} を参照してください。"
+  },
+  "ocsbTest#@param x": {
+    "hash": "d98db7dd3db5",
+    "en": "Numeric seasonal time series tested for a seasonal unit root.",
+    "ja": "季節単位根について検定する数値の季節時系列です。"
   },
   "ocsbTest#summary": {
     "hash": "74e887337c98",
@@ -3049,20 +3634,60 @@
     "en": "R's warnings, each once, in R's order (an empty array when there are none).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列)。"
   },
+  "pacf#@param input": {
+    "hash": "3179abad8b67",
+    "en": "Numeric time series (a vector or the matrix form accepted by the API).",
+    "ja": "数値の時系列 (ベクトル、または API が受け付ける行列の形式) です。"
+  },
+  "pacf#@param options": {
+    "hash": "a1c990175dd4",
+    "en": "See {@link PacfOptions}; controls the lag range and missing-value handling.",
+    "ja": "{@link PacfOptions} を参照してください。ラグの範囲と欠測値の扱いを制御します。"
+  },
   "pacf#summary": {
     "hash": "e893717b8428",
     "en": "Computes partial autocorrelation of a univariate series with the Durbin–Levinson recursion.\nEquivalent to R's `stats::pacf()`.",
     "ja": "Durbin–Levinson の再帰計算により、単変量時系列の偏自己相関を計算します。\nR の `stats::pacf()` と同等です。"
+  },
+  "poTest#@param options": {
+    "hash": "6c5138699fab",
+    "en": "See {@link PoTestOptions}.",
+    "ja": "{@link PoTestOptions} を参照してください。"
+  },
+  "poTest#@param x": {
+    "hash": "b13c3e323ecc",
+    "en": "Multivariate time series as a matrix of observations by variables (2 to 6 columns).",
+    "ja": "多変量時系列を、観測値 × 変数の行列として表したものです (2 〜 6 列)。"
   },
   "poTest#summary": {
     "hash": "9e473336f73f",
     "en": "The Phillips-Ouliaris cointegration test (tseries' `po.test()`): x has 2 to 6 columns (variables) as rows of\nobservations; u = the residuals of the first column on the others (with an intercept when `demean`, default),\nZ = (n - 1)(rho - 1) - (lambda^2 - s^2) / (2 sum u_{t-1}^2 / (n - 1)^2) from u_t on u_{t-1}; lag trunc((n - 1)/100)\n(`lshort`) or trunc((n - 1)/30); p from Table Ib / Ia (clamped to [0.01, 0.15]).\nEquivalent to `tseries::po.test()` in R.",
     "ja": "共和分に対する Phillips-Ouliaris 検定です (tseries の `po.test()`): x は 2～6 列 (変数) で、行が観測値です。u は第 1 列を他の列に回帰した残差です (`demean` が true (既定) の場合は切片を含みます)。u_t を u_{t-1} に回帰して Z = (n - 1)(rho - 1) - (lambda^2 - s^2) / (2 sum u_{t-1}^2 / (n - 1)^2) を求めます。ラグは trunc((n - 1)/100) (`lshort`) または trunc((n - 1)/30) です。p 値は Table Ib / Ia から求め ([0.01, 0.15] に制限)、R の `tseries::po.test()` と同等です。"
   },
+  "ppTest#@param options": {
+    "hash": "c8a7efb7c630",
+    "en": "See {@link PpTestOptions}.",
+    "ja": "{@link PpTestOptions} を参照してください。"
+  },
+  "ppTest#@param x": {
+    "hash": "1108679092e3",
+    "en": "Numeric observations of the time series.",
+    "ja": "時系列の数値の観測値です。"
+  },
   "ppTest#summary": {
     "hash": "3046b0ce8302",
     "en": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p.\nEquivalent to `tseries::pp.test()` in R.",
     "ja": "Phillips-Perron 検定です (tseries の `pp.test()`): y_t を 1、t、y_{t-1} に回帰します。det(X'X) を用いた Phillips と Perron の閉形式 (log 8) により、\"Z(alpha)\" (既定、R と同じ) または \"Z(t_alpha)\" を計算します。打ち切りラグは trunc(4 (n/100)^0.25) (`lshort`) または trunc(12 (n/100)^0.25) です。p 値は n - 1 における Fuller の n(rho - 1) または tau_tau 表から求めます。\"explosive\" の場合は 1 - p です。\nR の `tseries::pp.test()` と同等です。"
+  },
+  "predictAr#@param fit": {
+    "hash": "233e94b0c8b4",
+    "en": "Result returned by {@link ar}.",
+    "ja": "{@link ar} が返す結果です。"
+  },
+  "predictAr#@param nAhead": {
+    "hash": "e62611af9eba",
+    "en": "Number of future observations to predict (default 1).",
+    "ja": "予測する将来の観測値の数です (既定は 1)。"
   },
   "predictAr#summary": {
     "hash": "260ed58975b0",
@@ -3079,10 +3704,35 @@
     "en": "Their standard errors.",
     "ja": "その標準誤差です。"
   },
+  "predictArima#@param fit": {
+    "hash": "bf486228d0c2",
+    "en": "An ARIMA fit returned by {@link arima}.",
+    "ja": "{@link arima} が返す ARIMA の当てはめ結果です。"
+  },
+  "predictArima#@param nAhead": {
+    "hash": "c6be2223f974",
+    "en": "Number of steps to forecast (default `1`).",
+    "ja": "予測するステップ数です (既定は `1`)。"
+  },
+  "predictArima#@param options": {
+    "hash": "8c45d1209195",
+    "en": "`newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.",
+    "ja": "`newxreg` は将来の説明変数の値を与えます。`sigma2` は誤差項の分散を上書きします。"
+  },
   "predictArima#summary": {
     "hash": "f773b9017b88",
     "en": "Forecasts from an {@link arima} fit by the Kalman filter (the exact predictor from the finite past). Equivalent to\nR's `predict.Arima()`.",
     "ja": "{@link arima} の当てはめから Kalman フィルタで予測します (有限の過去データに基づく正確な予測値)。\nR の `predict.Arima()` と同等です。"
+  },
+  "predictHoltWinters#@param fit": {
+    "hash": "2235e75dbddb",
+    "en": "A fitted Holt-Winters model returned by {@link holtWinters}.",
+    "ja": "{@link holtWinters} が返す、当てはめ済みの Holt-Winters モデルです。"
+  },
+  "predictHoltWinters#@param options": {
+    "hash": "4dfb013472ce",
+    "en": "See {@link PredictHoltWintersOptions}.",
+    "ja": "{@link PredictHoltWintersOptions} を参照してください。"
   },
   "predictHoltWinters#summary": {
     "hash": "de8ff5c5ff61",
@@ -3104,40 +3754,100 @@
     "en": "The upper limits of the prediction intervals (with `predictionInterval`).",
     "ja": "予測区間の上側の限界です (`predictionInterval` を指定した場合)。"
   },
+  "remainder#@param dec": {
+    "hash": "c81719aa4bf1",
+    "en": "Result returned by {@link mstl}.",
+    "ja": "{@link mstl} が返す結果です。"
+  },
   "remainder#summary": {
     "hash": "ca2e66a5bb7f",
     "en": "The remainder component of an {@link mstl} decomposition (forecast's `remainder()`). Equivalent to `forecast::remainder()` in R.",
     "ja": "{@link mstl} 分解の残差成分です (forecast の `remainder()`)。\nR の `forecast::remainder()` と同等です。"
+  },
+  "runsTest#@param options": {
+    "hash": "9a314b989a11",
+    "en": "Select the alternative hypothesis: two-sided (default), less, or greater.",
+    "ja": "対立仮説を選択します: 両側 (既定)、less、greater のいずれかです。"
+  },
+  "runsTest#@param x": {
+    "hash": "94ea41eab0ed",
+    "en": "Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.",
+    "ja": "2 値の系列 (真偽値、数値、または文字列のラベル) で、その連を数える対象です。"
   },
   "runsTest#summary": {
     "hash": "edd08a30811f",
     "en": "The Wald-Wolfowitz runs test (tseries' `runs.test()`) of a two-valued sequence: z = (R - mean) / sd with mean 1 +\n2 n1 n2 / n and variance 2 n1 n2 (2 n1 n2 - n) / (n^2 (n - 1)), normal p for \"two.sided\" (default), \"less\" or\n\"greater\".\nEquivalent to `tseries::runs.test()` in R. A missing value is an error, as R.",
     "ja": "2 値系列に対する Wald-Wolfowitz のラン検定です (tseries の `runs.test()`): z = (R - mean) / sd、平均は 1 + 2 n1 n2 / n、分散は 2 n1 n2 (2 n1 n2 - n) / (n^2 (n - 1)) です。\"two.sided\" (既定)、\"less\"、\"greater\" に対する正規分布の p 値を返します。\nR の `tseries::runs.test()` と同等です。R と同じく、欠測値はエラーです。"
   },
+  "rwf#@param options": {
+    "hash": "c6dd364dd262",
+    "en": "See {@link RwfOptions}.",
+    "ja": "{@link RwfOptions} を参照してください。"
+  },
+  "rwf#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
+  },
   "rwf#summary": {
     "hash": "c3cbff680d42",
     "en": "Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2))\nwithout a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). The forecasts start from\nthe last observed value (of the same season for a `lag` above 1), as R's for a series that ends in missing values; a\nhorizon `h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::rwf()` in R.",
     "ja": "ランダムウォーク予測です (forecast の `rwf()`)。`drift` の場合、ドリフトは (y_n - y_1)/(n - 1) です。ドリフトなしでは sigma = sqrt(mean(res^2))、ドリフトありでは sd(res) です。se_h = sigma sqrt(h)、または sigma sqrt(h (1 + h/(n - 1))) です。予測は、欠測値で終わる系列について R と同じく、最後に観測された値 (`lag` が 1 を超えるときは同じ季節のもの) から始まります。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::rwf()` と同等です。"
+  },
+  "seasadj#@param dec": {
+    "hash": "b4cbb659cea8",
+    "en": "Seasonal decomposition returned by {@link mstl} or {@link stl}.",
+    "ja": "{@link mstl} または {@link stl} が返す季節分解の結果です。"
   },
   "seasadj#summary": {
     "hash": "5cee394e11e8",
     "en": "The seasonally adjusted series of an mstl / stl decomposition (data - seasonal). Equivalent to `forecast::seasadj()` in R.",
     "ja": "mstl / stl 分解の季節調整済み系列です (data - seasonal)。\nR の `forecast::seasadj()` と同等です。"
   },
+  "seasonalComponent#@param dec": {
+    "hash": "c81719aa4bf1",
+    "en": "Result returned by {@link mstl}.",
+    "ja": "{@link mstl} が返す結果です。"
+  },
   "seasonalComponent#summary": {
     "hash": "231dce2fe437",
     "en": "The seasonal component of an {@link mstl} decomposition (forecast's `seasonal()`; zeros without one). Equivalent to `forecast::seasonal()` in R.",
     "ja": "{@link mstl} 分解の季節成分です (forecast の `seasonal()`。季節成分がない場合は 0)。\nR の `forecast::seasonal()` と同等です。"
+  },
+  "seasonaldummy#@param options": {
+    "hash": "d69c4fd068af",
+    "en": "See {@link SeasonalDummyOptions}.",
+    "ja": "{@link SeasonalDummyOptions} を参照してください。"
   },
   "seasonaldummy#summary": {
     "hash": "b845508775d1",
     "en": "Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position\n(1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. The frequency must be\nabove 1 (\"Non-seasonal time series\"), `n` at least 1 and `h` (when given) at least 1, as R's.\nEquivalent to `forecast::seasonaldummy()` in R.",
     "ja": "季節ダミー変数です (forecast の `seasonaldummy()`): m - 1 列とし、最後の周期を除きます。`start` は最初の行の周期内の位置 (1 始まり。0 は、R の start c(1, 0) と同じく、その前の周期の最後) です。frequency は 1 を超えなければならず (\"Non-seasonal time series\")、`n` は 1 以上、`h` (指定した場合) は 1 以上です (R と同じ)。\nR の `forecast::seasonaldummy()` と同等です。"
   },
+  "ses#@param options": {
+    "hash": "f6f0b55a3090",
+    "en": "See {@link SesOptions}.",
+    "ja": "{@link SesOptions} を参照してください。"
+  },
+  "ses#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
+  },
   "ses#summary": {
     "hash": "db519d793201",
     "en": "Simple exponential smoothing (forecast's `ses()`): ets(y, \"ANN\"), or with `initial: \"simple\"` the level started at\ny_1 and alpha minimising the one-step SSE.\nEquivalent to `forecast::ses()` in R.",
     "ja": "単純指数平滑法です (forecast の `ses()`): ets(y, \"ANN\") を使用します。`initial: \"simple\"` の場合は、レベルを y_1 から開始し、1 期先 SSE を最小化する alpha を求めます。\nR の `forecast::ses()` と同等です。"
+  },
+  "snaive#@param options": {
+    "hash": "735933aa441e",
+    "en": "See {@link SnaiveOptions}.",
+    "ja": "{@link SnaiveOptions} を参照してください。"
+  },
+  "snaive#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
   },
   "snaive#summary": {
     "hash": "b27c8184feea",
@@ -3148,6 +3858,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "specAr#@param options": {
+    "hash": "80637776b1db",
+    "en": "See {@link SpecArOptions}; controls the spectral frequency grid and related settings.",
+    "ja": "{@link SpecArOptions} を参照してください。スペクトルの周波数の格子と関連する設定を制御します。"
+  },
+  "specAr#@param x": {
+    "hash": "e31ad265f824",
+    "en": "Numeric series or an autoregressive fit returned by {@link ar}.",
+    "ja": "数値の系列、または {@link ar} が返す自己回帰の当てはめ結果です。"
   },
   "specAr#@throws": {
     "hash": "20bef903651e",
@@ -3164,6 +3884,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "specPgram#@param options": {
+    "hash": "bb7e9a576bcd",
+    "en": "See {@link SpecPgramOptions}; controls tapering, padding, smoothing kernel, and spectral scaling.",
+    "ja": "{@link SpecPgramOptions} を参照してください。テーパー、パディング、平滑化カーネル、スペクトルのスケーリングを制御します。"
+  },
+  "specPgram#@param x": {
+    "hash": "42e716900966",
+    "en": "Numeric series or a matrix of series, with observations in rows.",
+    "ja": "数値の系列、または観測値を行とした系列の行列です。"
+  },
   "specPgram#@throws": {
     "hash": "539fdb66a946",
     "en": "RangeError for a series of fewer than 2 values, columns of unequal length, missing values under \"fail\", a\n  kernel longer than the padded series, or an invalid taper or spans.",
@@ -3178,6 +3908,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "specTaper#@param p": {
+    "hash": "e777e6d3c519",
+    "en": "Proportion of observations tapered at each end (default 0.1).",
+    "ja": "両端それぞれでテーパーをかける観測値の割合です (既定は 0.1)。"
+  },
+  "specTaper#@param x": {
+    "hash": "04871ec52e43",
+    "en": "Numeric time series to taper.",
+    "ja": "テーパーをかける数値の時系列です。"
   },
   "specTaper#@throws": {
     "hash": "0b3a2a093334",
@@ -3194,20 +3934,60 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "spectrum#@param options": {
+    "hash": "8cfb3c5e42aa",
+    "en": "See {@link SpectrumOptions}; selects the spectral method and its options.",
+    "ja": "{@link SpectrumOptions} を参照してください。スペクトルの方法とそのオプションを選択します。"
+  },
+  "spectrum#@param x": {
+    "hash": "42e716900966",
+    "en": "Numeric series or a matrix of series, with observations in rows.",
+    "ja": "数値の系列、または観測値を行とした系列の行列です。"
+  },
   "spectrum#summary": {
     "hash": "5f5c76d7d040",
     "en": "The spectral density by the periodogram (spec.pgram) or by an autoregressive fit (spec.ar). Equivalent to R's\n`spectrum()`.",
     "ja": "ピリオドグラム (spec.pgram) または自己回帰の当てはめ (spec.ar) によるスペクトル密度です。R の `spectrum()` と同等です。"
+  },
+  "stl#@param options": {
+    "hash": "ee2364d32a8f",
+    "en": "See {@link StlOptions}.",
+    "ja": "{@link StlOptions} を参照してください。"
+  },
+  "stl#@param x": {
+    "hash": "1953fec896f8",
+    "en": "Numeric seasonal time series to decompose.",
+    "ja": "分解する数値の季節時系列です。"
   },
   "stl#summary": {
     "hash": "2776a1509088",
     "en": "Seasonal-trend decomposition by loess (Cleveland et al. 1990). Equivalent to R's `stl()`. It differs in that the\nrobustness weights use the true median of |remainder| (R takes a wrong order statistic for some even-length series:\nR bug 19370, see the documentation's departures from R).",
     "ja": "loess による季節・トレンド分解です (Cleveland et al. 1990)。R の `stl()` と同等です。ロバスト性重みの計算では |remainder| の真の中央値を使用する点が異なります (R は一部の偶数長系列で誤った順序統計量を使用します。R bug 19370。R との相違点のドキュメントを参照)。"
   },
+  "stlf#@param options": {
+    "hash": "7b39c5e1f264",
+    "en": "See {@link StlfOptions}.",
+    "ja": "{@link StlfOptions} を参照してください。"
+  },
+  "stlf#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
+  },
   "stlf#summary": {
     "hash": "79c9cf85fa79",
     "en": "STL + ETS forecasts (forecast's `stlf()`): mstl(y), forecast(ets(seasonally adjusted, \"ZZN\")), plus the last cycle of\nthe seasonal component repeated. A frequency of 1 or below, or a series of two periods or less, is an error (as R's).\nMissing values, as R's: the seasonally adjusted series is interpolated ({@link naInterp} with the series' frequency)\nbefore the ETS fit; the fitted values and residuals stay missing there.\nEquivalent to `forecast::stlf()` in R.",
     "ja": "STL + ETS による予測です (forecast の `stlf()`): mstl(y)、季節調整済み系列に対する forecast(ets(..., \"ZZN\")) を行い、季節成分の最後の周期を繰り返して加えます。1 以下の frequency、または 2 周期以下の系列はエラーです (R と同じ)。欠測値は、R と同じく、ETS の当てはめの前に季節調整済み系列を補間し ({@link naInterp} を系列の frequency で)、当てはめ値と残差はそこでは欠測のままです。\nR の `forecast::stlf()` と同等です。"
+  },
+  "stlm#@param options": {
+    "hash": "d552f3e8c3e4",
+    "en": "Seasonal period and STL, ETS/ARIMA, and Box-Cox settings.",
+    "ja": "季節周期、STL、ETS/ARIMA、Box-Cox の設定です。"
+  },
+  "stlm#@param y": {
+    "hash": "5b1aa952efb5",
+    "en": "Seasonal time-series observations to decompose and model.",
+    "ja": "分解してモデル化する季節時系列の観測値です。"
   },
   "stlm#summary": {
     "hash": "ed3481a4ed2c",
@@ -3219,6 +3999,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "structTS#@param options": {
+    "hash": "f9d73a00cab1",
+    "en": "See {@link StructTSOptions}; selects the structural model and optimization controls.",
+    "ja": "{@link StructTSOptions} を参照してください。構造モデルと最適化の制御を選択します。"
+  },
+  "structTS#@param x": {
+    "hash": "00f32216b83d",
+    "en": "Numeric time series to decompose into structural components.",
+    "ja": "構造成分に分解する数値の時系列です。"
+  },
   "structTS#@throws": {
     "hash": "f54ba5a28a68",
     "en": "RangeError for a missing first value, fewer than 2 values, a constant series, a \"BSM\" frequency that is not\n  an integer of at least 2, or `init` / `fixed` of the wrong length or with invalid values.",
@@ -3229,25 +4019,80 @@
     "en": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;\nother starts can end at other local optima, as R's).",
     "ja": "基本的な構造時系列モデル (ローカルレベル、ローカル線形トレンド、またはダミー変数による季節成分付き) を最尤法で当てはめます。R の `StructTS()` と同等です。分散は R と相対誤差約 1e-6 で一致します (R の既定の初期値と最適化手法の場合。ほかの初期値では、R と同じく別の局所最適に至ることがあります)。"
   },
+  "terasvirtaTest#@param options": {
+    "hash": "7b063ce1b6e5",
+    "en": "See {@link TerasvirtaTestOptions}.",
+    "ja": "{@link TerasvirtaTestOptions} を参照してください。"
+  },
+  "terasvirtaTest#@param x": {
+    "hash": "46f13fd82607",
+    "en": "Numeric univariate time series.",
+    "ja": "数値の単変量時系列です。"
+  },
   "terasvirtaTest#summary": {
     "hash": "10bb39484dc8",
     "en": "Teraesvirta's neural network test for neglected nonlinearity (tseries' `terasvirta.test()`): y_t on 1 and its lags,\nthen also on the second and third order products of the lags; Chisq = n log(SSR0 / SSR1) (n the series length) or\nF on (df, n - lag - df) (log 14). The series is standardised when `scale` (default).\nEquivalent to `tseries::terasvirta.test()` in R. A lag below 1 is an error and a constant series gives NaN, as R.",
     "ja": "非線形性の見落としに対する Teraesvirta のニューラルネットワーク検定です (tseries の `terasvirta.test()`): y_t を 1 とそのラグに回帰し、さらにラグの 2 次および 3 次の積にも回帰します。Chisq = n log(SSR0 / SSR1) (n は系列長)、または F (df, n - lag - df) です (log 14)。`scale` が true (既定) の場合は系列を標準化します。\nR の `tseries::terasvirta.test()` と同等です。R と同じく、1 未満のラグはエラーで、定数の系列は NaN を返します。"
+  },
+  "thetaf#@param options": {
+    "hash": "1c4f1905612a",
+    "en": "See {@link ThetafOptions}.",
+    "ja": "{@link ThetafOptions} を参照してください。"
+  },
+  "thetaf#@param y": {
+    "hash": "1657527f1b82",
+    "en": "Numeric time-series observations.",
+    "ja": "数値の時系列の観測値です。"
   },
   "thetaf#summary": {
     "hash": "8af27b5edeb4",
     "en": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)\nwith b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92.\nEquivalent to `forecast::thetaf()` in R.",
     "ja": "theta 法です (forecast の `thetaf()`): 季節性検定 |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n)、季節性がある場合は乗法分解、MSE による ses を行います。平均は ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) で、b は lm(y ~ t) の傾きです。季節成分を再適用します。季節性がある場合は R と異なります。区間の上下限も季節成分を再適用します (R は調整済み尺度の幅を季節成分を再適用した平均に加えます)。残差は y - fitted です (R の残差は調整済み尺度)。ユーザーの決定については log 91-92 を参照してください。\nR の `forecast::thetaf()` と同等です。"
   },
+  "trendcycle#@param dec": {
+    "hash": "c81719aa4bf1",
+    "en": "Result returned by {@link mstl}.",
+    "ja": "{@link mstl} が返す結果です。"
+  },
   "trendcycle#summary": {
     "hash": "94246c18529e",
     "en": "The trend-cycle component of an {@link mstl} decomposition (forecast's `trendcycle()`). Equivalent to `forecast::trendcycle()` in R.",
     "ja": "{@link mstl} 分解のトレンド・周期成分です (forecast の `trendcycle()`)。\nR の `forecast::trendcycle()` と同等です。"
   },
+  "tsCV#@param forecastFun": {
+    "hash": "8b09a231deca",
+    "en": "Function that fits to a training prefix and returns the next h forecasts.",
+    "ja": "訓練用の前半部分に当てはめ、次の h 期分の予測値を返す関数です。"
+  },
+  "tsCV#@param options": {
+    "hash": "a1d260a14498",
+    "en": "Set `h` to the forecast horizon (default 1).",
+    "ja": "`h` に予測期間を設定します (既定は 1)。"
+  },
+  "tsCV#@param y": {
+    "hash": "e3622ae79eae",
+    "en": "Numeric time series to cross-validate.",
+    "ja": "交差検証を行う数値の時系列です。"
+  },
   "tsCV#summary": {
     "hash": "f50716f82ea6",
     "en": "Time series cross-validation (forecast's `tsCV()`): for each origin t the forecast errors of y_{t+1..t+h} from the fit\nto y_1..y_t, stored in row t (NaN where unavailable).\nEquivalent to `forecast::tsCV()` in R.",
     "ja": "時系列の交差検証です (forecast の `tsCV()`): 各起点 t について、y_1..y_t に当てはめたモデルから得られる y_{t+1..t+h} の予測誤差を行 t に格納します (利用できない箇所は NaN)。\nR の `forecast::tsCV()` と同等です。"
+  },
+  "tsFilter#@param f": {
+    "hash": "236d18aa6897",
+    "en": "Filter coefficients, applied in the order described by the selected filtering method.",
+    "ja": "フィルタの係数です。選択したフィルタリング方法で示される順序で適用されます。"
+  },
+  "tsFilter#@param options": {
+    "hash": "8c10f8367b99",
+    "en": "Convolution or recursive method, one-sided/centered alignment, circular boundaries, and recursive initial values.",
+    "ja": "畳み込み法と再帰法の別、片側と中心の揃え方、循環境界、再帰法の初期値を指定します。"
+  },
+  "tsFilter#@param x": {
+    "hash": "051a343286b5",
+    "en": "Input time-series observations.",
+    "ja": "入力の時系列の観測値です。"
   },
   "tsFilter#summary": {
     "hash": "e02f267edbc0",
@@ -3259,10 +4104,25 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "tsSmooth#@param fit": {
+    "hash": "36f9cb7c378d",
+    "en": "Result returned by {@link structTS}.",
+    "ja": "{@link structTS} が返す結果です。"
+  },
   "tsSmooth#summary": {
     "hash": "2fb1a2811d57",
     "en": "The smoothed states of a structural model fit: level, (slope), (sea), from all observations (the fixed-interval\nsmoother on the model at the start, predicting before every observation, as R). Equivalent to R's\n`tsSmooth()`. For StructTS fits.",
     "ja": "構造時系列モデルの当てはめの、平滑化した状態です: level、(slope)、(sea) を、すべての観測から求めます (最初のモデルに対する固定区間の平滑化で、R と同じくすべての観測の前に予測します)。R の `tsSmooth()` と同等です。StructTS の当てはめ用です。"
+  },
+  "tsclean#@param options": {
+    "hash": "e665c9e39a7a",
+    "en": "See {@link TscleanOptions}.",
+    "ja": "{@link TscleanOptions} を参照してください。"
+  },
+  "tsclean#@param x": {
+    "hash": "ac1944977b3a",
+    "en": "Numeric time series to clean.",
+    "ja": "クリーニングする数値の時系列です。"
   },
   "tsclean#summary": {
     "hash": "6be533a0731e",
@@ -3274,15 +4134,45 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "tsdiag#@param fit": {
+    "hash": "b5263f5ffa24",
+    "en": "Result returned by {@link structTS} or an ARIMA fitting function.",
+    "ja": "{@link structTS} または ARIMA の当てはめ関数が返す結果です。"
+  },
+  "tsdiag#@param options": {
+    "hash": "60236a4568b7",
+    "en": "Optional goodness-of-fit diagnostic lag (`gofLag`).",
+    "ja": "省略可能な適合度診断のラグ (`gofLag`) です。"
+  },
   "tsdiag#summary": {
     "hash": "fbf03270f7cd",
     "en": "The three panels of R's diagnostic plot of a time series fit, as numbers: the standardised residuals, their\nautocorrelations with the white-noise band, and the Ljung-Box p-values at lags 1..gofLag (with fitdf 0, as R).\nEquivalent to R's `tsdiag()`. For StructTS and arima fits; nothing is drawn.",
     "ja": "時系列の当てはめに対する R の診断プロットの 3 つのパネルを、数値として返します: 標準化した残差、その自己相関とホワイトノイズの帯、ラグ 1..gofLag での Ljung-Box の p 値です (R と同じく fitdf は 0)。R の `tsdiag()` と同等です。StructTS と arima の当てはめ用です。何も描画しません。"
   },
+  "tslm#@param options": {
+    "hash": "9363fc62160e",
+    "en": "See {@link TslmOptions}.",
+    "ja": "{@link TslmOptions} を参照してください。"
+  },
+  "tslm#@param y": {
+    "hash": "960ebdd3f847",
+    "en": "Numeric time-series observations; missing values are omitted from the regression fit.",
+    "ja": "数値の時系列の観測値です。欠測値は回帰の当てはめから除外されます。"
+  },
   "tslm#summary": {
     "hash": "494b3d01a2c1",
     "en": "Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season\nthe baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:\ntrue` with a frequency of 1 or below is an error, as R's (\"Non-seasonal data cannot be modelled using a seasonal\nfactor\"). The frequency must be positive.\nEquivalent to `forecast::tslm()` in R.",
     "ja": "トレンド (1..n) と季節ダミー変数に対する線形回帰です (forecast の `tslm(y ~ trend + season)`)。最初の季節を基準とします。`season` の既定は、季節系列 (frequency が 1 を超える) では true、それ以外では false です。frequency が 1 以下で `season:\ntrue` とすると、R と同じくエラーです (\"Non-seasonal data cannot be modelled using a seasonal factor\")。frequency は正でなければなりません。\nR の `forecast::tslm()` と同等です。"
+  },
+  "tsoutliers#@param options": {
+    "hash": "133c59fe2305",
+    "en": "Seasonal frequency and number of detection passes; `iterate` defaults to 2.",
+    "ja": "季節周期と検出の回数を指定します。`iterate` の既定は 2 です。"
+  },
+  "tsoutliers#@param x": {
+    "hash": "5a360abb2b39",
+    "en": "Numeric time series to inspect for outliers.",
+    "ja": "外れ値を調べる数値の時系列です。"
   },
   "tsoutliers#summary": {
     "hash": "1137c4c4e9b6",
@@ -3298,6 +4188,16 @@
     "hash": "77cbd3c1a85b",
     "en": "The values that replace them, in the same order.",
     "ja": "それを置き換える値です。同じ順序です。"
+  },
+  "whiteTest#@param options": {
+    "hash": "25b1a0cf0a35",
+    "en": "Lag order, hidden-unit and principal-component counts, weight initialization range, statistic type, scaling, and optional random seed.",
+    "ja": "ラグの次数、隠れユニットと主成分の数、重みの初期化範囲、統計量の種類、スケーリング、省略可能な乱数の種 (シード) を指定します。"
+  },
+  "whiteTest#@param x": {
+    "hash": "8e247bd1e396",
+    "en": "Time-series observations tested for neglected nonlinear structure.",
+    "ja": "見落とされた非線形構造を検定する時系列の観測値です。"
   },
   "whiteTest#summary": {
     "hash": "7199da67dba0",
