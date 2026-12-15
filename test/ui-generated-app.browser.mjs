@@ -81,6 +81,9 @@ try {
   await lmerPicker.selectOption([]);
   check("LMM multi-fit picker rejects fewer than two selected fits",
     !(await lmerPicker.evaluate((element) => element.validity.valid)));
+  await page.click("#run-lmer-anova");
+  check("LMM comparison action rejects fewer than two fits",
+    (await page.locator("#lmer-anova-result").textContent()).includes("2件以上"));
   await lmerPicker.selectOption(["lmer-treatment-1", "lmer-intercept-1"]);
   check("LMM multi-fit picker accepts two selected fits",
     await lmerPicker.evaluate((element) => element.validity.valid));
@@ -132,6 +135,9 @@ try {
   await glmerPicker.selectOption([]);
   check("GLMM multi-fit picker rejects fewer than two selected fits",
     !(await glmerPicker.evaluate((element) => element.validity.valid)));
+  await page.click("#run-glmer-anova");
+  check("GLMM comparison action rejects fewer than two fits",
+    (await page.locator("#glmer-anova-result").textContent()).includes("2件以上"));
   await glmerPicker.selectOption(["glmer-reduced-1", "glmer-full-1"]);
   check("GLMM multi-fit picker accepts two selected fits",
     await glmerPicker.evaluate((element) => element.validity.valid));
@@ -204,6 +210,9 @@ try {
   await nlsPicker.selectOption([]);
   check("NLS multi-fit picker rejects fewer than two selected fits",
     !(await nlsPicker.evaluate((element) => element.validity.valid)));
+  await page.click("#run-nls-anova");
+  check("NLS comparison action rejects fewer than two fits",
+    (await page.locator("#nls-anova-result").textContent()).includes("2件以上"));
   const nlsOptionValues = await nlsPicker.locator("option").evaluateAll((options) =>
     options.map((option) => option.value));
   if (nlsOptionValues.length < 2) {
