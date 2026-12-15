@@ -16,6 +16,21 @@ import {
   resolveUiDefinition,
 } from "@numero-uno-jpn/rstats/ui";
 
+function addSafeClickHandler(
+  button: HTMLButtonElement,
+  output: HTMLOutputElement,
+  handler: () => void,
+): void {
+  button.addEventListener("click", () => {
+    try {
+      handler();
+    } catch (error) {
+      output.textContent = "実行エラー: " +
+        (error instanceof Error ? error.message : String(error));
+    }
+  });
+}
+
 const settings = document.querySelector<HTMLDivElement>("#settings")!;
 const localeSelect = document.querySelector<HTMLSelectElement>("#locale")!;
 const runButton = document.querySelector<HTMLButtonElement>("#run")!;
@@ -209,7 +224,7 @@ async function main(): Promise<void> {
     render();
   });
 
-  runButton.addEventListener("click", () => {
+  addSafeClickHandler(runButton, resultOutput, () => {
     const result = invokeUiFunction(mean, definition, values);
     if (!result.ok) {
       resultOutput.textContent = result.errors
@@ -261,7 +276,7 @@ async function main(): Promise<void> {
     tTestSettings.replaceChildren(form);
   }
 
-  runTTestButton.addEventListener("click", () => {
+  addSafeClickHandler(runTTestButton, tTestResultOutput, () => {
     const result = invokeUiFunction(tTest, tTestDefinition, tTestValues);
     if (!result.ok) {
       tTestResultOutput.textContent = result.errors
@@ -523,7 +538,7 @@ async function main(): Promise<void> {
     nlsSummarySettings.replaceChildren(form);
   }
 
-  runMixedButton.addEventListener("click", () => {
+  addSafeClickHandler(runMixedButton, mixedResultOutput, () => {
     const treatmentResult = invokeUiFunction(lmer, lmerDefinition, lmerValues);
     if (!treatmentResult.ok) {
       mixedResultOutput.textContent = treatmentResult.errors
@@ -572,7 +587,7 @@ async function main(): Promise<void> {
     renderLmerAnova();
   });
 
-  runLmerAnovaButton.addEventListener("click", () => {
+  addSafeClickHandler(runLmerAnovaButton, lmerAnovaResultOutput, () => {
     if (!Array.isArray(lmerAnovaValues.fits) || lmerAnovaValues.fits.length < 2) {
       lmerAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
       return;
@@ -587,7 +602,7 @@ async function main(): Promise<void> {
     lmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
-  runGlmerButton.addEventListener("click", () => {
+  addSafeClickHandler(runGlmerButton, glmerResultOutput, () => {
     const fullResult = invokeUiFunction(glmer, glmerDefinition, glmerValues);
     if (!fullResult.ok) {
       glmerResultOutput.textContent = fullResult.errors
@@ -636,7 +651,7 @@ async function main(): Promise<void> {
     renderGlmerAnova();
   });
 
-  runGlmerAnovaButton.addEventListener("click", () => {
+  addSafeClickHandler(runGlmerAnovaButton, glmerAnovaResultOutput, () => {
     if (!Array.isArray(glmerAnovaValues.fits) || glmerAnovaValues.fits.length < 2) {
       glmerAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
       return;
@@ -651,7 +666,7 @@ async function main(): Promise<void> {
     glmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
-  runNlsButton.addEventListener("click", () => {
+  addSafeClickHandler(runNlsButton, nlsResultOutput, () => {
     const result = invokeUiFunction(nls, nlsDefinition, nlsValues);
     if (!result.ok) {
       nlsResultOutput.textContent = result.errors
@@ -678,7 +693,7 @@ async function main(): Promise<void> {
     renderNlsSummary();
   });
 
-  runNlsAnovaButton.addEventListener("click", () => {
+  addSafeClickHandler(runNlsAnovaButton, nlsAnovaResultOutput, () => {
     if (!Array.isArray(nlsAnovaValues.fits) || nlsAnovaValues.fits.length < 2) {
       nlsAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
       return;
@@ -693,7 +708,7 @@ async function main(): Promise<void> {
     nlsAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
-  runNlsSummaryButton.addEventListener("click", () => {
+  addSafeClickHandler(runNlsSummaryButton, nlsSummaryResultOutput, () => {
     const result = invokeUiFunction(nlsSummary, nlsSummaryDefinition, nlsSummaryValues);
     if (!result.ok) {
       nlsSummaryResultOutput.textContent = result.errors
@@ -803,7 +818,7 @@ async function main(): Promise<void> {
     predictSettings.replaceChildren(form);
   }
 
-  runPcaButton.addEventListener("click", () => {
+  addSafeClickHandler(runPcaButton, pcaResultOutput, () => {
     const result = invokeUiFunction(princomp, pcaDefinition, pcaValues);
     if (!result.ok) {
       pcaResultOutput.textContent = result.errors
@@ -828,7 +843,7 @@ async function main(): Promise<void> {
     renderPredict();
   });
 
-  runPredictButton.addEventListener("click", () => {
+  addSafeClickHandler(runPredictButton, predictResultOutput, () => {
     const result = invokeUiFunction(princompPredict, predictDefinition, predictValues);
     if (!result.ok) {
       predictResultOutput.textContent = result.errors
@@ -867,7 +882,7 @@ async function main(): Promise<void> {
     rotationSettings.replaceChildren(form);
   }
 
-  runRotationButton.addEventListener("click", () => {
+  addSafeClickHandler(runRotationButton, rotationResultOutput, () => {
     const result = invokeUiFunction(varimax, rotationDefinition, rotationValues);
     if (!result.ok) {
       rotationResultOutput.textContent = result.errors
