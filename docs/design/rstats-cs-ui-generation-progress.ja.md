@@ -1518,3 +1518,6 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Run 795 confirmed the remaining failure was also selector-only: Playwright could not resolve the generated label association even though the label text was visible. The test now targets the renderer's stable `data-path` wrappers (`formula` and `options.start`) rather than positional textareas or accessible-name matching. No application or statistical code changed in this correction.
+
+
+- Run 796 narrowed the data-path selector issue: the NLS formula control is not a textarea, so the path wrapper was correct but the child element type was too restrictive. The browser test now accepts either an input or textarea under the exact `data-path` wrapper; the start-value record control remains path-scoped. The LMM/GLMM browser checks continue to pass.

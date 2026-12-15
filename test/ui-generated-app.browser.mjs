@@ -80,10 +80,10 @@ try {
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
   const nlsSettings = page.locator("#nls-settings");
-  const nlsFormulaInput = nlsSettings.locator('[data-path="formula"] textarea');
+  const nlsFormulaInput = nlsSettings.locator('[data-path="formula"] input, [data-path="formula"] textarea');
   await nlsFormulaInput.fill("rate ~ Vm * conc / (K + conc)");
   await nlsFormulaInput.press("Tab");
-  const nlsStartInput = nlsSettings.locator('[data-path="options.start"] textarea');
+  const nlsStartInput = nlsSettings.locator('[data-path="options.start"] input, [data-path="options.start"] textarea');
   await nlsStartInput.fill('{"Vm":200,"K":0.05}');
   await nlsStartInput.press("Tab");
   await page.click("#run-nls");
