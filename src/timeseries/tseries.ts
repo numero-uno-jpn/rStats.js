@@ -115,8 +115,7 @@ interface PpTestOptions {
   alternative?: "stationary" | "explosive";
   /** Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha). */
   type?: "Z(alpha)" | "Z(t_alpha)";
-  /** Use the short truncation-lag rule. Default true. * @param x Numeric observations of the time series.
- * @param options See {@link AdfTestOptions}.
+  /** Use the short truncation-lag rule. Default true.
  */
   lshort?: boolean;
 }
@@ -257,8 +256,7 @@ interface TerasvirtaTestOptions {
   lag?: number;
   /** Reference distribution for the test statistic: chi-squared (default) or F. */
   type?: "Chisq" | "F";
-  /** Center and scale the series before constructing lag products. Default true. * @param x Multivariate time series as a matrix of observations by variables (2 to 6 columns).
- * @param options See {@link PoTestOptions}.
+  /** Center and scale the series before constructing lag products. Default true.
  */
   scale?: boolean;
 }
