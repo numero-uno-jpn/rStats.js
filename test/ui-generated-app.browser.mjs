@@ -99,8 +99,10 @@ try {
   await nlsSettings.getByLabel("Start").fill('{"Vm":160,"delV":40,"K":0.05}');
   await nlsSettings.getByLabel("Start").press("Tab");
   const committedFormula = await nlsSettings.getByLabel("Formula").inputValue();
-  const committedStart = await nlsSettings.getByLabel("Start").inputValue();
-  if (committedFormula !== nestedFormula || committedStart !== '{"Vm":160,"delV":40,"K":0.05}') {
+  const committedStartText = await nlsSettings.getByLabel("Start").inputValue();
+  const committedStart = JSON.parse(committedStartText);
+  if (committedFormula !== nestedFormula ||
+      JSON.stringify(committedStart) !== JSON.stringify({ Vm: 160, delV: 40, K: 0.05 })) {
     throw new Error("NLS form did not retain the second model inputs: " +
       JSON.stringify({ committedFormula, committedStart }) + "; browser errors: " + pageErrors.join(" | "));
   }
