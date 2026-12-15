@@ -1284,7 +1284,6 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
  */
 /**
  * @param fit Fitted quantile-regression result returned by {@link rq}.
- * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly.
  */
 export function rqAnova(fit: RqResult): RqWaldResult;
 /**
