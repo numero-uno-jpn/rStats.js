@@ -85,6 +85,9 @@ export interface CohenESOptions {
  * Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument
  * or the option `size` (giving both is a RangeError).
  *
+ * @param test Test family (`"p"`, `"t"`, `"r"`, `"anov"`, `"chisq"` or `"f2"`); defaults to `"p"`.
+ * @param size Conventional effect-size category: `"small"`, `"medium"` or `"large"` (default `"small"`).
+ *
  * @example
  * ```ts
  * cohenES("anov", "medium").effectSize; // 0.25
@@ -95,6 +98,9 @@ export interface CohenESOptions {
 export function cohenES(test?: CohenTest | (string & {}), size?: "small" | "medium" | "large" | (string & {})): CohenESResult;
 /**
  * Cohen's conventional effect sizes, with the size in the options: `cohenES("anov", { size: "medium" })`.
+ *
+ * @param test Test family; defaults to `"p"` when omitted.
+ * @param options See {@link CohenESOptions}.
  *
  * @example
  * ```ts
