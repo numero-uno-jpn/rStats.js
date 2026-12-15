@@ -55,6 +55,15 @@
     <button id="run-glmer-anova" type="button">一般化混合モデルを比較</button>
     <output id="glmer-anova-result" aria-live="polite">先に glmer モデルを2つ推定してください。</output>
     <hr>
+    <h2>非線形回帰モデルの比較（Typed model-result adapter の例）</h2>
+    <p>同じデータに対して簡単なモデルを先に推定し、次にパラメータを追加した入れ子モデルを推定します。登録順の2つ以上の fit を選択して nlsAnova を実行します。</p>
+    <div id="nls-settings"></div>
+    <button id="run-nls" type="button">非線形回帰モデルを推定・登録</button>
+    <output id="nls-result" aria-live="polite">簡単なモデルから順に推定してください。</output>
+    <div id="nls-anova-settings"></div>
+    <button id="run-nls-anova" type="button">非線形回帰モデルを比較</button>
+    <output id="nls-anova-result" aria-live="polite">入れ子モデルを2つ以上登録してください。</output>
+    <hr>
     <h2>推定周辺平均（Model-result adapter の例）</h2>
     <p>推定済みの lmer fit object を kind-filtered registry から選び、既存の <code>emmeans</code> を呼び出します。</p>
     <div id="emmeans-settings"></div>

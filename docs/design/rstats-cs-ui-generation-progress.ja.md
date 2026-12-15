@@ -1454,3 +1454,11 @@ main への統合、merge、PR 作成は行わない。
 - The maps follow public function parameter types: for example `robustRma` accepts `RmaResult | RmaMvResult`, `tsdiag` accepts `StructTSResult | ArimaResult`, and distance-based clustering / ordination consumers accept `DistResult`.
 - Added regression tests for every new family map, type-text resolution, and registry acceptance of the new distance / MSTL kinds.
 - These are app-owned registry and test changes only. No statistical implementation or public function signature changed; execution / typecheck / CI acceptance is pending.
+
+
+## 2026-12-15 — visible NLS multi-fit model-result form
+
+- Added a generated `nls` fit form with an app-owned DataFrame picker and record adapter for starting values.
+- Added a generated `nlsAnova` form backed by the NLS-specific multi-fit registry allowlist. The adapter preserves original fit-object references and registry order.
+- The sample workflow instructs users to fit the reduced formula first, then the nested model with an added parameter; the multi-fit selector requires at least two fits.
+- Updated the sample page with a dedicated nonlinear-model comparison panel. Typecheck / build / browser acceptance is pending; no runtime success is claimed.

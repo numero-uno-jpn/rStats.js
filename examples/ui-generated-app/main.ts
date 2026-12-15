@@ -2,7 +2,8 @@ import { mean } from "@numero-uno-jpn/rstats/descriptive";
 import { tTest } from "@numero-uno-jpn/rstats/tests";
 import { princomp, princompPredict, varimax, type PrincompResult } from "@numero-uno-jpn/rstats/multivariate";
 import { glmer, glmerAnova, lmer, lmerAnova } from "@numero-uno-jpn/rstats/mixed";
-import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, GLMER_COMPARISON_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
+import { nls, nlsAnova } from "@numero-uno-jpn/rstats/regression";
+import { createModelResultRegistry, EMMEANS_CONSUMER_MODEL_KINDS, LMER_COMPARISON_MODEL_KINDS, GLMER_COMPARISON_MODEL_KINDS, NLS_COMPARISON_MODEL_KINDS, modelResultKindsFromTypeText } from "./model-registry.js";
 import { jsonRecordAdapter } from "./record-adapters.js";
 import { createModelResultMultiPickerAdapter } from "./model-multi-adapter.js";
 import { createAnalysisMatrixAdapters, matrixInputAdapter } from "./matrix-adapters.js";
@@ -40,6 +41,12 @@ const glmerResultOutput = document.querySelector<HTMLOutputElement>("#glmer-resu
 const glmerAnovaSettings = document.querySelector<HTMLDivElement>("#glmer-anova-settings")!;
 const runGlmerAnovaButton = document.querySelector<HTMLButtonElement>("#run-glmer-anova")!;
 const glmerAnovaResultOutput = document.querySelector<HTMLOutputElement>("#glmer-anova-result")!;
+const nlsSettings = document.querySelector<HTMLDivElement>("#nls-settings")!;
+const runNlsButton = document.querySelector<HTMLButtonElement>("#run-nls")!;
+const nlsResultOutput = document.querySelector<HTMLOutputElement>("#nls-result")!;
+const nlsAnovaSettings = document.querySelector<HTMLDivElement>("#nls-anova-settings")!;
+const runNlsAnovaButton = document.querySelector<HTMLButtonElement>("#run-nls-anova")!;
+const nlsAnovaResultOutput = document.querySelector<HTMLOutputElement>("#nls-anova-result")!;
 const emmeansSettings = document.querySelector<HTMLDivElement>("#emmeans-settings")!;
 const runEmmeansButton = document.querySelector<HTMLButtonElement>("#run-emmeans")!;
 const emmeansResultOutput = document.querySelector<HTMLOutputElement>("#emmeans-result")!;
@@ -78,6 +85,11 @@ const glmerData = {
     "u", "v", "u", "v", "u", "v", "v", "u", "v", "u", "v", "u"],
   g: ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b",
     "c", "c", "c", "c", "c", "c", "d", "d", "d", "d", "d", "d"],
+};
+
+const nlsData = {
+  x: [1, 2, 3, 4, 5],
+  response: [2, 3, 5, 7, 8],
 };
 
 function createValuePickerAdapter<T>(
@@ -304,6 +316,23 @@ async function main(): Promise<void> {
   const glmerDefinition = resolveUiDefinition(metadata, glmerMetadata.id, glmerOverload.id);
   const glmerAnovaDefinition = resolveUiDefinition(metadata, glmerAnovaMetadata.id, glmerAnovaOverload.id);
   const emmeansDefinition = resolveUiDefinition(metadata, emmeansMetadata.id, emmeansOverload.id);
+  const nlsMetadata = metadata.functions.find((item) => item.name === "nls");
+  const nlsAnovaMetadata = metadata.functions.find((item) => item.name === "nlsAnova");
+  if (!nlsMetadata || !nlsAnovaMetadata) throw new Error("The generated UI manifest does not contain nls / nlsAnova.");
+  const nlsOverload = nlsMetadata.overloads.find((overload) =>
+    overload.parameters[0]?.name === "formula" && overload.parameters[1]?.name === "data");
+  const nlsAnovaOverload = nlsAnovaMetadata.overloads.find((overload) =>
+    overload.parameters.some((parameter) => parameter.name === "fits"));
+  if (!nlsOverload || !nlsAnovaOverload) throw new Error("The nonlinear-model comparison overload metadata is incomplete.");
+  const nlsDefinition = resolveUiDefinition(metadata, nlsMetadata.id, nlsOverload.id);
+  const nlsAnovaDefinition = resolveUiDefinition(metadata, nlsAnovaMetadata.id, nlsAnovaOverload.id);
+  let nlsValues: Record<string, unknown> = {
+    ...nlsDefinition.initialValues,
+    formula: "response ~ a * x",
+    data: nlsData,
+    options: { start: { a: 1 } },
+  };
+  let nlsAnovaValues: Record<string, unknown> = { ...nlsAnovaDefinition.initialValues, fits: [] };
   let lmerValues: Record<string, unknown> = {
     ...lmerDefinition.initialValues,
     formula: "response ~ treatment + (1 | subject)",
@@ -329,6 +358,7 @@ async function main(): Promise<void> {
   };
   const mixedModels = createModelResultRegistry();
   const glmerModels = createModelResultRegistry();
+  const nlsModels = createModelResultRegistry();
   const lmerAdapters: Record<string, UiWidgetAdapter> = {
     "data-frame-picker": createValuePickerAdapter([{
       id: "mixed-demo",
@@ -375,6 +405,23 @@ async function main(): Promise<void> {
   const glmerAnovaAdapters: Record<string, UiWidgetAdapter> = {
     "array-input": (context) => context.control.path === "fits"
       ? glmerFitsAdapter(context)
+      : jsonArrayInputAdapter()(context),
+    "record-input": jsonRecordAdapter,
+  };
+  const nlsAdapters: Record<string, UiWidgetAdapter> = {
+    "data-frame-picker": createValuePickerAdapter([{
+      id: "nls-demo", label: "Nested nonlinear-regression example", value: nlsData,
+    }], "非線形回帰用データを選択"),
+    "record-input": jsonRecordAdapter,
+  };
+  const nlsFitsAdapter = createModelResultMultiPickerAdapter(
+    () => nlsModels.list(NLS_COMPARISON_MODEL_KINDS),
+    NLS_COMPARISON_MODEL_KINDS,
+    2,
+  );
+  const nlsAnovaAdapters: Record<string, UiWidgetAdapter> = {
+    "array-input": (context) => context.control.path === "fits"
+      ? nlsFitsAdapter(context)
       : jsonArrayInputAdapter()(context),
     "record-input": jsonRecordAdapter,
   };
@@ -436,6 +483,30 @@ async function main(): Promise<void> {
       },
     });
     glmerAnovaSettings.replaceChildren(form);
+  }
+
+  function renderNls(): void {
+    const form = renderUiForm(nlsDefinition, {
+      values: nlsValues,
+      adapters: nlsAdapters,
+      onChange: (path, value) => {
+        nlsValues = { ...nlsValues, [path]: value };
+        renderNls();
+      },
+    });
+    nlsSettings.replaceChildren(form);
+  }
+
+  function renderNlsAnova(): void {
+    const form = renderUiForm(nlsAnovaDefinition, {
+      values: nlsAnovaValues,
+      adapters: nlsAnovaAdapters,
+      onChange: (path, value) => {
+        nlsAnovaValues = { ...nlsAnovaValues, [path]: value };
+        renderNlsAnova();
+      },
+    });
+    nlsAnovaSettings.replaceChildren(form);
   }
 
   runMixedButton.addEventListener("click", () => {
@@ -558,6 +629,43 @@ async function main(): Promise<void> {
     glmerAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
   });
 
+  runNlsButton.addEventListener("click", () => {
+    const result = invokeUiFunction(nls, nlsDefinition, nlsValues);
+    if (!result.ok) {
+      nlsResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    const fit = result.value;
+    const modelNumber = nlsModels.list(["nls"]).length + 1;
+    nlsModels.register({
+      id: "nls-" + modelNumber,
+      label: "NLS fit " + modelNumber + " — " + fit.formula,
+      kind: "nls",
+      value: fit,
+    });
+    nlsResultOutput.textContent = JSON.stringify({
+      formula: fit.formula,
+      coefficients: fit.coefficients,
+      residualScale: fit.sigma,
+      iterations: fit.iterations,
+      warnings: fit.warnings,
+    }, null, 2);
+    renderNlsAnova();
+  });
+
+  runNlsAnovaButton.addEventListener("click", () => {
+    const result = invokeUiFunction(nlsAnova, nlsAnovaDefinition, nlsAnovaValues);
+    if (!result.ok) {
+      nlsAnovaResultOutput.textContent = result.errors
+        .map((error) => error.path + ": " + error.message)
+        .join("\n");
+      return;
+    }
+    nlsAnovaResultOutput.textContent = JSON.stringify(result.value, null, 2);
+  });
+
   runEmmeansButton.addEventListener("click", () => {
     const result = invokeUiFunction(emmeans, emmeansDefinition, emmeansValues);
     if (!result.ok) {
@@ -574,6 +682,8 @@ async function main(): Promise<void> {
   renderLmerAnova();
   renderGlmer();
   renderGlmerAnova();
+  renderNls();
+  renderNlsAnova();
 
   // PCA demonstrates a matrix adapter; the predictor demonstrates a model-result adapter.
   const pcaMetadata = metadata.functions.find((item) => item.name === "princomp");
