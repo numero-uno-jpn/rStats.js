@@ -1131,3 +1131,10 @@ main への統合、merge、PR 作成は行わない。
 - src/htest/conoverNemenyi.ts: completed parameter help for both matrix and long-data overloads of frdAllPairsConoverTest and frdManyOneNemenyiTest.
 - The long-data overloads now describe the response vector, group labels, block labels, and option contract. The matrix overloads now document their test-specific options. Existing option interfaces already carry property-level descriptions.
 - Commit: 9ad7f2e. Documentation-only; no rank calculations or accepted input shapes changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — CI verification: survival and forecast utility batch
+
+- UI metadata run 49440547796 passed on 02e5520 (artifact 16832922942): 1,080 controls without help overall and 903 analysis-role controls, down from 1,092 / 915.
+- TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM comparison interactions all passed.
+- This run includes the overload-specific survfitCoxph help, ForecastOptions, PredictHoltWintersOptions, and the fourier / seasonal-dummy / calendar option contracts. Non-exported helper interfaces did not widen the package's public export inventory.
