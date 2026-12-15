@@ -133,6 +133,13 @@ manifest の `labelSource: "generated"` は path から作った汎用ラベル�
 - `widget` に対応するアプリ側 component を選ぶ。
 - `visibleWhen` は `getVisibleUiControls` で評価する。
 - `enabledWhen` は `isUiControlEnabled` で評価する。
+
+条件式は JavaScript を実行せず、制限された DSL として評価します。比較演算子（`==` / `!=` / `>` / `>=` / `<` / `<=`）、論理演算子（`not` / `and` / `or`）、括弧に加え、次の関数を使用できます。
+
+- `exists(path)`: 入力 path が存在し、値が `undefined` ではない場合に true。明示的な `null` は「値が設定されている」と扱います。
+- `length(path)`: 文字列または配列の長さを数値として返します。object や数値などには使用できません。
+
+例: `exists(options.weights) and length(options.weights) >= 2`。関数名・引数は固定され、任意の関数呼び出しやプロパティアクセスはできません。
 - 送信時は `buildFunctionArguments` または `invokeUiFunction` を使う。
 
 UI framework、CSS、テーマ、フォーム状態管理はアプリ側で自由に選択できます。
