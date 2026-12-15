@@ -1540,3 +1540,6 @@ main への統合、merge、PR 作成は行わない。
 - Added `test/ui-matrix-invocation.test.ts` to exercise the shared matrix-picker parser through its real `createAnalysisMatrixAdapters` dispatch, then pass the parsed matrix to each declared numerical API.
 - Coverage includes all 10 registered functions: `cov2cor`, `covWt`, `glm`, `mahalanobis`, `mauchlyTest`, `mvrnorm`, `promax`, `rWishart`, `princomp`, and `varimax`. The optional `princomp.options.covmat` path is separately exercised, covering all 11 declared matrix paths.
 - Assertions check finite numerical outputs and expected dimensions, not just adapter registration. CI execution is pending.
+
+
+- The first matrix-invocation CI attempt (run 800) stopped at TypeScript strict indexed-access checking: the adapter map lookup is potentially undefined. Added an explicit registration guard before invoking it; no numerical assertion has run yet.

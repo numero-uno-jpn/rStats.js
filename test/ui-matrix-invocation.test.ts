@@ -40,6 +40,7 @@ function matrixThroughAdapter(
     onChange: (value: unknown) => { parsed = value; },
   } as UiWidgetAdapterContext;
   const adapter = createAnalysisMatrixAdapters(functionName, defaults)["matrix-picker"];
+  if (!adapter) throw new Error("matrix-picker adapter was not registered for " + functionName);
   const widget = adapter(context) as HTMLTextAreaElement;
   widget.value = JSON.stringify(matrix);
   if (!changeListener) throw new Error("matrix adapter did not register a change listener");
