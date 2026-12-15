@@ -362,6 +362,54 @@
       ]
     },
     {
+      "id": "D1478",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **clmm with nAGQ 99, 100 or −100** (1.45.0 check): R stops (\"NA/NaN/Inf in foreign function call (arg 13)\"), also for\n  100.4 and −100.6, which it rounds to ±100; nAGQ 50 works (logLik −41.39748508 on the data of\n  experiments/cs145-lib/p1-crash-arraylen.R). rStats.js fits them: logLik −41.3974850785 at 99, 100 and −100, R's value\n  at 50, and its fits at 1, 3.5 (4) and −2.5 (−2) are R's (experiments/cs145-lib/p2-distributions.txt).",
+        "ja": "- **nAGQ が 99・100・−100 の clmm** (1.45.0 の点検): R は止まります (\"NA/NaN/Inf in foreign function call (arg 13)\")。±100 に\n  丸める 100.4 と −100.6 も同じです。nAGQ 50 は動きます (experiments/cs145-lib/p1-crash-arraylen.R のデータで logLik\n  −41.39748508)。rStats.js は当てはめます: 99・100・−100 で logLik −41.3974850785 (R の 50 の値)。1・3.5 (4)・−2.5 (−2) の\n  当てはめは R と同じです (experiments/cs145-lib/p2-distributions.txt)。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [
+        "clmm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p2-distributions.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal"
+      ]
+    },
+    {
       "id": "D0860",
       "kind": "item",
       "section": {

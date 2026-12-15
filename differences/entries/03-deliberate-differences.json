@@ -3682,6 +3682,63 @@
       ]
     },
     {
+      "id": "D1480",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Random numbers"
+        ],
+        "ja": [
+          "意図的な違い",
+          "乱数"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **mvrnorm with a fractional n** (1.45.0 check): rStats.js truncates n. R's `MASS::mvrnorm` gives the same draws as\n  for the truncated n where floor(p n) normal draws fill floor(n) rows (any n in one dimension; n = 2.4 in two) and\n  stops otherwise (\"non-conformable arguments\" for n = 2.5 in two dimensions or 2.4 in three, after the warning \"data\n  length [5] is not a sub-multiple or multiple of the number of rows [2]\"; experiments/cs145-lib/p7-mvrnorm.txt).",
+        "ja": "- **小数の n の mvrnorm** (1.45.0 の点検): rStats.js は n を切り捨てます。R の `MASS::mvrnorm` は、floor(p n) 個の正規乱数が\n  floor(n) 行を埋めるとき (1 次元ではどの n でも、2 次元では n = 2.4) 切り捨てた n と同じ乱数を返し、それ以外では止まります\n  (2 次元の n = 2.5、3 次元の 2.4 で、警告 \"data length [5] is not a sub-multiple or multiple of the number of rows [2]\" の後に\n  \"non-conformable arguments\"; experiments/cs145-lib/p7-mvrnorm.txt)。"
+      },
+      "functions": [
+        "mvrnorm"
+      ],
+      "rFunctions": [
+        "mvrnorm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p7-mvrnorm.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:random-numbers",
+        "pkg:MASS",
+        "topic:interface",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
       "id": "D0435",
       "kind": "item",
       "section": {
@@ -4693,6 +4750,56 @@
       ]
     },
     {
+      "id": "D1479",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **uniroot with a fractional `maxiter`** (1.45.0 check): R's `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)`\n  stops with \"invalid format '%d'; use format %f, %e, %g or %a for numeric objects\" (the message of its non-convergence\n  warning cannot be formatted). rStats.js truncates maxiter (1) and returns the root of that iteration with the warning\n  \"_NOT_ converged in 1 iteration\" (experiments/cs145-lib/p4-models-numerics-ts.txt).",
+        "ja": "- **小数の `maxiter` の uniroot** (1.45.0 の点検): R の `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` は \"invalid\n  format '%d'; use format %f, %e, %g or %a for numeric objects\" で止まります (収束しない警告の文を作れない)。rStats.js は maxiter\n  を切り捨て (1)、その反復の根を警告 \"_NOT_ converged in 1 iteration\" とともに返します (experiments/cs145-lib/p4-models-numerics-ts.txt)。"
+      },
+      "functions": [
+        "uniroot"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p4-models-numerics-ts.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0449",
       "kind": "item",
       "section": {
@@ -5573,6 +5680,56 @@
         "area:random-numbers",
         "topic:large",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1475",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **`pretty` and `tabulate` refuse results of more than 2^27 values** (1.45.0): `pretty` throws \"cannot allocate ...\n  values, more than 2^27 (134217728): use a smaller 'n'\" and `tabulate` \"cannot allocate a table of ... bins, more than\n  2^27 (134217728)\" (for `nbins`, or the largest bin when `nbins` is not given) before allocating. Above that the array\n  killed the whole process (V8's \"invalid table size\", heap out of memory: `pretty(x, { n: 2147483647 })`,\n  `tabulate([1], 2147483647)`). R stops on its memory instead (\"cannot allocate vector of size 13.9 Gb\" and \"8.0 Gb\"),\n  and below it gives the same values (`pretty(c(0.3, 9.6), n = 1e6)` has 930001; experiments/cs145-lib/p1-crash-arraylen.txt).",
+        "ja": "- **`pretty` と `tabulate` は 2^27 個を超える結果を拒みます** (1.45.0): 確保の前に、`pretty` は \"cannot allocate ... values,\n  more than 2^27 (134217728): use a smaller 'n'\"、`tabulate` は \"cannot allocate a table of ... bins, more than 2^27\n  (134217728)\" (`nbins`、または `nbins` がないときの最大の bin) を投げます。それを超える配列はプロセスごと落としていました\n  (V8 の \"invalid table size\"・heap out of memory: `pretty(x, { n: 2147483647 })`、`tabulate([1], 2147483647)`)。R はメモリで\n  止まり (\"cannot allocate vector of size 13.9 Gb\" と \"8.0 Gb\")、それより下では同じ値です (`pretty(c(0.3, 9.6), n = 1e6)` は\n  930001 個; experiments/cs145-lib/p1-crash-arraylen.txt)。"
+      },
+      "functions": [
+        "pretty",
+        "tabulate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p1-crash-arraylen.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:base-r",
+        "topic:large"
       ]
     },
     {

@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (117)
-- [Where R fails and rStats.js returns a value](#r-fails) (389)
+- [Where R is in error](#r-bug) (119)
+- [Where R fails and rStats.js returns a value](#r-fails) (391)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (223)
-- [Deliberate differences](#design-choice) (629)
+- [Deliberate differences](#design-choice) (631)
 - [Behaviour matched to R](#matched) (49)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (33)
@@ -267,6 +267,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1220 | 1.35.1 | loess.smooth with evaluation in (0, 1) | (`loessSmooth`, 1.35.1): R returns one x and no y; rStats.js the fit at that x (seq's rounding up). | R: base R; error of R: suspected |
 | D1224 | 1.35.1 | predict of a periodic spline with deriv = −1 | : R ends with "segfault from C stack overflow" (reported as R069); rStats.js's `predictSpline` refuses a deriv outside 0 to 3, as R does for the other kinds ("'deriv' must be between 0 and 3"). | error of R: confirmed; reports: R069 |
 | D1440 | 1.35.1 | runmed with na.action "na.omit" | (`runmed`, 1.43.0): R's documentation says the missing values are omitted, the running median computed and the NAs put back, but with the default `endrule = "median"` its values next to an end differ from `runmed` of the values left (9.545 and 9.6245 for 9.386 and 9.386: the end rule seems to see the series with the NA; with `endrule = "keep"` the two agree, experiments/na143-probe4.R); rStats.js returns `runmed` of the values left with the NaN put back. experiments/fuzz1351-na-ts.R (1.43.0). | R: base R; error of R: suspected |
+| D1476 | 1.45.0 | smoothSpline with a fractional `nknots` | : R's `smooth.spline(x, y, nknots = 4.5)` warns "bvalue() mflag != 0: should never happen!" and returns a fit whose df does not depend on nknots (3.208 for 4.000004, 4.5 and 4.9 on x = 1:20, where nknots 4 gives 5.99 and 5 gives 6.88; its `fit$nk` is the fraction plus 2); for 3.9 it stops ("NA lev[]"). rStats.js stops ("'nknots' must be an integer"); before 1.45.0 it failed with the engine's "Invalid array length" (experiments/cs145-lib/p1-crash-arraylen.txt, p2-distributions.txt). | R: base R; error of R: suspected |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -291,6 +292,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1163 | 1.35.1 | nlminb of an objective of size 1e-20 or below | (`nlminb`, 1.35.1): R's PORT ends at the start after one iteration with "both X-convergence and relative convergence (5)"; with abs.tol above 0 rStats.js steps to the minimum and reports absolute function convergence (without abs.tol it also stays at the start). | error of R: suspected |
 | D1168 | 1.35.1 | L-BFGS-B with gradients above 1e154 | (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message. | R: base R; error of R: suspected |
 | D1169 | 1.35.1 | SANN with a negative maxit | (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | error of R: suspected |
+| D1479 | 1.45.0 | uniroot with a fractional `maxiter` | (1.45.0 check): R's `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` stops with "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" (the message of its non-convergence warning cannot be formatted). rStats.js truncates maxiter (1) and returns the root of that iteration with the warning "_NOT_ converged in 1 iteration" (experiments/cs145-lib/p4-models-numerics-ts.txt). | R: base R; error of R: suspected |
 
 <a id="r-fails"></a>
 
@@ -387,6 +389,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0353 |  | `rgeom(n, 5e-324)` (prob below about 5.6e-309), `rnbinom(n, Inf, prob = p)` with p < 1 | **R:** NA; about 9e307 (the draw for size = MAX / 2) or NA<br>**rStats.js:** Infinity: the draws are beyond the largest double (for rgeom but with a probability below 1e-15; for rnbinom all the probability is at infinity, as dnbinom and qnbinom say). The same variates are drawn, so the stream is R's |  |
 | D0354 |  | `rbeta(n, 1e308, 1e308)` and other shapes above about 1e154 (2ab overflows) | **R:** 0 (Algorithm BB's constants overflow)<br>**rStats.js:** the mean a / (a + b), to which the distribution is concentrated within 1e-77; the same uniforms are drawn, so the stream is R's |  |
 | D0355 |  | `rbeta(n, 0, 0, ncp = 0)` (and the Poisson-0 component for ncp > 0) | **R:** NaN (0 / 0)<br>**rStats.js:** 0 or 1 with probability 1/2 each (Beta(0, 0)), as the central `rbeta(n, 0, 0)`; one uniform is drawn there, where R draws none |  |
+| D1480 | 1.45.0 | mvrnorm with a fractional n | (1.45.0 check): rStats.js truncates n. R's `MASS::mvrnorm` gives the same draws as for the truncated n where floor(p n) normal draws fill floor(n) rows (any n in one dimension; n = 2.4 in two) and stops otherwise ("non-conformable arguments" for n = 2.5 in two dimensions or 2.4 in three, after the warning "data length [5] is not a sub-multiple or multiple of the number of rows [2]"; experiments/cs145-lib/p7-mvrnorm.txt). | R: MASS |
 
 <a id="r-fails-special-functions"></a>
 
@@ -658,6 +661,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1101 | 1.35.1 | confint of a mixed model with parm one name | (`confintLmer`, `confintGlmer`; 1.35.1): lme4 stops for every method ("attempt to set an attribute on NULL" for parm "x" or ".sig01"), and with numbers for a glmer fit ("subscript out of bounds"); rStats.js gives the rows. | R: lme4 |
 | D1103 | 1.35.1 | The bootstrap of a binomial cbind() glmer fit with a missing row | (`bootMerGlmer`, `confintGlmer` with method boot; 1.35.1): every lme4 refit stops ("replacement has 32 rows, data has 33"), so bootMer gives NA and confint stops ("*all* bootstrap runs failed!"); rStats.js refits. | R: lme4 |
 | D1104 | 1.35.1 | The profile of a glmer fit | (`confintGlmer` with method profile; 1.35.1): lme4 stops ("profiling detected new, lower deviance" where its fit had stopped short, D0542; "Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only"); rStats.js gives the limits. | R: lme4 |
+| D1478 | 1.45.0 | clmm with nAGQ 99, 100 or −100 | (1.45.0 check): R stops ("NA/NaN/Inf in foreign function call (arg 13)"), also for 100.4 and −100.6, which it rounds to ±100; nAGQ 50 works (logLik −41.39748508 on the data of experiments/cs145-lib/p1-crash-arraylen.R). rStats.js fits them: logLik −41.3974850785 at 99, 100 and −100, R's value at 50, and its fits at 1, 3.5 (4) and −2.5 (−2) are R's (experiments/cs145-lib/p2-distributions.txt). | R: ordinal |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -1327,6 +1331,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1217 | 1.35.1 | lowess with a missing value | (`lowess`, 1.35.1): an error in rStats.js; R returns the input with its NA unsmoothed. | R: base R |
 | D1423 | 1.35.1 | Too little left after the missing values | (`qqline`, `grubbsTest`, `moodTest`, `brunnerMunzelTest`, `cohensD`, `hedgesG`, `blandAltman`, `ns`, `pairwiseTTest`, `pairwiseWilcoxTest`; 1.43.0): where the missing values leave no value, one value or an empty sample, R returns NA, NaN or a number without meaning (`qqline` of all-NA data, `grubbs.test` of one value, `mood.test` and lawstat's `brunner.munzel.test` with an empty sample, effectsize's `cohens_d` and `hedges_g`, BlandAltmanLeh with fewer than 2 pairs, `ns` of one value, an empty table from `pairwise.t.test` and `pairwise.wilcox.test` with one group left); rStats.js stops with an error, as for the same data without the missing values (D0401). experiments/fuzz1351-na-vec.R (1.43.0). | Agreement, reliability and factor analysis, Effect sizes, power and sample size, Hypothesis tests, Multiple comparisons, Smoothing; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | ksmooth with a missing value | (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete pairs. experiments/fuzz1351-na-vec.R (1.43.0). | Smoothing; R: base R |
+| D1475 | 1.45.0 | `pretty` and `tabulate` refuse results of more than 2^27 values | : `pretty` throws "cannot allocate ... values, more than 2^27 (134217728): use a smaller 'n'" and `tabulate` "cannot allocate a table of ... bins, more than 2^27 (134217728)" (for `nbins`, or the largest bin when `nbins` is not given) before allocating. Above that the array killed the whole process (V8's "invalid table size", heap out of memory: `pretty(x, { n: 2147483647 })`, `tabulate([1], 2147483647)`). R stops on its memory instead ("cannot allocate vector of size 13.9 Gb" and "8.0 Gb"), and below it gives the same values (`pretty(c(0.3, 9.6), n = 1e6)` has 930001; experiments/cs145-lib/p1-crash-arraylen.txt). | R: base R |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1434,6 +1439,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1463 | 1.44.3 | `poissonTest` of one count with `confLevel` `NaN` or `null` | throws "confLevel must be a number between 0 and 1" (`null` is a missing value from 1.44.3; before, it was taken as the default 0.95). R's `poisson.test(7, conf.level = NA)` returns the test with an interval of `NA`; with two counts R stops ("'conf.level' must be a single number between 0 and 1"), as rStats.js does. experiments/review1443-tests2-fix1.R (1.44.3). | R: base R |
 | D1464 | 1.44.3 | `powerRocTest(roc1, roc2)` of two curves of one response with a missing predictor value | uses the variances, the covariance and the sizes of the curves paired as `rocTest` and `covRoc` pair them: rebuilt on the observations where neither predictor is missing (1.44.3; before, the variances were of the curves as given and the covariance of the paired ones). pROC's `power.roc.test` takes the curves as they are: power 0.0351 where its value on the complete cases is rStats.js's 0.03166 (see also D1352 for the covariance). experiments/review1443-tests4-fix1.R (1.44.3). | R: pROC |
 | D1474 | 1.44.6 | powerFree1wayTest's n must be a positive whole number | : R's `power.free1way.test` takes `n = 10.5` and gives a power between those of 10 and 11 (0.1000 for `delta = 0.5`), its default `prob` then 10 classes of 1 / 10.5 that do not sum to 1; rStats.js stops ("powerFree1wayTest: 'n' must be a positive integer", as `rfree1way`). It failed with an invalid array length before (experiments/posnan1446/probe2.out). n = NA is an error in both. | R: base R |
+| D1477 | 1.45.0 | Arguments R ignores that rStats.js checks | : `contrasts` that is not an object (a string or an array) is an error in every model with a formula (`lm`, `glm`, `multinom`, `polr`, ...): R's lm and multinom ignore it with the warning "non-list contrasts argument ignored" and polr fails ("variable lengths differ"); rStats.js read the characters of a string as variable names. An unknown `focus` of `powerRocTest` is an error in every form: pROC ignores it where no partial AUC is computed (`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` is 0.98785; experiments/cs145-lib/p3-tests-power.txt, p4-models-numerics-ts.txt). | Generalized linear models, Linear models and ANOVA, Regression; R: MASS, nnet, pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 

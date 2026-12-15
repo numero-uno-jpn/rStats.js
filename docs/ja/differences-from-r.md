@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (117)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (389)
+- [R の誤り](#r-bug) (119)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (391)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (223)
-- [意図的な違い](#design-choice) (629)
+- [意図的な違い](#design-choice) (631)
 - [R に合わせた挙動](#matched) (49)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -268,6 +268,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1220 | 1.35.1 | 評価が (0, 1) の loess.smooth | (`loessSmooth`, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq の切り上げ)。 | R: R 本体; R の誤り: 疑い |
 | D1224 | 1.35.1 | deriv = −1 での周期スプラインの predict | : R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の `predictSpline` は、0 から 3 の外の deriv を、R がほかの種類で行うのと同じく拒否します ("'deriv' must be between 0 and 3")。 | R の誤り: 確定; 報告: R069 |
 | D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
+| D1476 | 1.45.0 | smoothSpline の小数の `nknots` | : R の `smooth.spline(x, y, nknots = 4.5)` は "bvalue() mflag != 0: should never happen!" と警告し、df が nknots によらない当てはめを返します (x = 1:20 で 4.000004・4.5・4.9 のどれも 3.208。nknots 4 は5.99、5 は 6.88。`fit$nk` は小数に 2 を足した値)。3.9 では止まります ("NA lev[]")。rStats.js は止まります ("'nknots' must be an integer")。1.45.0 より前はエンジンの "Invalid array length" で失敗していました (experiments/cs145-lib/p1-crash-arraylen.txt、p2-distributions.txt)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-linear-algebra"></a>
 
@@ -292,6 +293,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1163 | 1.35.1 | 目的関数の大きさが 1e-20 以下の nlminb | (`nlminb`, 1.35.1): R の PORT は 1 回の反復の後に開始点で終わり、"both X-convergence and relative convergence (5)" となります。abs.tol が 0 より大きいと、rStats.js は最小値まで進み、絶対的な関数の収束を報告します (abs.tol なしでは、こちらも開始点にとどまります)。 | R の誤り: 疑い |
 | D1168 | 1.35.1 | 勾配が 1e154 を超える L-BFGS-B | (`optim`, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります (112 に対して 132)。rStats.js はどの尺度でも 132 と数え、R の par、値、収束、メッセージを返します。 | R: R 本体; R の誤り: 疑い |
 | D1169 | 1.35.1 | maxit が負の SANN | (`optim`, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 | R の誤り: 疑い |
+| D1479 | 1.45.0 | 小数の `maxiter` の uniroot | (1.45.0 の点検): R の `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` は "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" で止まります (収束しない警告の文を作れない)。rStats.js は maxiterを切り捨て (1)、その反復の根を警告 "_NOT_ converged in 1 iteration" とともに返します (experiments/cs145-lib/p4-models-numerics-ts.txt)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -388,6 +390,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0353 |  | `rgeom(n, 5e-324)` (約 5.6e-309 未満の prob)、p < 1 の `rnbinom(n, Inf, prob = p)` | **R:** NA。約 9e307 (size = MAX / 2 での値) か NA<br>**rStats.js:** Infinity。値は double の最大値を超える (rgeom は 1e-15 未満の確率を除いて。rnbinom は確率がすべて無限遠にあり、dnbinom・qnbinom と整合)。同じ乱数を引くので、乱数の状態は R と同じ |  |
 | D0354 |  | `rbeta(n, 1e308, 1e308)` など、約 1e154 を超える形状 (2ab が溢れる) | **R:** 0 (Algorithm BB の定数が溢れる)<br>**rStats.js:** 平均 a / (a + b)。分布は 1e-77 以内に集中している。同じ一様乱数を引くので、乱数の状態は R と同じ |  |
 | D0355 |  | `rbeta(n, 0, 0, ncp = 0)` (ncp > 0 でも Poisson の回数 0 の成分) | **R:** NaN (0 / 0)<br>**rStats.js:** 確率 1/2 ずつ 0 か 1 (Beta(0, 0))。非心でない `rbeta(n, 0, 0)` と同じ。ここで一様乱数を 1 個引く (R は引かない) |  |
+| D1480 | 1.45.0 | 小数の n の mvrnorm | (1.45.0 の点検): rStats.js は n を切り捨てます。R の `MASS::mvrnorm` は、floor(p n) 個の正規乱数がfloor(n) 行を埋めるとき (1 次元ではどの n でも、2 次元では n = 2.4) 切り捨てた n と同じ乱数を返し、それ以外では止まります(2 次元の n = 2.5、3 次元の 2.4 で、警告 "data length [5] is not a sub-multiple or multiple of the number of rows [2]" の後に"non-conformable arguments"; experiments/cs145-lib/p7-mvrnorm.txt)。 | R: MASS |
 
 <a id="r-fails-special-functions"></a>
 
@@ -659,6 +662,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1101 | 1.35.1 | parm が 1 つの名前の混合モデルの confint | (`confintLmer`、`confintGlmer`; 1.35.1): lme4 はすべての方法で停止し (parm が "x" または ".sig01" のとき "attempt to set an attribute on NULL")、glmer の当てはめで数値を与えたときも停止します ("subscript out of bounds")。rStats.js は行を返します。 | R: lme4 |
 | D1103 | 1.35.1 | 欠測行のある二項 cbind() の glmer の当てはめのブートストラップ | (`bootMerGlmer`、method が boot の `confintGlmer`; 1.35.1): lme4 の再当てはめはすべて停止し ("replacement has 32 rows, data has 33")、bootMer は NA を返し、confint は停止します ("*all* bootstrap runs failed!")。rStats.js は再当てはめします。 | R: lme4 |
 | D1104 | 1.35.1 | glmer の当てはめのプロファイル | (method が profile の `confintGlmer`; 1.35.1): lme4 は停止します (当てはめが途中で止まっていた場合 (D0542) は "profiling detected new, lower deviance"、"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only")。rStats.js は限界を返します。 | R: lme4 |
+| D1478 | 1.45.0 | nAGQ が 99・100・−100 の clmm | (1.45.0 の点検): R は止まります ("NA/NaN/Inf in foreign function call (arg 13)")。±100 に丸める 100.4 と −100.6 も同じです。nAGQ 50 は動きます (experiments/cs145-lib/p1-crash-arraylen.R のデータで logLik −41.39748508)。rStats.js は当てはめます: 99・100・−100 で logLik −41.3974850785 (R の 50 の値)。1・3.5 (4)・−2.5 (−2) の当てはめは R と同じです (experiments/cs145-lib/p2-distributions.txt)。 | R: ordinal |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -1328,6 +1332,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1217 | 1.35.1 | 欠測値のある lowess | (`lowess`, 1.35.1): rStats.js ではエラーです。R は NA を平滑化せずに入力を返します。 | R: R 本体 |
 | D1423 | 1.35.1 | 欠測を除くと残りが足りない | (`qqline`・`grubbsTest`・`moodTest`・`brunnerMunzelTest`・`cohensD`・`hedgesG`・`blandAltman`・`ns`・`pairwiseTTest`・`pairwiseWilcoxTest`、1.43.0): 欠測を除くと値が 0 個・1 個になる、または標本が空になるとき、R は NA・NaN や意味のない数を返します (すべて NA のデータの `qqline`、1 値の `grubbs.test`、空の標本の `mood.test` と lawstat の `brunner.munzel.test`、effectsize の `cohens_d` と `hedges_g`、組が 2 つ未満の BlandAltmanLeh、1 値の `ns`、群が 1 つしか残らない `pairwise.t.test` と `pairwise.wilcox.test` の空の表)。rStats.js は、欠測のない同じデータと同じくエラーで止まります (D0401)。experiments/fuzz1351-na-vec.R (1.43.0)。 | 一致度・信頼性・因子分析, 効果量・検出力・標本サイズ, 検定, 多重比較, 平滑化; R: BlandAltmanLeh, effectsize, lawstat |
 | D1429 | 1.35.1 | 欠測値のある ksmooth | (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。 | 平滑化; R: R 本体 |
+| D1475 | 1.45.0 | `pretty` と `tabulate` は 2^27 個を超える結果を拒みます | : 確保の前に、`pretty` は "cannot allocate ... values, more than 2^27 (134217728): use a smaller 'n'"、`tabulate` は "cannot allocate a table of ... bins, more than 2^27 (134217728)" (`nbins`、または `nbins` がないときの最大の bin) を投げます。それを超える配列はプロセスごと落としていました(V8 の "invalid table size"・heap out of memory: `pretty(x, { n: 2147483647 })`、`tabulate([1], 2147483647)`)。R はメモリで止まり ("cannot allocate vector of size 13.9 Gb" と "8.0 Gb")、それより下では同じ値です (`pretty(c(0.3, 9.6), n = 1e6)` は930001 個; experiments/cs145-lib/p1-crash-arraylen.txt)。 | R: R 本体 |
 
 <a id="design-choice-data-frames"></a>
 
@@ -1435,6 +1440,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1463 | 1.44.3 | `confLevel` が `NaN` または `null` の、度数 1 つの `poissonTest` | は "confLevel must be a number between 0 and 1"で止まります (`null` は 1.44.3 から欠測値です。それより前は既定の 0.95 として扱っていました)。R の`poisson.test(7, conf.level = NA)` は検定を行い、区間を `NA` で返します。度数 2 つでは R も止まり ("'conf.level' must be a single number between 0 and 1")、rStats.js と同じです。experiments/review1443-tests2-fix1.R (1.44.3)。 | R: R 本体 |
 | D1464 | 1.44.3 | 予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)` | は、`rocTest` や `covRoc` と同じく対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: pROC |
 | D1474 | 1.44.6 | powerFree1wayTest の n は正の整数 | : R の `power.free1way.test` は `n = 10.5` を受け、10 と 11 の間の検出力を返します(`delta = 0.5` で 0.1000)。そのときの既定の `prob` は 1 / 10.5 の 10 区分で、和が 1 になりません。rStats.js は止まります("powerFree1wayTest: 'n' must be a positive integer"、`rfree1way` と同じ)。以前は配列の長さの誤りで失敗していました(experiments/posnan1446/probe2.out)。n = NA はどちらもエラーです。 | R: R 本体 |
+| D1477 | 1.45.0 | R が無視し rStats.js が検査する引数 | : オブジェクトでない `contrasts` (文字列や配列) は、式をとるどのモデル(`lm`・`glm`・`multinom`・`polr` など) でもエラーです。R の lm と multinom は "non-list contrasts argument ignored" と警告して無視し、polr は失敗します ("variable lengths differ")。rStats.js は文字列の文字を変数名として読んでいました。`powerRocTest`の未知の `focus` はどの形でもエラーです。pROC は部分 AUC を計算しないところでは無視します(`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` は 0.98785; experiments/cs145-lib/p3-tests-power.txt、p4-models-numerics-ts.txt)。 | 一般化線形モデル, 線形モデルと分散分析, 回帰; R: MASS, nnet, pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 

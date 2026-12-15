@@ -2,16 +2,16 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1474 件 (箇条書き 1032、表の行 442)、報告 79 件。
+項目 1480 件 (箇条書き 1038、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 223 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 389 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 117 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 629 | rStats.js の設計上の選択 |
+| `r-fails` | 391 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 119 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 631 | rStats.js の設計上の選択 |
 | `matched` | 49 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 33 | 背景の説明 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1345 | 該当しない |
-| `suspected` | 69 | 疑い |
+| `n/a` | 1349 | 該当しない |
+| `suspected` | 71 | 疑い |
 | `confirmed` | 52 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1474 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1480 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 213 | 160 | 31 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 293 | 9 | 23 | 11 | 239 | 1 |  | 10 |
+| 意図的な違い | 296 | 9 | 24 | 12 | 240 | 1 |  | 10 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 |  |  | 1 | 15 |  | 12 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -61,15 +61,15 @@
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | 推定周辺平均 (1.23.0) | 25 | 4 | 5 |  | 13 |  | 3 |  |
 | 推定周辺平均の続き (1.24.0) | 10 |  | 2 | 1 | 6 |  | 1 |  |
-| 順序のあるモデル (1.25.0) | 23 | 1 | 4 | 1 | 16 |  | 1 |  |
+| 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 23 | 2 | 6 | 3 | 11 |  |  | 1 |
 | メタ分析の続き (1.27.0) | 40 | 8 | 7 | 1 | 20 | 1 | 2 | 1 |
 | 検定の残り (1.28.0) | 20 | 3 | 3 | 4 | 8 |  | 1 | 1 |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
-| 平滑化 (1.30.0) | 21 |  | 2 | 5 | 12 |  | 1 | 1 |
+| 平滑化 (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
 | スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
-| スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 25 | 2 | 5 | 4 | 12 |  | 1 | 1 |
+| スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 26 | 2 | 5 | 4 | 13 |  | 1 | 1 |
 | データファイルの読み込み (1.36.0、1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
 
 ## 分野ごと
@@ -79,30 +79,30 @@
 | 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | 確率分布 (`distributions`) | 204 | 83 | 63 | 7 | 42 | 7 | 1 | 1 |
-| 乱数 (`random-numbers`) | 43 |  | 14 |  | 26 |  | 2 | 1 |
+| 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | 特殊関数 (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 61 | 7 | 21 | 2 | 27 | 3 |  | 1 |
+| 記述統計 (`descriptive-statistics`) | 62 | 7 | 21 | 2 | 28 | 3 |  | 1 |
 | データフレーム (`data-frames`) | 13 |  |  | 1 | 10 |  | 2 |  |
 | データファイル (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| 検定 (`hypothesis-tests`) | 177 | 37 | 44 | 20 | 64 | 9 | 1 | 2 |
+| 検定 (`hypothesis-tests`) | 178 | 37 | 44 | 20 | 65 | 9 | 1 | 2 |
 | 多重比較 (`multiple-comparisons`) | 27 | 4 | 6 | 1 | 14 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 53 | 9 | 21 | 5 | 18 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 33 | 7 | 6 | 3 | 14 |  | 1 | 2 |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 70 | 6 | 24 | 1 | 35 |  | 2 | 2 |
-| 一般化線形モデル (`generalized-linear-models`) | 86 | 11 | 28 | 8 | 30 | 4 | 2 | 3 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
+| 一般化線形モデル (`generalized-linear-models`) | 87 | 11 | 28 | 8 | 31 | 4 | 2 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| 回帰 (`regression`) | 134 | 14 | 28 | 4 | 78 | 3 | 1 | 6 |
-| 混合モデル (`mixed-models`) | 76 | 6 | 18 | 5 | 43 |  | 3 | 1 |
+| 回帰 (`regression`) | 135 | 14 | 28 | 4 | 79 | 3 | 1 | 6 |
+| 混合モデル (`mixed-models`) | 77 | 6 | 19 | 5 | 43 |  | 3 | 1 |
 | 生存時間解析 (`survival-analysis`) | 107 | 4 | 27 | 7 | 62 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 67 | 12 | 11 | 3 | 33 | 3 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 43 | 1 | 3 |  | 36 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 61 | 4 | 12 | 10 | 28 | 2 | 1 | 4 |
 | 時系列 (`time-series`) | 80 | 7 | 8 | 20 | 36 | 1 |  | 8 |
-| 平滑化 (`smoothing`) | 38 |  | 5 | 9 | 21 |  | 1 | 2 |
+| 平滑化 (`smoothing`) | 39 |  | 5 | 10 | 21 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 67 | 2 | 33 | 11 | 12 | 6 | 2 | 1 |
+| 数値計算 (`numerical-methods`) | 68 | 2 | 33 | 12 | 12 | 6 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -112,11 +112,11 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 441 | 56 | 109 | 33 | 218 | 11 | 6 | 8 |
+| `base-r` | 444 | 56 | 109 | 35 | 219 | 11 | 6 | 8 |
 | `lme4` | 53 | 7 | 10 | 3 | 31 |  | 2 |  |
 | `metafor` | 35 | 9 | 7 | 1 | 14 | 3 | 1 |  |
+| `MASS` | 28 | 4 | 8 | 5 | 10 |  | 1 |  |
 | `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
-| `MASS` | 26 | 4 | 7 | 5 | 9 |  | 1 |  |
 | `survival` | 24 | 1 | 8 | 3 | 9 |  | 2 | 1 |
 | `DescTools` | 19 | 8 | 2 | 3 | 5 |  | 1 |  |
 | `meta` | 19 | 1 | 4 | 1 | 13 |  |  |  |
@@ -124,10 +124,10 @@
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 5 | 5 |  | 6 |  |  |  |
 | `geepack` | 14 | 1 | 3 | 1 | 8 |  | 1 |  |
+| `pROC` | 14 | 2 | 1 | 3 | 7 |  | 1 |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `PMCMRplus` | 13 | 1 | 3 | 2 | 6 |  | 1 |  |
-| `pROC` | 13 | 2 | 1 | 3 | 6 |  | 1 |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
@@ -145,25 +145,25 @@
 | `ca` | 8 |  | 3 | 1 | 2 |  | 1 | 1 |
 | `glmnet` | 8 | 2 |  | 1 | 4 |  |  | 1 |
 | `mcr` | 8 | 2 | 1 | 2 | 2 |  |  | 1 |
+| `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
 | `netmeta` | 7 |  | 1 |  | 6 |  |  |  |
 | `numDeriv` | 7 |  | 3 |  | 3 |  | 1 |  |
-| `ordinal` | 7 | 1 | 1 | 1 | 4 |  |  |  |
 | `betareg` | 6 |  | 2 |  | 3 |  | 1 |  |
 | `clinfun` | 6 | 4 |  | 1 | 1 |  |  |  |
 | `expm` | 6 | 1 | 3 | 1 | 1 |  |  |  |
 | `irr` | 6 | 2 | 1 |  | 3 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `cmprsk` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `nnet` | 5 |  | 1 |  | 4 |  |  |  |
 | `Ckmeans.1d.dp` | 4 | 1 | 2 | 1 |  |  |  |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
-| `nnet` | 4 |  | 1 |  | 3 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
@@ -206,13 +206,13 @@
 | `degenerate` | 223 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 16 | 58 | 16 | 110 | 9 | 2 | 12 |
 | `missing` | 145 | 欠測値 (データの NA・NaN) | 1 | 53 | 11 | 71 | 4 | 2 | 3 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 208 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 27 | 11 | 154 | 9 | 1 | 1 |
-| `convergence` | 227 | 反復と最適化: 止まる所、最大点、初期値 | 43 | 50 | 15 | 94 | 9 | 4 | 12 |
+| `validation` | 210 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 27 | 12 | 155 | 9 | 1 | 1 |
+| `convergence` | 228 | 反復と最適化: 止まる所、最大点、初期値 | 43 | 50 | 16 | 94 | 9 | 4 | 12 |
 | `random` | 118 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 67 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 38 | 1 |  |  |
-| `interface` | 92 | 入出力: 名前、引数、オプション、結果の形 | 1 | 16 | 5 | 64 | 4 | 2 |  |
-| `output` | 200 | メッセージ、警告、表示、ラベル | 6 | 38 | 15 | 123 | 8 | 2 | 8 |
+| `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
+| `interface` | 94 | 入出力: 名前、引数、オプション、結果の形 | 1 | 17 | 5 | 65 | 4 | 2 |  |
+| `output` | 203 | メッセージ、警告、表示、ラベル | 6 | 39 | 16 | 124 | 8 | 2 | 8 |
 | `intervals` | 139 | 信頼区間と予測区間 | 16 | 34 | 17 | 58 | 7 | 5 | 2 |
 | `p-values` | 97 | p 値と検定統計量 | 18 | 14 | 12 | 47 | 6 |  |  |
 | `r-version` | 67 | R やパッケージの版による | 24 | 11 | 15 | 12 | 4 |  | 1 |
@@ -266,6 +266,7 @@
 | 1.44.4 | 2 |  | 1 | 1 |  |  |  |  |
 | 1.44.5 | 1 |  |  |  | 1 |  |  |  |
 | 1.44.6 | 1 |  |  |  | 1 |  |  |  |
+| 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -390,6 +391,7 @@
 | D1014 | 疑い | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
 | D1449 | 疑い | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠測があると、lda(x, grouping, na.action = na.omit) と … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
+| D1479 | 疑い | base-r |  | 小数の maxiter の uniroot (1.45.0 の点検): R の uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5) は "invalid … |
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
 | D1087 | 確定 | mcr |  | 傾きが数千の大きさの "TS" の mcreg: mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 … |
 | D1069 | 疑い | mcr |  | 点の少ない "PaBaLarge" の mcreg (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き … |
@@ -457,6 +459,7 @@
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
 | D1219 | 疑い | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
 | D1220 | 疑い | base-r |  | 評価が (0, 1) の loess.smooth (loessSmooth, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq … |
+| D1476 | 疑い | base-r |  | smoothSpline の小数の nknots (1.45.0): R の smooth.spline(x, y, nknots = 4.5) は "bvalue() mflag != 0: should never … |
 | D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
 | D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
 | D0917 | 疑い |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
@@ -556,6 +559,7 @@
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
+- D1479 r-bug (suspected) without a report: - **uniroot with a fractional `maxiter`** (1.45.0 check): R's `uniroot(function(
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
 - D1317 r-bug (suspected) without a report: - **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): T
@@ -591,6 +595,7 @@
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
+- D1476 r-bug (suspected) without a report: - **smoothSpline with a fractional `nknots`** (1.45.0): R's `smooth.spline(x, y,
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT
 - D1164 r-bug (suspected) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 

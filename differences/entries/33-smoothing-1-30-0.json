@@ -1007,6 +1007,60 @@
       ]
     },
     {
+      "id": "D1476",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.45.0",
+      "text": {
+        "en": "- **smoothSpline with a fractional `nknots`** (1.45.0): R's `smooth.spline(x, y, nknots = 4.5)` warns \"bvalue() mflag\n  != 0: should never happen!\" and returns a fit whose df does not depend on nknots (3.208 for 4.000004, 4.5 and 4.9 on\n  x = 1:20, where nknots 4 gives 5.99 and 5 gives 6.88; its `fit$nk` is the fraction plus 2); for 3.9 it stops (\"NA\n  lev[]\"). rStats.js stops (\"'nknots' must be an integer\"); before 1.45.0 it failed with the engine's \"Invalid array\n  length\" (experiments/cs145-lib/p1-crash-arraylen.txt, p2-distributions.txt).",
+        "ja": "- **smoothSpline の小数の `nknots`** (1.45.0): R の `smooth.spline(x, y, nknots = 4.5)` は \"bvalue() mflag != 0: should never\n  happen!\" と警告し、df が nknots によらない当てはめを返します (x = 1:20 で 4.000004・4.5・4.9 のどれも 3.208。nknots 4 は\n  5.99、5 は 6.88。`fit$nk` は小数に 2 を足した値)。3.9 では止まります (\"NA lev[]\")。rStats.js は止まります (\"'nknots' must\n  be an integer\")。1.45.0 より前はエンジンの \"Invalid array length\" で失敗していました (experiments/cs145-lib/p1-crash-arraylen.txt、\n  p2-distributions.txt)。"
+      },
+      "functions": [
+        "smoothSpline"
+      ],
+      "rFunctions": [
+        "smooth.spline"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/cs145-lib/p2-distributions.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-15"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:validation"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
       "id": "D1223",
       "kind": "item",
       "section": {
