@@ -573,6 +573,10 @@ async function main(): Promise<void> {
   });
 
   runLmerAnovaButton.addEventListener("click", () => {
+    if (!Array.isArray(lmerAnovaValues.fits) || lmerAnovaValues.fits.length < 2) {
+      lmerAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
+      return;
+    }
     const result = invokeUiFunction(lmerAnova, lmerAnovaDefinition, lmerAnovaValues);
     if (!result.ok) {
       lmerAnovaResultOutput.textContent = result.errors
@@ -633,6 +637,10 @@ async function main(): Promise<void> {
   });
 
   runGlmerAnovaButton.addEventListener("click", () => {
+    if (!Array.isArray(glmerAnovaValues.fits) || glmerAnovaValues.fits.length < 2) {
+      glmerAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
+      return;
+    }
     const result = invokeUiFunction(glmerAnova, glmerAnovaDefinition, glmerAnovaValues);
     if (!result.ok) {
       glmerAnovaResultOutput.textContent = result.errors
@@ -671,6 +679,10 @@ async function main(): Promise<void> {
   });
 
   runNlsAnovaButton.addEventListener("click", () => {
+    if (!Array.isArray(nlsAnovaValues.fits) || nlsAnovaValues.fits.length < 2) {
+      nlsAnovaResultOutput.textContent = "比較するモデルを2件以上選択してください。";
+      return;
+    }
     const result = invokeUiFunction(nlsAnova, nlsAnovaDefinition, nlsAnovaValues);
     if (!result.ok) {
       nlsAnovaResultOutput.textContent = result.errors
