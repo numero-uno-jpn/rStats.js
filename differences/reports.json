@@ -176,7 +176,7 @@
       "found": "2026-11-29",
       "drafted": null,
       "sent": "2026-11-29",
-      "lastChecked": "2026-12-04",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -190,8 +190,7 @@
     "response": "The maintainer agreed it is a bug on 2026-11-29 and will fix it (the user passed on the answer, 2026-12-01).",
     "fixedIn": "emmeans development version (GitHub main, merged 2026-12-01); not on CRAN",
     "followUp": [
-      "When the fix is released: compare emmeans' mvt adjustment of equivalence tests with R again (rStats.js uses the correlation of the statistics, with the signs)",
-      "Answer Lenth's question on an estimate exactly at the null (draft 2026-12-15); when on CRAN, compare emmeans' mvt equivalence tests with R again (D0845)"
+      "When on CRAN: compare emmeans' mvt equivalence tests with R again (D0845)"
     ],
     "notes": "Recorded from GitHub on 2026-12-01: the issue's body (the user's) and the dates; the maintainer's answer was passed on by the user on 2026-12-01 (no code in it).",
     "submission": {
@@ -214,6 +213,12 @@
         "from": "maintainer (Russ Lenth) and J. Piaskowski",
         "summary": "2026-11-30: Lenth asked the user how to treat an estimate exactly at the null (sign(0) = 0 sets the correlations to 0; 'part of me wants to just ignore the continuity issue'); not answered yet. 2026-12-01: the sign correction merged into the main branch (GitHub), the issue left open for a possible Sidak problem. 2026-12-04: branch adjust-changes traps sidak and other inappropriate adjustments for two-sided equivalence tests and improves the messages. Not on CRAN yet.",
         "url": "https://github.com/rvlenth/emmeans/issues/598"
+      },
+      {
+        "on": "2026-12-15",
+        "from": "user",
+        "summary": "The user answered Lenth's question of 2026-11-30 (the draft in experiments/report-replies-2026-12-15.md, posted as is): ignore the continuity issue (the plug-in with the signs is enough; the maximum over the 2^k sign patterns is not needed), take s = +1 at an estimate exactly at the null and keep the diagonal at 1, agreement with trapping sidak, the patched output agrees with the user's numbers.",
+        "url": "https://github.com/rvlenth/emmeans/issues/598#issuecomment-7721726852"
       }
     ],
     "bugReport": {
