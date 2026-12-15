@@ -83,6 +83,8 @@ export interface HoltWintersResult {
  * seasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.
  * Equivalent to R's `HoltWinters()`.
  *
+ * @param x Numeric time series to smooth.
+ * @param options See {@link HoltWintersOptions}; controls trend and seasonal components, initialization, and smoothing parameters.
  * @category Time series
  */
 export function holtWinters(x: readonly number[], options: HoltWintersOptions = {}): HoltWintersResult {
