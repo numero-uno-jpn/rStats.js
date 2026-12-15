@@ -439,6 +439,12 @@ const inadmissibleWarning = (rho: number): string => `inadmissible correlation s
  * @category Agreement, reliability and factor analysis
  */
 export function polychor(table: readonly (readonly number[])[], options: PolycorOptions & { stdErr: true }): PolychorStdErrResult;
+/**
+ * Polychoric correlation from a contingency table without requesting standard errors.
+ *
+ * @param table A contingency table (array of rows of counts).
+ * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood.
+ */
 export function polychor(table: readonly (readonly number[])[], options?: PolycorOptions): PolycorResult;
 /**
  * Polychoric correlation of two ordinal variables given as vectors of category codes (see the table form).
@@ -448,6 +454,13 @@ export function polychor(table: readonly (readonly number[])[], options?: Polyco
  * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.
  */
 export function polychor(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true }): PolychorStdErrResult;
+/**
+ * Polychoric correlation from two vectors of ordinal category codes without requesting standard errors.
+ *
+ * @param x Category codes of the first ordinal variable.
+ * @param y Category codes of the second ordinal variable, with the same length as `x`.
+ * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood.
+ */
 export function polychor(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult;
 export function polychor(
   x: readonly number[] | Table,
