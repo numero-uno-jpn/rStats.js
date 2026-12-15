@@ -34,7 +34,7 @@ function powerMenus() {
   return table(
     ["power.menu.ezr", "power.menu.rs", "power.menu.form"].map((k) => t(k)),
     POWER_MENUS.map(({ form, ezr, rs }) => [ezr ? t(`power.ezr.${ezr}`) : "—", rs.join(t("power.menu.sep")), t(`forms.${form}.title`)]),
-    { testid: "power-menus", className: "data-table compact" },
+    { testid: "power-menus", className: "data-table power-menus" },
   );
 }
 

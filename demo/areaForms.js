@@ -86,9 +86,9 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
   const run = debounce(update, 150);
   let spec = available[0];
   let controls = {};
-  // the field of each input and the rows they are laid out in (shown or hidden by the inputs' `when`)
+  // the field of each input (laid out when its `when` holds), and the keys of the inputs in the current layout
   let fields = {};
-  let rowEls = [];
+  let laidOut = null;
 
   function control(i) {
     if (i.kind === "select") return select(i.options.map((o) => (i.optionI18n ? { value: String(o), i18n: `${i.optionI18n}.${o}` } : { value: String(o), text: String(o) })), { value: String(i.def), testid: `${key}-${i.key}`, onChange: update });
@@ -107,38 +107,52 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
     desc.dataset.i18n = `forms.${spec.id}.desc`;
     controls = {};
     fields = {};
+    laidOut = null;
+    for (const i of spec.inputs) {
+      const c = control(i);
+      controls[i.key] = c;
+      if (i.kind === "check") {
+        const box = checkbox(null, { checked: i.def, testid: `${key}-${i.key}`, onChange: update });
+        box.el.querySelector("span").dataset.i18n = `forms.lbl.${i.label}`;
+        box.el.querySelector("span").textContent = t(`forms.lbl.${i.label}`);
+        controls[i.key] = box.input;
+        fields[i.key] = box.el;
+        continue;
+      }
+      fields[i.key] = field(`forms.lbl.${i.label}`, c, { hintKey: i.hint });
+    }
+    update();
+  }
+
+  /**
+   * Lays out the inputs shown: short ones (numbers and choices) two to a row, the others alone. Done again only when
+   * the inputs shown change (a select's choice), not while typing, which would take the focus away
+   */
+  function layout(visible) {
+    const keys = visible.map((i) => i.key).join(",");
+    if (keys === laidOut) return;
+    laidOut = keys;
     const rows = [];
     let pair = [];
     const flush = () => {
       if (pair.length) rows.push(h("div", { class: "field-row" }, ...pair));
       pair = [];
     };
-    for (const i of spec.inputs) {
-      const c = control(i);
-      controls[i.key] = c;
+    for (const i of visible) {
       if (i.kind === "check") {
         flush();
-        const box = checkbox(null, { checked: i.def, testid: `${key}-${i.key}`, onChange: update });
-        box.el.querySelector("span").dataset.i18n = `forms.lbl.${i.label}`;
-        box.el.querySelector("span").textContent = t(`forms.lbl.${i.label}`);
-        controls[i.key] = box.input;
-        rows.push(h("div", { class: "checks" }, box.el));
-        fields[i.key] = box.el;
+        rows.push(h("div", { class: "checks" }, fields[i.key]));
         continue;
       }
-      const f = field(`forms.lbl.${i.label}`, c, { hintKey: i.hint });
-      fields[i.key] = f;
-      if (i.kind === "num" || i.kind === "int" || i.kind === "select") pair.push(f);
+      if (i.kind === "num" || i.kind === "int" || i.kind === "select") pair.push(fields[i.key]);
       else {
         flush();
-        rows.push(f);
+        rows.push(fields[i.key]);
       }
       if (pair.length === 2) flush();
     }
     flush();
-    rowEls = rows;
     setChildren(inputsHost, rows);
-    update();
   }
 
   /** The values of the selects, which decide the inputs shown (`when`) */
@@ -148,15 +162,14 @@ function formsSection(ctx, area, specs, { titleKey, introKey }) {
     return d;
   }
 
-  /** Shows the inputs whose `when` holds for the current choices (and a row only while one of its fields is shown) */
+  /** Shows the inputs whose `when` holds for the current choices (all of them for a spec without `when`) */
   function visibility() {
     const d = choices();
-    for (const i of spec.inputs) if (i.when) fields[i.key].hidden = !i.when(d);
-    for (const row of rowEls) row.hidden = [...row.children].every((c) => c.hidden);
+    layout(spec.inputs.filter((i) => !i.when || i.when(d)));
   }
 
-  /** Whether an input is in use: a hidden one is not read (a stale entry there is no error) */
-  const shown = (i) => !i.when || !fields[i.key].hidden;
+  /** Whether an input is in use: one not shown is not read (a stale entry there is no error) */
+  const shown = (i) => inputsHost.contains(fields[i.key]);
 
   function read() {
     const d = {};

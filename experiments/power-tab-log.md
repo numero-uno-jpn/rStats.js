@@ -94,3 +94,24 @@ tab, and the R check of every form's R code. In time order, failed attempts incl
   WebPower's n get D1453's tolerance (uniroot's, absolute 1.3e-4), written once as `{ abs: 1.3e-4 }`; the first
   version used 1e-4 relative, changed to the absolute tolerance the difference is about. All 56 tests pass.
 - No form disagrees with R beyond a known difference: no suspected library bug.
+
+## 6. The browser test and the screenshots
+
+- test/browser/demo.mjs: testPower (the menu table's 17 rows, the 15 forms in order, the guide's numbers at the
+  defaults and, solving for power, 0.6969, 0.6205 and 0.5729; every choice of "solve for" and of survNI's hypothesis
+  without an error; the target power hidden when solving for power; the twoMeans JS code in the [Run] modal; a bad
+  number shown and cleared; the 9 examples and the cross-tab ones; the moved examples gone from the tests and
+  survival tabs; Japanese). "power" was added to the 360 px and the screenshot tab lists.
+- First run: 16 failures. The view's textContent runs the table cells together ("35110.0343574"), so the guide's
+  numbers were not found: the test reads the cells apart. The other selects can meet inputs with no answer, as in R:
+  oneProp and correlation with an alternative against the direction of the effect (pwr's "f() values at end points not
+  of opposite sign"; wpCorrelation: no n reaches the power), wp.rmanova's between or interaction effect with one group
+  (D1452). The test asks those choices for a result or a shown message (never an uncaught error), and the choices of
+  "solve for" and of the hypothesis for a result. The selection form has no `power` input (its target is the
+  probability): the hidden-input check is for forms with one.
+- Full `npm run test:browser`: 16 / 16 and 16 / 16 (run.mjs), demo 1796 / 1796.
+- Screenshots (English light, Japanese dark, 390 px; /tmp only, not committed): no page errors and no sideways scroll.
+  Two fixes from them: the menu table was right-aligned in the monospace font of the number tables (a class
+  `power-menus`: left, the text font, wrapping), and inputs hidden by `when` left holes in the two-column rows; the
+  engine now lays out only the inputs shown, again only when the set shown changes (a select), not while typing.
+  The form, area and language parts of the browser test passed again after the change (355 / 355).

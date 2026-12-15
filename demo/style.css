@@ -1393,6 +1393,13 @@ tr.status-fail th {
 .area-intro code {
   font: 13px var(--mono);
 }
+/* the menus of EZR and ReactiveStat on the Sample size and power tab: words, not numbers (left, the text font, wrapping) */
+.data-table.power-menus th,
+.data-table.power-menus td {
+  text-align: left;
+  font-family: inherit;
+  white-space: normal;
+}
 
 /* ---------- the [Run] modal (runModal.js, resultView.js) ---------- */
 
