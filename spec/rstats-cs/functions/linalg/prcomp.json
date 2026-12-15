@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "Numeric data matrix, with observations in rows and variables in columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "boolean | readonly number[]",
                 "default": true,
                 "description": "Centre the columns (default `true`), or subtract the given values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "scale",
@@ -70,18 +71,19 @@
                 "tsType": "boolean | readonly number[]",
                 "default": false,
                 "description": "Scale the columns to unit variance (default `false`), or divide by the given values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rank",
@@ -89,17 +91,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number k of components to keep in `rotation` and `x` (R's `rank.`): `min(trunc(rank), nrow, ncol)`. It must\nbe finite with a positive integer part. Default: all `min(nrow, ncol)`. `sdev` always has all of them, as in R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.rank must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -107,17 +122,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Drop the components whose standard deviation is at most `tol` times that of the first: `rotation` and `x` keep\nthe components with `sdev > sdev[0] * tol` if they are fewer than k. Default: none are dropped.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -143,14 +159,18 @@
   },
   "semantics": {
     "summary": "Principal components of the columns of `x` (observations as rows). Equivalent to R's `prcomp()`. The sign of each\ncomponent is arbitrary, as in R.",
-    "details": [],
+    "details": [
+      "The result has one standard deviation per component, min(nrow, ncol) in total, and `sdev` is never truncated by `rank` or `tol`.",
+      "`rotation` has one row per variable and one column per kept component; `rank` and `tol` only limit these columns and the columns of `x`.",
+      "The rank is truncated to an integer before use, so a non-integer `rank` such as 2.7 is taken as 2 and is capped at min(nrow, ncol).",
+      "`center` and `scale` given as arrays must have one value per column of `x`; `scale: true` divides each centred column by its standard deviation.",
+      "Each component's sign is arbitrary, so `rotation` and `x` may differ in sign from R's output."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -164,25 +184,319 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "rank is not finite (for example Infinity)",
+        "message": "is.finite(rank.) is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "rank": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the truncated rank is not positive",
+        "message": "as.integer(rank.) > 0 is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "rank": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x has no rows or no columns",
+        "message": "a dimension is zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "center is an array whose length differs from the number of columns of x",
+        "message": "length of 'center' must equal the number of columns of 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "center": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a NaN or infinite value",
+        "message": "the matrix contains NaN or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "scale is true and a column is constant (zero variance after centring)",
+        "message": "cannot rescale a constant/zero column to unit variance",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            {
+              "scale": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "Numeric data matrix, with observations in rows and variables in columns.",
+        "localized": {
+          "ja": {
+            "label": "データ行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.center",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Centre columns",
+        "help": "Centre the columns (default `true`), or subtract the given values.",
+        "localized": {
+          "ja": {
+            "label": "列の中心化",
+            "help": "列を中心化します (既定は `true` です)。または、与えられた値を引きます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Scale columns",
+        "help": "Scale the columns to unit variance (default `false`), or divide by the given values.",
+        "localized": {
+          "ja": {
+            "label": "列のスケーリング",
+            "help": "列を分散が 1 になるようにスケーリングします (既定は `false` です)。または、与えられた値で割ります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rank",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Number of components",
+        "help": "The number k of components to keep in `rotation` and `x` (R's `rank.`): `min(trunc(rank), nrow, ncol)`. It must\nbe finite with a positive integer part. Default: all `min(nrow, ncol)`. `sdev` always has all of them, as in R.",
+        "localized": {
+          "ja": {
+            "label": "主成分の数",
+            "help": "`rotation` と `x` に残す主成分の数 k です (R の `rank.` です): `min(trunc(rank), nrow, ncol)`。\n有限で、整数部分が正である必要があります。既定: すべての `min(nrow, ncol)` です。`sdev` は R と同じく、常にすべてを持ちます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Relative sdev threshold",
+        "help": "Drop the components whose standard deviation is at most `tol` times that of the first: `rotation` and `x` keep\nthe components with `sdev > sdev[0] * tol` if they are fewer than k. Default: none are dropped.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差の相対しきい値",
+            "help": "最初の主成分の標準偏差の `tol` 倍以下の標準偏差を持つ主成分を除きます: `rotation` と `x` は、\n`sdev > sdev[0] * tol` を満たす主成分の数と k のうち小さいほうの数だけ残します。既定: 除く主成分はありません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

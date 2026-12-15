@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -72,19 +72,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -92,17 +93,18 @@
                 "required": false,
                 "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
                 "description": "Prior weights: an array parallel to the rows of `data` (null for missing), or the name of a numeric column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -110,17 +112,18 @@
                 "required": false,
                 "tsType": "Float64Array<ArrayBufferLike> | readonly (null | number)[] | string",
                 "description": "Offset added to the linear predictor: an array parallel to the rows of `data`, or the name of a numeric column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -128,17 +131,18 @@
                 "required": false,
                 "tsType": "GlmLink",
                 "description": "The link (overrides the family object's): a name such as `\"logit\"` or `{ power: lambda }` (the quasi and\nnegative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes\nonly its own list.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -146,17 +150,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Starting coefficients (intercept first).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",
@@ -164,17 +169,18 @@
                 "required": false,
                 "tsType": "Record<string, import(\"./modelMatrix.js\").ContrastName> | undefined",
                 "description": "Contrast per factor, as in {@link modelMatrix }.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -182,17 +188,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]> | undefined",
                 "description": "Levels per factor, as in {@link modelMatrix }.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "initTheta",
@@ -200,17 +207,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.initTheta must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",
@@ -219,18 +239,31 @@
                 "tsType": "number",
                 "default": 100,
                 "description": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.maxit must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -266,17 +299,17 @@
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Predictors: a matrix (array of rows) or a vector (one predictor).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -285,17 +318,29 @@
             "required": true,
             "tsType": "Sample",
             "description": "The counts.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "y must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -316,19 +361,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -336,17 +382,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Prior weights (non-negative).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -354,17 +401,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Offset added to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -373,18 +421,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -392,17 +441,18 @@
                 "required": false,
                 "tsType": "GlmLink",
                 "description": "The link (overrides the family object's): a name such as `\"logit\"` or `{ power: lambda }` (the quasi and\nnegative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes\nonly its own list.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -410,17 +460,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Starting coefficients (intercept first).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "initTheta",
@@ -428,17 +479,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.initTheta must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",
@@ -447,18 +511,31 @@
                 "tsType": "number",
                 "default": 100,
                 "description": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.maxit must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -488,14 +565,17 @@
   },
   "semantics": {
     "summary": "Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data\nframe. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.\nThe coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as {@link thetaMl}) are fitted in\nturn until neither moves. The result is that `glm` fit with `theta`, `seTheta` and `twoLogLik`, and the functions on\na `glm` fit take it, the dispersion held at 1 as R's summary of a `negbin` fit does: `glmSummary` (z tests),\n`glmConfint` (profile likelihood, theta held), `glmPredict`, `glmResiduals`, `glmAnova` (sequential, theta held; with\nR's warning), `emmeans`, `drop1`, `add1`, `step`. Compare fits with {@link glmNbAnova}.\n\nDifferences from R: the iterations go to the maximum of the likelihood (R's default stops about 1e-7 short, and\ndepends on `init.theta` in those digits); where the data show no overdispersion the likelihood increases to the\nPoisson limit, and the result is the Poisson fit with `theta = Infinity`, `seTheta = NaN` and a warning (R returns\nwherever its iteration limit stopped, such as 440692, with \"iteration limit reached\"); a response of zeros only is\nan error. The likelihood can have a maximum at a finite theta beside the Poisson limit (counts far above small\nmeans next to large counts that follow their means closely): the fit of the higher likelihood is returned, also\nwhere R's default start runs to the limit (a start at the moment estimate of theta is tried as well).\nFit a negative binomial regression with theta estimated by maximum likelihood, the predictors given as a matrix:\nMASS's `glm.nb(y ~ x)`. See the formula form for the method and the differences from R.",
-    "details": [],
+    "details": [
+      "The coefficients (a glm of the negative binomial family) and theta are fitted in turn until neither changes; the maximum number of alternations and of iterations in each fit is maxit, default 100.",
+      "The default starting theta is the thetaMl estimate at the Poisson fit; a start at the moment estimate of theta is also tried, and the fit with the higher likelihood is returned.",
+      "Where the data show no overdispersion, the result is the Poisson fit with theta = Infinity, seTheta = NaN and a warning.",
+      "The dispersion of the returned fit is held at 1, so glmSummary gives z tests as in R's summary of a negbin fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -509,25 +589,525 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "maxit is zero or negative",
+        "message": "maximum number of iterations must be > 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              3,
+              1,
+              9,
+              4
+            ],
+            {
+              "maxit": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "initTheta is zero, negative or infinite",
+        "message": "'initTheta' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              3,
+              1,
+              9,
+              4
+            ],
+            {
+              "initTheta": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "all responses are zero",
+        "message": "all the responses are zero",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a response is negative",
+        "message": "negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              -1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a variable of the model has a missing value and naAction is \"fail\"",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                1,
+                null,
+                3
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Formula",
+        "help": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets.",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "`\"y ~ x + f\"` のような式です。`offset(log(t))` の項はオフセットです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 3,
+        "label": "Missing values",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Leave out rows with missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測の行を除く"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Leave out rows; pad row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Prior weights",
+        "help": "Prior weights: an array parallel to the rows of `data` (null for missing), or the name of a numeric column.",
+        "localized": {
+          "ja": {
+            "label": "事前の重み",
+            "help": "事前の重みです: `data` の行に対応する配列 (欠測は null)、または数値の列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Offset",
+        "help": "Offset added to the linear predictor: an array parallel to the rows of `data`, or the name of a numeric column.",
+        "localized": {
+          "ja": {
+            "label": "オフセット",
+            "help": "線形予測子に加えるオフセットです: `data` の行に対応する配列、または数値の列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Link",
+        "help": "The link (overrides the family object's): a name such as `\"logit\"` or `{ power: lambda }` (the quasi and\nnegative.binomial families only). As in R, any named link may be used with any family except `quasi`, which takes\nonly its own list.",
+        "localized": {
+          "ja": {
+            "label": "リンク",
+            "help": "リンクです (分布族のオブジェクトのリンクより優先されます)。`\"logit\"` などの名前、または `{ power: lambda }` (quasi と negative.binomial の分布族のみ) です。R と同じく、名前のリンクは `quasi` を除くどの分布族にも使えます。こちらは自身の一覧のものだけを受けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "numeric-vector-input",
+        "order": 7,
+        "label": "Starting coefficients",
+        "help": "Starting coefficients (intercept first).",
+        "localized": {
+          "ja": {
+            "label": "初期係数",
+            "help": "初期係数です (切片が先頭)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Contrasts",
+        "help": "Contrast per factor, as in {@link modelMatrix }.",
+        "localized": {
+          "ja": {
+            "label": "対比",
+            "help": "因子ごとの対比です。{@link modelMatrix} と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 9,
+        "label": "Factor levels",
+        "help": "Levels per factor, as in {@link modelMatrix }.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準",
+            "help": "因子ごとの水準です。{@link modelMatrix} と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.initTheta",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Initial theta",
+        "help": "A starting value of theta (R's `init.theta`). Default: {@link thetaMl} at the Poisson fit.",
+        "localized": {
+          "ja": {
+            "label": "初期の theta",
+            "help": "theta の初期値です (R の `init.theta`)。既定: Poisson の当てはめでの {@link thetaMl}。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Maximum iterations",
+        "help": "The maximum number of alternations between the coefficients and theta, and of iterations of each fit. Default `100`.",
+        "localized": {
+          "ja": {
+            "label": "反復回数の上限",
+            "help": "係数と theta を交互に当てはめる回数と、それぞれの当てはめの反復回数の上限です。既定は `100` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-picker",
+        "order": 12,
+        "label": "Predictors",
+        "help": "Predictors: a matrix (array of rows) or a vector (one predictor).",
+        "localized": {
+          "ja": {
+            "label": "予測変数",
+            "help": "予測変数です。行列 (行の配列) またはベクトル (予測変数 1 つ) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 13,
+        "label": "Counts",
+        "help": "The counts.",
+        "localized": {
+          "ja": {
+            "label": "計数",
+            "help": "計数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "order": 14,
+        "label": "Intercept",
+        "help": "Include an intercept (a column of ones before the columns of `x`). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "切片",
+            "help": "切片を含めます (`x` の列の前に 1 の列を加えます)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "(string & {}) | PAdjustMethod",
                 "default": "holm",
                 "description": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -107,14 +108,17 @@
   },
   "semantics": {
     "summary": "Dunn's all-pairs test of mean ranks with adjusted p-values. Equivalent to `PMCMRplus::kwAllPairsDunnTest()` in R.",
-    "details": [],
+    "details": [
+      "The default p-value adjustment is \"holm\"; the adjustment is performed by the same method as `pAdjust`.",
+      "NaN entries in `x` are treated as missing values (via naNumbers) and are not used.",
+      "The result pValue is a (k-1) x (k-1) matrix for k groups, with rows for the second to last sorted group labels and columns for the first to second-last sorted labels; entries on and above the diagonal of the comparison grid are NaN, as in the example.",
+      "Groups are taken in the order of the sorted labels in `g`."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -128,25 +132,161 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known keys of kwAllPairsDunnTest",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.pAdjustMethod is given as null",
+        "message": "pAdjustMethod",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "pAdjustMethod": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values.",
+        "localized": {
+          "ja": {
+            "label": "応答変数の値",
+            "help": "応答変数の値。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pAdjustMethod",
+        "widget": "union-input",
+        "order": 3,
+        "label": "P-value adjustment",
+        "help": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整",
+            "help": "p 値の調整 (`pAdjust` を参照)。既定は `\"holm\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

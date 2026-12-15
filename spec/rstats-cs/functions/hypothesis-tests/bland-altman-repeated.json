@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Measurements by the first method.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Measurements by the second method (`\"varying\"`: paired with `x`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "subject",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "readonly (number | string)[]",
             "description": "The subject of each value of `x` (and of `y` unless `ySubject` is given).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -87,17 +87,30 @@
                 "required": false,
                 "tsType": "\"constant\" | \"varying\" | (string & {})",
                 "description": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the same on all of a subject's\noccasions, and the replicates of the two methods are not paired (`x` belongs to `subject`, `y` to `ySubject`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"varying\" or value == \"constant\"",
+                    "message": "options.trueValue must be one of \"varying\", \"constant\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ySubject",
@@ -106,18 +119,19 @@
                 "tsType": "readonly (number | string)[]",
                 "defaultExpression": "subject",
                 "description": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`).",
+                "conditional": "trueValue == \"constant\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "two",
@@ -126,18 +140,31 @@
                 "tsType": "number",
                 "default": 1.96,
                 "description": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.two must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mode",
@@ -145,17 +172,52 @@
                 "required": false,
                 "tsType": "1 | 2",
                 "description": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 2",
+                    "message": "options.mode must be >= 1 and <= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.mode must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.mode must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -163,17 +225,30 @@
                 "required": false,
                 "tsType": "\"anova\" | \"zou\" | (string & {})",
                 "description": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the limits; `\"zou\"`: Zou (2013), the\nmean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of\nthe limits. The two agree when every subject has the same number of pairs. `\"constant\"`: the estimates of both are\nthe same, and the intervals are given with either.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"anova\" or value == \"zou\"",
+                    "message": "options.method must be one of \"anova\", \"zou\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -182,18 +257,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`.",
+                "conditional": "trueValue == \"constant\" or method == \"zou\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -219,14 +307,18 @@
   },
   "semantics": {
     "summary": "Limits of agreement from repeated measurements per subject (Bland and Altman 1999, section 5, and 2007). Not an R\nfunction. The packages rStats.js follows have none; the values are those of R's aov used as the papers describe.\n\n- **`\"varying\"`** (the default): each subject is measured on several occasions, on each by both methods, and the\n  true value may change between occasions. The differences of the pairs are analysed by a one-way analysis of\n  variance by subject: the within-subject variance σ²_w = MSW, the between-subject variance σ²_b = (MSB − MSW)/m0\n  with m0 = (N² − Σ m_i²)/((n − 1)N) (m_i pairs of subject i, N in all, n subjects), set to 0 with a warning where it\n  is negative; the standard deviation of a difference is sqrt(σ²_b + σ²_w) and the mean difference that of all\n  the pairs.\n- **`\"constant\"`**: the true value of a subject does not change, and the replicates of the two methods are not\n  paired (their numbers may differ). The mean difference is the mean of the subjects' differences of means d̄_i;\n  the variance of a difference of single measurements is var(d̄_i) + (1 − mean(1/m_xi)) s²_xw + (1 − mean(1/m_yi))\n  s²_yw, with s²_xw, s²_yw the within-subject mean squares of x and y and m_xi, m_yi their numbers of replicates\n  (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).\n\nThe limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are\ndropped (`\"varying\"`: the pair). With `method` `\"zou\"` (`\"varying\"`) the estimates are Zou's (2013): the mean of the\nsubjects' mean differences d̄_i and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w the within-subject mean\nsquare of the differences), equal to the above when every subject has the same number of pairs.\n\nIntervals of the limits (`\"constant\"`, and `\"varying\"` with `\"zou\"`) are Zou's (2013) MOVER: the variance components\nget the chi-squared intervals of their degrees of freedom (n − 1 for var(d̄_i), N − n for a within-subject mean\nsquare of N values), combined into an interval [L, U] of their sum T; with z the normal quantile of `confLevel`,\nthe lower limit's interval is [lower − E₁, lower + E₂] and the upper's [upper − E₂, upper + E₁], E₁ =\nsqrt(z² var(d̄_i)/n + two² (√U − √T)²), E₂ = sqrt(z² var(d̄_i)/n + two² (√T − √L)²). They reproduce the paper's\nexamples (Tables 1 and 2) to its two decimals.",
-    "details": [],
+    "details": [
+      "The default for options.trueValue is \"varying\" and for options.method is \"anova\"; with \"anova\" no intervals of the limits are returned, while \"constant\" and \"zou\" give MOVER intervals at options.confLevel.",
+      "With \"varying\", a negative between-subject variance is set to 0 with a warning, and a subject's pairs are only the pairs with both values present.",
+      "With \"constant\", options.ySubject defaults to subject when y has the length of x; x and y need not have the same length, and a method without replicates contributes 0 to the variance.",
+      "options.mode 2 reverses the sign of the differences, so the mean difference and the limits change sign and their order.",
+      "Every option that is not given takes its default; options.confLevel defaults to 0.95 and options.two to 1.96."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -240,25 +332,492 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "subject does not have the length of x",
+        "message": "'subject' must have the length of 'x'",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              5.1
+            ],
+            [
+              5,
+              5.9,
+              5.4
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x and y (as pairs) have different lengths",
+        "message": "'x' and 'y' must have the same length (pairs)",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              5.1
+            ],
+            [
+              5,
+              5.9
+            ],
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.ySubject is given with the default trueValue \"varying\"",
+        "message": "'ySubject' is for trueValue",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              7.9,
+              8.4
+            ],
+            [
+              5,
+              5.9,
+              7.2,
+              7.8
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "ySubject": [
+                1,
+                1,
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fewer than 2 subjects are given",
+        "message": "at least 2 subjects are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6
+            ],
+            [
+              5,
+              5.9
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no subject has replicates with trueValue \"varying\", so the within-subject variance is not defined",
+        "message": "no subject has replicates",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6
+            ],
+            [
+              5,
+              5.9
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.confLevel is not strictly between 0 and 1",
+        "message": "'confLevel' must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              7.9,
+              8.4
+            ],
+            [
+              5,
+              5.9,
+              7.2,
+              7.8
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.trueValue is not one of \"varying\" or \"constant\"",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              7.9,
+              8.4
+            ],
+            [
+              5,
+              5.9,
+              7.2,
+              7.8
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "trueValue": "other"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.method is not \"anova\" or \"zou\"",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.2,
+              5.6,
+              7.9,
+              8.4
+            ],
+            [
+              5,
+              5.9,
+              7.2,
+              7.8
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "method": "other"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Method 1 measurements",
+        "help": "Measurements by the first method.",
+        "localized": {
+          "ja": {
+            "label": "方法 1 の測定値",
+            "help": "1 番目の方法による測定値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Method 2 measurements",
+        "help": "Measurements by the second method (`\"varying\"`: paired with `x`).",
+        "localized": {
+          "ja": {
+            "label": "方法 2 の測定値",
+            "help": "2 つ目の方法による測定値です (`\"varying\"`: `x` と対になります)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "subject",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Subject",
+        "help": "The subject of each value of `x` (and of `y` unless `ySubject` is given).",
+        "localized": {
+          "ja": {
+            "label": "被験者",
+            "help": "`x` の各値の被験者です (`ySubject` を指定しないときは `y` のものも)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.trueValue",
+        "widget": "union-input",
+        "order": 4,
+        "label": "True value",
+        "help": "`\"varying\"` (the default): the true value changes between a subject's occasions, and `x[i]`, `y[i]` are a pair\nmeasured on one occasion of subject `subject[i]`; `\"constant\"`: the true value is the same on all of a subject's\noccasions, and the replicates of the two methods are not paired (`x` belongs to `subject`, `y` to `ySubject`).",
+        "localized": {
+          "ja": {
+            "label": "真の値",
+            "help": "`\"varying\"` (既定): 真の値が被験者の測定機会ごとに変わり、`x[i]`、`y[i]` は被験者 `subject[i]` の\n1 つの機会に測った対です。`\"constant\"`: 真の値が被験者のすべての機会で同じで、2 つの方法の\n反復は対になっていません (`x` は `subject`、`y` は `ySubject` に属します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ySubject",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Subject of y",
+        "help": "`\"constant\"`: the subject of each value of `y` (default: `subject`, when `y` has the length of `x`).",
+        "localized": {
+          "ja": {
+            "label": "y の被験者",
+            "help": "`\"constant\"`: `y` の各値の被験者です (既定は、`y` が `x` と同じ長さのとき `subject`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.two",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Limit multiple",
+        "help": "The multiple of the standard deviation in the limits, positive. Default `1.96`.",
+        "localized": {
+          "ja": {
+            "label": "限界の倍数",
+            "help": "一致の限界での標準偏差の倍数で、正の数です。既定は `1.96`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mode",
+        "widget": "select",
+        "order": 7,
+        "label": "Difference direction",
+        "help": "`1` for the differences `x - y` (the default), `2` for `y - x`.",
+        "localized": {
+          "ja": {
+            "label": "差の向き",
+            "help": "差 `x - y` の場合は `1` (既定)、`y - x` の場合は `2` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Estimation method",
+        "help": "`\"varying\"`: the estimates. `\"anova\"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the\nvariance components of the one-way analysis of variance, without intervals of the limits; `\"zou\"`: Zou (2013), the\nmean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of\nthe limits. The two agree when every subject has the same number of pairs. `\"constant\"`: the estimates of both are\nthe same, and the intervals are given with either.",
+        "localized": {
+          "ja": {
+            "label": "推定方法",
+            "help": "`\"varying\"` の推定です。`\"anova\"` (既定): Bland と Altman (1999、2007) の、すべての対の平均と一元配置分散分析の分散成分で、限界の区間は出しません。`\"zou\"`: Zou (2013) の、被験者の平均の差の平均と分散 var(d̄_i) + (1 − mean(1/m_i)) s²_w で、限界の MOVER の区間を出します。すべての被験者の対の数が同じなら 2 つは一致します。`\"constant\"`: どちらでも推定は同じで、区間を出します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Confidence level",
+        "help": "Level of the intervals of the limits (Zou 2013), in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "限界の区間 (Zou 2013) の信頼水準で、(0, 1) の数です。既定は `0.95` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

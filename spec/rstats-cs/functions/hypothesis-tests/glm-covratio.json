@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult",
             "description": "Result returned by {@link glm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): number[]",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "COVRATIO of a generalized linear model, 1 / ((1 - h) ((d - 1 + t^2) / d)^p) with t the weighted working residual over\nsigma(i) sqrt(1 - h) (sigma(i) 1 for binomial and poisson).\nEquivalent to R's `covratio()`. As R 4.6, for a `glm` fit.",
-    "details": [],
+    "details": [
+      "The result is one COVRATIO value per observation, in the order of the data used to fit the model.",
+      "The formula is 1 / ((1 - h) ((d - 1 + t^2) / d)^p), where t is the weighted working residual divided by sigma(i) sqrt(1 - h).",
+      "sigma(i) is 1 for the binomial and poisson families, so t is the plain weighted working residual divided by sqrt(1 - h) in those cases.",
+      "The function is equivalent to R's covratio() for a glm fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -66,23 +69,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted GLM",
+        "help": "Result returned by {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめた GLM"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

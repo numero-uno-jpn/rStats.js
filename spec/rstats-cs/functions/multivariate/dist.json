@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Record<string, ArrayLike<unknown>> | readonly (readonly unknown[])[] | readonly unknown[]",
             "description": "Numeric vector, matrix (rows are observations), or data-frame-like object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "string",
                 "default": "euclidean",
                 "description": "Distance metric; a unique prefix is accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "p",
@@ -70,18 +71,31 @@
                 "tsType": "number",
                 "default": 2,
                 "description": "Minkowski power, required to be finite and positive when method is minkowski.",
+                "conditional": "method == \"minkowski\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.p must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "diag",
@@ -90,18 +104,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Store the diagonal display flag in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -110,18 +125,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Store the upper-triangle display flag in the result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "labels",
@@ -129,17 +145,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Labels for the observations (one per row).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -165,14 +182,18 @@
   },
   "semantics": {
     "summary": "Compute pairwise dissimilarities in lower-triangle column order. Equivalent to R's `dist()`.",
-    "details": [],
+    "details": [
+      "Distances are returned for every pair of observations in lower-triangle column order, so the result stores one value per unordered pair.",
+      "The default method is euclidean; method names may be abbreviated to any unique prefix.",
+      "The p option is used only when method is minkowski; for other methods it is ignored.",
+      "The diag and upper options only store display flags in the result and do not change the computed distances.",
+      "A matrix is read with rows as observations, and a data-frame-like object is read column by column."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -186,25 +207,250 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is minkowski and p is not finite or not positive",
+        "message": "distance(): invalid p",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "method": "minkowski",
+              "p": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is minkowski and p is NaN",
+        "message": "distance(): invalid p",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "method": "minkowski",
+              "p": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "labels is given with a length different from the number of rows",
+        "message": "labels must have one entry per row",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "labels": [
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data",
+        "help": "Numeric vector, matrix (rows are observations), or data-frame-like object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "数値ベクトル、行を観測値とする行列、または列を持つデータフレーム形式のオブジェクトです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "text-input",
+        "order": 2,
+        "label": "Distance method",
+        "help": "Distance metric; a unique prefix is accepted.",
+        "localized": {
+          "ja": {
+            "label": "距離尺度",
+            "help": "距離尺度です。一意に特定できる接頭辞を指定できます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.p",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Minkowski power",
+        "help": "Minkowski power, required to be finite and positive when method is minkowski.",
+        "localized": {
+          "ja": {
+            "label": "Minkowski のべき指数",
+            "help": "Minkowski のべき指数です。method が minkowski の場合は、有限かつ正でなければなりません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.diag",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Store diagonal flag",
+        "help": "Store the diagonal display flag in the result.",
+        "localized": {
+          "ja": {
+            "label": "対角表示フラグ",
+            "help": "結果に対角表示フラグを保存します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.upper",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Store upper-triangle flag",
+        "help": "Store the upper-triangle display flag in the result.",
+        "localized": {
+          "ja": {
+            "label": "上三角表示フラグ",
+            "help": "結果に上三角表示フラグを保存します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.labels",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Observation labels",
+        "help": "Labels for the observations (one per row).",
+        "localized": {
+          "ja": {
+            "label": "観測値ラベル",
+            "help": "観測値のラベルです (行ごとに 1 つ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -118,3 +118,15 @@
   関数では overload を式に書けない (aov では "formula" と書かれ照合不能)。照合の基準は例の 1〜3 呼び出しに限られ、配列の欄に
   基準の値がないと制約は照合不能。clean な main でも scaffold --check が runif・sampleInt・setSeed の 3 件で差を出す (f433886f の
   TSDoc の変更の後に scaffold を流していない、この作業とは別)。
+
+## 2026-12-15 (セッション 83) — A3 全件 (claude-haiku-5.5)
+
+- ユーザーの決定: haiku-5.5、上限 $3 (流すときは同時の 4 本の超過を見込み --budget 2.85)。923 関数すべて ok (切れ 0・失敗 0)、
+  $1.2964 + 埋め直し 7 関数 $0.006。答えは spec/rstats-cs/generated/llm-fill/ (git の外)。
+- 流す前に直した: 答えのファイル名が関数名だと anova/Anova・icc/ICC が macOS で 1 つになる → 仕様の場所の名前に。verify-claims が
+  仕様に直接書いた回の答えを探せなかった。
+- 流した後に直した: spec:validate の失敗 66 件 (8 関数)。(1) validate.mjs は `options` という名前の引数の選択肢しか入力欄として
+  認めていなかった (optimHess の control) → 選択肢を持つどの引数も。(2) データか選択肢を受ける引数 (zTest の y、rma の viOrOptions
+  など 7 関数) の選択肢も展開され、入力欄が二重になった → llm-fill の controlsOf は最後の選択肢の引数だけを展開、7 関数の
+  interface を戻して埋め直した。test-bootstrap の変異「保留の欄に LLM の値」は details がもう保留でないので保留に戻してから。
+- spec:validate 通過 (条件式 4779)。

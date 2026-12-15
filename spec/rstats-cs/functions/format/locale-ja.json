@@ -26,14 +26,17 @@
   },
   "semantics": {
     "summary": "The Japanese words of {@link format } and {@link print}: pass `{ locale: localeJa() }`.\nNot an R function.",
-    "details": [],
+    "details": [
+      "localeJa() takes no arguments and returns a FormatLocale holding the Japanese words used by format and print.",
+      "It is used by passing the result as the locale option, as in { locale: localeJa() }.",
+      "It is a helper for presentation only, not an R function, so it has no statistical counterpart.",
+      "The validation lines in src/format/ja.ts state no conditions, so the function throws nothing of its own."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +52,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

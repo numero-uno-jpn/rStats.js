@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Multivariate time series as a matrix of observations by variables (2 to 6 columns).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2 and value <= 6",
+                "message": "x must be >= 2 and <= 6",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +73,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Include an intercept when regressing the first series on the remaining series. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lshort",
@@ -70,18 +94,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Use the short lag-truncation rule (division by 100); false uses division by 30. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -107,14 +132,18 @@
   },
   "semantics": {
     "summary": "The Phillips-Ouliaris cointegration test (tseries' `po.test()`): x has 2 to 6 columns (variables) as rows of\nobservations; u = the residuals of the first column on the others (with an intercept when `demean`, default),\nZ = (n - 1)(rho - 1) - (lambda^2 - s^2) / (2 sum u_{t-1}^2 / (n - 1)^2) from u_t on u_{t-1}; lag trunc((n - 1)/100)\n(`lshort`) or trunc((n - 1)/30); p from Table Ib / Ia (clamped to [0.01, 0.15]).\nEquivalent to `tseries::po.test()` in R.",
-    "details": [],
+    "details": [
+      "The bounds on x (2 to 6) apply to the number of columns, not to the values of the elements; the observations are the rows.",
+      "The first column is regressed on the remaining columns; the intercept is included only when demean is true (default).",
+      "The lag truncation is trunc((n - 1)/100) when lshort is true (default) and trunc((n - 1)/30) when it is false.",
+      "The p-value is interpolated from the Phillips-Ouliaris tables and clamped to the interval [0.01, 0.15].",
+      "The result is equivalent to tseries::po.test() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -128,25 +157,189 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x has fewer than 2 or more than 6 columns",
+        "message": "poTest: x must have 2 to 6 columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the first column is an exact linear function of the remaining columns, so the cointegrating regression fits exactly",
+        "message": "poTest: the columns are collinear",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                8
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unknown option name is given",
+        "message": "unknown option 'foo' for poTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "Multivariate time series as a matrix of observations by variables (2 to 6 columns).",
+        "localized": {
+          "ja": {
+            "label": "データ行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.demean",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Include intercept",
+        "help": "Include an intercept when regressing the first series on the remaining series. Default true.",
+        "localized": {
+          "ja": {
+            "label": "切片を含める"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lshort",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Short lag truncation",
+        "help": "Use the short lag-truncation rule (division by 100); false uses division by 30. Default true.",
+        "localized": {
+          "ja": {
+            "label": "短いラグ切り捨て"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

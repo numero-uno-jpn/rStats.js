@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "AnovaEffectSizeModel",
             "description": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Partial effect sizes (default `true`). A table with a single term always gives the non-partial one (not so for\nmodels with error strata).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ci",
@@ -70,18 +71,19 @@
                 "tsType": "null | number",
                 "default": 0.95,
                 "description": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -90,18 +92,31 @@
                 "tsType": "(string & {}) | Alternative",
                 "defaultExpression": "greater",
                 "description": "`\"greater\"` (default: the interval is [lower, 1]), `\"two.sided\"` or `\"less\"` ([0, upper]).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"greater\" or value == \"two.sided\" or value == \"less\"",
+                    "message": "options.alternative must be one of \"greater\", \"two.sided\", \"less\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -127,14 +142,16 @@
   },
   "semantics": {
     "summary": "Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see\n{@link etaSquared}). Equivalent to `effectsize::epsilon_squared()` in R.",
-    "details": [],
+    "details": [
+      "Partial effect sizes are the default; a table with a single term always yields the non-partial value, except for models with error strata.",
+      "Setting ci to null omits the interval. The default level is 0.95.",
+      "With alternative \"greater\" (default) the interval is [lower, 1]; with \"less\" it is [0, upper]; with \"two.sided\" it is the two-sided interval."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -148,25 +165,160 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known epsilonSquared options",
+        "message": "unknown option 'foo' for epsilonSquared",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "anova",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        2.1,
+                        3.9,
+                        6.2,
+                        7.8,
+                        10.1,
+                        11.8
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "model",
+        "widget": "union-input",
+        "order": 1,
+        "label": "ANOVA table",
+        "help": "ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.",
+        "localized": {
+          "ja": {
+            "label": "分散分析表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.partial",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Partial effect sizes",
+        "help": "Partial effect sizes (default `true`). A table with a single term always gives the non-partial one (not so for\nmodels with error strata).",
+        "localized": {
+          "ja": {
+            "label": "部分効果量",
+            "help": "部分効果量を求めます (既定は `true`)。項が 1 つだけの表では、常に部分効果量ではない方が得られます (\n誤差層のあるモデルでは、この限りではありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ci",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準、または区間を求めない場合は `null`。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Alternative hypothesis",
+        "help": "`\"greater\"` (default: the interval is [lower, 1]), `\"two.sided\"` or `\"less\"` ([0, upper]).",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"greater\"` (既定: 区間は [lower, 1])、`\"two.sided\"`、または `\"less\"` (区間は [0, upper])。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

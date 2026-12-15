@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "- An n × k matrix (array of rows): the ratings of the k raters for each of the n subjects.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "\"oneway\" | \"twoway\" | (string & {})",
                 "defaultExpression": "oneway",
                 "description": "`\"oneway\"` (default; subjects are the only effect) or `\"twoway\"` (subjects and raters).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"oneway\" or value == \"twoway\"",
+                    "message": "options.model must be one of \"oneway\", \"twoway\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -70,18 +83,31 @@
                 "tsType": "\"agreement\" | \"consistency\" | (string & {})",
                 "defaultExpression": "consistency",
                 "description": "Two-way model: `\"consistency\"` (default) or `\"agreement\"` (rater differences count as disagreement).",
+                "conditional": "model == \"twoway\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"consistency\" or value == \"agreement\"",
+                    "message": "options.type must be one of \"consistency\", \"agreement\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "unit",
@@ -90,18 +116,31 @@
                 "tsType": "\"average\" | \"single\" | (string & {})",
                 "defaultExpression": "single",
                 "description": "`\"single\"` (default; the reliability of one rater) or `\"average\"` (of the mean of the k raters).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"single\" or value == \"average\"",
+                    "message": "options.unit must be one of \"single\", \"average\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r0",
@@ -110,18 +149,31 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The value of the coefficient under the null hypothesis. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= -1 and value < 1",
+                    "message": "options.r0 must be >= -1 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -130,18 +182,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -167,14 +232,18 @@
   },
   "semantics": {
     "summary": "Intraclass correlation coefficient with its F test and confidence interval (McGraw and Wong's forms).\nEquivalent to `irr::icc(ratings, model, type, unit, r0, conf.level)` in R. No missing values are allowed.",
-    "details": [],
+    "details": [
+      "Rows of the ratings matrix are subjects and columns are raters; at least 2 subjects and 2 raters are needed.",
+      "Every rating must be a finite number: missing values (NaN) and infinite values are rejected.",
+      "The type option only changes the result when model is \"twoway\"; it is ignored for \"oneway\".",
+      "The default r0 is 0, and r0 must lie in the half-open interval [-1, 1).",
+      "The confidence level must be strictly between 0 and 1, and the default is 0.95."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -188,25 +257,350 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the ratings matrix contains a missing value (NaN)",
+        "message": "contains missing values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the ratings matrix contains an infinite value",
+        "message": "contains infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "Infinity"
+                }
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the ratings matrix has fewer than 2 subjects or fewer than 2 raters",
+        "message": "at least 2 subjects and 2 raters are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "r0 is outside [-1, 1)",
+        "message": "'r0' must be in [-1, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "r0": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is not strictly between 0 and 1",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "model is not one of the listed choices",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "model": "threeway"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "model is given as null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "model": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "ratings",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Ratings matrix",
+        "help": "- An n × k matrix (array of rows): the ratings of the k raters for each of the n subjects.",
+        "localized": {
+          "ja": {
+            "label": "評定値行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.model",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Model",
+        "help": "`\"oneway\"` (default; subjects are the only effect) or `\"twoway\"` (subjects and raters).",
+        "localized": {
+          "ja": {
+            "label": "モデル",
+            "help": "`\"oneway\"` (既定。効果は被験者だけです)、または `\"twoway\"` (被験者と評定者)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Agreement type",
+        "help": "Two-way model: `\"consistency\"` (default) or `\"agreement\"` (rater differences count as disagreement).",
+        "localized": {
+          "ja": {
+            "label": "一致の種類",
+            "help": "二元配置モデルの場合: `\"consistency\"` (既定)、または `\"agreement\"` (評定者による差を不一致として数えます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.unit",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Rating unit",
+        "help": "`\"single\"` (default; the reliability of one rater) or `\"average\"` (of the mean of the k raters).",
+        "localized": {
+          "ja": {
+            "label": "評定の単位",
+            "help": "`\"single\"` (既定。1 人の評定者の信頼性)、または `\"average\"` (k 人の評定者の平均の信頼性)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r0",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Null hypothesis value",
+        "help": "The value of the coefficient under the null hypothesis. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "帰無仮説の値",
+            "help": "帰無仮説のもとでの係数の値です。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

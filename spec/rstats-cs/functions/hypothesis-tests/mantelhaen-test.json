@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly (readonly (readonly number[])[])[]",
             "description": "The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "strata must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -58,19 +70,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "correct",
@@ -79,18 +92,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Continuity correction (2 x 2 x K, asymptotic test). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "exact",
@@ -99,18 +113,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Exact conditional test (2 x 2 x K). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -119,18 +134,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval for the common odds ratio. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -156,14 +184,17 @@
   },
   "semantics": {
     "summary": "Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per\nstratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.",
-    "details": [],
+    "details": [
+      "The alternative, correct, exact and confLevel options are documented for 2 x 2 x K tables only; the applicability expressions cannot test the table shape, so they are marked always and the caller should ignore them for larger tables.",
+      "The default alternative is \"two.sided\"; partial names \"two\", \"l\" and \"g\" are accepted because the value is matched against the three full names and must match exactly one of them.",
+      "The continuity correction and the asymptotic chi-squared statistic apply to the 2 x 2 x K case; the exact test is a conditional test on the common odds ratio and requires integer counts whose total is below 2^53.",
+      "The default confidence level is 0.95 and must lie strictly between 0 and 1."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -177,25 +208,500 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the strata list is empty",
+        "message": "'x' must have at least one stratum",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a table has fewer than two rows or columns",
+        "message": "each dimension in table must be >= 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the strata do not all have the same number of rows and columns",
+        "message": "all strata must have the same dimensions",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  10,
+                  5
+                ],
+                [
+                  4,
+                  12
+                ]
+              ],
+              [
+                [
+                  8,
+                  6,
+                  1
+                ],
+                [
+                  5,
+                  9,
+                  2
+                ]
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an entry is negative or not finite",
+        "message": "all entries of 'x' must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  10,
+                  -5
+                ],
+                [
+                  4,
+                  12
+                ]
+              ],
+              [
+                [
+                  8,
+                  6
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a stratum has a total sample size below 2",
+        "message": "sample size in each stratum must be > 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  8,
+                  6
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the alternative is not one of the accepted names",
+        "message": "invalid alternative \"up\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  10,
+                  5
+                ],
+                [
+                  4,
+                  12
+                ]
+              ],
+              [
+                [
+                  8,
+                  6
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ],
+            {
+              "alternative": "up"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the confidence level is not strictly between 0 and 1",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  10,
+                  5
+                ],
+                [
+                  4,
+                  12
+                ]
+              ],
+              [
+                [
+                  8,
+                  6
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the exact test is requested with a non-integer count",
+        "message": "the exact test needs integer counts",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                [
+                  10.5,
+                  5
+                ],
+                [
+                  4,
+                  12
+                ]
+              ],
+              [
+                [
+                  8,
+                  6
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ],
+            {
+              "exact": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "strata",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Strata tables",
+        "help": "The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test).",
+        "localized": {
+          "ja": {
+            "label": "層の分割表",
+            "help": "K 個の層です。\nそれぞれ、行の配列として与えた I x J の度数表です (すべて同じ形である必要があります。I, J >= 2 で、漸近検定の場合は K >= 2 です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 2,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis (2 x 2 x K only). Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "対立仮説 (2 x 2 x K のみ)。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Common odds ratio differs from one (default)",
+            "localized": {
+              "ja": {
+                "help": "共通のオッズ比が 1 と異なる (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Common odds ratio is less than one",
+            "localized": {
+              "ja": {
+                "help": "共通のオッズ比が 1 未満"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Common odds ratio is greater than one",
+            "localized": {
+              "ja": {
+                "help": "共通のオッズ比が 1 より大きい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Abbreviation for two.sided",
+            "localized": {
+              "ja": {
+                "help": "two.sided の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation for less",
+            "localized": {
+              "ja": {
+                "help": "less の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation for greater",
+            "localized": {
+              "ja": {
+                "help": "greater の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Continuity correction",
+        "help": "Continuity correction (2 x 2 x K, asymptotic test). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "連続性補正",
+            "help": "連続性補正 (2 x 2 x K、漸近検定)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exact",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Exact conditional test",
+        "help": "Exact conditional test (2 x 2 x K). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "正確な条件付き検定",
+            "help": "正確な条件付き検定 (2 x 2 x K)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval for the common odds ratio. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "共通のオッズ比の区間の信頼水準。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "TableInput",
             "description": "Contingency table to flatten for display.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,41 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.rowVars must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.rowVars must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colVars",
@@ -67,17 +91,41 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.colVars must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.colVars must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -103,14 +151,18 @@
   },
   "semantics": {
     "summary": "A flat table: a contingency table of any dimension written as a matrix, some dimensions in the rows and the others\nin the columns. Equivalent to R's `ftable()`. For a table; dimensions in neither `rowVars` nor `colVars` are summed\nover.",
-    "details": [],
+    "details": [
+      "A dimension given in neither rowVars nor colVars is summed over.",
+      "By default, colVars is the last dimension of the table, or the dimensions left over from rowVars when rowVars is given.",
+      "By default, rowVars is every dimension not used for the columns.",
+      "Row and column indices vary with the last row variable fastest, as in the example (rows a x b with b fastest).",
+      "Each element of rowVars and colVars may be a dimension name or a 1-based dimension number; the check that no dimension is used twice applies to the combined list."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -124,25 +176,165 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a dimension appears in both rowVars and colVars",
+        "message": "a dimension is both a row and a column variable",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "rowVars": [
+                "a"
+              ],
+              "colVars": [
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that ftable does not recognise",
+        "message": "unknown option 'bogus' for ftable",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "Contingency table to flatten for display.",
+        "localized": {
+          "ja": {
+            "label": "分割表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rowVars",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Row variables",
+        "help": "The dimensions of the rows (names or 1-based numbers). Default: all but the column ones.",
+        "localized": {
+          "ja": {
+            "label": "行の変数",
+            "help": "行にする次元です (名前または 1 始まりの番号)。既定は列にする次元以外のすべてです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colVars",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Column variables",
+        "help": "The dimensions of the columns (names or 1-based numbers). Default: the last dimension, or the rest of `rowVars`.",
+        "localized": {
+          "ja": {
+            "label": "列の変数",
+            "help": "列にする次元です (名前または 1 始まりの番号)。既定は最後の次元、または `rowVars` の残りです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

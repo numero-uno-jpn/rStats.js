@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Number of draws (fractions are truncated, as in R).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "n must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The mean vector (length p).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Sigma",
@@ -60,17 +72,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "The covariance matrix (p x p, symmetric; only the lower triangle is read for 2 x 2, as R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -88,18 +100,19 @@
                 "tsType": "number",
                 "default": 0.000001,
                 "description": "Tolerance, relative to the largest eigenvalue, for a lack of positive definiteness of `Sigma` (default `1e-6`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +138,18 @@
   },
   "semantics": {
     "summary": "Random vectors from the multivariate normal distribution. Equivalent to R's `MASS::mvrnorm()`.\n\n`Sigma` is decomposed as `V diag(lambda) V'` and each draw is `mu + V diag(sqrt(lambda)) z` with `z` taken from\n`rnorm(n * p)` column by column (all `n` draws of the first component, then the second, ...), as in R. The values\ndepend on the signs of the eigenvectors: for 1 or 2 dimensions they are R's (LAPACK's closed form for 2 x 2), so the\ndraws equal R's under the same {@link setSeed }; for 3 or more dimensions rStats.js's eigenvectors may differ from\nLAPACK's in sign, and the draws then have R's distribution but not R's values.\n\nUnlike R, which returns a vector when `n` is 1, the result always has one row per draw. MASS's `empirical`\nargument is not offered.",
-    "details": [],
+    "details": [
+      "Sigma is decomposed as V diag(lambda) V', and each draw is mu + V diag(sqrt(lambda)) z, with z taken column by column from rnorm(n * p).",
+      "Fractional n is truncated before drawing, as in R; the result always has one row per draw, even when n is 1.",
+      "For 2 x 2 matrices only the lower triangle of Sigma is read, as in R; for 3 or more dimensions the eigenvector signs may differ from LAPACK, so values can differ from R while the distribution matches.",
+      "The tolerance tol is relative to the largest eigenvalue of Sigma; the default is 1e-6.",
+      "The empirical argument of MASS::mvrnorm() is not offered."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -143,25 +160,338 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "Sigma is not p x p, where p is the length of mu (a row length differs from p)",
+        "message": "incompatible arguments",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
+        "message": "'Sigma' is not positive definite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is 0",
+        "message": "non-conformable arguments",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is negative",
+        "message": "invalid arguments",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            -1,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an element of Sigma is not finite (infinite)",
+        "message": "'Sigma' must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                {
+                  "$num": "Infinity"
+                },
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "rows of Sigma have different lengths",
+        "message": "all rows of the matrix must have the same length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.tol is NaN or null",
+        "message": "missing value where TRUE/FALSE needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "tol": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of draws",
+        "help": "Number of draws (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "抽出数",
+            "help": "抽出する数 (R と同じく、小数は切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "mu",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Mean vector",
+        "help": "The mean vector (length p).",
+        "localized": {
+          "ja": {
+            "label": "平均ベクトル",
+            "help": "平均ベクトル (長さ p)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Sigma",
+        "widget": "matrix-picker",
+        "order": 3,
+        "label": "Covariance matrix",
+        "help": "The covariance matrix (p x p, symmetric; only the lower triangle is read for 2 x 2, as R).",
+        "localized": {
+          "ja": {
+            "label": "共分散行列",
+            "help": "共分散行列 (p x p、対称。2 x 2 のときは R と同じく下三角だけを読みます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Positive-definiteness tolerance",
+        "help": "Tolerance, relative to the largest eigenvalue, for a lack of positive definiteness of `Sigma` (default `1e-6`).",
+        "localized": {
+          "ja": {
+            "label": "正定値の許容値",
+            "help": "`Sigma` が正定値でないことに対する許容値。最大の固有値に対する相対値です (既定は `1e-6`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

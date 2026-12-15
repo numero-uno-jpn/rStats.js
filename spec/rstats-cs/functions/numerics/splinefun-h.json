@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -57,7 +61,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -65,7 +72,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -81,14 +87,17 @@
   },
   "semantics": {
     "summary": "The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of\nderivative (0 to 3; a fraction is truncated, as R does); linear outside the data. Equivalent to R's `splinefunH()`.\nExcept for the third derivative: on [x_i, x_{i+1}] it is the exact (6 m_i + 6 m_{i+1} - 12 delta) / h^2, with\nh = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The\norder of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).",
-    "details": [],
+    "details": [
+      "The order of derivative is given by the second argument or by the option deriv, from 0 to 3; a fraction is truncated.",
+      "Outside the range of x the spline is linear, using the end values and end slopes.",
+      "The third derivative on each interval is (6 m_i + 6 m_{i+1} - 12 delta) / h^2, with h = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, which differs from R, where h is divided only once.",
+      "The check that x is strictly increasing applies to the vector as a whole, so x must have no repeated or decreasing values, and y and m must have the same length as x."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -102,25 +111,137 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "y or m has a different length from x",
+        "message": "must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              2
+            ],
+            [
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is not strictly increasing (a repeated or decreasing value, or a difference that is not greater than zero)",
+        "message": "must be *strictly* increasing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Abscissa values",
+        "localized": {
+          "ja": {
+            "label": "x の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Function values",
+        "localized": {
+          "ja": {
+            "label": "関数値 y"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "m",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "Slopes",
+        "localized": {
+          "ja": {
+            "label": "傾き m"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

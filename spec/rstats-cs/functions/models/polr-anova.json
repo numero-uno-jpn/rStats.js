@@ -23,7 +23,22 @@
             "rest": true,
             "tsType": "PolrResult[]",
             "description": "Two or more nested fits, ordered from the smallest to the largest model.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fits must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -31,10 +46,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(...fits: PolrResult[]): PolrAnovaResult",
@@ -48,14 +60,17 @@
   },
   "semantics": {
     "summary": "Equivalent to R's `anova.polr()`.",
-    "details": [],
+    "details": [
+      "The fits must be ordered from the smallest to the largest model, and each must be nested in the next.",
+      "All fits must share the same response, rows, response levels, link, weights and offset; otherwise the call throws.",
+      "The comparison is sequential: each fit is tested against the fit before it, giving a likelihood-ratio chi-squared statistic and degrees of freedom for the added terms.",
+      "A single fit is rejected because an analysis of deviance needs at least two models to compare."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,25 +84,182 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a single polr fit is passed",
+        "message": "anova is not implemented for a single \"polr\" object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no fits are passed",
+        "message": "polrAnova requires at least two fits",
+        "kind": "Error",
+        "trigger": {
+          "arguments": []
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the smaller model contains a term that the larger model does not contain",
+        "message": "models are not nested",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ],
+                  "treatment": [
+                    "A",
+                    "A",
+                    "A",
+                    "B",
+                    "B",
+                    "B"
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ treatment",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ],
+                  "treatment": [
+                    "A",
+                    "A",
+                    "A",
+                    "B",
+                    "B",
+                    "B"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Nested model fits",
+        "help": "Two or more nested fits, ordered from the smallest to the largest model.",
+        "localized": {
+          "ja": {
+            "label": "入れ子モデルの当てはめ",
+            "help": "最小モデルから最大モデルの順に並べた、2 つ以上の入れ子の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

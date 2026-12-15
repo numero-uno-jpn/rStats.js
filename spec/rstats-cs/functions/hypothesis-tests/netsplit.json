@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NetmetaResult",
             "description": "Result returned by {@link netmeta}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; }",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "Direct and indirect evidence for each comparison (netmeta's `netsplit()`, back-calculation): the direct estimate (the\ninverse-variance pooling of the comparison's contrasts), the indirect one from the network estimate and the direct\none, their difference, and the direct evidence proportion v_network / v_direct. The comparisons are the pairs of\ntreatments in treatment order, \"first:second\", except that a pair with the reference group (the first treatment\nwhen the fit has none) is written \"other:reference\", as netmeta.\nEquivalent to `netmeta::netsplit()` in R.",
-    "details": [],
+    "details": [
+      "The first argument is the result returned by netmeta(); it supplies the network estimates and the direct contrasts used for the split.",
+      "The result holds, for each comparison, separate direct, indirect and comparison entries under the common and random-effects models (keys such as direct.common and indirect.random).",
+      "The direct evidence proportions are given as prop.random and prop.common, each an array with one value per comparison, computed as v_network / v_direct.",
+      "The warnings field lists conditions noted during the computation as strings. Comparisons are named \"first:second\" in treatment order, except that a comparison with the reference group is written \"other:reference\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +72,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Netmeta fit",
+        "help": "Result returned by {@link netmeta}.",
+        "localized": {
+          "ja": {
+            "label": "netmeta の当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

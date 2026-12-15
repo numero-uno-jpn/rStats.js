@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric sample; `NaN` values are omitted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": false,
             "tsType": "Sample | undefined",
             "description": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Two samples: standardize by the pooled standard deviation (default `true`) or by `sqrt((s1² + s2²)/2)`.",
+                "conditional": "y != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mu",
@@ -89,18 +90,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The difference (or mean) under the null hypothesis. Default `0`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "paired",
@@ -109,18 +111,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Paired samples: the effect size of the differences `x - y`. Default `false`.",
+                "conditional": "y != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ci",
@@ -129,18 +132,19 @@
                 "tsType": "null | number",
                 "default": 0.95,
                 "description": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -149,18 +153,31 @@
                 "tsType": "(string & {}) | Alternative",
                 "defaultExpression": "two.sided",
                 "description": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`: a one-sided interval is open on the other side.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"less\" or value == \"greater\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"less\", \"greater\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "adjust",
@@ -169,18 +186,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "{@link cohensD} only: apply Hedges' small-sample correction (the result is Hedges' g). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -206,14 +224,18 @@
   },
   "semantics": {
     "summary": "Cohen's d: the standardized difference of means of two samples (pooled or averaged standard deviation), of paired\nsamples, or of one sample against `mu`, with a confidence interval from the noncentral t distribution.\nEquivalent to `effectsize::cohens_d()` in R.\n\nAs effectsize, `warnings` has \"'y' is numeric but has only 2 unique values. ...\" where `y` has exactly 2 distinct\nvalues (a grouping variable is given as two samples here) and \"Missing values detected. NAs dropped.\" for `NaN`.",
-    "details": [],
+    "details": [
+      "With two samples, the default standardizes by the pooled standard deviation; setting pooledSd to false uses sqrt((s1² + s2²)/2) instead.",
+      "With paired set to true, the effect size is computed on the differences x - y using complete pairs; otherwise x is compared with mu, which defaults to 0.",
+      "The confidence interval comes from the noncentral t distribution; a one-sided interval is open on the other side.",
+      "NaN values in x and y are omitted before computation, and the function reports the warning \"Missing values detected. NAs dropped.\".",
+      "If y has exactly two distinct values, the result carries the warning \"'y' is numeric but has only 2 unique values. ...\", since a grouping variable is expected to be given as two samples instead."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -229,23 +251,196 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "First sample",
+        "help": "Numeric sample; `NaN` values are omitted.",
+        "localized": {
+          "ja": {
+            "label": "第1標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Second sample",
+        "help": "Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.",
+        "localized": {
+          "ja": {
+            "label": "第2標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pooledSd",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Pooled standard deviation",
+        "help": "Two samples: standardize by the pooled standard deviation (default `true`) or by `sqrt((s1² + s2²)/2)`.",
+        "localized": {
+          "ja": {
+            "label": "併合標準偏差",
+            "help": "2 標本の場合: 併合標準偏差で標準化します (既定は `true`)。それ以外の場合は `sqrt((s1² + s2²)/2)` で標準化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Null hypothesis value",
+        "help": "The difference (or mean) under the null hypothesis. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "帰無仮説の値",
+            "help": "帰無仮説のもとでの差 (または平均)。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Paired samples",
+        "help": "Paired samples: the effect size of the differences `x - y`. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある標本",
+            "help": "対応のある標本: 差 `x - y` の効果量です。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ci",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval, or `null` for no interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準、または区間を求めない場合は `null`。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Alternative hypothesis",
+        "help": "`\"two.sided\"` (default), `\"less\"` or `\"greater\"`: a one-sided interval is open on the other side.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"two.sided\"` (既定)、`\"less\"`、または `\"greater\"`: 片側の区間は、もう一方の側が開いた区間になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Hedges' small-sample correction",
+        "help": "{@link cohensD} only: apply Hedges' small-sample correction (the result is Hedges' g). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "Hedges の小標本補正",
+            "help": "{@link cohensD} のみ: Hedges の小標本補正を適用します (結果は Hedges の g になります)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "the significance level",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "alpha must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "beta",
@@ -41,17 +53,29 @@
             "required": true,
             "tsType": "number",
             "description": "one minus the power",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "beta must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "loghr",
@@ -60,17 +84,17 @@
             "required": true,
             "tsType": "number",
             "description": "the log hazard ratio b = log(λ2/λ1)",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "p1",
@@ -79,17 +103,29 @@
             "required": true,
             "tsType": "number",
             "description": "the proportion of patients in group 1",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "p1 must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "d",
@@ -98,17 +134,29 @@
             "required": true,
             "tsType": "number",
             "description": "the probability of observing an event",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 1",
+                "message": "d must be > 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(alpha: number, beta: number, loghr: number, p1: number, d: number): number",
@@ -122,14 +170,16 @@
   },
   "semantics": {
     "summary": "Sample size of the test of equality in a Cox proportional-hazards model (Chow, Shao and Wang 2003, sec. 7.3),\nH0: b = 0: n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d), unrounded (the total over both groups), b the log hazard\nratio, p1 the proportion of patients in group 1, d the probability of observing an event.\n\nEquivalent to `TrialSize::Cox.Equality()` in R.",
-    "details": [],
+    "details": [
+      "The result is the unrounded total sample size over both groups, n = (z_{1−α/2} + z_{1−β})² / (b² p1 (1 − p1) d), so callers must round up themselves if needed.",
+      "The log hazard ratio enters squared, so its sign does not change the result; loghr = 0 gives Infinity rather than an error, since only finiteness of loghr is validated.",
+      "Alpha and beta are checked for the open interval (0, 1), while d is checked for (0, 1] and p1 for the open interval (0, 1)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -140,25 +190,263 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "alpha is not strictly between 0 and 1",
+        "message": "'alpha' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0.2,
+            0.6931471805599453,
+            0.5,
+            0.8
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "beta is not strictly between 0 and 1",
+        "message": "'beta' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            1,
+            0.6931471805599453,
+            0.5,
+            0.8
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "loghr is not a finite number (NaN or infinite)",
+        "message": "'loghr' must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            {
+              "$num": "NaN"
+            },
+            0.5,
+            0.8
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "p1 is not strictly between 0 and 1",
+        "message": "'p1' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            0.6931471805599453,
+            1,
+            0.8
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "d is 0 (not a probability in (0, 1])",
+        "message": "'d' must be a probability in (0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            0.6931471805599453,
+            0.5,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "d is greater than 1",
+        "message": "'d' must be a probability in (0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            0.6931471805599453,
+            0.5,
+            1.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "alpha",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Significance level",
+        "help": "the significance level",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "beta",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Beta (1 − power)",
+        "help": "one minus the power",
+        "localized": {
+          "ja": {
+            "label": "β（1 − 検出力）",
+            "help": "1 − 検出力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "loghr",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Log hazard ratio",
+        "help": "the log hazard ratio b = log(λ2/λ1)",
+        "localized": {
+          "ja": {
+            "label": "対数ハザード比",
+            "help": "対数ハザード比 b = log(λ2/λ1)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "p1",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Proportion in group 1",
+        "help": "the proportion of patients in group 1",
+        "localized": {
+          "ja": {
+            "label": "群 1 の割合",
+            "help": "群 1 の患者の割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "d",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Event probability",
+        "help": "the probability of observing an event",
+        "localized": {
+          "ja": {
+            "label": "イベント確率",
+            "help": "イベントが観察される確率"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

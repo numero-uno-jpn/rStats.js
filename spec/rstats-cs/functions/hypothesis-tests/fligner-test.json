@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample | readonly Sample[]",
             "description": "An array of samples (each with at least one non-missing value, as R requires), or one sample with group\nlabels `g`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": false,
             "tsType": "readonly GroupLabel[] | undefined",
             "description": "Group labels, parallel to `x`.\n\nThere is also a formula form, `flignerTest(\"y ~ g\", data)` (next overload).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): ChisqStatTestResult",
@@ -74,17 +74,17 @@
             "required": true,
             "tsType": "string",
             "description": "`\"y ~ g\"` (one variable on each side).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -93,17 +93,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -125,19 +125,20 @@
                   "omit",
                   "fail"
                 ],
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -166,14 +167,17 @@
   },
   "semantics": {
     "summary": "Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`.\nFligner-Killeen test from a formula and a data frame. As R's `fligner.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
-    "details": [],
+    "details": [
+      "The test centres each group at its median, takes the absolute deviations, ranks them and computes the Fligner-Killeen chi-squared statistic with k - 1 degrees of freedom, where k is the number of groups.",
+      "The statistic and p-value in the example are returned as a ChisqStatTestResult.",
+      "With a formula, only the variables named in the formula count, so rows missing in any of them are dropped by default; naAction is ignored for vector input.",
+      "A group whose median is infinite gives undefined deviations, and the test then throws rather than returning a result."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -187,25 +191,287 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a group contains an infinite median, so some deviations are undefined",
+        "message": "a group has an infinite median",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                {
+                  "$num": "Infinity"
+                },
+                {
+                  "$num": "Infinity"
+                },
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "only one group is given, so all observations lie in the same group",
+        "message": "all observations are in the same group",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula form is used with naAction \"fail\" and a missing value is present in a formula variable",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ g",
+            {
+              "y": [
+                1,
+                null,
+                3,
+                4
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b"
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for flignerTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ g",
+            {
+              "y": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b"
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Samples",
+        "help": "An array of samples (each with at least one non-missing value, as R requires), or one sample with group\nlabels `g`.",
+        "localized": {
+          "ja": {
+            "label": "標本",
+            "help": "標本の配列 (R が要求するとおり、各標本には欠測でない値が少なくとも 1 つ必要です)、または群ラベル\n  `g` を付けた 1 つの標本。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x`.\n\nThere is also a formula form, `flignerTest(\"y ~ g\", data)` (next overload).",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "`x` と対応する群のラベルです。\n\n式を使う形式もあります: `flignerTest(\"y ~ g\", data)` (次のオーバーロード)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Formula",
+        "help": "`\"y ~ g\"` (one variable on each side).",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "`\"y ~ g\"` (左辺と右辺にそれぞれ 1 つの変数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 4,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 5,
+        "label": "Missing values",
+        "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing formula variables (default)",
+            "localized": {
+              "ja": {
+                "help": "式の変数に欠測がある行を除く (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error when missing values are present",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

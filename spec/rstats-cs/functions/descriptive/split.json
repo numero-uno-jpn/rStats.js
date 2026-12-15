@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Values or data-frame rows to partition into groups.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "f",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
             "description": "One grouping-label vector, or one label vector per grouping factor.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "With several factors, leave out the combinations without a row. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -88,18 +89,19 @@
                 "tsType": "string",
                 "default": ".",
                 "description": "The separator of the levels in the names of combinations. Default `\".\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -133,17 +135,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike>",
             "description": "Numeric values to partition into groups.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "f",
@@ -152,17 +154,17 @@
             "required": true,
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
             "description": "Group labels, or one label vector per grouping factor.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -179,18 +181,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "With several factors, leave out the combinations without a row. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -199,18 +202,19 @@
                 "tsType": "string",
                 "default": ".",
                 "description": "The separator of the levels in the names of combinations. Default `\".\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -243,7 +247,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly T[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -251,7 +258,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -261,7 +267,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -269,7 +278,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -287,18 +295,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "With several factors, leave out the combinations without a row. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -307,18 +316,19 @@
                 "tsType": "string",
                 "default": ".",
                 "description": "The separator of the levels in the names of combinations. Default `\".\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -348,14 +358,17 @@
   },
   "semantics": {
     "summary": "The values of `x` (or the rows of a data frame) divided into groups. Equivalent to R's `split(x, f, drop, sep)`.\n\n`f` is one array of group labels or an array of such arrays, one per factor. The result is a `Map` from the group's\nname to its values, in R's order: with one factor its levels; with several every combination of their levels (the\nfirst factor varying fastest), named by joining the levels with `sep`, the empty ones included unless `drop`.\nValues whose label is missing are left out.\nSplit a typed numeric vector into groups.",
-    "details": [],
+    "details": [
+      "With one grouping factor the result has one entry per level, keyed by the level name; with several factors it has one entry per combination of levels, named by joining the levels with `sep` and with the first factor varying fastest.",
+      "Combinations without any row are kept as empty groups unless `drop` is true, and rows whose label is missing are left out of every group.",
+      "A data frame input yields a Map of data frames holding the selected rows; a numeric array (Float64Array) yields a Map of plain number arrays.",
+      "The default separator is \".\"; the group names must be unique after joining, so a separator that makes two combinations share a name is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -369,25 +382,162 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x is neither an array nor a data frame (a non-object or null value)",
+        "message": "x must be an array or a data frame",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "with several factors, two combinations of levels join to the same group name with the separator",
+        "message": "the group names joined with '.' are not unique",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              [
+                "a",
+                "a.b"
+              ],
+              [
+                "b.c",
+                "c"
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Values to split",
+        "help": "Values or data-frame rows to partition into groups.",
+        "localized": {
+          "ja": {
+            "label": "分割する値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "f",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Grouping labels",
+        "help": "One grouping-label vector, or one label vector per grouping factor.",
+        "localized": {
+          "ja": {
+            "label": "グループラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.drop",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Drop empty groups",
+        "help": "With several factors, leave out the combinations without a row. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "空の組み合わせを除く",
+            "help": "複数の因子があるとき、行がない組み合わせを除きます。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sep",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Level separator",
+        "help": "The separator of the levels in the names of combinations. Default `\".\"`.",
+        "localized": {
+          "ja": {
+            "label": "水準の区切り文字",
+            "help": "組み合わせの名前で水準をつなぐ区切り文字です。既定は `\".\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

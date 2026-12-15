@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The lower limits (−Infinity allowed).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "upper",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The upper limits (Infinity allowed).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "df",
@@ -60,17 +60,29 @@
             "required": true,
             "tsType": "number",
             "description": "The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "df must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -87,17 +99,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity in qmvt, as mvtnorm, and\nan error in qmvnorm, as mvtnorm).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigma",
@@ -105,17 +118,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "abseps",
@@ -124,18 +138,19 @@
                 "tsType": "number",
                 "default": 0.000001,
                 "description": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxpts",
@@ -144,18 +159,19 @@
                 "tsType": "number",
                 "default": 1000000,
                 "description": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -181,14 +197,18 @@
   },
   "semantics": {
     "summary": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated). Equivalent to `mvtnorm::pmvt()` in R.",
-    "details": [],
+    "details": [
+      "The result is deterministic, computed with a randomised lattice rule that uses fixed shifts, and reports an estimated absolute error.",
+      "Infinite lower or upper limits are allowed, and a singular correlation matrix is accepted.",
+      "df equal to 0 or Infinity gives the normal distribution, as in mvtnorm.",
+      "If both corr and sigma are given, sigma is ignored with a warning; sigma is standardised to a correlation using the SDs to scale the limits.",
+      "With neither corr nor sigma, the identity matrix is used."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -202,25 +222,232 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "df is negative or NaN (null is converted to NaN)",
+        "message": "pmvt: 'df' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            -1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for pmvt",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            5,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "lower",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Lower limits",
+        "help": "The lower limits (−Infinity allowed).",
+        "localized": {
+          "ja": {
+            "label": "下限",
+            "help": "下限 (−Infinity も可)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "upper",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Upper limits",
+        "help": "The upper limits (Infinity allowed).",
+        "localized": {
+          "ja": {
+            "label": "上限",
+            "help": "上限 (Infinity も可)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "df",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Degrees of freedom",
+        "help": "The degrees of freedom (Infinity or 0 gives the normal, as mvtnorm).",
+        "localized": {
+          "ja": {
+            "label": "自由度",
+            "help": "自由度 (Infinity または 0 の場合は、mvtnorm と同じく正規分布になります)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.corr",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Correlation matrix",
+        "help": "The correlation matrix (array of rows); give this or `sigma` (with both, `sigma` is ignored with a warning, as\nmvtnorm; with neither, the identity in pmvnorm and pmvt and the one-dimensional identity in qmvt, as mvtnorm, and\nan error in qmvnorm, as mvtnorm).",
+        "localized": {
+          "ja": {
+            "label": "相関行列",
+            "help": "相関行列 (行の配列)。これまたは `sigma` のどちらかを指定します (両方を指定すると、mvtnorm と同じく警告つきで `sigma` は無視されます。どちらも指定しないと、pmvnorm と pmvt では単位行列、qmvt では 1 次元の単位行列で (mvtnorm と同じ)、qmvnorm ではエラーです (mvtnorm と同じ))。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Covariance matrix",
+        "help": "The covariance matrix (array of rows), standardised to a correlation with the limits divided by the SDs.",
+        "localized": {
+          "ja": {
+            "label": "共分散行列",
+            "help": "共分散行列 (行の配列)。限界を標準偏差で割って、相関行列に標準化されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.abseps",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Absolute error",
+        "help": "Absolute error tolerance (3.5 standard errors). Default 1e-6 (1e-5 for qmvt and qmvnorm).",
+        "localized": {
+          "ja": {
+            "label": "絶対誤差",
+            "help": "絶対誤差の許容値 (標準誤差の 3.5 倍)。既定は 1e-6 (qmvt と qmvnorm では 1e-5)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxpts",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum points",
+        "help": "Maximum number of points per shift (at least 64 are used). Default 1e6 / 12 (about 83,000).",
+        "localized": {
+          "ja": {
+            "label": "最大点数",
+            "help": "1 つのシフトあたりの点の最大数 (少なくとも 64 が使われます)。既定は 1e6 / 12 (約 83,000)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

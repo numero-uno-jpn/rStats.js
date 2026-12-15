@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "the total sample size",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "n must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "timeUnit",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "number",
             "description": "the total study length T",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "gVec",
@@ -60,17 +72,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "the proportion of the sample size in each stratum",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "gVec must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "PVec",
@@ -79,17 +103,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "the proportion of each stratum in treatment group 1",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "PVec must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "HR",
@@ -98,17 +134,17 @@
             "required": true,
             "tsType": "number",
             "description": "the hazard ratio of group 1 to group 0",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lambda0Vec",
@@ -117,17 +153,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "the hazard of group 0 in each stratum",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -145,18 +181,19 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -182,14 +219,17 @@
   },
   "semantics": {
     "summary": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for\nwhich Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN\nwith a warning (a negative sample size before 1.35.1).\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
-    "details": [],
+    "details": [
+      "The power is obtained by solving the Palta and Amini formula exactly, so the result is a continuous function of n and is not rounded up to an integer sample size.",
+      "The default alpha is 0.05, and alpha is one-sided, as in Palta and Amini's formula and in R.",
+      "The function is equivalent to powerSurvEpi::power.stratify() in R, but it does not use an optimizer, so it does not return a point on a plateau or stop at the search bounds 0.001 or 0.999.",
+      "When timeUnit is below 1, the entry period T - 1 is negative; if the sum of g P (1 - P) V is then not positive, the call throws instead of returning NaN as R does."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -200,25 +240,241 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is zero or negative",
+        "message": "powerStratify: 'n' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            1.25,
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            0.5235602094240838,
+            [
+              2.303,
+              1.139
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the sum of g P (1 - P) V is not positive, for example when timeUnit is below 1 so that the entry period is negative",
+        "message": "powerStratify:",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            146,
+            0.5,
+            [
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.5
+            ],
+            0.5235602094240838,
+            [
+              2.303,
+              1.139
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Total sample size",
+        "help": "the total sample size",
+        "localized": {
+          "ja": {
+            "label": "全体の標本サイズ",
+            "help": "全体の標本サイズ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "timeUnit",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Study length",
+        "help": "the total study length T",
+        "localized": {
+          "ja": {
+            "label": "試験の全期間",
+            "help": "試験の全期間 T"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "gVec",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Stratum sample proportions",
+        "help": "the proportion of the sample size in each stratum",
+        "localized": {
+          "ja": {
+            "label": "各層の標本サイズの割合",
+            "help": "各層の標本サイズの割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "PVec",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Group 1 proportion per stratum",
+        "help": "the proportion of each stratum in treatment group 1",
+        "localized": {
+          "ja": {
+            "label": "各層の処置群 1 の割合",
+            "help": "各層で処置群 1 に属する割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "HR",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Hazard ratio",
+        "help": "the hazard ratio of group 1 to group 0",
+        "localized": {
+          "ja": {
+            "label": "ハザード比",
+            "help": "群 1 の群 0 に対するハザード比"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lambda0Vec",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Group 0 hazard per stratum",
+        "help": "the hazard of group 0 in each stratum",
+        "localized": {
+          "ja": {
+            "label": "各層の群 0 のハザード",
+            "help": "各層の群 0 のハザード"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Type I error rate",
+        "help": "The type I error rate (one-sided in Palta and Amini's formula, as R). Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "第1種の過誤の確率",
+            "help": "第 1 種の過誤の確率です (Palta と Amini の式では R と同じく片側)。既定値は 0.05 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

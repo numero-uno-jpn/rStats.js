@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "b",
@@ -41,17 +41,17 @@
             "required": false,
             "tsType": "undefined",
             "description": "Omit (or pass `undefined`) to compute the inverse.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "number",
                 "defaultExpression": "Number.EPSILON",
                 "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -113,17 +114,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "b",
@@ -132,17 +133,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
             "description": "The right-hand side vector, with as many elements as `a` has rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -159,18 +160,19 @@
                 "tsType": "number",
                 "defaultExpression": "Number.EPSILON",
                 "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -206,17 +208,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "b",
@@ -225,17 +227,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "The right-hand side matrix (array of rows), with as many rows as `a`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -252,18 +254,19 @@
                 "tsType": "number",
                 "defaultExpression": "Number.EPSILON",
                 "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -297,17 +300,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "b",
@@ -316,17 +319,17 @@
             "required": false,
             "tsType": "VectorOrMatrix | undefined",
             "description": "The right-hand side, a vector or a matrix. Omit to compute the inverse.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -343,18 +346,19 @@
                 "tsType": "number",
                 "defaultExpression": "Number.EPSILON",
                 "description": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -384,14 +388,17 @@
   },
   "semantics": {
     "summary": "Inverse of a square matrix. Equivalent to R's `solve(a)`.\n\nUses an LU decomposition with partial pivoting. Throws if the matrix is exactly singular or if its estimated\nreciprocal condition number is below `tol` (the check is skipped for matrices with `NaN` or infinite values).\nSolves the linear system `a x = b` for a vector `b`, as R's `solve(a, b)`.\n\nThrows if `a` is exactly singular or its estimated reciprocal condition number is below `tol`.\nSolves the linear system `a x = b` for a matrix `b`.\nSolves the linear system `a x = b`, or inverts `a` when `b` is omitted.",
-    "details": [],
+    "details": [
+      "Omitting `b` (or passing `undefined`) returns the inverse of `a` as an array of rows; a vector `b` returns a vector, and a matrix `b` returns an array of rows.",
+      "The singularity check uses the estimated reciprocal condition number in the one norm; a value of `tol` of 0 or less disables it.",
+      "The reciprocal condition check is skipped for matrices containing `NaN` or infinite values.",
+      "`options.tol` defaults to `Number.EPSILON`."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -402,25 +409,267 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "b is null (R's NA)",
+        "message": "'b' is null (R's NA)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a is not square",
+        "message": "must be square",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "b has a row count different from the order of a",
+        "message": "is not compatible with a",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a is exactly singular",
+        "message": "the system is exactly singular",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "tol is NaN",
+        "message": "'tol' must not be NaN",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            {
+              "$undefined": true
+            },
+            {
+              "tol": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a is nonsingular but its estimated reciprocal condition number is below tol",
+        "message": "the system is computationally singular",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4.0000000001
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "a",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Matrix a",
+        "help": "A square matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "行列 a",
+            "help": "正方行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "b",
+        "widget": "non-input",
+        "order": 2,
+        "label": "Right-hand side b",
+        "help": "Omit (or pass `undefined`) to compute the inverse.",
+        "localized": {
+          "ja": {
+            "label": "右辺 b",
+            "help": "省略する (または `undefined` を渡す) と、逆行列を計算します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Singularity tolerance",
+        "help": "Tolerance for detecting singularity: throws if the estimated reciprocal condition number (one norm) is\nsmaller than this. A value of 0 or less disables the check. Default: `Number.EPSILON`.",
+        "localized": {
+          "ja": {
+            "label": "特異性の許容誤差",
+            "help": "特異性を検出するための許容誤差です。推定された逆数の条件数 (1-ノルム) が\nこれより小さい場合は例外を投げます。0 以下の値では検査しません。既定: `Number.EPSILON` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

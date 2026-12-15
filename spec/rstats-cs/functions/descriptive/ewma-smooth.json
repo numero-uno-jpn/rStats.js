@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Time or observation-order values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Measurements to smooth, parallel to `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,31 @@
                 "tsType": "number",
                 "default": 0.2,
                 "description": "The smoothing parameter (default 0.2).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.lambda must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -88,17 +101,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The starting value (default: the first y in the order of x).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -124,14 +138,17 @@
   },
   "semantics": {
     "summary": "EWMA smoothing of y in the order of x. It computes `z_t = lambda y_t + (1 - lambda) z_{t-1}` from `z_0 = start`.\nA lambda outside [0, 1] is an error, as in qcc.\n\nEquivalent to `qcc::ewmaSmooth()` in R.",
-    "details": [],
+    "details": [
+      "The smoothing recursion runs in the order of x, with z_0 set to start, which defaults to the first y in that order.",
+      "lambda defaults to 0.2; the bounds 0 and 1 are inclusive.",
+      "x and y must be parallel vectors of equal length; they are passed through naNumbers before the length check.",
+      "The bounds on lambda are checked with a negated comparison, so a NaN lambda is rejected with the same message as an out-of-range value."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,25 +162,225 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x and y have different lengths",
+        "message": "x and y must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lambda is greater than 1",
+        "message": "lambda parameter must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "lambda": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lambda is less than 0",
+        "message": "lambda parameter must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "lambda": -0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lambda is NaN",
+        "message": "lambda parameter must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "lambda": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Order values",
+        "help": "Time or observation-order values.",
+        "localized": {
+          "ja": {
+            "label": "順序の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Measurements",
+        "help": "Measurements to smooth, parallel to `x`.",
+        "localized": {
+          "ja": {
+            "label": "測定値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Smoothing parameter",
+        "help": "The smoothing parameter (default 0.2).",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ",
+            "help": "平滑化パラメータです (既定は 0.2)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Starting value",
+        "help": "The starting value (default: the first y in the order of x).",
+        "localized": {
+          "ja": {
+            "label": "開始値",
+            "help": "開始値です (既定は、x の順で最初の y)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

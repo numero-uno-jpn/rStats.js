@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric predictor or time values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric response values corresponding to `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,31 @@
                 "tsType": "\"cv\" | number",
                 "default": "cv",
                 "description": "`\"cv\"` (default): the span chosen at each point by cross-validation; or a fixed span in [0, 1].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.span must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bass",
@@ -89,18 +102,31 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "Bass enhancement in [0, 10]: larger values give smoother curves (with span \"cv\"). Default `0`.",
+                "conditional": "span == \"cv\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 10",
+                    "message": "options.bass must be >= 0 and <= 10",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "wt",
@@ -108,17 +134,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Weights of the observations. Default: equal.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "periodic",
@@ -127,18 +154,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "x is periodic with period 1 (x must lie in [0, 1]). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -164,14 +192,18 @@
   },
   "semantics": {
     "summary": "Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.\nObservations with a missing or infinite value are left out with R's warning. The\nresult has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `\"cv\"` the\nresult differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.",
-    "details": [],
+    "details": [
+      "Observations with a missing or infinite x or y value are dropped, with R's warning, before smoothing.",
+      "The result has one entry per unique x, in increasing x order; observations sharing an x are ordered by y and their fits are averaged.",
+      "With tied x and span \"cv\" the result differs from R, because R's cross-validation with ties was not found; use a fixed span for such data.",
+      "The default span is \"cv\"; bass applies only when the span is chosen by cross-validation.",
+      "Weights default to equal weights when options.wt is undefined."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -185,25 +217,311 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "span is a string other than \"cv\", or a number outside [0, 1]",
+        "message": "'span' must be between 0 and 1.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "span": "auto"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "span is a number greater than 1",
+        "message": "'span' must be between 0 and 1.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "span": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the weights vector length differs from the number of observations",
+        "message": "number of weights must match number of observations.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "wt": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "periodic is true and some finite x lies outside [0, 1]",
+        "message": "'x' must be between 0 and 1 for periodic smooth",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0.5,
+              1.5,
+              0.8
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "periodic": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "every observation has a missing or infinite value, so none is left",
+        "message": "no finite observations",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "Infinity"
+              }
+            ],
+            [
+              1,
+              2
+            ],
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Predictor",
+        "help": "Numeric predictor or time values.",
+        "localized": {
+          "ja": {
+            "label": "説明変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Response",
+        "help": "Numeric response values corresponding to `x`.",
+        "localized": {
+          "ja": {
+            "label": "応答変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.span",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Span",
+        "help": "`\"cv\"` (default): the span chosen at each point by cross-validation; or a fixed span in [0, 1].",
+        "localized": {
+          "ja": {
+            "label": "スパン",
+            "help": "`\"cv\"` (既定) は、各点でのスパンをクロスバリデーションで選びます。または [0, 1] の範囲の固定のスパンです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bass",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Bass enhancement",
+        "help": "Bass enhancement in [0, 10]: larger values give smoother curves (with span \"cv\"). Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "バス強調",
+            "help": "[0, 10] の範囲の bass 強調です。大きいほど曲線が滑らかになります (スパンが \"cv\" のとき)。既定は `0` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.wt",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Observation weights",
+        "help": "Weights of the observations. Default: equal.",
+        "localized": {
+          "ja": {
+            "label": "観測の重み",
+            "help": "観測値の重みです。既定は等しい重みです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.periodic",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Periodic x",
+        "help": "x is periodic with period 1 (x must lie in [0, 1]). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "周期的な x",
+            "help": "x が周期 1 の周期的な値です (x は [0, 1] の範囲にあること)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

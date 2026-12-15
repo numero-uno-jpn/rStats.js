@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly [number, number, number]",
                 "description": "Nonseasonal ARIMA orders [p, d, q].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seasonal",
@@ -67,17 +68,18 @@
                 "required": false,
                 "tsType": "readonly [number, number, number]",
                 "description": "Seasonal ARIMA orders [P, D, Q].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "frequency",
@@ -86,18 +88,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Seasonal period of the time series.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeMean",
@@ -106,18 +121,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Whether to include a mean when no differencing is applied.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "delta",
@@ -126,18 +142,19 @@
                 "tsType": "number",
                 "default": 0.01,
                 "description": "Prediction-variance convergence threshold; a negative value requests the exact likelihood.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -163,14 +180,18 @@
   },
   "semantics": {
     "summary": "stats' `arima0()`: an ARIMA model by maximum likelihood of the differenced series (no diffuse prior; the mean with\n`includeMean` when d + D = 0), with R's fast recursions once the prediction variance is within `delta` of its limit\n(default 0.01, as R; a negative delta gives the exact likelihood, equal to arima's). Log 84, 87.\nEquivalent to R's `arima0()`.",
-    "details": [],
+    "details": [
+      "The model is fitted by maximum likelihood to the differenced series, with no diffuse prior on the initial state.",
+      "The mean is included only when no differencing is applied (d + D = 0); includeMean is ignored otherwise.",
+      "Once the prediction variance is within delta of its limit, R's fast recursions are used; missing values in x force the exact likelihood instead.",
+      "A negative delta requests the exact likelihood, which gives the same result as arima.",
+      "The frequency option must be strictly positive; the default is 1."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -184,25 +205,240 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is zero or negative",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "frequency is NaN",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "frequency": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for arima0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.",
+        "localized": {
+          "ja": {
+            "label": "時系列データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "tuple-input",
+        "order": 2,
+        "label": "Nonseasonal order (p, d, q)",
+        "help": "Nonseasonal ARIMA orders [p, d, q].",
+        "localized": {
+          "ja": {
+            "label": "非季節次数 (p, d, q)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seasonal",
+        "widget": "tuple-input",
+        "order": 3,
+        "label": "Seasonal order (P, D, Q)",
+        "help": "Seasonal ARIMA orders [P, D, Q].",
+        "localized": {
+          "ja": {
+            "label": "季節次数 (P, D, Q)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Seasonal period",
+        "help": "Seasonal period of the time series.",
+        "localized": {
+          "ja": {
+            "label": "季節周期"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeMean",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Include mean",
+        "help": "Whether to include a mean when no differencing is applied.",
+        "localized": {
+          "ja": {
+            "label": "平均を含める"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.delta",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Convergence threshold",
+        "help": "Prediction-variance convergence threshold; a negative value requests the exact likelihood.",
+        "localized": {
+          "ja": {
+            "label": "収束閾値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

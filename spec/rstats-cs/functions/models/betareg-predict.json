@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "BetaregResult",
             "description": "Result returned by {@link betareg}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "New data (default: the rows of the fit).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -77,18 +78,19 @@
                   "parameters",
                   "probability"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "at",
@@ -97,18 +99,19 @@
                 "tsType": "number | readonly number[]",
                 "default": 0.5,
                 "description": "Where `\"density\"`, `\"probability\"` and `\"quantile\"` are evaluated (default 0.5).",
+                "conditional": "type == \"density\" or type == \"probability\" or type == \"quantile\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "elementwise",
@@ -116,17 +119,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "One value of `at` per row (a vector) or every value at every row (a matrix of rows x at). Default: per row when\n`at` has as many values as there are rows, else the matrix (as R).",
+                "conditional": "type == \"density\" or type == \"probability\" or type == \"quantile\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -152,14 +156,18 @@
   },
   "semantics": {
     "summary": "Predictions of a {@link betareg} fit: means, linear predictors, precisions, variances, or the density,\ndistribution function or quantiles of the fitted beta distributions. Equivalent to\n`betareg::predict.betareg()` in R.",
-    "details": [],
+    "details": [
+      "Without newdata, predictions are made for the rows of the fitted data.",
+      "The default type is \"response\"; at defaults to 0.5 and is used only by \"density\", \"probability\" and \"quantile\".",
+      "When at has as many values as there are rows, or elementwise is true, one value per row is used and a number[] is returned for one-value results; otherwise every value of at is evaluated at every row and a number[][] (rows x at) is returned.",
+      "Type \"parameters\" returns one row [mu, phi] per observation.",
+      "Factor predictors in newdata must use levels seen when fitting."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector-or-rows",
@@ -170,25 +178,439 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "type is not one of the listed prediction types",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "betareg",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    0.21,
+                    0.35,
+                    0.3,
+                    0.52,
+                    0.48,
+                    0.66,
+                    0.6,
+                    0.81
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "median"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "elementwise evaluation is requested and at has neither one value nor one value per row",
+        "message": "'at' must have one value per row for elementwise evaluation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "betareg",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    0.21,
+                    0.35,
+                    0.3,
+                    0.52,
+                    0.48,
+                    0.66,
+                    0.6,
+                    0.81
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "quantile",
+              "at": [
+                0.1,
+                0.2,
+                0.3
+              ],
+              "elementwise": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newdata contains a factor level not present in the fitted data",
+        "message": "factor g has new level c",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "betareg",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    0.21,
+                    0.35,
+                    0.3,
+                    0.52,
+                    0.48,
+                    0.66,
+                    0.6,
+                    0.81
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "a",
+                    "a",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "g": [
+                  "c"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of rows of newdata cannot be determined",
+        "message": "cannot determine the number of rows in newdata",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "betareg",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    0.21,
+                    0.35,
+                    0.3,
+                    0.52,
+                    0.48,
+                    0.66,
+                    0.6,
+                    0.81
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {}
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link betareg}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "New data",
+        "help": "New data (default: the rows of the fit).",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "新しいデータです (既定: 当てはめに使った行)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Prediction type",
+        "help": "`\"response\"` (the mean, default), `\"link\"`, `\"precision\"`, `\"variance\"`, `\"parameters\"` (rows of [mu, phi]),\n`\"density\"`, `\"probability\"` or `\"quantile\"` (at `at`).",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"response\"` (平均、既定)、`\"link\"`、`\"precision\"`、`\"variance\"`、`\"parameters\"` ([mu, phi] の行)、`\"density\"`、`\"probability\"`、または `\"quantile\"` (`at` で) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Linear predictor of the mean",
+            "localized": {
+              "ja": {
+                "help": "平均の線形予測子"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Predicted mean (default)",
+            "localized": {
+              "ja": {
+                "help": "予測平均 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "density",
+            "help": "Beta density evaluated at given values",
+            "localized": {
+              "ja": {
+                "help": "指定位置でのベータ密度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "quantile",
+            "help": "Beta quantiles at given probabilities",
+            "localized": {
+              "ja": {
+                "help": "指定確率でのベータ分位点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "precision",
+            "help": "Fitted precision parameter",
+            "localized": {
+              "ja": {
+                "help": "当てはめた精度パラメータ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "variance",
+            "help": "Variance of the fitted beta distribution",
+            "localized": {
+              "ja": {
+                "help": "当てはめたベータ分布の分散"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "parameters",
+            "help": "Rows of mean and precision pairs",
+            "localized": {
+              "ja": {
+                "help": "平均と精度の組の行"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probability",
+            "help": "Beta distribution function at given values",
+            "localized": {
+              "ja": {
+                "help": "指定位置でのベータ分布関数"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.at",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Evaluation points",
+        "help": "Where `\"density\"`, `\"probability\"` and `\"quantile\"` are evaluated (default 0.5).",
+        "localized": {
+          "ja": {
+            "label": "評価位置",
+            "help": "`\"density\"`、`\"probability\"`、`\"quantile\"` を評価する位置です (既定は 0.5)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.elementwise",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Elementwise evaluation",
+        "help": "One value of `at` per row (a vector) or every value at every row (a matrix of rows x at). Default: per row when\n`at` has as many values as there are rows, else the matrix (as R).",
+        "localized": {
+          "ja": {
+            "label": "要素ごとの評価",
+            "help": "行ごとに `at` の値を 1 つ (ベクトル) 使うか、すべての行ですべての値を使う (行 x at の行列) かです。既定: `at` の値の数が行数と同じなら行ごと、そうでなければ行列です (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

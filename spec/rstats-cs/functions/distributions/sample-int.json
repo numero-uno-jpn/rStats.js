@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Number of candidates: a non-negative number up to 4.5e15 (2^52, as R); below 2^31 with `prob`, and for\nsampling without replacement more than n / 2 of them.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 4500000000000000",
+                "message": "n must be >= 0 and <= 4500000000000000",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +61,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.size must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "replace",
@@ -68,18 +93,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Sample with replacement. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prob",
@@ -87,17 +113,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Weights for the candidates (need not sum to 1). Default: equal probabilities.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -123,14 +150,18 @@
   },
   "semantics": {
     "summary": "Random sample of integers from `0..n-1`. Equivalent to R's `sample.int()`. Unlike R, it is 0-based.\n\nThe result is R's `sample.int(n, ...)` minus 1, so it can be used directly as array\nindices. It consumes the same random numbers as R (default `sample.kind = \"Rejection\"`).",
-    "details": [],
+    "details": [
+      "Results are 0-based: the values are R's sample.int(n, ...) results minus 1, so they can index arrays directly.",
+      "When size is omitted, the result is a random permutation of 0..n-1.",
+      "size is truncated toward zero, as in R; a size between -1 and 0 is accepted and yields an empty sample.",
+      "The random numbers consumed match R with the default sample.kind = \"Rejection\".",
+      "With prob, both n and size must be below 2^31."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -141,25 +172,279 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is negative, not finite, or above 4.5e15",
+        "message": "n must be a non-negative number up to 4.5e15",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            -1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is NaN",
+        "message": "n must be a non-negative number up to 4.5e15",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "replace is given as null",
+        "message": "invalid 'replace' argument",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            {
+              "replace": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "size is at or below -1",
+        "message": "size must be a non-negative number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            {
+              "size": -2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a positive size is requested from an empty population (n = 0)",
+        "message": "cannot take a sample from an empty population",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            {
+              "size": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "size is 2^31 or more together with prob",
+        "message": "size must be less than 2^31 with prob",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            3,
+            {
+              "size": 2147483648,
+              "replace": true,
+              "prob": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "prob has a length different from n",
+        "message": "prob must have length n",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            3,
+            {
+              "prob": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "size exceeds n when sampling without replacement",
+        "message": "cannot take a sample larger than the population when replace is false",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            3,
+            {
+              "size": 5,
+              "replace": false
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of candidates",
+        "help": "Number of candidates: a non-negative number up to 4.5e15 (2^52, as R); below 2^31 with `prob`, and for\nsampling without replacement more than n / 2 of them.",
+        "localized": {
+          "ja": {
+            "label": "候補の数",
+            "help": "候補の数: 0 以上 4.5e15 (2^52、R と同じ) 以下の数。2^31 未満である必要があるのは、`prob` を指定する場合と、\n  非復元抽出で半分 (n / 2) より多くを抽出する場合です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Sample size",
+        "help": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation).",
+        "localized": {
+          "ja": {
+            "label": "抽出数",
+            "help": "抽出する要素の数 (R と同じく切り捨てられます。`prob` を指定する場合は 2^31 未満)。既定: 候補の数 (ランダムな\n順列)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.replace",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Sample with replacement",
+        "help": "Sample with replacement. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "復元抽出",
+            "help": "復元抽出を行います。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Candidate weights",
+        "help": "Weights for the candidates (need not sum to 1). Default: equal probabilities.",
+        "localized": {
+          "ja": {
+            "label": "候補の重み",
+            "help": "候補ごとの重み (合計が 1 である必要はありません)。既定: 等確率。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

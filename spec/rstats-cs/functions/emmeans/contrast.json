@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "EmmGrid",
             "description": "A grid from {@link emmeans} (or any grid).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "method",
@@ -42,7 +42,10 @@
             "tsType": "ContrastMethod | Record<string, readonly number[]>",
             "default": "eff",
             "description": "The method, or coefficients by name (one per mean of a `by` group).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -70,17 +70,18 @@
                 "required": false,
                 "tsType": "null | readonly string[] | string",
                 "description": "The `by` variables (default: those of the grid).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "adjust",
@@ -88,17 +89,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The default adjustment of the summaries (default: the method's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ref",
@@ -107,18 +109,42 @@
                 "tsType": "number | string",
                 "default": 1,
                 "description": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+                "conditional": "method == \"trt.vs.ctrl\" or method == \"dunnett\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.ref must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ref must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "reverse",
@@ -126,17 +152,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Reverse the order of pairwise differences (pairs and pairwise only).",
+                "conditional": "method == \"pairwise\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "interaction",
@@ -144,17 +171,18 @@
                 "required": false,
                 "tsType": "ContrastMethod | readonly ContrastMethod[]",
                 "description": "Interaction contrasts: one method per variable (or one for all).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "simple",
@@ -162,17 +190,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "exclude",
@@ -180,17 +209,41 @@
                 "required": false,
                 "tsType": "number | readonly (number | string)[] | string",
                 "description": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+                "conditional": "method != \"poly\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.exclude must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.exclude must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "include",
@@ -198,17 +251,41 @@
                 "required": false,
                 "tsType": "number | readonly (number | string)[] | string",
                 "description": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+                "conditional": "method != \"poly\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.include must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.include must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -234,14 +311,18 @@
   },
   "semantics": {
     "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others.\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
-    "details": [],
+    "details": [
+      "The default method is \"eff\" and the default p-value adjustment follows the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec and mean_chg, fdr for eff and del.eff, none otherwise.",
+      "Each `by` group of the grid forms its own family of contrasts, so adjustment is applied within groups.",
+      "The `ref` option accepts a 1-based position or a level label; `trt.vs.ctrlk` uses the last level instead of `ref`.",
+      "`exclude` and `include` are complements: a level left out has weight 0 in every contrast, and at least a minimum number of levels must remain.",
+      "The applicability of `exclude` and `include` is stated only as not \"poly\"; they are also not allowed with given coefficients or with `interaction`, which the applicability expression cannot express."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -255,25 +336,660 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the first argument is not a grid from emmeans or refGrid",
+        "message": "the first argument must be a grid from emmeans or refGrid",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ref is a position outside the levels of the grid",
+        "message": "invalid 'ref'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "trt.vs.ctrl",
+            {
+              "ref": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the reference level is excluded from the contrasts",
+        "message": "is excluded",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "trt.vs.ctrl",
+            {
+              "exclude": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "exclude or include is given together with interaction",
+        "message": "'exclude' and 'include' are not supported with 'interaction'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g + h",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10,
+                        8,
+                        12
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c",
+                        "a",
+                        "c"
+                      ],
+                      "h": [
+                        "u",
+                        "v",
+                        "u",
+                        "v",
+                        "u",
+                        "v",
+                        "v",
+                        "u"
+                      ]
+                    }
+                  ]
+                },
+                [
+                  "g",
+                  "h"
+                ]
+              ]
+            },
+            "eff",
+            {
+              "interaction": "pairwise",
+              "exclude": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "exclude is given with the \"poly\" method",
+        "message": "are not supported with poly",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "poly",
+            {
+              "exclude": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "interaction gives a number of methods different from the number of variables",
+        "message": "'interaction' needs one method per variable",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g + h",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10,
+                        8,
+                        12
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c",
+                        "a",
+                        "c"
+                      ],
+                      "h": [
+                        "u",
+                        "v",
+                        "u",
+                        "v",
+                        "u",
+                        "v",
+                        "v",
+                        "u"
+                      ]
+                    }
+                  ]
+                },
+                [
+                  "g",
+                  "h"
+                ]
+              ]
+            },
+            "eff",
+            {
+              "interaction": [
+                "eff",
+                "pairwise",
+                "eff"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a by variable is not a variable of the grid",
+        "message": "is not a variable of the grid",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "eff",
+            {
+              "by": "zz"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "exclude leaves fewer levels than the method needs",
+        "message": "fewer than",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            "eff",
+            {
+              "exclude": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "grid",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Estimated marginal means",
+        "help": "A grid from {@link emmeans} (or any grid).",
+        "localized": {
+          "ja": {
+            "label": "推定周辺平均",
+            "help": "{@link emmeans} によるグリッド (または任意のグリッド)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "method",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Contrast method",
+        "help": "The method, or coefficients by name (one per mean of a `by` group).",
+        "localized": {
+          "ja": {
+            "label": "対比の方法",
+            "help": "方法、または名前で指定する係数です (`by` の群の平均ごとに 1 つ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.by",
+        "widget": "union-input",
+        "order": 3,
+        "label": "By variables",
+        "help": "The `by` variables (default: those of the grid).",
+        "localized": {
+          "ja": {
+            "label": "by 変数",
+            "help": "`by` の変数です (既定は参照グリッドのもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "text-input",
+        "order": 4,
+        "label": "P-value adjustment",
+        "help": "The default adjustment of the summaries (default: the method's).",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整",
+            "help": "要約の既定の調整です (既定は対比の方法に従います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ref",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Reference level",
+        "help": "The reference level of trt.vs.ctrl (1-based position or a label). Default 1.",
+        "localized": {
+          "ja": {
+            "label": "参照水準",
+            "help": "trt.vs.ctrl の参照水準です (1 始まりの位置または水準の名前)。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reverse",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Reverse pairwise differences",
+        "help": "Reverse the order of pairwise differences (pairs and pairwise only).",
+        "localized": {
+          "ja": {
+            "label": "対比較の差を反転",
+            "help": "対比較の差の順序を逆にします (pairs と pairwise のみ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.interaction",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Interaction contrasts",
+        "help": "Interaction contrasts: one method per variable (or one for all).",
+        "localized": {
+          "ja": {
+            "label": "交互作用の対比",
+            "help": "交互作用の対比です: 変数ごとに 1 つの方法を指定します (または全体で 1 つ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.simple",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Simple contrast variables",
+        "help": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+        "localized": {
+          "ja": {
+            "label": "単純対比の変数",
+            "help": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exclude",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Excluded levels",
+        "help": "Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,\nor their labels (R's `exclude`). Not with `include`, \"poly\", given coefficients or `interaction`.",
+        "localized": {
+          "ja": {
+            "label": "除外する水準",
+            "help": "対比から外す水準 (どの対比でも重み 0): `by` の群の中の平均の 1 から数えた位置、\nまたはそのラベル (R の `exclude`)。`include`、\"poly\"、与えた係数、`interaction` とは使えません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.include",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Included levels",
+        "help": "The levels contrasted, the others left out (R's `include`, the complement of `exclude`).",
+        "localized": {
+          "ja": {
+            "label": "対象の水準",
+            "help": "対比に使う水準で、ほかは外します (R の `include`、`exclude` の補集合)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

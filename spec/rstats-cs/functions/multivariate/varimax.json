@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "Loadings matrix, with variables in rows and factors in columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "eps",
@@ -70,18 +71,31 @@
                 "tsType": "number",
                 "default": 0.00001,
                 "description": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.eps must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -107,14 +121,17 @@
   },
   "semantics": {
     "summary": "Varimax rotation of a loadings matrix (variables x factors). Equivalent to R's `varimax()`. Returns the rotated\nloadings and the rotation matrix (loadings = x rotmat).",
-    "details": [],
+    "details": [
+      "The result satisfies loadings = x %*% rotmat, with rotmat the orthogonal rotation found by the varimax criterion.",
+      "With normalize = true (the default), each row of the loadings is scaled to unit length before rotation and the scaling is undone afterwards.",
+      "The iterations stop when the relative increase of the criterion falls below eps.",
+      "The rotation is scale-equivariant: loadings of very large or very small magnitude are rotated as the same loadings multiplied by a power of 2."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -128,25 +145,151 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a loading is NaN or infinite",
+        "message": "infinite or missing values in 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                {
+                  "$num": "NaN"
+                },
+                0.2
+              ],
+              [
+                0.7,
+                0.3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "eps is zero, negative or NaN",
+        "message": "varimax: 'eps' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.8,
+                0.2
+              ],
+              [
+                0.7,
+                0.3
+              ],
+              [
+                0.2,
+                0.7
+              ]
+            ],
+            {
+              "eps": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Loadings matrix",
+        "help": "Loadings matrix, with variables in rows and factors in columns.",
+        "localized": {
+          "ja": {
+            "label": "負荷量行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.normalize",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Kaiser normalisation",
+        "help": "Kaiser normalisation (the rows scaled to unit length during the rotation). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "Kaiser の正規化",
+            "help": "Kaiser の正規化です (回転中、各行を単位長にスケーリングします)。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Convergence tolerance",
+        "help": "The relative tolerance of the criterion's increase that stops the iterations. Default `1e-5`.",
+        "localized": {
+          "ja": {
+            "label": "収束許容誤差",
+            "help": "反復を止める、基準の増加の相対許容誤差です。既定は `1e-5` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

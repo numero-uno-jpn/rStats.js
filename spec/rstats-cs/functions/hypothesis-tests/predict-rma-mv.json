@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaMvResult",
             "description": "A fit of {@link rmaMv }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[] | readonly number[]",
                 "description": "The moderators of the predictions (one row per prediction, without the intercept column).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tau2Levels",
@@ -67,17 +68,41 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.tau2Levels must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.tau2Levels must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "gamma2Levels",
@@ -85,17 +110,41 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "As tau2Levels, for the second term's gamma^2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.gamma2Levels must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.gamma2Levels must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -103,17 +152,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "robust",
@@ -121,17 +183,18 @@
                 "required": false,
                 "tsType": "RobustRmaResult",
                 "description": "Cluster-robust predictions from {@link robustRma}'s covariance.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -157,14 +220,18 @@
   },
   "semantics": {
     "summary": "Predicted values of an {@link rmaMv } fit with confidence and prediction intervals. Equivalent to `metafor::predict.rma()` in R.\nWithout `newmods` a model with moderators gives its fitted values (one per row used; the inner levels are then\nignored, with metafor's warning, and an inner term with several tau^2 gives no prediction interval), and an\nintercept-only model one prediction per given inner level.\nThe prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given inner levels (or\nof the only one: CAR and the spatial structures); a GEN term's variance depends on its columns, and its fits have no\nprediction interval (NaN; R gives none).",
-    "details": [],
+    "details": [
+      "Without newmods, a model with moderators returns its fitted values, one per row used; inner levels are then ignored with a warning, and an inner term with several tau^2 gives no prediction interval.",
+      "An intercept-only model gives one prediction per inner level given in tau2Levels (and gamma2Levels for a second term).",
+      "Prediction intervals add the sum of the sigma^2 components and the tau^2 (gamma^2) of the given levels; a GEN term's variance depends on its columns, so its fits return NaN prediction intervals.",
+      "When the model has two inner terms, tau2Levels and gamma2Levels must be given together or both omitted.",
+      "With robust, the confidence and prediction intervals use the cluster-robust covariance from robustRma."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -178,25 +245,312 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tau2Levels is given without gamma2Levels (or the reverse) for a model with two inner terms",
+        "message": "Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  -0.1,
+                  0,
+                  0.1,
+                  0.5,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.02
+                ],
+                {
+                  "random": "~ 1 | district/school",
+                  "data": {
+                    "district": [
+                      1,
+                      1,
+                      1,
+                      2,
+                      2,
+                      2,
+                      3,
+                      3
+                    ],
+                    "school": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "tau2Levels": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newmods has a different number of rows from the predictions required for an intercept-only model (no moderator columns)",
+        "message": "Dimensions of 'newmods' (1) do not match the number of coefficients (0).",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "newmods": [
+                [
+                  1.5
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the model has moderators and newmods is not given",
+        "message": "Need to specify 'newmods' argument for a model with moderators.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04
+                ],
+                {
+                  "mods": "~ x",
+                  "data": {
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit of {@link rmaMv }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link rmaMv} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newmods",
+        "widget": "union-input",
+        "order": 2,
+        "label": "New moderators",
+        "help": "The moderators of the predictions (one row per prediction, without the intercept column).",
+        "localized": {
+          "ja": {
+            "label": "新しいモデレーター",
+            "help": "予測のモデレーターです (予測 1 件につき 1 行。切片の列は含みません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tau2Levels",
+        "widget": "array-input",
+        "order": 3,
+        "label": "tau² levels",
+        "help": "The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names).",
+        "localized": {
+          "ja": {
+            "label": "tau²の水準",
+            "help": "予測区間に使う 1 つ目の内側 | 外側の項の tau^2 の水準です (予測 1 件につき 1 つ。1 始まりの位置または名前)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gamma2Levels",
+        "widget": "array-input",
+        "order": 4,
+        "label": "gamma² levels",
+        "help": "As tau2Levels, for the second term's gamma^2.",
+        "localized": {
+          "ja": {
+            "label": "gamma²の水準",
+            "help": "tau2Levels と同じく、2 つ目の項の gamma^2 に対するものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robust",
+        "widget": "group",
+        "order": 6,
+        "label": "Robust covariance",
+        "help": "Cluster-robust predictions from {@link robustRma}'s covariance.",
+        "localized": {
+          "ja": {
+            "label": "ロバスト共分散",
+            "help": "{@link robustRma} の共分散によるクラスタロバストな予測です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

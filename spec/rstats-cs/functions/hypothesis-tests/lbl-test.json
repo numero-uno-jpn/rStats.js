@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly Counts[]",
             "description": "A table of counts (nonnegative, finite) as an array of rows.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +62,31 @@
                 "tsType": "(string & {}) | Alternative",
                 "defaultExpression": "two.sided",
                 "description": "`\"two.sided\"` (default), `\"less\"` (negative association) or `\"greater\"` (positive association).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"less\" or value == \"greater\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"less\", \"greater\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rowScores",
@@ -70,18 +95,19 @@
                 "tsType": "readonly number[]",
                 "defaultExpression": "1, 2, ..., r",
                 "description": "Scores of the rows. Default `1, 2, ..., r`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colScores",
@@ -90,18 +116,19 @@
                 "tsType": "readonly number[]",
                 "defaultExpression": "1, 2, ..., c",
                 "description": "Scores of the columns. Default `1, 2, ..., c`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -127,14 +154,18 @@
   },
   "semantics": {
     "summary": "Asymptotic linear-by-linear association test of a table of two ordered classifications (the Mantel test of trend).\nEquivalent to `coin::lbl_test()` in R. As coin's asymptotic test, except for tables with a two-level factor.\n\n`Z = sqrt(N - 1) r`, r the Pearson correlation of the row and column scores over the N observations: the linear\nstatistic `sum x_ij u_i v_j` standardised by its permutation (conditional) mean and variance. The scores are 1..k\nby default for every factor (the level index; empty rows and columns keep their place). coin leaves a two-level\nfactor unordered and codes it by an indicator of its first level, which turns the sign of Z, and refuses 2 x 2\ntables; here two-level factors are scored like the others and a 2 x 2 table is tested (Z^2 is then the 'N - 1'\nchi-squared statistic). p-values from the normal distribution: `\"greater\"` is positive association.",
-    "details": [],
+    "details": [
+      "The statistic is Z = sqrt(N - 1) r, where r is the Pearson correlation of the row and column scores over the N observations, and it is reported with statisticName \"Z\".",
+      "By default the scores are the level indices 1..r for rows and 1..c for columns; empty rows and columns keep their place in the scores.",
+      "Two-level factors are scored like all other factors, so the sign of Z is not reversed as in coin, and 2 x 2 tables are tested; in that case Z^2 is the 'N - 1' chi-squared statistic.",
+      "P-values are taken from the normal distribution; alternative \"greater\" tests positive association and \"less\" tests negative association.",
+      "The test is undefined when the row or column scores do not vary over the observations, because the variance of the statistic is then zero."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -148,25 +179,223 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the total of the table is at most 1",
+        "message": "the table must have a total above 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the column scores do not vary over the observations (all counts lie in one column, so the variance of the statistic is 0)",
+        "message": "the row and column scores must vary over the observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                5,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is null",
+        "message": "'alternative' is null",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is not one of \"two.sided\", \"less\" or \"greater\"",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "alternative": "both"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "A table of counts (nonnegative, finite) as an array of rows.",
+        "localized": {
+          "ja": {
+            "label": "分割表",
+            "help": "度数の表 (非負の有限値) を、行の配列として与えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Alternative hypothesis",
+        "help": "`\"two.sided\"` (default), `\"less\"` (negative association) or `\"greater\"` (positive association).",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"two.sided\"` (既定)、`\"less\"` (負の関連)、または `\"greater\"` (正の関連)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rowScores",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Row scores",
+        "help": "Scores of the rows. Default `1, 2, ..., r`.",
+        "localized": {
+          "ja": {
+            "label": "行の得点",
+            "help": "行の得点です。既定は `1, 2, ..., r`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colScores",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Column scores",
+        "help": "Scores of the columns. Default `1, 2, ..., c`.",
+        "localized": {
+          "ja": {
+            "label": "列の得点",
+            "help": "列の得点です。既定は `1, 2, ..., c`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

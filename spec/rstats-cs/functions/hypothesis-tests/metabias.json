@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "MetaResult",
             "description": "Meta-analysis result containing the study effect estimates, standard errors, and pooling method.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 3",
+                "message": "m must be >= 3",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "m must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -56,18 +79,19 @@
                   "Harbord",
                   "Peters"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "counts",
@@ -75,17 +99,18 @@
                 "required": false,
                 "tsType": "MetabiasCounts",
                 "description": "Per-study 2 x 2 event counts, required for Harbord and Peters.",
+                "conditional": "method == \"Harbord\" or method == \"Peters\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -111,14 +136,18 @@
   },
   "semantics": {
     "summary": "Tests for funnel plot asymmetry (meta's `metabias()`): \"Egger\" (default for continuous outcomes: the intercept of\nTE/seTE on 1/seTE, t on k - 2), \"Begg\" (Kendall's S of the standardised deviations against the variances, no\ncontinuity correction), \"Thompson\" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),\n\"Harbord\" (binary: lm(Z/sqrt(V) ~ sqrt(V)) with Z = O - E and V the hypergeometric variance; for a metabin fit with\nsm \"RR\" the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), as meta) and \"Peters\" (binary:\nlm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).\nEquivalent to `meta::metabias()` in R.",
-    "details": [],
+    "details": [
+      "The summary gives Egger as the default for continuous outcomes; the method option has no stated default in the TSDoc, so the default for binary outcomes is not settled here.",
+      "The metabias function requires at least three studies; the number of studies is taken from the length of the study effect estimates in m.",
+      "Harbord and Peters use the per-study 2 x 2 counts, and each count vector must have one value per study in m.",
+      "The counts field names are not stated in the material; the example uses the argument naming of metabin (e1, n1, e2, n2) as a guess for the key layout.",
+      "For a metabin fit with sm \"RR\", Harbord uses the score of the log risk ratio, Z = (a n2 - c n1) / F and V = N E / (4 F), following meta."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -132,25 +161,305 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fewer than three studies in m",
+        "message": "metabias: at least three studies",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metabin",
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  10,
+                  12
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  10,
+                  12
+                ]
+              ]
+            },
+            {
+              "method": "Egger"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "Harbord or Peters requested without counts",
+        "message": "needs the 2 x 2 counts",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metabin",
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  10,
+                  12,
+                  11
+                ],
+                [
+                  3,
+                  4,
+                  2
+                ],
+                [
+                  10,
+                  12,
+                  11
+                ]
+              ]
+            },
+            {
+              "method": "Harbord"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a counts vector has a different length from the number of studies in m",
+        "message": "must have one value per study",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metabin",
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  10,
+                  12,
+                  11
+                ],
+                [
+                  3,
+                  4,
+                  2
+                ],
+                [
+                  10,
+                  12,
+                  11
+                ]
+              ]
+            },
+            {
+              "method": "Peters",
+              "counts": {
+                "e1": [
+                  1,
+                  2
+                ],
+                "n1": [
+                  10,
+                  12,
+                  11
+                ],
+                "e2": [
+                  3,
+                  4,
+                  2
+                ],
+                "n2": [
+                  10,
+                  12,
+                  11
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "m",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Meta-analysis result",
+        "help": "Meta-analysis result containing the study effect estimates, standard errors, and pooling method.",
+        "localized": {
+          "ja": {
+            "label": "メタ分析の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 2,
+        "label": "Test method",
+        "help": "Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests.",
+        "localized": {
+          "ja": {
+            "label": "検定法"
+          }
+        },
+        "choices": [
+          {
+            "value": "Egger",
+            "help": "Regression of effect on precision; t test with k - 2 df",
+            "localized": {
+              "ja": {
+                "help": "効果量の精度への回帰による t 検定（自由度 k - 2）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Begg",
+            "help": "Kendall's rank correlation of standardised deviations and variances",
+            "localized": {
+              "ja": {
+                "help": "標準化偏差と分散の Kendall の順位相関"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Thompson",
+            "help": "REML meta-regression on standard error; z value with t p-value",
+            "localized": {
+              "ja": {
+                "help": "標準誤差に対する REML メタ回帰の z 値検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Harbord",
+            "help": "Score-based regression for binary outcomes using 2 x 2 counts",
+            "localized": {
+              "ja": {
+                "help": "2 x 2 度数を用いた二値アウトカムのスコア回帰"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Peters",
+            "help": "Weighted regression of log odds ratio on inverse sample size",
+            "localized": {
+              "ja": {
+                "help": "逆標本サイズに対する重み付き回帰"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.counts",
+        "widget": "group",
+        "order": 3,
+        "label": "2 x 2 event counts",
+        "help": "Per-study 2 x 2 event counts, required for Harbord and Peters.",
+        "localized": {
+          "ja": {
+            "label": "2 x 2 度数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

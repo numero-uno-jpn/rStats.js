@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "T",
             "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "m",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Number of white balls in the urn.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Number of black balls in the urn.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Number of balls drawn.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -107,18 +107,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -144,14 +145,17 @@
   },
   "semantics": {
     "summary": "Probability mass function of the hypergeometric distribution (number of white balls among `k` drawn without replacement from an urn of `m` white and `n` black balls). Equivalent to R's `dhyper(x, m, n, k, log = FALSE)`.",
-    "details": [],
+    "details": [
+      "The result has the same shape as x: a single number gives a number, and an array or Float64Array gives an array of the same length.",
+      "The default is log = false, so the probability mass is returned; with log = true the natural logarithm of the mass is returned.",
+      "The options object is checked against the known keys, and log is the only one accepted.",
+      "m, n and k are the counts of white balls, black balls and balls drawn, and are passed through the same numeric conversion as x."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-result",
@@ -164,23 +168,128 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Values",
+        "help": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+        "localized": {
+          "ja": {
+            "label": "評価点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "m",
+        "widget": "number-input",
+        "order": 2,
+        "label": "White balls",
+        "help": "- Number of white balls in the urn.",
+        "localized": {
+          "ja": {
+            "label": "白玉の数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Black balls",
+        "help": "- Number of black balls in the urn.",
+        "localized": {
+          "ja": {
+            "label": "黒玉の数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Balls drawn",
+        "help": "- Number of balls drawn.",
+        "localized": {
+          "ja": {
+            "label": "引く玉の数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Log scale",
+        "help": "If `true`, return the log of the density (or probability). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対数で返す",
+            "help": "`true` の場合は、密度 (または確率) の対数を返します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

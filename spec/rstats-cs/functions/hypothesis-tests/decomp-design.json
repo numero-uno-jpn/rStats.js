@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NetmetaResult",
             "description": "Result returned by {@link netmeta}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: NetmetaResult): DecompDesignResult",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "Q decomposed by design (netmeta's `decomp.design()`): the Q of each design = that of the network fitted to its\nstudies alone, df (studies - 1)(arms - 1); within = their sum, between = total - within. Designs are listed by their\nnumber of arms, then alphabetically.\nEquivalent to `netmeta::decomp.design()` in R.",
-    "details": [],
+    "details": [
+      "Each design's Q is the heterogeneity Q of the network fitted only to the studies of that design.",
+      "The degrees of freedom for a design are (studies - 1) times (arms - 1).",
+      "The within-design Q is the sum of the per-design Q values, and the between-design Q is the total Q minus the within-design Q.",
+      "Designs are listed by their number of arms, and designs with the same number of arms are sorted alphabetically."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +72,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Network fit",
+        "help": "Result returned by {@link netmeta}.",
+        "localized": {
+          "ja": {
+            "label": "ネットワークの当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmerResult",
             "description": "A result of {@link glmer } (the object it returned, not a copy), or an array of at least two fits of\nglmer, lmer and glm.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -73,7 +73,22 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly (GlmResult | GlmerResult | LmerResult)[]",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fits must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -81,7 +96,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -99,18 +113,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Refit the REML fits by maximum likelihood before comparing them (default `true`). As in R's conditions, a number\nis `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "names",
@@ -119,18 +134,19 @@
                 "tsType": "readonly string[]",
                 "default": "MODEL1",
                 "description": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -160,14 +176,18 @@
   },
   "semantics": {
     "summary": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer }, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer }, {@link lmer } and {@link glm } together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer }), so that it can be compared with the Laplace fit and with glm.",
-    "details": [],
+    "details": [
+      "With one fit, no options are accepted: every option name, including refit and names, throws a RangeError from checkOptions with an empty list of known names.",
+      "The refit and names options apply only to the several-fits overload; the applicability column is \"always\" because the overload id cannot be written in an applicability expression.",
+      "For several fits, lmer REML fits are refitted by maximum likelihood unless refit is false, and the models are then sorted by their number of parameters.",
+      "Each model is compared with the one before it by a likelihood-ratio test only when that model is nested in the larger one; the first row has no comparison (Chisq is NaN).",
+      "Unlike R, the log-likelihood of a glmer fit with nAGQ > 1 includes the saturated model's constant, so that it is comparable with Laplace fits and glm fits."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -181,25 +201,624 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a single fit is given as an array of only one fit",
+        "message": "needs one fit, or an array of at least two fits to compare",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glmer",
+                "args": [
+                  "y ~ x + (1 | g)",
+                  {
+                    "y": [
+                      2,
+                      3,
+                      6,
+                      7,
+                      8,
+                      1,
+                      0,
+                      3,
+                      2,
+                      5
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the array of fits contains only glm fits, none of glmer or lmer",
+        "message": "needs at least one fit of glmer or lmer",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ x",
+                  {
+                    "y": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "family": "binomial"
+                  }
+                ]
+              },
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ x",
+                  {
+                    "y": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "family": "binomial"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options is null",
+        "message": "options must be an object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "family": "poisson"
+                }
+              ]
+            },
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a single fit is given with an option, which is not accepted for one fit",
+        "message": "unknown option 'refit' for glmerAnova",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "family": "poisson"
+                }
+              ]
+            },
+            {
+              "refit": false
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the option modelNames (or model.names) is given for several fits",
+        "message": "is not supported",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glmer",
+                "args": [
+                  "y ~ x + (1 | g)",
+                  {
+                    "y": [
+                      2,
+                      3,
+                      6,
+                      7,
+                      8,
+                      1,
+                      0,
+                      3,
+                      2,
+                      5
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              },
+              {
+                "$call": "glmer",
+                "args": [
+                  "y ~ 1 + (1 | g)",
+                  {
+                    "y": [
+                      2,
+                      3,
+                      6,
+                      7,
+                      8,
+                      1,
+                      0,
+                      3,
+                      2,
+                      5
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              }
+            ],
+            {
+              "modelNames": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unknown option name is given for several fits",
+        "message": "unknown option 'foo' for glmerAnova",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glmer",
+                "args": [
+                  "y ~ x + (1 | g)",
+                  {
+                    "y": [
+                      2,
+                      3,
+                      6,
+                      7,
+                      8,
+                      1,
+                      0,
+                      3,
+                      2,
+                      5
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              },
+              {
+                "$call": "glmer",
+                "args": [
+                  "y ~ 1 + (1 | g)",
+                  {
+                    "y": [
+                      2,
+                      3,
+                      6,
+                      7,
+                      8,
+                      1,
+                      0,
+                      3,
+                      2,
+                      5
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              }
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A result of {@link glmer } (the object it returned, not a copy), or an array of at least two fits of\nglmer, lmer and glm.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果",
+            "help": "{@link glmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。または、\n  glmer、lmer、glm の当てはめからなる、少なくとも 2 つの当てはめの配列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Options",
+        "help": "For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).",
+        "localized": {
+          "ja": {
+            "label": "オプション",
+            "help": "1 つの当てはめの場合は指定がなく、複数の場合は `refit` と `names` です ({@link LmerCompareOptions} を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Fitted models",
+        "localized": {
+          "ja": {
+            "label": "当てはめの配列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.refit",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Refit by ML",
+        "help": "Refit the REML fits by maximum likelihood before comparing them (default `true`). As in R's conditions, a number\nis `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
+        "localized": {
+          "ja": {
+            "label": "最尤法で当てはめ直す",
+            "help": "比較の前に、REML の当てはめを最尤法で当てはめ直します (既定は `true`)。R の条件と同じく、\n数値は 0 なら `false`、それ以外なら `true` です。`null` やそのほかの値は TypeError になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.names",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Model names",
+        "help": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
+        "localized": {
+          "ja": {
+            "label": "モデル名",
+            "help": "モデルの名前です。与えた順に並びます (既定は `\"MODEL1\"`、`\"MODEL2\"`、...)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

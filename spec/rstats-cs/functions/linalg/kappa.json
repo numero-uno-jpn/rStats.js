@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Compute the condition number exactly instead of estimating it. Default: `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "norm",
@@ -84,19 +85,20 @@
                   "m",
                   "2"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -109,19 +111,20 @@
                   "qr",
                   "direct"
                 ],
+                "conditional": "exact == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "triangular",
@@ -130,18 +133,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Treat `z` as triangular and use only its triangle given by `uplo`. Default: `false`. Has an effect only with `method: \"direct\"` (as in R).",
+                "conditional": "exact == false and method == \"direct\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "uplo",
@@ -154,19 +158,20 @@
                   "U",
                   "L"
                 ],
+                "conditional": "triangular == true and exact == false and method == \"direct\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -192,14 +197,18 @@
   },
   "semantics": {
     "summary": "Condition number of a matrix, estimated or exact. Equivalent to R's `kappa()`.\n\nBy default (as in R) this is the LINPACK estimate of the one-norm condition number, computed on the\ntriangular factor `R` of the QR decomposition. With `exact: true` and the default `norm: \"2\"`, it is the ratio\nof the largest to the smallest singular value (computed with {@link svd }); `Infinity` if the matrix is singular.",
-    "details": [],
+    "details": [
+      "The default norm is \"2\" when exact is true and \"1\" otherwise; with exact false, the norm \"2\" only triggers a warning and a 1-norm approximation is used.",
+      "A matrix that is not square always takes the \"qr\" route, whatever method and triangular are given.",
+      "With exact true and norm \"2\", the result is the ratio of the largest to the smallest singular value, and Infinity when the matrix is singular.",
+      "With exact false, norms other than \"1\", \"O\" and \"I\" produce a warning and the 1-norm is used; an unknown norm name is not rejected in the qr route.",
+      "The Japanese text on warnings reproduces the R-style messages; they are warnings, not thrown errors."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -210,25 +219,433 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is \"direct\" without triangular on a square matrix and norm is neither \"1\", \"O\" nor \"I\" (in either case)",
+        "message": "must be one of '1','O', or 'I'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "method": "direct",
+              "norm": "2"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a field name that kappa does not know",
+        "message": "unknown option 'foo' for kappa",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "z",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Matrix",
+        "help": "A matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "行列",
+            "help": "行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exact",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Exact computation",
+        "help": "Compute the condition number exactly instead of estimating it. Default: `false`.",
+        "localized": {
+          "ja": {
+            "label": "正確に計算",
+            "help": "条件数を推定せず、正確に計算します。既定: `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.norm",
+        "widget": "select",
+        "order": 3,
+        "label": "Norm",
+        "help": "The norm. Default: `\"2\"` when `exact` is `true`, otherwise `\"1\"`. With `exact: true`, `\"2\"` uses the singular\nvalues and other norms use `norm(z) * norm(solve(z))`. With `exact: false`, as in R: the estimates through a\ntriangular factor (`method: \"qr\"`, or `\"direct\"` with `triangular: true`) use the infinity norm only for `\"I\"`\nwritten exactly so and the 1-norm for any other norm, warning as R does for `\"2\"` (\"using 1-norm approximation\nfor approximate 2-norm\") and for norms other than `\"1\"`, `\"O\"` and `\"I\"` in either case (\"norm=... not available\nhere; using norm=\\\"1\\\"\"); `method: \"direct\"` without `triangular` on a square matrix accepts `\"1\"`, `\"O\"` and\n`\"I\"` in either case and throws for any other.",
+        "localized": {
+          "ja": {
+            "label": "ノルム",
+            "help": "ノルムです。既定: `exact` が `true` の場合は `\"2\"`、それ以外は `\"1\"` です。`exact: true` の場合、`\"2\"` は特異値を使い、ほかのノルムは `norm(z) * norm(solve(z))` を使います。`exact: false` の場合は、R と同じく次のとおりです。三角因子を通す推定 (`method: \"qr\"`、または `triangular: true` の `\"direct\"`) では、`\"I\"` と正確にそう書かれた場合だけ無限大ノルムを使い、それ以外のノルムはすべて 1-ノルムを使います。R と同じく、`\"2\"` では警告し (\"using 1-norm approximation for approximate 2-norm\")、`\"1\"`、`\"O\"`、`\"I\"` 以外のノルムではどちらの場合も警告します (\"norm=... not available here; using norm=\\\"1\\\"\")。正方行列で `triangular` がない `method: \"direct\"` は、大文字と小文字のどちらでも `\"1\"`、`\"O\"`、`\"I\"` を受け付け、それ以外は例外を投げます。"
+          }
+        },
+        "choices": [
+          {
+            "value": "f",
+            "help": "Frobenius norm (lowercase spelling)",
+            "localized": {
+              "ja": {
+                "help": "フロベニウスノルム (小文字の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "F",
+            "help": "Frobenius norm",
+            "localized": {
+              "ja": {
+                "help": "フロベニウスノルム"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "M",
+            "help": "Maximum absolute entry",
+            "localized": {
+              "ja": {
+                "help": "絶対値が最大の成分"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "O",
+            "help": "One norm (maximum column sum)",
+            "localized": {
+              "ja": {
+                "help": "1-ノルム (列和の最大値)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "o",
+            "help": "One norm (lowercase spelling)",
+            "localized": {
+              "ja": {
+                "help": "1-ノルム (小文字の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "1",
+            "help": "One norm (maximum column sum)",
+            "localized": {
+              "ja": {
+                "help": "1-ノルム (列和の最大値)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "I",
+            "help": "Infinity norm (maximum row sum)",
+            "localized": {
+              "ja": {
+                "help": "無限大ノルム (行和の最大値)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "i",
+            "help": "Infinity norm (lowercase spelling)",
+            "localized": {
+              "ja": {
+                "help": "無限大ノルム (小文字の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "E",
+            "help": "Frobenius norm (alternative spelling)",
+            "localized": {
+              "ja": {
+                "help": "フロベニウスノルム (別の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "e",
+            "help": "Frobenius norm (alternative spelling)",
+            "localized": {
+              "ja": {
+                "help": "フロベニウスノルム (別の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "m",
+            "help": "Maximum absolute entry (lowercase spelling)",
+            "localized": {
+              "ja": {
+                "help": "絶対値が最大の成分 (小文字の指定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "2",
+            "help": "Two norm via singular values when exact",
+            "localized": {
+              "ja": {
+                "help": "exact の場合は特異値による2-ノルム"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "Estimation method",
+        "help": "Estimation method when `exact` is `false`: `\"qr\"` applies LINPACK's `dtrco` estimate to the `R` factor of\nthe QR decomposition (of the transpose if `z` is wide); `\"direct\"` uses `1 / rcond(z)`. Default: `\"qr\"`. A matrix\nthat is not square takes the `\"qr\"` route whatever the method and `triangular`, as in R.",
+        "localized": {
+          "ja": {
+            "label": "推定方法",
+            "help": "`exact` が `false` の場合の推定方法です。`\"qr\"` は、QR 分解 (`z` が横長の場合は転置したものの分解) の `R` 因子に LINPACK の `dtrco` の推定を適用します。`\"direct\"` は `1 / rcond(z)` を使います。既定: `\"qr\"` です。正方でない行列は、R と同じく、方法と `triangular` によらず `\"qr\"` の経路をとります。"
+          }
+        },
+        "choices": [
+          {
+            "value": "qr",
+            "help": "LINPACK estimate on the QR triangular factor",
+            "localized": {
+              "ja": {
+                "help": "QR 分解の三角因子に対する LINPACK 推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "direct",
+            "help": "Uses one over rcond of the matrix",
+            "localized": {
+              "ja": {
+                "help": "行列の rcond の逆数を使用"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.triangular",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Triangular matrix",
+        "help": "Treat `z` as triangular and use only its triangle given by `uplo`. Default: `false`. Has an effect only with `method: \"direct\"` (as in R).",
+        "localized": {
+          "ja": {
+            "label": "三角行列として扱う",
+            "help": "`z` を三角行列として扱い、`uplo` で指定された三角部分だけを使います。既定: `false` です。`method: \"direct\"` の場合にだけ効果があります (R と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.uplo",
+        "widget": "select",
+        "order": 6,
+        "label": "Triangle used",
+        "help": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle. Default: `\"U\"`.",
+        "localized": {
+          "ja": {
+            "label": "使用する三角部分",
+            "help": "`triangular: true` の場合に、上三角 (`\"U\"`) または下三角 (`\"L\"`) を使います。既定: `\"U\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "U",
+            "help": "Use the upper triangle",
+            "localized": {
+              "ja": {
+                "help": "上三角を使用"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "L",
+            "help": "Use the lower triangle",
+            "localized": {
+              "ja": {
+                "help": "下三角を使用"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

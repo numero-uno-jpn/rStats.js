@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "A contingency table (array of rows of counts).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,18 +61,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdErr",
@@ -69,18 +82,31 @@
                 "tsType": "true",
                 "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true",
+                    "message": "options.stdErr must be one of true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -114,17 +140,29 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "A contingency table (array of rows of counts).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -141,18 +179,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdErr",
@@ -161,18 +200,31 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true",
+                    "message": "options.stdErr must be one of true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -206,17 +258,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Category codes of the first ordinal variable.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -225,17 +277,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Category codes of the second ordinal variable, with the same length as `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -252,18 +304,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdErr",
@@ -272,18 +325,31 @@
                 "tsType": "true",
                 "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true",
+                    "message": "options.stdErr must be one of true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -317,17 +383,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Category codes of the first ordinal variable.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -336,17 +402,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Category codes of the second ordinal variable, with the same length as `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -363,18 +429,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdErr",
@@ -383,18 +450,31 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true",
+                    "message": "options.stdErr must be one of true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -422,14 +502,18 @@
   },
   "semantics": {
     "summary": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.\n\nGiven `x` and `y`, the table has the sorted distinct values of `x` as rows and those of `y` as columns (pairs with\na missing value are not counted). Rows and columns with a zero margin are removed with a warning; with fewer than\ntwo rows or columns left, `rho` is `NaN` (and the result has no other fields).\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, the chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.\nPolychoric correlation from a contingency table without requesting standard errors.\nPolychoric correlation of two ordinal variables given as vectors of category codes (see the table form).\nPolychoric correlation from two vectors of ordinal category codes without requesting standard errors.",
-    "details": [],
+    "details": [
+      "Without x and y, the table is the given contingency table. With x and y, the table is built from the sorted distinct values of x (rows) and y (columns), and pairs with a missing value are not counted.",
+      "Rows and columns with a zero margin are removed with a warning; if fewer than two rows or columns remain, rho is NaN and the result has no other fields.",
+      "With ML, the correlation and the thresholds are maximised together; the exact maximum is returned. If the likelihood increases up to |rho| = 0.9999, rho is set to ±0.9999 with a warning.",
+      "With stdErr alone (no ML), the correlation is maximised given the two-step thresholds; the result then also contains the variances, the chi-square test of bivariate normality and the thresholds.",
+      "The options ML and stdErr may not be null."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -443,25 +527,291 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the first argument is a vector of counts rather than an array of rows",
+        "message": "give a table (array of rows) or two vectors",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the rows of the table have different lengths",
+        "message": "the table must have rows of equal length",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count in the table is negative",
+        "message": "the counts of the table must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                -2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count in the table is infinite",
+        "message": "the counts of the table must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "Infinity"
+                }
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the options of a table are given both as a third argument and as a second options object",
+        "message": "give the options of a table once, as the second argument",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "ML": true
+            },
+            {
+              "stdErr": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x and y have different lengths",
+        "message": "'x' and 'y' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "A contingency table (array of rows of counts).",
+        "localized": {
+          "ja": {
+            "label": "分割表",
+            "help": "分割表 (度数の行の配列) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ML",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Maximum likelihood",
+        "help": "Estimate the correlation and the thresholds together by maximum likelihood (polycor's `ML = TRUE`), instead of\nthe two-step estimate. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "最尤法",
+            "help": "2 段階の推定の代わりに、相関と閾値を最尤法で同時に推定します (polycor の `ML = TRUE`)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stdErr",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Standard errors",
+        "help": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "標準誤差",
+            "help": "推定値の分散、2 変量正規性のカイ二乗検定、閾値も返します (polycor の `std.err = TRUE`)。`ML` を指定しない場合、相関は 2 段階の閾値を与えたうえでの最尤推定値になります。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 4,
+        "label": "First variable",
+        "help": "Category codes of the first ordinal variable.",
+        "localized": {
+          "ja": {
+            "label": "第1変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Second variable",
+        "help": "Category codes of the second ordinal variable, with the same length as `x`.",
+        "localized": {
+          "ja": {
+            "label": "第2変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

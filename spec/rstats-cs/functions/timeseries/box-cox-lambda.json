@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Positive time-series observations to transform or use for lambda selection.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -54,19 +54,20 @@
                   "guerrero",
                   "loglik"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lower",
@@ -75,18 +76,19 @@
                 "tsType": "number",
                 "default": -1,
                 "description": "Lower bound of the lambda search interval.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -95,18 +97,19 @@
                 "tsType": "number",
                 "default": 2,
                 "description": "Upper bound of the lambda search interval.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "frequency",
@@ -115,18 +118,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Seasonal frequency used to form subseries for Guerrero's method.",
+                "conditional": "method == \"guerrero\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -152,14 +168,18 @@
   },
   "semantics": {
     "summary": "Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data\nthat are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two\nperiods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns\na value there), as is a frequency of 0 or below.\nEquivalent to `forecast::BoxCox.lambda()` in R.",
-    "details": [],
+    "details": [
+      "Missing values in x are accepted; they are counted in the length used for the two-period check.",
+      "A series of at most two periods (length at most 2 × frequency) returns 1.",
+      "Under Guerrero's method, data that are not strictly positive are accepted with a warning, and the search starts at 0 when that is the lowest bound.",
+      "The default search interval for lambda is from -1 to 2.",
+      "Equivalent to forecast::BoxCox.lambda() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -170,25 +190,214 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is zero or negative (or NaN, since it fails the positivity test)",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower is greater than upper",
+        "message": "'lower' must not exceed 'upper'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            {
+              "lower": 2,
+              "upper": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Series values",
+        "help": "Positive time-series observations to transform or use for lambda selection.",
+        "localized": {
+          "ja": {
+            "label": "系列の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 2,
+        "label": "Selection method",
+        "help": "Selection method: Guerrero's coefficient-of-variation criterion or profile log-likelihood.",
+        "localized": {
+          "ja": {
+            "label": "選択方法"
+          }
+        },
+        "choices": [
+          {
+            "value": "guerrero",
+            "help": "Guerrero's coefficient-of-variation criterion (default)",
+            "localized": {
+              "ja": {
+                "help": "Guerrero の変動係数の基準 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglik",
+            "help": "Profile log-likelihood",
+            "localized": {
+              "ja": {
+                "help": "プロファイル対数尤度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lower",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Lower bound",
+        "help": "Lower bound of the lambda search interval.",
+        "localized": {
+          "ja": {
+            "label": "下限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.upper",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Upper bound",
+        "help": "Upper bound of the lambda search interval.",
+        "localized": {
+          "ja": {
+            "label": "上限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Seasonal frequency",
+        "help": "Seasonal frequency used to form subseries for Guerrero's method.",
+        "localized": {
+          "ja": {
+            "label": "季節周期"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

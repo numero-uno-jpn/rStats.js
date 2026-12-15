@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "boolean",
                 "defaultExpression": "!paired",
                 "description": "Pool the standard deviation over all groups. Default `!paired`.",
+                "conditional": "paired == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "paired",
@@ -88,18 +89,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Paired t tests (groups matched by position). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "pAdjustMethod",
@@ -108,18 +110,19 @@
                 "tsType": "(string & {}) | PAdjustMethod",
                 "default": "holm",
                 "description": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -136,19 +139,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -176,14 +180,17 @@
   },
   "semantics": {
     "summary": "Pairwise t tests between groups, with adjusted p-values. Equivalent to R's `pairwise.t.test()`.",
-    "details": [],
+    "details": [
+      "Each pair of groups is compared with a t test; the p-values are then adjusted for multiple comparisons by the method in pAdjustMethod, with \"holm\" as the default.",
+      "By default (paired is false) the standard deviation is pooled over all groups, using the residual degrees of freedom of the whole sample; with paired true each pair of groups is matched by position and pooling is not allowed.",
+      "The result pValue is a square matrix indexed by group; entries on and above the diagonal are NaN, as in the example.",
+      "Non-finite values in x are handled by naNumbers before the tests are run."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -197,25 +204,410 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "paired and poolSd are both true",
+        "message": "pooling of SD is incompatible with paired tests",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b"
+            ],
+            {
+              "paired": true,
+              "poolSd": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there is only one group",
+        "message": "there must be at least two groups",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the alternative option is null",
+        "message": "'alternative' is null",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b"
+            ],
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the alternative option is not one of the accepted names",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b"
+            ],
+            {
+              "alternative": "up"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there are no residual degrees of freedom (one observation per group)",
+        "message": "no residual degrees of freedom",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the pooled within-group sum of squares is zero",
+        "message": "the pooled within-group variance is 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values.",
+        "localized": {
+          "ja": {
+            "label": "応答変数",
+            "help": "応答変数の値。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x`.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "群のラベルです。`x` と対応します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.poolSd",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Pool SD",
+        "help": "Pool the standard deviation over all groups. Default `!paired`.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差の併合",
+            "help": "標準偏差をすべての群で併合します。既定は `!paired`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Paired tests",
+        "help": "Paired t tests (groups matched by position). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある検定",
+            "help": "対応のある t 検定 (群は位置で対応させます)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pAdjustMethod",
+        "widget": "union-input",
+        "order": 5,
+        "label": "P-value adjustment",
+        "help": "p-value adjustment (see `pAdjust`). Default `\"holm\"`.",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整法",
+            "help": "p 値の調整 (`pAdjust` を参照)。既定は `\"holm\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 6,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis for each comparison of row group against column group. Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "行の群と列の群を比べる各比較の対立仮説です。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Row group mean differs from column group mean, either direction",
+            "localized": {
+              "ja": {
+                "help": "行の群と列の群の平均が両方向に異なるかを検定します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Row group mean is less than column group mean",
+            "localized": {
+              "ja": {
+                "help": "行の群の平均が列の群の平均より小さいかを検定します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Row group mean is greater than column group mean",
+            "localized": {
+              "ja": {
+                "help": "行の群の平均が列の群の平均より大きいかを検定します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Alias of two.sided",
+            "localized": {
+              "ja": {
+                "help": "two.sided の別名です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation of less",
+            "localized": {
+              "ja": {
+                "help": "less の省略形です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation of greater",
+            "localized": {
+              "ja": {
+                "help": "greater の省略形です"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

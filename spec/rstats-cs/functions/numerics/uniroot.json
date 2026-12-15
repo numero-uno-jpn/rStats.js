@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(x: number) => number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "number",
             "required": true,
             "tsType": "number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -57,7 +61,10 @@
             "type": "number",
             "required": true,
             "tsType": "number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -65,7 +72,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -84,18 +90,31 @@
                 "tsType": "number",
                 "defaultExpression": "eps^0.25",
                 "description": "Accuracy. Default `eps^0.25`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.tol must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxiter",
@@ -104,18 +123,42 @@
                 "tsType": "number",
                 "default": 1000,
                 "description": "Maximum number of iterations. Default `1000`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxiter must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxiter must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "extendInt",
@@ -130,19 +173,20 @@
                   "downX",
                   "upX"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fLower",
@@ -150,17 +194,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "f(lower), when already known.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fUpper",
@@ -168,17 +213,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "f(upper), when already known.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -206,14 +252,18 @@
   },
   "semantics": {
     "summary": "A root of a function of one variable in an interval, by Brent's zeroin. Equivalent to R's `uniroot()`.",
-    "details": [],
+    "details": [
+      "The default tol is eps^0.25 and the default maxiter is 1000.",
+      "When options.fLower or options.fUpper is given, f is not evaluated at that end point.",
+      "extendInt accepts any unique prefix of its choices, as in R; other values are an error.",
+      "lower and upper must be finite numbers, and null or NaN values are rejected.",
+      "The f argument is given as a function; in the error calls it is shown as a description string."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -227,25 +277,372 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tol is zero, negative, NaN or infinite",
+        "message": "'tol' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => x * x - 2",
+            0,
+            2,
+            {
+              "tol": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower is not less than upper",
+        "message": "lower < upper is not fulfilled",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => x * x - 2",
+            2,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "f(lower) and f(upper) have the same sign and the interval is not extended",
+        "message": "f() values at end points not of opposite sign",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => x * x + 1",
+            0,
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "f(lower) evaluates to NaN",
+        "message": "f.lower = f(lower) is NA",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => (x < 1 ? NaN : x * x - 2)",
+            0,
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "maxiter is less than 1",
+        "message": "'maxiter' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => x * x - 2",
+            0,
+            2,
+            {
+              "maxiter": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower is infinite",
+        "message": "invalid 'xmin' value",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "x => x * x - 2",
+            {
+              "$num": "-Infinity"
+            },
+            2,
+            {
+              "fLower": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "f",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Function",
+        "localized": {
+          "ja": {
+            "label": "関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lower",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Lower end",
+        "localized": {
+          "ja": {
+            "label": "区間の下端"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "upper",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Upper end",
+        "localized": {
+          "ja": {
+            "label": "区間の上端"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Tolerance",
+        "help": "Accuracy. Default `eps^0.25`.",
+        "localized": {
+          "ja": {
+            "label": "許容誤差",
+            "help": "精度です。既定: `eps^0.25` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxiter",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations. Default `1000`.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。既定: `1000` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.extendInt",
+        "widget": "select",
+        "order": 6,
+        "label": "Extend interval",
+        "help": "Extend the interval when f has the same sign at both ends: `\"yes\"` (both ways), `\"downX\"` (f decreasing),\n`\"upX\"` (f increasing) or `\"no\"` (default). A unique prefix is accepted and anything else is an error, as in R.",
+        "localized": {
+          "ja": {
+            "label": "区間の拡張",
+            "help": "両端で f が同符号のとき区間を拡張します: `\"yes\"` (両方向)、`\"downX\"` (f が減少)、\n`\"upX\"` (f が増加)、または `\"no\"` (既定)。一意な接頭辞も受け付け、それ以外の値は R と同じくエラーになります。"
+          }
+        },
+        "choices": [
+          {
+            "value": "no",
+            "help": "Do not extend the interval; error if signs match",
+            "localized": {
+              "ja": {
+                "help": "区間を拡張しない。同符号ならエラー"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "yes",
+            "help": "Extend the interval in both directions",
+            "localized": {
+              "ja": {
+                "help": "両方向に区間を拡張する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "downX",
+            "help": "Extend only when f is decreasing",
+            "localized": {
+              "ja": {
+                "help": "f が減少するときのみ拡張する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "upX",
+            "help": "Extend only when f is increasing",
+            "localized": {
+              "ja": {
+                "help": "f が増加するときのみ拡張する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fLower",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Known f(lower)",
+        "help": "f(lower), when already known.",
+        "localized": {
+          "ja": {
+            "label": "既知の f(lower)",
+            "help": "既に分かっている場合の f(lower) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fUpper",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Known f(upper)",
+        "help": "f(upper), when already known.",
+        "localized": {
+          "ja": {
+            "label": "既知の f(upper)",
+            "help": "既に分かっている場合の f(upper) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

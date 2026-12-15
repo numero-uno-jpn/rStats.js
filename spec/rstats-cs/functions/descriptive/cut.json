@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -40,17 +42,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "The break points (NaN among them is dropped, as R does; fewer than 2 left are an error), or a\nnumber of intervals (at least 2): then equal intervals over the range of `x`, widened by 1/1000 of the range at\neach end, as R does. That range must be finite.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,18 +69,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Intervals closed on the right, (a, b] (default `true`); otherwise [a, b).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeLowest",
@@ -87,18 +90,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Close the first interval on the left (or the last on the right when `right` is false). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -126,14 +130,17 @@
   },
   "semantics": {
     "summary": "Interval numbers (1-based) of the values, or NaN outside the breaks. Equivalent to R's `cut(..., labels = FALSE)`.",
-    "details": [],
+    "details": [
+      "Each value is assigned the 1-based number of the interval it falls in; values outside all intervals give NaN.",
+      "With right true, intervals are (a, b]; with right false, they are [a, b). includeLowest closes the outermost interval on the side that is open by default.",
+      "When breaks is a number, the equal intervals span the range of x, widened by 1/1000 of the range at each end, as R does; that range must be finite.",
+      "Break points must be unique after NaN values are removed from breaks."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -144,25 +151,208 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "breaks is a number of intervals less than 2",
+        "message": "invalid number of intervals",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fewer than 2 break points remain after NaN values are dropped",
+        "message": "invalid number of intervals",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "break points contain a duplicate value",
+        "message": "'breaks' are not unique",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the range of x is not finite when breaks is a number of intervals",
+        "message": "must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              {
+                "$num": "Infinity"
+              }
+            ],
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Values",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "breaks",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Breaks or interval count",
+        "help": "The break points (NaN among them is dropped, as R does; fewer than 2 left are an error), or a\nnumber of intervals (at least 2): then equal intervals over the range of `x`, widened by 1/1000 of the range at\neach end, as R does. That range must be finite.",
+        "localized": {
+          "ja": {
+            "label": "区切り点または区間数",
+            "help": "区切り点 (NaN は R と同じく除かれます。残りが 2 つ未満の場合はエラーです)、または\n  区間数 (2 以上): この場合は `x` の範囲を、両端をそれぞれ範囲の 1/1000 だけ広げたうえで、\n  等間隔に分割します (R と同じ)。その範囲は有限でなければなりません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.right",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Closed on right",
+        "help": "Intervals closed on the right, (a, b] (default `true`); otherwise [a, b).",
+        "localized": {
+          "ja": {
+            "label": "右端を閉じる",
+            "help": "区間は右端を閉じた (a, b] とします (既定は `true`)。それ以外は [a, b) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeLowest",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Include lowest value",
+        "help": "Close the first interval on the left (or the last on the right when `right` is false). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "最小値を含める",
+            "help": "左端の区間 (`right` が false の場合は右端の区間) を閉じます。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

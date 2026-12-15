@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly [number, number] | readonly number[]",
             "description": "- Lower bounds `[a1, a2]`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "upper",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly [number, number] | readonly number[]",
             "description": "- Upper bounds `[b1, b2]`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "rho",
@@ -60,17 +60,29 @@
             "required": true,
             "tsType": "number",
             "description": "- Correlation, in [−1, 1].",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= -1 and value <= 1",
+                "message": "rho must be >= -1 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(lower: readonly [number, number] | readonly number[], upper: readonly [number, number] | readonly number[], rho: number): number",
@@ -84,14 +96,16 @@
   },
   "semantics": {
     "summary": "Probability that a standard bivariate normal pair (X, Y) with correlation `rho` lies in the rectangle\n`lower ≤ (X, Y) ≤ upper`. Equivalent to `mvtnorm::pmvnorm()` in R. The same as\n`pmvnorm(lower, upper, corr = matrix(c(1, rho, rho, 1), 2))`.\nBounds may be infinite. Accurate to about 1e-15 absolute.",
-    "details": [],
+    "details": [
+      "`lower` and `upper` each hold two numbers `[a1, a2]` and `[b1, b2]`; infinite values are allowed and represent unbounded sides of the rectangle.",
+      "`rho` must lie in the closed interval [-1, 1]; values outside it, including NaN, are rejected.",
+      "The result is the probability of the closed rectangle `lower ≤ (X, Y) ≤ upper` for a standard bivariate normal pair with correlation `rho`, accurate to about 1e-15 absolute."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -102,25 +116,190 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "rho is greater than 1",
+        "message": "'rho' must be in [-1, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            1.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "rho is NaN",
+        "message": "'rho' must be in [-1, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower does not have exactly two elements",
+        "message": "'lower' and 'upper' must have length 2",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "upper does not have exactly two elements",
+        "message": "'lower' and 'upper' must have length 2",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "lower",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Lower bounds",
+        "help": "- Lower bounds `[a1, a2]`.",
+        "localized": {
+          "ja": {
+            "label": "下側境界"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "upper",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Upper bounds",
+        "help": "- Upper bounds `[b1, b2]`.",
+        "localized": {
+          "ja": {
+            "label": "上側境界"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "rho",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Correlation",
+        "help": "- Correlation, in [−1, 1].",
+        "localized": {
+          "ja": {
+            "label": "相関係数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

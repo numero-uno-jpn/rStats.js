@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmResult",
             "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult): number[]",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "The change of each fitted value when its row is left out, in units of its standard error (DFFITS), one per row of\nnon-zero weight. Equivalent to R's `dffits()`. For an `lm` fit; NaN for a row of leverage 1 and with one residual\ndegree of freedom.",
-    "details": [],
+    "details": [
+      "Returns one value per row with non-zero weight, in the row order of the fit.",
+      "Each value is the change in the fitted value of that row when the row is left out, expressed in units of its standard error (DFFITS).",
+      "The value is NaN for a row of leverage 1 and for a fit with one residual degree of freedom, as stated in the summary.",
+      "The argument must be the result of lm; the function is equivalent to R's dffits()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -66,23 +69,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

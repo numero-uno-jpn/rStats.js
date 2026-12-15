@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Number of values to generate (fractions are truncated, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,7 +48,12 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -56,8 +61,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -67,7 +70,12 @@
                 "required": false,
                 "tsType": "number",
                 "default": 1,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -75,8 +83,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -106,14 +112,17 @@
   },
   "semantics": {
     "summary": "Random numbers from the log-normal distribution. Equivalent to R's `rlnorm()`.",
-    "details": [],
+    "details": [
+      "Fractional n is truncated to an integer count, as in R.",
+      "meanlog defaults to 0 and sdlog defaults to 1 when omitted.",
+      "Invalid parameter values do not throw; the affected values are returned as NaN.",
+      "Each call returns a new array of n independent draws from the log-normal distribution, driven by the package random generator (setSeed makes them reproducible)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -126,23 +135,82 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of values",
+        "help": "Number of values to generate (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "生成する値の個数",
+            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.meanlog",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Mean of log",
+        "localized": {
+          "ja": {
+            "label": "対数の平均"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sdlog",
+        "widget": "number-input",
+        "order": 3,
+        "label": "SD of log",
+        "localized": {
+          "ja": {
+            "label": "対数の標準偏差"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

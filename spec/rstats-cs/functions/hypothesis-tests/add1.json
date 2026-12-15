@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "StepModel",
             "description": "A fit of {@link lm} or {@link glm} with a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame the fit was made from.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,31 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R, the change of deviance\nover `scale` replaces the family's change of −2 log-likelihood in the AIC column (the current model's AIC is\nunchanged) and is the statistic of the `\"Chisq\"` test (named `\"scaled dev.\"`); the `\"F\"` test ignores it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.scale must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "scope",
@@ -87,17 +100,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be added respecting\nmarginality are taken from it).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "test",
@@ -112,19 +126,20 @@
                   "F",
                   "Chisq"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "k",
@@ -133,18 +148,19 @@
                 "tsType": "number",
                 "default": 2,
                 "description": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -172,14 +188,18 @@
   },
   "semantics": {
     "summary": "The models with one term added, for lm and glm. Equivalent to R's `add1()`. With the change of the residual sum of squares or the\ndeviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. The terms are those of `scope`\nthat can be added respecting marginality. Every model is refitted on the rows complete in the variables of the\nmodel and of all the terms; when these are fewer than the fit's rows the current model is refitted on them too,\nwith R's warning \"using the m/n rows from a combined fit\".",
-    "details": [],
+    "details": [
+      "Default scale 0 means no known scale: the AIC column uses the family's −2 log-likelihood change for glm, and the Cp criterion is not used for lm.",
+      "A positive scale makes the lm criterion Mallows' Cp; for glm it replaces the −2 log-likelihood change in the AIC column but leaves the current model's AIC unchanged.",
+      "The default k of 2 gives AIC; k = Math.log(n) gives BIC. The finite check on k is not expressible as a bound in the constraint.",
+      "The result's first row is the current model, labelled \"<none>\"; each further row refits the model with one term of scope added.",
+      "When the variables of the model and of all the terms are not complete on the same rows, every model is refitted on the common rows and the warning \"using the m/n rows from a combined fit\" is issued."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -193,25 +213,455 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.scope is not given",
+        "message": "no terms in scope for adding to object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.k is NaN",
+        "message": "k must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "scope": "~ x",
+              "k": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.k is infinite",
+        "message": "k must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "scope": "~ x",
+              "k": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.scale is negative",
+        "message": "scale must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "scope": "~ x",
+              "scale": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.scale is NaN",
+        "message": "scale must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "scope": "~ x",
+              "scale": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit of {@link lm} or {@link glm} with a formula.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "式で当てはめた {@link lm} または {@link glm} です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame the fit was made from.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "当てはめに使ったデータフレームです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Known scale",
+        "help": "A known residual variance (lm) or dispersion (glm). Default 0 (none). lm: when positive the criterion is Mallows'\nCp, and the `\"Chisq\"` test scales the change of RSS by it. glm: when positive, as in R, the change of deviance\nover `scale` replaces the family's change of −2 log-likelihood in the AIC column (the current model's AIC is\nunchanged) and is the statistic of the `\"Chisq\"` test (named `\"scaled dev.\"`); the `\"F\"` test ignores it.",
+        "localized": {
+          "ja": {
+            "label": "既知の分散",
+            "help": "既知の残差分散 (lm) または分散パラメータ (glm) です。既定は 0 (なし) です。lm: 正のとき規準は Mallows の Cp になり、`\"Chisq\"` 検定は RSS の変化をこれで割ります。glm: 正のとき、R と同じく、逸脱度の変化を `scale` で割ったものが AIC の列での分布族の −2 対数尤度の変化に代わり (現在のモデルの AIC は変わりません)、`\"Chisq\"` 検定の統計量 (`\"scaled dev.\"` という名前) になります。`\"F\"` 検定はこれを無視します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scope",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Terms to add",
+        "help": "The terms to consider, as a one-sided formula such as `\"~ x1 + x2 + f\"`. drop1: default the terms that can be\ndropped respecting marginality; add1: required, the largest model (the terms that can be added respecting\nmarginality are taken from it).",
+        "localized": {
+          "ja": {
+            "label": "追加する項",
+            "help": "調べる項です。`\"~ x1 + x2 + f\"` のような片側の式で与えます。drop1: 既定は周辺性を保って除ける項です。add1: 必須で、最大のモデルです (周辺性を保って加えられる項をここから取ります)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 5,
+        "label": "Test",
+        "help": "A test column: `\"F\"` (lm; glm with an estimated dispersion), `\"Chisq\"` or `\"LRT\"` (the likelihood-ratio test of\nglm; for lm the change of RSS scaled by the residual variance), or `\"none\"` (default).",
+        "localized": {
+          "ja": {
+            "label": "検定",
+            "help": "検定の列です: `\"F\"` (lm、分散を推定する glm)、`\"Chisq\"` または `\"LRT\"` (glm の尤度比検定。lm では残差分散で割った RSS の変化)、または `\"none\"` (既定)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "No test column; criteria only.",
+            "localized": {
+              "ja": {
+                "help": "検定列なし。規準のみ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "LRT",
+            "help": "Likelihood-ratio test for glm; scaled RSS change for lm.",
+            "localized": {
+              "ja": {
+                "help": "glm の尤度比検定。lm では分散で割った RSS の変化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "F",
+            "help": "F test for lm, or glm with estimated dispersion.",
+            "localized": {
+              "ja": {
+                "help": "lm または分散を推定する glm の F 検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Chisq",
+            "help": "Chi-squared test of the scaled change.",
+            "localized": {
+              "ja": {
+                "help": "スケールした変化のカイ二乗検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Penalty weight k",
+        "help": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
+        "localized": {
+          "ja": {
+            "label": "重み k",
+            "help": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Predictor values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Asym",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Upper asymptote of the response.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "xmid",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Midpoint of the logistic transition.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "scal",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Scale parameter controlling the transition width.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: number | readonly number[], Asym: number, xmid: number, scal: number): SelfStartValue",
@@ -103,14 +103,17 @@
   },
   "semantics": {
     "summary": "The logistic model Asym / (1 + exp((xmid - input) / scal)) with its gradient. Equivalent to R's `SSlogis()`.",
-    "details": [],
+    "details": [
+      "The result is a SelfStartValue whose value is Asym / (1 + exp((xmid - input) / scal)), evaluated elementwise when input is an array.",
+      "The gradient of the model with respect to the parameters is returned together with the value, as the summary states.",
+      "The validation lines accept any finite-or-infinite number for Asym, xmid and scal; no sign or positivity check is stated, so scal = 0 or negative values are not rejected by this function's own checks.",
+      "Each element of input is passed through naNumbers, so every predictor value is checked for NA/NaN handling in the same way as the scalar arguments."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -126,23 +129,106 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Predictor values",
+        "help": "Predictor values.",
+        "localized": {
+          "ja": {
+            "label": "予測変数の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Asym",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Upper asymptote",
+        "help": "Upper asymptote of the response.",
+        "localized": {
+          "ja": {
+            "label": "上側漸近値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "xmid",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Midpoint",
+        "help": "Midpoint of the logistic transition.",
+        "localized": {
+          "ja": {
+            "label": "中点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "scal",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Scale parameter",
+        "help": "Scale parameter controlling the transition width.",
+        "localized": {
+          "ja": {
+            "label": "尺度パラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

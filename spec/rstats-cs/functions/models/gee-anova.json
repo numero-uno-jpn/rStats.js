@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GeeResult",
             "description": "Full GEE fit to summarize or compare.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -42,7 +42,10 @@
             "tsType": "GeeAnovaOptions | GeeResult",
             "default": {},
             "description": "Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GeeResult, options?: GeeAnovaOptions | GeeResult): GeeAnovaResult",
@@ -67,14 +67,18 @@
   },
   "semantics": {
     "summary": "Compare GEE terms or nested models using Wald tests.\nEquivalent to R's `anova()`.",
-    "details": [],
+    "details": [
+      "If the second argument is a GeeResult, the function compares it with the full fit as a Wald test of nested models.",
+      "If the second argument is an options object, or is omitted, the function runs a term-wise Wald test on the full fit.",
+      "The reduced and full fits must have identical rows and cluster ids, in the same order.",
+      "The reduced model's term labels must form a proper prefix of the full model's term labels.",
+      "The only accepted test value is \"Wald\"; the default is \"Wald\" when test is undefined."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,25 +92,233 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the reduced model is not fitted to the same observations and clusters as the full model",
+        "message": "models",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                },
+                {}
+              ]
+            },
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2
+                  ]
+                },
+                {}
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the reduced model's term labels are not a proper nested prefix of the full model's term labels",
+        "message": "the second model must be a nested prefix of the first model",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ x + z",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ],
+                  "z": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ]
+                },
+                {}
+              ]
+            },
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ z",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ],
+                  "z": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ]
+                },
+                {}
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the test option is given as a value other than \"Wald\"",
+        "message": "only Wald tests are available",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "geeglm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                },
+                {}
+              ]
+            },
+            {
+              "test": "Chisq"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Full model",
+        "help": "Full GEE fit to summarize or compare.",
+        "localized": {
+          "ja": {
+            "label": "完全モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Reduced model or options",
+        "help": "Either a reduced nested GEE fit using the same observations and clusters, or {@link GeeAnovaOptions} for a term-wise Wald test.",
+        "localized": {
+          "ja": {
+            "label": "縮小モデルまたはオプション"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

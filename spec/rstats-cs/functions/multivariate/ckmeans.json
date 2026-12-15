@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "- the values",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -45,7 +45,33 @@
               9
             ],
             "description": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "k must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "k must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -53,10 +79,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -73,18 +96,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 1,
                 "description": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.y must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -98,19 +134,20 @@
                   "loglinear",
                   "quadratic"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "estimateK",
@@ -123,19 +160,20 @@
                   "BIC",
                   "BIC 3.4.12"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -163,14 +201,18 @@
   },
   "semantics": {
     "summary": "Optimal one-dimensional k-means: the split of the values into k clusters of consecutive values that minimises the\nwithin-cluster sum of squares, by dynamic programming (no random start, unlike {@link kmeans }); with a range of k\n(`[kmin, kmax]`), the k of the largest Bayesian information criterion. Weights give a weighted clustering.\nEquivalent to `Ckmeans.1d.dp::Ckmeans.1d.dp()` in R.",
-    "details": [],
+    "details": [
+      "With a single number for k, the function returns that many clusters and does not use the information criterion.",
+      "With a range [kmin, kmax], each k in the range is fitted and the k with the largest BIC is returned; the default range is [1, 9].",
+      "The result is deterministic, since no random starting values are used.",
+      "method is accepted for compatibility and does not change the clusters; estimateK matters only when k is a range.",
+      "A single weight in y applies to all values; otherwise y needs one weight per value of x."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -184,25 +226,394 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x is not an array",
+        "message": "x must be an array of numbers",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "abc"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is empty",
+        "message": "x must have at least one value",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a non-finite value",
+        "message": "x must have finite values only",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3
+            ],
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of the allowed names",
+        "message": "method must be \"linear\", \"loglinear\" or \"quadratic\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            {
+              "method": "cubic"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "estimateK is not one of the allowed names",
+        "message": "estimateK must be \"BIC\" or \"BIC 3.4.12\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            {
+              "estimateK": "AIC"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "y has a number of weights different from the number of values and is not a single number",
+        "message": "y must have one weight per value of x, or be one number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            {
+              "y": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a weight is negative or not finite",
+        "message": "y must be finite and nonnegative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            {
+              "y": [
+                1,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "k is not a whole number",
+        "message": "k must be whole numbers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            2.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Values",
+        "help": "- the values",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Number of clusters",
+        "help": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
+        "localized": {
+          "ja": {
+            "label": "クラスタ数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.y",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Weights",
+        "help": "Weights of the values (Ckmeans.1d.dp's `y`): one per value, or one for all. Default 1",
+        "localized": {
+          "ja": {
+            "label": "重み",
+            "help": "値の重みです (Ckmeans.1d.dp の `y`)。値ごとに 1 つ、またはすべてに 1 つです。既定は 1 です"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "DP speed method",
+        "help": "Ckmeans.1d.dp's `method` (\"linear\", \"loglinear\", \"quadratic\"): the speed of its dynamic programming; the clusters\nare the same. Accepted for compatibility (rStats.js always uses its divide and conquer)",
+        "localized": {
+          "ja": {
+            "label": "動的計画法の方法",
+            "help": "Ckmeans.1d.dp の `method` (\"linear\"、\"loglinear\"、\"quadratic\") です。動的計画法の速さの違いで、クラスタは\n同じです。互換のために受け付けます (rStats.js は常に分割統治法を使います)"
+          }
+        },
+        "choices": [
+          {
+            "value": "linear",
+            "help": "Linear-time dynamic programming; same clusters",
+            "localized": {
+              "ja": {
+                "help": "線形時間の動的計画法です。クラスタは同じです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglinear",
+            "help": "Log-linear dynamic programming; same clusters",
+            "localized": {
+              "ja": {
+                "help": "対数線形の動的計画法です。クラスタは同じです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "quadratic",
+            "help": "Quadratic dynamic programming; same clusters",
+            "localized": {
+              "ja": {
+                "help": "二次の動的計画法です。クラスタは同じです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.estimateK",
+        "widget": "select",
+        "order": 5,
+        "label": "Criterion for k",
+        "help": "How a range of k is chosen: \"BIC\" (the default: the normal mixture of the clusters) or \"BIC 3.4.12\" (each value in\nits own cluster only, the criterion of Ckmeans.1d.dp 3.4.12)",
+        "localized": {
+          "ja": {
+            "label": "k の選択基準",
+            "help": "k の範囲からの選び方です。\"BIC\" (既定: クラスタの正規混合) または \"BIC 3.4.12\" (値がそれぞれ\n1 つだけのクラスタの扱いのみ異なる、Ckmeans.1d.dp 3.4.12 の基準) です"
+          }
+        },
+        "choices": [
+          {
+            "value": "BIC",
+            "help": "BIC from a normal mixture of the clusters (default)",
+            "localized": {
+              "ja": {
+                "help": "クラスタの正規混合に基づく BIC (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "BIC 3.4.12",
+            "help": "Criterion of version 3.4.12; singleton clusters treated differently",
+            "localized": {
+              "ja": {
+                "help": "バージョン 3.4.12 の基準。1 値のクラスタの扱いが異なります"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

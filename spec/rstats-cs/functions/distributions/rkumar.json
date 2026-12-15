@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Number of random variates to generate.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "a",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "number",
             "description": "First positive shape parameter of the Kumaraswamy distribution.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "a must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "b",
@@ -60,17 +72,29 @@
             "required": true,
             "tsType": "number",
             "description": "Second positive shape parameter of the Kumaraswamy distribution.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "b must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, a: number, b: number): number[]",
@@ -84,14 +108,16 @@
   },
   "semantics": {
     "summary": "Random numbers from the Kumaraswamy distribution. Equivalent to `extraDistr::rkumar(n, a, b)` in R.",
-    "details": [],
+    "details": [
+      "The shape parameters a and b must be positive; zero and negative values are excluded by the description.",
+      "Each of n, a and b is passed through naNumber, so a null or NaN value for any of them is rejected under the common option rules.",
+      "The result is a plain array of n draws, and the random stream is controlled by setSeed as in the example."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -104,23 +130,85 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of variates",
+        "help": "Number of random variates to generate.",
+        "localized": {
+          "ja": {
+            "label": "乱数の個数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "a",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Shape a",
+        "help": "First positive shape parameter of the Kumaraswamy distribution.",
+        "localized": {
+          "ja": {
+            "label": "形状パラメータ a"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "b",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Shape b",
+        "help": "Second positive shape parameter of the Kumaraswamy distribution.",
+        "localized": {
+          "ja": {
+            "label": "形状パラメータ b"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

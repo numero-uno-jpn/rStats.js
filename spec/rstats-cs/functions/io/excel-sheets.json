@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "FileBytes",
             "description": "- the file's bytes",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes): string[]",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
-    "details": [],
+    "details": [
+      "The argument is the byte content of an .xlsx workbook, not a file path.",
+      "The result is an array of sheet names in the order the sheets appear in the workbook.",
+      "The material gives no bounds, allowed values or other validation rules for the argument.",
+      "The material does not state how malformed or non-xlsx bytes are handled."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "string-vector",
@@ -66,23 +69,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "bytes",
+        "widget": "union-input",
+        "order": 1,
+        "label": "File bytes",
+        "help": "- the file's bytes",
+        "localized": {
+          "ja": {
+            "label": "ファイルのバイト列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

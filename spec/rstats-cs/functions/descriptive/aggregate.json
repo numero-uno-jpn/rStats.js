@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Formula describing the response columns and grouping variables.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame containing the formula variables.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "(values: number[]) => AggregateValue",
             "description": "Function applied to each group's values in each response column.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame",
@@ -93,17 +93,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame whose numeric columns are summarised.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "by",
@@ -112,17 +112,17 @@
             "required": true,
             "tsType": "Readonly<Record<string, GroupingLabels>>",
             "description": "Named grouping-label columns, one label per row.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -131,17 +131,17 @@
             "required": true,
             "tsType": "(values: number[]) => AggregateValue",
             "description": "Function applied to each group's values in each response column.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame",
@@ -158,14 +158,18 @@
   },
   "semantics": {
     "summary": "The function applied to the values of each group, as a data frame. Equivalent to R's `aggregate()`.\n\nFormula form, `aggregate(formula, data, fun)`: `\"y ~ g\"`, `\"y ~ g + h\"`, `\"cbind(y, z) ~ g\"` or `\". ~ g\"` (every\ncolumn not on the right). The grouping variables are all the variables of the right-hand side in order of first\nappearance, whatever its operators (`\"y ~ g:h\"` and `\"y ~ g * h\"` group by g and h); `\"y ~ .\"` groups by every\ncolumn not summarised, and `\"y ~ 1\"` gives one row without a grouping column. The rows with a missing value in any\nvariable of the formula are dropped first. Data frame form, `aggregate(x, by, fun)`: the columns of `x` summarised\nby the label columns of `by` (its keys name them); only the rows with a missing label are dropped, so `fun` sees the\nmissing values of `x`.\n\nThe result has the grouping columns first (with the labels as in the data), then one column per summarised column,\nand one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1\nvalues, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).\nData-frame form of aggregation by one or more label columns.",
-    "details": [],
+    "details": [
+      "In formula form, rows with a missing value in any formula variable are dropped before grouping; in data-frame form only rows with a missing label are dropped, so fun receives the missing values of x.",
+      "In formula form the grouping variables are all right-hand-side variables in order of first appearance, whatever operators join them (for example : or *).",
+      "\"y ~ 1\" gives one row with no grouping column, and \".\" on the right-hand side groups by every column not summarised.",
+      "When fun returns k > 1 values, a summarised column y becomes y.1 to y.k for an array, or y.<name> for an object of numbers.",
+      "The result has one row per non-empty combination of groups, with the first grouping factor varying fastest."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "data-frame",
@@ -179,25 +183,310 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the formula argument is not a string",
+        "message": "the formula must be a string",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            {
+              "y": [
+                1,
+                2
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has no '~'",
+        "message": "invalid formula: missing '~'",
+        "kind": "SyntaxError",
+        "trigger": {
+          "arguments": [
+            "y g",
+            {
+              "y": [
+                1,
+                2
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the left-hand side of the formula is not a variable, cbind(...) of variables, or '.'",
+        "message": "invalid formula: the left-hand side must be a variable",
+        "kind": "SyntaxError",
+        "trigger": {
+          "arguments": [
+            "f(y) ~ g",
+            {
+              "y": [
+                1,
+                2
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the data argument of the formula form is not an object of columns",
+        "message": "the data must be an object of columns",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "y ~ g",
+            "x",
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the data-frame form is given an x that is not an object",
+        "message": "x must be a data frame",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            {
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the by argument names no grouping column",
+        "message": "'by' must name at least one grouping column",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2
+              ]
+            },
+            {},
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the variables of the formula have different lengths",
+        "message": "variable lengths differ",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ g",
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "g": [
+                "a",
+                "b"
+              ]
+            },
+            "mean"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "Formula describing the response columns and grouping variables.",
+        "localized": {
+          "ja": {
+            "label": "モデル式"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "Data frame containing the formula variables.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fun",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Summary function",
+        "help": "Function applied to each group's values in each response column.",
+        "localized": {
+          "ja": {
+            "label": "集計関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "data-frame-picker",
+        "order": 4,
+        "label": "Data to summarise",
+        "help": "Data frame whose numeric columns are summarised.",
+        "localized": {
+          "ja": {
+            "label": "集計対象データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "by",
+        "widget": "record-input",
+        "order": 5,
+        "label": "Grouping columns",
+        "help": "Named grouping-label columns, one label per row.",
+        "localized": {
+          "ja": {
+            "label": "グループ化列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

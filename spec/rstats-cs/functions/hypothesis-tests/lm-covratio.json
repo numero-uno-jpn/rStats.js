@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmResult",
             "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult): number[]",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The ratio of the determinants of the coefficients' covariance matrices without and with each row (COVRATIO), one per\nrow of non-zero weight. Equivalent to R's `covratio()`. For an `lm` fit; NaN for a row of leverage 1 and with one\nresidual degree of freedom.",
-    "details": [],
+    "details": [
+      "The result has one value per row with non-zero weight, in row order.",
+      "The value for a row is NaN when its leverage is 1 and the residual degrees of freedom are 1.",
+      "The fit must be the result of lm, so the argument is an LmResult rather than raw data."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -66,23 +68,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted lm model",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "lm の当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

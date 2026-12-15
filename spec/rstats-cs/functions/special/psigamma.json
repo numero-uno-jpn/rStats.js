@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Argument.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "deriv",
@@ -42,7 +42,22 @@
             "tsType": "number",
             "default": 0,
             "description": "- Order of the derivative, an integer from 0 to 100 (rounded half to even; default 0, digamma).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 100",
+                "message": "deriv must be >= 0 and <= 100",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +65,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -71,18 +83,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -108,14 +121,17 @@
   },
   "semantics": {
     "summary": "Polygamma function, the derivative of order `deriv` of `digamma`. Equivalent to R's\n`psigamma()`. Takes a single number.\n\n`psigamma(-Infinity, deriv)` is `Infinity` for odd `deriv` as in R, which treats it like the poles\n(`NaN` with `rCompatible: false`). Unlike R, which returns `NaN` for `x < 0` with `deriv >= 6` and\nwhere the result overflows, the value is computed there.",
-    "details": [],
+    "details": [
+      "`deriv` is rounded half to even before use, so a non-integer such as 2.5 is accepted and treated as the nearest even integer.",
+      "A `deriv` outside 0 to 100, or a NaN `deriv`, gives `NaN` as the result rather than throwing.",
+      "With `rCompatible: true` (default), `psigamma(-Infinity, deriv)` is `Infinity` for odd `deriv`, as R gives; with `rCompatible: false` it is `NaN`.",
+      "With `rCompatible: false`, the mathematical value is returned for `x < 0` with `deriv >= 6` and where the result would overflow, instead of `NaN`."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -126,25 +142,110 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name not in the known option keys is passed in the options object",
+        "message": "unknown option 'foo' for psigamma",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2,
+            2,
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Value",
+        "help": "- Argument.",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "deriv",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Derivative order",
+        "help": "- Order of the derivative, an integer from 0 to 100 (rounded half to even; default 0, digamma).",
+        "localized": {
+          "ja": {
+            "label": "導関数の階数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rCompatible",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "R compatibility",
+        "help": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
+        "localized": {
+          "ja": {
+            "label": "R互換",
+            "help": "`true` (既定) の場合は、各関数に挙げた端のケースで R が返す値を返します。`false` の場合は、代わりにそこで数学的な値を返します\n(docs/differences-from-r.md を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

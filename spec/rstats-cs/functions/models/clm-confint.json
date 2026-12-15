@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ClmResult",
             "description": "A fit returned by {@link clm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -54,19 +54,20 @@
                   "wald",
                   "profile"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -75,18 +76,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "parm",
@@ -94,17 +108,41 @@
                 "required": false,
                 "tsType": "number | readonly (number | string)[] | string",
                 "description": "Coefficient names or 1-based positions among those of the method; omitted for all.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.parm must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.parm must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,14 +168,18 @@
   },
   "semantics": {
     "summary": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
-    "details": [],
+    "details": [
+      "With method \"profile\" (the default) the limits are the exact values of the signed root of the likelihood-ratio statistic for the location and scale coefficients; scale coefficients are named sca.<name> in the result.",
+      "With method \"wald\" the intervals cover all coefficients.",
+      "parm selects coefficients among those of the chosen method, given by name or by 1-based position; omitted means all of them.",
+      "The results can differ from R's ordinal::confint.clm() by about 1e-5 because R interpolates a spline through about 8 profile steps, whereas this function computes the profile limits directly.",
+      "The result has one row per coefficient, with limits in values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -151,25 +193,600 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is neither \"profile\" nor \"wald\"",
+        "message": "'method' should be \"profile\" or \"wald\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x + g",
+                {
+                  "y": [
+                    "lo",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "method": "bootstrap"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "level is not strictly between 0 and 1",
+        "message": "'level' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x + g",
+                {
+                  "y": [
+                    "lo",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "level": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "level is NaN",
+        "message": "'level' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x + g",
+                {
+                  "y": [
+                    "lo",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "level": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "parm names or positions a coefficient that is not among those of the chosen method",
+        "message": "is not a coefficient of the profile intervals",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x + g",
+                {
+                  "y": [
+                    "lo",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "lo",
+                    "mid",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "parm": "zz"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link clm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 2,
+        "label": "Interval method",
+        "help": "`\"profile\"` (default: the location and scale coefficients) or `\"wald\"` (all).",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "`\"profile\"` (既定: 位置と尺度の係数) または `\"wald\"` (すべての係数) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "wald",
+            "help": "Wald intervals for all coefficients",
+            "localized": {
+              "ja": {
+                "help": "すべての係数の Wald 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "profile",
+            "help": "Profile likelihood intervals for location and scale coefficients",
+            "localized": {
+              "ja": {
+                "help": "位置と尺度の係数のプロファイル尤度区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parm",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Coefficients",
+        "help": "Coefficient names or 1-based positions among those of the method; omitted for all.",
+        "localized": {
+          "ja": {
+            "label": "係数",
+            "help": "係数の名前、またはその方法の係数のうちの 1 始まりの位置です。省略するとすべての係数になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

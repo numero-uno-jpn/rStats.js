@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult | readonly GlmResult[]",
             "description": "One fit, or an array of fits to compare.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,30 @@
                 "required": false,
                 "tsType": "GlmAnovaTest | false",
                 "description": "The test: `\"Chisq\"` (or its synonym `\"LRT\"`), `\"Rao\"`, `\"F\"`, `\"Cp\"`, or `false` for none. Default, as R since\n4.4.0: `\"Chisq\"` when the dispersion is known (binomial, poisson or `dispersion` given), else `\"F\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"Rao\" or value == \"LRT\" or value == \"Chisq\" or value == \"F\" or value == \"Cp\" or value == false",
+                    "message": "options.test must be one of \"Rao\", \"LRT\", \"Chisq\", \"F\", \"Cp\", false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dispersion",
@@ -66,17 +79,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Dispersion for the tests instead of the estimate of the largest model.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -104,14 +118,17 @@
   },
   "semantics": {
     "summary": "Analysis of deviance, for one `glm` fit (the sequential table, each column of `x` added in order) or for several\nfits of the same data (`anova(fit1, fit2, ...)`). Equivalent to R's `anova()`.",
-    "details": [],
+    "details": [
+      "With a single fit, the table is sequential: each column of x is added in order, and each row reports the change in deviance and residual degrees of freedom against the previous model.",
+      "With several fits, the models are compared in the order given; all must share the same family and link, the same number of observations, the same response and the same prior weights.",
+      "Fits produced by glmNb cannot be compared by glmNbAnova's route here; compare them with glmNbAnova instead.",
+      "The fits argument must be non-empty; the array constraint is not expressed as a numeric bound, so it is described here rather than in the constraint object."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -125,25 +142,386 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fits is an empty array",
+        "message": "no fits to compare",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "test is a string that is not one of the allowed tests",
+        "message": "invalid 'test'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                "y ~ dose",
+                {
+                  "y": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  "dose": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "test": "AIC"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "several fits were made with different families",
+        "message": "models were not all fitted with the same family",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "family": "binomial"
+                  }
+                ]
+              },
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "family": "poisson"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "several fits are of class glmNb",
+        "message": "fits of glmNb are compared by glmNbAnova",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glmNb",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "$call": "glmNb",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "several fits were made on datasets of different sizes",
+        "message": "models were not all fitted to the same size of dataset",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      0,
+                      1,
+                      0,
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "family": "binomial"
+                  }
+                ]
+              },
+              {
+                "$call": "glm",
+                "args": [
+                  "y ~ dose",
+                  {
+                    "y": [
+                      0,
+                      1,
+                      0,
+                      1,
+                      1
+                    ],
+                    "dose": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "family": "binomial"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted models",
+        "help": "One fit, or an array of fits to compare.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ",
+            "help": "1 つの当てはめ、または比較する当てはめの配列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 2,
+        "label": "Test type",
+        "help": "The test: `\"Chisq\"` (or its synonym `\"LRT\"`), `\"Rao\"`, `\"F\"`, `\"Cp\"`, or `false` for none. Default, as R since\n4.4.0: `\"Chisq\"` when the dispersion is known (binomial, poisson or `dispersion` given), else `\"F\"`.",
+        "localized": {
+          "ja": {
+            "label": "検定の種類",
+            "help": "検定の種類です。`\"Chisq\"` (同義の `\"LRT\"` も可)、`\"Rao\"`、`\"F\"`、`\"Cp\"`、または検定をしない場合の `false` です。既定は、R 4.4.0 以降と同じく、分散パラメータが既知のとき (二項分布、ポアソン分布、または `dispersion` を指定したとき) は `\"Chisq\"`、それ以外は `\"F\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dispersion",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Dispersion",
+        "help": "Dispersion for the tests instead of the estimate of the largest model.",
+        "localized": {
+          "ja": {
+            "label": "分散パラメータ",
+            "help": "検定に使う分散パラメータです。最大のモデルの推定値の代わりに使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

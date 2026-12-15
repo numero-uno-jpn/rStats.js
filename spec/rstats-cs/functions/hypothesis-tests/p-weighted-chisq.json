@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Threshold for the weighted chi-squared sum.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lambda0",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Nonnegative eigenvalue weights, one per chi-squared component.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "lambda0 must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(q0: number, lambda0: readonly number[]): number",
@@ -65,14 +77,18 @@
   },
   "semantics": {
     "summary": "P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0: Ruben's (1962) series sum_k c_k P(chi2_{r + 2k} <= q / beta) with\nbeta = 2 lmin lmax / (lmin + lmax), or Imhof's (1961) integral when the series would be long.\nNot an R function.",
-    "details": [],
+    "details": [
+      "The result is the probability P(sum_j lambda_j chi2_1 <= q0) for the weights in lambda0, returned as a number.",
+      "Ruben's (1962) series expresses the probability as a weighted sum of chi-squared probabilities with beta = 2 lmin lmax / (lmin + lmax), where lmin and lmax are the smallest and largest weights.",
+      "When the series would be long, the function uses Imhof's (1961) integral instead.",
+      "The validation lines only convert q0 and lambda0 with naNumber and naNumbers; the nonnegativity of the weights is stated in the summary and description but is not checked in the validation lines shown.",
+      "This function is not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -85,23 +101,64 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "q0",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Threshold",
+        "help": "Threshold for the weighted chi-squared sum.",
+        "localized": {
+          "ja": {
+            "label": "閾値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lambda0",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Eigenvalue weights",
+        "help": "Nonnegative eigenvalue weights, one per chi-squared component.",
+        "localized": {
+          "ja": {
+            "label": "固有値の重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

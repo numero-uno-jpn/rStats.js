@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The base data (first call), or the result of an earlier call.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data2",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data with the times and values of the operations.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The subject identifier: a column name, in both data sets.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ops",
@@ -85,17 +86,18 @@
                 "required": false,
                 "tsType": "Record<string, TmergeOperation>",
                 "description": "The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tstart",
@@ -103,7 +105,12 @@
                 "required": false,
                 "tsType": "string",
                 "description": "First call: the column of `data1` with each subject's start (default 0).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -111,8 +118,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "default"
                 ]
               },
@@ -122,17 +127,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "idname",
@@ -140,17 +146,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "First call: the name of the created id column (R's option idname). Default the `id` column's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tstartname",
@@ -159,18 +166,19 @@
                 "tsType": "string",
                 "default": "tstart",
                 "description": "First call: the name of the start column (R's tstartname). Default `\"tstart\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tstopname",
@@ -179,18 +187,19 @@
                 "tsType": "string",
                 "default": "tstop",
                 "description": "First call: the name of the stop column (R's tstopname). Default `\"tstop\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "delay",
@@ -199,18 +208,31 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.delay must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naRm",
@@ -219,18 +241,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Whether a missing tdc value is dropped (the last value carried forward). Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tdcstart",
@@ -238,17 +261,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -273,14 +297,17 @@
   },
   "semantics": {
     "summary": "Build (tstart, tstop] data with time-dependent covariates and events. Equivalent to R's `survival::tmerge()`. The\nfirst call makes one interval per subject of `data1` (its `tstart`, default 0, to its `tstop`, default the\nsubject's last event time); later calls on a result add variables from `data2`: a time strictly inside an interval\nsplits it; a tdc applies from its time on (one at or before a subject's start from the start; at a subject's last\nstop it changes nothing); events mark the interval ending at their time (those beyond a subject's range are\ndropped). Tied times: the last value for tdc and event, the sum for cumtdc and cumevent. The counts of the match\ntypes are in {@link tmergeCounts}.",
-    "details": [],
+    "details": [
+      "The first call creates one row per subject of data1; the start defaults to 0 and the stop to the subject's last event time when no tstop column is given.",
+      "Later calls match rows by the id column in both data sets; the id must identify exactly one row per subject in data1 on the first call.",
+      "A tdc or cumtdc value before the first time is tdcstart (NaN by default), and a cumtdc sum starts from tdcstart, or from 0 when it is NaN.",
+      "Tied times are resolved by taking the last value for tdc and event and the sum for cumtdc and cumevent."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "data-frame",
@@ -294,25 +321,581 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "data1 or data2 is not an object of columns",
+        "message": "data1 and data2 must be objects of columns",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "x",
+            {
+              "id": [
+                1
+              ]
+            },
+            {
+              "id": "id"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ops is not an object",
+        "message": "'ops' must be an object of operations",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": "id",
+              "tstop": "futime",
+              "ops": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "delay is negative or not a number",
+        "message": "delay option must be a number >= 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": "id",
+              "tstop": "futime",
+              "ops": {
+                "death": {
+                  "type": "event",
+                  "time": "futime",
+                  "value": "futime"
+                }
+              },
+              "delay": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the first call's data1 has more than one row for a subject",
+        "message": "the first call to tmerge needs one row per subject in data1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1,
+                1
+              ],
+              "futime": [
+                10,
+                20
+              ]
+            },
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": "id",
+              "tstop": "futime"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "tstart is given without tstop on the first call",
+        "message": "argument \"tstop\" is missing, with no default",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "st": [
+                0
+              ]
+            },
+            {
+              "id": [
+                1
+              ]
+            },
+            {
+              "id": "id",
+              "tstart": "st"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the first call has neither a tstop column nor an event operation",
+        "message": "the first call to tmerge needs 'tstop' or an event operation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": [
+                1
+              ]
+            },
+            {
+              "id": "id"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a subject's start is not before its stop on the first call",
+        "message": "is not positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "s": [
+                5
+              ],
+              "e": [
+                5
+              ]
+            },
+            {
+              "id": [
+                1
+              ]
+            },
+            {
+              "id": "id",
+              "tstart": "s",
+              "tstop": "e"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an operation has a type other than tdc, cumtdc, event or cumevent",
+        "message": "unknown tmerge operation 'bad'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1
+              ],
+              "futime": [
+                10
+              ]
+            },
+            {
+              "id": [
+                1
+              ],
+              "x": [
+                1
+              ],
+              "futime": [
+                5
+              ]
+            },
+            {
+              "id": "id",
+              "tstop": "futime",
+              "ops": {
+                "v": {
+                  "type": "bad",
+                  "time": "futime",
+                  "value": "x"
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data1",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Base data",
+        "help": "The base data (first call), or the result of an earlier call.",
+        "localized": {
+          "ja": {
+            "label": "基データ",
+            "help": "基のデータ (最初の呼び出し)、または以前の呼び出しの結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data2",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Operation data",
+        "help": "The data with the times and values of the operations.",
+        "localized": {
+          "ja": {
+            "label": "操作データ",
+            "help": "操作の時刻と値を入れたデータです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.id",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Subject ID column",
+        "help": "The subject identifier: a column name, in both data sets.",
+        "localized": {
+          "ja": {
+            "label": "被験者 ID 列",
+            "help": "被験者の ID です: 両方のデータセットにある列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ops",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Operations",
+        "help": "The operations, by the name of the new variable. None: no new variable (a later call gives `data1`'s rows).",
+        "localized": {
+          "ja": {
+            "label": "操作",
+            "help": "操作です。新しい変数の名前で指定します。指定しないと新しい変数はありません (後の呼び出しは `data1` の行を返します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tstart",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Start time column",
+        "help": "First call: the column of `data1` with each subject's start (default 0).",
+        "localized": {
+          "ja": {
+            "label": "開始時刻列",
+            "help": "最初の呼び出し時: 被験者ごとの開始時刻を入れた `data1` の列です (既定は 0)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tstop",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Stop time column",
+        "help": "First call: the column of `data1` with each subject's stop (default the subject's last event time).",
+        "localized": {
+          "ja": {
+            "label": "終了時刻列",
+            "help": "最初の呼び出し時: 被験者ごとの終了時刻を入れた `data1` の列です (既定は被験者の最後のイベント時刻)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.idname",
+        "widget": "text-input",
+        "order": 7,
+        "label": "ID column name",
+        "help": "First call: the name of the created id column (R's option idname). Default the `id` column's.",
+        "localized": {
+          "ja": {
+            "label": "ID 列名",
+            "help": "最初の呼び出し時: 作成される ID 列の名前です (R のオプション idname)。既定は `id` の列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tstartname",
+        "widget": "text-input",
+        "order": 8,
+        "label": "Start column name",
+        "help": "First call: the name of the start column (R's tstartname). Default `\"tstart\"`.",
+        "localized": {
+          "ja": {
+            "label": "開始列名",
+            "help": "最初の呼び出し時: 開始列の名前です (R の tstartname)。既定は `\"tstart\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tstopname",
+        "widget": "text-input",
+        "order": 9,
+        "label": "Stop column name",
+        "help": "First call: the name of the stop column (R's tstopname). Default `\"tstop\"`.",
+        "localized": {
+          "ja": {
+            "label": "終了列名",
+            "help": "最初の呼び出し時: 終了列の名前です (R の tstopname)。既定は `\"tstop\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.delay",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Delay",
+        "help": "A tdc's change is delayed by this much (not one at or before the subject's start): a number >= 0. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "遅延",
+            "help": "tdc の変化をこの分だけ遅らせます (被験者の開始時刻以前の変化は遅らせません): 0 以上の数です。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Drop missing values",
+        "help": "Whether a missing tdc value is dropped (the last value carried forward). Default true.",
+        "localized": {
+          "ja": {
+            "label": "欠測値を除く",
+            "help": "tdc の欠測値を除くかどうかです (直前の値を持ち越します)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tdcstart",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Value before first time",
+        "help": "The value of tdc and cumtdc before the first time (default NaN); a cumtdc's sum starts from it (0 when NaN).",
+        "localized": {
+          "ja": {
+            "label": "最初の時刻より前の値",
+            "help": "tdc と cumtdc の最初の時刻より前の値です (既定は NaN です)。cumtdc の和はそこから始まります (NaN のときは 0)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

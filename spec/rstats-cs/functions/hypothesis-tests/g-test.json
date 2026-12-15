@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "Counts | readonly Counts[]",
             "description": "Counts (nonnegative, finite; not all 0), or a contingency table as an array of rows.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +62,31 @@
                 "tsType": "(string & {}) | GTestCorrection",
                 "defaultExpression": "none",
                 "description": "`\"none\"` (default), `\"williams\"` (Williams' correction q of the statistic) or `\"yates\"` (Yates' correction of the\ncounts by 0.5, 2 x 2 tables and two-category goodness of fit only). Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"none\" or value == \"williams\" or value == \"yates\"",
+                    "message": "options.correct must be one of \"none\", \"williams\", \"yates\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "p",
@@ -69,17 +94,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Expected probabilities for the goodness-of-fit test. Default: equal probabilities. Ignored for a table.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.p must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rescaleP",
@@ -88,18 +126,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Rescale `p` to sum to 1. Default `false`, in which case `p` must sum to 1 (within sqrt(eps)).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +164,18 @@
   },
   "semantics": {
     "summary": "Log-likelihood ratio (G) test of independence in a contingency table, or of goodness of fit of counts to given\nprobabilities. Equivalent to `DescTools::GTest()` in R.\n\nFor a table (an array of rows), `G = 2 sum x log(x / E) / q` with `E` the products of the margins over the total and\n`(r - 1)(c - 1)` degrees of freedom, counting empty rows and columns as DescTools; for a vector (or a table with one\nrow or column), `E = n p` and `k - 1` degrees of freedom. `correct: \"williams\"` divides by Williams' q\n(`1 + (n sum 1/R_i - 1)(n sum 1/C_j - 1) / (6 n (r - 1)(c - 1))` for a table, which is not defined with an empty\nrow or column: an error, where DescTools gives G = 0 and p = 1; and `1 + (k + 1) / (6n)` for a vector). `correct: \"yates\"` moves the counts of a 2 x 2 table by 0.5 toward\nindependence as DescTools does: the off-diagonal cells up and the diagonal down when `x11 x22 - x12 x21 > 0`, and\nthe other way otherwise, also when it is 0 (so that a table of exact independence gets a positive G), and without\nstopping at 0 (a cell that becomes negative makes G NaN, with the warning \"NaNs produced\"). For two counts it moves\nthem by 0.5 toward `E` when they differ from it by more than 0.25.\n\nThe p-value is the upper tail of chi-squared (DescTools computes `1 - pchisq` for a table, which is 0 below about\n1e-16). G is summed as a deviance, without the cancellation of the plain sum. The result also has the Freeman-Tukey\ndeviates `ftResiduals`.",
-    "details": [],
+    "details": [
+      "A table with at least two rows and two columns gives the independence test with (r - 1)(c - 1) degrees of freedom; a vector, or a table with one row or column, gives the goodness-of-fit test with k - 1 degrees of freedom.",
+      "The statistic is summed as a deviance, and the result also contains the Freeman-Tukey deviates ftResiduals.",
+      "With correct \"williams\" on a table that has an empty row or column, the Williams q is undefined and the call throws, whereas DescTools returns G = 0 and p = 1.",
+      "With correct \"yates\" the counts are moved by 0.5 toward independence without being clipped at 0; a count that becomes negative makes G NaN and a warning \"NaNs produced\" is issued.",
+      "The options p and rescaleP apply only to the goodness-of-fit test and are ignored for a table; the applicability expressions cannot express the distinction, so they are marked always."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -146,25 +189,276 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a count is negative",
+        "message": "all entries of 'x' must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                -2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "all counts are 0",
+        "message": "at least one entry of 'x' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count is infinite",
+        "message": "all entries of 'x' must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "Infinity"
+              },
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is neither an array of counts nor of rows",
+        "message": "'x' must be an array of counts or of rows",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an entry of a vector x is not a number",
+        "message": "the entries of 'x' must be numbers",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "correct is not one of the allowed corrections",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "correct": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "correct is given as null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "correct": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Counts or table",
+        "help": "Counts (nonnegative, finite; not all 0), or a contingency table as an array of rows.",
+        "localized": {
+          "ja": {
+            "label": "度数または分割表",
+            "help": "度数 (非負の有限値で、すべてが 0 ではないこと)、または行の配列としての分割表です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Correction",
+        "help": "`\"none\"` (default), `\"williams\"` (Williams' correction q of the statistic) or `\"yates\"` (Yates' correction of the\ncounts by 0.5, 2 x 2 tables and two-category goodness of fit only). Unambiguous abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "補正",
+            "help": "`\"none\"` (既定)、`\"williams\"` (統計量の Williams の補正 q)、または `\"yates\"` (度数を 0.5 ずつ修正する Yates の補正。\n2 x 2 表と 2 カテゴリの適合度検定のみ)。曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.p",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Expected probabilities",
+        "help": "Expected probabilities for the goodness-of-fit test. Default: equal probabilities. Ignored for a table.",
+        "localized": {
+          "ja": {
+            "label": "期待確率",
+            "help": "適合度検定の期待確率です。既定: 等しい確率。表では無視されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rescaleP",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Rescale probabilities",
+        "help": "Rescale `p` to sum to 1. Default `false`, in which case `p` must sum to 1 (within sqrt(eps)).",
+        "localized": {
+          "ja": {
+            "label": "確率を再スケール",
+            "help": "`p` の合計が 1 になるように再スケールします。既定は `false` で、その場合 `p` の合計は 1 (sqrt(eps) の範囲内) である必要があります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

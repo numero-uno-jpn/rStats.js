@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric time-series observations.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "number",
                 "default": 10,
                 "description": "Number of future observations to forecast. Default 10.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.h must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -69,17 +82,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "initial",
@@ -91,18 +105,19 @@
                   "simple",
                   "optimal"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -110,17 +125,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Fixed smoothing parameter; estimated when omitted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -146,14 +162,18 @@
   },
   "semantics": {
     "summary": "Simple exponential smoothing (forecast's `ses()`): ets(y, \"ANN\"), or with `initial: \"simple\"` the level started at\ny_1 and alpha minimising the one-step SSE.\nEquivalent to `forecast::ses()` in R.",
-    "details": [],
+    "details": [
+      "ses is equivalent to ets(y, \"ANN\"): simple exponential smoothing without trend or seasonality.",
+      "With initial \"optimal\" (the default) the initial level is estimated; with \"simple\" the level starts at y_1 and alpha is chosen to minimise the one-step sum of squared errors.",
+      "When alpha is omitted it is estimated from the data; when supplied it is used as a fixed smoothing parameter.",
+      "Entries of y are passed through naNumbers before use.",
+      "Defaults are h = 10 and level = [80, 95]."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -169,23 +189,156 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time-series observations.",
+        "localized": {
+          "ja": {
+            "label": "時系列データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.h",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Forecast horizon",
+        "help": "Number of future observations to forecast. Default 10.",
+        "localized": {
+          "ja": {
+            "label": "予測期間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Prediction interval levels",
+        "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+        "localized": {
+          "ja": {
+            "label": "予測区間の信頼水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.initial",
+        "widget": "select",
+        "order": 4,
+        "label": "Initialization method",
+        "help": "Initialization method: optimize the initial level (default) or start it at the first observation.",
+        "localized": {
+          "ja": {
+            "label": "初期化方法"
+          }
+        },
+        "choices": [
+          {
+            "value": "simple",
+            "help": "Start the level at the first observation and estimate alpha",
+            "localized": {
+              "ja": {
+                "help": "レベルを最初の観測値から開始し alpha を推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "optimal",
+            "help": "Optimise the initial level along with the smoothing parameter",
+            "localized": {
+              "ja": {
+                "help": "初期レベルを平滑化パラメータと併せて最適化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Smoothing parameter",
+        "help": "Fixed smoothing parameter; estimated when omitted.",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Follow-up times, or stop times when `options.start` is supplied.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "status",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "1 for an event, 0 for a censored time.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "status must be one of 0, 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "group",
@@ -60,17 +72,17 @@
             "required": true,
             "tsType": "readonly (GroupLabel | null)[]",
             "description": "Group labels, one per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -88,18 +100,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "Exponent of the weights S(t-)^rho (pooled Kaplan-Meier estimate just before each event time). Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +138,16 @@
   },
   "semantics": {
     "summary": "Test of the difference between survival curves: the G-rho family of Harrington and Fleming, the log-rank test for\n`rho = 0`. Equivalent to R's `survival::survdiff()`. As `survdiff(Surv(time, status) ~ group, rho = rho)`.\n\nRows with a missing time, status or group are dropped.",
-    "details": [],
+    "details": [
+      "Rows with a missing time, status or group are dropped; missing values in time and status are read as NaN before this check.",
+      "The default rho = 0 gives the log-rank test; other values weight each event time by S(t-)^rho using the pooled Kaplan-Meier estimate just before that time.",
+      "The function needs at least two distinct groups among the retained rows."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -146,25 +161,232 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "rho is NaN or infinite",
+        "message": "'rho' must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              "a",
+              "b",
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            {
+              "rho": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there is only one group",
+        "message": "there is only 1 group",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for survdiff",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              "a",
+              "b",
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up time",
+        "help": "Follow-up times, or stop times when `options.start` is supplied.",
+        "localized": {
+          "ja": {
+            "label": "追跡時間",
+            "help": "追跡時間です。`options.start` を指定した場合は終了時刻です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event status",
+        "help": "1 for an event, 0 for a censored time.",
+        "localized": {
+          "ja": {
+            "label": "イベント状態",
+            "help": "イベントなら 1、打ち切りなら 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "group",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group",
+        "help": "Group labels, one per observation.",
+        "localized": {
+          "ja": {
+            "label": "群",
+            "help": "観測値ごとの群ラベル。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rho",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Weight exponent",
+        "help": "Exponent of the weights S(t-)^rho (pooled Kaplan-Meier estimate just before each event time). Default 0.",
+        "localized": {
+          "ja": {
+            "label": "重みの指数",
+            "help": "重み S(t-)^rho の指数 (各イベント時刻の直前の併合 Kaplan-Meier 推定値)。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

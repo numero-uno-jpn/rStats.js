@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "The object returned by lmer (not a copy).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmerResult): KenwardRoger",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "The Kenward-Roger approximation of an lmer fit: the adjusted covariance of the fixed effects (`vcovAdj`), the\ncovariance of the variance parameters (`W`) and the denominator df of a hypothesis L β = 0 (`ddf(L)`), which\nemmeans uses for lmer fits by default. An ML fit is refitted by REML for the variance parameters, its own\ncovariance kept in the df (as pbkrtest). V is n × n: the cost grows as n² times the number of random effects.\nThe values do not depend on the units of the data. pbkrtest's do where the information of the variance parameters\nis nearly singular in the units of the data (a random slope of a covariate near 1e-4 or 1000, say): it then takes a\ngeneralised inverse (its smallest absolute eigenvalue at most 1e-10), which drops that variance, or fails (\"system\nis computationally singular\"); rStats.js's values are R's with the covariate in units near 1.\nEquivalent to `pbkrtest::vcovAdj()` and `pbkrtest::get_Lb_ddf()` in R.",
-    "details": [],
+    "details": [
+      "An ML fit is refitted by REML for the variance parameters, but its own covariance is kept for the denominator df, as in pbkrtest.",
+      "V is n × n, so the cost grows with n² times the number of random effects.",
+      "The values do not depend on the units of the data; they equal R's values with the covariate in units near 1.",
+      "emmeans uses this approximation for lmer fits by default."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +72,44 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted lmer model",
+        "help": "The object returned by lmer (not a copy).",
+        "localized": {
+          "ja": {
+            "label": "lmer の当てはめ",
+            "help": "lmer が返したオブジェクト (コピーではない)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

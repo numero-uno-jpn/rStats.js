@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Expected treatment-group mean.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "control",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Expected control-group mean.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "sigma",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Common standard deviation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "delta",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Superiority margin.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -106,17 +106,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Total sample size; null/omitted when solving for sample size.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "power",
@@ -124,17 +125,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Target power; null/omitted when solving for power.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r",
@@ -143,18 +145,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Treatment/control allocation ratio. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -163,18 +166,31 @@
                 "tsType": "\"equality\" | \"equivalence\" | (string & {})",
                 "default": "equivalence",
                 "description": "Equivalence or equality. Default \"equivalence\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"equality\" or value == \"equivalence\"",
+                    "message": "options.type must be one of \"equality\", \"equivalence\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nfractional",
@@ -183,18 +199,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatment group's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -203,18 +220,19 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "Significance level. Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sidedTest",
@@ -223,18 +241,42 @@
                 "tsType": "1 | 2",
                 "default": 1,
                 "description": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.sidedTest must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 1 or value == 2",
+                    "message": "options.sidedTest must be one of 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -260,14 +302,17 @@
   },
   "semantics": {
     "summary": "Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.",
-    "details": [],
+    "details": [
+      "Set exactly one of options.n and options.power to null or omit it; the other is then solved for.",
+      "By default each group size is rounded up to a whole number; with options.n given, the control group is rounded up and the treatment group receives the remainder of n.",
+      "With options.nfractional set to true, the group sizes are returned as computed, without rounding.",
+      "The result contains the fractional and requested group sizes and the power."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -281,25 +326,290 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not recognised by epiSssupc",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            20,
+            20,
+            10,
+            5,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "treat",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Treatment mean",
+        "help": "Expected treatment-group mean.",
+        "localized": {
+          "ja": {
+            "label": "処置群の平均",
+            "help": "処置群で期待される平均です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "control",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Control mean",
+        "help": "Expected control-group mean.",
+        "localized": {
+          "ja": {
+            "label": "対照群の平均",
+            "help": "対照群で期待される平均です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "sigma",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Standard deviation",
+        "help": "Common standard deviation.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差",
+            "help": "共通の標準偏差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "delta",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Superiority margin",
+        "help": "Superiority margin.",
+        "localized": {
+          "ja": {
+            "label": "優越性マージン",
+            "help": "優越性マージンです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Total sample size",
+        "help": "Total sample size; null/omitted when solving for sample size.",
+        "localized": {
+          "ja": {
+            "label": "総標本サイズ",
+            "help": "総標本サイズです。標本サイズを求める場合は null または省略します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Target power",
+        "help": "Target power; null/omitted when solving for power.",
+        "localized": {
+          "ja": {
+            "label": "目標検出力",
+            "help": "目標検出力です。検出力を求める場合は null または省略します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Allocation ratio",
+        "help": "Treatment/control allocation ratio. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "割付比",
+            "help": "処置群/対照群の割付比です。既定値は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Test type",
+        "help": "Equivalence or equality. Default \"equivalence\".",
+        "localized": {
+          "ja": {
+            "label": "検定の種類",
+            "help": "同等性または等値性です。既定値は \"equivalence\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nfractional",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Fractional group sizes",
+        "help": "`true`: the group sizes as computed, not rounded (fractional). Default `false`: whole group sizes, each rounded\nup (with `n` given, the control group's size rounded up and the rest of `n` the treatment group's).",
+        "localized": {
+          "ja": {
+            "label": "端数の群サイズ",
+            "help": "`true`: 各群の標本サイズを計算したまま、丸めずに (端数のまま) 返します。既定値 `false`: 各群の標本サイズを整数に\n切り上げます (`n` を与えたときは、対照群の大きさを切り上げ、`n` の残りを処置群の大きさにします)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Significance level",
+        "help": "Significance level. Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準です。既定値は 0.05 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sidedTest",
+        "widget": "select",
+        "order": 11,
+        "label": "Tails of test",
+        "help": "Number of tails of the superiority test: 1 or 2. Default 1. The equivalence and non-inferiority functions do not\nuse it (epiR's have no such argument), but it must still be 1 or 2.",
+        "localized": {
+          "ja": {
+            "label": "検定の側数",
+            "help": "優越性検定の片側・両側の別です。1 または 2 を指定します。既定値は 1 です。同等性と非劣性の関数はこれを使いません\n(epiR のそれらの関数にはこの引数がありません) が、1 か 2 でなければなりません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

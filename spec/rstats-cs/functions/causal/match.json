@@ -21,7 +21,22 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly (boolean | number)[]",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == true or value == false or value == 0 or value == 1",
+                "message": "tr must be one of true, false, 0, 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +44,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +53,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +64,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -71,19 +87,20 @@
                   "ATE",
                   "ATC"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "M",
@@ -92,18 +109,42 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.M must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.M must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "caliper",
@@ -111,17 +152,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match\nfarther than `caliper * sd` is not made, and a unit with fewer than `M` controls within it is dropped.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.caliper must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -149,14 +203,18 @@
   },
   "semantics": {
     "summary": "Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. Equivalent to\n`Matching::Match()` in R. The call followed is\n`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)`, used with the linear predictor\n`logit(PS)` of a propensity score model.\n\nThe matched units (the treated for ATT, the controls for ATC, all for ATE) are processed in data order. Each takes\nits matches from the units of the other group not yet used: every available unit within the M-th smallest distance\nis a candidate (within the caliper when one is given), and when there are more candidates than M, M of them are\ndrawn at random. A unit with fewer than M available candidates is dropped. Pairs are listed in the order of the\nmatched units, the controls of one treated unit (ATT) in row order.\n\nRandom draws use rStats.js's generator (`setSeed`): one uniform `u` for each pick, and the candidate at 0-based\nindex `floor(k (1 - u))` among the `k` remaining (in row order) is taken. Without ties no random number is used and\nthe pairs are R's; with sets of two candidates the rule is R's (the second when `u < 0.5`). Known differences from\nR: larger tie sets are broken differently (R's rule is not documented), and distances count as tied only when\nexactly equal (R also treats distances within `distance.tolerance = 1e-5` as ties). `M` below 1 is an error (R\nwarns and uses 1).",
-    "details": [],
+    "details": [
+      "Matching is without replacement: a unit already used as a match is not available to later matched units.",
+      "Ties among candidates are broken by drawing from the remaining candidates in row order with one uniform draw per pick, so results depend on the generator seed (setSeed); without ties no random number is used.",
+      "The caliper is expressed in standard deviations of x computed with divisor n over all units, as in R's ecaliper.",
+      "A matched unit with fewer than M available candidates (within the caliper, if given) is dropped from the result.",
+      "When M exceeds the size of the group the units are matched from, M is set to that group size."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -170,25 +228,353 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tr and x have different lengths",
+        "message": "length(Tr) != nrow(X)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.estimand is not ATT, ATE or ATC",
+        "message": "invalid 'estimand'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0
+            ],
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "estimand": "ATX"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.M is not a positive integer",
+        "message": "'M' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0
+            ],
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "M": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.caliper is not a positive finite number",
+        "message": "'caliper' must be a positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0
+            ],
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "caliper": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "tr contains NaN",
+        "message": "input includes NAs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              }
+            ],
+            [
+              0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a non-finite value",
+        "message": "input includes NAs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0
+            ],
+            [
+              0.1,
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "tr contains only treated or only control observations",
+        "message": "must contain both treatment and control observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1
+            ],
+            [
+              0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "tr",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Treatment indicator",
+        "localized": {
+          "ja": {
+            "label": "処置指示変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Score (logit PS)",
+        "localized": {
+          "ja": {
+            "label": "スコア (logit PS)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.estimand",
+        "widget": "select",
+        "order": 3,
+        "label": "Estimand",
+        "help": "The estimand (default `\"ATT\"`): the treated units are matched (ATT), the controls (ATC), or both (ATE).",
+        "localized": {
+          "ja": {
+            "label": "推定対象",
+            "help": "推定対象です (既定は `\"ATT\"`)。処置群の単位にマッチさせる (ATT)、対照群の単位にマッチさせる (ATC)、両方 (ATE) のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ATT",
+            "help": "Match treated units to controls",
+            "localized": {
+              "ja": {
+                "help": "処置群の単位に対照をマッチさせる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATE",
+            "help": "Match all units",
+            "localized": {
+              "ja": {
+                "help": "全単位をマッチさせる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATC",
+            "help": "Match control units to treated",
+            "localized": {
+              "ja": {
+                "help": "対照群の単位に処置群をマッチさせる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.M",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Matches per unit",
+        "help": "The number of matches for each matched unit (default 1), a positive integer; above the size of the group the units\nare matched from, that size (as R).",
+        "localized": {
+          "ja": {
+            "label": "単位あたりの相手数",
+            "help": "マッチさせる側の各単位に付ける相手の数です (既定は 1)。正の整数です。相手を選ぶ群の大きさを超える値は、その大きさになります (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.caliper",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Caliper",
+        "help": "The caliper in standard deviations of `x` (the SD with divisor n over all units, as R's `ecaliper`): a match\nfarther than `caliper * sd` is not made, and a unit with fewer than `M` controls within it is dropped.",
+        "localized": {
+          "ja": {
+            "label": "キャリパー",
+            "help": "`x` の標準偏差を単位とするキャリパーです (全単位で n で割った SD、R の `ecaliper` と同じ)。`caliper * sd` より遠い相手とはマッチさせず、その範囲内の対照が `M` 個に満たない単位は落とします。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "VectorOrMatrix",
             "description": "Predictor matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "grouping",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Class labels.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,31 @@
                 "tsType": "string",
                 "default": "moment",
                 "description": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"moment\"",
+                    "message": "options.method must be one of \"moment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prior",
@@ -87,17 +100,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -106,18 +120,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "CV",
@@ -126,18 +141,31 @@
                 "tsType": "false",
                 "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == false or value == true",
+                    "message": "options.CV must be one of false, true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xNames",
@@ -145,17 +173,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Names for predictor columns in matrix input.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "groupLevels",
@@ -163,17 +192,18 @@
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
                 "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -181,17 +211,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit factor levels for formula variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -205,19 +236,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -251,17 +283,17 @@
             "required": true,
             "tsType": "VectorOrMatrix",
             "description": "Predictor matrix or vector-or-matrix input.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "grouping",
@@ -270,17 +302,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Class label for each observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -297,18 +329,31 @@
                 "tsType": "string",
                 "default": "moment",
                 "description": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"moment\"",
+                    "message": "options.method must be one of \"moment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prior",
@@ -316,17 +361,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -335,18 +381,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "CV",
@@ -355,18 +402,31 @@
                 "tsType": "true",
                 "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == false or value == true",
+                    "message": "options.CV must be one of false, true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xNames",
@@ -374,17 +434,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Names for predictor columns in matrix input.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "groupLevels",
@@ -392,17 +453,18 @@
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
                 "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -410,17 +472,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit factor levels for formula variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -434,19 +497,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -480,17 +544,17 @@
             "required": true,
             "tsType": "string",
             "description": "Formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -499,17 +563,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -526,18 +590,31 @@
                 "tsType": "string",
                 "default": "moment",
                 "description": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"moment\"",
+                    "message": "options.method must be one of \"moment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prior",
@@ -545,17 +622,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -564,18 +642,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "CV",
@@ -584,18 +663,31 @@
                 "tsType": "false",
                 "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == false or value == true",
+                    "message": "options.CV must be one of false, true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xNames",
@@ -603,17 +695,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Names for predictor columns in matrix input.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "groupLevels",
@@ -621,17 +714,18 @@
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
                 "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -639,17 +733,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit factor levels for formula variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -663,19 +758,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -709,17 +805,17 @@
             "required": true,
             "tsType": "string",
             "description": "Formula with the class variable on the left and predictors on the right.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -728,17 +824,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame containing the class and predictor variables.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -755,18 +851,31 @@
                 "tsType": "string",
                 "default": "moment",
                 "description": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"moment\"",
+                    "message": "options.method must be one of \"moment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prior",
@@ -774,17 +883,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -793,18 +903,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "CV",
@@ -813,18 +924,31 @@
                 "tsType": "true",
                 "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == false or value == true",
+                    "message": "options.CV must be one of false, true",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xNames",
@@ -832,17 +956,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Names for predictor columns in matrix input.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "groupLevels",
@@ -850,17 +975,18 @@
                 "required": false,
                 "tsType": "readonly GroupLabel[]",
                 "description": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -868,17 +994,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit factor levels for formula variables.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -892,19 +1019,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -932,14 +1060,18 @@
   },
   "semantics": {
     "summary": "Linear discriminant analysis (moment method). Equivalent to R's `MASS::lda()`. The moment method only. Supports matrix/group and formula/data-frame inputs.\nDirections are metric-normalised and their signs are deterministic.\nLeave-one-out cross-validation result overload.\nLinear discriminant analysis from a formula, e.g. `\"class ~ x1 + x2\"` or `\"class ~ .\"`.\nFormula-input leave-one-out cross-validation result overload.",
-    "details": [],
+    "details": [
+      "Only the moment method is supported; the method option exists for compatibility with MASS::lda and accepts only \"moment\".",
+      "With CV set to true the function returns leave-one-out cross-validation predictions (LdaCVResult) instead of a fitted model (LdaFit).",
+      "Directions are scaled to unit metric and their signs are deterministic. Linear combinations whose within-groups variance is below tol^2 are rejected when determining rank.",
+      "Class levels declared in groupLevels that do not occur in the data remain in lev and produce warnings.",
+      "Formula input takes the response from a grouping column of data; the right-hand side may be \".\" to use all other columns."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -953,25 +1085,516 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is given a value other than \"moment\"",
+        "message": "only method = 'moment' is supported",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            {
+              "method": "plug-in"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for lda",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the predictor matrix contains an infinite value",
+        "message": "infinite, NA or NaN values in 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                {
+                  "$num": "Infinity"
+                }
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula response does not name a column of data",
+        "message": "formula response must name a grouping column in data",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "z ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "g": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a grouping label is NaN",
+        "message": "missing value where TRUE/FALSE needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ],
+            [
+              "a",
+              {
+                "$num": "NaN"
+              },
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-input",
+        "order": 1,
+        "label": "Predictor matrix",
+        "help": "Predictor matrix.",
+        "localized": {
+          "ja": {
+            "label": "説明変数行列",
+            "help": "説明変数行列。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "grouping",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Class labels",
+        "help": "Class labels.",
+        "localized": {
+          "ja": {
+            "label": "クラスラベル",
+            "help": "クラスラベル。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Fitting method",
+        "help": "Fitting method; only \"moment\" is supported. Default \"moment\".",
+        "localized": {
+          "ja": {
+            "label": "当てはめ方法",
+            "help": "当てはめ方法です。\"moment\" のみをサポートします。既定: \"moment\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prior",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Prior probabilities",
+        "help": "Prior class probabilities, in class-level order. Defaults to observed class proportions.",
+        "localized": {
+          "ja": {
+            "label": "事前確率",
+            "help": "クラス水準の順序におけるクラスの事前確率です。既定では、観測されたクラス比率を使用します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Numerical tolerance",
+        "help": "Numerical tolerance for rank determination and within-class covariance calculations. Default 1e-4. As MASS's lda,\nthe linear combinations of unit-variance variables whose within-groups variance is below tol^2 are rejected.",
+        "localized": {
+          "ja": {
+            "label": "数値許容誤差",
+            "help": "ランクの判定およびクラス内共分散の計算に用いる数値許容誤差です。既定は 1e-4 です。MASS の lda と同じく、群内分散が tol^2 より小さい、単位分散の変数の線形結合は棄却されます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.CV",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Leave-one-out CV",
+        "help": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
+        "localized": {
+          "ja": {
+            "label": "一つ抜き交差検証",
+            "help": "当てはめ済みモデルの代わりに、一つ抜き交差検証による予測結果を返します。既定: false。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xNames",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Predictor names",
+        "help": "Names for predictor columns in matrix input.",
+        "localized": {
+          "ja": {
+            "label": "説明変数名",
+            "help": "行列入力における説明変数列の名前。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.groupLevels",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Declared class levels",
+        "help": "Declared class levels; unused levels remain in `lev` and produce warnings.",
+        "localized": {
+          "ja": {
+            "label": "宣言するクラス水準",
+            "help": "宣言するクラス水準です。未使用の水準も `lev` に残り、警告が発生します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Factor levels",
+        "help": "Explicit factor levels for formula variables.",
+        "localized": {
+          "ja": {
+            "label": "因子水準",
+            "help": "式の変数に対する明示的な因子水準。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 10,
+        "label": "Missing value handling",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drops rows with missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除きます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throws when missing values are present",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drops rows and pads per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰めます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 11,
+        "label": "Model formula",
+        "help": "Formula.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "式。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 12,
+        "label": "Data frame",
+        "help": "Data frame.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレーム。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

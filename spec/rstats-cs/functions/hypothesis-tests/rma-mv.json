@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The estimates.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "V",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "readonly (readonly number[])[] | readonly number[]",
             "description": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "V must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +80,18 @@
                 "required": false,
                 "tsType": "MatrixInput | ModeratorMatrix | readonly number[] | string",
                 "description": "Moderators: a one-sided formula (with `data`), a vector or a matrix, as {@link rma }.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "data",
@@ -86,17 +99,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "The data of the formulas (mods and random).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -105,18 +119,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "random",
@@ -124,17 +139,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "The random effects: one formula or a list, `\"~ 1 | id\"`, `\"~ 1 | a/b\"`, `\"~ inner | outer\"` (at most two of these).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "struct",
@@ -143,18 +159,31 @@
                 "tsType": "RmaMvStruct | readonly RmaMvStruct[]",
                 "default": "CS",
                 "description": "The structure of each `~ inner | outer` term (default \"CS\"), one or two. CAR takes a numeric inner variable (the\ntimes; correlation rho^|t - t'|); the spatial structures take the coordinates, `~ x + y | outer` (or a location\nvariable with a distance matrix in `dist`), with the correlation a function of the distance d and the range rho:\nSPEXP exp(-d/rho), SPGAU exp(-d^2/rho^2), SPLIN (1 - d/rho) for d < rho, SPRAT 1 / (1 + (d/rho)^2), SPSPH\n1 - 1.5 d/rho + 0.5 (d/rho)^3 for d < rho; GEN adds random slopes of the inner formula's columns (`~ x | outer`,\nwith an intercept unless removed: `~ 0 + x | outer`) with an unstructured covariance (one tau^2 per column and\ntheir correlations).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"CS\" or value == \"HCS\" or value == \"UN\" or value == \"ID\" or value == \"DIAG\" or value == \"AR\" or value == \"HAR\" or value == \"CAR\" or value == \"SPEXP\" or value == \"SPGAU\" or value == \"SPLIN\" or value == \"SPRAT\" or value == \"SPSPH\" or value == \"GEN\"",
+                    "message": "options.struct must be one of \"CS\", \"HCS\", \"UN\", \"ID\", \"DIAG\", \"AR\", \"HAR\", \"CAR\", \"SPEXP\", \"SPGAU\", \"SPLIN\", \"SPRAT\", \"SPSPH\", \"GEN\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dist",
@@ -163,18 +192,19 @@
                 "tsType": "RmaMvDist",
                 "defaultExpression": "euclidean",
                 "description": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
+                "conditional": "struct == \"SPEXP\" or struct == \"SPGAU\" or struct == \"SPLIN\" or struct == \"SPRAT\" or struct == \"SPSPH\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "R",
@@ -182,17 +212,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, RmaMvNamedMatrix>>",
                 "description": "Known correlation matrices of `~ 1 | id` terms, by the name of the term (`{ species: { names, values } }`): the\nrandom effects of different levels correlated as the matrix says (a phylogenetic or genetic correlation).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "Rscale",
@@ -201,18 +232,31 @@
                 "tsType": "\"cor\" | \"cor0\" | \"cov0\" | \"none\" | 0 | 1 | 2 | 3 | boolean",
                 "defaultExpression": "cor",
                 "description": "How the matrices in `R` are scaled: \"cor\" (default; to correlations, as cov2cor), \"none\", \"cor0\" (to correlations,\nthen (R - min R) / (1 - min R)) or \"cov0\" (R - min R); also 0 to 3 in this order after \"none\", or true (\"cor\")\nand false (\"none\").",
+                "conditional": "R != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"cor\" or value == \"none\" or value == \"cor0\" or value == \"cov0\" or value == 0 or value == 1 or value == 2 or value == 3 or value == true or value == false",
+                    "message": "options.Rscale must be one of \"cor\", \"none\", \"cor0\", \"cov0\", 0, 1, 2, 3, true, false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sparse",
@@ -220,17 +264,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "R's sparse-matrix computation, accepted for compatibility: the results are the same either way (rStats.js always\nworks on the blocks of the marginal covariance).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -243,19 +288,20 @@
                   "ML",
                   "REML"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "test",
@@ -268,19 +314,20 @@
                   "t",
                   "z"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dfs",
@@ -289,18 +336,19 @@
                 "tsType": "\"contain\" | \"residual\" | readonly number[]",
                 "default": "residual",
                 "description": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
+                "conditional": "test == \"t\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -309,18 +357,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 100",
+                    "message": "options.level must be > 0 and < 100",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "btt",
@@ -328,17 +389,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The coefficients of the omnibus test (1-based; default all but the intercept).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.btt must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.btt must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigma2",
@@ -346,17 +431,30 @@
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
                 "description": "Fixed values of the sigma^2 components (null or NaN: estimated).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.sigma2 must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tau2",
@@ -364,17 +462,30 @@
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
                 "description": "Fixed tau^2 values of the first inner | outer term (one, or one per inner level for HCS, DIAG, UN and HAR, one per\ncolumn of the inner formula for GEN).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.tau2 must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rho",
@@ -382,17 +493,30 @@
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
                 "description": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.rho must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "gamma2",
@@ -400,17 +524,30 @@
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
                 "description": "As tau2 and rho, for the second inner | outer term.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.gamma2 must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "phi",
@@ -418,17 +555,30 @@
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
                 "description": "As tau2 and rho, for the second inner | outer term (its correlations).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= -1 and value <= 1",
+                    "message": "options.phi must be >= -1 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "slab",
@@ -436,17 +586,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Study labels.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -454,17 +605,18 @@
                 "required": false,
                 "tsType": "{ maxiter?: number; sigma2Init?: readonly number[]; tau2Init?: readonly number[]; rhoInit?: readonly number[]; gamma2Init?: readonly number[]; phiInit?: readonly number[]; }",
                 "description": "Iteration controls.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -490,14 +642,18 @@
   },
   "semantics": {
     "summary": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.",
-    "details": [],
+    "details": [
+      "The estimates yi and sampling variances V must have the same length k, and k must be greater than 1; V is either the vector of sampling variances (a diagonal covariance) or a symmetric k x k covariance matrix.",
+      "The intercept option only matters for numeric moderators: a formula decides its own intercept, and without moderators an intercept is always fitted.",
+      "The check on btt accepts 0-based indices from 0 to p - 1, although the description says the coefficients are 1-based; the behaviour follows the check as written.",
+      "The rho constraint is the union of the stated ranges: CAR requires [0, 1], spatial structures require values of 0 or more, and the correlations of factor structures must lie between -1 and 1 (where the check applies).",
+      "dfs applies only with test \"t\"; a single number is recycled to every coefficient, while a list must have one value per model coefficient."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -511,25 +667,810 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is neither \"REML\" nor \"ML\"",
+        "message": "Unknown 'method' specified.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "method": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "level is not between 0 and 100 (exclusive)",
+        "message": "level must be between 0 and 100",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "level": 100
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "yi and V are vectors of different lengths",
+        "message": "Length of 'yi' and 'V' is not the same.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there is only one estimate",
+        "message": "Processing terminated since k <= 1.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1
+            ],
+            [
+              0.1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sampling variance is negative",
+        "message": "Sampling variances must be non-negative.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            [
+              -0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "V is a matrix that is not symmetric",
+        "message": "'V' must be a symmetric matrix.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            [
+              [
+                0.1,
+                0.5
+              ],
+              [
+                0.2,
+                0.1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the length of dfs differs from the number of model coefficients",
+        "message": "does not match the number of model coefficient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "test": "t",
+              "dfs": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sparse is not true or false",
+        "message": "'sparse' must be true or false.",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "sparse": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "yi",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Estimates",
+        "help": "The estimates.",
+        "localized": {
+          "ja": {
+            "label": "推定値",
+            "help": "推定値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "V",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Sampling variances",
+        "help": "Their sampling variances, or the k x k covariance matrix of the sampling errors (rows).",
+        "localized": {
+          "ja": {
+            "label": "標本分散",
+            "help": "推定値の分散、または推定値の誤差の k x k の共分散行列 (行) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mods",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Moderators",
+        "help": "Moderators: a one-sided formula (with `data`), a vector or a matrix, as {@link rma }.",
+        "localized": {
+          "ja": {
+            "label": "モデレーター",
+            "help": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。{@link rma} と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.data",
+        "widget": "data-frame-picker",
+        "order": 4,
+        "label": "Data",
+        "help": "The data of the formulas (mods and random).",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "式 (mods と random) のデータです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Include intercept",
+        "help": "Add an intercept to the moderators given as numbers (default true; a formula decides for itself; without moderators the intercept is fitted, as metafor).",
+        "localized": {
+          "ja": {
+            "label": "切片を含める",
+            "help": "数値で与えたモデレーターに切片を加えます (既定 true。式の場合は式が決めます。モデレーターがなければ、metafor と同じく切片を当てはめます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.random",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Random effects",
+        "help": "The random effects: one formula or a list, `\"~ 1 | id\"`, `\"~ 1 | a/b\"`, `\"~ inner | outer\"` (at most two of these).",
+        "localized": {
+          "ja": {
+            "label": "変量効果",
+            "help": "変量効果: 1 つの式またはリスト。`\"~ 1 | id\"`、`\"~ 1 | a/b\"`、`\"~ inner | outer\"` (これらは最大 2 つまで)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.struct",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Structure",
+        "help": "The structure of each `~ inner | outer` term (default \"CS\"), one or two. CAR takes a numeric inner variable (the\ntimes; correlation rho^|t - t'|); the spatial structures take the coordinates, `~ x + y | outer` (or a location\nvariable with a distance matrix in `dist`), with the correlation a function of the distance d and the range rho:\nSPEXP exp(-d/rho), SPGAU exp(-d^2/rho^2), SPLIN (1 - d/rho) for d < rho, SPRAT 1 / (1 + (d/rho)^2), SPSPH\n1 - 1.5 d/rho + 0.5 (d/rho)^3 for d < rho; GEN adds random slopes of the inner formula's columns (`~ x | outer`,\nwith an intercept unless removed: `~ 0 + x | outer`) with an unstructured covariance (one tau^2 per column and\ntheir correlations).",
+        "localized": {
+          "ja": {
+            "label": "構造",
+            "help": "`~ inner | outer` の項ごとの構造です (既定 \"CS\"、1 つまたは 2 つ)。CAR は数値の内側の変数 (時点。\n相関は rho^|t - t'|) をとります。空間構造は座標 `~ x + y | outer` (または、`dist` に距離行列を与えたときは場所の\n変数) をとり、相関は距離 d と範囲 rho の関数です:\nSPEXP は exp(-d/rho)、SPGAU は exp(-d^2/rho^2)、SPLIN は d < rho で (1 - d/rho)、SPRAT は 1 / (1 + (d/rho)^2)、SPSPH は\nd < rho で 1 - 1.5 d/rho + 0.5 (d/rho)^3 です。GEN は内側の式の列の変量傾き (`~ x | outer`。\n取り除かない限り切片を含みます: `~ 0 + x | outer`) を、構造のない共分散 (列ごとの tau^2 と\nその相関) で加えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dist",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Distance measure",
+        "help": "The distances of the spatial structures (of every spatial `~ inner | outer` term): \"euclidean\" (default),\n\"maximum\" or \"manhattan\" between the coordinates, or a distance matrix named by the levels of the inner variable.\n(R's \"gcd\", great-circle distances, is not offered: give the distance matrix.)",
+        "localized": {
+          "ja": {
+            "label": "距離",
+            "help": "空間構造の距離です (空間構造のすべての `~ inner | outer` の項に共通): 座標の間の \"euclidean\" (既定)、\n\"maximum\"、\"manhattan\"、または内側の変数の水準の名前が付いた距離行列。\n(R の \"gcd\" (大圏距離) は提供しません: 距離行列を与えてください。)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.R",
+        "widget": "record-input",
+        "order": 9,
+        "label": "Known correlation matrices",
+        "help": "Known correlation matrices of `~ 1 | id` terms, by the name of the term (`{ species: { names, values } }`): the\nrandom effects of different levels correlated as the matrix says (a phylogenetic or genetic correlation).",
+        "localized": {
+          "ja": {
+            "label": "既知の相関行列",
+            "help": "`~ 1 | id` の項の既知の相関行列を、項の名前で与えます (`{ species: { names, values } }`)。\n異なる水準の変量効果が、行列のとおりに相関します (系統的な相関や遺伝的な相関)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.Rscale",
+        "widget": "select",
+        "order": 10,
+        "label": "Matrix scaling",
+        "help": "How the matrices in `R` are scaled: \"cor\" (default; to correlations, as cov2cor), \"none\", \"cor0\" (to correlations,\nthen (R - min R) / (1 - min R)) or \"cov0\" (R - min R); also 0 to 3 in this order after \"none\", or true (\"cor\")\nand false (\"none\").",
+        "localized": {
+          "ja": {
+            "label": "行列の尺度",
+            "help": "`R` の行列の尺度の合わせ方です: \"cor\" (既定。cov2cor と同じく相関に)、\"none\"、\"cor0\" (相関にした後、\n(R - min R) / (1 - min R))、\"cov0\" (R - min R)。\"none\" から順に 0 から 3、また true (\"cor\")\nと false (\"none\") も使えます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sparse",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Sparse computation",
+        "help": "R's sparse-matrix computation, accepted for compatibility: the results are the same either way (rStats.js always\nworks on the blocks of the marginal covariance).",
+        "localized": {
+          "ja": {
+            "label": "疎行列計算",
+            "help": "R の疎行列の計算です。互換のために受け付けます: 結果はどちらでも同じです (rStats.js は常に\n周辺共分散のブロックごとに計算します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 12,
+        "label": "Estimation method",
+        "help": "\"REML\" (default) or \"ML\".",
+        "localized": {
+          "ja": {
+            "label": "推定法",
+            "help": "\"REML\" (既定) または \"ML\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ML",
+            "help": "Maximum likelihood",
+            "localized": {
+              "ja": {
+                "help": "最尤法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "REML",
+            "help": "Restricted maximum likelihood, the default",
+            "localized": {
+              "ja": {
+                "help": "制限付き最尤法 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "select",
+        "order": 13,
+        "label": "Test type",
+        "help": "\"z\" (default) or \"t\".",
+        "localized": {
+          "ja": {
+            "label": "検定の種類",
+            "help": "\"z\" (既定) または \"t\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "t",
+            "help": "t tests with the degrees of freedom from dfs",
+            "localized": {
+              "ja": {
+                "help": "dfs の自由度による t 検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "z",
+            "help": "Normal-based z tests, the default",
+            "localized": {
+              "ja": {
+                "help": "正規近似に基づく z 検定 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dfs",
+        "widget": "union-input",
+        "order": 14,
+        "label": "Degrees of freedom",
+        "help": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
+        "localized": {
+          "ja": {
+            "label": "自由度",
+            "help": "t 検定の自由度です: \"residual\" (k - p、既定)、\"contain\"、または係数ごとの数値 (1 つの数値は、metafor と同じく、すべての係数に使われます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.btt",
+        "widget": "array-input",
+        "order": 16,
+        "label": "Omnibus test coefficients",
+        "help": "The coefficients of the omnibus test (1-based; default all but the intercept).",
+        "localized": {
+          "ja": {
+            "label": "総合検定の係数",
+            "help": "総合検定の係数です (1 始まり。既定は切片以外のすべて)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma2",
+        "widget": "union-input",
+        "order": 17,
+        "label": "Fixed sigma² values",
+        "help": "Fixed values of the sigma^2 components (null or NaN: estimated).",
+        "localized": {
+          "ja": {
+            "label": "固定 sigma^2",
+            "help": "sigma^2 成分の固定値です (null または NaN なら推定します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tau2",
+        "widget": "union-input",
+        "order": 18,
+        "label": "Fixed tau² values",
+        "help": "Fixed tau^2 values of the first inner | outer term (one, or one per inner level for HCS, DIAG, UN and HAR, one per\ncolumn of the inner formula for GEN).",
+        "localized": {
+          "ja": {
+            "label": "固定 tau^2",
+            "help": "1 つ目の内側 | 外側の項の tau^2 の固定値です (1 つ、または HCS、DIAG、UN、HAR では内側の水準ごとに 1 つ、GEN では\n内側の式の列ごとに 1 つ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rho",
+        "widget": "union-input",
+        "order": 19,
+        "label": "Fixed rho values",
+        "help": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
+        "localized": {
+          "ja": {
+            "label": "固定 rho",
+            "help": "1 つ目の内側 | 外側の項の固定相関です (1 つ、または UN と GEN の J 個の列では列ごとに J(J - 1)/2 個)。\nCAR では [0, 1] の値、空間構造では範囲 (range) です (0 以上、距離の単位)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gamma2",
+        "widget": "union-input",
+        "order": 20,
+        "label": "Fixed gamma² values",
+        "help": "As tau2 and rho, for the second inner | outer term.",
+        "localized": {
+          "ja": {
+            "label": "固定 gamma^2",
+            "help": "tau2 と rho と同じく、2 つ目の内側 | 外側の項です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.phi",
+        "widget": "union-input",
+        "order": 21,
+        "label": "Fixed phi values",
+        "help": "As tau2 and rho, for the second inner | outer term (its correlations).",
+        "localized": {
+          "ja": {
+            "label": "固定 phi",
+            "help": "tau2 と rho と同様で、2 つ目の内側 | 外側の項に対するものです (その相関)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.slab",
+        "widget": "array-input",
+        "order": 22,
+        "label": "Study labels",
+        "help": "Study labels.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル",
+            "help": "研究のラベルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 23,
+        "label": "Iteration controls",
+        "help": "Iteration controls.",
+        "localized": {
+          "ja": {
+            "label": "反復計算の制御",
+            "help": "反復計算の制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

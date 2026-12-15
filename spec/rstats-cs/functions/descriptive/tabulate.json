@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Values whose integer frequencies are counted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "nbins",
@@ -41,17 +41,29 @@
             "required": false,
             "tsType": "number | undefined",
             "description": "Optional number of bins; values outside 1..nbins are not counted.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > -1 and value < 2147483648",
+                "message": "nbins must be > -1 and < 2147483648",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(bin: Sample, nbins?: number): number[]",
@@ -74,17 +86,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Values whose integer frequencies are counted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -100,7 +112,22 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of bins. Default max(1, bin); truncated towards 0, as R does.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > -1 and value < 2147483648",
+                    "message": "options.nbins must be > -1 and < 2147483648",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -108,8 +135,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               }
             ],
@@ -138,14 +164,17 @@
   },
   "semantics": {
     "summary": "Counts of the integers 1..nbins in `bin` (values truncated towards 0; others, NaN, infinite values and values\nbeyond the integer range of R are not counted).\nEquivalent to R's `tabulate()`. `nbins` defaults to max(1, bin) and is truncated towards 0, as R does; it is the\nsecond argument or the option `nbins` (giving both is a RangeError).\nCounts of the integers 1..nbins in `bin`, with the number of bins in the options: `tabulate(bin, { nbins: 3 })`.",
-    "details": [],
+    "details": [
+      "Values in bin are truncated towards 0 before counting; values that are not integers in 1..nbins, including 0 and negative values, NaN, infinite values and values beyond the integer range, are not counted.",
+      "The default nbins is max(1, bin), computed after truncation, so an empty bin or one with only non-positive values gives a single bin.",
+      "nbins is truncated towards 0 as in R, so a value such as 2.7 gives 2 bins and a value greater than -1 but below 0 gives 0 bins; the result then has length 0.",
+      "Passing nbins both as the second argument and in options is a RangeError, and the options form is used only when an options object is given."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -156,25 +185,175 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "nbins is null",
+        "message": "missing value where TRUE/FALSE needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nbins is NaN",
+        "message": "missing value where TRUE/FALSE needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nbins truncated towards 0 is negative",
+        "message": "invalid 'nbin' argument",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            -1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nbins is 2^31 or larger",
+        "message": "attempt to make a table with >= 2^31 elements",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            2147483648
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "bin",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Values",
+        "help": "Values whose integer frequencies are counted.",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "nbins",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of bins",
+        "help": "Optional number of bins; values outside 1..nbins are not counted.",
+        "localized": {
+          "ja": {
+            "label": "ビンの数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nbins",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of bins",
+        "help": "Number of bins. Default max(1, bin); truncated towards 0, as R does.",
+        "localized": {
+          "ja": {
+            "label": "ビンの数",
+            "help": "ビンの数。既定は max(1, bin)。R と同じく 0 に向かって切り捨てられます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

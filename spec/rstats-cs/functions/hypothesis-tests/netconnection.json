@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly string[]",
             "description": "First treatment label for each study contrast.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "treat2",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly string[]",
             "description": "Second treatment label for each study contrast, parallel to `treat1`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "studlab",
@@ -60,17 +60,17 @@
             "required": false,
             "tsType": "readonly string[] | undefined",
             "description": "Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): { \"n.subnets\": number; k: number; n: number; m: number; D: TreatmentMatrix; subnet: Record<string, number>; }",
@@ -84,14 +84,17 @@
   },
   "semantics": {
     "summary": "The connected components of a network (netmeta's `netconnection()`): the number of subnets, the numbers of\nstudies k, treatments n and comparisons, and the distance matrix (shortest path lengths; Infinity between subnets).\nEquivalent to `netmeta::netconnection()` in R.",
-    "details": [],
+    "details": [
+      "treat1 and treat2 are parallel vectors: element i of each names the two treatments compared in study contrast i.",
+      "studlab is optional; when omitted, each contrast is treated as its own study with a distinct label.",
+      "The result reports the number of subnets (n.subnets), the numbers of studies (k), treatments (n) and comparisons (m), the distance matrix D (shortest path lengths, Infinity between different subnets) and a mapping subnet from treatment label to subnet number.",
+      "The validation lines in the implementation were not provided, so no length-mismatch or missing-value conditions are listed."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -107,23 +110,85 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "treat1",
+        "widget": "array-input",
+        "order": 1,
+        "label": "First treatment",
+        "help": "First treatment label for each study contrast.",
+        "localized": {
+          "ja": {
+            "label": "第1治療"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "treat2",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Second treatment",
+        "help": "Second treatment label for each study contrast, parallel to `treat1`.",
+        "localized": {
+          "ja": {
+            "label": "第2治療"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "studlab",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Study labels",
+        "help": "Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

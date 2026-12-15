@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Predictor values, typically time or dose.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Asym",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Upper asymptote of the response.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Drop",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Difference between the upper asymptote and the lower starting level.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lrc",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log rate parameter in the exponential term.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "pwr",
@@ -98,17 +98,17 @@
             "required": true,
             "tsType": "number",
             "description": "Power applied to the predictor.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: number | readonly number[], Asym: number, Drop: number, lrc: number, pwr: number): SelfStartValue",
@@ -122,14 +122,17 @@
   },
   "semantics": {
     "summary": "The Weibull growth model Asym - Drop exp(-exp(lrc) input^pwr) with its gradient. Equivalent to R's `SSweibull()`.",
-    "details": [],
+    "details": [
+      "The model value is Asym - Drop * exp(-exp(lrc) * input^pwr), evaluated elementwise when input is an array.",
+      "A scalar input returns a scalar value; an array input returns an array of the same length, as in the example SSweibull([1, 2, 5], 10, 8, -1, 1.5).value.",
+      "Each argument is passed through naNumber (or naNumbers for input) before use, so null or NaN in any argument is rejected; the exact thrown message is not given in the material.",
+      "No bounds or integrality restrictions on the arguments are stated in the material."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,23 +148,127 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Predictor",
+        "help": "Predictor values, typically time or dose.",
+        "localized": {
+          "ja": {
+            "label": "入力値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Asym",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Upper asymptote",
+        "help": "Upper asymptote of the response.",
+        "localized": {
+          "ja": {
+            "label": "上側漸近値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Drop",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Drop",
+        "help": "Difference between the upper asymptote and the lower starting level.",
+        "localized": {
+          "ja": {
+            "label": "減少量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lrc",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Log rate parameter",
+        "help": "Log rate parameter in the exponential term.",
+        "localized": {
+          "ja": {
+            "label": "対数レートパラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pwr",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Power",
+        "help": "Power applied to the predictor.",
+        "localized": {
+          "ja": {
+            "label": "べき乗指数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

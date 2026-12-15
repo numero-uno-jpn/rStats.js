@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number | readonly (readonly number[])[] | readonly number[]",
             "description": "Numbers of successes, or a table of rows `[successes, failures]`.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -49,18 +61,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 0.5,
                 "description": "Hypothesized proportion(s), one per group, each strictly between 0 and 1. Default: `0.5` for one group, and\nequality of the proportions for several.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "n.p must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -77,19 +102,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "p == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -98,18 +124,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "n.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "correct",
@@ -118,18 +157,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Apply the continuity correction (one or two groups). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -158,18 +198,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 0.5,
                 "description": "Hypothesized proportion(s), one per group, each strictly between 0 and 1. Default: `0.5` for one group, and\nequality of the proportions for several.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.p must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -186,19 +239,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "p == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -207,18 +261,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "correct",
@@ -227,18 +294,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Apply the continuity correction (one or two groups). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -264,14 +332,18 @@
   },
   "semantics": {
     "summary": "Test of equal or given proportions. Equivalent to R's `prop.test()`.\n\nAs R, `warnings` has \"Chi-squared approximation may be incorrect\" where an expected count of the table of successes\nand failures (n p or n (1 - p), p the given or the pooled proportion) is below 5.",
-    "details": [],
+    "details": [
+      "x may be a vector of success counts paired with n (one total per group), or a table whose rows are [successes, failures]; in the vector form n must be supplied, and a table supplies its own totals.",
+      "Without p and with one group, the hypothesized proportion is 0.5; with several groups, the test is of equal proportions, using the pooled proportion as the common value.",
+      "The alternative hypothesis may be chosen only for one or two groups without p; otherwise only \"two.sided\" applies, and the continuity correction likewise applies only to one or two groups.",
+      "When an expected count (n p or n (1 - p), with p the given or pooled proportion) is below 5, the result carries the warning \"Chi-squared approximation may be incorrect\".",
+      "The alternative names may be given in full or as unambiguous abbreviations such as \"l\" or \"g\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -285,25 +357,407 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is not given (undefined or an object that is not an array)",
+        "message": "'n' must be given",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x and n have different lengths",
+        "message": "'x' and 'n' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an element of x is negative",
+        "message": "elements of 'x' must be nonnegative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              -1,
+              2
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an element of x is greater than the corresponding element of n",
+        "message": "elements of 'x' must not be greater than those of 'n'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            11,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an element of p is not strictly between 0 and 1",
+        "message": "elements of 'p' must be in (0,1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15,
+            20,
+            {
+              "p": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the confidence level is not a single number strictly between 0 and 1",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15,
+            20,
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the alternative is not one of the allowed names",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            15,
+            20,
+            {
+              "alternative": "both"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no p is given and all pooled proportions are 0 or all are 1",
+        "message": "all proportions are 0 or all are 1: the test of equal proportions is not defined",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Successes or table",
+        "help": "Numbers of successes, or a table of rows `[successes, failures]`.",
+        "localized": {
+          "ja": {
+            "label": "成功数または表",
+            "help": "成功の数、または、行が `[successes, failures]` の表です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Number of trials",
+        "help": "Numbers of trials (omitted, and the options passed in its place, when `x` is a table).",
+        "localized": {
+          "ja": {
+            "label": "試行回数",
+            "help": "試行回数です (`x` が表の場合は省略し、そのかわりにオプションを渡します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.p",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Hypothesized proportion",
+        "help": "Hypothesized proportion(s), one per group, each strictly between 0 and 1. Default: `0.5` for one group, and\nequality of the proportions for several.",
+        "localized": {
+          "ja": {
+            "label": "仮説上の比率",
+            "help": "仮説上の比率です。群ごとに 1 つずつで、それぞれ 0 より大きく 1 より小さい値である必要があります。既定: 1 群の場合は `0.5`、\n複数の群の場合は比率が等しいこと。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 4,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis (one or two groups without `p`; otherwise only `\"two.sided\"`). Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "対立仮説 (1 群の場合と、`p` を指定しない 2 群の場合に選べます。それ以外では `\"two.sided\"` のみ)。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Proportions differ in either direction",
+            "localized": {
+              "ja": {
+                "help": "両方向で比率が異なることを検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Proportion is smaller than hypothesized",
+            "localized": {
+              "ja": {
+                "help": "比率が仮説より小さいことを検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Proportion is larger than hypothesized",
+            "localized": {
+              "ja": {
+                "help": "比率が仮説より大きいことを検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Abbreviation of \"two.sided\"",
+            "localized": {
+              "ja": {
+                "help": "\"two.sided\" の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation of \"less\"",
+            "localized": {
+              "ja": {
+                "help": "\"less\" の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation of \"greater\"",
+            "localized": {
+              "ja": {
+                "help": "\"greater\" の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Continuity correction",
+        "help": "Apply the continuity correction (one or two groups). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "連続性補正",
+            "help": "連続性補正を適用します (1 群または 2 群の場合)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

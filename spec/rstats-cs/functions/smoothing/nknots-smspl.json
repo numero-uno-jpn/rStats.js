@@ -21,7 +21,10 @@
             "type": "number",
             "required": true,
             "tsType": "number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,17 @@
   },
   "semantics": {
     "summary": "The number of inner knots smooth.spline uses for n unique x values (`all.knots = FALSE`). Equivalent to R's\n`.nknots.smspl()`. n for n < 50, then growing like a power of n through 100 knots at n = 200, 140 at 800 and 200 at\n3200, and 200 + (n - 3200)^0.2 beyond.",
-    "details": [],
+    "details": [
+      "For n < 50 the function returns n itself, so every unique x value gets a knot.",
+      "For larger n the count grows like a power of n, reaching 100 at n = 200, 140 at n = 800 and 200 at n = 3200.",
+      "Beyond n = 3200 the result is 200 + (n - 3200)^0.2, so growth is very slow.",
+      "The example lists 99 for n = 200, while the summary states 100 at n = 200; the two disagree at that boundary and the implementation should be checked against the summary."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -65,23 +70,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Unique x count",
+        "localized": {
+          "ja": {
+            "label": "相異なる x の個数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric time series to fit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly [number, number, number]",
                 "description": "The non-seasonal order (p, d, q). Default (0, 0, 0).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seasonal",
@@ -67,17 +68,18 @@
                 "required": false,
                 "tsType": "readonly [number, number, number]",
                 "description": "The seasonal order (P, D, Q); ignored at a frequency of 1 or below, as forecast's. Default (0, 0, 0).",
+                "conditional": "frequency > 1",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "frequency",
@@ -86,18 +88,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The seasonal period. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xreg",
@@ -105,17 +108,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "The external regressors, one array per column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xregNames",
@@ -124,18 +128,19 @@
                 "tsType": "readonly string[]",
                 "default": "xreg",
                 "description": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ...",
+                "conditional": "xreg != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeMean",
@@ -144,18 +149,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Include a mean (only without differencing). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeDrift",
@@ -164,18 +170,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Include a drift term (with one order of differencing). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeConstant",
@@ -183,17 +190,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Include a constant: a mean without differencing, a drift with one difference; `false` drops both.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lambda",
@@ -201,17 +209,18 @@
                 "required": false,
                 "tsType": "\"auto\" | number",
                 "description": "A Box-Cox lambda, or \"auto\" for {@link boxCoxLambda} between -0.9 and 2 (as R's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "biasadj",
@@ -220,18 +229,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`.",
+                "conditional": "lambda != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -245,19 +255,20 @@
                   "CSS-ML",
                   "CSS"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -283,14 +294,18 @@
   },
   "semantics": {
     "summary": "Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and\nforecast's innovations variance, AICc and BIC.\nEquivalent to `forecast::Arima()` in R.",
-    "details": [],
+    "details": [
+      "The default order is (0, 0, 0) and the default seasonal order is (0, 0, 0); the seasonal order is ignored when frequency is 1 or below.",
+      "includeMean applies only without differencing, and includeDrift applies only with one order of differencing; the order tuple cannot be tested in the applicability grammar, so both are shown as always applicable.",
+      "includeConstant gives a mean without differencing and a drift with one difference, and false drops both.",
+      "A lambda of \"auto\" selects the Box-Cox lambda via boxCoxLambda between -0.9 and 2; biasadj only takes effect when lambda is given.",
+      "The input y is passed through naNumbers before fitting."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -304,25 +319,357 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option key is not one of the known forecastArima options",
+        "message": "unknown option 'foo' for forecastArima",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time series to fit.",
+        "localized": {
+          "ja": {
+            "label": "時系列データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "tuple-input",
+        "order": 2,
+        "label": "Non-seasonal order",
+        "help": "The non-seasonal order (p, d, q). Default (0, 0, 0).",
+        "localized": {
+          "ja": {
+            "label": "非季節次数",
+            "help": "季節でない次数 (p, d, q) です。既定は (0, 0, 0)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seasonal",
+        "widget": "tuple-input",
+        "order": 3,
+        "label": "Seasonal order",
+        "help": "The seasonal order (P, D, Q); ignored at a frequency of 1 or below, as forecast's. Default (0, 0, 0).",
+        "localized": {
+          "ja": {
+            "label": "季節次数",
+            "help": "季節の次数 (P, D, Q) です。頻度が 1 以下では、forecast と同じく無視されます。既定は (0, 0, 0)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Seasonal period",
+        "help": "The seasonal period. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "季節周期",
+            "help": "季節の周期です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xreg",
+        "widget": "array-input",
+        "order": 5,
+        "label": "External regressors",
+        "help": "The external regressors, one array per column.",
+        "localized": {
+          "ja": {
+            "label": "外部回帰変数",
+            "help": "外部の回帰変数です。1 列ごとに 1 つの配列で指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xregNames",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Regressor names",
+        "help": "The names of the regressors. Default \"xreg\" or \"xreg1\", \"xreg2\", ...",
+        "localized": {
+          "ja": {
+            "label": "回帰変数名",
+            "help": "回帰変数の名前です。既定は \"xreg\"、または \"xreg1\", \"xreg2\", ... です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeMean",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Include mean",
+        "help": "Include a mean (only without differencing). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "平均を含める",
+            "help": "平均を含めます (差分がない場合のみ)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeDrift",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Include drift",
+        "help": "Include a drift term (with one order of differencing). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "ドリフトを含める",
+            "help": "ドリフト項を含めます (差分が 1 次のとき)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeConstant",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Include constant",
+        "help": "Include a constant: a mean without differencing, a drift with one difference; `false` drops both.",
+        "localized": {
+          "ja": {
+            "label": "定数を含める",
+            "help": "定数を含めます: 差分がなければ平均、差分が 1 回ならドリフトです。`false` にするとどちらも除きます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Box-Cox lambda",
+        "help": "A Box-Cox lambda, or \"auto\" for {@link boxCoxLambda} between -0.9 and 2 (as R's).",
+        "localized": {
+          "ja": {
+            "label": "Box-Cox の lambda",
+            "help": "Box-Cox の lambda、または {@link boxCoxLambda} (-0.9 から 2。R と同じ) を使う場合は \"auto\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasadj",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Bias adjustment",
+        "help": "Adjust the back-transformed forecasts for bias (with `lambda`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "バイアス調整",
+            "help": "(`lambda` を使う場合に) 逆変換した予測値のバイアスを調整します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 12,
+        "label": "Fitting method",
+        "help": "The fitting method. Default `\"CSS-ML\"`.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ方法",
+            "help": "当てはめ方法です。既定は `\"CSS-ML\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ML",
+            "help": "Maximum likelihood fitting",
+            "localized": {
+              "ja": {
+                "help": "最尤法による当てはめ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "CSS-ML",
+            "help": "CSS starting values, then maximum likelihood (default)",
+            "localized": {
+              "ja": {
+                "help": "CSS で初期値を求め、その後最尤法 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "CSS",
+            "help": "Conditional sum of squares fitting",
+            "localized": {
+              "ja": {
+                "help": "条件付き平方和による当てはめ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric time series; missing observations are represented by `NaN`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly [number, number, number]",
                 "description": "(p, d, q). Default [0, 0, 0].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seasonal",
@@ -67,17 +68,18 @@
                 "required": false,
                 "tsType": "ArimaSeasonal | readonly [number, number, number]",
                 "description": "The seasonal part (an order, or an order and a period; an object without `order` is an error, as R's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "frequency",
@@ -86,18 +88,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The series' frequency (positive, as R's ts(); the seasonal period by default). Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xreg",
@@ -105,17 +120,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "Regressors: one array per regressor, each of the series' length.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "xregNames",
@@ -124,18 +140,19 @@
                 "tsType": "readonly string[]",
                 "default": "xreg1",
                 "description": "Names of the regressors, one per column of `xreg` (an error otherwise). Default \"xreg1\", \"xreg2\", ... (or \"xreg\" for one).",
+                "conditional": "xreg != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeMean",
@@ -144,7 +161,10 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Include a mean (ignored when differenced). Default true.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -153,8 +173,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -164,18 +183,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Transform the AR parameters to stationarity during the ML optimisation. Default true.",
+                "conditional": "method != \"CSS\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fixed",
@@ -183,17 +203,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Fixed values (NaN for the free ones), in the order of the coefficients.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "init",
@@ -201,17 +222,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Starting values (NaN filled by defaults).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -225,19 +247,20 @@
                   "CSS-ML",
                   "CSS"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nCond",
@@ -245,17 +268,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Initial observations ignored by CSS (at least the AR lags).",
+                "conditional": "method != \"ML\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "kappa",
@@ -264,18 +288,19 @@
                 "tsType": "number",
                 "default": 1000000,
                 "description": "Prior variance multiple of the presample values in a differenced model. Default 1e6.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "hessian",
@@ -288,19 +313,20 @@
                   "exact",
                   "R"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -326,14 +352,18 @@
   },
   "semantics": {
     "summary": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
-    "details": [],
+    "details": [
+      "The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
+      "Missing observations are passed as NaN; the count of non-missing values minus the number of differenced terms must be positive.",
+      "The default method is CSS-ML: conditional sum of squares gives starting values for exact maximum likelihood.",
+      "Regressors are named xreg1, xreg2, ... by default, or xreg when there is a single one; the seasonal period defaults to frequency.",
+      "The mean is ignored when the series is differenced; kappa sets the prior variance of presample values in differenced models."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -347,25 +377,591 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is zero or negative",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2.4,
+              2.4,
+              2.2,
+              2.1,
+              1.5,
+              2.3
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "too few non-missing observations remain after differencing",
+        "message": "too few non-missing observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              }
+            ],
+            {
+              "order": [
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a regressor column length differs from the series length",
+        "message": "lengths of 'x' and 'xreg' do not match",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "xreg": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of xregNames differs from the number of xreg columns",
+        "message": "'xregNames' must have one name per column of 'xreg'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "xreg": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "xregNames": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fixed has a length different from the number of coefficients",
+        "message": "wrong length for 'fixed'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2.4,
+              2.4,
+              2.2,
+              2.1,
+              1.5,
+              2.3,
+              2.3,
+              2.5
+            ],
+            {
+              "order": [
+                1,
+                0,
+                0
+              ],
+              "fixed": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of CSS-ML, ML or CSS",
+        "message": "'arg' should be one of \"CSS-ML\", \"ML\", \"CSS\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2.4,
+              2.4,
+              2.2,
+              2.1,
+              1.5,
+              2.3,
+              2.3,
+              2.5
+            ],
+            {
+              "method": "XYZ"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "xIn",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time series; missing observations are represented by `NaN`.",
+        "localized": {
+          "ja": {
+            "label": "時系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "tuple-input",
+        "order": 2,
+        "label": "ARIMA order",
+        "help": "(p, d, q). Default [0, 0, 0].",
+        "localized": {
+          "ja": {
+            "label": "ARIMA 次数",
+            "help": "(p, d, q) です。既定は [0, 0, 0] です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seasonal",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Seasonal order",
+        "help": "The seasonal part (an order, or an order and a period; an object without `order` is an error, as R's).",
+        "localized": {
+          "ja": {
+            "label": "季節次数",
+            "help": "季節成分です (次数、または次数と周期。`order` のないオブジェクトは、R と同じくエラー)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Series frequency",
+        "help": "The series' frequency (positive, as R's ts(); the seasonal period by default). Default 1.",
+        "localized": {
+          "ja": {
+            "label": "系列の頻度",
+            "help": "系列の頻度です (正の値。R の ts() と同じ。既定では季節周期)。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xreg",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Regressors",
+        "help": "Regressors: one array per regressor, each of the series' length.",
+        "localized": {
+          "ja": {
+            "label": "回帰変数",
+            "help": "回帰変数です。各回帰変数につき、系列と同じ長さの配列を 1 つ指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xregNames",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Regressor names",
+        "help": "Names of the regressors, one per column of `xreg` (an error otherwise). Default \"xreg1\", \"xreg2\", ... (or \"xreg\" for one).",
+        "localized": {
+          "ja": {
+            "label": "回帰変数名",
+            "help": "回帰変数の名前で、`xreg` の列ごとに 1 つです (そうでなければエラー)。既定は \"xreg1\", \"xreg2\", ... (1 つの場合は \"xreg\") です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeMean",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Include mean",
+        "help": "Include a mean (ignored when differenced). Default true.",
+        "localized": {
+          "ja": {
+            "label": "平均を含める",
+            "help": "平均を含めます (差分を取った場合は無視されます)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.transformPars",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Transform AR parameters",
+        "help": "Transform the AR parameters to stationarity during the ML optimisation. Default true.",
+        "localized": {
+          "ja": {
+            "label": "AR パラメータを変換",
+            "help": "ML の最適化中に AR パラメータを定常性を満たす形に変換します。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fixed",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Fixed coefficients",
+        "help": "Fixed values (NaN for the free ones), in the order of the coefficients.",
+        "localized": {
+          "ja": {
+            "label": "固定係数",
+            "help": "係数の順に並べた固定値です (自由な係数は NaN)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.init",
+        "widget": "array-input",
+        "order": 10,
+        "label": "Starting values",
+        "help": "Starting values (NaN filled by defaults).",
+        "localized": {
+          "ja": {
+            "label": "初期値",
+            "help": "初期値です (NaN は既定値で補われます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 11,
+        "label": "Estimation method",
+        "help": "\"CSS-ML\" (default), \"ML\" or \"CSS\".",
+        "localized": {
+          "ja": {
+            "label": "推定方法",
+            "help": "\"CSS-ML\" (既定)、\"ML\" または \"CSS\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ML",
+            "help": "Exact maximum likelihood via Kalman filter.",
+            "localized": {
+              "ja": {
+                "help": "Kalman フィルタによる正確な最尤法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "CSS-ML",
+            "help": "CSS starting values, then maximum likelihood.",
+            "localized": {
+              "ja": {
+                "help": "CSS で開始し、その後に最尤法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "CSS",
+            "help": "Conditional sum of squares only.",
+            "localized": {
+              "ja": {
+                "help": "条件付き平方和のみ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nCond",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Conditioning observations",
+        "help": "Initial observations ignored by CSS (at least the AR lags).",
+        "localized": {
+          "ja": {
+            "label": "条件付け観測数",
+            "help": "CSS で無視する初期観測値の数です (少なくとも AR のラグ数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.kappa",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Prior variance multiple",
+        "help": "Prior variance multiple of the presample values in a differenced model. Default 1e6.",
+        "localized": {
+          "ja": {
+            "label": "事前分散の倍率",
+            "help": "差分モデルにおける事前標本値の事前分散の倍率です。既定は 1e6 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hessian",
+        "widget": "select",
+        "order": 14,
+        "label": "Hessian method",
+        "help": "\"R\" (default): the variance matrix from R's numerical Hessian (agrees with R); \"exact\": a converged Hessian.",
+        "localized": {
+          "ja": {
+            "label": "ヘッセ行列の方法",
+            "help": "\"R\" (既定): R の数値ヘッセ行列から得た分散行列 (R と一致します)。\"exact\": 収束したヘッセ行列です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "exact",
+            "help": "Hessian computed at the converged optimum.",
+            "localized": {
+              "ja": {
+                "help": "収束点で計算したヘッセ行列"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "R",
+            "help": "R's numerical Hessian, agreeing with R.",
+            "localized": {
+              "ja": {
+                "help": "R と一致する数値ヘッセ行列"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

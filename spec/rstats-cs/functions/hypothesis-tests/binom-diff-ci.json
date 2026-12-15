@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "number",
             "description": "Successes in group 1.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x1 must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x1 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n1",
@@ -41,17 +64,40 @@
             "required": true,
             "tsType": "number",
             "description": "Trials in group 1.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 9007199254740992",
+                "message": "n1 must be > 0 and <= 9007199254740992",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n1 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x2",
@@ -60,17 +106,40 @@
             "required": true,
             "tsType": "number",
             "description": "Successes in group 2.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x2 must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x2 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n2",
@@ -79,17 +148,40 @@
             "required": true,
             "tsType": "number",
             "description": "Trials in group 2.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 9007199254740992",
+                "message": "n2 must be > 0 and <= 9007199254740992",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n2 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -106,17 +198,30 @@
                 "required": false,
                 "tsType": "(string & {}) | BinomDiffCIMethod",
                 "description": "`\"ac\"` (Agresti-Caffo, the default), `\"wald\"`, `\"score\"` (Newcombe's hybrid score interval), `\"mn\"`\n(Miettinen-Nurminen) or `\"mee\"` (Farrington-Manning / Mee). Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"ac\" or value == \"wald\" or value == \"score\" or value == \"mn\" or value == \"mee\"",
+                    "message": "options.method must be one of \"ac\", \"wald\", \"score\", \"mn\", \"mee\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -125,18 +230,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sides",
@@ -145,18 +263,31 @@
                 "tsType": "(string & {}) | CISides",
                 "defaultExpression": "two.sided",
                 "description": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"left\" or value == \"right\"",
+                    "message": "options.sides must be one of \"two.sided\", \"left\", \"right\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -182,14 +313,18 @@
   },
   "semantics": {
     "summary": "Confidence interval for the difference p1 - p2 of two independent proportions x1/n1 and x2/n2. Equivalent to\n`DescTools::BinomDiffCI()` in R.\n\nMethods (`method`): `\"ac\"` (Agresti-Caffo, the default as in DescTools: the Wald interval with one success and one\nfailure added to each group), `\"wald\"`, `\"score\"` (Newcombe's hybrid score interval, his method 10), `\"mn\"`\n(Miettinen-Nurminen score interval) and `\"mee\"` (Farrington-Manning / Mee: the same without the factor N/(N - 1);\nepiR's score interval of the attributable risk). With `sides: \"left\"` or `\"right\"` only the lower or the upper limit\nis kept, at the one-sided level `confLevel`, and the other end is 1 or -1. The `\"mn\"` and `\"mee\"` limits are the\nroots of the score statistic to the precision of the doubles (DescTools stops at about 1e-7 and 1e-4).",
-    "details": [],
+    "details": [
+      "The estimate is x1/n1 - x2/n2, and the interval is for the difference p1 - p2 of the two independent proportions.",
+      "The default method \"ac\" is the Wald interval with one success and one failure added to each group; \"mee\" is the score interval without the N/(N - 1) factor used by \"mn\".",
+      "With sides \"left\" only the lower limit is kept and the upper limit is 1; with sides \"right\" only the upper limit is kept and the lower limit is -1.",
+      "For one-sided intervals the level confLevel is a one-sided level and must be at least 0.5.",
+      "The \"mn\" and \"mee\" limits are roots of the score statistic found to double precision, so they can differ slightly from DescTools, which stops its search at about 1e-7 and 1e-4."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -203,25 +338,305 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x1 is not an integer or is negative",
+        "message": "'x1' must be a nonnegative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            10,
+            2,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x1 is greater than n1",
+        "message": "'x1' must not be greater than 'n1'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            11,
+            10,
+            2,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n1 is zero",
+        "message": "'n1' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0,
+            2,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x1 is not a number (for example a string)",
+        "message": "'x1' must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "5",
+            10,
+            2,
+            10
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of the listed methods or an unambiguous abbreviation of them",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            56,
+            70,
+            48,
+            80,
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sides is not one of the listed values or an unambiguous abbreviation of them",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            56,
+            70,
+            48,
+            80,
+            {
+              "sides": "up"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x1",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Successes in group 1",
+        "help": "Successes in group 1.",
+        "localized": {
+          "ja": {
+            "label": "群 1 の成功数",
+            "help": "群 1 の成功数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n1",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Trials in group 1",
+        "help": "Trials in group 1.",
+        "localized": {
+          "ja": {
+            "label": "群 1 の試行回数",
+            "help": "群 1 の試行回数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x2",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Successes in group 2",
+        "help": "Successes in group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 の成功数",
+            "help": "群 2 の成功数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Trials in group 2",
+        "help": "Trials in group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 の試行回数",
+            "help": "群 2 の試行回数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Interval method",
+        "help": "`\"ac\"` (Agresti-Caffo, the default), `\"wald\"`, `\"score\"` (Newcombe's hybrid score interval), `\"mn\"`\n(Miettinen-Nurminen) or `\"mee\"` (Farrington-Manning / Mee). Unambiguous abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "`\"ac\"` (既定の Agresti-Caffo)、`\"wald\"`、`\"score\"` (Newcombe のハイブリッドスコア区間)、`\"mn\"`\n (Miettinen-Nurminen)、または `\"mee\"` (Farrington-Manning / Mee)。曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level, in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sides",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Interval sides",
+        "help": "`\"two.sided\"` (default), `\"left\"` (lower limit only) or `\"right\"` (upper limit only); abbreviations accepted.",
+        "localized": {
+          "ja": {
+            "label": "区間の側",
+            "help": "`\"two.sided\"` (既定)、`\"left\"` (下側の限界のみ)、または `\"right\"` (上側の限界のみ)。省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

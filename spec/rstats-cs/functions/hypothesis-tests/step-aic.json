@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "F",
             "description": "The start model: a fit of {@link lm} or {@link glm} with a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame the fit was made from.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": false,
                 "tsType": "string | { lower?: string; upper?: string; }",
                 "description": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "direction",
@@ -91,19 +92,20 @@
                   "backward",
                   "forward"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "k",
@@ -111,17 +113,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "scale",
@@ -130,18 +133,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "A known residual variance (lm: the criterion is Mallows' Cp) or dispersion (glm: the moves are chosen by the AIC\ncolumns of {@link drop1} and {@link add1} with this scale, while the path's AIC is the fit's own, as in R).\nDefault 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "steps",
@@ -150,18 +154,19 @@
                 "tsType": "number",
                 "default": 1000,
                 "description": "The largest number of moves. Default 1000.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -189,14 +194,18 @@
   },
   "semantics": {
     "summary": "Stepwise selection by AIC. Equivalent to `MASS::stepAIC()` in R. The same search as {@link step}; the only difference R shows is the\npath's `df`, which stepAIC gives as the size of the term moved (positive) where step gives the change of the\nresidual degrees of freedom.",
-    "details": [],
+    "details": [
+      "stepAIC runs the same search as step; only the df column of the path differs, giving the size of the term moved (positive) instead of the change in residual degrees of freedom.",
+      "Without a scope, only terms of the start model can be dropped; with { lower, upper } in scope, lower defaults to no terms and upper defaults to the start model.",
+      "For an lm fit with scale given, the criterion is Mallows' Cp.",
+      "For a glm fit, the moves are chosen by the AIC columns of drop1 and add1 computed with the given scale, while the path's AIC is the fit's own, as in R.",
+      "The default k is 2 (AIC); Math.log(n) gives BIC."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -210,25 +219,330 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the scope object contains a key other than lower or upper",
+        "message": "unknown option 'foo'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "scope": {
+                "upper": "~ x",
+                "foo": "~ x"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the options object contains a key that is not a stepAIC option",
+        "message": "unknown option 'bogus' for stepAIC",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    2.9,
+                    4.1
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1.2,
+                2.3,
+                2.9,
+                4.1
+              ],
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Start model",
+        "help": "The start model: a fit of {@link lm} or {@link glm} with a formula.",
+        "localized": {
+          "ja": {
+            "label": "開始モデル",
+            "help": "開始モデルです: 式で当てはめた {@link lm} または {@link glm} です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame the fit was made from.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "当てはめに使ったデータフレームです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scope",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Model scope",
+        "help": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped.",
+        "localized": {
+          "ja": {
+            "label": "モデルの範囲",
+            "help": "モデルの範囲です: 最大のモデルの片側の式 (`\"~ x1 + x2 + f\"`)、または `{ lower, upper }` (どちらも省略でき、lower の既定は項なし、upper の既定は開始モデル)。scope がなければ、開始モデルの項を除くことだけができます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.direction",
+        "widget": "select",
+        "order": 4,
+        "label": "Search direction",
+        "help": "`\"both\"` (default), `\"backward\"` or `\"forward\"`.",
+        "localized": {
+          "ja": {
+            "label": "探索の方向",
+            "help": "`\"both\"` (既定)、`\"backward\"` または `\"forward\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "both",
+            "help": "Add and drop terms at each step (default)",
+            "localized": {
+              "ja": {
+                "help": "各段階で項を追加も削除もする (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "backward",
+            "help": "Only drop terms from the start model",
+            "localized": {
+              "ja": {
+                "help": "開始モデルから項を削除するだけ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "forward",
+            "help": "Only add terms to the start model",
+            "localized": {
+              "ja": {
+                "help": "開始モデルに項を追加するだけ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Penalty weight k",
+        "help": "The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC.",
+        "localized": {
+          "ja": {
+            "label": "罰則の重み k",
+            "help": "等価自由度にかける重みです: AIC では 2 (既定)、BIC では `Math.log(n)`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Known scale",
+        "help": "A known residual variance (lm: the criterion is Mallows' Cp) or dispersion (glm: the moves are chosen by the AIC\ncolumns of {@link drop1} and {@link add1} with this scale, while the path's AIC is the fit's own, as in R).\nDefault 0.",
+        "localized": {
+          "ja": {
+            "label": "既知のスケール",
+            "help": "既知の残差分散 (lm: 規準は Mallows の Cp) または分散パラメータ (glm: 動きは、この scale での {@link drop1} と {@link add1} の AIC の列で選ばれ、経路の AIC は R と同じく当てはめ自身のものです) です。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.steps",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum moves",
+        "help": "The largest number of moves. Default 1000.",
+        "localized": {
+          "ja": {
+            "label": "動きの最大回数",
+            "help": "動きの最大の回数です。既定は 1000。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

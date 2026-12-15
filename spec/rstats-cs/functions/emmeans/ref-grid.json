@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "object",
             "description": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\nthe result of {@link emmprep } (the object returned, not a copy).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly GridValue[]>",
                 "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "covReduce",
@@ -68,18 +69,19 @@
                 "tsType": "CovReduce | Record<string, CovReduce>",
                 "default": "mean",
                 "description": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "covKeep",
@@ -88,18 +90,19 @@
                 "tsType": "number | readonly (number | string)[]",
                 "default": 2,
                 "description": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nuisance",
@@ -107,17 +110,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "wtNuis",
@@ -130,19 +134,20 @@
                   "equal",
                   "proportional"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -150,17 +155,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "An offset replacing the model's (R's `offset`, a number).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lmerDf",
@@ -174,19 +180,20 @@
                   "satterthwaite",
                   "asymptotic"
                 ],
+                "conditional": "fitClass == \"lmer\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -194,17 +201,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed df (R's `df`), Infinity for asymptotic results.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -216,18 +224,19 @@
                   "link",
                   "response"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "regrid",
@@ -244,18 +253,19 @@
                   "sqrt",
                   "response"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "multName",
@@ -264,18 +274,19 @@
                 "tsType": "string",
                 "default": "rep.meas",
                 "description": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+                "conditional": "fitClass == \"manova\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mode",
@@ -293,19 +304,20 @@
                   "exc.prob",
                   "mean.class"
                 ],
+                "conditional": "fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rescale",
@@ -313,17 +325,18 @@
                 "required": false,
                 "tsType": "readonly [number, number]",
                 "description": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+                "conditional": "(fitClass == \"clm\" or fitClass == \"clmm\" or fitClass == \"polr\") and mode == \"latent\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nesting",
@@ -331,17 +344,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly string[] | string>> | null | readonly string[] | string",
                 "description": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigma",
@@ -349,17 +363,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+                "conditional": "fitClass == \"lm\" or fitClass == \"lmer\" or fitClass == \"glm\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "biasAdjust",
@@ -367,17 +382,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "multLevs",
@@ -385,17 +401,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly GridValue[]>>",
                 "description": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+                "conditional": "fitClass == \"manova\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "counterfactuals",
@@ -403,17 +420,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -439,14 +457,18 @@
   },
   "semantics": {
     "summary": "The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced\n(by default to their means; a covariate with at most two distinct values is kept as a factor), as R's\n`ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the\nrows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary }). Equivalent to `emmeans::ref_grid()` in R.",
-    "details": [],
+    "details": [
+      "The grid rows vary the first variable fastest; `weights` give the frequencies of the factor combinations in the data.",
+      "Covariates not kept as factors are set to their means, or to the method given by `covReduce`.",
+      "A covariate with at most `covKeep` distinct values is kept as a factor in the grid.",
+      "The ordinal options `mode` and `rescale` apply only to clm, clmm and polr fits; `rescale` applies only when `mode` is \"latent\".",
+      "Options are checked by the common checkOptions rule of this function; no further validation is stated."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -462,23 +484,728 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme) or\nthe result of {@link emmprep } (the object returned, not a copy).",
+        "localized": {
+          "ja": {
+            "label": "当てはめたモデル",
+            "help": "式から当てはめたモデル (lm、aov、glm、manova、lmer、glmer、clm、clmm、polr、coxph、coxme) または {@link emmprep} の結果 (返されたオブジェクトで、コピーではない)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.at",
+        "widget": "record-input",
+        "order": 2,
+        "label": "Variable values",
+        "help": "Values of variables: factor levels or covariate values (R's `at`).",
+        "localized": {
+          "ja": {
+            "label": "変数の値",
+            "help": "変数の値です: 因子の水準または共変量の値 (R の `at`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covReduce",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Covariate reduction",
+        "help": "How covariates are reduced: one for all, or per covariate (others by the mean). Default \"mean\".",
+        "localized": {
+          "ja": {
+            "label": "共変量の縮約",
+            "help": "共変量の縮約の方法です: すべてに 1 つの方法、または共変量ごと (それ以外は平均で)。既定は \"mean\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covKeep",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Covariates kept as factors",
+        "help": "Covariates kept as factors: names, or a number n so that a covariate with at most n distinct values is kept\n(default 2, as R's `cov.keep = \"2\"`).",
+        "localized": {
+          "ja": {
+            "label": "因子として残す共変量",
+            "help": "因子として残す共変量です: 名前、または数 n です。n 以下の相異なる値をもつ共変量が残ります\n(既定は 2 で、R の `cov.keep = \"2\"` と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nuisance",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Nuisance factors",
+        "help": "Factors averaged over and left out of the grid (R's `nuisance`).",
+        "localized": {
+          "ja": {
+            "label": "除外する因子",
+            "help": "平均をとってグリッドから除く因子です (R の `nuisance`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.wtNuis",
+        "widget": "select",
+        "order": 6,
+        "label": "Nuisance weights",
+        "help": "The weights of the nuisance factors (\"equal\" or \"proportional\"; R's `wt.nuis`). Default \"equal\".",
+        "localized": {
+          "ja": {
+            "label": "除外因子の重み",
+            "help": "グリッドから除く因子の重みです (\"equal\" または \"proportional\"。R の `wt.nuis`)。既定は \"equal\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "equal",
+            "help": "Average nuisance levels with equal weights",
+            "localized": {
+              "ja": {
+                "help": "除外因子の水準を等しい重みで平均します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "proportional",
+            "help": "Weight nuisance levels by their observed frequencies",
+            "localized": {
+              "ja": {
+                "help": "観測された度数の比率で重み付けします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Offset value",
+        "help": "An offset replacing the model's (R's `offset`, a number).",
+        "localized": {
+          "ja": {
+            "label": "オフセット値",
+            "help": "モデルのオフセットを置き換えるオフセットです (R の `offset`、数値)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lmerDf",
+        "widget": "select",
+        "order": 8,
+        "label": "lmer df method",
+        "help": "The df method of lmer fits (R's `lmer.df`). Default \"kenward-roger\".",
+        "localized": {
+          "ja": {
+            "label": "lmer の自由度の方法",
+            "help": "lmer の当てはめの自由度の方法 (R の `lmer.df`)。既定は \"kenward-roger\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "kenward-roger",
+            "help": "Kenward-Roger degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "Kenward-Roger の自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "satterthwaite",
+            "help": "Satterthwaite degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "Satterthwaite の自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "asymptotic",
+            "help": "Asymptotic (infinite) degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "漸近的な (無限の) 自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Fixed degrees of freedom",
+        "help": "A fixed df (R's `df`), Infinity for asymptotic results.",
+        "localized": {
+          "ja": {
+            "label": "固定の自由度",
+            "help": "固定の自由度 (R の `df`)。漸近的な結果では Infinity。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 10,
+        "label": "Default summary scale",
+        "help": "\"response\" makes summaries back-transform by default (R's `type`).",
+        "localized": {
+          "ja": {
+            "label": "要約の既定の尺度",
+            "help": "\"response\" にすると、要約は既定で逆変換されます (R の `type`)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Summaries on the link scale by default",
+            "localized": {
+              "ja": {
+                "help": "要約は既定でリンクの尺度になります"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Summaries back-transformed to the response scale",
+            "localized": {
+              "ja": {
+                "help": "要約は既定で応答の尺度に逆変換されます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.regrid",
+        "widget": "select",
+        "order": 11,
+        "label": "Regrid transform",
+        "help": "Regrid at once (R's `regrid`): \"response\", \"log\", \"logit\", ...",
+        "localized": {
+          "ja": {
+            "label": "regrid の変換",
+            "help": "一度に regrid します (R の `regrid`): \"response\"、\"log\"、\"logit\"、..."
+          }
+        },
+        "choices": [
+          {
+            "value": "identity",
+            "help": "Keep the linear predictor scale",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度のままにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "log",
+            "help": "Regrid on the log scale",
+            "localized": {
+              "ja": {
+                "help": "対数の尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logit",
+            "help": "Regrid on the logit scale",
+            "localized": {
+              "ja": {
+                "help": "ロジットの尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Regrid on the probit scale",
+            "localized": {
+              "ja": {
+                "help": "プロビットの尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Regrid on the complementary log-log scale",
+            "localized": {
+              "ja": {
+                "help": "補対数対数の尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sqrt",
+            "help": "Regrid on the square-root scale",
+            "localized": {
+              "ja": {
+                "help": "平方根の尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Regrid to the response scale",
+            "localized": {
+              "ja": {
+                "help": "応答の尺度に regrid します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.multName",
+        "widget": "text-input",
+        "order": 12,
+        "label": "Multivariate factor name",
+        "help": "The name of the factor of a multivariate response's components (R's `mult.names`). Default \"rep.meas\".",
+        "localized": {
+          "ja": {
+            "label": "多変量の因子名",
+            "help": "多変量の応答の成分を表す因子の名前です (R の `mult.names`)。既定は \"rep.meas\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mode",
+        "widget": "select",
+        "order": 13,
+        "label": "Ordinal grid scale",
+        "help": "Ordinal fits (clm, clmm, polr): the scale of the grid, `\"latent\"` (default), `\"linear.predictor\"`, `\"cum.prob\"`,\n`\"exc.prob\"`, `\"prob\"`, `\"mean.class\"` or `\"scale\"` (clm with a scale model). Not for other fits.",
+        "localized": {
+          "ja": {
+            "label": "順序モデルの尺度",
+            "help": "順序のあるモデル (clm、clmm、polr) の当てはめです。グリッドの尺度は、`\"latent\"` (既定)、`\"linear.predictor\"`、`\"cum.prob\"`、\n`\"exc.prob\"`、`\"prob\"`、`\"mean.class\"`、または `\"scale\"` (尺度モデルを持つ clm の場合) です。他のあてはめには使いません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "scale",
+            "help": "Scale model of clm",
+            "localized": {
+              "ja": {
+                "help": "clm の尺度モデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "prob",
+            "help": "Category probabilities",
+            "localized": {
+              "ja": {
+                "help": "カテゴリの確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cum.prob",
+            "help": "Cumulative probabilities",
+            "localized": {
+              "ja": {
+                "help": "累積確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "linear.predictor",
+            "help": "Linear predictor scale",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "latent",
+            "help": "Latent variable scale (default)",
+            "localized": {
+              "ja": {
+                "help": "潜在変数の尺度 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exc.prob",
+            "help": "Exceedance probabilities",
+            "localized": {
+              "ja": {
+                "help": "超過確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "mean.class",
+            "help": "Mean class value",
+            "localized": {
+              "ja": {
+                "help": "平均のクラスの値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rescale",
+        "widget": "tuple-input",
+        "order": 14,
+        "label": "Latent rescale",
+        "help": "Ordinal fits, mode `\"latent\"`: the latent values times `rescale[1]` plus `rescale[0]`. Default [0, 1].",
+        "localized": {
+          "ja": {
+            "label": "潜在変数の再尺度化",
+            "help": "順序のあるモデルで mode が `\"latent\"` の場合です: 潜在変数の値に `rescale[1]` を掛け、`rescale[0]` を足したものです。既定は [0, 1] です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nesting",
+        "widget": "union-input",
+        "order": 15,
+        "label": "Nested factors",
+        "help": "Nested factors (R's `nesting`): \"B %in% A\", \"C %in% (A*B)\" (several separated by commas, or an array), a record\n`{ B: \"A\", C: [\"A\", \"B\"] }`, or null for none. Default: detected from the data (a factor whose every level occurs\nwith a single level of another) and from the terms (in an interaction, a factor without a main effect is nested\nin the term's factors that have one; a covariate with two values or more in the grid counts as a factor there, as\nR: `y ~ A + A:x` with x at two values has x %in% A).",
+        "localized": {
+          "ja": {
+            "label": "入れ子の因子",
+            "help": "入れ子の因子 (R の `nesting`): \"B %in% A\"、\"C %in% (A*B)\" (複数はカンマで区切るか配列で)、レコード\n`{ B: \"A\", C: [\"A\", \"B\"] }`、または入れ子なしの null。既定はデータ (どの水準も別の因子の 1 つの水準とだけ現れる因子)\nと項 (交互作用の中で主効果のない因子は、その項の主効果のある因子に入れ子。R と同じく、グリッドで 2 つ以上の値をとる共変量もここでは因子として扱います:\nx が 2 つの値をとる `y ~ A + A:x` では x %in% A) から見つけます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma",
+        "widget": "number-input",
+        "order": 16,
+        "label": "Error standard deviation",
+        "help": "The error SD for the bias adjustment of back-transformed estimates (R's `sigma`), replacing the fit's residual SD\n(lm, lmer and gaussian glm fits; the other fits have none).",
+        "localized": {
+          "ja": {
+            "label": "誤差の標準偏差",
+            "help": "逆変換した推定値の偏りの補正に使う誤差の SD です (R の `sigma`)。当てはめの残差の SD の代わりに使います\n(lm、lmer、gaussian の glm の当てはめ。他の当てはめにはありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasAdjust",
+        "widget": "checkbox",
+        "order": 17,
+        "label": "Bias adjustment",
+        "help": "Adjust back-transformed estimates for bias by default in the summaries (R's `bias.adjust`: the summaries'\noption `biasAdjust`); with `regrid`, the regridded estimates are bias-adjusted.",
+        "localized": {
+          "ja": {
+            "label": "偏りの補正",
+            "help": "要約で、逆変換した推定値の偏りを既定で補正します (R の `bias.adjust`: 要約の\nオプション `biasAdjust`)。`regrid` を与えたときは、regrid した推定値の偏りを補正します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.multLevs",
+        "widget": "record-input",
+        "order": 18,
+        "label": "Multivariate factor levels",
+        "help": "The factors of a multivariate response (manova fits), replacing its single factor (R's `mult.levs`): each name\nwith its levels, the combinations (the first fastest) one per response. Not with `multName`.",
+        "localized": {
+          "ja": {
+            "label": "多変量の因子の水準",
+            "help": "多変量の応答 (manova の当てはめ) の因子です。1 つの因子の代わりに使います (R の `mult.levs`): 各名前と\nその水準で、その組み合わせ (最初のものが最も速く変わる) が応答の 1 列ずつに対応します。`multName` とは併用できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.counterfactuals",
+        "widget": "union-input",
+        "order": 19,
+        "label": "Counterfactual variables",
+        "help": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values.",
+        "localized": {
+          "ja": {
+            "label": "反事実の変数",
+            "help": "反事実の変数です (R の `counterfactuals`、G 計算): グリッドは、その水準の組み合わせと、そのうち因子であるものの実際の水準\n(\"actual_A\") の組み合わせごとに、その実際の水準をもつ観測値の、応答の尺度での予測値の平均をもちます。各観測値の変数は\nその組み合わせに置き換え、他の変数は観測された値のままです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

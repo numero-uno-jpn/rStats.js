@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ArimaResult | StructTSResult",
             "description": "Result returned by {@link structTS} or an ARIMA fitting function.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,7 +49,24 @@
                 "required": false,
                 "tsType": "number",
                 "default": 10,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.gofLag must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -57,8 +74,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -86,14 +101,17 @@
   },
   "semantics": {
     "summary": "The three panels of R's diagnostic plot of a time series fit, as numbers: the standardised residuals, their\nautocorrelations with the white-noise band, and the Ljung-Box p-values at lags 1..gofLag (with fitdf 0, as R).\nEquivalent to R's `tsdiag()`. For StructTS and arima fits; nothing is drawn.",
-    "details": [],
+    "details": [
+      "The result holds the standardised residuals, their autocorrelations with the white-noise band, and Ljung-Box p-values at lags 1..gofLag.",
+      "The Ljung-Box p-values use fitdf 0, as in R's tsdiag, so the fitted parameters are not subtracted from the degrees of freedom.",
+      "The default for gofLag is 10. Nothing is drawn; the function only returns numbers.",
+      "The fit argument must be a result of structTS or of an ARIMA fitting function such as arima."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -107,25 +125,190 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "gofLag is zero",
+        "message": "'gofLag' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "structTS",
+              "args": [
+                [
+                  10.2,
+                  11.1,
+                  10.8,
+                  12.5,
+                  12.1,
+                  13.4,
+                  13,
+                  14.8,
+                  14.1,
+                  15.9,
+                  15.2,
+                  16.8
+                ],
+                {
+                  "type": "level"
+                }
+              ]
+            },
+            {
+              "gofLag": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "gofLag is negative",
+        "message": "'gofLag' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "structTS",
+              "args": [
+                [
+                  10.2,
+                  11.1,
+                  10.8,
+                  12.5,
+                  12.1,
+                  13.4,
+                  13,
+                  14.8,
+                  14.1,
+                  15.9,
+                  15.2,
+                  16.8
+                ],
+                {
+                  "type": "level"
+                }
+              ]
+            },
+            {
+              "gofLag": -2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "gofLag is NaN",
+        "message": "'gofLag' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "structTS",
+              "args": [
+                [
+                  10.2,
+                  11.1,
+                  10.8,
+                  12.5,
+                  12.1,
+                  13.4,
+                  13,
+                  14.8,
+                  14.1,
+                  15.9,
+                  15.2,
+                  16.8
+                ],
+                {
+                  "type": "level"
+                }
+              ]
+            },
+            {
+              "gofLag": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link structTS} or an ARIMA fitting function.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gofLag",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Ljung-Box lags",
+        "localized": {
+          "ja": {
+            "label": "Ljung-Box のラグ数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

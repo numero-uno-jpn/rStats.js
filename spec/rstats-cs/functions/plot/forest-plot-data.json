@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "MetaResult | RmaGlmmResult | RmaMhResult | RmaMvResult | RmaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -48,18 +50,19 @@
                 "tsType": "readonly string[]",
                 "default": "Study 1",
                 "description": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ...",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -68,18 +71,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "The level of the study intervals. Default `0.95` (the pooled intervals are the fit's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "transform",
@@ -87,17 +91,18 @@
                 "required": false,
                 "tsType": "(x: number) => number",
                 "description": "A transformation of the estimates and limits, such as `Math.exp` for log odds ratios. Default none.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "common",
@@ -106,18 +111,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Show the common effect estimate (meta's results only). Default `true`.",
+                "conditional": "fitClass == \"metagen\" or fitClass == \"metabin\" or fitClass == \"metacont\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "random",
@@ -126,18 +132,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Show the random effects estimate (meta's results only). Default `true`.",
+                "conditional": "fitClass == \"metagen\" or fitClass == \"metabin\" or fitClass == \"metacont\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prediction",
@@ -146,18 +153,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Show the prediction interval (meta's results only). Default `false`.",
+                "conditional": "fitClass == \"metagen\" or fitClass == \"metabin\" or fitClass == \"metacont\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -185,14 +193,18 @@
   },
   "semantics": {
     "summary": "Plot data for a forest plot of a meta-analysis from {@link metagen } (and the other meta functions that return a\n{@link MetaResult}) or of an intercept-only {@link rma} fit: one row per study (from the top: `y` = k, k - 1, ...,\n1), then the pooled estimates below 0.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`label`, `y`, `estimate`, `lower`, `upper`, `se`, `weight` in percent: the random effects\nweights when the random effects estimate is shown, else the common effect ones; for rma 1 / (vi + tau2));\n`pooled` (`label`, `y`, `estimate`, `lower`, `upper`, `type`: \"common\", \"random\", \"prediction\"); `diamonds`\n(closed polygons `x`, `y`, `group`, one per pooled estimate). `meta` carries tau2, I2, Q and its p-value.",
-    "details": [],
+    "details": [
+      "Study rows are numbered from the top with y = k, k - 1, ..., 1, and the pooled estimates are placed below 0, one diamond per pooled estimate.",
+      "The weight is in percent: for a meta result it is the random effects weight when the random effects estimate is shown, otherwise the common effect weight; for an rma fit it is 1 / (vi + tau2).",
+      "The level option sets only the study intervals; pooled intervals are those of the fit. The transform, if given, is applied to the estimates and limits.",
+      "The common, random and prediction options apply only to meta results, and the applicability expression lists the three meta functions shown in the examples; other meta functions returning a MetaResult also qualify.",
+      "The meta element reports tau2, I2, Q and its p-value; for rma fits without a random effects component the tau2 and I2 entries are absent."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -206,25 +218,294 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the number of labels differs from the number of studies",
+        "message": "'labels' must have one label per study",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metagen",
+              "args": [
+                [
+                  0.2,
+                  0.5,
+                  -0.1
+                ],
+                [
+                  0.1,
+                  0.2,
+                  0.15
+                ]
+              ]
+            },
+            {
+              "labels": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the fit is a meta-regression (rma with moderators), so there is no single pooled estimate",
+        "message": "forestPlotData: a meta-regression has no single pooled estimate",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metareg",
+              "args": [
+                {
+                  "$call": "metagen",
+                  "args": [
+                    [
+                      0.2,
+                      0.5,
+                      -0.1
+                    ],
+                    [
+                      0.1,
+                      0.2,
+                      0.15
+                    ]
+                  ]
+                },
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the options object contains a name that is not a known option",
+        "message": "unknown option 'lable' for forestPlotData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metagen",
+              "args": [
+                [
+                  0.2,
+                  0.5,
+                  -0.1
+                ],
+                [
+                  0.1,
+                  0.2,
+                  0.15
+                ]
+              ]
+            },
+            {
+              "lable": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted meta-analysis",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.labels",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Study labels",
+        "help": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ...",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル",
+            "help": "研究のラベルです。既定は `\"Study 1\"`、`\"Study 2\"`、... です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Study confidence level",
+        "help": "The level of the study intervals. Default `0.95` (the pooled intervals are the fit's).",
+        "localized": {
+          "ja": {
+            "label": "研究の信頼水準",
+            "help": "研究ごとの区間の信頼水準です。既定は `0.95` です (統合区間は当てはめ結果のものです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.transform",
+        "widget": "object-editor",
+        "order": 4,
+        "label": "Transform estimates",
+        "help": "A transformation of the estimates and limits, such as `Math.exp` for log odds ratios. Default none.",
+        "localized": {
+          "ja": {
+            "label": "推定値の変換",
+            "help": "推定値と限界値に適用する変換です。たとえば対数オッズ比には `Math.exp` を指定します。既定では変換しません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.common",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Show common effect",
+        "help": "Show the common effect estimate (meta's results only). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "共通効果を表示",
+            "help": "共通効果の推定値を表示します (meta の結果のみ)。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.random",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Show random effects",
+        "help": "Show the random effects estimate (meta's results only). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "変量効果を表示",
+            "help": "変量効果の推定値を表示します (meta の結果のみ)。既定は `true` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prediction",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Show prediction interval",
+        "help": "Show the prediction interval (meta's results only). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "予測区間を表示",
+            "help": "予測区間を表示します (meta の結果のみ)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

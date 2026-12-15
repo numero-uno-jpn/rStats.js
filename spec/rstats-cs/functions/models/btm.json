@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "one row per contest, or per pair with the numbers of wins",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -47,17 +47,18 @@
                 "required": true,
                 "tsType": "readonly [string, string] | string",
                 "description": "The outcome: two columns of wins (`[win1, win2]`, as `cbind(win1, win2)`) or one column, 1 when player1 won.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "player1",
@@ -65,17 +66,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The column of the first player of each contest.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "player2",
@@ -83,17 +85,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The column of the second player.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "formula",
@@ -102,18 +105,19 @@
                 "tsType": "string",
                 "default": "~ ..",
                 "description": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by the player with random player\neffects, `\"~ x[..] + z[..] + (1 | ..)\"` (fitted by PQL; the covariates in `predictors`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "predictors",
@@ -121,17 +125,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "Player covariates: one row per player, in the order of `levels`.",
+                "conditional": "formula != \"~ ..\" and formula != \"~ .. + home\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -139,17 +144,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The players in order (default: the sorted distinct players of both columns).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contestCovariates",
@@ -157,17 +163,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly [string, string]>>",
                 "description": "Contest-level variables specific to each player: name -> [column for player1, column for player2].",
+                "conditional": "formula != \"~ ..\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "refcat",
@@ -175,17 +182,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The reference player, whose ability is 0 (default the first level).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -199,19 +207,20 @@
                   "probit",
                   "cauchit"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -238,14 +247,18 @@
   },
   "semantics": {
     "summary": "A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is\n`link^-1(lambda_1 - lambda_2)`. With `\"~ ..\"` each player has an ability (the reference's is 0) and the model is the\nbinomial glm without intercept on the +1 / -1 design of the two players; contest-level variables add their\ndifference. With player covariates and random player effects (`\"~ x[..] + (1 | ..)\"`) the abilities are\n`x_j' beta + e_j`, `e ~ N(0, sigma^2)`, fitted by PQL to the fixed point where sigma maximizes the REML likelihood of\nthe working linear mixed model (BTm stops at its tolerance, about 1e-7 from it); sigma at the boundary 0 gives the\nglm. A player with a missing covariate gets an ability of its own (as BTm). With at least as many covariates as the\nplayers of the contests less one, the covariates fit every difference of abilities: the fit is the glm's, with\nBTm's warning \"Player ability saturated - equivalent to fitting separate abilities.\" (also with random effects,\nwhose sigma is then NaN).\n\nEquivalent to `BradleyTerry2::BTm()` in R.",
-    "details": [],
+    "details": [
+      "The link defaults to logit; probit and cauchit change only the inverse link used for the win probability.",
+      "With the default formula \"~ ..\" the reference player's ability is fixed at 0 and the other abilities are measured against it.",
+      "With player covariates and random effects, PQL stops at a tolerance of about 1e-7 from the REML fixed point of sigma; sigma at the boundary 0 gives the glm fit.",
+      "A player whose covariate is missing gets an ability of its own, as in BTm.",
+      "When the covariates are at least the number of players in the contests minus one, the fit is the glm's and BTm's saturation warning is issued; with random effects sigma is then NaN."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -259,25 +272,569 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the link name is not one of the allowed links",
+        "message": "unknown link",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "link": "identity"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the reference player is not among the players of the contests",
+        "message": "is not a player",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "refcat": "z"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a player in the contests is missing from the given levels",
+        "message": "a player is not among the levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "levels": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula names a contest-level variable but no contestCovariates are given",
+        "message": "needs contestCovariates",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "formula": "~ .. + home"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has a player covariate but no predictors are given",
+        "message": "needs 'predictors'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "formula": "~ x[..] + (1 | ..)"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has random player effects but no player covariates",
+        "message": "Predictor variables are not of the correct length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "formula": "~ (1 | ..)"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the predictors do not have one row per player of levels",
+        "message": "Predictor variables are not of the correct length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "p1": [
+                "a",
+                "b",
+                "a"
+              ],
+              "p2": [
+                "b",
+                "c",
+                "c"
+              ],
+              "win": [
+                1,
+                0,
+                1
+              ]
+            },
+            {
+              "outcome": "win",
+              "player1": "p1",
+              "player2": "p2",
+              "formula": "~ x[..] + (1 | ..)",
+              "predictors": {
+                "x": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "contests",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Contests",
+        "help": "one row per contest, or per pair with the numbers of wins",
+        "localized": {
+          "ja": {
+            "label": "対戦データ",
+            "help": "1 対戦につき 1 行、または勝ち数を持つ対ごとに 1 行"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.outcome",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Outcome",
+        "help": "The outcome: two columns of wins (`[win1, win2]`, as `cbind(win1, win2)`) or one column, 1 when player1 won.",
+        "localized": {
+          "ja": {
+            "label": "結果",
+            "help": "結果です: 勝ちの 2 つの列 (`[win1, win2]`、`cbind(win1, win2)` と同じ) または、player1 が勝ったとき 1 とする 1 つの列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.player1",
+        "widget": "text-input",
+        "order": 3,
+        "label": "First player",
+        "help": "The column of the first player of each contest.",
+        "localized": {
+          "ja": {
+            "label": "1 番目の対象",
+            "help": "各対戦の最初の対象の列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.player2",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Second player",
+        "help": "The column of the second player.",
+        "localized": {
+          "ja": {
+            "label": "2 番目の対象",
+            "help": "2 番目の対象の列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.formula",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Ability model",
+        "help": "The model of the abilities, without a response: `\"~ ..\"` (default, one ability per player), `\"~ .. + home\"` (with\na contest-level variable from `contestCovariates`), or player covariates indexed by the player with random player\neffects, `\"~ x[..] + z[..] + (1 | ..)\"` (fitted by PQL; the covariates in `predictors`).",
+        "localized": {
+          "ja": {
+            "label": "能力のモデル",
+            "help": "能力のモデルです (応答は含めません)。`\"~ ..\"` (既定、対象ごとに 1 つの能力)、`\"~ .. + home\"` (`contestCovariates` の対戦レベルの変数を含む)、または対象で添字づけた対象の共変量と対象の変量効果を持つ `\"~ x[..] + z[..] + (1 | ..)\"` (PQL で当てはめ、共変量は `predictors` に与えます) のいずれかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.predictors",
+        "widget": "data-frame-picker",
+        "order": 6,
+        "label": "Player covariates",
+        "help": "Player covariates: one row per player, in the order of `levels`.",
+        "localized": {
+          "ja": {
+            "label": "対象の共変量",
+            "help": "対象の共変量です: 対象ごとに 1 行で、`levels` の順に並べます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Player order",
+        "help": "The players in order (default: the sorted distinct players of both columns).",
+        "localized": {
+          "ja": {
+            "label": "対象の順序",
+            "help": "対象を順に並べたものです (既定は、2 つの列に現れる異なる対象を整列したもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contestCovariates",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Contest covariates",
+        "help": "Contest-level variables specific to each player: name -> [column for player1, column for player2].",
+        "localized": {
+          "ja": {
+            "label": "対戦の共変量",
+            "help": "各対象に固有の対戦レベルの変数です: 名前 -> [player1 の列, player2 の列]。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.refcat",
+        "widget": "text-input",
+        "order": 9,
+        "label": "Reference player",
+        "help": "The reference player, whose ability is 0 (default the first level).",
+        "localized": {
+          "ja": {
+            "label": "基準の対象",
+            "help": "能力が 0 の基準の対象です (既定は最初の水準)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "select",
+        "order": 10,
+        "label": "Link function",
+        "help": "The link (default `\"logit\"`).",
+        "localized": {
+          "ja": {
+            "label": "リンク関数",
+            "help": "リンクです (既定は `\"logit\"`)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "logit",
+            "help": "Logistic link, the default",
+            "localized": {
+              "ja": {
+                "help": "ロジスティックリンク (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Normal (probit) link",
+            "localized": {
+              "ja": {
+                "help": "正規 (probit) リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cauchit",
+            "help": "Cauchit link with heavy tails",
+            "localized": {
+              "ja": {
+                "help": "裾の厚い cauchit リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

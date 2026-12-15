@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric observations of the time series.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -53,18 +53,19 @@
                   "Level",
                   "Trend"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lshort",
@@ -73,18 +74,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Use the short truncation-lag rule. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -110,14 +112,17 @@
   },
   "semantics": {
     "summary": "The KPSS test (tseries' `kpss.test()`): the null \"Level\" or \"Trend\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p interpolated in the KPSS table (clamped to [0.01, 0.10]).\nEquivalent to `tseries::kpss.test()` in R. A constant series gives NaN.",
-    "details": [],
+    "details": [
+      "The default null hypothesis is level stationarity; \"Trend\" tests trend stationarity.",
+      "With lshort true (default) the truncation lag is trunc(4 (n/100)^0.25); with lshort false it is trunc(12 (n/100)^0.25), where n is the number of observations.",
+      "The p-value is interpolated in the KPSS critical-value table and clamped to the range [0.01, 0.10].",
+      "A constant series yields NaN for the statistic."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -133,23 +138,114 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric observations of the time series.",
+        "localized": {
+          "ja": {
+            "label": "時系列データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.null",
+        "widget": "select",
+        "order": 2,
+        "label": "Null hypothesis",
+        "help": "Null hypothesis: level stationarity (default) or trend stationarity.",
+        "localized": {
+          "ja": {
+            "label": "帰無仮説"
+          }
+        },
+        "choices": [
+          {
+            "value": "Level",
+            "help": "Level stationarity (default)",
+            "localized": {
+              "ja": {
+                "help": "水準定常性（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Trend",
+            "help": "Trend stationarity",
+            "localized": {
+              "ja": {
+                "help": "トレンド定常性"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lshort",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Short truncation lag",
+        "help": "Use the short truncation-lag rule. Default true.",
+        "localized": {
+          "ja": {
+            "label": "短い打ち切りラグ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

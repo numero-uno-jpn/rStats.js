@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "AovStrataFit | LmFormulaResult",
             "description": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "contrast",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly (readonly boolean[])[] | readonly (readonly number[])[]",
             "description": "One or more coefficient-contrast vectors or indicator rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "readonly number[]",
                 "defaultExpression": "[-1, 1, 0, ...]",
                 "description": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -106,14 +107,18 @@
   },
   "semantics": {
     "summary": "The standard error of a contrast of the observations, sigma sqrt(w' H w) with H the hat matrix: given as groups of\nrows (boolean arrays over the rows of `data`, each group's coefficient spread evenly over its rows), or as columns of\nweights on the rows (one standard error per column). Equivalent to R's `se.contrast()`. For a fit with Error() strata,\nsigma_s |w|^2 / |P_s w| with the part of w in the treatment space and the last stratum s where it has a projection\nP_s w (as R).",
-    "details": [],
+    "details": [
+      "The coefficients in options.coef are used only when contrast is given as a list of groups of rows; each group's coefficient is spread evenly over the rows of that group, and the coefficients must sum to 0.",
+      "The default coefficients are [-1, 1, 0, ...], so the default contrasts the second group with the first.",
+      "For a fit with Error() strata, the result is sigma_s |w|^2 / |P_s w|, using the part of w in the treatment space and the last stratum s in which P_s w is nonzero.",
+      "Each column of weights must sum to zero within a tolerance of 1e-10 scaled by the largest absolute weight in that column.",
+      "The fit must have positive residual degrees of freedom."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-scalar-or-vector",
@@ -124,25 +129,411 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "contrast is an empty list",
+        "message": "'contrast' must not be empty",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    2.1,
+                    3.9,
+                    6.2,
+                    7.8,
+                    10.1,
+                    11.8
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.coef has a different number of values from the number of groups",
+        "message": "'coef' must have one value per group",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    2.1,
+                    3.9,
+                    6.2,
+                    7.8,
+                    10.1,
+                    11.8
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            [
+              [
+                true,
+                false,
+                true,
+                false,
+                true,
+                false
+              ],
+              [
+                false,
+                true,
+                false,
+                true,
+                false,
+                true
+              ]
+            ],
+            {
+              "coef": [
+                -1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.coef does not sum to 0",
+        "message": "'coef' must define a contrast, i.e., sum to 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    2.1,
+                    3.9,
+                    6.2,
+                    7.8,
+                    10.1,
+                    11.8
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            [
+              [
+                true,
+                false,
+                true,
+                false,
+                true,
+                false
+              ],
+              [
+                false,
+                true,
+                false,
+                true,
+                false,
+                true
+              ]
+            ],
+            {
+              "coef": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a group is shorter than the number of rows of the data",
+        "message": "each group must have one value per row of the data",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    2.1,
+                    3.9,
+                    6.2,
+                    7.8,
+                    10.1,
+                    11.8
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            [
+              [
+                true,
+                false,
+                true,
+                false,
+                true
+              ],
+              [
+                false,
+                true,
+                false,
+                true,
+                false
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a column of numeric weights does not sum to zero",
+        "message": "columns of 'contrast.obj' must define a contrast (sum to zero)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    2.1,
+                    3.9,
+                    6.2,
+                    7.8,
+                    10.1,
+                    11.8
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the fitted model has no residual degrees of freedom",
+        "message": "no degrees of freedom for residuals",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "g": [
+                    "a",
+                    "b",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            [
+              [
+                true,
+                false,
+                false
+              ],
+              [
+                false,
+                true,
+                false
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Linear-model or stratified-ANOVA fit whose coefficients are contrasted.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "contrast",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Contrast vectors",
+        "help": "One or more coefficient-contrast vectors or indicator rows.",
+        "localized": {
+          "ja": {
+            "label": "対比ベクトル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.coef",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group coefficients",
+        "help": "With a list of groups: the coefficients of the groups (summing to 0). Default `[-1, 1, 0, ...]`.",
+        "localized": {
+          "ja": {
+            "label": "群の係数",
+            "help": "群のリストを与えたとき: 群の係数です (合計が 0)。既定は `[-1, 1, 0, ...]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

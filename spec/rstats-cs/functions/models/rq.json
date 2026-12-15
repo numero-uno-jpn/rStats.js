@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "A formula such as `y ~ x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "A data frame of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,30 @@
                 "required": false,
                 "tsType": "Sample | number",
                 "description": "Quantile probability or probabilities to fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.tau must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -90,18 +103,19 @@
                   "fn",
                   "br"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -109,17 +123,30 @@
                 "required": false,
                 "tsType": "Sample | string",
                 "description": "Nonnegative prior observation weights.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",
@@ -127,17 +154,18 @@
                 "required": false,
                 "tsType": "Record<string, DesignContrast>",
                 "description": "Contrast coding specifications for factor predictors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -145,17 +173,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit level order for factor predictors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",
@@ -163,17 +192,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Maximum number of optimization iterations.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxit must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxit must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "eps",
@@ -181,17 +234,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Convergence tolerance for the optimization.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.eps must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -205,19 +271,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -243,14 +310,17 @@
   },
   "semantics": {
     "summary": "Fit a linear conditional quantile model. Equivalent to `quantreg::rq()` in R.\nUses the formula/model-matrix interface of other regression models.",
-    "details": [],
+    "details": [
+      "tau may be a single number or several values, and every value must lie strictly between 0 and 1.",
+      "The formula must have a numeric response; offset() terms are not supported.",
+      "Weights must be non-negative and finite; the default naAction is \"omit\".",
+      "A design matrix with linearly dependent columns is rejected as singular."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -264,25 +334,584 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tau contains a value that is not strictly between 0 and 1",
+        "message": "tau must contain values strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "tau": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is neither 'br' nor 'fn'",
+        "message": "method must be 'br' or 'fn'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "method": "xx"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "maxit is not a positive integer",
+        "message": "maxit must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "maxit": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "eps is not positive and finite",
+        "message": "eps must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "eps": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula contains an offset() term",
+        "message": "offset() terms are not supported by rq",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + offset(z)",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ],
+              "z": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has no response (no left-hand side)",
+        "message": "the formula must have a numeric response",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "weights must be non-negative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "weights": [
+                1,
+                -1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the design matrix is singular, for example a constant predictor with an intercept",
+        "message": "singular design matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "x": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "y": [
+                2,
+                1,
+                4,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "A formula such as `y ~ x`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "`y ~ x` のような式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "A data frame of columns.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "列を含むデータフレームです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tau",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Quantile probability",
+        "help": "Quantile probability or probabilities to fit.",
+        "localized": {
+          "ja": {
+            "label": "分位点確率",
+            "help": "当てはめる分位点確率です (1 つまたは複数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "Optimization method",
+        "help": "Quantile-regression optimization method.",
+        "localized": {
+          "ja": {
+            "label": "最適化方法",
+            "help": "分位点回帰の最適化方法です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "fn",
+            "help": "Fit using the fn optimization method.",
+            "localized": {
+              "ja": {
+                "help": "fn 法で当てはめます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "br",
+            "help": "Fit using the br optimization method.",
+            "localized": {
+              "ja": {
+                "help": "br 法で当てはめます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Observation weights",
+        "help": "Nonnegative prior observation weights.",
+        "localized": {
+          "ja": {
+            "label": "観測値の重み",
+            "help": "0 以上の事前の観測値の重みです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Factor contrasts",
+        "help": "Contrast coding specifications for factor predictors.",
+        "localized": {
+          "ja": {
+            "label": "因子のコントラスト",
+            "help": "因子説明変数のコントラスト符号化の指定です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Factor level order",
+        "help": "Explicit level order for factor predictors.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準順序",
+            "help": "因子説明変数に対する明示的な水準順序です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Maximum iterations",
+        "help": "Maximum number of optimization iterations.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "最適化反復回数の最大値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Convergence tolerance",
+        "help": "Convergence tolerance for the optimization.",
+        "localized": {
+          "ja": {
+            "label": "収束許容誤差",
+            "help": "最適化の収束許容誤差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 10,
+        "label": "Missing value handling",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values (default).",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除きます (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error when values are missing.",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーにします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows and pad per-row outputs with NaN.",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰めます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmFormulaResult",
             "description": "Fitted linear model whose coefficient aliasing is examined.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,15 +48,18 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -65,15 +68,18 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -101,14 +107,16 @@
   },
   "semantics": {
     "summary": "The aliasing of a linear model: the coefficients that are exact linear combinations of others (Complete) and,\noptionally, the correlations of the estimates (Partial). Equivalent to R's `alias()`. R prints Complete as\nfractions; these are the numbers.",
-    "details": [],
+    "details": [
+      "Complete gives the coefficients that are exact linear combinations of other coefficients, as a numeric matrix rather than the fractions R prints.",
+      "Partial gives the correlations of the estimated coefficients, returned when requested through options.partial.",
+      "The example calls alias with default options and reads the complete result, so complete is the part shown by default."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -124,23 +132,81 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Fitted linear model whose coefficient aliasing is examined.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.complete",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Complete aliasing",
+        "localized": {
+          "ja": {
+            "label": "完全な別名関係"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.partial",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Estimate correlations",
+        "localized": {
+          "ja": {
+            "label": "推定値の相関"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

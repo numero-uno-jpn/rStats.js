@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ClmmResult",
             "description": "A fit returned by {@link clmm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "New data; omitted for the fitted rows.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -74,19 +75,20 @@
                   "cum.prob",
                   "linear.predictor"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "conditional",
@@ -95,18 +97,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -132,14 +135,17 @@
   },
   "semantics": {
     "summary": "Predict from a cumulative link mixed model: the probabilities at the random effects 0 (the population, as emmeans\nuses) or at their conditional modes. Not an R function. R's ordinal has no predict method for clmm fits.",
-    "details": [],
+    "details": [
+      "By default (conditional false) the predictions are population predictions with all random effects set to 0, as emmeans uses.",
+      "With conditional true, the predictions use the conditional modes of the random effects; grouping levels not present in the fit receive the value 0.",
+      "When newdata is omitted, predictions are made for the rows of the fitted data.",
+      "This function is not an R function; R's ordinal package provides no predict method for clmm fits."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -153,25 +159,366 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "type is not one of the allowed prediction types",
+        "message": "'type' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clmm",
+              "args": [
+                "y ~ x + (1 | s)",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "s": [
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4",
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "median"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newdata is a data frame from which the number of rows cannot be determined",
+        "message": "cannot determine the number of rows in newdata",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clmm",
+              "args": [
+                "y ~ x + (1 | s)",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "s": [
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4",
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "newdata": {}
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that clmmPredict does not know",
+        "message": "unknown option 'foo' for clmmPredict",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clmm",
+              "args": [
+                "y ~ x + (1 | s)",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "mid",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "s": [
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4",
+                    "s1",
+                    "s2",
+                    "s3",
+                    "s4"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link clmm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clmm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "New data",
+        "help": "New data; omitted for the fitted rows.",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "新しいデータです。省略した場合は当てはめた行に対して予測します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Prediction type",
+        "help": "`\"prob\"` (default), `\"class\"`, `\"cum.prob\"` or `\"linear.predictor\"`.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"prob\"` (既定)、`\"class\"`、`\"cum.prob\"`、または `\"linear.predictor\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "prob",
+            "help": "Probability of each response category (default)",
+            "localized": {
+              "ja": {
+                "help": "各反応カテゴリの確率 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "class",
+            "help": "Most probable response category",
+            "localized": {
+              "ja": {
+                "help": "最も確率の高い反応カテゴリ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cum.prob",
+            "help": "Cumulative probability of each response category",
+            "localized": {
+              "ja": {
+                "help": "各反応カテゴリの累積確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "linear.predictor",
+            "help": "Linear predictor of the cumulative link model",
+            "localized": {
+              "ja": {
+                "help": "累積リンクモデルの線形予測子"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.conditional",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Conditional modes",
+        "help": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+        "localized": {
+          "ja": {
+            "label": "条件付きモード",
+            "help": "変量効果の条件付きモードを含めます (当てはめに含まれない水準は 0 になります)。既定は false で、その場合は母集団の予測 (変量効果は 0) になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

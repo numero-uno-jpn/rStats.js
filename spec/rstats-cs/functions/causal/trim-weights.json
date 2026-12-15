@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "WeightitResult",
             "description": "- a fitted `WeightitResult` or a vector of weights.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,30 @@
                 "required": true,
                 "tsType": "number",
                 "description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.at must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lower",
@@ -67,18 +80,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "treat",
@@ -86,17 +100,18 @@
                 "required": false,
                 "tsType": "readonly (boolean | number)[]",
                 "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,17 +145,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "- the weights to trim, one per unit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -156,17 +171,30 @@
                 "required": true,
                 "tsType": "number",
                 "description": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.at must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lower",
@@ -175,18 +203,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "treat",
@@ -194,17 +223,18 @@
                 "required": false,
                 "tsType": "readonly (boolean | number)[]",
                 "description": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -234,14 +264,18 @@
   },
   "semantics": {
     "summary": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.\nTrim a plain vector of weights using the same quantile rule as the fitted-result overload.",
-    "details": [],
+    "details": [
+      "The quantile is type 3 of the weights not fixed by the estimand: all units for ATE and ATO, the controls for ATT, and the treated for ATC.",
+      "Weights above the cap are set to it; with lower = true, weights below the lower cap are raised to it. Other weights are unchanged and no renormalisation is done.",
+      "With at below 0.5 the quantile is read as 1 - at. With at of 1 or more it is a count of the largest weights; above half the units it is read as the number of units less at.",
+      "If at is as large as the number of units or more, no weights are trimmed and a warning is issued, as in R.",
+      "For a WeightitResult a copy with the trimmed weights is returned; for a plain vector a new array is returned. The treat option is only meaningful for a plain vector."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -255,25 +289,246 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "at is zero or negative",
+        "message": "'at' must be a positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1.5,
+              2,
+              0.8
+            ],
+            {
+              "at": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "at is infinite",
+        "message": "'at' must be a positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1.5,
+              2,
+              0.8
+            ],
+            {
+              "at": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "at is NaN",
+        "message": "'at' must be a positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1.5,
+              2,
+              0.8
+            ],
+            {
+              "at": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "treat is given with a length different from the weights vector",
+        "message": "'treat' must have the length of 'w'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1.5,
+              2,
+              0.8
+            ],
+            {
+              "at": 0.99,
+              "treat": [
+                true,
+                false
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a name that is not a known option",
+        "message": "unknown option 'foo' for trimWeights",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1.5,
+              2,
+              0.8
+            ],
+            {
+              "at": 0.99,
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "w",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Weights",
+        "help": "- a fitted `WeightitResult` or a vector of weights.",
+        "localized": {
+          "ja": {
+            "label": "重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.at",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Trimming quantile or count",
+        "help": "Below 1: the quantile (type 3) of the weights at which they are capped (0.99 caps the top 1%; below 0.5 it is\nread as 1 − `at`, as R); 1 or more: the number of largest weights set to the next largest (above half the units it\nis read as the number of units less `at`; as many as the units or more: no trimming, with R's warning).",
+        "localized": {
+          "ja": {
+            "label": "抑える分位点または個数",
+            "help": "1 未満のとき: 重みを抑える分位点 (type 3) です (0.99 なら上位 1% を抑えます。R と同じく 0.5 未満は 1 − `at` と読みます)。1 以上のとき: 次に大きい重みにそろえる、最も大きい重みの個数です (単位の数の半分を超えるときは単位の数から `at` を引いた数と読み、単位の数以上なら R の警告を出して切り詰めません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lower",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Trim lower tail too",
+        "help": "Also raise the weights below the quantile 1 − `at` (or the `at` smallest) to it. Default false.",
+        "localized": {
+          "ja": {
+            "label": "下側も抑える",
+            "help": "分位点 1 − `at` より小さい重み (または `at` 個の最も小さい重み) もその値まで引き上げます。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.treat",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Treatment indicator",
+        "help": "For a plain vector of weights: the treatment (only informative with a focal group, which a vector has not).",
+        "localized": {
+          "ja": {
+            "label": "処置指標",
+            "help": "重みのベクトルだけを渡すときの処置です (意味を持つのは焦点となる群があるときだけで、ベクトルにはそれがありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

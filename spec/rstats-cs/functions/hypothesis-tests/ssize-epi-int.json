@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "the power",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "power must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "theta",
@@ -41,17 +53,29 @@
             "required": true,
             "tsType": "number",
             "description": "the hazard ratio of the interaction",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "theta must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "psi",
@@ -60,17 +84,29 @@
             "required": true,
             "tsType": "number",
             "description": "the proportion of subjects who die of the disease of interest",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "psi must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "covariates",
@@ -79,17 +115,17 @@
             "required": true,
             "tsType": "EpiIntCovariates",
             "description": "`{ p, G, rho2 }`, `{ p00, p01, p10, p11 }` or `{ mya, myb, myc, myd }`",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -107,18 +143,31 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "The type I error rate of the two-sided test. Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.alpha must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -144,14 +193,17 @@
   },
   "semantics": {
     "summary": "Total number of subjects for the test of the interaction of two binary covariates in a Cox model (Schmoor,\nSauerbrei and Schumacher 2000): ⌈(z_{1−α/2} + z_{power})² F / ([log θ]² ψ)⌉, F as in {@link powerEpiInt}.\n\nEquivalent to `powerSurvEpi::ssizeEpiInt.default0()`, `powerSurvEpi::ssizeEpiInt.default1()` and\n`powerSurvEpi::ssizeEpiInt2()` in R.",
-    "details": [],
+    "details": [
+      "The result n is the smallest integer not below (z_{1−α/2} + z_power)² F / ([log theta]² psi), where F is computed as in powerEpiInt from the covariate specification.",
+      "covariates accepts one of three shapes: { p, G, rho2 }, { p00, p01, p10, p11 } or { mya, myb, myc, myd }; unknown keys in it are rejected.",
+      "options.alpha is the two-sided type I error rate and defaults to 0.05.",
+      "power must lie strictly between 0 and 1, theta must be positive and finite, and psi must be a probability (0 to 1 inclusive)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -165,25 +217,263 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "power is not strictly between 0 and 1",
+        "message": "'power' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            3,
+            0.5,
+            {
+              "p00": 0.25,
+              "p01": 0.25,
+              "p10": 0.25,
+              "p11": 0.25
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "power is NaN",
+        "message": "'power' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$num": "NaN"
+            },
+            3,
+            0.5,
+            {
+              "p00": 0.25,
+              "p01": 0.25,
+              "p10": 0.25,
+              "p11": 0.25
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "theta is not positive",
+        "message": "'theta' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            -1,
+            0.5,
+            {
+              "p00": 0.25,
+              "p01": 0.25,
+              "p10": 0.25,
+              "p11": 0.25
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "psi is not a probability",
+        "message": "'psi' must be a probability",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            3,
+            1.5,
+            {
+              "p00": 0.25,
+              "p01": 0.25,
+              "p10": 0.25,
+              "p11": 0.25
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "covariates contains a key that is not a known covariate option",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.8,
+            3,
+            0.5,
+            {
+              "p00": 0.25,
+              "p01": 0.25,
+              "p10": 0.25,
+              "p11": 0.25,
+              "extra": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "power",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Power",
+        "help": "the power",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検出力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "theta",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Interaction hazard ratio",
+        "help": "the hazard ratio of the interaction",
+        "localized": {
+          "ja": {
+            "label": "交互作用のハザード比",
+            "help": "交互作用のハザード比"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "psi",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Death proportion",
+        "help": "the proportion of subjects who die of the disease of interest",
+        "localized": {
+          "ja": {
+            "label": "死亡割合",
+            "help": "関心のある病気で死亡する対象者の割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "covariates",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Covariate specification",
+        "help": "`{ p, G, rho2 }`, `{ p00, p01, p10, p11 }` or `{ mya, myb, myc, myd }`",
+        "localized": {
+          "ja": {
+            "label": "共変量の指定",
+            "help": "`{ p, G, rho2 }`、`{ p00, p01, p10, p11 }`、または `{ mya, myb, myc, myd }`"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Significance level",
+        "help": "The type I error rate of the two-sided test. Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "両側検定の第 1 種の過誤の確率です。既定値は 0.05 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

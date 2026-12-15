@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "QccResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,17 @@
   },
   "semantics": {
     "summary": "Plot data for a Shewhart control chart from {@link qcc } (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).",
-    "details": [],
+    "details": [
+      "The result contains a points layer for the calibration groups followed by the new-data groups, with x numbered 1-based across both.",
+      "The limits layer gives center, lcl and ucl for each group, to be drawn as steps centred on the groups, so unequal group sizes yield varying limits.",
+      "meta.calibrationEnd is the index of the last calibration group, which marks where the new data start.",
+      "Status is \"beyond limits\" for points outside the control limits, \"violating run\" for points in a violating run, and \"in control\" otherwise."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -68,23 +73,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted chart",
+        "localized": {
+          "ja": {
+            "label": "管理図の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

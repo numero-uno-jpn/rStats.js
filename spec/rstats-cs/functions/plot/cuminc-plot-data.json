@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "CumincResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,16 @@
   },
   "semantics": {
     "summary": "Plot data for cumulative incidence curves of competing risks from {@link cuminc }: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.",
-    "details": [],
+    "details": [
+      "Returns one step function per group and cause of the CumincResult, so each row of layers.steps gives x (time), y (estimate), se (square root of its variance), group (curve name), cause and stratum.",
+      "The se field is the pointwise standard error of the cumulative incidence estimate at each time.",
+      "This is not an R function: R's plot.cuminc draws these curves from the same values without returning them."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -68,23 +72,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Cumulative incidence fit",
+        "localized": {
+          "ja": {
+            "label": "累積発生率の推定結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

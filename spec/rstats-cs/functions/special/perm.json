@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Number of available items.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "n must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "number",
             "description": "Number of items selected in order.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, k: number): number",
@@ -65,14 +77,18 @@
   },
   "semantics": {
     "summary": "Number of ordered selections of k items from n: n! / (n - k)!, defined for real n >= 0 as\nGamma(n + 1) / Gamma(n - k + 1) (0 for an integer n < k). Negative arguments give NaN.\nNot an R function. It is jStat's `permutation`; R has only `choose()` (unordered selections).",
-    "details": [],
+    "details": [
+      "Computes n! / (n - k)! as Gamma(n + 1) / Gamma(n - k + 1), so n may be any real number >= 0.",
+      "For an integer n with n < k the result is 0.",
+      "Negative arguments give NaN rather than throwing an error.",
+      "This is not an R function; R's choose() counts unordered selections, while perm() counts ordered ones.",
+      "The result matches jStat's permutation function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -85,23 +101,64 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of items",
+        "help": "Number of available items.",
+        "localized": {
+          "ja": {
+            "label": "項目数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Items selected in order",
+        "help": "Number of items selected in order.",
+        "localized": {
+          "ja": {
+            "label": "順序付きで選ぶ数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

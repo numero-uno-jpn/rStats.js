@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult",
             "description": "A fitted generalized linear model; its response, fitted means, and prior weights are used.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
@@ -55,17 +55,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "The counts, or a fitted `glm`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -74,17 +74,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "The means.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "dfr",
@@ -93,17 +93,17 @@
             "required": true,
             "tsType": "number",
             "description": "The residual degrees of freedom.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -120,18 +120,31 @@
                 "tsType": "Sample",
                 "default": 1,
                 "description": "Prior weights, one per observation (non-negative). Default: 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -159,14 +172,17 @@
   },
   "semantics": {
     "summary": "Fitted-model overload.\nThe moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
-    "details": [],
+    "details": [
+      "The overload thetaMm(fit) takes the response, fitted means and prior weights from the fitted glm, whereas R's theta.mm treats the weights as 1 in that case.",
+      "The estimate is the value of theta at which the Pearson statistic sum of w (y - mu)^2 / V, with V = mu + mu^2 / theta, equals dfr.",
+      "The result is Infinity when the Poisson Pearson statistic does not exceed dfr, as in R.",
+      "The options object accepts only the weights field; the default weight is 1 for every observation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -180,25 +196,224 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "y and mu have different lengths",
+        "message": "length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for thetaMm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a prior weight is negative",
+        "message": "out of range",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            {
+              "weights": [
+                1,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted generalized linear model; its response, fitted means, and prior weights are used.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Counts",
+        "help": "The counts, or a fitted `glm`.",
+        "localized": {
+          "ja": {
+            "label": "計数",
+            "help": "計数、または当てはめた `glm` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "mu",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "Fitted means",
+        "help": "The means.",
+        "localized": {
+          "ja": {
+            "label": "平均",
+            "help": "平均です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "dfr",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Residual degrees of freedom",
+        "help": "The residual degrees of freedom.",
+        "localized": {
+          "ja": {
+            "label": "残差の自由度",
+            "help": "残差の自由度です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "numeric-vector-input",
+        "order": 5,
+        "label": "Prior weights",
+        "help": "Prior weights, one per observation (non-negative). Default: 1.",
+        "localized": {
+          "ja": {
+            "label": "事前の重み",
+            "help": "事前の重みです。観測ごとに 1 つ (負でない値)。既定: 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

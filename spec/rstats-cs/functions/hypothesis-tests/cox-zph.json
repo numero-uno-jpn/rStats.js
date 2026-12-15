@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "CoxphResult",
             "description": "A result returned by `coxph`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "CoxZphTransform",
                 "default": "km",
                 "description": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "terms",
@@ -69,17 +70,41 @@
                 "required": false,
                 "tsType": "CoxZphTerms",
                 "description": "Zero-based column groups defining formula terms; false makes each column its own term. A multi-column group is collapsed by default.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.terms must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.terms must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "collapseTerms",
@@ -88,18 +113,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Keep grouped columns separate in y, var and the test table. Default true.",
+                "conditional": "terms != false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "global",
@@ -145,14 +171,18 @@
   },
   "semantics": {
     "summary": "Tests the proportional-hazards assumption using the score test of Grambsch and Therneau (1994).\nEquivalent to R's `survival::cox.zph()`. The fit retains its processed rows privately, so no refit is performed; robust and clustered\nvariances of the fit are not used.",
-    "details": [],
+    "details": [
+      "The test uses the processed rows retained by the fit, so no refit is performed.",
+      "Robust and clustered variances of the fitted model are not used.",
+      "A function given as transform receives all used rows in input order; the material does not list the named transforms beyond the default \"km\", so the testValue \"rank\" is not confirmed by the source text.",
+      "Each multi-column group in terms is collapsed into one term by default; terms false makes each column its own term.",
+      "The global test row is included by default and can be removed with global false."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -166,25 +196,450 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the fitted model has no events",
+        "message": "the proportional-hazards test requires events",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the fit argument is not a CoxphResult with retained rows",
+        "message": "coxZph requires a CoxphResult returned by coxph",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "global is not a boolean",
+        "message": "'global' must be a boolean",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "global": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "collapseTerms is not a boolean",
+        "message": "'collapseTerms' must be a boolean",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "collapseTerms": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "terms is neither an array nor false",
+        "message": "'terms' must be an array of column groups or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "terms": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a terms group is empty",
+        "message": "each terms group must be a non-empty array",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "terms": [
+                []
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a terms column index is outside the fitted coefficients",
+        "message": "terms column indices must be zero-based and within x",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "terms": [
+                [
+                  5
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted Cox model",
+        "help": "A result returned by `coxph`.",
+        "localized": {
+          "ja": {
+            "label": "Cox モデルの当てはめ結果",
+            "help": "`coxph` が返した結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.transform",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Time transform",
+        "help": "Transform of the merged stop times. Default `\"km\"`; a function receives all used rows in input order.",
+        "localized": {
+          "ja": {
+            "label": "時間変換",
+            "help": "統合後の終了時刻に適用する変換です。既定は `\"km\"` です。関数を指定した場合は、使用したすべての行を入力順に受け取ります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.terms",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Term column groups",
+        "help": "Zero-based column groups defining formula terms; false makes each column its own term. A multi-column group is collapsed by default.",
+        "localized": {
+          "ja": {
+            "label": "項の列グループ",
+            "help": "式の項を定義する 0 始まりの列グループです。false の場合は、各列を独立した項として扱います。複数列からなるグループは、既定では 1 つにまとめます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.collapseTerms",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Collapse grouped terms",
+        "help": "Keep grouped columns separate in y, var and the test table. Default true.",
+        "localized": {
+          "ja": {
+            "label": "グループ列を統合",
+            "help": "y、var、検定表で、グループ化された列を個別に保持するかどうかです。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.global",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Global test row",
+        "help": "Include the global test row. Default true.",
+        "localized": {
+          "ja": {
+            "label": "全体検定の行",
+            "help": "全体検定の行を含めるかどうかです。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "WeightitResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,16 @@
   },
   "semantics": {
     "summary": "Summary of balancing weights by group: range, largest weights, coefficient of variation, scaled MAD, negative\nentropy, zeros and Kish's effective sample size. Equivalent to `WeightIt::summary.weightit()` in R.",
-    "details": [],
+    "details": [
+      "The only argument is w, a WeightitResult, typically produced by weightit() or trimWeights(). The TSDoc does not state any further bounds or allowed values for it.",
+      "The summary statistics listed in the description (range, largest weights, coefficient of variation, scaled MAD, negative entropy, number of zeros, and Kish's effective sample size) are described as reported by group, but the signature takes no group argument, so the grouping is taken from the WeightitResult itself.",
+      "The source file src/causal/weightit.ts has no validation lines for this function, so no input checks are specified beyond the type of w."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -68,23 +72,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "w",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Balancing weights",
+        "localized": {
+          "ja": {
+            "label": "釣り合いの重み"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

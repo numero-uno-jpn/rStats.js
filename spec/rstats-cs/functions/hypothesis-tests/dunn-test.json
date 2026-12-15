@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric response values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group label for each response.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -79,19 +79,20 @@
                   "bh",
                   "by"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "altp",
@@ -100,18 +101,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Report two-sided p-values (twice the upper tail of |Z|) instead of one-sided ones. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -137,14 +139,17 @@
   },
   "semantics": {
     "summary": "Dunn's test of all pairs of mean ranks. Equivalent to `dunn.test::dunn.test(x, g, method, altp)` in R. The step-wise\nadjustments multiply (or transform) each p-value by the factor of its rank and cap it at 1, without enforcing\nmonotonicity, as dunn.test does (unlike `pAdjust`). Equal p-values share the rank of the first of them in the\nordering, so they get the same adjusted value (dunn.test ranks ties in the order of the comparisons).",
-    "details": [],
+    "details": [
+      "Step-wise adjustments multiply or transform each p-value by the factor of its rank and cap the result at 1, without enforcing monotonicity, as dunn.test does; this differs from pAdjust.",
+      "Equal p-values share the rank of the first of them in the ordering, so they receive the same adjusted value; dunn.test instead ranks ties in the order of the comparisons.",
+      "With altp set to true, the reported p-values are twice the upper tail probability of |Z|; otherwise they are one-sided.",
+      "Missing values in x are processed by naNumbers before the test is run."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -158,25 +163,247 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options contains a key that is not one of the known option names",
+        "message": "unknown option 'foo'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8
+            ],
+            [
+              "a",
+              "a",
+              "b"
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Numeric response values.",
+        "localized": {
+          "ja": {
+            "label": "応答値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group label for each response.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 3,
+        "label": "P-value adjustment",
+        "help": "Adjustment of the p-values. Default `\"none\"`.",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整",
+            "help": "p 値の調整。既定は `\"none\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "holm",
+            "help": "Holm step-down adjustment of p-values",
+            "localized": {
+              "ja": {
+                "help": "Holm の段階的調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "hochberg",
+            "help": "Hochberg step-up adjustment of p-values",
+            "localized": {
+              "ja": {
+                "help": "Hochberg の段階的調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "bonferroni",
+            "help": "Bonferroni multiplication by number of comparisons",
+            "localized": {
+              "ja": {
+                "help": "比較数を掛ける Bonferroni 調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "none",
+            "help": "No adjustment of p-values",
+            "localized": {
+              "ja": {
+                "help": "p 値を調整しない"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sidak",
+            "help": "Sidak adjustment of p-values",
+            "localized": {
+              "ja": {
+                "help": "Sidak の調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "hs",
+            "help": "Holm-Sidak step-down adjustment",
+            "localized": {
+              "ja": {
+                "help": "Holm-Sidak の段階的調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "bh",
+            "help": "Benjamini-Hochberg false discovery rate adjustment",
+            "localized": {
+              "ja": {
+                "help": "Benjamini-Hochberg の偽発見率調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "by",
+            "help": "Benjamini-Yekutieli false discovery rate adjustment",
+            "localized": {
+              "ja": {
+                "help": "Benjamini-Yekutieli の偽発見率調整"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.altp",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Two-sided p-values",
+        "help": "Report two-sided p-values (twice the upper tail of |Z|) instead of one-sided ones. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "両側 p 値",
+            "help": "片側の p 値ではなく、両側の p 値 (|Z| の上側の裾の確率の 2 倍) を報告します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

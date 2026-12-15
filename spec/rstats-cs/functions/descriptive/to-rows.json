@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Column-oriented data frame to convert into row records.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(data: DataFrame): DataRow[]",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "The rows of a data frame as an array of objects, the inverse of {@link fromRows}: `{ age: [30, 41], score: [5, 7]\n}` becomes `[{ age: 30, score: 5 }, { age: 41, score: 7 }]`. Missing values stay as they are (`null`, or `NaN` in a\nnumeric column). Not an R function. R keeps data in data frames and has no need for row objects.",
-    "details": [],
+    "details": [
+      "The input is column-oriented: each property holds an array with one value per row, and the output holds one object per row with the same property names.",
+      "Missing values are copied unchanged, so a null entry stays null and a NaN entry in a numeric column stays NaN.",
+      "This is the inverse of fromRows, which builds a data frame from row objects.",
+      "The function is not an R function: R keeps data in data frames and has no need for row objects."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +72,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Data frame",
+        "help": "Column-oriented data frame to convert into row records.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "The 2 × 2 table of counts (an array of two rows).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "table must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +73,31 @@
                 "tsType": "\"exact\" | \"jeffreys\" | \"wilson\" | (string & {})",
                 "defaultExpression": "exact",
                 "description": "The interval of the proportions: `\"exact\"` (default; Clopper-Pearson), `\"wilson\"` or `\"jeffreys\"`;\nabbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"exact\" or value == \"wilson\" or value == \"jeffreys\"",
+                    "message": "options.method must be one of \"exact\", \"wilson\", \"jeffreys\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -70,18 +106,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level, in (0, 1). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prevalence",
@@ -89,17 +138,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A prevalence in (0, 1) at which to give the predictive values as well (`ppvAtPrevalence`, `npvAtPrevalence`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.prevalence must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +187,18 @@
   },
   "semantics": {
     "summary": "Sensitivity, specificity, predictive values, likelihood ratios, accuracy, the diagnostic odds ratio, the true and\napparent prevalence, Youden's index and the number needed to diagnose of a binary test, each with a confidence\ninterval, from its 2 × 2 table. Equivalent to\n`epiR::epi.tests()` in R.\n\nThe table is epiR's: rows test positive and negative, columns disease present and absent, `[[a, b], [c, d]]` with\na the true positives, b the false positives, c the false negatives and d the true negatives. The proportions'\nintervals are those of {@link binomCI}: `\"exact\"` is Clopper-Pearson's, computed directly (epiR computes it as 1 −\nqbeta(...), which loses digits for small limits); `\"jeffreys\"` gives 0 and 1 at the ends, as binomCI (epiR the\nbeta quantiles). The likelihood ratios have the log interval (Simel, Samsa and Matchar 1991) and the odds ratio\nWoolf's. Zero cells give infinite ratios and NaN limits, as epiR; a zero row or column total is an error.",
-    "details": [],
+    "details": [
+      "The proportions (sensitivity, specificity, predictive values, accuracy, prevalences) use the interval chosen by method: \"exact\" is Clopper-Pearson, computed directly, and \"jeffreys\" gives 0 and 1 at the ends, as binomCI does.",
+      "The likelihood ratios use the log interval of Simel, Samsa and Matchar (1991), and the diagnostic odds ratio uses Woolf's interval.",
+      "A zero cell gives an infinite ratio and NaN limits, as in epiR; only a zero row or column total is rejected.",
+      "The ppvAtPrevalence and npvAtPrevalence values are given only when prevalence is supplied, and they are computed at that prevalence instead of the sample prevalence.",
+      "The table is read as epiR does: rows are test positive and negative, and columns are disease present and absent."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -146,25 +212,305 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the table does not have two rows of two cells each",
+        "message": "'table' must be a 2 x 2 table",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count is not a number",
+        "message": "the counts must be numbers",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                "2"
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count is negative or not an integer",
+        "message": "the counts must be nonnegative integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1.5,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a row or column total of the table is zero",
+        "message": "every row and column total of the table must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of the listed interval names or an unambiguous abbreviation of one",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                670,
+                202
+              ],
+              [
+                74,
+                640
+              ]
+            ],
+            {
+              "method": "normal"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is not in the open interval (0, 1)",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                670,
+                202
+              ],
+              [
+                74,
+                640
+              ]
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "prevalence is given but is not in the open interval (0, 1)",
+        "message": "'prevalence' must be a number in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                670,
+                202
+              ],
+              [
+                74,
+                640
+              ]
+            ],
+            {
+              "prevalence": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "2 × 2 table",
+        "help": "The 2 × 2 table of counts (an array of two rows).",
+        "localized": {
+          "ja": {
+            "label": "2 × 2 分割表",
+            "help": "度数の 2 × 2 の分割表です (2 行の配列)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Proportion interval",
+        "help": "The interval of the proportions: `\"exact\"` (default; Clopper-Pearson), `\"wilson\"` or `\"jeffreys\"`;\nabbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "比率の区間",
+            "help": "比率の区間です。`\"exact\"` (既定。Clopper-Pearson)、`\"wilson\"` または `\"jeffreys\"` です。\n曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level, in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準 (0, 1 の範囲)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prevalence",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Prevalence",
+        "help": "A prevalence in (0, 1) at which to give the predictive values as well (`ppvAtPrevalence`, `npvAtPrevalence`).",
+        "localized": {
+          "ja": {
+            "label": "有病率",
+            "help": "有病率を (0, 1) の範囲で指定します。その有病率における的中率も求めます (`ppvAtPrevalence`、`npvAtPrevalence`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

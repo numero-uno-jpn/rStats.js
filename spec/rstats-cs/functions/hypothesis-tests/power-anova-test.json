@@ -30,17 +30,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Number of groups.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.groups must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "n",
@@ -48,17 +61,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Number of observations per group.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.n must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "betweenVar",
@@ -66,17 +92,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Variance between the groups' means.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.betweenVar must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "withinVar",
@@ -84,17 +123,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Variance within the groups.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.withinVar must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigLevel",
@@ -103,18 +155,31 @@
                 "tsType": "null | number",
                 "default": 0.05,
                 "description": "Significance level. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.sigLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "power",
@@ -122,17 +187,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Power of the test.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.power must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -158,14 +236,17 @@
   },
   "semantics": {
     "summary": "Power of the F test of a balanced one-way analysis of variance, or one of the other quantities for a given power.\nEquivalent to R's `power.anova.test()`.",
-    "details": [],
+    "details": [
+      "Exactly one of groups, n, betweenVar, withinVar, sigLevel and power must be left unknown (null); that quantity is solved for from the others, and sigLevel is typically given.",
+      "The default significance level is 0.05.",
+      "When betweenVar is 0 the power does not depend on the other quantities, so groups, n and withinVar cannot be solved for and an error is thrown.",
+      "The result's power property holds the computed power when power is the unknown; the example call returns 0.3535594237229933."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -179,25 +260,325 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no argument is left unknown (all six are given)",
+        "message": "exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 4,
+              "n": 5,
+              "betweenVar": 1,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "groups is given as less than 2",
+        "message": "number of groups must be at least 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 1,
+              "n": null,
+              "betweenVar": 1,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is given as less than 2",
+        "message": "number of observations in each group must be at least 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 4,
+              "n": 1,
+              "betweenVar": 1,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "power is given outside the range 0 to 1",
+        "message": "'power' must be a probability",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 4,
+              "n": null,
+              "betweenVar": 1,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "withinVar is given as 0 (not positive)",
+        "message": "'withinVar' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 4,
+              "n": 5,
+              "betweenVar": 1,
+              "withinVar": 0,
+              "sigLevel": 0.05,
+              "power": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "betweenVar is negative",
+        "message": "'betweenVar' must be a nonnegative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": 4,
+              "n": 5,
+              "betweenVar": -1,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "betweenVar is 0 and groups is the unknown to be solved for",
+        "message": "'groups' cannot be determined when 'betweenVar' is 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "groups": null,
+              "n": 5,
+              "betweenVar": 0,
+              "withinVar": 3,
+              "sigLevel": 0.05,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.groups",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Number of groups",
+        "help": "Number of groups.",
+        "localized": {
+          "ja": {
+            "label": "群の数",
+            "help": "群の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Observations per group",
+        "help": "Number of observations per group.",
+        "localized": {
+          "ja": {
+            "label": "群ごとの観測数",
+            "help": "群ごとの観測数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.betweenVar",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Between-group variance",
+        "help": "Variance between the groups' means.",
+        "localized": {
+          "ja": {
+            "label": "群間分散",
+            "help": "群平均の間の分散です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.withinVar",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Within-group variance",
+        "help": "Variance within the groups.",
+        "localized": {
+          "ja": {
+            "label": "群内分散",
+            "help": "群内の分散です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigLevel",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Significance level",
+        "help": "Significance level. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Power",
+        "help": "Power of the test.",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検定の検出力です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

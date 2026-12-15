@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "QccData",
             "description": "one row per group, or individual values",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "center",
@@ -66,17 +67,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The target (default: the center of the xbar or xbar.one chart of the data).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdDev",
@@ -84,17 +86,18 @@
                 "required": false,
                 "tsType": "QccStdDevMethod | number",
                 "description": "The process standard deviation or the method that estimates it (as {@link qcc}).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "headStart",
@@ -103,18 +106,31 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The initial cumulative sums, in standard errors (default 0; must be in [0, decisionInterval)).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.headStart must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "decisionInterval",
@@ -123,18 +139,19 @@
                 "tsType": "number",
                 "default": 5,
                 "description": "The number of standard errors at which a cumulative sum signals (default 5).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seShift",
@@ -143,18 +160,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The shift to detect, in standard errors (default 1); the reference value is half of it.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newdata",
@@ -162,17 +180,18 @@
                 "required": false,
                 "tsType": "QccData",
                 "description": "Further groups whose sums continue those of `data`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newsizes",
@@ -180,17 +199,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The sizes of the groups of `newdata`.",
+                "conditional": "newdata != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -218,14 +238,18 @@
   },
   "semantics": {
     "summary": "A cusum chart: the tabular cumulative sums of the standardized group means or individual values above and below the\ntarget. The reference value is `seShift / 2`; a sum beyond the decision interval signals.\n\nEquivalent to `qcc::cusum()` in R.",
-    "details": [],
+    "details": [
+      "The reference value is seShift / 2, and the cumulative sums are expressed in standard errors of the group means or individual values.",
+      "A cumulative sum that exceeds decisionInterval signals an out-of-control condition.",
+      "When center is omitted, it defaults to the centre line of the xbar or xbar.one chart computed from data.",
+      "For a matrix of data, the row lengths give the sizes unless options.sizes is given, which replaces them.",
+      "newdata continues the cumulative sums that end with data, and newsizes gives the group sizes of newdata; headStart defaults to 0."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -239,25 +263,316 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "headStart is negative",
+        "message": "head.start must be non-negative and less than decision.interval",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                9.8,
+                10.2,
+                10.1
+              ],
+              [
+                10,
+                9.9,
+                10.3
+              ]
+            ],
+            {
+              "headStart": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "headStart is not less than decisionInterval (default 5)",
+        "message": "head.start must be non-negative and less than decision.interval",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                9.8,
+                10.2,
+                10.1
+              ],
+              [
+                10,
+                9.9,
+                10.3
+              ]
+            ],
+            {
+              "headStart": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unrecognised option name is given",
+        "message": "unknown option 'foo' for cusum",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                9.8,
+                10.2,
+                10.1
+              ],
+              [
+                10,
+                9.9,
+                10.3
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data",
+        "help": "one row per group, or individual values",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "群ごとに 1 行、または個別値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sizes",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Group sizes",
+        "help": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+        "localized": {
+          "ja": {
+            "label": "群の大きさ",
+            "help": "群の大きさです (個別値は 1。行列では行の値の数で、指定した大きさがあればそれが置き換えます。qcc と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.center",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Target",
+        "help": "The target (default: the center of the xbar or xbar.one chart of the data).",
+        "localized": {
+          "ja": {
+            "label": "目標値",
+            "help": "目標値です (既定は、データの xbar または xbar.one 管理図の中心線)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stdDev",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Standard deviation",
+        "help": "The process standard deviation or the method that estimates it (as {@link qcc}).",
+        "localized": {
+          "ja": {
+            "label": "標準偏差",
+            "help": "工程の標準偏差、またはそれを推定する方法です ({@link qcc} と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.headStart",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Initial sum",
+        "help": "The initial cumulative sums, in standard errors (default 0; must be in [0, decisionInterval)).",
+        "localized": {
+          "ja": {
+            "label": "初期累積和",
+            "help": "標準誤差で表した累積和の初期値です (既定は 0。[0, decisionInterval) の範囲)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.decisionInterval",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Decision interval",
+        "help": "The number of standard errors at which a cumulative sum signals (default 5).",
+        "localized": {
+          "ja": {
+            "label": "決定区間",
+            "help": "累積和が管理外れを知らせる標準誤差の数です (既定は 5)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seShift",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Shift to detect",
+        "help": "The shift to detect, in standard errors (default 1); the reference value is half of it.",
+        "localized": {
+          "ja": {
+            "label": "検出シフト",
+            "help": "検出したいシフトで、標準誤差で表します (既定は 1)。参照値はその半分です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Additional data",
+        "help": "Further groups whose sums continue those of `data`.",
+        "localized": {
+          "ja": {
+            "label": "追加データ",
+            "help": "`data` の累積和を引き継ぐ、追加の群です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newsizes",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Additional group sizes",
+        "help": "The sizes of the groups of `newdata`.",
+        "localized": {
+          "ja": {
+            "label": "追加群の大きさ",
+            "help": "`newdata` の群の大きさです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

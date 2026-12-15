@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Cumulative probability, as a scalar or vector of values.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "p must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "sizes",
@@ -41,17 +53,40 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The two sample sizes, in the order m and n.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "sizes must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "sizes must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +102,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -90,18 +126,19 @@
                   "less",
                   "greater"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -134,7 +171,22 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "p must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -142,7 +194,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -152,7 +203,33 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "sizes must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "sizes must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -160,7 +237,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -177,17 +253,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -200,18 +277,19 @@
                   "less",
                   "greater"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -243,14 +321,17 @@
   },
   "semantics": {
     "summary": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
-    "details": [],
+    "details": [
+      "The scalar overload returns one number; the vector overload maps each probability in p to its quantile and returns an array in the same order.",
+      "At p = 1 the function returns the largest value of the support, and at p = 0 the smallest; for a one-sided statistic at p = 0 the result is -1, as in R.",
+      "A probability outside [0, 1] yields NaN instead of an error, as in R.",
+      "The result is exact and is computed from the same distribution as psmirnov, so that qsmirnov(p) is the smallest support value q with psmirnov(q) >= p in R's lower-tail convention."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -261,25 +342,269 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "sizes does not contain exactly two sample sizes",
+        "message": "'sizes' must be two sample sizes",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            [
+              5,
+              7,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sample size is less than 1",
+        "message": "the sample sizes must be positive integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sample size is not an integer",
+        "message": "the sample sizes must be positive integers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            [
+              5.5,
+              7
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is not one of the three allowed names",
+        "message": "'alternative' must be \"two.sided\", \"less\" or \"greater\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            [
+              5,
+              7
+            ],
+            {
+              "alternative": "two-sided"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "z is given with a length other than m + n",
+        "message": "'z' must have m + n values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            [
+              5,
+              7
+            ],
+            {
+              "z": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "p",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Cumulative probability",
+        "help": "Cumulative probability, as a scalar or vector of values.",
+        "localized": {
+          "ja": {
+            "label": "累積確率"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "sizes",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Sample sizes",
+        "help": "The two sample sizes, in the order m and n.",
+        "localized": {
+          "ja": {
+            "label": "標本サイズ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.z",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Pooled data",
+        "help": "The pooled data of both samples (length m + n), as in {@link psmirnov}.",
+        "localized": {
+          "ja": {
+            "label": "合併データ",
+            "help": "2 つの標本を合わせたデータです (長さ m + n)。{@link psmirnov} と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 4,
+        "label": "Alternative",
+        "help": "The statistic, as in {@link psmirnov}.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "統計量の種類です。{@link psmirnov} と同じです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Two-sided statistic, the largest absolute difference of the ECDFs",
+            "localized": {
+              "ja": {
+                "help": "両側統計量 (ECDF の差の絶対値の最大)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "One-sided statistic for the first sample being smaller",
+            "localized": {
+              "ja": {
+                "help": "片側統計量 (第1標本が小さい方向)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "One-sided statistic for the first sample being larger",
+            "localized": {
+              "ja": {
+                "help": "片側統計量 (第1標本が大きい方向)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

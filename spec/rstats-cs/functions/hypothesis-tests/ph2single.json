@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "The unacceptable response rate, in [0, 1).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value < 1",
+                "message": "pu must be >= 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "pa",
@@ -41,17 +53,29 @@
             "required": true,
             "tsType": "number",
             "description": "The desirable response rate, in (pu, 1].",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 1",
+                "message": "pa must be > 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "ep1",
@@ -60,17 +84,29 @@
             "required": true,
             "tsType": "number",
             "description": "The largest type I error, in (0, 1).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "ep1 must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "ep2",
@@ -79,17 +115,29 @@
             "required": true,
             "tsType": "number",
             "description": "The largest type II error, in (0, 1).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "ep2 must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -107,18 +155,42 @@
                 "tsType": "number",
                 "default": 5,
                 "description": "The number of designs (R's `nsoln`). Default `5`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nsoln must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nsoln must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nmax",
@@ -127,18 +199,42 @@
                 "tsType": "number",
                 "default": 5000,
                 "description": "The largest sample size searched. Default `5000`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 1048576",
+                    "message": "options.nmax must be >= 1 and <= 1048576",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nmax must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -164,14 +260,17 @@
   },
   "semantics": {
     "summary": "Exact single-stage phase II designs: the first `nsoln` pairs (n, r), by n and then r, whose exact binomial errors\nare within the limits, P(X > r | n, pu) ≤ ep1 and P(X ≤ r | n, pa) ≤ ep2 (the treatment is desirable if more than\nr of n respond). Equivalent to `clinfun::ph2single()` in R.\n\nThe type I error is the binomial upper tail itself (clinfun's 1 − pbinom loses digits below about 1e-4). clinfun\ndoes not return for inputs without designs (`pu ≥ pa`, `ep1` 0); here they are errors, and the search stops at\n`nmax`.",
-    "details": [],
+    "details": [
+      "Designs are searched in increasing n and, for each n, increasing r, and the first nsoln pairs satisfying both error limits are returned.",
+      "The type I error is the exact binomial upper tail P(X > r | n, pu), not 1 − pbinom, so small errors keep their precision.",
+      "The search stops at nmax; if no design has n at most nmax, an Error is thrown and the caller should increase nmax.",
+      "The defaults are nsoln = 5 and nmax = 5000; an option given as null or NaN is treated as the default only when it is undefined, otherwise it fails validation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -185,25 +284,306 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "pu is not below pa",
+        "message": "'pu' must be below 'pa'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.4,
+            0.2,
+            0.1,
+            0.1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "pu is outside [0, 1]",
+        "message": "'pu' must be in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            -0.1,
+            0.4,
+            0.1,
+            0.1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ep1 is not in (0, 1)",
+        "message": "'ep1' must be in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.2,
+            0.4,
+            0,
+            0.1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "pu is not numeric",
+        "message": "'pu' must be numeric",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "0.2",
+            0.4,
+            0.1,
+            0.1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nsoln is not a positive integer",
+        "message": "'nsoln' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.2,
+            0.4,
+            0.1,
+            0.1,
+            {
+              "nsoln": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nmax is not an integer from 1 to 2^20",
+        "message": "'nmax' must be an integer from 1 to 2^20",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.2,
+            0.4,
+            0.1,
+            0.1,
+            {
+              "nmax": 2097152
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no design has n at most nmax",
+        "message": "no design with n at most 5: increase 'nmax'",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            0.2,
+            0.4,
+            0.1,
+            0.1,
+            {
+              "nmax": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "pu",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Unacceptable response rate",
+        "help": "The unacceptable response rate, in [0, 1).",
+        "localized": {
+          "ja": {
+            "label": "許容奏効率",
+            "help": "許容できない奏効率で、[0, 1) の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "pa",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Desirable response rate",
+        "help": "The desirable response rate, in (pu, 1].",
+        "localized": {
+          "ja": {
+            "label": "望ましい奏効率",
+            "help": "望ましい奏効率で、(pu, 1] の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "ep1",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Maximum type I error",
+        "help": "The largest type I error, in (0, 1).",
+        "localized": {
+          "ja": {
+            "label": "第1種過誤の上限",
+            "help": "第 1 種の過誤の最大値で、(0, 1) の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "ep2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Maximum type II error",
+        "help": "The largest type II error, in (0, 1).",
+        "localized": {
+          "ja": {
+            "label": "第2種過誤の上限",
+            "help": "第 2 種の過誤の最大値で、(0, 1) の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsoln",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Number of designs",
+        "help": "The number of designs (R's `nsoln`). Default `5`.",
+        "localized": {
+          "ja": {
+            "label": "デザイン数",
+            "help": "デザインの数です (R の `nsoln`)。既定は `5`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nmax",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Maximum sample size",
+        "help": "The largest sample size searched. Default `5000`.",
+        "localized": {
+          "ja": {
+            "label": "最大標本サイズ",
+            "help": "探索する最大のサンプルサイズです。既定は `5000`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

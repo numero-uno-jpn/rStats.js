@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -56,19 +58,20 @@
                   "3RSR",
                   "3R"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "twiceit",
@@ -77,18 +80,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Smooth twice (\"twicing\"): the smooth plus the smooth of the residuals. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "endrule",
@@ -101,19 +105,20 @@
                   "Tukey",
                   "copy"
                 ],
+                "conditional": "kind != \"S\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "doEnds",
@@ -122,18 +127,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Split also the 2-flats next to the ends (the missing outer neighbour taken as the inner one). Default `false`.",
+                "conditional": "kind == \"3RS3R\" or kind == \"3RSS\" or kind == \"3RSR\" or kind == \"S\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -161,14 +167,18 @@
   },
   "semantics": {
     "summary": "Tukey's running-median smoothers (3RS3R, 3RSS, 3RSR, 3R, 3, S), with twicing. Equivalent to R's `smooth()`. R's\nbookkeeping errors are not imitated: the stages after a splitting step always run, the end rule `\"copy\"` copies in\nevery kind, and `doEnds` is as given.",
-    "details": [],
+    "details": [
+      "The default kind is \"3RS3R\" and the default end rule is \"Tukey\"; doEnds and twiceit default to false.",
+      "The end rule \"copy\" copies the end values in every kind, not only in the single-3 variants.",
+      "The stages that follow a splitting step always run, as the options specify.",
+      "With doEnds set to true, a missing outer neighbour of an end 2-flat is replaced by the inner neighbour.",
+      "With twiceit set to true, the result adds the smoothed residuals to the smooth."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -182,25 +192,317 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "kind is not one of the six listed smoothers",
+        "message": "'kind' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            {
+              "kind": "X"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a NaN value",
+        "message": "attempt to smooth NA values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "endrule is neither \"Tukey\" nor \"copy\"",
+        "message": "'endrule' must be",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            {
+              "endrule": "mean"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Input data",
+        "localized": {
+          "ja": {
+            "label": "入力データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.kind",
+        "widget": "select",
+        "order": 2,
+        "label": "Smoother type",
+        "help": "The smoother: `\"3RS3R\"` (default), `\"3RSS\"`, `\"3RSR\"`, `\"3R\"`, `\"3\"` or `\"S\"`.",
+        "localized": {
+          "ja": {
+            "label": "平滑化の方法",
+            "help": "平滑化の方法です。`\"3RS3R\"` (既定)、`\"3RSS\"`、`\"3RSR\"`、`\"3R\"`、`\"3\"`、`\"S\"` のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "S",
+            "help": "Splitting step only, no running medians",
+            "localized": {
+              "ja": {
+                "help": "分割の段階のみを行います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "3",
+            "help": "A single running median of three",
+            "localized": {
+              "ja": {
+                "help": "3 項移動中央値を 1 回行います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "3RS3R",
+            "help": "Repeated 3, splitting, then repeated 3 (default)",
+            "localized": {
+              "ja": {
+                "help": "3R、分割、3R の順に行います (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "3RSS",
+            "help": "Repeated 3, then splitting twice",
+            "localized": {
+              "ja": {
+                "help": "3R の後に分割を 2 回行います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "3RSR",
+            "help": "Repeated 3, splitting, then a final repeated-3 pass",
+            "localized": {
+              "ja": {
+                "help": "3R、分割、最後に 3R の段階を行います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "3R",
+            "help": "Repeated running median of three until stable",
+            "localized": {
+              "ja": {
+                "help": "3 項移動中央値を安定するまで繰り返します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.twiceit",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Twicing",
+        "help": "Smooth twice (\"twicing\"): the smooth plus the smooth of the residuals. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "トワイシング",
+            "help": "2 回平滑化します (\"twicing\")。平滑化した値に、残差を平滑化した値を加えます。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.endrule",
+        "widget": "select",
+        "order": 4,
+        "label": "End rule",
+        "help": "The ends of the \"3\" stages: `\"Tukey\"` (default, Tukey's end-point rule) or `\"copy\"`.",
+        "localized": {
+          "ja": {
+            "label": "端点の規則",
+            "help": "\"3\" の段階での両端の扱いです。`\"Tukey\"` (既定、Tukey の端点の規則) または `\"copy\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "Tukey",
+            "help": "Tukey's end-point rule (default)",
+            "localized": {
+              "ja": {
+                "help": "Tukey の端点の規則 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "copy",
+            "help": "Copy the end values unchanged",
+            "localized": {
+              "ja": {
+                "help": "端の値をそのままコピーします"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.doEnds",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Split end 2-flats",
+        "help": "Split also the 2-flats next to the ends (the missing outer neighbour taken as the inner one). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "両端の 2 つ組の分割",
+            "help": "両端の隣にある 2 つ組の平らな部分も分割します (外側の隣が存在しないときは、内側の隣で代用します)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

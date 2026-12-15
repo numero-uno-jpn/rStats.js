@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "BlandAltmanResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,17 @@
   },
   "semantics": {
     "summary": "Plot data for a Bland-Altman plot from {@link blandAltman }: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).",
-    "details": [],
+    "details": [
+      "The `points` layer holds one entry per pair, with `x` the mean of the pair and `y` the difference.",
+      "The `lines` layer holds the lower limit of agreement, the mean difference and the upper limit of agreement, identified by `kind`; the example lists them in that order.",
+      "The `intervals` layer gives the confidence interval (`lower`, `upper`) for each line, identified by `kind`, and it is returned without any further computation beyond the input fit.",
+      "The function does not validate its argument beyond what the result type provides, and no validation lines are defined for it."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -68,23 +73,41 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Bland-Altman result",
+        "localized": {
+          "ja": {
+            "label": "Bland-Altman 結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

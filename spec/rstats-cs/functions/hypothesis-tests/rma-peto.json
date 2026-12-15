@@ -29,17 +29,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.ai must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ai must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bi",
@@ -47,17 +71,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Non-events of group 1 (or give n1i instead).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.bi must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.bi must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ci",
@@ -65,17 +113,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Events of group 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.ci must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ci must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "di",
@@ -83,17 +155,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Non-events of group 2 (or give n2i instead).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.di must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.di must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "n1i",
@@ -101,17 +197,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The sizes of group 1 (an alternative to bi).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.n1i must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.n1i must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "n2i",
@@ -119,17 +239,41 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The sizes of group 2 (an alternative to di).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.n2i must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.n2i must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "add",
@@ -138,18 +282,19 @@
                 "tsType": "number | readonly number[]",
                 "default": 1,
                 "description": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "to",
@@ -158,18 +303,19 @@
                 "tsType": "RmaCorrectionTo | readonly RmaCorrectionTo[]",
                 "default": "only0",
                 "description": "When `add` is added, one value or two as `add`. Default \"only0\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "drop00",
@@ -178,18 +324,19 @@
                 "tsType": "boolean | readonly boolean[]",
                 "default": true,
                 "description": "Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -198,18 +345,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 100",
+                    "message": "options.level must be > 0 and < 100",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "slab",
@@ -217,17 +377,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Study labels.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -252,14 +413,18 @@
   },
   "semantics": {
     "summary": "Equal-effects meta-analysis of odds ratios by Peto's method (the sums of observed minus expected events and of\ntheir hypergeometric variances). Equivalent to `metafor::rma.peto()` in R.",
-    "details": [],
+    "details": [
+      "The pooled estimate beta is a log odds ratio; Math.exp(beta) gives Peto's pooled odds ratio.",
+      "The TSDoc gives the default of add as 1/2 and the table as 1; the documented value 1/2 is the default described in the text.",
+      "Values of level in (0.5, 1) are read as proportions and values in (0, 0.5] as alpha, following metafor.",
+      "The function returns an RmaMhResult containing the pooled log odds ratio, its test and interval, and the heterogeneity test.",
+      "Tables with no events (or only events) in both groups are dropped by default before pooling, so k can become zero."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -273,25 +438,356 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no tables remain (k is zero), for example when all input arrays are empty",
+        "message": "Processing terminated since k = 0.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ai": [],
+              "bi": [],
+              "ci": [],
+              "di": []
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "one of the two outcomes never occurred in any table, so the summed variance is zero",
+        "message": "One of the two outcomes never occurred in any of the tables. Peto's method cannot be used.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ai": [
+                0,
+                0
+              ],
+              "bi": [
+                5,
+                5
+              ],
+              "ci": [
+                0,
+                0
+              ],
+              "di": [
+                5,
+                5
+              ],
+              "drop00": false,
+              "add": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised by rmaPeto",
+        "message": "unknown option 'foo' for rmaPeto",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ai": [
+                1
+              ],
+              "bi": [
+                1
+              ],
+              "ci": [
+                1
+              ],
+              "di": [
+                1
+              ],
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.ai",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Group 1 events",
+        "help": "The 2x2 tables: events of group 1 (with bi, ci, di; or with ci, n1i, n2i).",
+        "localized": {
+          "ja": {
+            "label": "群 1 のイベント数",
+            "help": "2x2 表: 群 1 のイベント数です (bi、ci、di とともに、または ci、n1i、n2i とともに与えます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bi",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group 1 non-events",
+        "help": "Non-events of group 1 (or give n1i instead).",
+        "localized": {
+          "ja": {
+            "label": "群 1 の非イベント数",
+            "help": "群 1 の非イベント数です (代わりに n1i を与えることもできます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ci",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group 2 events",
+        "help": "Events of group 2.",
+        "localized": {
+          "ja": {
+            "label": "群 2 のイベント数",
+            "help": "群 2 のイベント数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.di",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Group 2 non-events",
+        "help": "Non-events of group 2 (or give n2i instead).",
+        "localized": {
+          "ja": {
+            "label": "群 2 の非イベント数",
+            "help": "群 2 の非イベント数です (代わりに n2i を与えることもできます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n1i",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Group 1 sizes",
+        "help": "The sizes of group 1 (an alternative to bi).",
+        "localized": {
+          "ja": {
+            "label": "群 1 の大きさ",
+            "help": "群 1 の大きさです (bi の代わり)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n2i",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Group 2 sizes",
+        "help": "The sizes of group 2 (an alternative to di).",
+        "localized": {
+          "ja": {
+            "label": "群 2 の大きさ",
+            "help": "群 2 の大きさです (di の代わり)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.add",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Correction amount",
+        "help": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
+        "localized": {
+          "ja": {
+            "label": "補正量",
+            "help": "セルに加える量です: 1 つの値 (研究の推定値のみ)、または 2 つの値 (推定値、次に手法)。既定は 1/2 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.to",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Correction target",
+        "help": "When `add` is added, one value or two as `add`. Default \"only0\".",
+        "localized": {
+          "ja": {
+            "label": "補正の対象",
+            "help": "`add` を加える対象です。1 つの値か 2 つ (`add` と同じ)。既定は \"only0\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.drop00",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Drop empty tables",
+        "help": "Drop the tables with no events (or only events) in both groups, one value or two as `add`. Default true.",
+        "localized": {
+          "ja": {
+            "label": "空の表を除く",
+            "help": "両群ともイベントがない (またはすべてイベントである) 表を除きます。値は 1 つか 2 つ (`add` と同じ)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.slab",
+        "widget": "array-input",
+        "order": 11,
+        "label": "Study labels",
+        "help": "Study labels.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル",
+            "help": "研究のラベルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

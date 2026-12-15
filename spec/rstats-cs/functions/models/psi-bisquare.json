@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "PsiInput",
             "description": "Standardised residuals.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,53 @@
                 "tsType": "0 | 1",
                 "default": 0,
                 "description": "Return the derivative of psi instead of psi(u)/u. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.deriv must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.deriv must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1",
+                    "message": "options.deriv must be one of 0, 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "c",
@@ -70,18 +105,31 @@
                 "tsType": "number",
                 "default": 4.685,
                 "description": "Tuning constant. Default 4.685.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.c must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -107,14 +155,17 @@
   },
   "semantics": {
     "summary": "Tukey's bisquare psi function. Equivalent to R's `MASS::psi.bisquare()`.",
-    "details": [],
+    "details": [
+      "The default returns the IRLS weight psi(u)/u, which is 1 at u = 0 and drops to 0 for |u| beyond c.",
+      "With deriv = 1 the function returns the derivative psi'(u) instead of the weight.",
+      "A missing (NaN) residual yields NaN in the corresponding position, as R's NA.",
+      "A scalar input returns a number; an array input returns an array of the same length."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-scalar-or-vector",
@@ -125,25 +176,133 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the tuning constant c is zero or negative",
+        "message": "c must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "c": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the tuning constant c is infinite",
+        "message": "c must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "c": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "u",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Standardised residuals",
+        "help": "Standardised residuals.",
+        "localized": {
+          "ja": {
+            "label": "標準化残差",
+            "help": "標準化残差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deriv",
+        "widget": "select",
+        "order": 2,
+        "label": "Derivative",
+        "help": "Return the derivative of psi instead of psi(u)/u. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "導関数",
+            "help": "ψ(u)/u の代わりに ψ の導関数を返すかどうかです。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.c",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Tuning constant",
+        "help": "Tuning constant. Default 4.685.",
+        "localized": {
+          "ja": {
+            "label": "調整定数",
+            "help": "調整定数です。既定は 4.685 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

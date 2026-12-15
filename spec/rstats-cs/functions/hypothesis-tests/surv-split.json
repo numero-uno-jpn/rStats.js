@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Such as `\"Surv(time, status) ~ .\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": true,
                 "tsType": "readonly number[]",
                 "description": "The times to cut at (finite numbers).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -86,18 +87,19 @@
                 "tsType": "string",
                 "default": "tstart",
                 "description": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "end",
@@ -105,17 +107,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces\nit). Not given: the response's time variable when it is a plain variable, else `\"tstop\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "event",
@@ -124,18 +127,19 @@
                 "tsType": "string",
                 "default": "event",
                 "description": "The name of the event variable. When given, it holds the split events and the response's status variable keeps its\nvalues (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,\nelse `\"event\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "episode",
@@ -143,17 +147,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ...",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "id",
@@ -161,17 +166,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "zero",
@@ -180,18 +186,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The start of the first interval of `Surv(time, status)` data. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -216,14 +223,18 @@
   },
   "semantics": {
     "summary": "Split each row of survival data at the given times. Equivalent to R's `survival::survSplit()`. Each interval\n(start, stop] is cut at the cut points strictly inside it; the event is kept on the last piece (0 on the others),\nthe other variables are copied. The event is written as Surv reads the status, as R does: 0/1, with TRUE/FALSE as\n1/0 and a 1/2 coding (every value 1 or 2, some 2) as 0/1; a missing status is NaN on the last piece. The formula's\nleft side is `Surv(time, status)` (the start variable `start` is created, starting at `zero`) or\n`Surv(start, stop, status)`; its right side names the variables kept (`.` for all). Rows with a missing time or\nstart are copied unchanged (their episode is NaN: R gives an unrelated number); a row with only its status missing\nis split as the others.\nThe columns: the right side's variables (all of the data's with `.`), the id if created, the start, stop and event\nvariables when not among them, then the episode. No cut points: the data with the start variable (R fails).",
-    "details": [],
+    "details": [
+      "Each interval (start, stop] is cut only at cut points strictly inside it, and the event is kept on the last piece while the other pieces get 0.",
+      "The event is read as Surv reads the status: 0/1, TRUE/FALSE as 1/0, and a 1/2 coding as 0/1; a missing status gives NaN on the last piece.",
+      "Rows with a missing time or start are copied unchanged, with episode NaN; a row with only a missing status is split like the others.",
+      "The zero check applies only to Surv(time, status) data, and the zero start is not validated for Surv(start, stop, status) data.",
+      "With no cut points the function returns the data with the start variable added rather than failing as R does."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "data-frame",
@@ -237,25 +248,407 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "data is not an object of columns (null or a non-object)",
+        "message": "data must be an object of columns",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time, status) ~ .",
+            null,
+            {
+              "cut": [
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "cut is not an array of numbers",
+        "message": "cut must be a vector of finite numbers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time, status) ~ .",
+            {
+              "time": [
+                5,
+                12
+              ],
+              "status": [
+                1,
+                0
+              ]
+            },
+            {
+              "cut": "4"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a cut point is not finite",
+        "message": "cut must be a vector of finite numbers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time, status) ~ .",
+            {
+              "time": [
+                5,
+                12
+              ],
+              "status": [
+                1,
+                0
+              ]
+            },
+            {
+              "cut": [
+                {
+                  "$num": "Infinity"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the left side of the formula is not a Surv call",
+        "message": "the response must be Surv(time, status) or Surv(start, stop, status)",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "time ~ .",
+            {
+              "time": [
+                5,
+                12
+              ],
+              "status": [
+                1,
+                0
+              ]
+            },
+            {
+              "cut": [
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the Surv call has one argument instead of two or three",
+        "message": "Surv() needs two or three arguments here",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time) ~ .",
+            {
+              "time": [
+                5,
+                12
+              ],
+              "status": [
+                1,
+                0
+              ]
+            },
+            {
+              "cut": [
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "for Surv(time, status) data, an observed time is not greater than zero",
+        "message": "'zero' parameter must be less than any observed times",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Surv(time, status) ~ .",
+            {
+              "time": [
+                5,
+                12
+              ],
+              "status": [
+                1,
+                0
+              ]
+            },
+            {
+              "cut": [
+                4
+              ],
+              "zero": 6
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Formula",
+        "help": "Such as `\"Surv(time, status) ~ .\"`.",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "`\"Surv(time, status) ~ .\"` のような式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cut",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Cut times",
+        "help": "The times to cut at (finite numbers).",
+        "localized": {
+          "ja": {
+            "label": "分割時刻",
+            "help": "分割する時刻です (有限の数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Start variable name",
+        "help": "The name of the start variable: created for `Surv(time, status)` data (default `\"tstart\"`); for\n`Surv(start, stop, status)` data, when given, a new variable with the split start times (the response's start\nkeeps its values), else the response's start variable.",
+        "localized": {
+          "ja": {
+            "label": "開始変数名",
+            "help": "開始変数の名前です: `Surv(time, status)` のデータでは作成されます (既定は `\"tstart\"`)。`Surv(start, stop, status)` のデータでは、指定すると分割した開始時刻を持つ新しい変数になり (応答の開始は値を保ちます)、指定しなければ応答の開始変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.end",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Stop variable name",
+        "help": "The name of the stop variable. When given, it holds the split stop times and the response's time variable keeps\nits values (as R's survSplit with `end`, also for a plain variable; a name of another variable of the data replaces\nit). Not given: the response's time variable when it is a plain variable, else `\"tstop\"`.",
+        "localized": {
+          "ja": {
+            "label": "終了変数名",
+            "help": "終了変数の名前です。指定すると、分割した終了時刻をそこに入れ、応答の時刻の変数は値を保ちます (`end` を指定した R の survSplit と同じ。単純な変数でも同じで、データの別の変数の名前を指定するとそれを置き換えます)。指定しない場合は、応答の時刻が単純な変数ならその変数、そうでなければ `\"tstop\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.event",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Event variable name",
+        "help": "The name of the event variable. When given, it holds the split events and the response's status variable keeps its\nvalues (as R's survSplit with `event`). Not given: the response's status variable when it is a plain variable,\nelse `\"event\"`.",
+        "localized": {
+          "ja": {
+            "label": "イベント変数名",
+            "help": "イベント変数の名前です。指定すると、分割したイベントをそこに入れ、応答の状態の変数は値を保ちます (`event` を指定した R の survSplit と同じ)。指定しない場合は、応答の状態が単純な変数ならその変数、そうでなければ `\"event\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.episode",
+        "widget": "text-input",
+        "order": 7,
+        "label": "Episode variable name",
+        "help": "The name of a new episode variable: 1 before the first cut point, 2 between the first and the second, ...",
+        "localized": {
+          "ja": {
+            "label": "エピソード変数名",
+            "help": "新しいエピソード変数の名前です: 1 は最初の区切り点より前、2 は最初と 2 番目の区切り点の間、... です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.id",
+        "widget": "text-input",
+        "order": 8,
+        "label": "ID variable name",
+        "help": "The name of an id variable: kept if the data have it, else created (1, 2, ... by row).",
+        "localized": {
+          "ja": {
+            "label": "ID 変数名",
+            "help": "ID 列の名前です。データにあればそのまま残し、なければ作成します (行の順に 1、2、...)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.zero",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Start of first interval",
+        "help": "The start of the first interval of `Surv(time, status)` data. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "最初の区間の開始時刻",
+            "help": "`Surv(time, status)` のデータの最初の区間の開始時刻です。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

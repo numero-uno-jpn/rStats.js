@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "the expected proportion",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "Py must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "epsilon",
@@ -41,17 +53,29 @@
             "required": true,
             "tsType": "number",
             "description": "the largest difference between the estimate and the true value, relative or absolute (`error`)",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "epsilon must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +92,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of individuals eligible (a finite population correction n / (1 + n / N)); default: infinite.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.N must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "error",
@@ -91,19 +128,20 @@
                   "relative",
                   "absolute"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "se",
@@ -112,18 +150,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The sensitivity of the test. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.se must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sp",
@@ -132,18 +183,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The specificity of the test. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.sp must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nfractional",
@@ -152,18 +216,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Return the fractional sample size instead of rounding up. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -172,18 +237,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "The confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -209,14 +287,18 @@
   },
   "semantics": {
     "summary": "Sample size to estimate a proportion by simple random sampling with an imperfect test (Humphry, Cameron and Gunn\n2004): n = z² P_a (1 − P_a) / (ε² (se + sp − 1)²), P_a = Py se + (1 − Py)(1 − sp) the apparent prevalence, z =\nz_{(1+confLevel)/2}, ε the absolute error (`epsilon` × `Py` for a relative one); with N, n / (1 + n / N); rounded up\nunless `nfractional`.\n\nEquivalent to `epiR::epi.sssimpleestb()` in R.",
-    "details": [],
+    "details": [
+      "The test accuracy enters through P_a = Py·se + (1 − Py)·(1 − sp) and the divisor (se + sp − 1)², so a test with se + sp ≤ 1 is rejected even though se and sp are each valid probabilities.",
+      "Defaults se = 1 and sp = 1 give a perfect test, so P_a equals Py and the formula reduces to the simple-random-sampling estimate.",
+      "With the default error type, the absolute error is epsilon × Py, so Py = 0 is only allowed when error is \"absolute\".",
+      "The finite population correction n / (1 + n / N) is applied only when N is given; the result is then rounded up unless nfractional is true.",
+      "The examples give 545 for (0.15, 0.2) and 1168 for (0.15, 0.2, { se: 0.94, sp: 0.88 })."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -227,25 +309,369 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "Py is not a probability (outside [0, 1])",
+        "message": "'Py' must be a probability",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            0.2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "error is relative and Py is zero",
+        "message": "a relative error needs a positive 'Py'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0.2
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "epsilon is zero or negative",
+        "message": "'epsilon' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.15,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "error is neither \"relative\" nor \"absolute\"",
+        "message": "'error' must be \"relative\" or \"absolute\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.15,
+            0.2,
+            {
+              "error": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "se + sp is not greater than 1",
+        "message": "'se' and 'sp' must be probabilities with se + sp > 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.15,
+            0.2,
+            {
+              "se": 0.5,
+              "sp": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is not strictly between 0 and 1",
+        "message": "'confLevel' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.15,
+            0.2,
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "N is zero or negative",
+        "message": "'N' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.15,
+            0.2,
+            {
+              "N": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "Py",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Expected proportion",
+        "help": "the expected proportion",
+        "localized": {
+          "ja": {
+            "label": "予想割合",
+            "help": "予想される割合"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "epsilon",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Absolute or relative error",
+        "help": "the largest difference between the estimate and the true value, relative or absolute (`error`)",
+        "localized": {
+          "ja": {
+            "label": "許容誤差",
+            "help": "推定値と真の値の差の上限。相対または絶対 (`error`)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.N",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Population size",
+        "help": "The number of individuals eligible (a finite population correction n / (1 + n / N)); default: infinite.",
+        "localized": {
+          "ja": {
+            "label": "母集団の大きさ",
+            "help": "対象となる個体の数です (有限母集団修正 n / (1 + n / N))。既定値: 無限です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.error",
+        "widget": "select",
+        "order": 4,
+        "label": "Error type",
+        "help": "`\"relative\"` (default: the error is `epsilon` times `Py`) or `\"absolute\"`.",
+        "localized": {
+          "ja": {
+            "label": "誤差の種類",
+            "help": "`\"relative\"` (既定: 誤差は `epsilon` 掛ける `Py`) または `\"absolute\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "relative",
+            "help": "Error is epsilon times Py (default)",
+            "localized": {
+              "ja": {
+                "help": "誤差は epsilon に Py を掛けた値（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "absolute",
+            "help": "Error is epsilon itself",
+            "localized": {
+              "ja": {
+                "help": "誤差は epsilon そのもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.se",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Test sensitivity",
+        "help": "The sensitivity of the test. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "検査の感度",
+            "help": "検査の感度です。既定値は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sp",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Test specificity",
+        "help": "The specificity of the test. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "検査の特異度",
+            "help": "検査の特異度です。既定値は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nfractional",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Fractional sample size",
+        "help": "Return the fractional sample size instead of rounding up. Default false.",
+        "localized": {
+          "ja": {
+            "label": "小数の標本サイズ",
+            "help": "切り上げずに小数の標本サイズを返します。既定値は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Confidence level",
+        "help": "The confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定値は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

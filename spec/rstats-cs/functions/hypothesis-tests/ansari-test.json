@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "First numeric sample; `NaN` values are omitted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Second numeric sample; `NaN` values are omitted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -76,19 +76,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "exact",
@@ -96,17 +97,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes over half of them;\nbeyond 2^24 doubles or 2^32 steps (m = n = 203, or m = 1 and n = 2047) it is a RangeError (R computes it however\nlarge).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confInt",
@@ -115,18 +117,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -135,18 +138,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "confInt == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -159,19 +175,20 @@
                   "omit",
                   "fail"
                 ],
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -205,17 +222,17 @@
             "required": true,
             "tsType": "string",
             "description": "`\"y ~ g\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -224,17 +241,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -259,19 +276,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "exact",
@@ -279,17 +297,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes over half of them;\nbeyond 2^24 doubles or 2^32 steps (m = n = 203, or m = 1 and n = 2047) it is a RangeError (R computes it however\nlarge).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confInt",
@@ -298,18 +317,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -318,18 +338,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "confInt == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -342,19 +375,20 @@
                   "omit",
                   "fail"
                 ],
+                "conditional": "formula != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -382,14 +416,17 @@
   },
   "semantics": {
     "summary": "Ansari-Bradley test that two samples differ in scale. Equivalent to R's `ansari.test()`.\n`NaN` values are dropped.\n\nWith `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` and `estimate` its\nestimate, both computed with the locations taken as 0 (exact without ties when both samples have fewer than 50\nvalues, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits\nthat cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails\n(\"object 'cint' not found\"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the\nwarnings R gives before it stops.\nAnsari-Bradley test from a formula and a data frame. As R's `ansari.test(formula, data)`: `\"y ~ g\"`\ncompares the two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where\none of them is missing are dropped.",
-    "details": [],
+    "details": [
+      "NaN values are dropped from x and y before the test, so a sample left empty causes an error.",
+      "With confInt true, the interval and estimate for the ratio of scales are computed with both locations taken as 0. The exact method is used without ties when both samples have fewer than 50 values; otherwise the normal approximation is used, with limits found to a tolerance of 1e-4.",
+      "With ties and exact unset or true, the normal-approximation interval is returned instead of R's failure, and the warnings R gives are reported. Limits that cannot be formed because the samples differ in location are NaN.",
+      "With a formula, the first level of the grouping variable g is taken as x. Only the variables of the formula are considered, and rows with a missing value in them are dropped by default."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -403,25 +440,513 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x has no non-NaN values",
+        "message": "not enough 'x' observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "y has no non-NaN values",
+        "message": "not enough 'y' observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x consists only of NaN values, so no observations remain",
+        "message": "not enough 'x' observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              }
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is not one of the allowed values or their unambiguous abbreviations",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "alternative": "up"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is given as null",
+        "message": "'alternative' is null",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is not a finite number strictly between 0 and 1",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            {
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a formula variable has a missing value and naAction is \"fail\"",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ g",
+            {
+              "y": [
+                1,
+                null,
+                3,
+                4
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b"
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "First sample",
+        "help": "First numeric sample; `NaN` values are omitted.",
+        "localized": {
+          "ja": {
+            "label": "第1標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Second sample",
+        "help": "Second numeric sample; `NaN` values are omitted.",
+        "localized": {
+          "ja": {
+            "label": "第2標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 3,
+        "label": "Alternative",
+        "help": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "対立仮説です (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Scales differ; two-sided test (default)",
+            "localized": {
+              "ja": {
+                "help": "尺度が異なる両側検定 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Scale of x is less than scale of y",
+            "localized": {
+              "ja": {
+                "help": "x の尺度が y より小さい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Scale of x is greater than scale of y",
+            "localized": {
+              "ja": {
+                "help": "x の尺度が y より大きい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Unambiguous abbreviation of two.sided",
+            "localized": {
+              "ja": {
+                "help": "two.sided の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation of less",
+            "localized": {
+              "ja": {
+                "help": "less の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation of greater",
+            "localized": {
+              "ja": {
+                "help": "greater の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exact",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Exact p-value",
+        "help": "Exact p-value. Default: exact when both samples have fewer than 50 values and there are no ties. The exact\ndistribution keeps 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) doubles and makes m + n passes over half of them;\nbeyond 2^24 doubles or 2^32 steps (m = n = 203, or m = 1 and n = 2047) it is a RangeError (R computes it however\nlarge).",
+        "localized": {
+          "ja": {
+            "label": "正確なp値",
+            "help": "正確な p 値です。既定: 両方の標本の値が 50 未満で、同順位がないときに正確法を使います。正確な\n分布は 2 (m + 1) (floor((m + n + 1)^2 / 4) + 1) 個の倍精度数を保持し、m + n 回の走査でその半分を処理します。\n2^24 個の倍精度数、または 2^32 回の処理を超える場合 (m = n = 203、または m = 1 かつ n = 2047) は RangeError になります (R はどれだけ大きくても\n計算します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confInt",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Confidence interval",
+        "help": "Compute a confidence interval for the ratio of scales and its estimate (R's `conf.int`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "信頼区間",
+            "help": "尺度の比の信頼区間と、その推定値を求めます (R の `conf.int`)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 7,
+        "label": "Missing values",
+        "help": "With a formula: the rows with a missing value in a variable of the formula are left out (`\"omit\"`, default) or\nmake the test throw \"missing values in object\" (`\"fail\"`). R's `na.action = na.omit` and `na.fail`. Not used\nwith vectors.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "式を使うとき: 式の変数に欠測値のある行を除く (`\"omit\"`、既定) か、検定を \"missing values in object\" のエラーにする (`\"fail\"`) かを決めます。R の `na.action = na.omit` と `na.fail` です。ベクトルでは使いません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with a missing formula variable (default)",
+            "localized": {
+              "ja": {
+                "help": "式の変数に欠測がある行を除く (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 8,
+        "label": "Formula",
+        "help": "`\"y ~ g\"`.",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "`\"y ~ g\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 9,
+        "label": "Data",
+        "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

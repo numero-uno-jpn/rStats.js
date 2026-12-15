@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult",
             "description": "The fitted generalized linear model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "DataFrame | MatrixInput | Sample",
                 "description": "New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its offset() terms, and the\noffset column if the fit's offset named one, are evaluated on it).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newoffset",
@@ -68,18 +69,19 @@
                 "tsType": "Sample",
                 "default": 0,
                 "description": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -92,19 +94,20 @@
                   "link",
                   "response"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dispersion",
@@ -112,17 +115,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Dispersion for the standard errors instead of the summary's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -148,14 +152,17 @@
   },
   "semantics": {
     "summary": "Predictions of a generalized linear model with their standard errors, for a `glm` fit. Equivalent to R's\n`predict(fit, newdata, type, se.fit = TRUE)`. Aliased columns are left out, as R does.",
-    "details": [],
+    "details": [
+      "Returns fit (predictions on the link or response scale) and seFit (their standard errors); the result may also carry nonEstimable (indices of aliased columns left out, as in R) and warnings.",
+      "With no newdata the predictions are for the fitted data; a matrix newdata must have the same columns as x, without a column of ones.",
+      "For a fit from a formula, a data frame newdata must contain the formula's variables; offset() terms, and the fit's named offset column if any, are evaluated on it, and newoffset is added to them.",
+      "A data frame newdata is rejected unless the fit came from a formula; a formula fit is required to resolve its variables."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -169,25 +176,372 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "newdata is a data frame but the fit was not made from a formula",
+        "message": "newdata as a data frame needs a fit from a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "x": [
+                  7
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newoffset has a different number of values than there are rows in newdata",
+        "message": "newoffset must have one value per row of newdata",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "newdata": [
+                7,
+                8
+              ],
+              "newoffset": [
+                0.1,
+                0.2,
+                0.3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is neither \"link\" nor \"response\"",
+        "message": "invalid 'type'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "newdata": [
+                7
+              ],
+              "type": "prob"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a matrix newdata has a different number of columns than the fit has predictors",
+        "message": "newdata must have one column per predictor of the fit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glm",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                {
+                  "family": "binomial"
+                }
+              ]
+            },
+            {
+              "newdata": [
+                [
+                  7
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "given",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The fitted generalized linear model.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "union-input",
+        "order": 2,
+        "label": "New data",
+        "help": "New predictor values: a matrix with the columns of `x` (no column of ones), or for a fit from a formula a data\nframe with the formula's variables (its calls reuse what they learned in the fit; its offset() terms, and the\noffset column if the fit's offset named one, are evaluated on it).",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "新しい説明変数の値です: `x` と同じ列を持つ行列 (1 の列は含みません)、または式で当てはめた fit のときは式の\n変数を持つデータフレーム (その呼び出しは当てはめで学んだ値を使い回します。offset() の項と、fit のオフセットが\n列を名指していればその列も、このデータで評価します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newoffset",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "New offset",
+        "help": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
+        "localized": {
+          "ja": {
+            "label": "新しいオフセット",
+            "help": "`newdata` のオフセットです (データフレームのときは式のオフセットに足します)。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 4,
+        "label": "Prediction type",
+        "help": "`\"link\"` (default; the linear predictor) or `\"response\"` (the mean).",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"link\"` (既定。線形予測子) または `\"response\"` (平均)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Linear predictor (default)",
+            "localized": {
+              "ja": {
+                "help": "線形予測子 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Mean on the response scale",
+            "localized": {
+              "ja": {
+                "help": "応答スケールの平均"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dispersion",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Dispersion",
+        "help": "Dispersion for the standard errors instead of the summary's.",
+        "localized": {
+          "ja": {
+            "label": "分散パラメータ",
+            "help": "標準誤差に使う分散パラメータです。summary の値の代わりに使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

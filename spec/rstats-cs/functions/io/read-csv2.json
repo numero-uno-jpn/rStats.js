@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "FileBytes | string",
             "description": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,18 +49,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -68,17 +69,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "quote",
@@ -87,18 +89,19 @@
                 "tsType": "string",
                 "defaultExpression": "\"\\\"",
                 "description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dec",
@@ -106,17 +109,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "numerals",
@@ -130,19 +134,20 @@
                   "warn.loss",
                   "no.loss"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rowNames",
@@ -150,17 +155,41 @@
                 "required": false,
                 "tsType": "null | number | readonly string[] | string",
                 "description": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.rowNames must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.rowNames must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colNames",
@@ -168,17 +197,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ...",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naStrings",
@@ -186,17 +216,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The texts that are missing values (R's `na.strings`); default [\"NA\"]",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colClasses",
@@ -204,17 +235,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, TableColClass>> | TableColClass | readonly TableColClass[]",
                 "description": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nrows",
@@ -222,17 +254,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The most rows to read (R's `nrows`); a negative number reads all",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "skip",
@@ -240,17 +273,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The lines to skip before reading (R's `skip`)",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "checkNames",
@@ -259,18 +293,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Repair the names as make.names does, unique (R's `check.names`); default true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fill",
@@ -279,18 +314,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stripWhite",
@@ -299,18 +335,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Drop the blanks around unquoted fields (R's `strip.white`); default false",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "blankLinesSkip",
@@ -319,18 +356,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Skip blank lines (R's `blank.lines.skip`); default true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "commentChar",
@@ -339,18 +377,19 @@
                 "tsType": "string",
                 "default": "#",
                 "description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "allowEscapes",
@@ -359,18 +398,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "flush",
@@ -379,18 +419,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Ignore the fields after the last column (R's `flush`); default false",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stringsAsFactors",
@@ -399,18 +440,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Text columns as factors (R's `stringsAsFactors`); default false",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tryLogical",
@@ -419,18 +461,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "encoding",
@@ -438,17 +481,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few\nbroken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "strict",
@@ -457,18 +501,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line\nis filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R\nwraps it into the next row, or stops), a value not of its column's `colClasses` is missing, and missing or\nrepeated row names are \"NA\" and made unique (R stops). Text that R reads without such trouble is read the same\neither way.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -496,14 +541,17 @@
   },
   "semantics": {
     "summary": "Reads semicolon-separated values with a decimal comma, as R's `read.csv2` does. Equivalent to R's `read.csv2()`.",
-    "details": [],
+    "details": [
+      "Byte input is decoded first. With encoding \"auto\" (the default), UTF-8, Shift_JIS or EUC-JP is chosen, whichever the bytes fit; if none fits, windows-1252 is used.",
+      "A string input is used as text directly, and options.encoding is ignored for it.",
+      "By default, broken text is read as far as possible, with a warning that names the lines. With options.strict set to true, it is read as R does, and the reading stops where R would.",
+      "Without strict reading, a few broken bytes are read as U+FFFD with a warning."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -517,25 +565,592 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known options of readCsv2",
+        "message": "unknown option 'unknownOption' for readCsv2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "a;b\n1;2",
+            {
+              "unknownOption": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Input",
+        "help": "- the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
+        "localized": {
+          "ja": {
+            "label": "入力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.header",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Header row",
+        "help": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
+        "localized": {
+          "ja": {
+            "label": "見出し行あり",
+            "help": "最初の行が名前であることを示します (R の `header`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sep",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Separator",
+        "help": "The separator (R's `sep`): one character, or \"\" for runs of white space (readTable's default)",
+        "localized": {
+          "ja": {
+            "label": "区切り文字",
+            "help": "区切り文字です (R の `sep`)。1 文字、または空白の連続を表す \"\" (readTable の既定)"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.quote",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Quote characters",
+        "help": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
+        "localized": {
+          "ja": {
+            "label": "引用符",
+            "help": "引用符の文字です (R の `quote`)。readTable の既定は \"\\\"'\"、readCsv は \"\\\"\" です。\"\" で引用符なしになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dec",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Decimal mark",
+        "help": "The decimal mark (R's `dec`): \".\" (readCsv2 and readDelim2: \",\")",
+        "localized": {
+          "ja": {
+            "label": "小数点記号",
+            "help": "小数点の記号です (R の `dec`)。\".\" (readCsv2 と readDelim2 では \",\")"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.numerals",
+        "widget": "select",
+        "order": 6,
+        "label": "Large numbers",
+        "help": "Numbers with more digits than a double holds (R's `numerals`): \"allow.loss\" (default), \"warn.loss\", \"no.loss\" (kept as text)",
+        "localized": {
+          "ja": {
+            "label": "大きい数の扱い",
+            "help": "double が保持できる桁数より多い桁の数の扱いです (R の `numerals`)。\"allow.loss\" (既定)、\"warn.loss\"、\"no.loss\" (テキストのまま保持する)"
+          }
+        },
+        "choices": [
+          {
+            "value": "allow.loss",
+            "help": "Round numbers beyond double precision silently",
+            "localized": {
+              "ja": {
+                "help": "精度を超える数を黙って丸める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "warn.loss",
+            "help": "Round such numbers and warn about the loss",
+            "localized": {
+              "ja": {
+                "help": "精度を超える数を丸めて警告する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "no.loss",
+            "help": "Keep such numbers as text",
+            "localized": {
+              "ja": {
+                "help": "精度を超える数をテキストのまま保持する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rowNames",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Row names",
+        "help": "The row names (R's `row.names`): a column given by its position from 1 or its name, or the names themselves; null\nfor none (numbered). By default a first column without a name in the header gives them",
+        "localized": {
+          "ja": {
+            "label": "行名",
+            "help": "行名です (R の `row.names`)。1 から数える位置か名前で指定した列、または名前そのものです。null では行名なし (番号を付ける)。既定では、見出し行に名前のない最初の列が行名になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colNames",
+        "widget": "array-input",
+        "order": 8,
+        "label": "Column names",
+        "help": "The column names (R's `col.names`); by default the header's, else \"V1\", \"V2\", ...",
+        "localized": {
+          "ja": {
+            "label": "列名",
+            "help": "列名です (R の `col.names`)。既定では見出し行の名前で、なければ \"V1\"、\"V2\"、...です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naStrings",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Missing-value strings",
+        "help": "The texts that are missing values (R's `na.strings`); default [\"NA\"]",
+        "localized": {
+          "ja": {
+            "label": "欠測値の文字列",
+            "help": "欠測値を表す文字列です (R の `na.strings`)。既定は [\"NA\"] です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colClasses",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Column classes",
+        "help": "The class of every column, or one per column, or by column name (R's `colClasses`); default by the values",
+        "localized": {
+          "ja": {
+            "label": "列のクラス",
+            "help": "すべての列のクラス、列ごとのクラス、または列名による指定です (R の `colClasses`)。既定は値からの判定です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nrows",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Rows to read",
+        "help": "The most rows to read (R's `nrows`); a negative number reads all",
+        "localized": {
+          "ja": {
+            "label": "読む行数",
+            "help": "読む行数の上限です (R の `nrows`)。負の数ではすべてを読みます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.skip",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Lines to skip",
+        "help": "The lines to skip before reading (R's `skip`)",
+        "localized": {
+          "ja": {
+            "label": "読み飛ばす行数",
+            "help": "読む前に読み飛ばす行数です (R の `skip`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.checkNames",
+        "widget": "checkbox",
+        "order": 13,
+        "label": "Check names",
+        "help": "Repair the names as make.names does, unique (R's `check.names`); default true",
+        "localized": {
+          "ja": {
+            "label": "名前の検査",
+            "help": "名前を make.names と同じく修正し、一意にします (R の `check.names`)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fill",
+        "widget": "checkbox",
+        "order": 14,
+        "label": "Fill short rows",
+        "help": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
+        "localized": {
+          "ja": {
+            "label": "短い行を埋める",
+            "help": "短い行を欠測値で埋めます (R の `fill`)。readTable の既定は false、readCsv と readDelim の既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stripWhite",
+        "widget": "checkbox",
+        "order": 15,
+        "label": "Strip white space",
+        "help": "Drop the blanks around unquoted fields (R's `strip.white`); default false",
+        "localized": {
+          "ja": {
+            "label": "空白の除去",
+            "help": "引用符のないフィールドの前後の空白を取り除きます (R の `strip.white`)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.blankLinesSkip",
+        "widget": "checkbox",
+        "order": 16,
+        "label": "Skip blank lines",
+        "help": "Skip blank lines (R's `blank.lines.skip`); default true",
+        "localized": {
+          "ja": {
+            "label": "空行の読み飛ばし",
+            "help": "空行を読み飛ばします (R の `blank.lines.skip`)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.commentChar",
+        "widget": "text-input",
+        "order": 17,
+        "label": "Comment character",
+        "help": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
+        "localized": {
+          "ja": {
+            "label": "コメント文字",
+            "help": "コメント文字です (R の `comment.char`)。readTable の既定は \"#\"、readCsv と readDelim の既定は \"\" です。\"\" でコメントなしになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowEscapes",
+        "widget": "checkbox",
+        "order": 18,
+        "label": "Allow escapes",
+        "help": "Read C-style escapes such as \\t and \\n in the fields (R's `allowEscapes`); default false",
+        "localized": {
+          "ja": {
+            "label": "エスケープを許可",
+            "help": "フィールド中の \\t や \\n など C 言語形式のエスケープを読みます (R の `allowEscapes`)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.flush",
+        "widget": "checkbox",
+        "order": 19,
+        "label": "Ignore extra fields",
+        "help": "Ignore the fields after the last column (R's `flush`); default false",
+        "localized": {
+          "ja": {
+            "label": "余分なフィールドの無視",
+            "help": "最後の列より後のフィールドを無視します (R の `flush`)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stringsAsFactors",
+        "widget": "checkbox",
+        "order": 20,
+        "label": "Strings as factors",
+        "help": "Text columns as factors (R's `stringsAsFactors`); default false",
+        "localized": {
+          "ja": {
+            "label": "文字列を因子に",
+            "help": "文字列の列を因子にします (R の `stringsAsFactors`)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tryLogical",
+        "widget": "checkbox",
+        "order": 21,
+        "label": "Read logical columns",
+        "help": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" columns as logical (R's `tryLogical`, R 4.3); default true",
+        "localized": {
+          "ja": {
+            "label": "論理値の列を読む",
+            "help": "\"TRUE\"/\"FALSE\"/\"T\"/\"F\" の列を論理値にします (R の `tryLogical`、R 4.3)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.encoding",
+        "widget": "text-input",
+        "order": 22,
+        "label": "Text encoding",
+        "help": "The encoding of bytes given (R's `fileEncoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\", \"EUC-JP\",\n\"latin1\") or TextDecoder's, or \"auto\" (the default): UTF-8, Shift_JIS or EUC-JP, the one the bytes fit (a few\nbroken bytes are read as U+FFFD, with a warning); windows-1252 when none fits. Not used for a string",
+        "localized": {
+          "ja": {
+            "label": "文字コード",
+            "help": "与えたバイト列の文字コードです (R の `fileEncoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前、または \"auto\" (既定。バイト列が合う UTF-8・Shift_JIS・EUC-JP のどれか。少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252) です。文字列を与えたときは使いません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.strict",
+        "widget": "checkbox",
+        "order": 23,
+        "label": "Strict reading",
+        "help": "Read broken text as R does (default false). By default, beyond R, broken text is read as far as it goes, with a\nwarning naming the lines: a quote that is never closed is a character (R loses the data after it), a short line\nis filled (R stops without `fill`), a longer line or a longer first line adds columns named V and their position (R\nwraps it into the next row, or stops), a value not of its column's `colClasses` is missing, and missing or\nrepeated row names are \"NA\" and made unique (R stops). Text that R reads without such trouble is read the same\neither way.",
+        "localized": {
+          "ja": {
+            "label": "厳密な読み取り",
+            "help": "壊れたテキストを R と同じように読みます (既定は false)。既定では R を超えて、壊れたテキストを読めるだけ読み、その行を警告で示します: 閉じない引用符は文字として読み (R はその後のデータを失います)、短い行は埋め (R は `fill` がなければ止まります)、列より長い行や長い 1 行目は V と位置の名前の列を足し (R は次の行に折り返すか止まります)、列の `colClasses` に合わない値は欠測にし、欠けた行名や重なった行名は \"NA\" にして一意にします (R は止まります)。R がこうした問題なく読むテキストは、どちらでも同じに読みます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

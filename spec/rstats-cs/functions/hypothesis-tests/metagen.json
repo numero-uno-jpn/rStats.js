@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Study-level effect estimates, one per study.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "seTE",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Standard errors corresponding to `TE`.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "seTE must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -79,19 +91,20 @@
                   "EB",
                   "PM"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "methodRandomCi",
@@ -103,18 +116,19 @@
                   "classic",
                   "HK"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "methodTauCi",
@@ -128,19 +142,20 @@
                   "J",
                   "BJ"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -149,18 +164,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levelMa",
@@ -169,18 +185,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levelPredict",
@@ -189,18 +206,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levelHetstat",
@@ -209,18 +227,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -246,14 +265,17 @@
   },
   "semantics": {
     "summary": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the\npooled values and of k, and R's warning \"Zero values in seTE replaced by NAs.\" is returned in `warnings` (before\n1.34.0 a seTE of 0 was an error).\nEquivalent to `meta::metagen()` in R.",
-    "details": [],
+    "details": [
+      "A study with a seTE of 0 receives no weight: its seTE is returned as NaN, it is excluded from the pooled estimates and from k, and the warning \"Zero values in seTE replaced by NAs.\" is returned in warnings.",
+      "level sets only the study-level intervals; levelMa, levelPredict and levelHetstat each default to 0.95 regardless of level.",
+      "The default for methodTauCi is \"J\" when methodTau is \"DL\" and \"QP\" otherwise, as the option description states.",
+      "The pooled intervals, the prediction interval and the heterogeneity intervals are computed for the random-effects model with the tau2 estimator given by methodTau."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -267,25 +289,514 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "TE and seTE have different lengths",
+        "message": "metagen: TE and seTE must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              0.2
+            ],
+            [
+              0.1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "TE is empty",
+        "message": "metagen: no studies",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a TE value is not finite",
+        "message": "metagen: TE must be finite and seTE finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "Infinity"
+              },
+              0.2
+            ],
+            [
+              0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a seTE value is negative",
+        "message": "metagen: TE must be finite and seTE finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              0.2
+            ],
+            [
+              -0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "every seTE is 0, so no study has a usable standard error",
+        "message": "no study with a finite estimate and standard error",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              0.2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "TE",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Effect estimates",
+        "help": "Study-level effect estimates, one per study.",
+        "localized": {
+          "ja": {
+            "label": "効果量の推定値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "seTE",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Standard errors",
+        "help": "Standard errors corresponding to `TE`.",
+        "localized": {
+          "ja": {
+            "label": "標準誤差"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodTau",
+        "widget": "select",
+        "order": 3,
+        "label": "Between-study variance method",
+        "help": "The between-study variance estimator (default \"REML\").",
+        "localized": {
+          "ja": {
+            "label": "研究間分散の推定法",
+            "help": "研究間分散の推定量です (既定 \"REML\")。"
+          }
+        },
+        "choices": [
+          {
+            "value": "DL",
+            "help": "DerSimonian-Laird moment estimator",
+            "localized": {
+              "ja": {
+                "help": "DerSimonian-Laird のモーメント推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HE",
+            "help": "Hedges moment estimator",
+            "localized": {
+              "ja": {
+                "help": "Hedges のモーメント推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HS",
+            "help": "Hunter-Schmidt estimator",
+            "localized": {
+              "ja": {
+                "help": "Hunter-Schmidt 推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "SJ",
+            "help": "Sidik-Jonkman estimator",
+            "localized": {
+              "ja": {
+                "help": "Sidik-Jonkman 推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ML",
+            "help": "Maximum likelihood estimator",
+            "localized": {
+              "ja": {
+                "help": "最尤推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "REML",
+            "help": "Restricted maximum likelihood estimator",
+            "localized": {
+              "ja": {
+                "help": "制限付き最尤推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "EB",
+            "help": "Empirical Bayes estimator",
+            "localized": {
+              "ja": {
+                "help": "経験ベイズ推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PM",
+            "help": "Paule-Mandel estimator",
+            "localized": {
+              "ja": {
+                "help": "Paule-Mandel 推定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodRandomCi",
+        "widget": "select",
+        "order": 4,
+        "label": "Random-effects interval method",
+        "help": "\"classic\" (normal, default) or \"HK\" (Hartung-Knapp, t on k - 1).",
+        "localized": {
+          "ja": {
+            "label": "変量効果の区間法",
+            "help": "\"classic\" (正規分布、既定) または \"HK\" (Hartung-Knapp、k - 1 の t 分布) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "classic",
+            "help": "Normal-based interval, no small-sample adjustment",
+            "localized": {
+              "ja": {
+                "help": "正規分布に基づく区間で小標本補正なし"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HK",
+            "help": "Hartung-Knapp interval using t on k - 1",
+            "localized": {
+              "ja": {
+                "help": "k - 1 の t 分布を用いる Hartung-Knapp 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.methodTauCi",
+        "widget": "select",
+        "order": 5,
+        "label": "tau2 interval method",
+        "help": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
+        "localized": {
+          "ja": {
+            "label": "tau2 の区間法",
+            "help": "tau2 の区間です: \"QP\" (Q プロファイル)、\"J\" (Jackson)、または \"BJ\" (Biggerstaff-Jackson)。既定は DL の場合 \"J\"、それ以外は \"QP\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "QP",
+            "help": "Q-profile interval for tau2",
+            "localized": {
+              "ja": {
+                "help": "tau2 の Q プロファイル区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "J",
+            "help": "Jackson interval for tau2",
+            "localized": {
+              "ja": {
+                "help": "tau2 の Jackson 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "BJ",
+            "help": "Biggerstaff-Jackson interval for tau2",
+            "localized": {
+              "ja": {
+                "help": "tau2 の Biggerstaff-Jackson 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Study confidence level",
+        "help": "Confidence level of the study intervals (default 0.95). As in meta, it does not change the pooled intervals.",
+        "localized": {
+          "ja": {
+            "label": "研究ごとの信頼水準",
+            "help": "研究ごとの区間の信頼水準です (既定は 0.95)。meta と同じく、統合区間には影響しません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelMa",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Pooled confidence level",
+        "help": "Confidence level of the pooled intervals (default 0.95, whatever `level` is: meta's level.ma).",
+        "localized": {
+          "ja": {
+            "label": "統合区間の信頼水準",
+            "help": "統合区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.ma と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelPredict",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Prediction interval level",
+        "help": "Level of the prediction interval (default 0.95, whatever `level` is: meta's level.predict).",
+        "localized": {
+          "ja": {
+            "label": "予測区間の信頼水準",
+            "help": "予測区間の信頼水準です (既定は 0.95。`level` の値にかかわりません。meta の level.predict と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levelHetstat",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Heterogeneity interval level",
+        "help": "Level of the intervals of the heterogeneity statistics, tau2, tau, H and I2 (default 0.95, whatever `level` is:\nmeta's level.hetstat; before 1.27.0 they followed `level`).",
+        "localized": {
+          "ja": {
+            "label": "異質性統計量の区間の信頼水準",
+            "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "TimeROCResult",
             "description": "a result of {@link timeROC} with `iid: true`",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "TimeROCResult",
             "description": "another, on the same subjects and times",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -106,14 +107,17 @@
   },
   "semantics": {
     "summary": "Compares the time-dependent AUCs of two markers measured on the same subjects at each time, by the z statistic of\nthe difference with the standard error from the difference of the iid representations; with `adjusted`, also the\np-values adjusted for the several times, P(max_t |Z_t| >= |z_t|) for Z normal with the correlation of the\nstatistics (computed deterministically as a sum of positive terms, so that small p-values keep their relative\naccuracy: to rounding up to three times, to about 1e-6 relative from four on; R integrates 1 − P at random with\nmvtnorm's default absolute tolerance of 1e-3, so the two differ by up to about 1e-4).\n\nEquivalent to `timeROC::compare()` in R.",
-    "details": [],
+    "details": [
+      "Both results must come from the same subjects and the same times, with the same competing-risks setting; otherwise the comparison is not defined.",
+      "When both results carry their time and delta vectors, these must agree element by element, so that the two fits describe the same survival data.",
+      "If both results record the subjects kept after dropping missing values, the same subjects must be kept in both fits; otherwise the function refuses and asks the user to refit both on the subjects with both markers.",
+      "With adjusted set to true, the p-values are the probability that the maximum absolute correlated normal statistic over the times exceeds the observed maximum, computed deterministically; R's mvtnorm approach may differ by up to about 1e-4."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -127,25 +131,330 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known options of timeROCCompare",
+        "message": "unknown option 'bogus' for timeROCCompare",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.2,
+                  0.5,
+                  0.7,
+                  0.9
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.3,
+                  0.4,
+                  0.6,
+                  0.8
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {
+              "bogus": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the adjusted option is given as null",
+        "message": "adjusted",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.2,
+                  0.5,
+                  0.7,
+                  0.9
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.3,
+                  0.4,
+                  0.6,
+                  0.8
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {
+              "adjusted": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the two fits dropped different subjects with missing values",
+        "message": "the two fits dropped different subjects with missing values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.2,
+                  {
+                    "$num": "NaN"
+                  },
+                  0.5,
+                  0.9
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {
+              "$call": "timeROC",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0.3,
+                  0.4,
+                  {
+                    "$num": "NaN"
+                  },
+                  0.8
+                ],
+                {
+                  "times": [
+                    2,
+                    3
+                  ],
+                  "iid": true
+                }
+              ]
+            },
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "First result",
+        "help": "a result of {@link timeROC} with `iid: true`",
+        "localized": {
+          "ja": {
+            "label": "1 つ目の結果",
+            "help": "`iid: true` を指定した {@link timeROC} の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Second result",
+        "help": "another, on the same subjects and times",
+        "localized": {
+          "ja": {
+            "label": "2 つ目の結果",
+            "help": "同じ対象者と時点についての、もう 1 つの結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjusted",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Adjust p-values for multiple times",
+        "help": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
+        "localized": {
+          "ja": {
+            "label": "複数時点の p 値を調整",
+            "help": "複数の時点について調整した p 値も返します (相関のある統計量の最大値によります)。既定値は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "QR",
             "description": "A QR decomposition from {@link qr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
             "description": "The response vector, with as many elements as the decomposed matrix has rows.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,15 +67,18 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -112,17 +115,17 @@
             "required": true,
             "tsType": "QR",
             "description": "A QR decomposition from {@link qr} (not `lapack: true`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -131,17 +134,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "The response matrix (array of rows), with as many rows as the decomposed matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -157,15 +160,18 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -204,17 +210,17 @@
             "required": true,
             "tsType": "QR",
             "description": "A QR decomposition from {@link qr} (not `lapack: true`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -223,17 +229,17 @@
             "required": true,
             "tsType": "VectorOrMatrix",
             "description": "The response, a vector or a matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -249,15 +255,18 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -290,14 +299,17 @@
   },
   "semantics": {
     "summary": "Least-squares fitted values for a vector response: the projection of `y` onto the space spanned by the\nfirst `k` pivoted columns. Equivalent to R's `qr.fitted()`.\n\nNot supported for a decomposition computed with `lapack: true` (throws).\nLeast-squares fitted values for each column of a matrix response.\nLeast-squares fitted values.",
-    "details": [],
+    "details": [
+      "The fitted values are the projection of y onto the space spanned by the first k pivoted columns of the decomposed matrix.",
+      "If y is a vector, the result is a vector. Otherwise y is a matrix given as rows, and the result is an array of rows, with one fitted column per column of y.",
+      "A decomposition computed with lapack: true is not supported and throws.",
+      "The result matches R's qr.fitted() for the same decomposition and y."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -308,25 +320,131 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the QR decomposition was computed with lapack: true",
+        "message": "lapack",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qr",
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                {
+                  "lapack": true
+                }
+              ]
+            },
+            [
+              2.1,
+              3.9,
+              6.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "QR decomposition",
+        "help": "A QR decomposition from {@link qr}.",
+        "localized": {
+          "ja": {
+            "label": "QR分解",
+            "help": "{@link qr} が返す QR 分解です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Response",
+        "help": "The response vector, with as many elements as the decomposed matrix has rows.",
+        "localized": {
+          "ja": {
+            "label": "応答変数",
+            "help": "応答のベクトルです。要素数は分解した行列の行数と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.k",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of pivoted columns",
+        "localized": {
+          "ja": {
+            "label": "使用する主元列数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

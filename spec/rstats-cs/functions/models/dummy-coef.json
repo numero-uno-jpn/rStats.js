@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmFormulaResult",
             "description": "Linear-model fit returned by {@link lm } using a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame used to construct the model matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Aliased coefficients as NaN instead of 0. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",
@@ -88,17 +89,18 @@
                 "required": false,
                 "tsType": "Record<string, ContrastName>",
                 "description": "The contrasts the fit used (as for {@link lm }). Default: those the fit records.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -124,14 +126,17 @@
   },
   "semantics": {
     "summary": "The coefficients of a linear model expanded to all levels of each term (aliased ones 0): for a factor term the value\nof each cell (the first factor varying fastest, names joined by \":\"), for a covariate its coefficient (per level of\nthe factors it interacts with), for a term of several numeric columns (poly, ns) all its coefficients. Equivalent to\nR's `dummy.coef()`. `data` is the data of the fit.",
-    "details": [],
+    "details": [
+      "Each term is expanded to all its levels: for a factor term the value of every cell is returned, with the first factor varying fastest and the cell names joined by \":\".",
+      "Aliased coefficients are set to 0 by default, or to NaN when options.useNa is true.",
+      "When options.contrasts is omitted, the contrasts recorded by the fit are used.",
+      "The data argument must be the data frame the model was fitted on, since it is used to construct the model matrix."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,25 +150,164 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option key is not one of the known dummyCoef options",
+        "message": "unknown option 'foo' for dummyCoef",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "y": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b"
+              ]
+            },
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Linear-model fit returned by {@link lm } using a formula.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "Data frame used to construct the model matrix.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.useNa",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Aliased as NaN",
+        "help": "Aliased coefficients as NaN instead of 0. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "別名係数を NaN にする",
+            "help": "別名関係にある係数を 0 ではなく NaN にします。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Contrasts",
+        "help": "The contrasts the fit used (as for {@link lm }). Default: those the fit records.",
+        "localized": {
+          "ja": {
+            "label": "対比",
+            "help": "当てはめで使った対比です ({@link lm} と同じ)。既定値: 当てはめが記録している対比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

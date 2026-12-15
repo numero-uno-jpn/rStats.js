@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "An n × m matrix: one row per subject, one column per rater.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Correct W for ties within raters (irr's `correct`). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -87,14 +88,17 @@
   },
   "semantics": {
     "summary": "Kendall's coefficient of concordance W of the rankings of n subjects by m raters, with its chi-squared test.\nEquivalent to `irr::kendall()` in R. Each rater's ratings are ranked (average ranks for ties); with `correct`, W is\ncorrected for those ties. Subjects with a missing rating are dropped (listwise).",
-    "details": [],
+    "details": [
+      "Each rater's column is converted to ranks, with tied ratings receiving their average rank, before W is computed.",
+      "With correct set to true, W is corrected for the ties within each rater; the default is false.",
+      "Subjects with a missing rating are dropped listwise, so at least two complete subjects must remain.",
+      "The result is tested with a chi-squared statistic, and the result object reports value and pValue."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -108,25 +112,135 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "ratings has no subjects, or the subjects have no raters",
+        "message": "'ratings' must have at least one subject and one rater",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              []
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the rows of ratings do not all have the same number of raters",
+        "message": "the rows of 'ratings' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fewer than two subjects remain after dropping subjects with missing ratings",
+        "message": "at least two subjects with complete ratings are needed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "ratings",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Ratings matrix",
+        "help": "An n × m matrix: one row per subject, one column per rater.",
+        "localized": {
+          "ja": {
+            "label": "評定行列",
+            "help": "n × m の行列です。1 行が 1 人の被験者、1 列が 1 人の評定者です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Correct for ties",
+        "help": "Correct W for ties within raters (irr's `correct`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "同順位を補正",
+            "help": "同じ評定者の中での同順位について W を補正します (irr の `correct`)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (boolean | number | string)[]",
             "description": "Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -54,8 +54,13 @@
                   "less",
                   "greater"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -63,8 +68,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -92,14 +95,16 @@
   },
   "semantics": {
     "summary": "The Wald-Wolfowitz runs test (tseries' `runs.test()`) of a two-valued sequence: z = (R - mean) / sd with mean 1 +\n2 n1 n2 / n and variance 2 n1 n2 (2 n1 n2 - n) / (n^2 (n - 1)), normal p for \"two.sided\" (default), \"less\" or\n\"greater\".\nEquivalent to `tseries::runs.test()` in R. A missing value is an error, as R.",
-    "details": [],
+    "details": [
+      "The statistic is z = (R - mean) / sd, where R is the number of runs, n1 and n2 are the counts of the two values, and n = n1 + n2; the p-value comes from the standard normal distribution.",
+      "The input must contain exactly two distinct values, which may be booleans, numbers or strings; their labels do not affect the result beyond defining the two groups.",
+      "Missing values (null, undefined or NaN) are rejected before the two-level check is applied."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -113,25 +118,200 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x contains a missing value (null, undefined or NaN)",
+        "message": "NAs in x",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              true,
+              null,
+              false,
+              true
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a NaN number",
+        "message": "NAs in x",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              2,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x takes three or more distinct values, or only one value",
+        "message": "runsTest: x must take exactly two values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "c",
+              "a"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that is not a known option of runsTest",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              true,
+              false,
+              true,
+              false
+            ],
+            {
+              "alternatif": "less"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Sequence",
+        "help": "Two-valued sequence (boolean, numeric, or string labels) whose runs are counted.",
+        "localized": {
+          "ja": {
+            "label": "値の系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 2,
+        "label": "Alternative hypothesis",
+        "localized": {
+          "ja": {
+            "label": "対立仮説"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Two-sided test, the default",
+            "localized": {
+              "ja": {
+                "help": "両側検定（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "One-sided test for fewer runs than expected",
+            "localized": {
+              "ja": {
+                "help": "期待より少ないランに対する片側検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "One-sided test for more runs than expected",
+            "localized": {
+              "ja": {
+                "help": "期待より多いランに対する片側検定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

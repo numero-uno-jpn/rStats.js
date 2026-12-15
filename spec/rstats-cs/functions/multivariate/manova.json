@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,31 @@
                 "tsType": "number",
                 "default": 1e-7,
                 "description": "Numerical tolerance used to determine matrix and residual ranks. Default 1e-7.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.tol must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -94,19 +107,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -132,14 +146,18 @@
   },
   "semantics": {
     "summary": "Fit a multivariate analysis of variance model with sequential (Type I) terms. Equivalent to R's `stats::manova()`.\nThe response is `cbind(y1, y2, ...)`; all four classical MANOVA statistics are available in {@link manovaSummary}.",
-    "details": [],
+    "details": [
+      "The model is fitted with sequential (Type I) sums of squares, so the order of the terms in the formula matters.",
+      "The response must be written as cbind(y1, y2, ...) and must contain at least two columns.",
+      "The tolerance tol is used to determine the ranks of the model matrix and of the residual matrix.",
+      "offset() terms are not supported and throw a RangeError.",
+      "Non-finite response values are rejected after missing-value handling, so Infinity in the response throws even though NaN rows are omitted."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -153,25 +171,452 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tol is negative or not finite",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g",
+            {
+              "y1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "y2": [
+                2,
+                1,
+                4,
+                3,
+                6,
+                5
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ]
+            },
+            {
+              "tol": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula contains an offset() term",
+        "message": "offset() terms are not supported by manova",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g + offset(z)",
+            {
+              "y1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "y2": [
+                2,
+                1,
+                4,
+                3,
+                6,
+                5
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ],
+              "z": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a response value is infinite (after missing-value handling)",
+        "message": "NA/NaN/Inf in foreign function call (arg 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g",
+            {
+              "y1": [
+                1,
+                {
+                  "$num": "Infinity"
+                },
+                3,
+                4,
+                5,
+                6
+              ],
+              "y2": [
+                2,
+                1,
+                4,
+                3,
+                6,
+                5
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no complete cases remain after removing missing values",
+        "message": "0 (non-NA) cases",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g",
+            {
+              "y1": [
+                null,
+                null
+              ],
+              "y2": [
+                null,
+                null
+              ],
+              "g": [
+                "a",
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response has only one column",
+        "message": "need multiple responses",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y1 ~ g",
+            {
+              "y1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the residual matrix has rank lower than the number of responses (for example, collinear responses)",
+        "message": "residuals have rank",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g",
+            {
+              "y1": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "y2": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "naAction is \"fail\" and a model variable has a missing value",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "cbind(y1, y2) ~ g",
+            {
+              "y1": [
+                1,
+                2,
+                null,
+                4,
+                5,
+                6
+              ],
+              "y2": [
+                2,
+                1,
+                4,
+                3,
+                6,
+                5
+              ],
+              "g": [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c",
+                "c"
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "Multivariate formula, e.g. `\"cbind(y1, y2, y3) ~ group + covariate\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデルの式",
+            "help": "多変量の式です。例: `\"cbind(y1, y2, y3) ~ group + covariate\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "Data frame.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "データフレーム。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Numerical tolerance",
+        "help": "Numerical tolerance used to determine matrix and residual ranks. Default 1e-7.",
+        "localized": {
+          "ja": {
+            "label": "数値許容誤差",
+            "help": "行列および残差の階数を判定するために使用する数値許容誤差です。既定: 1e-7。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 4,
+        "label": "Missing value handling",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drops rows with missing values from the model",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行をモデルから除外する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throws an error when missing values are present",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drops such rows, then pads per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "such 行を除外し、行ごとの出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

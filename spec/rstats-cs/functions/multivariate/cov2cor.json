@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "Square covariance matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(V: MatrixInput): number[][]",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The correlation matrix of a covariance matrix: V_ij / sqrt(V_ii V_jj), with exact 1 on the diagonal. Equivalent to\nR's `cov2cor()`. Where a diagonal entry is not positive (or NaN), R's warning \"diag(V) had non-positive or NA\nentries; the non-finite result may be dubious\" goes to the warning handler ({@link setWarningHandler }).",
-    "details": [],
+    "details": [
+      "The result is V_ij / sqrt(V_ii * V_jj), and the diagonal is exactly 1.",
+      "If a diagonal entry is not positive or is NaN, the warning \"diag(V) had non-positive or NA entries; the non-finite result may be dubious\" is sent to the warning handler set by setWarningHandler, and the affected entries are non-finite.",
+      "Missing values in V are converted with naNumbers before the square check."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -64,25 +66,71 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "V is not square, so some row length differs from the number of rows",
+        "message": "'V' is not a square numeric matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "V",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Covariance matrix",
+        "help": "Square covariance matrix.",
+        "localized": {
+          "ja": {
+            "label": "共分散行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

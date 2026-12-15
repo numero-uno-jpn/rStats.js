@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaMvResult | RmaResult",
             "description": "A fit of {@link rma } or {@link rmaMv }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "cluster",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly (number | string)[]",
             "description": "The cluster of each estimate (of the estimates the fit used).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true). Ignored with clubSandwich.",
+                "conditional": "clubSandwich == false",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "clubSandwich",
@@ -89,18 +90,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "The CR2 estimator (Bell and McCaffrey's bias-reduced linearization in Pustejovsky and Tipton's 2018 form, the\nworking model the fit's marginal covariance) with Satterthwaite degrees of freedom for the t tests and the HTZ\ntest (Tipton and Pustejovsky 2015) for the coefficients in btt, as metafor's `clubSandwich = TRUE` (computed by\nrStats.js, not by the clubSandwich package; default false).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -126,14 +128,17 @@
   },
   "semantics": {
     "summary": "Cluster-robust tests and confidence intervals of the coefficients of an {@link rma } or {@link rmaMv } fit (the\nsandwich estimator, CR1 by default; CR2 with Satterthwaite and HTZ tests with `clubSandwich`). Equivalent to `metafor::robust()` in R.",
-    "details": [],
+    "details": [
+      "By default the sandwich estimator is CR1, and with adjust = true it is multiplied by n / (n - p), where n is the number of clusters and p the number of model coefficients.",
+      "With clubSandwich = true the CR2 estimator is used, t tests use Satterthwaite degrees of freedom, and the coefficients in btt are tested with the HTZ test; the adjust option is then ignored.",
+      "The cluster vector gives one cluster per estimate that the fit used, so its length must equal the number of those estimates.",
+      "The result holds the coefficients with robust standard errors, t tests on n - p degrees of freedom and an F test."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -147,25 +152,190 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the length of cluster differs from the number of estimates in the fit",
+        "message": "Length of variable specified via 'cluster'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rma",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  -0.2,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.04,
+                  0.02
+                ]
+              ]
+            },
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of clusters n is not larger than the number of model coefficients p",
+        "message": "Number of clusters must be larger than the number of model coefficients.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rma",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  -0.2,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.04,
+                  0.02
+                ]
+              ]
+            },
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Model fit",
+        "help": "A fit of {@link rma } or {@link rmaMv }.",
+        "localized": {
+          "ja": {
+            "label": "モデルの当てはめ",
+            "help": "{@link rma} または {@link rmaMv} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cluster",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Cluster",
+        "help": "The cluster of each estimate (of the estimates the fit used).",
+        "localized": {
+          "ja": {
+            "label": "クラスタ",
+            "help": "推定値ごとのクラスタです (当てはめで使った推定値のもの)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Small-sample adjustment",
+        "help": "Multiply the sandwich by n / (n - p), n the number of clusters (CR1; default true). Ignored with clubSandwich.",
+        "localized": {
+          "ja": {
+            "label": "小標本補正",
+            "help": "サンドイッチにクラスタ数 n に対して n / (n - p) を掛けます (CR1、既定 true)。clubSandwich のときは無視します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.clubSandwich",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "CR2 estimator",
+        "help": "The CR2 estimator (Bell and McCaffrey's bias-reduced linearization in Pustejovsky and Tipton's 2018 form, the\nworking model the fit's marginal covariance) with Satterthwaite degrees of freedom for the t tests and the HTZ\ntest (Tipton and Pustejovsky 2015) for the coefficients in btt, as metafor's `clubSandwich = TRUE` (computed by\nrStats.js, not by the clubSandwich package; default false).",
+        "localized": {
+          "ja": {
+            "label": "CR2 推定量",
+            "help": "CR2 推定量 (Bell と McCaffrey の偏りを減らす線形化を Pustejovsky と Tipton 2018 の形で。作業モデルは当てはめの周辺共分散) を使い、t 検定には Satterthwaite の自由度、btt の係数には HTZ 検定 (Tipton と Pustejovsky 2015) を使います。metafor の `clubSandwich = TRUE` に当たります (clubSandwich パッケージではなく rStats.js が計算します。既定 false)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

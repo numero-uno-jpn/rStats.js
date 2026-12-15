@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Administered dose, as a scalar or one value per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "input",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Time since dose for each observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lKe",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log elimination rate constant.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lKa",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log absorption rate constant.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lCl",
@@ -98,17 +98,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log clearance parameter.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(Dose: number | readonly number[], input: number | readonly number[], lKe: number, lKa: number, lCl: number): SelfStartValue",
@@ -122,14 +122,16 @@
   },
   "semantics": {
     "summary": "The first-order compartment model Dose exp(lKe + lKa - lCl) (exp(-exp(lKe) input) - exp(-exp(lKa) input)) /\n(exp(lKa) - exp(lKe)) with its gradient with respect to lKe, lKa and lCl. Equivalent to R's `SSfol()`.",
-    "details": [],
+    "details": [
+      "Dose is either a scalar or one value per observation, and input gives the time since dose for each observation.",
+      "The result is the first-order absorption one-compartment model evaluated at each input time, together with its gradient with respect to lKe, lKa and lCl.",
+      "Dose, input, lKe, lKa and lCl are converted with the library's NA-aware number helpers (naNumber and naNumbers) before evaluation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,23 +147,127 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "Dose",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Dose",
+        "help": "Administered dose, as a scalar or one value per observation.",
+        "localized": {
+          "ja": {
+            "label": "投与量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Time since dose",
+        "help": "Time since dose for each observation.",
+        "localized": {
+          "ja": {
+            "label": "投与後時間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lKe",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Log elimination rate",
+        "help": "Log elimination rate constant.",
+        "localized": {
+          "ja": {
+            "label": "対数消失速度定数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lKa",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Log absorption rate",
+        "help": "Log absorption rate constant.",
+        "localized": {
+          "ja": {
+            "label": "対数吸収速度定数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lCl",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Log clearance",
+        "help": "Log clearance parameter.",
+        "localized": {
+          "ja": {
+            "label": "対数クリアランス"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

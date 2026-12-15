@@ -30,17 +30,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Degrees of freedom of the numerator.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.u must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "v",
@@ -48,17 +61,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Degrees of freedom of the denominator.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.v must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "f2",
@@ -66,17 +92,30 @@
                 "required": false,
                 "tsType": "EffectSize | null",
                 "description": "Effect size f², or `\"small\"`, `\"medium\"`, `\"large\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.f2 must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigLevel",
@@ -85,18 +124,31 @@
                 "tsType": "null | number",
                 "default": 0.05,
                 "description": "Significance level. Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.sigLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "power",
@@ -104,17 +156,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Power of the test.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.power must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -140,14 +205,16 @@
   },
   "semantics": {
     "summary": "Power of the F test of a general linear model, or the degrees of freedom, effect size or significance level for a\ngiven power. Equivalent to `pwr::pwr.f2.test()` in R.",
-    "details": [],
+    "details": [
+      "Exactly one of u, v, f2, power and sigLevel must be left unspecified; the function solves for that one quantity and returns it in the result.",
+      "f2 may also be given as the name \"small\", \"medium\" or \"large\" instead of a number; the constraint applies only to the numeric form.",
+      "sigLevel and power are checked as probabilities, and values outside their valid range throw a RangeError."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -161,25 +228,220 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no argument is left unspecified, so none of u, v, f2, power and sigLevel is solved for",
+        "message": "exactly one of u, v, f2, power, and sig.level must be NULL",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "u": 3,
+              "v": 60,
+              "f2": 0.15,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "f2 is negative",
+        "message": "f2 must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "u": 3,
+              "f2": -0.1,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "numerator degrees of freedom u is less than 1",
+        "message": "degree of freedom u for numerator must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "u": 0,
+              "v": 60,
+              "f2": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "denominator degrees of freedom v is less than 1",
+        "message": "degree of freedom v for denominator must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "u": 3,
+              "v": 0,
+              "f2": 0.15
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.u",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Numerator df",
+        "help": "Degrees of freedom of the numerator.",
+        "localized": {
+          "ja": {
+            "label": "分子の自由度",
+            "help": "分子の自由度です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.v",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Denominator df",
+        "help": "Degrees of freedom of the denominator.",
+        "localized": {
+          "ja": {
+            "label": "分母の自由度",
+            "help": "分母の自由度です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.f2",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Effect size f²",
+        "help": "Effect size f², or `\"small\"`, `\"medium\"`, `\"large\"`.",
+        "localized": {
+          "ja": {
+            "label": "効果量 f²",
+            "help": "効果量 f²、または `\"small\"`、`\"medium\"`、`\"large\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigLevel",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Significance level",
+        "help": "Significance level. Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Power",
+        "help": "Power of the test.",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検定の検出力です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

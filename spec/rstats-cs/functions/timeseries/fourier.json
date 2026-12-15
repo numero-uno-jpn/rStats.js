@@ -29,17 +29,30 @@
                 "required": true,
                 "tsType": "number",
                 "description": "Seasonal period; required and must be positive.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "K",
@@ -47,17 +60,30 @@
                 "required": true,
                 "tsType": "number",
                 "description": "Number of Fourier harmonics; required and between 1 and frequency / 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.K must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "n",
@@ -65,17 +91,30 @@
                 "required": true,
                 "tsType": "number",
                 "description": "Number of rows in the historical series; required.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.n must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "h",
@@ -83,17 +122,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of future rows to generate instead of historical rows.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.h must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -118,14 +170,18 @@
   },
   "semantics": {
     "summary": "Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or\nn + 1..n + h), the sine dropped at k = m / 2; columns named \"S1-12\", \"C1-12\", ... `K` is required and must be at\nleast 1, `n` at least 1 and `h` (when given) at least 1, a fraction truncated (R stops for K and n below 1; for h\nbelow 1 its rows n + 1, n, ... count down); a frequency of 0 or below is an error (R's ts() stops).\nEquivalent to `forecast::fourier()` in R.",
-    "details": [],
+    "details": [
+      "The result has names and columns: for each k = 1..K there is a sine column S<k>-<frequency> and a cosine column C<k>-<frequency>, for example \"S1-12\" and \"C1-12\".",
+      "The sine column of harmonic k = frequency / 2 is omitted, so that harmonic contributes only a cosine column.",
+      "Rows run over t = 1..n for historical data, or over t = n + 1..n + h when h is given, so h replaces the historical rows rather than adding to them.",
+      "K must not exceed frequency / 2; this cross-field check is made after the single-field checks on frequency and K.",
+      "Fractional values of K, n and h are truncated, as stated in the summary; the lower bounds are checked before truncation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -139,25 +195,237 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is zero or negative",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": -1,
+              "K": 1,
+              "n": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "K is below 1",
+        "message": "'K' must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": 12,
+              "K": 0,
+              "n": 24
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is below 1",
+        "message": "'ts' object must have one or more observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": 12,
+              "K": 1,
+              "n": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "h is given and below 1",
+        "message": "'h' must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": 12,
+              "K": 1,
+              "n": 24,
+              "h": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "K is greater than frequency / 2",
+        "message": "K must be not be greater than period/2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": 12,
+              "K": 7,
+              "n": 24
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'bogus' for fourier",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "frequency": 12,
+              "K": 2,
+              "n": 24,
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Seasonal period",
+        "help": "Seasonal period; required and must be positive.",
+        "localized": {
+          "ja": {
+            "label": "季節周期"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.K",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of harmonics",
+        "help": "Number of Fourier harmonics; required and between 1 and frequency / 2.",
+        "localized": {
+          "ja": {
+            "label": "調和項の数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Historical rows",
+        "help": "Number of rows in the historical series; required.",
+        "localized": {
+          "ja": {
+            "label": "過去データの行数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.h",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Future rows",
+        "help": "Number of future rows to generate instead of historical rows.",
+        "localized": {
+          "ja": {
+            "label": "将来の行数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "A result of {@link lmer } (the object it returned, not a copy), or an array of at least two.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fit must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "fit must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,18 +72,31 @@
                 "tsType": "1 | 2 | 3 | LmerAnovaType",
                 "defaultExpression": "III",
                 "description": "The type of the sums of squares: `\"III\"` (default), `\"II\"` or `\"I\"` (also `3`, `2`, `1`).",
+                "conditional": "fits == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"III\" or value == \"II\" or value == \"I\" or value == 3 or value == 2 or value == 1",
+                    "message": "options.type must be one of \"III\", \"II\", \"I\", 3, 2, 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -93,7 +129,33 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "readonly LmerResult[]",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fits must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "fits must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -101,7 +163,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -119,18 +180,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Refit the REML fits by maximum likelihood before comparing them (default `true`). As in R's conditions, a number\nis `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
+                "conditional": "fits != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "names",
@@ -139,18 +201,19 @@
                 "tsType": "readonly string[]",
                 "default": "MODEL1",
                 "description": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
+                "conditional": "fits != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -180,14 +243,18 @@
   },
   "semantics": {
     "summary": "The ANOVA table of a linear mixed model fitted by {@link lmer }, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest } for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
-    "details": [],
+    "details": [
+      "With one fit, the table tests each fixed-effect term jointly with an F-test, using Satterthwaite denominator degrees of freedom; the default type is III.",
+      "With an array of fits, REML fits are refitted by maximum likelihood unless refit is false, the models are sorted by number of parameters, and each is compared with the previous one by a likelihood-ratio test.",
+      "A numeric refit value is treated as false for 0 and true otherwise; null and other non-boolean values throw a TypeError.",
+      "The options fields type, refit and names are not all used in both overloads: type applies only to a single fit, while refit and names apply only to an array of fits.",
+      "The fit and fits arguments must hold at least two fits when given as an array; the bound is stated on the array length, not on each element."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -201,25 +268,421 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options is not a plain object (here an array)",
+        "message": "options must be an object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unknown option name is given",
+        "message": "unknown option 'bogus' for lmerAnova",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the unsupported option ddf is given",
+        "message": "lmerAnova: argument 'ddf' is not supported",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "ddf": "Satterthwaite"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the unsupported option modelNames (or model.names) is given",
+        "message": "lmerAnova: argument 'modelNames' is not supported",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "modelNames": [
+                "small"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "refit is null when an array of fits is compared",
+        "message": "refit",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$call": "lmer",
+                "args": [
+                  "y ~ x + (1 | g)",
+                  {
+                    "y": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "$call": "lmer",
+                "args": [
+                  "y ~ 1 + (1 | g)",
+                  {
+                    "y": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ],
+                    "x": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3
+                    ],
+                    "g": [
+                      "a",
+                      "a",
+                      "a",
+                      "b",
+                      "b",
+                      "b"
+                    ]
+                  }
+                ]
+              }
+            ],
+            {
+              "refit": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model(s)",
+        "help": "A result of {@link lmer } (the object it returned, not a copy), or an array of at least two.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果",
+            "help": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。または、少なくとも 2 つの当てはめの配列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Sums of squares type",
+        "help": "The type of the sums of squares: `\"III\"` (default), `\"II\"` or `\"I\"` (also `3`, `2`, `1`).",
+        "localized": {
+          "ja": {
+            "label": "平方和の種類",
+            "help": "平方和の種類です: `\"III\"` (既定)、`\"II\"`、または `\"I\"` です (`3`、`2`、`1` も指定できます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Models to compare",
+        "localized": {
+          "ja": {
+            "label": "比較するモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.refit",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Refit with ML",
+        "help": "Refit the REML fits by maximum likelihood before comparing them (default `true`). As in R's conditions, a number\nis `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
+        "localized": {
+          "ja": {
+            "label": "ML で当てはめ直す",
+            "help": "比較の前に、REML の当てはめを最尤法で当てはめ直します (既定は `true`)。R の条件と同じく、\n数値は 0 なら `false`、それ以外なら `true` です。`null` やそのほかの値は TypeError になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.names",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Model names",
+        "help": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
+        "localized": {
+          "ja": {
+            "label": "モデル名",
+            "help": "モデルの名前です。与えた順に並びます (既定は `\"MODEL1\"`、`\"MODEL2\"`、...)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

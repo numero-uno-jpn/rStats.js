@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Argument.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: number): number",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "Digamma function, the derivative of `lgamma`. Equivalent to R's `digamma()`. Takes a single number.",
-    "details": [],
+    "details": [
+      "digamma(x) is the derivative of lgamma(x), so it equals the logarithmic derivative of the gamma function.",
+      "The result is NaN at zero and at the negative integers, where the digamma function has poles.",
+      "digamma(1) returns minus Euler's constant, about -0.5772156649015329.",
+      "The argument is passed through naNumber before evaluation."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -66,23 +69,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Argument",
+        "help": "- Argument.",
+        "localized": {
+          "ja": {
+            "label": "引数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Number of values to generate.",
+            "constraints": [
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "nn must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -41,17 +53,40 @@
             "required": true,
             "tsType": "number",
             "description": "Number of observations in the sample.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value < 134217728",
+                "message": "n must be < 134217728",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(nn: number, n: number): number[]",
@@ -65,14 +100,17 @@
   },
   "semantics": {
     "summary": "Random numbers from the distribution of the Wilcoxon signed rank statistic.\nEquivalent to R's `rsignrank()`.",
-    "details": [],
+    "details": [
+      "Invalid parameters yield NaN values in the returned array rather than an exception.",
+      "Missing values (null) for nn or n are converted to NaN before validation.",
+      "The sample size n must be strictly less than 2^27; larger values throw a RangeError.",
+      "Results depend on the seed set by setSeed, so the example output is reproducible only after the same seed is set."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -83,25 +121,87 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the sample size n is 2^27 or larger",
+        "message": "n must be less than 2^27",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            134217728
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "nn",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of values",
+        "help": "Number of values to generate.",
+        "localized": {
+          "ja": {
+            "label": "生成する値の個数",
+            "help": "生成する値の個数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Sample size",
+        "help": "Number of observations in the sample.",
+        "localized": {
+          "ja": {
+            "label": "標本サイズ",
+            "help": "標本の観測値の数。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

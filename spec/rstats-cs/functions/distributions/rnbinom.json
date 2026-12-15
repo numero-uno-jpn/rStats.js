@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Number of values to generate (fractions are truncated, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "size",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Target number of successes (dispersion parameter; need not be an integer).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -65,15 +65,18 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -82,15 +85,18 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -119,14 +125,18 @@
   },
   "semantics": {
     "summary": "Random numbers from the negative binomial distribution. Equivalent to R's `rnbinom()`.",
-    "details": [],
+    "details": [
+      "Exactly one of options.prob and options.mu must be given; the two options select the success-probability and mean parameterisations.",
+      "A fractional n is truncated to an integer count, as in R.",
+      "size is the dispersion parameter and does not have to be an integer.",
+      "Invalid parameter values produce NaN entries in the returned array rather than an exception.",
+      "Results depend on the random-number state set by setSeed, so the example output is reproducible only after seeding."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -137,25 +147,148 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "neither prob nor mu is given",
+        "message": "specify exactly one of prob and mu",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            3,
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "both prob and mu are given",
+        "message": "specify exactly one of prob and mu",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            3,
+            {
+              "prob": 0.5,
+              "mu": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of values",
+        "help": "Number of values to generate (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "生成する値の個数",
+            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Target successes",
+        "help": "Target number of successes (dispersion parameter; need not be an integer).",
+        "localized": {
+          "ja": {
+            "label": "目標成功回数",
+            "help": "目標の成功回数 (分散パラメータ。整数である必要はありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Success probability",
+        "localized": {
+          "ja": {
+            "label": "成功確率"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Mean",
+        "localized": {
+          "ja": {
+            "label": "平均"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

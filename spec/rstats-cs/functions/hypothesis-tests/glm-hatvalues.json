@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult",
             "description": "A fitted generalized linear model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): number[]",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "Diagonal of the hat matrix of the last weighted least squares step, for the rows of non-zero prior weight, for a\n`glm` fit. Equivalent to R's `hatvalues()`.",
-    "details": [],
+    "details": [
+      "The returned values are the diagonal of the hat matrix of the last weighted least squares step of the fit.",
+      "Only rows with non-zero prior weight are included, so the result can be shorter than the number of observations.",
+      "The function is documented as equivalent to R's hatvalues() for glm fits."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -66,23 +68,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted GLM",
+        "help": "A fitted generalized linear model.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ済みGLM"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

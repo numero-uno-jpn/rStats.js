@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Number of values to generate (fractions are truncated, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "prob",
@@ -41,17 +41,29 @@
             "required": true,
             "tsType": "number",
             "description": "Probability of success in each trial, in (0, 1].",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 1",
+                "message": "prob must be > 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, prob: number): number[]",
@@ -65,14 +77,17 @@
   },
   "semantics": {
     "summary": "Random numbers from the geometric distribution (number of failures before the first\nsuccess). Equivalent to R's `rgeom()`.",
-    "details": [],
+    "details": [
+      "Both arguments are converted with naNumber before use, so a non-numeric value is handled as NaN rather than as a separate type check.",
+      "Fractional n is truncated to an integer count, as in R.",
+      "The result is the number of failures before the first success, so the values are non-negative integers.",
+      "Invalid parameters yield NaN values in the returned array, as stated in @returns, instead of an exception."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -85,23 +100,66 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of values",
+        "help": "Number of values to generate (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "生成する値の個数",
+            "help": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "prob",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Success probability",
+        "help": "Probability of success in each trial, in (0, 1].",
+        "localized": {
+          "ja": {
+            "label": "成功確率",
+            "help": "各試行での成功確率 ((0, 1] の範囲)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

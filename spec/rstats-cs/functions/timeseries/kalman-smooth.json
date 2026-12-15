@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Observed time series to smooth.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "mod",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "StateSpaceModel",
             "description": "State-space model with transition, observation, and covariance matrices.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,7 +68,35 @@
                 "required": false,
                 "tsType": "-1 | 0",
                 "default": 0,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nit must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == -1 or value == 0",
+                    "message": "options.nit must be one of -1, 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -76,8 +104,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -105,14 +131,17 @@
   },
   "semantics": {
     "summary": "The fixed-interval smoothed states and their variances (Durbin and Koopman's backward recursion). Equivalent to R's\n`KalmanSmooth()`.",
-    "details": [],
+    "details": [
+      "Returns the fixed-interval smoothed state estimates and their variances, computed by Durbin and Koopman's backward recursion.",
+      "The model must supply the fields T, Z, h, V, a, P and Pn, and their matrix and vector shapes must agree with one another.",
+      "The observed series is passed through naNumbers before use, so missing values are handled as NA.",
+      "options.nit accepts only -1 or 0; when omitted it takes the default 0."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -126,25 +155,190 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.nit is given a value other than -1 or 0",
+        "message": "nit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              0.8,
+              1.9,
+              2.2
+            ],
+            {
+              "T": [
+                [
+                  1
+                ]
+              ],
+              "Z": [
+                1
+              ],
+              "h": 0.5,
+              "V": [
+                [
+                  0.3
+                ]
+              ],
+              "a": [
+                1.2
+              ],
+              "P": [
+                [
+                  2
+                ]
+              ],
+              "Pn": [
+                [
+                  2
+                ]
+              ]
+            },
+            {
+              "nit": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the model matrices and vectors have inconsistent shapes",
+        "message": "inconsistent",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              0.8
+            ],
+            {
+              "T": [
+                [
+                  1
+                ]
+              ],
+              "Z": [
+                1,
+                2
+              ],
+              "h": 0.5,
+              "V": [
+                [
+                  0.3
+                ]
+              ],
+              "a": [
+                1.2
+              ],
+              "P": [
+                [
+                  2
+                ]
+              ],
+              "Pn": [
+                [
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observed series",
+        "help": "Observed time series to smooth.",
+        "localized": {
+          "ja": {
+            "label": "観測系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "mod",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "State-space model",
+        "help": "State-space model with transition, observation, and covariance matrices.",
+        "localized": {
+          "ja": {
+            "label": "状態空間モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nit",
+        "widget": "select",
+        "order": 3,
+        "label": "Initialisation index",
+        "localized": {
+          "ja": {
+            "label": "初期化インデックス"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

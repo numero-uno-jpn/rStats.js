@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MleFit",
             "description": "Result returned by {@link mle}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: MleFit): { names: string[]; estimate: number[]; stdError: number[]; m2logL: number; warnings: string[]; }",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. Equivalent\nto `stats4::summary()` in R. For an mle fit.",
-    "details": [],
+    "details": [
+      "The result reports the estimates and standard errors of the free parameters only, together with -2 logLik.",
+      "The result also carries a warnings array of strings.",
+      "The fit argument must be the MleFit value returned by mle()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +71,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted MLE model",
+        "help": "Result returned by {@link mle}.",
+        "localized": {
+          "ja": {
+            "label": "mle の当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

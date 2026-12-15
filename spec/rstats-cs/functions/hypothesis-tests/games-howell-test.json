@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric response values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group label for each response value.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample, g: readonly GroupLabel[]): PMCMRResult",
@@ -65,14 +65,16 @@
   },
   "semantics": {
     "summary": "Games-Howell all-pairs test of means with Welch's standard errors and degrees of freedom. Equivalent to\n`PMCMRplus::gamesHowellTest()` in R.",
-    "details": [],
+    "details": [
+      "The response values in x are passed through naNumbers before the test is computed.",
+      "The test uses Welch's standard errors and degrees of freedom for each pairwise comparison of group means.",
+      "The returned pValue is a matrix with one row for each group after the first and one column for each group before the last; cells with no comparison are NaN, as in the example (the diagonal and the cell above it)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,23 +90,64 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Numeric response values.",
+        "localized": {
+          "ja": {
+            "label": "応答値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group label for each response value.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

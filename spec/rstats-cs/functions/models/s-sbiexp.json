@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Predictor values, typically time.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "A1",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Amplitude of the first exponential component.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lrc1",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log rate constant of the first exponential component.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "A2",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Amplitude of the second exponential component.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lrc2",
@@ -98,17 +98,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log rate constant of the second exponential component.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: number | readonly number[], A1: number, lrc1: number, A2: number, lrc2: number): SelfStartValue",
@@ -122,14 +122,15 @@
   },
   "semantics": {
     "summary": "The biexponential model A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input) with its gradient. Equivalent to R's\n`SSbiexp()`.",
-    "details": [],
+    "details": [
+      "The model value is A1 exp(-exp(lrc1) input) + A2 exp(-exp(lrc2) input), so the rate constants are exp(lrc1) and exp(lrc2).",
+      "For an array input, the value is computed elementwise, as the example SSbiexp([0, 1, 5], 4, 0, 1.5, -2).value shows: [5.5, 2.7817, 0.78941]."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,23 +146,127 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Input values",
+        "help": "Predictor values, typically time.",
+        "localized": {
+          "ja": {
+            "label": "入力値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "A1",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Amplitude 1",
+        "help": "Amplitude of the first exponential component.",
+        "localized": {
+          "ja": {
+            "label": "振幅 1"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lrc1",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Log rate constant 1",
+        "help": "Log rate constant of the first exponential component.",
+        "localized": {
+          "ja": {
+            "label": "対数速度定数 1"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "A2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Amplitude 2",
+        "help": "Amplitude of the second exponential component.",
+        "localized": {
+          "ja": {
+            "label": "振幅 2"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lrc2",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Log rate constant 2",
+        "help": "Log rate constant of the second exponential component.",
+        "localized": {
+          "ja": {
+            "label": "対数速度定数 2"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(x: number[]) => number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -70,19 +74,32 @@
                   "Richardson",
                   "simple"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"Richardson\"",
+                    "message": "options.method must be one of \"Richardson\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "eps",
@@ -91,18 +108,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "d",
@@ -111,18 +129,19 @@
                 "tsType": "number",
                 "default": 0.0001,
                 "description": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "zeroTol",
@@ -130,17 +149,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (+ eps)\nis 0 (numDeriv's values; a step of 0 is an error).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r",
@@ -149,18 +169,42 @@
                 "tsType": "number",
                 "default": 4,
                 "description": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value <= 512",
+                    "message": "options.r must be <= 512",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.r must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -188,14 +232,18 @@
   },
   "semantics": {
     "summary": "Hessian matrix of a scalar function of a vector, by Richardson extrapolation (Bates and Watts). Equivalent to\n`numDeriv::hessian(func, x)` in R.",
-    "details": [],
+    "details": [
+      "hessian always uses Richardson extrapolation, so the default d is 0.1 here rather than 1e-4.",
+      "The only accepted method is \"Richardson\"; \"simple\" is rejected, so the choice list offers only \"Richardson\". The testValue for options.method is the default because no non-default valid value exists for hessian.",
+      "options.eps applies to coordinates whose magnitude is below zeroTol; in other coordinates the step is d times |x|.",
+      "d or eps may be 0 provided no coordinate's step d|x| (+ eps) is 0; a zero step is an error.",
+      "The returned matrix is a number[][] of second partial derivatives evaluated at x."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -206,25 +254,237 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.method is null",
+        "message": "'arg' should be one of \"Richardson\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x[0] ** 2 * x[1] ** 2",
+            [
+              1,
+              2
+            ],
+            {
+              "method": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.method is given as a value other than \"Richardson\", such as \"simple\"",
+        "message": "hessian supports only method \"Richardson\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x[0] ** 2 * x[1] ** 2",
+            [
+              1,
+              2
+            ],
+            {
+              "method": "simple"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "func",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Scalar function",
+        "localized": {
+          "ja": {
+            "label": "スカラー関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Evaluation point",
+        "localized": {
+          "ja": {
+            "label": "評価点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 3,
+        "label": "Method",
+        "help": "`\"Richardson\"` (default) or `\"simple\"` (forward difference; not for `hessian`).",
+        "localized": {
+          "ja": {
+            "label": "方法",
+            "help": "`\"Richardson\"` (既定) または `\"simple\"` (前進差分です。`hessian` では使えません)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "Richardson",
+            "help": "Richardson extrapolation; the only method for hessian",
+            "localized": {
+              "ja": {
+                "help": "Richardson 外挿。hessian で使える唯一の方法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Near-zero step",
+        "help": "Step for \"simple\", and for coordinates near 0 in \"Richardson\". Default `1e-4`.",
+        "localized": {
+          "ja": {
+            "label": "0 付近のステップ",
+            "help": "\"simple\" のステップと、\"Richardson\" で 0 付近の座標に使うステップです。既定: `1e-4` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.d",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Relative initial step",
+        "help": "Relative initial step of \"Richardson\". Default `1e-4` (`0.1` for `hessian`).",
+        "localized": {
+          "ja": {
+            "label": "相対初期ステップ",
+            "help": "\"Richardson\" での相対的な初期ステップです。既定: `1e-4` (`hessian` の場合は `0.1`) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.zeroTol",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Near-zero threshold",
+        "help": "Coordinates with |x| below this get the step `eps` (none for 0 or a negative value). Default\n`sqrt(2.220446e-16 / 7e-7)`. In \"Richardson\", `d` or `eps` may be 0 as long as no coordinate's step d |x| (+ eps)\nis 0 (numDeriv's values; a step of 0 is an error).",
+        "localized": {
+          "ja": {
+            "label": "0 付近のしきい値",
+            "help": "|x| がこの値より小さい座標には、ステップ `eps` を使います (0 または負の値では使いません)。既定は `sqrt(2.220446e-16 / 7e-7)` です。\"Richardson\" では、どの座標のステップ d |x| (+ eps) も 0 にならない限り、`d` または `eps` は 0 でもかまいません (numDeriv の値です。ステップが 0 ならエラーです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Richardson iterations",
+        "help": "Number of halvings of the step (Richardson iterations), at most 512. Default `4`.",
+        "localized": {
+          "ja": {
+            "label": "Richardson 反復回数",
+            "help": "ステップを半分にする回数 (Richardson の反復) です。最大 512 です。既定: `4` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

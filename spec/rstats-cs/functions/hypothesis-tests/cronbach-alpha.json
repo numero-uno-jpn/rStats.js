@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "- An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[]): CronbachAlphaResult",
@@ -46,14 +46,18 @@
   },
   "semantics": {
     "summary": "Cronbach's alpha of a set of items, standardized alpha, Guttman's lambda 6 and the mean inter-item correlation,\nand alpha with each item dropped. Equivalent to `psych::alpha()` in R. It gives the `total` row and\n`alpha.drop$raw_alpha` of `alpha(x)` with its defaults (no missing values, no reversed items).\n\nAs psych, a constant item is deleted before all the quantities are computed, and `warnings` has \"Item =  had no\nvariance and was deleted but still is counted in the score\" (an unnamed matrix's column has no name); fewer than two\nitems that are not constant are an error. `warnings` also has \"Some items were negatively correlated with the first\nprincipal component and probably should be reversed. ...\" (with psych's line breaks) where a loading of the first\nprincipal component of the correlations is negative. The warnings of the functions psych calls are not included.",
-    "details": [],
+    "details": [
+      "Each row of x is one subject and each column is one item; the function needs at least two items and at least two subjects.",
+      "Missing values (NaN) and infinite values are rejected; no missing-value handling is offered.",
+      "A constant item is deleted before any quantity is computed, and the warning 'had no variance and was deleted' is recorded; at least two items must remain.",
+      "The warning about negatively correlated items is issued when a loading of the first principal component of the correlations is negative; psych's warnings from functions it calls are not included.",
+      "The returned rawAlpha equals psych's total raw_alpha and alpha.drop$raw_alpha with default settings, with no reversed items."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -67,25 +71,189 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x has fewer than two items (columns)",
+        "message": "needs at least two items",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x has fewer than two subjects (rows)",
+        "message": "needs at least two subjects",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fewer than two items remain after constant items are removed",
+        "message": "needs at least two items that are not constant",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a missing value (NaN)",
+        "message": "contains missing values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains an infinite value",
+        "message": "contains infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                {
+                  "$num": "Infinity"
+                }
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Item matrix",
+        "help": "- An n × k matrix (array of rows): k ≥ 2 items observed on n ≥ 2 subjects.",
+        "localized": {
+          "ja": {
+            "label": "項目行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

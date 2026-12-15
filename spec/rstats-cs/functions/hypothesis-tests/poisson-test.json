@@ -22,17 +22,40 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Number of events, or `[count1, count2]` to compare two rates.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "x must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +73,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 1,
                 "description": "Time base(s): one per count, positive and finite (R accepts 0 and returns NaN or Inf; an error here). Default `1` (or `[1, 1]`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.T must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r",
@@ -70,18 +106,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Hypothesized rate, or rate ratio for two samples (nonnegative). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.r must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -98,19 +147,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -119,18 +169,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the interval. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -156,14 +219,18 @@
   },
   "semantics": {
     "summary": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.",
-    "details": [],
+    "details": [
+      "The default time base is 1 for a single count and [1, 1] for two counts; a scalar T is applied to the counts only where the length check allows it, and an array T must have the same length as x.",
+      "For two samples, r is the hypothesized rate ratio; the test and interval are computed for the ratio of the two rates on their time bases.",
+      "The validation accepts r = 0, so the nonnegativity check is the operative bound even though the error message says 'positive'.",
+      "The confidence level is checked as an open interval (0, 1) before the closed-interval check runs, so the value 0 or 1 is rejected.",
+      "The alternative accepts the full names and unambiguous abbreviations; null is rejected and any other string not matching exactly one option is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -177,25 +244,379 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x has length other than 1 or 2",
+        "message": "incorrect length of 'x'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count in x is not a nonnegative integer",
+        "message": "'x' must be finite, nonnegative, and integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "T has a different length from x",
+        "message": "'x' and 'T' have incompatible length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              11,
+              23
+            ],
+            {
+              "T": [
+                800
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a time base in T is zero or negative",
+        "message": "'T' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            137,
+            {
+              "T": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "r is negative",
+        "message": "'r' must be a single positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            137,
+            {
+              "r": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is a string that does not match exactly one option",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            137,
+            {
+              "alternative": "up"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is 1, outside the open interval (0, 1)",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            137,
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is null",
+        "message": "'arg' must be NULL or a character vector: 'alternative' is null",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            137,
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Event count",
+        "help": "Number of events, or `[count1, count2]` to compare two rates.",
+        "localized": {
+          "ja": {
+            "label": "事象数",
+            "help": "事象の数、または 2 つの率を比べる `[count1, count2]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.T",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Time base",
+        "help": "Time base(s): one per count, positive and finite (R accepts 0 and returns NaN or Inf; an error here). Default `1` (or `[1, 1]`).",
+        "localized": {
+          "ja": {
+            "label": "時間基準",
+            "help": "時間の基準です。観測値ごとに 1 つで、正の有限値である必要があります (R は 0 を受け付け、NaN や Inf を返しますが、ここではエラーになります)。既定は `1` (または `[1, 1]`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Hypothesized rate",
+        "help": "Hypothesized rate, or rate ratio for two samples (nonnegative). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "仮説上の率",
+            "help": "仮説上の率です。2 標本の場合は率の比です (非負)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 4,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis (unambiguous abbreviations accepted). Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "対立仮説です (曖昧さのない省略形も受け付けます)。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Rate differs from the hypothesized value or ratio",
+            "localized": {
+              "ja": {
+                "help": "両側: 率が仮説値または比と異なる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Rate is less than the hypothesized value or ratio",
+            "localized": {
+              "ja": {
+                "help": "片側: 率が仮説値または比より小さい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Rate is greater than the hypothesized value or ratio",
+            "localized": {
+              "ja": {
+                "help": "片側: 率が仮説値または比より大きい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Unambiguous abbreviation of two.sided",
+            "localized": {
+              "ja": {
+                "help": "two.sided の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Unambiguous abbreviation of less",
+            "localized": {
+              "ja": {
+                "help": "less の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Unambiguous abbreviation of greater",
+            "localized": {
+              "ja": {
+                "help": "greater の省略形"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level of the interval. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "区間の信頼水準です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

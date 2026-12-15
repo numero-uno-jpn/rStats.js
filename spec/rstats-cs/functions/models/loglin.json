@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "ArrayTable | NestedTable",
             "description": "Contingency table, as an array or nested table.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "margin",
@@ -41,17 +53,40 @@
             "required": true,
             "tsType": "readonly (number | readonly (number | string)[] | string)[]",
             "description": "Margins defining the log-linear model, by dimension name or index.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "margin must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "margin must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +103,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Starting table (R's order, default all 1); zeros mark structural zeros, kept zero in the fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "eps",
@@ -87,18 +123,31 @@
                 "tsType": "number",
                 "default": 0.1,
                 "description": "Convergence bound on the largest absolute difference between observed and fitted margins (default 0.1).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.eps must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "iter",
@@ -107,18 +156,42 @@
                 "tsType": "number",
                 "default": 20,
                 "description": "Maximum number of iterations (default 20).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.iter must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.iter must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -144,14 +217,18 @@
   },
   "semantics": {
     "summary": "Fits a hierarchical log-linear model to a contingency table by iterative proportional fitting (Haberman 1972),\ngiven the margins to fit (the maximal terms, e.g. `[[\"A\", \"B\"], [\"A\", \"C\"]]` for [AB][AC]). Margins are names of\ndimensions or 1-based numbers, as in R. Equivalent to R's `loglin()`. It returns the fit and\nthe parameters (R's `fit = TRUE, param = TRUE`).\n\nThe iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`\n(0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and\nthe parameters NaN, as R's NA; a negative count is an error.",
-    "details": [],
+    "details": [
+      "The default starting table has all cells equal to 1; a zero in start is a structural zero and stays zero in the fitted table.",
+      "Iteration stops when the largest absolute difference between observed and fitted margins is below eps, or after iter cycles; the default eps of 0.1 is a deliberately loose bound, as in R.",
+      "A missing count (NaN) makes the statistics, the fit and the parameters NaN, as R's NA does.",
+      "Margins may be given by dimension name or by 1-based index; the constraint shown for margin covers the numeric form.",
+      "Example: loglin({ counts: [10, 20, 30, 40], dim: [2, 2], names: [\"A\", \"B\"] }, [[\"A\"], [\"B\"]]).lrt is about 0.80435 (the independence model)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -165,25 +242,306 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a count in the table is negative",
+        "message": "the counts must be non-negative numbers",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                -1,
+                2,
+                3,
+                4
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "A",
+                "B"
+              ]
+            },
+            [
+              [
+                "A"
+              ],
+              [
+                "B"
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the starting table has a different length from the table counts",
+        "message": "'start' and 'table' must be same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "A",
+                "B"
+              ]
+            },
+            [
+              [
+                "A"
+              ],
+              [
+                "B"
+              ]
+            ],
+            {
+              "start": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "eps is zero or negative",
+        "message": "'eps' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "A",
+                "B"
+              ]
+            },
+            [
+              [
+                "A"
+              ],
+              [
+                "B"
+              ]
+            ],
+            {
+              "eps": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "iter is not a positive integer",
+        "message": "'iter' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                10,
+                20,
+                30,
+                40
+              ],
+              "dim": [
+                2,
+                2
+              ],
+              "names": [
+                "A",
+                "B"
+              ]
+            },
+            [
+              [
+                "A"
+              ],
+              [
+                "B"
+              ]
+            ],
+            {
+              "iter": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "Contingency table, as an array or nested table.",
+        "localized": {
+          "ja": {
+            "label": "分割表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "margin",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Margins",
+        "help": "Margins defining the log-linear model, by dimension name or index.",
+        "localized": {
+          "ja": {
+            "label": "周辺"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Starting table",
+        "help": "Starting table (R's order, default all 1); zeros mark structural zeros, kept zero in the fit.",
+        "localized": {
+          "ja": {
+            "label": "開始表",
+            "help": "開始時の表です (R の順序、既定はすべて 1)。0 は構造的ゼロを表し、当てはめでも 0 のままです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.eps",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Convergence bound",
+        "help": "Convergence bound on the largest absolute difference between observed and fitted margins (default 0.1).",
+        "localized": {
+          "ja": {
+            "label": "収束境界",
+            "help": "観測された周辺と当てはめた周辺の差の絶対値の最大に対する収束の境界です (既定は 0.1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.iter",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations (default 20).",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "最大反復回数です (既定は 20)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

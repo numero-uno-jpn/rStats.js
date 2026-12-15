@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "CrrResult",
             "description": "Result of {@link crr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "cov1",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[] | undefined",
             "description": "New baseline covariate matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "cov2",
@@ -60,17 +60,17 @@
             "required": false,
             "tsType": "readonly (readonly number[])[] | undefined",
             "description": "New time-varying covariate matrix, when the fit used cov2.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CrrResult, cov1: readonly (readonly number[])[] | undefined, cov2?: readonly (readonly number[])[]): number[][]",
@@ -84,14 +84,18 @@
   },
   "semantics": {
     "summary": "Predict cumulative incidence from a Fine-Gray fit. Equivalent to `cmprsk::predict.crr()` in R.",
-    "details": [],
+    "details": [
+      "The first column of the result holds the failure times of the fit, and the remaining columns hold the predicted cumulative incidences.",
+      "cov1 is required when the fit has baseline covariates (more than zero columns in cov1 of the fit), and each of its rows must have the same number of columns as those covariates.",
+      "cov2 is required when the fit used cov2, and each of its rows must have the same number of columns as the fit's cov2 covariates.",
+      "When both cov1 and cov2 are used, they must have the same number of rows.",
+      "Entries of cov1 and cov2 are passed through naNumbers before the checks are made."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -102,25 +106,214 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the fit has baseline covariates but cov1 is undefined",
+        "message": "'cov1' is required by this fit",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "crr",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            {
+              "$undefined": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a row of cov1 has a different number of columns from the fit's baseline covariates",
+        "message": "'cov1' has the wrong number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "crr",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    1
+                  ],
+                  [
+                    0
+                  ],
+                  [
+                    2
+                  ]
+                ]
+              ]
+            },
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fine-Gray fit",
+        "help": "Result of {@link crr}.",
+        "localized": {
+          "ja": {
+            "label": "Fine-Gray 当てはめ結果",
+            "help": "{@link crr} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov1",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Baseline covariates",
+        "help": "New baseline covariate matrix.",
+        "localized": {
+          "ja": {
+            "label": "ベースライン共変量",
+            "help": "新しいベースライン共変量の行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov2",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Time-varying covariates",
+        "help": "New time-varying covariate matrix, when the fit used cov2.",
+        "localized": {
+          "ja": {
+            "label": "時間依存性共変量",
+            "help": "当てはめで cov2 を使った場合の、新しい時間依存性共変量の行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

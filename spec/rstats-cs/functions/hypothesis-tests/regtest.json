@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaResult | readonly number[]",
             "description": "Study effect estimates or a fitted meta-analysis model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "viOrOptions",
@@ -53,19 +53,20 @@
                   "rma",
                   "lm"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "predictor",
@@ -82,19 +83,20 @@
                   "sqrtni",
                   "sqrtninv"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ni",
@@ -102,17 +104,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+                "conditional": "predictor == \"ni\" or predictor == \"ninv\" or predictor == \"sqrtni\" or predictor == \"sqrtninv\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "retFit",
@@ -120,17 +123,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "conditional": "model == \"rma\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -139,18 +143,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "viOrOptions.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -183,19 +200,20 @@
                   "rma",
                   "lm"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "predictor",
@@ -212,19 +230,20 @@
                   "sqrtni",
                   "sqrtninv"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ni",
@@ -232,17 +251,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+                "conditional": "predictor == \"ni\" or predictor == \"ninv\" or predictor == \"sqrtni\" or predictor == \"sqrtninv\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "retFit",
@@ -250,17 +270,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+                "conditional": "model == \"rma\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -269,18 +290,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "maybeOptions.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -306,14 +340,16 @@
   },
   "semantics": {
     "summary": "Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.",
-    "details": [],
+    "details": [
+      "The level is in percent by default (95); as in metafor, a value in (0.5, 1) is read as a proportion and a value in (0, 0.5] as an alpha.",
+      "The fitted meta-regression is returned in the result's fit only when retFit is set and model is \"rma\".",
+      "The sample-size predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" need ni with one value per study; the default predictor \"sei\" does not use ni."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -327,25 +363,405 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fewer than two studies are supplied",
+        "message": "yi and vi must have equal lengths and at least two studies",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a study effect estimate is NA, NaN or infinite",
+        "message": "NA/NaN/Inf in foreign function call (arg 1)",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              {
+                "$num": "NaN"
+              },
+              0.3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "predictor is not one of the allowed values",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "predictor": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sample-size predictor is used without ni",
+        "message": "No sample size information available to use this predictor.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "predictor": "ni"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ni does not have one value per study",
+        "message": "ni must have one value per study",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "predictor": "ni",
+              "ni": [
+                10,
+                20
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Study estimates or model",
+        "help": "Study effect estimates or a fitted meta-analysis model.",
+        "localized": {
+          "ja": {
+            "label": "研究の効果量またはモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "viOrOptions",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Sampling variances or options",
+        "help": "Sampling variances, or the options when `x` is a fitted model.",
+        "localized": {
+          "ja": {
+            "label": "標本分散またはオプション"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.model",
+        "widget": "select",
+        "order": 3,
+        "label": "Regression model",
+        "help": "The regression model: \"rma\" (default, a meta-regression) or \"lm\" (a weighted linear regression).",
+        "localized": {
+          "ja": {
+            "label": "回帰モデル",
+            "help": "回帰モデルです: \"rma\" (既定。メタ回帰) または \"lm\" (重み付き線形回帰)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "rma",
+            "help": "Meta-regression model (default)",
+            "localized": {
+              "ja": {
+                "help": "メタ回帰モデル (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "lm",
+            "help": "Weighted linear regression",
+            "localized": {
+              "ja": {
+                "help": "重み付き線形回帰"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.predictor",
+        "widget": "select",
+        "order": 4,
+        "label": "Predictor",
+        "help": "The predictor: the standard error \"sei\" (default), the variance \"vi\", or from the sample sizes `ni`: \"ni\", \"ninv\"\n(1 / ni), \"sqrtni\" (the square root of ni) or \"sqrtninv\" (1 / sqrt(ni)).",
+        "localized": {
+          "ja": {
+            "label": "予測変数",
+            "help": "予測変数です: 標準誤差 \"sei\" (既定)、分散 \"vi\"、または標本サイズ `ni` からの \"ni\"、\"ninv\" (1 / ni)、\"sqrtni\" (ni の平方根)、\"sqrtninv\" (1 / sqrt(ni))。"
+          }
+        },
+        "choices": [
+          {
+            "value": "sei",
+            "help": "Standard error (default)",
+            "localized": {
+              "ja": {
+                "help": "標準誤差 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "vi",
+            "help": "Sampling variance",
+            "localized": {
+              "ja": {
+                "help": "標本分散"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ni",
+            "help": "Sample size",
+            "localized": {
+              "ja": {
+                "help": "標本サイズ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ninv",
+            "help": "Inverse sample size, 1 / ni",
+            "localized": {
+              "ja": {
+                "help": "標本サイズの逆数 (1 / ni)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sqrtni",
+            "help": "Square root of sample size",
+            "localized": {
+              "ja": {
+                "help": "標本サイズの平方根"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "sqrtninv",
+            "help": "Inverse square root of sample size, 1 / sqrt(ni)",
+            "localized": {
+              "ja": {
+                "help": "標本サイズ平方根の逆数 (1 / sqrt(ni))"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.ni",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Sample sizes",
+        "help": "The sample sizes of the studies, for the predictors \"ni\", \"ninv\", \"sqrtni\" and \"sqrtninv\" (as metafor's `ni`).",
+        "localized": {
+          "ja": {
+            "label": "標本サイズ",
+            "help": "研究の標本サイズです。予測変数 \"ni\"、\"ninv\"、\"sqrtni\"、\"sqrtninv\" に使います (metafor の `ni` と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.retFit",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Return fitted model",
+        "help": "Return the fitted meta-regression (model \"rma\") in the result's `fit`.",
+        "localized": {
+          "ja": {
+            "label": "当てはめたモデルを返す",
+            "help": "当てはめたメタ回帰 (モデル \"rma\") を結果の `fit` に返します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.level",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values (missing values are dropped).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample, g: readonly GroupLabel[]): PMCMRResult",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "Scheffé's all-pairs test for a one-way layout with normal errors and equal variances. Equivalent to\n`PMCMRplus::scheffeTest()` in R. The statistic is F = (x̄_i − x̄_j)² / (s² (1/n_i + 1/n_j)) / (k − 1) with the pooled\ns², and the p-value comes from F(k − 1, N − k). A group of one observation adds nothing to the pooled variance\n(R's result is NA there).",
-    "details": [],
+    "details": [
+      "Missing values (NaN) in `x` are dropped before the test; infinite values are rejected.",
+      "The pooled variance s² uses all groups with at least two observations; a group with a single observation adds nothing to it, and its comparisons return NA.",
+      "Groups are taken in the order of the sorted labels, and `pValue` is a k × k matrix whose diagonal and upper triangle are NaN.",
+      "Each pairwise p-value comes from the F(k − 1, N − k) distribution, where k is the number of groups and N the number of retained observations."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -86,25 +89,103 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a value in `x` is positive or negative infinity",
+        "message": "infinite values are not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values (missing values are dropped).",
+        "localized": {
+          "ja": {
+            "label": "反応値",
+            "help": "反応値です (欠測値は除かれます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

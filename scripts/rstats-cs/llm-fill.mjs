@@ -148,8 +148,12 @@ export function controlsOf(spec) {
     }
   };
   for (const ov of spec.contract.overloads) {
+    // an argument that takes either data or the options (zTest's y, rma's viOrOptions) lists the options too; its
+    // controls would repeat those of the last options-bearing argument, so only that one is expanded
+    const withOptions = (ov.arguments ?? []).filter((a) => Array.isArray(a.options) && a.options.length > 0);
+    const expanded = withOptions.at(-1);
     for (const a of ov.arguments ?? []) {
-      if (Array.isArray(a.options) && a.options.length > 0) walk(a.options, a.id, ov.id);
+      if (a === expanded) walk(a.options, a.id, ov.id);
       else add(a.id, a, "argument", ov.id);
     }
   }

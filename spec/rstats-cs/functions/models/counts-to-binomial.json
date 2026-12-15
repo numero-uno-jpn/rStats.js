@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Pairwise outcome-count table.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "levels",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly string[]",
             "description": "Ordered item or team labels corresponding to the rows and columns of `table`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(table: readonly (readonly number[])[], levels: readonly string[]): CountsToBinomialResult",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "The wins of each pair of players from a table of wins. The rows of the table are the winners, the columns the\nlosers. One row per pair i < j (in the order of the levels) that met at least once.\n\nEquivalent to `BradleyTerry2::countsToBinomial()` in R.",
-    "details": [],
+    "details": [
+      "Rows of `table` are the winners and columns the losers, so table[i][j] counts the wins of level i over level j.",
+      "The output has one row per pair i < j, in the order of `levels`, and only for pairs that met at least once.",
+      "`table` is normalised by naNumbers before the shape check, so its entries are handled as in the other rStats.js functions that use that helper.",
+      "The shape check compares `table` against the number of levels, so `table` must have one row per level and every row must have one entry per level."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -86,25 +89,130 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the table has a row count different from the number of levels",
+        "message": "the table must be square with one row per level",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a row of the table has a length different from the number of levels",
+        "message": "the table must be square with one row per level",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Pairwise win counts",
+        "help": "Pairwise outcome-count table.",
+        "localized": {
+          "ja": {
+            "label": "対戦結果の表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "levels",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Levels",
+        "help": "Ordered item or team labels corresponding to the rows and columns of `table`.",
+        "localized": {
+          "ja": {
+            "label": "水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

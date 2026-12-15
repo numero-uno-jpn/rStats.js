@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values (missing values are dropped).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "Contrasts as a levels × contrasts matrix (one row per group in the order of the sorted labels, one column per\ncontrast, each column summing to 0 as DescTools asks; not checked, as DescTools). Default: all pairwise differences.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -87,18 +88,31 @@
                 "tsType": "null | number",
                 "default": 0.95,
                 "description": "Confidence level of the simultaneous intervals, in (0, 1); `null` for p-values only (DescTools's NA). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -124,14 +138,18 @@
   },
   "semantics": {
     "summary": "Scheffé's simultaneous intervals and p-values for all pairwise differences or for given contrasts of the group means\nof a one-way layout. Equivalent to `DescTools::ScheffeTest()` in R. With R's `x`, `g`, `contrasts` and\n`conf.level`, for a contrast c the interval is Σ c_i x̄_i ∓ √((k − 1) F_{level}(k − 1, N − k)) √(MSE Σ c_i²/n_i), and the p-value of F = (estimate/se)²/(k − 1).\nDescTools's form for an `aov` fit with several terms is not included.",
-    "details": [],
+    "details": [
+      "Groups are the distinct labels of `g` in sorted order; the rows of `options.contrasts` correspond to these groups in that order.",
+      "Missing values (NaN) in `x` are dropped before the analysis; infinite values are rejected.",
+      "Each column of `options.contrasts` should sum to 0 as in DescTools; this is not checked, so non-zero sums are passed through to the computation.",
+      "Without `options.contrasts`, all pairwise differences between groups are used.",
+      "Passing `options.confLevel` as null returns p-values only and no intervals; the default confidence level is 0.95."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,25 +163,307 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the confidence level is 1 (not strictly between 0 and 1)",
+        "message": "'confLevel' must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the confidence level is NaN",
+        "message": "confLevel must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "confLevel": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response contains an infinite value",
+        "message": "infinite values are not allowed",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the contrasts matrix has a number of rows different from the number of groups (here 3 groups but 2 rows)",
+        "message": "'contrasts' must have one row per group (3) and at least one column",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "contrasts": [
+                [
+                  1
+                ],
+                [
+                  -1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the contrasts matrix has rows of different lengths",
+        "message": "'contrasts' must have one row per group (3) and at least one column",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "contrasts": [
+                [
+                  1
+                ],
+                [
+                  -1,
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values (missing values are dropped).",
+        "localized": {
+          "ja": {
+            "label": "反応値",
+            "help": "反応値です (欠測値は除かれます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+        "localized": {
+          "ja": {
+            "label": "群のラベル",
+            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Contrasts",
+        "help": "Contrasts as a levels × contrasts matrix (one row per group in the order of the sorted labels, one column per\ncontrast, each column summing to 0 as DescTools asks; not checked, as DescTools). Default: all pairwise differences.",
+        "localized": {
+          "ja": {
+            "label": "対比",
+            "help": "対比を、水準 × 対比の行列で指定します (1 行が 1 つの群に対応し、並びは並べ替えたラベルの順序です。1 列が 1 つの対比に対応し、各列の和は DescTools の要求どおり 0 とします。この条件は DescTools と同じく確認しません)。既定は、すべての 2 群の差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Confidence level",
+        "help": "Confidence level of the simultaneous intervals, in (0, 1); `null` for p-values only (DescTools's NA). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "同時信頼区間の信頼水準です。(0, 1) の範囲で指定します。p 値だけを求める場合は `null` です (DescTools の NA)。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

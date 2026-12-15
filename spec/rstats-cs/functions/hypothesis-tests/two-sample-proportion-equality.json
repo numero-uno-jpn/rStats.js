@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "the significance level",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "alpha must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "beta",
@@ -41,17 +53,29 @@
             "required": true,
             "tsType": "number",
             "description": "one minus the power",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value < 1",
+                "message": "beta must be > 0 and < 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "p1",
@@ -60,17 +84,29 @@
             "required": true,
             "tsType": "number",
             "description": "the response rate of the test drug",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "p1 must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "p2",
@@ -79,17 +115,29 @@
             "required": true,
             "tsType": "number",
             "description": "the response rate of the reference drug",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "p2 must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -98,17 +146,29 @@
             "required": true,
             "tsType": "number",
             "description": "the allocation ratio n1/n2",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0",
+                "message": "k must be > 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(alpha: number, beta: number, p1: number, p2: number, k: number): number",
@@ -122,14 +182,17 @@
   },
   "semantics": {
     "summary": "Sample size of the test of equality of two proportions (Chow, Shao and Wang 2003, sec. 4.2):\nn = (z_{1−α/2} + z_{1−β})² (p1 (1 − p1) + k p2 (1 − p2)) / (p1 − p2)², unrounded.\n\nEquivalent to `TrialSize::TwoSampleProportion.Equality()` in R.\n\nThe value is the size of group 1 with k = n1/n2 (the factor k p2 q2), as in TrialSize; group 2 has n / k.",
-    "details": [],
+    "details": [
+      "The returned value is the unrounded size of group 1 with k = n1/n2; group 2 has size n / k.",
+      "When p1 equals p2 the variance term is not zero but the denominator (p1 - p2)^2 is, so the result is Infinity.",
+      "alpha and beta are checked first, then p1 and p2, then k; each failing check throws on its own.",
+      "k must be positive and finite, so Infinity is rejected even though it is a positive number."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -140,25 +203,240 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "alpha is not strictly between 0 and 1",
+        "message": "'alpha' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0,
+            0.2,
+            0.65,
+            0.85,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "beta is not strictly between 0 and 1",
+        "message": "'beta' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            1,
+            0.65,
+            0.85,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "p1 is outside [0, 1]",
+        "message": "'p1' must be a probability in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            1.5,
+            0.85,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "p2 is outside [0, 1]",
+        "message": "'p2' must be a probability in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            0.65,
+            -0.1,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "k is zero, negative, or not finite",
+        "message": "'k' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            0.05,
+            0.2,
+            0.65,
+            0.85,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "alpha",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Significance level",
+        "help": "the significance level",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "beta",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Type II error rate",
+        "help": "one minus the power",
+        "localized": {
+          "ja": {
+            "label": "第二種過誤率",
+            "help": "1 − 検出力"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "p1",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Response rate, test drug",
+        "help": "the response rate of the test drug",
+        "localized": {
+          "ja": {
+            "label": "試験薬の奏効率",
+            "help": "試験薬の奏効率"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "p2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Response rate, reference drug",
+        "help": "the response rate of the reference drug",
+        "localized": {
+          "ja": {
+            "label": "対照薬の奏効率",
+            "help": "対照薬の奏効率"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Allocation ratio n1/n2",
+        "help": "the allocation ratio n1/n2",
+        "localized": {
+          "ja": {
+            "label": "割付比 n1/n2",
+            "help": "割付比 n1/n2"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

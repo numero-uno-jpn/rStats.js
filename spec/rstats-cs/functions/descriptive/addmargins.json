@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "TableInput",
             "description": "Contingency table to augment with marginal totals.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,41 @@
                 "required": false,
                 "tsType": "number | readonly (number | string)[] | string",
                 "description": "The dimensions to add a margin to, in order (names or 1-based numbers). Default: all of them.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.margin must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.margin must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fun",
@@ -67,17 +91,18 @@
                 "required": false,
                 "tsType": "(values: number[]) => number",
                 "description": "The function of each margin, of the values along the dimension. Default: the sum.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "name",
@@ -86,18 +111,19 @@
                 "tsType": "string",
                 "default": "Sum",
                 "description": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -123,14 +149,16 @@
   },
   "semantics": {
     "summary": "The table with margins added: a level `\"Sum\"` on each given dimension holding the sums over it, one dimension after\nanother (so with two the corner holds the total). Equivalent to R's `addmargins()`. One function serves all the margins.",
-    "details": [],
+    "details": [
+      "Without options.margin, a margin is added along every dimension, processed in order; with two dimensions the corner cell holds the grand total.",
+      "The margin level name defaults to \"Sum\"; when options.fun is given, its name may be used instead, as in R.",
+      "In the example, the table with dim [3, 2] gains a \"Sum\" level on each dimension, giving a result with dim [4, 3] and counts [3, 4, 5, 12, 4, 1, 0, 5, 7, 5, 5, 17]."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -144,25 +172,193 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an unknown key is present in the table argument",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                1
+              ],
+              "dim": [
+                1
+              ],
+              "names": [
+                "a"
+              ],
+              "levels": [
+                [
+                  "x"
+                ]
+              ],
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unknown option name is given in options",
+        "message": "unknown option 'bogus' for addmargins",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "counts": [
+                3,
+                4,
+                5,
+                4,
+                1,
+                0
+              ],
+              "dim": [
+                3,
+                2
+              ],
+              "names": [
+                "a",
+                "b"
+              ],
+              "levels": [
+                [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                [
+                  "p",
+                  "q"
+                ]
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "Contingency table to augment with marginal totals.",
+        "localized": {
+          "ja": {
+            "label": "分割表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.margin",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Margin dimensions",
+        "help": "The dimensions to add a margin to, in order (names or 1-based numbers). Default: all of them.",
+        "localized": {
+          "ja": {
+            "label": "周辺の次元",
+            "help": "周辺を加える次元です。順に処理します (名前または 1 始まりの番号)。既定はすべての次元です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fun",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Margin function",
+        "help": "The function of each margin, of the values along the dimension. Default: the sum.",
+        "localized": {
+          "ja": {
+            "label": "周辺の関数",
+            "help": "各周辺に使う関数です。その次元に沿った値に適用します。既定は和です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.name",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Margin level name",
+        "help": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R).",
+        "localized": {
+          "ja": {
+            "label": "周辺の水準名",
+            "help": "周辺の水準名です。既定は `\"Sum\"` で、R と同じく `fun` の名前になる場合もあります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

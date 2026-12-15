@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric response values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group label for each response; the first group is the control.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
                 "default": "single-step",
                 "description": "`\"single-step\"` (simultaneous normal probabilities, the default) or a `pAdjust` method.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -97,19 +98,20 @@
                   "l",
                   "g"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -135,14 +137,17 @@
   },
   "semantics": {
     "summary": "Dunn's many-to-one test of mean ranks against the control (the first group). Equivalent to\n`PMCMRplus::kwManyOneDunnTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the p-values are the\nexact simultaneous normal probabilities (R approximates them by randomised integration).",
-    "details": [],
+    "details": [
+      "The first group in g is the control; the result p-values have one row per non-control group, in order of first appearance.",
+      "With pAdjustMethod \"single-step\" (the default) the p-values are exact simultaneous normal probabilities; R approximates the same quantities by randomised integration.",
+      "With any other pAdjustMethod value, the p-values are unadjusted Dunn p-values adjusted by that pAdjust method.",
+      "Missing values in x are converted by naNumbers before testing."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -156,25 +161,356 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "alternative is null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8,
+              2.9,
+              3.1,
+              3.6,
+              4,
+              4.4,
+              5.2
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "c",
+              "c",
+              "c"
+            ],
+            {
+              "alternative": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alternative is a string that matches none of the allowed alternatives",
+        "message": "invalid alternative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8,
+              2.9,
+              3.1,
+              3.6,
+              4,
+              4.4,
+              5.2
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "c",
+              "c",
+              "c"
+            ],
+            {
+              "alternative": "both"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a field name that is not known to kwManyOneDunnTest",
+        "message": "unknown option 'foo' for kwManyOneDunnTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8,
+              2.9,
+              3.1,
+              3.6,
+              4,
+              4.4,
+              5.2
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "c",
+              "c",
+              "c"
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "pAdjustMethod is given as null",
+        "message": "pAdjustMethod",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8,
+              2.9,
+              3.1,
+              3.6,
+              4,
+              4.4,
+              5.2
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "b",
+              "b",
+              "b",
+              "c",
+              "c",
+              "c"
+            ],
+            {
+              "pAdjustMethod": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Numeric response values.",
+        "localized": {
+          "ja": {
+            "label": "応答値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group label for each response; the first group is the control.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pAdjustMethod",
+        "widget": "union-input",
+        "order": 3,
+        "label": "P-value adjustment",
+        "help": "`\"single-step\"` (simultaneous normal probabilities, the default) or a `pAdjust` method.",
+        "localized": {
+          "ja": {
+            "label": "p値の調整方法",
+            "help": "`\"single-step\"` (既定。同時正規確率) または `pAdjust` の調整方法です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "select",
+        "order": 4,
+        "label": "Alternative hypothesis",
+        "help": "Alternative hypothesis for each group against the control. Default `\"two.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "各群を対照群と比べる際の対立仮説です。既定は `\"two.sided\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "two.sided",
+            "help": "Each group differs from the control, in either direction.",
+            "localized": {
+              "ja": {
+                "help": "各群が対照群と両方向に異なるかを検定します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "less",
+            "help": "Each group's mean rank is less than the control's.",
+            "localized": {
+              "ja": {
+                "help": "各群の平均順位が対照群より小さいかを検定します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "greater",
+            "help": "Each group's mean rank is greater than the control's.",
+            "localized": {
+              "ja": {
+                "help": "各群の平均順位が対照群より大きいかを検定します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "two",
+            "help": "Abbreviation of two.sided.",
+            "localized": {
+              "ja": {
+                "help": "two.sided の略記です。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "l",
+            "help": "Abbreviation of less.",
+            "localized": {
+              "ja": {
+                "help": "less の略記です。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "g",
+            "help": "Abbreviation of greater.",
+            "localized": {
+              "ja": {
+                "help": "greater の略記です。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

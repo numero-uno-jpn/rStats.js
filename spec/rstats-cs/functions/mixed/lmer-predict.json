@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "The object returned by {@link lmer } (not a copy of it).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of\nthe fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "reForm",
@@ -66,17 +67,18 @@
                 "required": false,
                 "tsType": "false | null | string",
                 "description": "Which random-effects terms to include (R's `re.form`): `undefined` or `null` all of them (default); `false`,\n`\"~0\"` or `\"~ 0\"` none (the population-level prediction); a one-sided formula such as `\"~ (1 | g)\"` those written\nin it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns\nfor that factor; a term may have fewer columns than the fit's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "allowNewLevels",
@@ -85,18 +87,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Whether a level of a grouping factor not in the fit, or a missing grouping value, is allowed (default `false`, an\nerror): that term then adds 0 for the row (the population level for that term). R's `allow.new.levels`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "randomOnly",
@@ -105,18 +108,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Whether to predict the random part only, without the fixed effects and the offset (default `false`; R's `random.only`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -129,19 +133,20 @@
                   "link",
                   "response"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seFit",
@@ -150,18 +155,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Whether to return the standard errors (default `false`; R's `se.fit`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -186,14 +192,18 @@
   },
   "semantics": {
     "summary": "Predictions of a linear mixed model fitted by {@link lmer }, at the rows of the fit or at new data, with all, some\nor none of the random-effects terms, optionally with their standard errors. Equivalent to `lme4::predict()` in R.\n\nThe prediction of a row is x'β̂ + Σ z'b̂ over the selected terms, x built from the row as the fit built its\nfixed-effects matrix (its terms, contrasts, factor levels and dropped columns) and b̂ the conditional mode of the\nrow's level. A missing value in a variable gives NaN for its row; a factor level of the fixed part that the fit did\nnot have is the RangeError `factor <name> has new level <value>` (R: `non-conformable arguments`). The standard\nerrors are those of the conditional covariance σ² A K⁻¹ A' of (b, β) at θ̂ (Henderson's equations), computed\ncorrectly also where lme4's are wrong (crossed grouping factors, some `reForm` subsets).",
-    "details": [],
+    "details": [
+      "The prediction of a row is x'β̂ plus the sum of z'b̂ over the selected random-effects terms, where x is built from the row as the fit built its fixed-effects matrix.",
+      "A missing value in a variable gives NaN for its row.",
+      "With randomOnly set to true, the fixed effects and the offset are left out of the prediction.",
+      "With allowNewLevels set to true, a term whose grouping level is new or missing adds 0 for that row.",
+      "The standard errors come from the conditional covariance σ² A K⁻¹ A' of (b, β) at θ̂, computed by Henderson's equations."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -207,25 +217,371 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options is not a plain object (for example a string)",
+        "message": "options must be an object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    9.8,
+                    10.4,
+                    10.1,
+                    12.3,
+                    12.9,
+                    12,
+                    8.1,
+                    7.6,
+                    8.4
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            "bad"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a name that lmerPredict does not know",
+        "message": "unknown option 'foo' for lmerPredict",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    9.8,
+                    10.4,
+                    10.1,
+                    12.3,
+                    12.9,
+                    12,
+                    8.1,
+                    7.6,
+                    8.4
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newdata has a factor level of the fixed part that the fit did not have",
+        "message": "factor f has new level r",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ f + (1 | g)",
+                {
+                  "y": [
+                    9.8,
+                    10.4,
+                    10.1,
+                    12.3,
+                    12.9,
+                    12,
+                    8.1,
+                    7.6,
+                    8.4
+                  ],
+                  "f": [
+                    "p",
+                    "q",
+                    "p",
+                    "q",
+                    "p",
+                    "q",
+                    "p",
+                    "q",
+                    "p"
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "f": [
+                  "r"
+                ],
+                "g": [
+                  "a"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The object returned by {@link lmer } (not a copy of it).",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link lmer} が返したオブジェクトです (そのコピーではありません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "New data",
+        "help": "The rows to predict: a data frame with the columns of the fit's data that the prediction uses (the variables of\nthe fixed-effects part and of the selected random-effects terms; not the response). Default: the rows of the fit.",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "予測する行です: 予測に使う、当てはめのデータの列をもつデータフレームです (固定効果の部分と、選ばれた変量効果の項の変数です。応答変数は含みません)。\n既定は当てはめの行です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reForm",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Random-effects terms",
+        "help": "Which random-effects terms to include (R's `re.form`): `undefined` or `null` all of them (default); `false`,\n`\"~0\"` or `\"~ 0\"` none (the population-level prediction); a one-sided formula such as `\"~ (1 | g)\"` those written\nin it (its fixed part is ignored). Its grouping factors must be the fit's and its columns among the fit's columns\nfor that factor; a term may have fewer columns than the fit's.",
+        "localized": {
+          "ja": {
+            "label": "変量効果の項",
+            "help": "含める変量効果の項です (R の `re.form`)。`undefined` または `null` の場合はすべて (既定) です。`false`、`\"~0\"`、または `\"~ 0\"` の場合は、\nどれも含めません (母集団の水準の予測)。`\"~ (1 | g)\"` のような片側の式の場合は、その式に書かれた項です (固定効果の部分は無視されます)。\nその式のグループ化因子は当てはめのものでなければならず、その列は、その因子について当てはめの列に含まれていなければなりません。\n項の列は、当てはめより少なくても構いません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowNewLevels",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Allow new levels",
+        "help": "Whether a level of a grouping factor not in the fit, or a missing grouping value, is allowed (default `false`, an\nerror): that term then adds 0 for the row (the population level for that term). R's `allow.new.levels`.",
+        "localized": {
+          "ja": {
+            "label": "新しい水準を許す",
+            "help": "当てはめにない水準、またはグループ化因子の欠測値を許すかどうかです (既定は `false` で、エラーになります)。\nその項は、その行に対して 0 を加えます (その項について母集団の水準に当たります)。R の `allow.new.levels` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.randomOnly",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Random part only",
+        "help": "Whether to predict the random part only, without the fixed effects and the offset (default `false`; R's `random.only`).",
+        "localized": {
+          "ja": {
+            "label": "変量効果のみ",
+            "help": "変量効果の部分だけを予測するかどうかです。固定効果とオフセットは含みません (既定は `false`。R の `random.only`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 6,
+        "label": "Prediction type",
+        "help": "`\"link\"` (default) or `\"response\"`: for lmer both give the same values, as in R.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"link\"` (既定) または `\"response\"` です。lmer では、R と同じく、どちらも同じ値になります。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Linear predictor scale (default)",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Response scale; same values for lmer",
+            "localized": {
+              "ja": {
+                "help": "応答の尺度（lmer では同じ値）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seFit",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Standard errors",
+        "help": "Whether to return the standard errors (default `false`; R's `se.fit`).",
+        "localized": {
+          "ja": {
+            "label": "標準誤差",
+            "help": "標準誤差を返すかどうかです (既定は `false`。R の `se.fit`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

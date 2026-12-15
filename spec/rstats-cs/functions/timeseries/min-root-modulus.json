@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(c: readonly number[]): number",
@@ -46,14 +46,18 @@
   },
   "semantics": {
     "summary": "The roots' smallest modulus of 1 + c_1 z + ... + c_k z^k (Infinity for a constant). As R's\n`min(Mod(polyroot(c(1, c))))`, a multiple root (to working precision) counts with the modulus of its centre, which\nis accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count\nas one, as in R. Not an R function.",
-    "details": [],
+    "details": [
+      "The polynomial is 1 + c[0] z + c[1] z² + ... with c[0] the coefficient of z, so c lists the coefficients after the constant term.",
+      "For a constant polynomial the result is Infinity, since there are no roots.",
+      "A multiple root, to working precision, is counted once with the modulus of its centre, so a double root whose computed roots scatter by about 1e-8 still gives an accurate value.",
+      "Two roots closer than about 1e-7 are treated as one root, as in R's min(Mod(polyroot(c(1, c)))).",
+      "The function is not an R function; it reproduces the R expression's results."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -66,23 +70,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "c",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Polynomial coefficients",
+        "help": "Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.",
+        "localized": {
+          "ja": {
+            "label": "多項式の係数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

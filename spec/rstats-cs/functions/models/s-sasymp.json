@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Predictor values.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Asym",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Horizontal asymptote as the predictor increases.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "R0",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Model response at input equal to zero.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lrc",
@@ -79,17 +79,17 @@
             "required": true,
             "tsType": "number",
             "description": "Log rate constant controlling the approach to the asymptote.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: number | readonly number[], Asym: number, R0: number, lrc: number): SelfStartValue",
@@ -103,14 +103,16 @@
   },
   "semantics": {
     "summary": "The asymptotic regression model Asym + (R0 - Asym) exp(-exp(lrc) input) with its gradient. Equivalent to R's\n`SSasymp()`.",
-    "details": [],
+    "details": [
+      "The model is Asym + (R0 - Asym) * exp(-exp(lrc) * input), so exp(lrc) is the rate constant and lrc is its logarithm.",
+      "A scalar or an array of input values is accepted; the result is evaluated element by element, as in the example SSasymp([0, 1, 10], 3, -2, -1).value, which gives [-2, -0.461, 2.8737].",
+      "The validation lines only pass each argument through naNumber or naNumbers; no range or integrality checks on the parameters are stated in the material."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -126,23 +128,106 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Predictor values",
+        "help": "Predictor values.",
+        "localized": {
+          "ja": {
+            "label": "入力値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Asym",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Asymptote",
+        "help": "Horizontal asymptote as the predictor increases.",
+        "localized": {
+          "ja": {
+            "label": "漸近値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "R0",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Response at zero",
+        "help": "Model response at input equal to zero.",
+        "localized": {
+          "ja": {
+            "label": "入力ゼロ時の応答"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lrc",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Log rate constant",
+        "help": "Log rate constant controlling the approach to the asymptote.",
+        "localized": {
+          "ja": {
+            "label": "対数速度定数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

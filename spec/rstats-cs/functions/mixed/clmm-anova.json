@@ -23,7 +23,22 @@
             "rest": true,
             "tsType": "OrdinalLikelihoodFit[]",
             "description": "Two or more fits of {@link clmm} or clm.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 2",
+                "message": "fits must be >= 2",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -31,10 +46,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(...fits: OrdinalLikelihoodFit[]): ClmAnovaResult",
@@ -48,14 +60,17 @@
   },
   "semantics": {
     "summary": "Likelihood-ratio tests of nested cumulative link (mixed) models, sorted by the number of parameters. Equivalent to\nR's `ordinal::anova.clmm()`.",
-    "details": [],
+    "details": [
+      "The minimum of 2 applies to the number of fits passed, not to each fit; each fit must be a clmm or clm result.",
+      "The fits are sorted by their number of parameters before the likelihood-ratio tests are computed, so they can be passed in any order.",
+      "The fits are expected to be nested models; the test compares each model with the next one in the sorted order.",
+      "The returned table has the columns no.par, AIC, logLik, LR.stat, df and Pr(>Chisq)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,25 +84,96 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fewer than two fits are passed",
+        "message": "clmmAnova needs two or more fits",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clmm",
+              "args": [
+                "y ~ 1 + (1 | s)",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi"
+                  ],
+                  "s": [
+                    "s1",
+                    "s2",
+                    "s1",
+                    "s2",
+                    "s1",
+                    "s2"
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Fitted models",
+        "help": "Two or more fits of {@link clmm} or clm.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clmm} または clm の 2 つ以上の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

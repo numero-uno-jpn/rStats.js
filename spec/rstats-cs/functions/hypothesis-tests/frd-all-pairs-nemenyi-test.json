@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[]): PMCMRResult",
@@ -54,7 +54,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -62,7 +65,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -72,7 +74,10 @@
             "type": "label-vector",
             "required": true,
             "tsType": "readonly GroupLabel[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -80,7 +85,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -90,7 +94,10 @@
             "type": "label-vector",
             "required": true,
             "tsType": "readonly GroupLabel[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -98,7 +105,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -117,14 +123,18 @@
   },
   "semantics": {
     "summary": "Nemenyi's all-pairs comparison of mean ranks after a Friedman test (Nemenyi, Wilcoxon and Wilcox). Equivalent to\n`PMCMRplus::frdAllPairsNemenyiTest()` in R. The statistic is q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) with p-values from the\nstudentized range (k means, infinite df).\nNemenyi's all-pairs test from long data: responses, group labels and block labels (each combination once).",
-    "details": [],
+    "details": [
+      "The statistic is q = |R̄_i − R̄_j| / √(k(k + 1)/(12b)), where R̄ are the mean ranks of the k groups over b blocks, and p-values come from the studentized range distribution with k means and infinite degrees of freedom.",
+      "In the matrix form (sig-01) the rows are blocks and the groups are labelled \"1\", \"2\", ... in column order.",
+      "In the long form (sig-02) each group and block combination must occur once; the responses, group labels and block labels are given as parallel arrays.",
+      "The input y is passed through naNumbers, so non-numeric entries are converted to NaN before the test is computed.",
+      "As in the example, the pValue result is a matrix in which cells that do not correspond to a group pair are NaN."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -140,23 +150,82 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
+        "localized": {
+          "ja": {
+            "label": "データ行列",
+            "help": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "groups",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "blocks",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Block labels",
+        "localized": {
+          "ja": {
+            "label": "ブロックラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

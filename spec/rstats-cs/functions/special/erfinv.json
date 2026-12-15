@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Value in [-1, 1] whose error-function inverse is returned.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= -1 and value <= 1",
+                "message": "y must be >= -1 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: number): number",
@@ -46,14 +58,16 @@
   },
   "semantics": {
     "summary": "Inverse of the error function: the x with erf(x) = y, for -1 <= y <= 1 (NaN outside).\nEquivalent to `pracma::erfinv()` in R. Unlike pracma, it is accurate for small |y| (pracma's\n`qnorm((1 + y) / 2)` loses it: `erfinv(1e-300)` is -0 there).",
-    "details": [],
+    "details": [
+      "Values of y outside [-1, 1] yield NaN rather than an exception.",
+      "Unlike pracma::erfinv(), which computes qnorm((1 + y) / 2), the result stays accurate for small |y|; for example erfinv(1e-300) is not -0.",
+      "Example: erfinv(0.5) returns 0.4769362762044699."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -66,23 +80,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Input value",
+        "help": "Value in [-1, 1] whose error-function inverse is returned.",
+        "localized": {
+          "ja": {
+            "label": "入力値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

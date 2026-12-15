@@ -23,7 +23,22 @@
             "rest": true,
             "tsType": "(DataFrame | MissingVector)[]",
             "description": "Data frames (objects of equal-length columns) or arrays, all with the same number of rows.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "args must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -31,10 +46,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(...args: (DataFrame | MissingVector)[]): boolean[]",
@@ -48,14 +60,16 @@
   },
   "semantics": {
     "summary": "Which rows have no missing value. Equivalent to R's `complete.cases()`. One boolean per row, true when no column\nof any argument is missing (`null`, or `NaN` in a numeric column) in that row.",
-    "details": [],
+    "details": [
+      "The result has one entry per row, and all arguments must share the same row count.",
+      "A value counts as missing when it is null in any column, or NaN in a numeric column.",
+      "Data frames and plain arrays can be mixed, and each one contributes all of its columns or its elements to the row test."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "boolean-vector",
@@ -66,25 +80,87 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no argument is given, so the number of cases cannot be determined",
+        "message": "no input has determined the number of cases",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": []
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "two arguments have different numbers of rows",
+        "message": "not all arguments have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "args",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Data inputs",
+        "help": "Data frames (objects of equal-length columns) or arrays, all with the same number of rows.",
+        "localized": {
+          "ja": {
+            "label": "入力データ",
+            "help": "データフレーム (同じ長さの列からなるオブジェクト) または配列で、すべて行数が同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

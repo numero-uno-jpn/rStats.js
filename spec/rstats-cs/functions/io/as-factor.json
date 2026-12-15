@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFileResult",
             "description": "- a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -73,19 +74,20 @@
                   "values",
                   "labels"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -113,14 +115,17 @@
   },
   "semantics": {
     "summary": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. The labels of Stata's\nextended missing values (`.a` to `.z`, from {@link readDta}) are levels too, after those of the values, as in\nhaven. Equivalent to `haven::as_factor()` in R.",
-    "details": [],
+    "details": [
+      "By default every column that has value labels is converted; columns named in options.columns are converted instead, and unknown names are rejected.",
+      "Labels given to more than one value form a single level, and levels include labels of values absent from the data.",
+      "Numeric values are written as R's as.character writes them when they are used as level text.",
+      "Labels of Stata extended missing values (.a to .z) are added as levels after the labels of ordinary values, as in haven."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -134,25 +139,249 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "levels is not one of default, labels, values or both",
+        "message": "levels must be \"default\", \"labels\", \"values\" or \"both\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "data": {
+                "sex": [
+                  1,
+                  2,
+                  2,
+                  null
+                ]
+              },
+              "label": null,
+              "nrow": 4,
+              "encoding": "utf-8",
+              "warnings": [],
+              "variables": [
+                {
+                  "name": "sex",
+                  "label": "Sex",
+                  "type": "numeric",
+                  "format": "F1.0",
+                  "valueLabels": [
+                    {
+                      "value": 1,
+                      "label": "male"
+                    },
+                    {
+                      "value": 2,
+                      "label": "female"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "levels": "all"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a name in options.columns is not a column of the file",
+        "message": "columns: no column named",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "data": {
+                "sex": [
+                  1,
+                  2,
+                  2,
+                  null
+                ]
+              },
+              "label": null,
+              "nrow": 4,
+              "encoding": "utf-8",
+              "warnings": [],
+              "variables": [
+                {
+                  "name": "sex",
+                  "label": "Sex",
+                  "type": "numeric",
+                  "format": "F1.0",
+                  "valueLabels": [
+                    {
+                      "value": 1,
+                      "label": "male"
+                    },
+                    {
+                      "value": 2,
+                      "label": "female"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "columns": [
+                "income"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "file",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Data file",
+        "help": "- a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}",
+        "localized": {
+          "ja": {
+            "label": "データファイル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.columns",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Columns",
+        "help": "The columns to turn into factors; by default every column with value labels (as haven's as_factor on a data frame)",
+        "localized": {
+          "ja": {
+            "label": "対象の列",
+            "help": "因子にする列です。既定では値ラベルのあるすべての列です (haven のデータフレームに対する as_factor と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "select",
+        "order": 3,
+        "label": "Level type",
+        "help": "The levels (haven's `levels`): `\"default\"` (the labels, and the values that have none; ordered by value),\n`\"labels\"` (only the labels, in the file's order; a value without a label is missing), `\"values\"` (the values\npresent in the data, sorted), `\"both\"` (\"[value] label\", ordered by value)",
+        "localized": {
+          "ja": {
+            "label": "水準の種類",
+            "help": "水準の作り方です (haven の `levels`)。`\"default\"` (ラベルと、ラベルのない値。値の順に並べる)、\n`\"labels\"` (ラベルだけ。ファイルの順に並べ、ラベルのない値は欠測値になる)、`\"values\"` (データにある値。昇順に並べる)、\n`\"both\"` (\"[値] ラベル\" の形。値の順に並べる)"
+          }
+        },
+        "choices": [
+          {
+            "value": "default",
+            "help": "Labels and unlabelled values, ordered by value",
+            "localized": {
+              "ja": {
+                "help": "ラベルとラベルのない値を値の順に並べる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "both",
+            "help": "Value and label together, ordered by value",
+            "localized": {
+              "ja": {
+                "help": "値とラベルを合わせた形で値の順に並べる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "values",
+            "help": "Values present in the data, sorted",
+            "localized": {
+              "ja": {
+                "help": "データにある値を昇順に並べる"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "labels",
+            "help": "Only labels, in file order; unlabelled values missing",
+            "localized": {
+              "ja": {
+                "help": "ラベルだけをファイルの順に並べ、ラベルのない値は欠測にする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

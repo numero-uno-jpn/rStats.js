@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Predictor vector or numeric design matrix, with one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric response vector, parallel to the rows of `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,30 @@
                 "required": true,
                 "tsType": "Sample",
                 "description": "The sampling (inverse probability) weights, one per row, positive.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.weights must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "family",
@@ -86,18 +99,19 @@
                 "tsType": "import(\"./glmFamily.js\").GlmFamilyName | import(\"./glmFamily.js\").GlmFamilySpec | undefined",
                 "default": "gaussian",
                 "description": "The family, as {@link glm} (default `\"gaussian\"`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -105,17 +119,18 @@
                 "required": false,
                 "tsType": "import(\"./glmFamily.js\").GlmLink | undefined",
                 "description": "The link, as {@link glm}.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "epsilon",
@@ -124,18 +139,19 @@
                 "tsType": "number",
                 "default": 1e-8,
                 "description": "Convergence tolerance, as {@link glm} (default `1e-8`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",
@@ -144,18 +160,19 @@
                 "tsType": "number",
                 "default": 25,
                 "description": "Maximum number of iterations, as {@link glm} (default `25`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -180,14 +197,18 @@
   },
   "semantics": {
     "summary": "A generalised linear model for weighted data with design-based (sandwich) standard errors. Equivalent to\n`survey::svyglm()` in R. The call followed is `summary(svyglm(y ~ ..., design, family))` for the design\n`svydesign(ids = ~1, weights = ~w, data)`, the design of inverse probability of treatment weighting.\n\nThe coefficients are those of `glm(y ~ ..., weights = w)`; the variance is the HC0 sandwich of that fit times\nn / (n − 1), and the tests are t tests on n − p degrees of freedom. binomial and quasibinomial give the same table\n(binomial warns about the non-integer successes, as R). AIC is not given (R gives NA).\n\nThe rows must be complete, and n is their number. survey's design keeps rows with a missing value in its n\n(svyglm then fits the complete ones), so with m of N rows missing survey's standard errors are\n√(N (n − 1) / ((N − 1) n)) times these, √((n² − 1) / n²) for one missing row (slightly smaller); give the complete\nrows to compare.\nA weight of 0 is an error (an infinite inverse probability; survey drops the row but counts it in n).",
-    "details": [],
+    "details": [
+      "The coefficients are those of a weighted glm fit with the given weights; the variance is the HC0 sandwich of that fit multiplied by n / (n − 1), and the tests are t tests on n − p degrees of freedom.",
+      "The binomial and quasibinomial families give the same table; binomial warns about non-integer successes, as R does. The AIC is not returned (R gives NA).",
+      "All rows must be complete and n is their number. Rows with missing values are not dropped in survey's design, so with missing rows the standard errors differ from survey's by a factor √(N (n − 1) / ((N − 1) n)); supply complete rows to compare.",
+      "A weight of 0 is rejected because it implies an infinite inverse probability; survey would drop such a row but still count it in n.",
+      "The negative.binomial and quasi families are not available in svyglm."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -201,25 +222,426 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the family is negative.binomial",
+        "message": "the negative.binomial family is not available in svyglm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "weights": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "family": "negative.binomial"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the family is quasi",
+        "message": "the quasi family is not available in svyglm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "weights": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "family": "quasi"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the weights option is not given",
+        "message": "'weights' must be given",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the weights vector length differs from the length of y",
+        "message": "'weights' must have the length of 'y'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "weights": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a weight is 0",
+        "message": "'weights' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            {
+              "weights": [
+                1,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a weight is infinite",
+        "message": "'weights' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "weights": [
+                1,
+                {
+                  "$num": "Infinity"
+                },
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not a known svyglm option",
+        "message": "unknown option 'foo' for svyglm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              5
+            ],
+            {
+              "weights": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-picker",
+        "order": 1,
+        "label": "Predictor",
+        "help": "Predictor vector or numeric design matrix, with one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "説明変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Response",
+        "help": "Numeric response vector, parallel to the rows of `x`.",
+        "localized": {
+          "ja": {
+            "label": "応答変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "numeric-vector-input",
+        "order": 3,
+        "label": "Sampling weights",
+        "help": "The sampling (inverse probability) weights, one per row, positive.",
+        "localized": {
+          "ja": {
+            "label": "抽出重み",
+            "help": "抽出 (逆確率) 重みです。行ごとに 1 つ、正の値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.family",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Family",
+        "help": "The family, as {@link glm} (default `\"gaussian\"`).",
+        "localized": {
+          "ja": {
+            "label": "分布族",
+            "help": "分布族です。{@link glm} と同じです (既定は `\"gaussian\"`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Link function",
+        "help": "The link, as {@link glm}.",
+        "localized": {
+          "ja": {
+            "label": "リンク関数",
+            "help": "リンクです。{@link glm} と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.epsilon",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Convergence tolerance",
+        "help": "Convergence tolerance, as {@link glm} (default `1e-8`).",
+        "localized": {
+          "ja": {
+            "label": "収束許容誤差",
+            "help": "収束の許容誤差です。{@link glm} と同じです (既定は `1e-8`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations, as {@link glm} (default `25`).",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。{@link glm} と同じです (既定は `25`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

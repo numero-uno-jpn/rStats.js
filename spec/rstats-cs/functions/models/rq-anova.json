@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RqResult",
             "description": "Fitted quantile-regression result returned by {@link rq}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult): RqWaldResult",
@@ -55,17 +55,17 @@
             "required": true,
             "tsType": "RqResult",
             "description": "Fitted quantile-regression result returned by {@link rq}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "joint",
@@ -74,17 +74,29 @@
             "required": true,
             "tsType": "true",
             "description": "For a multiple-tau fit, whether to test all slope restrictions jointly.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == true or value == false",
+                "message": "joint must be one of true, false",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult, joint: true): RqWaldResult",
@@ -107,17 +119,17 @@
             "required": true,
             "tsType": "RqResult",
             "description": "Fitted quantile-regression result returned by {@link rq}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "joint",
@@ -126,17 +138,29 @@
             "required": true,
             "tsType": "false",
             "description": "For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == true or value == false",
+                "message": "joint must be one of true, false",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult, joint: false): RqWaldResult[]",
@@ -158,7 +182,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RqResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -166,7 +193,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -176,7 +202,22 @@
             "type": "boolean",
             "required": true,
             "tsType": "boolean",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == true or value == false",
+                "message": "joint must be one of true, false",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -184,7 +225,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -209,17 +249,17 @@
             "required": true,
             "tsType": "RqResult",
             "description": "Fitted quantile-regression result returned by {@link rq}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "reduced",
@@ -228,17 +268,17 @@
             "required": true,
             "tsType": "RqResult",
             "description": "Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult, reduced: RqResult): RqWaldResult",
@@ -255,14 +295,16 @@
   },
   "semantics": {
     "summary": "Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.",
-    "details": [],
+    "details": [
+      "joint applies to a multiple-tau fit and tests all slope restrictions together; joint: false returns one RqWaldResult per tau as an array.",
+      "reduced must be a fit at the same single tau, on the same observations and weights as fit, whose columns are a strict subset of fit's columns.",
+      "Overload sig-01 and sig-02 return a single RqWaldResult; the omitted-argument form is the one listed first in the overloads."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -276,25 +318,284 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the two fits do not both have exactly one tau, or their taus differ",
+        "message": "nested Wald comparison requires two fits at the same single tau",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ]
+                },
+                {
+                  "tau": 0.5
+                }
+              ]
+            },
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ]
+                },
+                {
+                  "tau": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the reduced fit has a different number of observations than fit",
+        "message": "nested Wald comparison requires the same observations and weights",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ]
+                },
+                {
+                  "tau": 0.5
+                }
+              ]
+            },
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "tau": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the reduced model has a column that is not in fit, so it is not a strict submodel",
+        "message": "the second model must be a strict nested submodel of the first",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "z": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "tau": 0.5
+                }
+              ]
+            },
+            {
+              "$call": "rq",
+              "args": [
+                "y ~ x + z",
+                {
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "z": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "tau": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Fitted quantile-regression result returned by {@link rq}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "joint",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Joint test",
+        "help": "For a multiple-tau fit, whether to test all slope restrictions jointly.",
+        "localized": {
+          "ja": {
+            "label": "同時検定"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "reduced",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Reduced model",
+        "help": "Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.",
+        "localized": {
+          "ja": {
+            "label": "縮小モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

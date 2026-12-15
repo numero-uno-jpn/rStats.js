@@ -26,14 +26,17 @@
   },
   "semantics": {
     "summary": "The Portuguese (Brazil) words of {@link format } and {@link print}: pass `{ locale: localePt() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
-    "details": [],
+    "details": [
+      "localePt() takes no arguments and returns the Portuguese (Brazil) FormatLocale used by format and print, passed as { locale: localePt() }.",
+      "The translations were machine-translated and checked against jamovi's translation.",
+      "Any word missing from the Portuguese dictionary is taken from English.",
+      "This is an area locale helper and not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +52,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

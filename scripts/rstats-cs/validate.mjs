@@ -413,8 +413,9 @@ try {
     for (const overload of spec.contract?.overloads ?? []) {
       for (const arg of overload.arguments ?? []) {
         validControlArguments.add(arg.id);
-        if (arg.id === "options") {
-          addControlOptions(arg.options);
+        // the options of any options-bearing argument (options, control, maybeOptions, ...) are controls under its name
+        if (Array.isArray(arg.options)) {
+          addControlOptions(arg.options, arg.id);
         }
       }
     }

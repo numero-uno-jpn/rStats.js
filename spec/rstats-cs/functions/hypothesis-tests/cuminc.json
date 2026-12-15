@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Follow-up times (finite and non-negative).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "time must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "status",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Event codes; every code other than `cencode` is a competing event cause.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +80,18 @@
                 "required": false,
                 "tsType": "readonly (GroupLabel | null)[]",
                 "description": "Group labels, one per observation. Omitted: one group.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "strata",
@@ -86,17 +99,18 @@
                 "required": false,
                 "tsType": "readonly (GroupLabel | null)[]",
                 "description": "Stratification labels for Gray's test; curves remain group-specific.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rho",
@@ -105,18 +119,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "Power of the Gray test's weight, G(t-)^rho. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "cencode",
@@ -125,18 +140,19 @@
                 "tsType": "GroupLabel",
                 "default": 0,
                 "description": "Censoring code. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -162,14 +178,18 @@
   },
   "semantics": {
     "summary": "Cumulative incidence functions and Gray's tests for competing risks. Equivalent to `cmprsk::cuminc()` in R.\nUses the Aalen-Johansen cumulative-incidence estimator and Gray's weighted test; tied-time\nvariance applies the target-cause and competing-cause finite-sample corrections.",
-    "details": [],
+    "details": [
+      "Omitting options.group treats all observations as one group, so only the cumulative incidence curves are returned and no Gray test is computed.",
+      "options.strata is used only by Gray's test; the cumulative incidence curves are always estimated separately for each group.",
+      "options.rho sets the power of the weight G(t-)^rho in Gray's test and has no effect on the curves; its finiteness is checked only when Gray's test is requested, which needs at least two groups.",
+      "Every status code other than options.cencode is treated as a competing event cause, and an error is raised when no event of any cause occurs.",
+      "Ties in event times use finite-sample corrections to the variance for both the cause of interest and the competing causes."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -183,25 +203,389 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a follow-up time is not finite",
+        "message": "'time' must contain only finite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a follow-up time is negative",
+        "message": "'time' must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              -1,
+              3
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "time and status have different lengths",
+        "message": "'time' and 'status' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.group has a different length from time",
+        "message": "'group' must have the same length as 'time'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            {
+              "group": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.strata has a different length from time",
+        "message": "'strata' must have the same length as 'time'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            {
+              "strata": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no observation is complete",
+        "message": "no complete observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "rho is not finite and Gray's test is requested with two or more groups",
+        "message": "'rho' must be finite when Gray's test is requested",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              0,
+              2,
+              1
+            ],
+            {
+              "group": [
+                1,
+                1,
+                2,
+                2
+              ],
+              "rho": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there are no events of any cause",
+        "message": "there are no events of any cause",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "time",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Follow-up time",
+        "help": "Follow-up times (finite and non-negative).",
+        "localized": {
+          "ja": {
+            "label": "追跡時間",
+            "help": "追跡時間です (有限かつ 0 以上)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "status",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Event code",
+        "help": "Event codes; every code other than `cencode` is a competing event cause.",
+        "localized": {
+          "ja": {
+            "label": "イベントコード",
+            "help": "イベントコードです。`cencode` 以外のコードはすべて、競合イベントの原因を表します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.group",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group",
+        "help": "Group labels, one per observation. Omitted: one group.",
+        "localized": {
+          "ja": {
+            "label": "群",
+            "help": "観測値ごとの群ラベルです。省略した場合は 1 群として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.strata",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Strata for Gray's test",
+        "help": "Stratification labels for Gray's test; curves remain group-specific.",
+        "localized": {
+          "ja": {
+            "label": "Gray 検定の層",
+            "help": "Gray 検定の層別化ラベルです。曲線は群ごとに推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rho",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Gray test weight power",
+        "help": "Power of the Gray test's weight, G(t-)^rho. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "Gray 検定の重みのべき指数",
+            "help": "Gray 検定の重み G(t-)^rho のべき指数です。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cencode",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Censoring code",
+        "help": "Censoring code. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "打ち切りコード",
+            "help": "打ち切りコードです。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

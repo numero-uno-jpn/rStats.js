@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "PolrResult",
             "description": "A fit returned by {@link polr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "New predictor columns; omitted to return predictions for the fitted observations.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rowNames",
@@ -68,18 +69,19 @@
                 "tsType": "readonly string[]",
                 "default": "1",
                 "description": "Row labels for a new data frame (default: \"1\", \"2\", ...).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -91,18 +93,19 @@
                   "class",
                   "probs"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -128,14 +131,17 @@
   },
   "semantics": {
     "summary": "Predict ordinal categories or their probabilities for new observations. Equivalent to R's `predict.polr()`.",
-    "details": [],
+    "details": [
+      "When options.newdata is omitted, predictions are returned for the fitted observations, and rowNames must then match their number.",
+      "Predictors in newdata are matched to the fitted model matrix; factor values must be levels seen when fitting.",
+      "A model whose offset was supplied outside the formula cannot be used for newdata prediction, and newdata offsets must be finite.",
+      "type \"class\" returns predicted category labels, while type \"probs\" returns a matrix with one probability column per response level."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -149,25 +155,428 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "type is neither \"class\" nor \"probs\"",
+        "message": "unknown prediction type",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "dose": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "type": "median"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a factor predictor in newdata has a level not seen when fitting",
+        "message": "has new level",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ grp",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "grp": [
+                    "a",
+                    "b",
+                    "a",
+                    "b",
+                    "a",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "grp": [
+                  "c"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a variable used in the formula is missing from newdata",
+        "message": "object 'dose' not found",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "x": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "rowNames length differs from the number of rows in newdata",
+        "message": "rowNames must have the same length as newdata",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "dose": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "rowNames": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newdata has no columns, so the number of rows cannot be determined",
+        "message": "cannot determine the number of rows in newdata",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {}
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "rowNames is given without newdata and its length differs from the number of fitted observations",
+        "message": "rowNames must have the same length as the fitted observations",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "polr",
+              "args": [
+                "rating ~ dose",
+                {
+                  "rating": [
+                    "low",
+                    "medium",
+                    "high",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "dose": [
+                    0,
+                    1,
+                    2,
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "rowNames": [
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link polr}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link polr} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "New data",
+        "help": "New predictor columns; omitted to return predictions for the fitted observations.",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "新しい説明変数の列です。省略すると、当てはめに使用した観測値の予測値を返します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rowNames",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Row names",
+        "help": "Row labels for a new data frame (default: \"1\", \"2\", ...).",
+        "localized": {
+          "ja": {
+            "label": "行ラベル",
+            "help": "新しいデータフレームの行ラベルです (既定: \"1\"、\"2\"、...)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 4,
+        "label": "Prediction type",
+        "help": "Return the most likely category (default) or the category probabilities.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "最も可能性の高いカテゴリ (既定) またはカテゴリの確率を返します。"
+          }
+        },
+        "choices": [
+          {
+            "value": "class",
+            "help": "Most likely category (default)",
+            "localized": {
+              "ja": {
+                "help": "最も可能性の高いカテゴリ (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probs",
+            "help": "Probability for each response level",
+            "localized": {
+              "ja": {
+                "help": "各応答水準の確率"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

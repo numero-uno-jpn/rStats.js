@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric sample used to calculate the reference line.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -53,18 +53,31 @@
                   0.75
                 ],
                 "description": "The two probabilities the line passes through. Default `[0.25, 0.75]`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.probs must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "qtype",
@@ -73,18 +86,19 @@
                 "tsType": "number",
                 "default": 7,
                 "description": "The quantile type of `y` (as {@link quantile}). Default `7`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "distribution",
@@ -92,17 +106,18 @@
                 "required": false,
                 "tsType": "(p: number) => number",
                 "description": "The quantile function of the reference distribution. Default the standard normal's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "datax",
@@ -111,18 +126,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Swap the axes: the line for a plot with the data on the x axis. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -148,14 +164,18 @@
   },
   "semantics": {
     "summary": "The line of a Q-Q plot through two quantiles (the quartiles by default) of the data and of the reference\ndistribution. Equivalent to R's `qqline()`. R draws the line and returns nothing; here its intercept and slope.\nMissing values are ignored.",
-    "details": [],
+    "details": [
+      "Missing values are removed from y before the quantiles are computed; the function fails only if no value remains.",
+      "The line passes through the two chosen probabilities: the quantiles of y (using type qtype) on one axis and the reference quantiles from distribution on the other.",
+      "The default reference distribution is the standard normal, and the default probabilities are the quartiles 0.25 and 0.75.",
+      "The result is returned as an object with intercept and slope rather than drawn, as R's qqline() does.",
+      "With datax set to true, the roles of the axes are swapped so that the line suits a plot with the data on the x axis."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -169,25 +189,211 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "y contains no value that is not missing",
+        "message": "y is empty or has only NAs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "probs has a length other than two",
+        "message": "'probs' must be two probabilities in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "probs": [
+                0.5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a probability in probs lies outside [0, 1]",
+        "message": "'probs' must be two probabilities in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "probs": [
+                0.1,
+                1.5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Sample",
+        "help": "Numeric sample used to calculate the reference line.",
+        "localized": {
+          "ja": {
+            "label": "標本"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.probs",
+        "widget": "tuple-input",
+        "order": 2,
+        "label": "Probabilities",
+        "help": "The two probabilities the line passes through. Default `[0.25, 0.75]`.",
+        "localized": {
+          "ja": {
+            "label": "確率",
+            "help": "直線が通る 2 つの確率です。既定は `[0.25, 0.75]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.qtype",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Quantile type",
+        "help": "The quantile type of `y` (as {@link quantile}). Default `7`.",
+        "localized": {
+          "ja": {
+            "label": "分位点の type",
+            "help": "`y` の分位点の type です ({@link quantile} と同じ)。既定は `7` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.distribution",
+        "widget": "object-editor",
+        "order": 4,
+        "label": "Reference distribution",
+        "help": "The quantile function of the reference distribution. Default the standard normal's.",
+        "localized": {
+          "ja": {
+            "label": "参照分布",
+            "help": "参照分布の分位点関数です。既定は標準正規分布のものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.datax",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Swap axes",
+        "help": "Swap the axes: the line for a plot with the data on the x axis. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "軸を入れ替える",
+            "help": "軸を入れ替えます: データを x 軸に置くプロット用の直線です。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

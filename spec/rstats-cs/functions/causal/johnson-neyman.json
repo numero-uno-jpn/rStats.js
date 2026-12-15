@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ModerationModel",
             "description": "A formula fit of {@link lm } or {@link glm } with the interaction `pred:modx`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data it was fitted on (for the moderator's observed range).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The predictor whose slope is examined.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "modx",
@@ -85,17 +86,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The moderator.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -104,18 +106,19 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "Significance level (default 0.05).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "robust",
@@ -124,18 +127,31 @@
                 "tsType": "\"HC3\" | false",
                 "default": false,
                 "description": "`\"HC3\"` for heteroskedasticity-consistent standard errors, `false` (the default) for the model's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"HC3\" or value == false",
+                    "message": "options.robust must be one of \"HC3\", false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -160,14 +176,17 @@
   },
   "semantics": {
     "summary": "The Johnson-Neyman interval: the moderator values at which the predictor's slope stops being significant.\nEquivalent to `interactions::johnson_neyman()` in R. Its bounds, `inside`, `failed` and `all_sig` are returned; there\nis no plot.\n\nThe bounds solve (b_X + b_XW w)² = t² Var(b_X + b_XW w), with the t quantile on the model's residual degrees of\nfreedom (for a glm too, as interactions does). The slope is significant inside the bounds when the quadratic's\nleading coefficient is negative, else outside them.",
-    "details": [],
+    "details": [
+      "The bounds are the moderator values w at which (b_X + b_XW w)² equals t² times Var(b_X + b_XW w), using the t quantile on the model's residual degrees of freedom, including for glm fits.",
+      "The slope of the predictor is significant inside the bounds when the leading coefficient of the quadratic is negative, and outside them otherwise.",
+      "The moderator's observed range is taken from data, so data must be the data the model was fitted on.",
+      "When robust is \"HC3\", the variance of the slope is computed with heteroskedasticity-consistent HC3 standard errors instead of the model's own."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -181,25 +200,302 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "An option name is not one of the known johnsonNeyman options",
+        "message": "unknown option 'foo' for johnsonNeyman",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W",
+                {
+                  "X": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "Y": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    2,
+                    5
+                  ],
+                  "W": [
+                    1,
+                    2,
+                    3,
+                    5,
+                    4,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "Y": [
+                1,
+                2,
+                3,
+                4,
+                2,
+                5
+              ],
+              "W": [
+                1,
+                2,
+                3,
+                5,
+                4,
+                6
+              ]
+            },
+            {
+              "pred": "X",
+              "modx": "W",
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "The moderator is not numeric in the data",
+        "message": "numeric",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X * W",
+                {
+                  "X": [
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "Y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "W": [
+                    1,
+                    2,
+                    3,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "X": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "Y": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "pred": "X",
+              "modx": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A formula fit of {@link lm } or {@link glm } with the interaction `pred:modx`.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "交互作用 `pred:modx` を含む、{@link lm} または {@link glm} の式による当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Model data",
+        "help": "The data it was fitted on (for the moderator's observed range).",
+        "localized": {
+          "ja": {
+            "label": "モデルのデータ",
+            "help": "当てはめに使ったデータです (調整変数の観測範囲を得るため)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pred",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Predictor",
+        "help": "The predictor whose slope is examined.",
+        "localized": {
+          "ja": {
+            "label": "予測変数",
+            "help": "傾きを調べる予測変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.modx",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Moderator",
+        "help": "The moderator.",
+        "localized": {
+          "ja": {
+            "label": "調整変数",
+            "help": "調整変数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Significance level",
+        "help": "Significance level (default 0.05).",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準です (既定は 0.05)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.robust",
+        "widget": "select",
+        "order": 6,
+        "label": "Robust standard errors",
+        "help": "`\"HC3\"` for heteroskedasticity-consistent standard errors, `false` (the default) for the model's.",
+        "localized": {
+          "ja": {
+            "label": "頑健標準誤差",
+            "help": "`\"HC3\"` は不均一分散に頑健な標準誤差、`false` (既定) はモデルの標準誤差を使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LdaFit",
             "description": "A fitted LDA model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "string",
                 "default": "plug-in",
                 "description": "Prediction method; only \"plug-in\" is supported. Default \"plug-in\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"plug-in\"",
+                    "message": "options.method must be one of \"plug-in\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newdata",
@@ -69,17 +82,18 @@
                 "required": false,
                 "tsType": "VectorOrMatrix",
                 "description": "New predictor rows; omitted to predict the observations used to fit the model.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "prior",
@@ -87,17 +101,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prior class probabilities for this prediction. Defaults to the fitted priors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dimen",
@@ -105,17 +120,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.dimen must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.dimen must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -141,14 +180,18 @@
   },
   "semantics": {
     "summary": "Plug-in prediction for a fitted {@link lda} model. Equivalent to R's `predict.lda()`. The plug-in method only.",
-    "details": [],
+    "details": [
+      "Only the plug-in method is supported; any other method value is rejected.",
+      "If newdata is omitted, the observations used to fit the model are predicted.",
+      "Each newdata row must have the same number of columns as the fitted model; infinite values are rejected, while NaN is accepted by the validation.",
+      "The prior option, when given, is used in place of the fitted priors for this prediction only; its length must match the number of classes, which the validation does not check.",
+      "dimen must be an integer of 1 or more; a value larger than the number of available discriminant dimensions uses all of them."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -162,25 +205,388 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is given as a value other than \"plug-in\"",
+        "message": "only method = 'plug-in' is supported",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lda",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "method": "moment"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a newdata row has a different number of columns from the fitted model",
+        "message": "newdata must be a finite matrix with the fitted number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lda",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "newdata": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a newdata element is infinite",
+        "message": "newdata must be a finite matrix with the fitted number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lda",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "newdata": [
+                [
+                  {
+                    "$num": "Infinity"
+                  },
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "dimen is 0",
+        "message": "dimen must be between 1 and the number of discriminant dimensions",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lda",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "dimen": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "dimen is not an integer",
+        "message": "dimen must be between 1 and the number of discriminant dimensions",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lda",
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "dimen": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted LDA model",
+        "help": "A fitted LDA model.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ済み LDA モデル",
+            "help": "当てはめ済みの LDA モデル。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "text-input",
+        "order": 2,
+        "label": "Prediction method",
+        "help": "Prediction method; only \"plug-in\" is supported. Default \"plug-in\".",
+        "localized": {
+          "ja": {
+            "label": "予測方法",
+            "help": "予測方法です。\"plug-in\" のみをサポートします。既定: \"plug-in\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "vector-or-matrix-input",
+        "order": 3,
+        "label": "New data",
+        "help": "New predictor rows; omitted to predict the observations used to fit the model.",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "新しい説明変数の行です。省略すると、モデルの当てはめに使用した観測値を予測します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prior",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Prior probabilities",
+        "help": "Prior class probabilities for this prediction. Defaults to the fitted priors.",
+        "localized": {
+          "ja": {
+            "label": "事前確率",
+            "help": "この予測に用いるクラスの事前確率です。既定では、当てはめ時の事前確率を使用します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dimen",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Number of dimensions",
+        "help": "Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R.",
+        "localized": {
+          "ja": {
+            "label": "次元数",
+            "help": "返す判別得点の次元数です (1 以上の整数)。既定では、利用可能なすべての次元を返します。それより大きい値は、R と同じくすべてを使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "SplineBasis",
             "description": "Spline basis specification returned by {@link bs} or {@link ns}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "newx",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "New predictor values at which to evaluate the stored basis.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: SplineBasis, newx: readonly number[]): SplineBasis",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "The basis evaluated at new x with the knots of a fitted one (bs extrapolates the end polynomials, with R's warning;\nns linearly). Equivalent to R's `predict()`. For bs and ns bases.",
-    "details": [],
+    "details": [
+      "The basis is evaluated at newx using the knots stored in fit, so the knots are not recomputed from newx.",
+      "For a bs basis, values of newx outside the boundary knots are extrapolated with the end polynomials, and R's warning is issued.",
+      "For an ns basis, values outside the boundary knots are extrapolated linearly.",
+      "The function is equivalent to R's predict() for bs and ns bases; it accepts only those two kinds of basis."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,23 +91,64 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted basis",
+        "help": "Spline basis specification returned by {@link bs} or {@link ns}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ済みの基底"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "newx",
+        "widget": "array-input",
+        "order": 2,
+        "label": "New x values",
+        "help": "New predictor values at which to evaluate the stored basis.",
+        "localized": {
+          "ja": {
+            "label": "新しい x の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

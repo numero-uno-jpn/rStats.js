@@ -26,14 +26,16 @@
   },
   "semantics": {
     "summary": "The Korean words of {@link format } and {@link print}: pass `{ locale: localeKo() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
-    "details": [],
+    "details": [
+      "localeKo() takes no arguments; its only overload is localeKo(): FormatLocale.",
+      "The returned FormatLocale is passed as the `locale` option of format() and print(), as in the example.",
+      "The source file src/format/ko.ts contains no validation lines, so the function has no error conditions of its own."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +51,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

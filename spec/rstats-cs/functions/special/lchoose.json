@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Number of items (any real number).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Number chosen (rounded to an integer).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -106,14 +107,17 @@
   },
   "semantics": {
     "summary": "Logarithm of the absolute value of the binomial coefficient. Equivalent to R's `lchoose()`.\nTakes single numbers: `log(abs(choose(n, k)))`, computed without overflow.\n\nEdge cases where R differs from the mathematical value, followed by default (`rCompatible: false`\nreturns the mathematical value instead): `n` within 1e-9 max(1, |n|) of an integer is treated as that\ninteger (for `k >= 2`; for `n < 0` the tolerance is relative to `k - 1 - n`); `lchoose(n, Infinity)` is `-Infinity` for `n >= 0` (otherwise `NaN`); `lchoose(±Infinity, k)`\nis `NaN` for `k >= 2` (`Infinity` for `k = 1`).",
-    "details": [],
+    "details": [
+      "k is rounded to an integer before use.",
+      "The result is -Infinity where choose(n, k) is 0.",
+      "With rCompatible set to false, the edge cases listed in the summary return their mathematical values instead of R's values.",
+      "The rCompatible option defaults to true, so R's values are returned unless it is set to false."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -124,25 +128,110 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not recognised by lchoose",
+        "message": "unknown option 'foo' for lchoose",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            2,
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of items",
+        "help": "- Number of items (any real number).",
+        "localized": {
+          "ja": {
+            "label": "項目数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number chosen",
+        "help": "- Number chosen (rounded to an integer).",
+        "localized": {
+          "ja": {
+            "label": "選ぶ個数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rCompatible",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "R compatibility",
+        "help": "`true` (default) returns what R returns at the edge cases listed for each function; `false` returns the\nmathematical value there instead (see docs/differences-from-r.md).",
+        "localized": {
+          "ja": {
+            "label": "R 互換性",
+            "help": "`true` (既定) の場合は、各関数に挙げた端のケースで R が返す値を返します。`false` の場合は、代わりにそこで数学的な値を返します\n(docs/differences-from-r.md を参照)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

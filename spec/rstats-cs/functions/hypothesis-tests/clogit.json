@@ -22,17 +22,51 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Binary case/control outcome, with 1 for cases and 0 for controls.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "y must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "y must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "y must be one of 0, 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x",
@@ -41,17 +75,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Numeric covariate matrix, one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "strata",
@@ -60,17 +94,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Matched-set label for each observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -93,19 +127,20 @@
                   "breslow",
                   "approximate"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -114,18 +149,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of the intervals of exp(coef). Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -134,18 +170,19 @@
                 "tsType": "{ eps?: number; iterMax?: number; }",
                 "default": 1e-9,
                 "description": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -171,14 +208,18 @@
   },
   "semantics": {
     "summary": "Conditional logistic regression for matched sets (1:1, 1:M or several cases per set). Equivalent to\n`survival::clogit()` in R. The call followed is `clogit(y ~ x1 + ... + strata(set), method)`.\n\n`y` is 1 for a case and 0 for a control, `x` one row of covariates per observation, `strata` the matched set of\neach observation (for matched pairs from {@link match }, the pair number). Sets with only cases or only controls\ncarry no information. `\"exact\"` (R's default) uses the exact conditional likelihood, summing over the subsets of each\nset with as many members as it has cases; `\"approximate\"` is Breslow's approximation, the same as {@link coxph}\nwith equal times, `ties: \"breslow\"` and these strata. Rows with a missing response, covariate (NaN) or set (`null`\nor NaN) are dropped, as R's. The tests' degrees of freedom are the number of coefficients not aliased.",
-    "details": [],
+    "details": [
+      "The default method is \"exact\", R's default; \"approximate\" and \"breslow\" are equivalent and select Breslow's approximation to the conditional likelihood.",
+      "Rows with a missing response, a NaN covariate or a null or NaN set label are dropped before fitting, as in R.",
+      "The degrees of freedom of the tests equal the number of coefficients that are not aliased.",
+      "Iteration stops when the relative change of the log likelihood is below control.eps or after control.iterMax iterations; iterMax must be a non-negative integer.",
+      "Sets containing only cases or only controls contribute no information to the fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -192,25 +233,414 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a response element is neither 0 nor 1",
+        "message": "'y' must be 0 or 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "y, x and strata do not have the same length",
+        "message": "'y', 'x' and 'strata' must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the method option is not exact, approximate or breslow",
+        "message": "invalid 'method'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "control.iterMax is negative",
+        "message": "'iterMax' must be a non-negative integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            {
+              "control": {
+                "iterMax": -1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the covariate rows do not all have the same positive number of finite values",
+        "message": "'x' must have the same positive number of finite covariates in every row",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              [
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Case/control outcome",
+        "help": "Binary case/control outcome, with 1 for cases and 0 for controls.",
+        "localized": {
+          "ja": {
+            "label": "症例・対照の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Covariates",
+        "help": "Numeric covariate matrix, one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "共変量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "strata",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Matched set",
+        "help": "Matched-set label for each observation.",
+        "localized": {
+          "ja": {
+            "label": "マッチした組"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 4,
+        "label": "Likelihood method",
+        "help": "The likelihood: `\"exact\"` (default, R's), or `\"approximate\"` / `\"breslow\"` (the Cox likelihood with Breslow's ties).",
+        "localized": {
+          "ja": {
+            "label": "尤度の方法",
+            "help": "尤度: `\"exact\"` (既定、R と同じ)、または `\"approximate\"` / `\"breslow\"` (Breslow の同順位の扱いによる Cox の尤度) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "exact",
+            "help": "Exact conditional likelihood summing over subsets of each set (default)",
+            "localized": {
+              "ja": {
+                "help": "各組の部分集合について和を取る正確な条件付き尤度 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "breslow",
+            "help": "Breslow approximation, same as Cox likelihood with Breslow ties",
+            "localized": {
+              "ja": {
+                "help": "Breslow の近似 (Breslow の同順位による Cox の尤度と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "approximate",
+            "help": "Breslow approximation, same as the breslow choice",
+            "localized": {
+              "ja": {
+                "help": "Breslow の近似 (breslow と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Confidence level",
+        "help": "Confidence level of the intervals of exp(coef). Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "exp(coef) の信頼区間の信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 6,
+        "label": "Convergence control",
+        "help": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
+        "localized": {
+          "ja": {
+            "label": "収束の制御",
+            "help": "収束: 対数尤度の相対変化 (既定は 1e-9) と反復の最大回数 (既定は 20) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

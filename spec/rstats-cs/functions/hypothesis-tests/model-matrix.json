@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "A formula such as `\"y ~ A * B\"`, `\"y ~ x + A - 1\"` or `\"~ A\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "Record<string, ContrastName>",
                 "default": "contr.treatment",
                 "description": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -87,17 +88,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +127,17 @@
   },
   "semantics": {
     "summary": "The model matrix of a formula on a data frame, with the attributes of R's `terms()`. Equivalent to R's\n`model.matrix(formula, data)`. With `contrasts.arg`, together with `attr(terms(formula), ...)`.\n\nRows with a missing value (`null`, or `NaN` in a numeric column) in any variable of the formula are dropped first.\nStrings are factors of the values in the rows kept (sorted by code point), unless `levels` gives the levels, which\nare then all kept even without a row (their columns are 0); booleans are factors with always the two levels FALSE\nand TRUE; numbers are numeric. The response may be of any type: it only drops its rows with a missing value.",
-    "details": [],
+    "details": [
+      "Rows with a missing value (null, or NaN in a numeric column) in any variable of the formula are dropped before the matrix is built; the response may be of any type and only has its missing rows dropped.",
+      "Strings become factors whose levels are the distinct values in the rows kept, sorted by code point, unless options.levels gives the levels; levels given that way are all kept, even those without a row, and their columns are 0.",
+      "Booleans are factors with always the two levels FALSE and TRUE, and they take options.contrasts like other factors; numbers stay numeric.",
+      "A name in options.contrasts that is not a variable of the formula gives the warning \"variable 'B' is absent, its contrast will be ignored\" and is otherwise ignored."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -146,25 +151,147 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known options of modelMatrix",
+        "message": "unknown option 'bogus' for modelMatrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ A",
+            {
+              "y": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "A": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "A formula such as `\"y ~ A * B\"`, `\"y ~ x + A - 1\"` or `\"~ A\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "`\"y ~ A * B\"`、`\"y ~ x + A - 1\"`、または `\"~ A\"` などの式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 3,
+        "label": "Contrasts",
+        "help": "A contrast per factor (default `\"contr.treatment\"`); a boolean variable takes it too. A name that is not a\nvariable of the formula gives the warning `variable 'B' is absent, its contrast will be ignored`; a numeric\nvariable (the response too) is an error.",
+        "localized": {
+          "ja": {
+            "label": "対比",
+            "help": "因子ごとの対比です (既定は `\"contr.treatment\"`)。真偽値の変数もこれを受け取ります。式の変数でない名前は、\n警告 `variable 'B' is absent, its contrast will be ignored` を出します。\n数値の変数 (応答変数を含む) はエラーです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 4,
+        "label": "Factor level order",
+        "help": "The order of the levels of a factor (`{ A: [\"c\", \"a\", \"b\"] }`), as `factor(x, levels = ...)` in R.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準順",
+            "help": "因子の水準の順序です (`{ A: [\"c\", \"a\", \"b\"] }`)。R の `factor(x, levels = ...)` と同じ指定です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MediationModel",
             "description": "The mediator model (a formula fit of {@link lm } or {@link glm }).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "modelY",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "MediationModel",
             "description": "The outcome model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The treatment (a coefficient of both models).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mediator",
@@ -85,17 +86,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "The mediator (the mediator model's response, a coefficient of the outcome model).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -120,14 +122,18 @@
   },
   "semantics": {
     "summary": "The Sobel test of the indirect effect a b (the product of the treatment's coefficient in the mediator model and the\nmediator's in the outcome model), as ReactiveStat computes it: SE = sqrt(b² sa² + a² sb²), z = a b / SE, p from the\nnormal distribution. Not an R function. ReactiveStat computes it from the two models' coefficients.",
-    "details": [],
+    "details": [
+      "The indirect effect is ab, where a is the treatment coefficient in modelM and b is the mediator coefficient in modelY.",
+      "The standard error is sqrt(b² sa² + a² sb²), using the coefficient standard errors sa and sb from the two models, and z = ab / SE.",
+      "The p-value is taken from the normal distribution for z.",
+      "Both models must contain the named coefficients: the treatment in both models, and the mediator as the response of modelM and as a coefficient of modelY.",
+      "Each model's coefficient covariance must lie within the finite double range; otherwise the function asks for the variables to be rescaled."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -141,25 +147,262 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a model does not contain the required coefficient (the treatment is absent from the mediator model)",
+        "message": "coefficient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X",
+                {
+                  "X": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    1
+                  ],
+                  "M": [
+                    1,
+                    2,
+                    2,
+                    3,
+                    4
+                  ],
+                  "Y": [
+                    2,
+                    3,
+                    3,
+                    5,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X + M",
+                {
+                  "X": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    1
+                  ],
+                  "M": [
+                    1,
+                    2,
+                    2,
+                    3,
+                    4
+                  ],
+                  "Y": [
+                    2,
+                    3,
+                    3,
+                    5,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "treat": "W",
+              "mediator": "M"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a model's coefficient covariance is not finite or falls outside the double range (for example, the predictor is scaled so large that its sum of squares overflows)",
+        "message": "coefficient covariance is out of the double range",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "M ~ X",
+                {
+                  "X": [
+                    1e+160,
+                    2e+160,
+                    3e+160,
+                    4e+160,
+                    5e+160
+                  ],
+                  "M": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "Y ~ X + M",
+                {
+                  "X": [
+                    1e+160,
+                    2e+160,
+                    3e+160,
+                    4e+160,
+                    5e+160
+                  ],
+                  "M": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "Y": [
+                    2,
+                    3,
+                    5,
+                    4,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "treat": "X",
+              "mediator": "M"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "modelM",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Mediator model",
+        "help": "The mediator model (a formula fit of {@link lm } or {@link glm }).",
+        "localized": {
+          "ja": {
+            "label": "媒介変数モデル",
+            "help": "媒介変数モデルです ({@link lm} または {@link glm} の式による当てはめ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "modelY",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Outcome model",
+        "help": "The outcome model.",
+        "localized": {
+          "ja": {
+            "label": "結果モデル",
+            "help": "結果モデルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.treat",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Treatment",
+        "help": "The treatment (a coefficient of both models).",
+        "localized": {
+          "ja": {
+            "label": "処置",
+            "help": "処置です (両方のモデルの係数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mediator",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Mediator",
+        "help": "The mediator (the mediator model's response, a coefficient of the outcome model).",
+        "localized": {
+          "ja": {
+            "label": "媒介変数",
+            "help": "媒介変数です (媒介変数モデルの応答であり、結果モデルの係数)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

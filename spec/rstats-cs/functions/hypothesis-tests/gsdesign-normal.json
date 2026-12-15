@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 1",
+                "message": "ifrac must be > 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "delta",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "number",
             "description": "The difference of the means under the alternative, not 0.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +81,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The standard deviation, positive. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.sd must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r",
@@ -89,18 +114,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.r must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigLevel",
@@ -109,18 +147,31 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "The significance level (type I error), in (0, 1). Default `0.05`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.sigLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "power",
@@ -129,18 +180,31 @@
                 "tsType": "number",
                 "default": 0.8,
                 "description": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.power must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "deltaEb",
@@ -148,17 +212,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "deltaFb",
@@ -166,17 +231,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alternative",
@@ -185,18 +251,31 @@
                 "tsType": "\"one.sided\" | \"two.sided\" | (string & {})",
                 "defaultExpression": "two.sided",
                 "description": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"two.sided\" or value == \"one.sided\"",
+                    "message": "options.alternative must be one of \"two.sided\", \"one.sided\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -222,14 +301,19 @@
   },
   "semantics": {
     "summary": "Group sequential design for comparing two means: the efficacy boundaries (and optional futility boundaries) of the\nlooks at the information fractions `ifrac`, and the total sample size. Equivalent to `clinfun::gsdesign.normal()`\nin R.\n\nThe efficacy boundary on the z scale is C t_k^(-deltaEb) (Wang and Tsiatis's family: `deltaEb` 0 is Pocock's, 0.5\nO'Brien and Fleming's), with C such that the probability of crossing it under the null hypothesis is `sigLevel`\n(both sides for `\"two.sided\"`). With `deltaFb`, a non-binding futility boundary θ sqrt(t_k) − C_f t_k^(-deltaFb)\n(Pampallona and Tsiatis), meeting the efficacy boundary at the last look, is added (on Z itself, also two-sided: a\nstatistic below a positive bound stops, however far below 0, as clinfun; on |Z| before 1.35.1); it does not change\nthe efficacy boundary. The drift θ (the mean of the last statistic under the alternative) gives `power` for\ncrossing the upper boundary while continuing between the boundaries, and the total sample size of both arms is\nθ² sd² (1 + 1/r)(1 + r)/delta². The crossing probabilities are computed by recursive numerical integration (to about\n1e-10) and the roots to 1e-13; clinfun's roots have a tolerance of about 1e-4 (its values differ from these by up to\n4e-4) and, from three looks, its randomised pmvnorm (tolerance 1e-5) makes them vary between runs in the fourth\ndigit (relative differences up to 5e-3 with three or four looks at a level of 0.01). Two-sided, a futility bound at or\nbelow 0 never stops and is shown as -Infinity, as clinfun.",
-    "details": [],
+    "details": [
+      "The efficacy boundary is C t^(-deltaEb) on the z scale, with C fixed by the null crossing probability equal to sigLevel (split over both sides for \"two.sided\"); deltaEb defaults to 0.5 and is omitted from the validation as a plain default.",
+      "deltaFb is optional; when it is omitted no futility boundary is computed, and the futility boundary does not change the efficacy boundary.",
+      "Two-sided, a futility bound at or below 0 never stops and is reported as -Infinity; one-sided, the futility bound acts on Z itself as in clinfun.",
+      "The power must be above the one-sided level of the test (sigLevel / 2 two-sided, sigLevel one-sided); this relation between power and sigLevel is stated in the description but is not checked by the shown validation lines.",
+      "The drift theta is the mean of the last statistic under the alternative, and sampleSize equals theta^2 sd^2 (1 + 1/r)(1 + r) / delta^2 for both arms together.",
+      "Crossing probabilities are computed by recursive numerical integration to about 1e-10 and roots to 1e-13; clinfun's roots differ by up to 4e-4 and vary in the fourth digit with three or more looks."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -243,25 +327,354 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "ifrac is not an array",
+        "message": "ifrac",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            0.5,
+            0.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "information fractions do not increase to 1",
+        "message": "ifrac",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              0.9
+            ],
+            0.5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "delta is 0",
+        "message": "gsdesignNormal: 'delta' must be a finite number other than 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "delta is NaN",
+        "message": "'delta' must be a finite number other than 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sd is not positive",
+        "message": "gsdesignNormal: 'sd' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0.5,
+            {
+              "sd": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is unknown",
+        "message": "unknown option 'foo' for gsdesignNormal",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5,
+              1
+            ],
+            0.5,
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "ifrac",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Information fractions",
+        "help": "The information fractions of the looks, increasing in (0, 1], the last 1 (`[1]`: a fixed design).",
+        "localized": {
+          "ja": {
+            "label": "情報分率",
+            "help": "各解析の情報分率で、(0, 1] で増加し、最後は 1 です (`[1]`: 固定デザイン)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "delta",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Mean difference",
+        "help": "The difference of the means under the alternative, not 0.",
+        "localized": {
+          "ja": {
+            "label": "平均の差",
+            "help": "対立仮説のもとでの平均の差で、0 でない値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sd",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Standard deviation",
+        "help": "The standard deviation, positive. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差",
+            "help": "標準偏差で、正の数です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.r",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Allocation ratio",
+        "help": "Allocation ratio: r experimental per 1 control, positive. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "割り付け比",
+            "help": "割り付けの比です: 対照 1 に対して実験群 r で、正の数です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigLevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Significance level",
+        "help": "The significance level (type I error), in (0, 1). Default `0.05`.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準 (第 1 種の過誤) で、(0, 1) の値です。既定は `0.05`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Power",
+        "help": "The power, in (0, 1) and above the one-sided level of the test (`sigLevel / 2` two-sided, `sigLevel` one-sided),\nthe power with no effect. Default `0.8`.",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検出力で、(0, 1) の値かつ検定の片側の水準 (両側なら `sigLevel / 2`、片側なら `sigLevel`) より大きい値です。片側の水準は\n効果がないときの検出力です。既定は `0.8`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deltaEb",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Efficacy boundary exponent",
+        "help": "The exponent of the efficacy boundary C t^(-deltaEb): `0` Pocock, `0.5` O'Brien-Fleming (the default).",
+        "localized": {
+          "ja": {
+            "label": "有効性境界の指数",
+            "help": "有効性の境界 C t^(-deltaEb) の指数です: `0` は Pocock、`0.5` は O'Brien-Fleming (既定) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.deltaFb",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Futility boundary exponent",
+        "help": "The exponent of the futility boundary (Pocock 0 to O'Brien-Fleming 0.5); omitted: no futility boundary.",
+        "localized": {
+          "ja": {
+            "label": "無益性境界の指数",
+            "help": "無益性の境界の指数です (Pocock の 0 から O'Brien-Fleming の 0.5)。省略すると無益性の境界はありません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alternative",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Alternative hypothesis",
+        "help": "`\"two.sided\"` (default) or `\"one.sided\"`.",
+        "localized": {
+          "ja": {
+            "label": "対立仮説",
+            "help": "`\"two.sided\"` (既定) または `\"one.sided\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

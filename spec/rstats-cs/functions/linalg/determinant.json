@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,7 +49,12 @@
                 "required": false,
                 "tsType": "boolean",
                 "default": true,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -57,8 +62,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -86,14 +89,17 @@
   },
   "semantics": {
     "summary": "Determinant as modulus and sign. Equivalent to R's `determinant()`.\n\nComputed from an LU decomposition; the log modulus is the sum of the logs of the absolute diagonal elements.",
-    "details": [],
+    "details": [
+      "The matrix must be square; a non-square matrix is rejected before any computation.",
+      "With logarithm left at its default of true, the modulus is the logarithm of the absolute value of the determinant, computed as the sum of the logs of the absolute diagonal elements of the LU decomposition.",
+      "With logarithm set to false, the modulus is the absolute value of the determinant itself.",
+      "The sign is returned separately from the modulus, so for [[1, 2], [3, 4]] the sign is -1 and the modulus is log(2) by default or 2 when logarithm is false."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -107,25 +113,94 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the input matrix is not square (number of rows differs from number of columns)",
+        "message": "must be square",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Input matrix",
+        "help": "A square matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "入力行列",
+            "help": "正方行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.logarithm",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Log modulus",
+        "localized": {
+          "ja": {
+            "label": "対数の絶対値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

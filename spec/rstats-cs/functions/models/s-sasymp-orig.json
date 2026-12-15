@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Predictor values at which the original asymptotic curve is evaluated.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "Asym",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Horizontal asymptote.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "lrc",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "number",
             "description": "Natural logarithm of the rate constant.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: number | readonly number[], Asym: number, lrc: number): SelfStartValue",
@@ -84,14 +84,17 @@
   },
   "semantics": {
     "summary": "The asymptotic regression model through the origin, Asym (1 - exp(-exp(lrc) input)), with its gradient. Equivalent to\nR's `SSasympOrig()`.",
-    "details": [],
+    "details": [
+      "The model is Asym * (1 - exp(-exp(lrc) * input)), so the rate constant is exp(lrc) and lrc is supplied on the log scale.",
+      "A scalar input returns a single fitted value; an array input returns one value per element, in the same order.",
+      "Each argument is passed through naNumber (and naNumbers for input) before evaluation.",
+      "The result is a SelfStartValue whose value property holds the curve; the example SSasympOrig([0, 1, 10], 6, -1).value gives [0, 1.8468, 5.8485]."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -107,23 +110,85 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "input",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Predictor values",
+        "help": "Predictor values at which the original asymptotic curve is evaluated.",
+        "localized": {
+          "ja": {
+            "label": "予測変数の値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "Asym",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Horizontal asymptote",
+        "help": "Horizontal asymptote.",
+        "localized": {
+          "ja": {
+            "label": "漸近値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lrc",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Log rate constant",
+        "help": "Natural logarithm of the rate constant.",
+        "localized": {
+          "ja": {
+            "label": "対数速度定数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "StlmResult",
             "description": "An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of future observations to forecast. Default twice the fitted seasonal period.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.h must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -67,17 +80,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -103,14 +117,18 @@
   },
   "semantics": {
     "summary": "Forecasts from an {@link stlm} fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted\nseries plus the last cycle of the seasonal component, back-transformed with the fit's lambda.\nEquivalent to `forecast::forecast()` in R.",
-    "details": [],
+    "details": [
+      "The forecast of the seasonally adjusted series comes from the fitted model, and the last cycle of the seasonal component is added to it before back-transformation.",
+      "Back-transformation uses the lambda stored in the fit.",
+      "When options.h is omitted, the horizon is twice the fitted seasonal period.",
+      "When options.level is omitted, the prediction intervals use the levels 80 and 95 percent.",
+      "Option names outside the accepted set are rejected by checkOptions."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -124,25 +142,129 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the accepted forecastStlm options",
+        "message": "unknown option 'foo' for forecastStlm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "stlm",
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  3,
+                  4,
+                  5,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                {
+                  "period": 4
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "STL model fit",
+        "help": "An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}.",
+        "localized": {
+          "ja": {
+            "label": "STLモデルの当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.h",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Forecast horizon",
+        "help": "Number of future observations to forecast. Default twice the fitted seasonal period.",
+        "localized": {
+          "ja": {
+            "label": "予測期間"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Prediction levels",
+        "help": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+        "localized": {
+          "ja": {
+            "label": "予測区間の水準"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

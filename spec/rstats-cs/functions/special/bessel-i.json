@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "- Argument, `x >= 0` (`NaN` for negative `x`).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "nu",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Order, any real number. For `nu < 0`, `I(x, -nu) = I(x, nu) + 2/pi sin(pi nu) K(x, nu)`\n(A&S 9.6.2, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +81,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -106,14 +119,18 @@
   },
   "semantics": {
     "summary": "Modified Bessel function of the first kind. Equivalent to R's\n`besselI(x, nu, expon.scaled = FALSE)`. Takes single numbers.",
-    "details": [],
+    "details": [
+      "For negative x the result is NaN; the value is not an error.",
+      "For negative nu, the reflection I(x, -nu) = I(x, nu) + 2/pi sin(pi nu) K(x, nu) is used, as in R.",
+      "With exponScaled = true the result is exp(-x) I(x, nu), which keeps large x in range.",
+      "For orders above 1000, results far outside the double range are returned at once as Infinity or 0, decided by bounds on their logarithm.",
+      "Otherwise computation is a recurrence of about nu steps, so time grows with the order (several seconds at nu = 1e8). Beyond 2^28 steps Debye's uniform expansion is used, and for large x (above about 5e10) the continued fraction is not used because it does not converge."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -124,25 +141,107 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "Debye's expansion is used (nu above 2^28), the result is in range, and x is near 0.66 nu with exponScaled false, so the exponent nu eta - x is formed from terms above 2^26",
+        "message": "besselI",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            660000000,
+            1000000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Argument x",
+        "help": "- Argument, `x >= 0` (`NaN` for negative `x`).",
+        "localized": {
+          "ja": {
+            "label": "引数 x"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "nu",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Order nu",
+        "help": "- Order, any real number. For `nu < 0`, `I(x, -nu) = I(x, nu) + 2/pi sin(pi nu) K(x, nu)`\n(A&S 9.6.2, as in R).",
+        "localized": {
+          "ja": {
+            "label": "次数 nu"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exponScaled",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Exponentially scaled",
+        "help": "If `true`, return `exp(-x) I(x, nu)` (for `besselI`) or `exp(x) K(x, nu)` (for `besselK`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "指数スケール",
+            "help": "`true` の場合は、`exp(-x) I(x, nu)` (`besselI` の場合) または `exp(x) K(x, nu)` (`besselK` の場合) を返します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

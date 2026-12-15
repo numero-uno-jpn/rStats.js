@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | MatrixInput | readonly number[]",
             "description": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.size must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.size must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -85,14 +109,18 @@
   },
   "semantics": {
     "summary": "Inverse of a matrix from its Cholesky factor: computes `(t(R) R)^-1`. Equivalent to R's `chol2inv()`.\n\nOnly the upper triangle of the top-left `size` x `size` block of `x` is used. Throws if a diagonal element is zero.",
-    "details": [],
+    "details": [
+      "Only the upper triangle of the top-left size x size block of x is read; the lower triangle is ignored.",
+      "A vector x is treated as a one-column matrix.",
+      "When size is omitted it defaults to the number of columns of x.",
+      "The result is the symmetric inverse of t(R) R, returned as an array of rows.",
+      "A zero diagonal element of the used block makes the computation throw, as stated in the summary."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -103,25 +131,152 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "size is zero, negative, or not an integer",
+        "message": "size must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "size": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "size exceeds the number of columns of x",
+        "message": "size cannot exceed the number of columns (2)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "size": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "size exceeds the number of rows of x while not exceeding its columns",
+        "message": "size cannot exceed the number of rows (1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                2,
+                1
+              ]
+            ],
+            {
+              "size": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Cholesky factor",
+        "help": "The upper triangular Cholesky factor `R` (array of rows), e.g. from {@link chol}. A vector is treated as a one-column matrix.",
+        "localized": {
+          "ja": {
+            "label": "コレスキー因子",
+            "help": "上三角の Cholesky 因子 `R` です (行の配列です)。例: {@link chol} から得たもの。ベクトルは 1 列の行列として扱われます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Matrix size",
+        "help": "Number of rows and columns of `x` to use (its top-left `size` x `size` upper triangle). Default: the number of columns of `x`.",
+        "localized": {
+          "ja": {
+            "label": "行列のサイズ",
+            "help": "使う `x` の行数と列数です (左上の `size` x `size` の上三角)。既定: `x` の列数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

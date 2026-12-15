@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -55,19 +55,20 @@
                   "1",
                   "I"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "triangular",
@@ -76,18 +77,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Treat `x` as triangular and use only its triangle given by `uplo`. Default: `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "uplo",
@@ -100,19 +102,20 @@
                   "U",
                   "L"
                 ],
+                "conditional": "triangular == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -138,14 +141,17 @@
   },
   "semantics": {
     "summary": "Estimate of the reciprocal condition number of a matrix. Equivalent to R's `rcond()`.\n\nUses LAPACK's estimators (`dgecon` on the LU decomposition, or `dtrcon` for triangular matrices). For a\nnon-square matrix, the estimate is computed on the triangular factor `R` of its QR decomposition\n(of the transpose if the matrix is wide). Returns 0 for an exactly singular matrix.",
-    "details": [],
+    "details": [
+      "For a square matrix the estimate is computed by LAPACK dgecon on the LU decomposition, or by dtrcon when triangular is true.",
+      "For a non-square matrix the estimate is computed on the triangular factor R of the QR decomposition; for a wide matrix the transpose is used.",
+      "When triangular is true only the triangle selected by uplo is read; the other triangle is ignored.",
+      "An exactly singular matrix gives 0, and the result lies between 0 and 1."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -156,25 +162,272 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "norm is not one of \"O\", \"I\" or \"1\"",
+        "message": "norm must be \"O\", \"I\" or \"1\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "norm": "X"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "uplo is not \"U\" or \"L\"",
+        "message": "'uplo' must be \"U\" or \"L\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "triangular": true,
+              "uplo": "X"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a name that rcond does not know",
+        "message": "unknown option 'foo' for rcond",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Matrix",
+        "help": "A matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "行列",
+            "help": "行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.norm",
+        "widget": "select",
+        "order": 2,
+        "label": "Norm",
+        "help": "The norm: `\"O\"` or `\"1\"` (one norm) or `\"I\"` (infinity norm). Default: `\"O\"`.",
+        "localized": {
+          "ja": {
+            "label": "ノルム",
+            "help": "ノルムです: `\"O\"` または `\"1\"` (1-ノルム)、または `\"I\"` (無限大ノルム) です。既定: `\"O\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "O",
+            "help": "One norm (default), computed as the maximum absolute column sum",
+            "localized": {
+              "ja": {
+                "help": "1-ノルム (既定)。最大列和を使います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "1",
+            "help": "One norm, same as \"O\"",
+            "localized": {
+              "ja": {
+                "help": "1-ノルム。\"O\" と同じです"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "I",
+            "help": "Infinity norm, the maximum absolute row sum",
+            "localized": {
+              "ja": {
+                "help": "無限大ノルム。最大行和を使います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.triangular",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Triangular matrix",
+        "help": "Treat `x` as triangular and use only its triangle given by `uplo`. Default: `false`.",
+        "localized": {
+          "ja": {
+            "label": "三角行列として扱う",
+            "help": "`x` を三角行列として扱い、`uplo` で指定された三角部分だけを使います。既定: `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.uplo",
+        "widget": "select",
+        "order": 4,
+        "label": "Triangle",
+        "help": "With `triangular: true`, use the upper (`\"U\"`) or lower (`\"L\"`) triangle; any other value is an error for a\nsquare matrix (a non-square matrix uses R of its QR decomposition, as in R). Default: `\"U\"`.",
+        "localized": {
+          "ja": {
+            "label": "三角部分",
+            "help": "`triangular: true` の場合に、上三角 (`\"U\"`) または下三角 (`\"L\"`) を使います。正方行列では、\nほかの値はエラーです (正方でない行列は、QR 分解の R 因子を使います。R と同じです)。既定: `\"U\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "U",
+            "help": "Use the upper triangle (default)",
+            "localized": {
+              "ja": {
+                "help": "上三角を使います (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "L",
+            "help": "Use the lower triangle",
+            "localized": {
+              "ja": {
+                "help": "下三角を使います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

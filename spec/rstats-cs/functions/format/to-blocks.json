@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "unknown",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -47,17 +49,18 @@
                 "required": false,
                 "tsType": "FormatLocale",
                 "description": "The words to use: English by default, `localeJa()`, or a locale of your own.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "as",
@@ -70,19 +73,20 @@
                   "text",
                   "markdown"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "digits",
@@ -91,18 +95,42 @@
                 "tsType": "number",
                 "default": 4,
                 "description": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 22",
+                    "message": "options.digits must be >= 1 and <= 22",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.digits must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "full",
@@ -111,18 +139,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "explain",
@@ -131,18 +160,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Add explanations of what is shown (where the locale has them). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -170,14 +200,18 @@
   },
   "semantics": {
     "summary": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "details": [],
+    "details": [
+      "The result is an array of language-neutral blocks (headings, lines, fields and tables) for a renderer of your own; it is not an R function.",
+      "The default options.as is \"text\"; \"markdown\" produces the same blocks formatted for Markdown.",
+      "options.digits sets the significant digits of numbers, as R's print does; the default is 4.",
+      "With options.full set to false (the default), long vectors and nested objects are listed by name only.",
+      "options.explain adds explanations only where the chosen locale provides them."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -191,25 +225,285 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "digits is a non-integer or outside 1 to 22",
+        "message": "'digits' must be a whole number from 1 to 22",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "digits": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "digits is NaN",
+        "message": "'digits' must be a whole number from 1 to 22",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "digits": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "digits is null",
+        "message": "'digits' must be a whole number from 1 to 22",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "digits": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "locale is a string rather than a locale object",
+        "message": "'locale' must be a locale object such as localeJa()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "locale": "ja"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "locale is null",
+        "message": "'locale' must be a locale object such as localeJa()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            1,
+            {
+              "locale": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "unknown",
+        "order": 1,
+        "label": "Result",
+        "localized": {
+          "ja": {
+            "label": "結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.locale",
+        "widget": "group",
+        "order": 2,
+        "label": "Word set",
+        "help": "The words to use: English by default, `localeJa()`, or a locale of your own.",
+        "localized": {
+          "ja": {
+            "label": "語の辞書",
+            "help": "使う語: 既定は英語。`localeJa()` または独自の言語の辞書。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.as",
+        "widget": "select",
+        "order": 3,
+        "label": "Output format",
+        "help": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
+        "localized": {
+          "ja": {
+            "label": "出力形式",
+            "help": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "text",
+            "help": "Plain text for a console or a pre element (default)",
+            "localized": {
+              "ja": {
+                "help": "コンソールや pre 要素向けの平文 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "markdown",
+            "help": "Markdown text for documents",
+            "localized": {
+              "ja": {
+                "help": "文書向けの Markdown テキスト"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.digits",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Significant digits",
+        "help": "Significant digits of numbers: a whole number from 1 to 22 (as R's print). Default `4`.",
+        "localized": {
+          "ja": {
+            "label": "有効桁数",
+            "help": "数の有効桁数。1 から 22 までの整数 (R の print と同じ)。既定は `4`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.full",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Show full output",
+        "help": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
+        "localized": {
+          "ja": {
+            "label": "全体を表示",
+            "help": "長いベクトルや入れ子のオブジェクトも表示する。既定は `false` (名前だけを並べます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.explain",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Add explanations",
+        "help": "Add explanations of what is shown (where the locale has them). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "説明を追加",
+            "help": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

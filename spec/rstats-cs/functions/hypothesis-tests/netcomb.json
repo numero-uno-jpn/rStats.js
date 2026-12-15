@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NetmetaResult",
             "description": "Result returned by {@link netmeta}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,15 +48,18 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -65,15 +68,18 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -101,14 +107,15 @@
   },
   "semantics": {
     "summary": "{@link discomb} for a fitted network (netmeta's `netcomb()`). Equivalent to `netmeta::netcomb()` in R.",
-    "details": [],
+    "details": [
+      "netcomb is a netmeta-result counterpart of discomb and is documented as equivalent to netmeta::netcomb() in R.",
+      "The options object is validated against the netcomb key set; any key other than inactive and sep is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -122,25 +129,133 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not among the netcomb keys (inactive, sep)",
+        "message": "unknown option 'foo' for netcomb",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "netmeta",
+              "args": [
+                [
+                  0.5,
+                  0.3,
+                  0.2
+                ],
+                [
+                  0.1,
+                  0.2,
+                  0.15
+                ],
+                [
+                  "A",
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "C",
+                  "C"
+                ],
+                [
+                  "s1",
+                  "s2",
+                  "s3"
+                ]
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted network",
+        "help": "Result returned by {@link netmeta}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ済みネットワーク"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.inactive",
+        "widget": "text-input",
+        "order": 2,
+        "label": "Inactive treatment",
+        "localized": {
+          "ja": {
+            "label": "非活性の処置"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sep",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Separator",
+        "localized": {
+          "ja": {
+            "label": "区切り文字"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

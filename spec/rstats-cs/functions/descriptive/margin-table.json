@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "TableInput",
             "description": "Contingency table to aggregate.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "margin",
@@ -41,17 +41,29 @@
             "required": false,
             "tsType": "number | readonly (number | string)[] | string | undefined",
             "description": "Margins to retain, by dimension name or index; omitted to sum over all dimensions.",
+            "constraints": [
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "margin must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(table: TableInput, margin?: number | readonly (number | string)[] | string): ContingencyTable",
@@ -65,14 +77,17 @@
   },
   "semantics": {
     "summary": "The sums of a table over the dimensions not given; with no margin, the total as a table of no dimension (`counts` of\none value). Equivalent to R's `margin.table()` and `marginSums()`.",
-    "details": [],
+    "details": [
+      "The result sums the table over every dimension that is not listed in margin, and the listed dimensions are kept, identified by name or by index.",
+      "Dimensions are indexed from 1 in the example, where margin 1 on a 3 by 2 table returns the three row sums.",
+      "When margin is omitted, all dimensions are summed and the result is a table with no dimensions whose counts holds the single grand total.",
+      "The function takes no options object, so the only option check it performs is the shared checkOptions call against MARGIN_TABLE_KEYS."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,23 +103,64 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "Contingency table to aggregate.",
+        "localized": {
+          "ja": {
+            "label": "分割表"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "margin",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Margins to keep",
+        "help": "Margins to retain, by dimension name or index; omitted to sum over all dimensions.",
+        "localized": {
+          "ja": {
+            "label": "保持する周辺次元"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -26,14 +26,18 @@
   },
   "semantics": {
     "summary": "The French words of {@link format } and {@link print}: pass `{ locale: localeFr() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
-    "details": [],
+    "details": [
+      "Takes no arguments and returns a FormatLocale value holding the French words used by format and print.",
+      "Intended for use as the locale option, as in { locale: localeFr() }.",
+      "The words were machine-translated and checked against jamovi's translation.",
+      "A word missing from the French table is taken from English.",
+      "This is an rStats.js helper, not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +53,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

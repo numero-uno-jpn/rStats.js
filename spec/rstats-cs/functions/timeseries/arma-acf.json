@@ -23,7 +23,10 @@
             "tsType": "readonly number[]",
             "default": [],
             "description": "Autoregressive coefficients.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -31,10 +34,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "ma",
@@ -44,7 +44,10 @@
             "tsType": "readonly number[]",
             "default": [],
             "description": "Moving-average coefficients.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -52,10 +55,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -73,18 +73,31 @@
                 "tsType": "number",
                 "defaultExpression": "max(p, q + 1)",
                 "description": "The largest lag. Default `max(p, q + 1)`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.lagMax must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "pacf",
@@ -93,18 +106,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "The partial autocorrelations at lags 1..lagMax instead. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,14 +144,17 @@
   },
   "semantics": {
     "summary": "The theoretical autocorrelations (lags 0..lagMax) or partial autocorrelations (lags 1..lagMax) of a stationary ARMA\nprocess x_t = sum ar_i x_{t-i} + e_t + sum ma_j e_{t-j}. Equivalent to R's `ARMAacf()`. Unlike R, a non-stationary AR\npart is an error (R returns the formal solution, such as 1.1^k) and lagMax 0 gives [1] (R: two values) or an empty\npacf (R crashes).",
-    "details": [],
+    "details": [
+      "The default lagMax is max(p, q + 1), where p and q are the lengths of ar and ma; a missing ar or ma counts as empty.",
+      "The autocorrelation result has lagMax + 1 values (lags 0..lagMax), starting with 1. With lagMax 0 it returns [1].",
+      "With pacf: true the result has lagMax values for lags 1..lagMax. With lagMax 0 it returns an empty array.",
+      "Stationarity is checked on the roots of the AR polynomial: every root must lie strictly outside the unit circle. A non-stationary AR part is an error, not a formal solution."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -148,25 +165,196 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "both ar and ma are empty",
+        "message": "empty model supplied",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a coefficient is NaN or infinite",
+        "message": "missing or infinite coefficients",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              }
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the AR part has a root inside or on the unit circle",
+        "message": "'ar' part of model is not stationary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.1
+            ],
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.lagMax is negative",
+        "message": "'lagMax' must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.5
+            ],
+            [],
+            {
+              "lagMax": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "ar",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Autoregressive coefficients",
+        "help": "Autoregressive coefficients.",
+        "localized": {
+          "ja": {
+            "label": "自己回帰係数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "ma",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Moving-average coefficients",
+        "help": "Moving-average coefficients.",
+        "localized": {
+          "ja": {
+            "label": "移動平均係数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lagMax",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Maximum lag",
+        "help": "The largest lag. Default `max(p, q + 1)`.",
+        "localized": {
+          "ja": {
+            "label": "最大ラグ",
+            "help": "最大のラグです。既定は `max(p, q + 1)`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pacf",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Partial autocorrelations",
+        "help": "The partial autocorrelations at lags 1..lagMax instead. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "偏自己相関",
+            "help": "代わりにラグ 1..lagMax の偏自己相関を返します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

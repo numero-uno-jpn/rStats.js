@@ -29,17 +29,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "The sample size (the total over the groups).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ng",
@@ -47,17 +48,41 @@
                 "required": true,
                 "tsType": "number",
                 "description": "The number of groups.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.ng must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ng must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nm",
@@ -65,17 +90,41 @@
                 "required": true,
                 "tsType": "number",
                 "description": "The number of measurements.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.nm must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nm must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "f",
@@ -83,17 +132,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Cohen's effect size f.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.f must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nscor",
@@ -102,18 +164,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value <= 1",
+                    "message": "options.nscor must be <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -122,18 +197,31 @@
                 "tsType": "number",
                 "default": 0.05,
                 "description": "The significance level. Default 0.05.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.alpha must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "power",
@@ -141,17 +229,30 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "The power.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.power must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -160,18 +261,53 @@
                 "tsType": "0 | 1 | 2",
                 "default": 0,
                 "description": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 2",
+                    "message": "options.type must be >= 0 and <= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.type must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1 or value == 2",
+                    "message": "options.type must be one of 0, 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -196,14 +332,18 @@
   },
   "semantics": {
     "summary": "Power of the F tests of a repeated-measures analysis of variance (the between effect, the within effect, or their\ninteraction), or the sample size or effect size for a given power. Equivalent to `WebPower::wp.rmanova()` in R.\n\nThe power is that of a noncentral F with noncentrality f² n nscor and the degrees of freedom of the effect:\nng − 1 and n − ng (between, type 0, the default), (nm − 1) nscor and (n − ng)(nm − 1) nscor (within, type 1),\n(ng − 1)(nm − 1) nscor and (n − ng)(nm − 1) nscor (interaction, type 2). As in WebPower, the nonsphericity\ncorrection nscor scales the noncentrality of the between effect too. The help's description calls the within effect\nthe default; its argument list and its outputs make it the between effect, which is followed here.\n\nExactly one of `n`, `f` and `power` is left out and solved for, to the precision of the doubles (WebPower's solved\nvalues carry uniroot's tolerance, about 1e-4). Scalars only (a power curve is a map over the values). Unlike R, a\ndegenerate design is an error naming the cause: one group for the between effect or the interaction (R's NaN with\na warning from qf), n ≤ ng, nm < 2, or nscor outside [1/(nm − 1), 1].",
-    "details": [],
+    "details": [
+      "The default type 0 tests the between effect, with degrees of freedom ng − 1 and n − ng; the help's description of the within effect as the default is not followed.",
+      "The nonsphericity correction nscor scales the noncentrality of all three effects, including the between effect, as in WebPower.",
+      "Exactly one of n, f and power must be left out (or null); the omitted one is solved to double precision, so results can differ from WebPower's uniroot-based values by about 1e-4.",
+      "Only scalar arguments are accepted; a power curve must be computed by mapping over the values.",
+      "When f is 0 the power equals alpha at every n, so no sample size or effect size can reach a target power above alpha."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -217,25 +357,382 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "all three of n, f and power are given, so none is left out",
+        "message": "exactly one of 'n', 'f' and 'power' must be left out",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 3,
+              "nm": 4,
+              "f": 0.36,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of measurements nm is less than 2",
+        "message": "there must be at least 2 measurements (nm >= 2)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 3,
+              "nm": 1,
+              "f": 0.36
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the between-effect test (type 0) is requested with only one group",
+        "message": "the between-effect test needs at least 2 groups (ng >= 2)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 1,
+              "nm": 4,
+              "f": 0.36,
+              "nscor": 0.7
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nscor lies below 1/(nm − 1)",
+        "message": "'nscor' must be in [1/(nm - 1), 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 3,
+              "nm": 4,
+              "f": 0.36,
+              "nscor": 0.2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alpha is not strictly between 0 and 1",
+        "message": "'alpha' must be strictly between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 3,
+              "nm": 4,
+              "f": 0.36,
+              "alpha": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the given sample size n does not exceed the number of groups ng",
+        "message": "'n' must exceed the number of groups 'ng'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 3,
+              "ng": 3,
+              "nm": 4,
+              "f": 0.36
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the sample size is to be solved for but f is 0, so the power is alpha at every n",
+        "message": "the sample size cannot be determined when 'f' is 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ng": 3,
+              "nm": 4,
+              "f": 0,
+              "power": 0.8
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is not 0, 1 or 2",
+        "message": "'type' must be 0 (between), 1 (within) or 2 (interaction)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "n": 30,
+              "ng": 3,
+              "nm": 4,
+              "f": 0.36,
+              "type": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.n",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Sample size",
+        "help": "The sample size (the total over the groups).",
+        "localized": {
+          "ja": {
+            "label": "標本サイズ",
+            "help": "標本サイズです (群の合計)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ng",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of groups",
+        "help": "The number of groups.",
+        "localized": {
+          "ja": {
+            "label": "群の数",
+            "help": "群の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nm",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of measurements",
+        "help": "The number of measurements.",
+        "localized": {
+          "ja": {
+            "label": "測定の回数",
+            "help": "測定の回数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.f",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Effect size f",
+        "help": "Cohen's effect size f.",
+        "localized": {
+          "ja": {
+            "label": "効果量 f",
+            "help": "Cohen の効果量 f です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nscor",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Nonsphericity correction",
+        "help": "The nonsphericity correction coefficient, in [1/(nm − 1), 1]. Default 1 (sphericity).",
+        "localized": {
+          "ja": {
+            "label": "非球面性の補正係数",
+            "help": "非球面性の補正係数で、[1/(nm − 1), 1] の範囲です。既定は 1 (球面性)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Significance level",
+        "help": "The significance level. Default 0.05.",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "有意水準です。既定は 0.05。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.power",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Power",
+        "help": "The power.",
+        "localized": {
+          "ja": {
+            "label": "検出力",
+            "help": "検出力です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 8,
+        "label": "Effect tested",
+        "help": "The effect tested: 0 (default) the between effect, 1 the within effect, 2 the interaction.",
+        "localized": {
+          "ja": {
+            "label": "検定する効果",
+            "help": "検定する効果です: 0 (既定) は群間の効果、1 は被験者内の効果、2 は交互作用。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

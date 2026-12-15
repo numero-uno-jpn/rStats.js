@@ -164,6 +164,8 @@ try {
   }, 'provenance names absent field "hypotheses"');
 
   await expectSpecFailure("pending field holds an LLM value", scaffoldSpecPath, (spec) => {
+    // (the LLM has filled details everywhere since A3, so the mutation marks the field pending again)
+    spec.semantics.pending = [...new Set([...(spec.semantics.pending ?? []), "details"])];
     spec.semantics.details = ["Filled."];
     spec.semantics.provenance.details = "llm";
   }, 'field "details" is pending but has a llm value');

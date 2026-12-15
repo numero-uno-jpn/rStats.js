@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmFormulaResult",
             "description": "A fit from {@link lm } (or {@link aov } without `Error()`) with a formula.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "fits",
@@ -42,7 +42,10 @@
             "rest": true,
             "tsType": "LmFormulaResult[]",
             "description": "More fits to compare with the first.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -50,10 +53,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmFormulaResult, ...fits: LmFormulaResult[]): AnovaTable",
@@ -67,14 +67,17 @@
   },
   "semantics": {
     "summary": "Analysis of variance of linear models fitted from a formula. Equivalent to R's `anova()`. With one fit, the table of sequential (type I) sums\nof squares, equivalent to R's `anova(fit)`: one row per term (the intercept left out), in the order of the model,\nand `Residuals`. With several fits, the comparison of the models in the order given, equivalent to R's\n`anova(fit1, fit2, ...)`: columns `Res.Df`, `RSS`, `Df`, `Sum of Sq`, `F`, `Pr(>F)`, the F tests scaled by the\nresidual mean square of the model with the fewest residual degrees of freedom.",
-    "details": [],
+    "details": [
+      "With a single fit, the rows are the sequential (type I) sums of squares for each term in model order, followed by Residuals; the intercept is not shown.",
+      "With several fits, the comparison is made in the order given, and the F statistics are scaled by the residual mean square of the model with the fewest residual degrees of freedom.",
+      "Every fit must have been made on the same rows of the data, with the same response values and the same weights, so the residual sums of squares are comparable.",
+      "Only fits made from a formula are accepted, so a model built from a matrix or vector interface is rejected with a TypeError."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,25 +91,252 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the first argument is not an object carrying an effects array, for example a plain number",
+        "message": "anova() needs fits from lm() or aov() with a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "two fits were made on datasets of different sizes",
+        "message": "models were not all fitted to the same size of dataset",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
+        "message": "models were not all fitted to the same rows of the data",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    null,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ z",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "z": [
+                    1,
+                    3,
+                    2,
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "two fits on the same rows have different response values",
+        "message": "models were not all fitted to the same response values",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "$call": "lm",
+              "args": [
+                "w ~ x",
+                {
+                  "w": [
+                    2,
+                    3,
+                    1,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit from {@link lm } (or {@link aov } without `Error()`) with a formula.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "式を指定した {@link lm} (または `Error()` を含まない {@link aov}) の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Additional models",
+        "help": "More fits to compare with the first.",
+        "localized": {
+          "ja": {
+            "label": "追加のモデル",
+            "help": "最初のものと比べる、追加の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

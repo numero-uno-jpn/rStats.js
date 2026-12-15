@@ -36,19 +36,20 @@
                   "L'Ecuyer-CMRG",
                   "default"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sampleKind",
@@ -62,19 +63,20 @@
                   "Rejection",
                   "Rounding"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -100,14 +102,17 @@
   },
   "semantics": {
     "summary": "Reads or changes the kinds of random number generation. Equivalent to R's `RNGkind()`.\n\n- `kind: \"Mersenne-Twister\"` (or `\"default\"`): R's default generator.\n- `kind: \"L'Ecuyer-CMRG\"`: L'Ecuyer's MRG32k3a, with independent streams for parallel work\n  ({@link nextRNGStream }, {@link nextRNGSubStream }).\n- `sampleKind: \"Rounding\"`: indices drawn as `floor(n * u)`, as `sample`, `sampleInt` and\n  `rwilcox` did in R before 3.6.0 (slightly non-uniform for large n; R warns about it, rStats.js\n  does not). `\"Rejection\"` (or `\"default\"`) is R's default since 3.6.0. Other functions are not\n  affected.\n\nAs in R, changing `kind` seeds the new generator from the next uniform of the current one (also\nwhen the kind does not change), so a stream stays reproducible from the last {@link setSeed};\nchanging only `sampleKind` keeps the stream. Call {@link setSeed} afterwards to seed the new\ngenerator directly: `RNGkind({ kind }); setSeed(seed)` is R's `set.seed(seed, kind)`. Also as in R,\na call that gives a kind seeds a generator that has not been seeded yet (from the clock, as a\nfirst draw would); a call without kinds only reads them.",
-    "details": [],
+    "details": [
+      "Called without options, the function only reads the current kinds and returns those in effect before the call.",
+      "Changing kind seeds the new generator from the next uniform of the current one, even when the kind does not change; changing only sampleKind keeps the stream.",
+      "Call setSeed afterwards to seed the new generator directly; RNGkind({ kind }) followed by setSeed(seed) corresponds to R's set.seed(seed, kind).",
+      "sampleKind affects only sample, sampleInt and rwilcox; other functions are not affected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -121,25 +126,172 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the requested kind is not supported; nothing is changed",
+        "message": "unsupported",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "kind": "Wichmann-Hill"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "options.kind",
+        "widget": "select",
+        "order": 1,
+        "label": "Generator kind",
+        "help": "Uniform generator: `\"Mersenne-Twister\"` (R's default), `\"L'Ecuyer-CMRG\"`, or `\"default\"`.",
+        "localized": {
+          "ja": {
+            "label": "乱数生成器の種類",
+            "help": "一様乱数生成器。`\"Mersenne-Twister\"` (R の既定)、`\"L'Ecuyer-CMRG\"`、または `\"default\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "Mersenne-Twister",
+            "help": "R's default uniform generator",
+            "localized": {
+              "ja": {
+                "help": "R の既定の一様乱数生成器"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "L'Ecuyer-CMRG",
+            "help": "MRG32k3a with independent parallel streams",
+            "localized": {
+              "ja": {
+                "help": "並列用に独立ストリームを持つ MRG32k3a"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "default",
+            "help": "Same as Mersenne-Twister",
+            "localized": {
+              "ja": {
+                "help": "Mersenne-Twister と同じ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sampleKind",
+        "widget": "select",
+        "order": 2,
+        "label": "Sample kind",
+        "help": "`\"Rejection\"` (R's default since 3.6.0), `\"Rounding\"` (the `sample` of R before 3.6.0, to\nreproduce older results), or `\"default\"`.",
+        "localized": {
+          "ja": {
+            "label": "抽出方式",
+            "help": "`\"Rejection\"` (R の既定。3.6.0 以降)、`\"Rounding\"` (3.6.0 より前の R の `sample` と同じ。古い結果を\n再現するため)、または `\"default\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "default",
+            "help": "Same as Rejection",
+            "localized": {
+              "ja": {
+                "help": "Rejection と同じ"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Rejection",
+            "help": "R's default since 3.6.0",
+            "localized": {
+              "ja": {
+                "help": "R 3.6.0 以降の既定"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Rounding",
+            "help": "floor(n * u) indexing, as R before 3.6.0",
+            "localized": {
+              "ja": {
+                "help": "floor(n * u) による添字抽出 (R 3.6.0 より前)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

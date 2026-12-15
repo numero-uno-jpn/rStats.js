@@ -21,7 +21,22 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "RmaMhResult",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == \"rmaMh\" or value == \"rmaPeto\"",
+                "message": "fit must be one of \"rmaMh\", \"rmaPeto\"",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +44,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -48,18 +62,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "plim",
@@ -67,17 +82,18 @@
                 "required": false,
                 "tsType": "readonly [number, number]",
                 "description": "The smallest and the largest point size (default [0.5, 3.5], as metafor's plim).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -105,14 +121,17 @@
   },
   "semantics": {
     "summary": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).",
-    "details": [],
+    "details": [
+      "The arm-level outcomes use the cell corrections (the first add and to) of the study estimates in the fit, and group 2 is on the x axis by default.",
+      "Point sizes are the inverse standard errors of the study estimates, rescaled linearly to the range given by plim (default [0.5, 3.5]).",
+      "The identity layer and the pooled layer each contain two points spanning the range of the study points; the pooled line is y = x + estimate.",
+      "The meta fields give the measure (PETO for a Peto fit), the pooled estimate, and the axis labels for the chosen outcome scale."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -126,25 +145,152 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the fit does not come from rmaMh or rmaPeto",
+        "message": "the fit must come from rmaMh or rmaPeto",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMh",
+              "args": [
+                {
+                  "measure": "OR",
+                  "ai": [
+                    4,
+                    6,
+                    3
+                  ],
+                  "bi": [
+                    119,
+                    300,
+                    228
+                  ],
+                  "ci": [
+                    11,
+                    29,
+                    11
+                  ],
+                  "di": [
+                    128,
+                    274,
+                    209
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Meta-analysis fit",
+        "localized": {
+          "ja": {
+            "label": "メタアナリシスの当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.flip",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Group 1 on x axis",
+        "help": "Put group 1 on the x axis and group 2 on the y axis (default false: group 2, the control, on the x axis).",
+        "localized": {
+          "ja": {
+            "label": "群 1 を x 軸に",
+            "help": "群 1 を x 軸、群 2 を y 軸にします (既定 false: 対照の群 2 を x 軸に置きます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.plim",
+        "widget": "tuple-input",
+        "order": 3,
+        "label": "Point size range",
+        "help": "The smallest and the largest point size (default [0.5, 3.5], as metafor's plim).",
+        "localized": {
+          "ja": {
+            "label": "点の大きさの範囲",
+            "help": "点の大きさの最小値と最大値です (既定 [0.5, 3.5]。metafor の plim と同じです)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

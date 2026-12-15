@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Statistics plotted in time order.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "center",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number | readonly number[]",
             "description": "Center line, as one value or one value per statistic.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "limits",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "{ lcl: readonly number[]; ucl: readonly number[]; }",
             "description": "Lower and upper control limits, each as one value per statistic.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -87,7 +87,35 @@
                 "required": false,
                 "tsType": "number",
                 "default": 7,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.runLength must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.runLength must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -95,8 +123,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -124,14 +150,17 @@
   },
   "semantics": {
     "summary": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run.\n\nEquivalent to `qcc::shewhart.rules()` in R.",
-    "details": [],
+    "details": [
+      "The center may be one value for all statistics or one value per statistic; the control limits are given as lcl and ucl arrays, one value per statistic.",
+      "Points above the upper limit or the center are listed first, then points below the lower limit or the center, each in time order.",
+      "An NA statistic is excluded from both lists and interrupts any run of points on one side of the center.",
+      "Only runs of points on one side of the center are checked; runLength sets the minimum number of points in such a run."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -145,25 +174,255 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "runLength is not a positive integer (zero here)",
+        "message": "runLength must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            {
+              "lcl": [
+                0,
+                0,
+                0
+              ],
+              "ucl": [
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "runLength": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "runLength is not an integer (fractional here)",
+        "message": "runLength must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            {
+              "lcl": [
+                0,
+                0,
+                0
+              ],
+              "ucl": [
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "runLength": 2.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "runLength is NaN",
+        "message": "runLength must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            {
+              "lcl": [
+                0,
+                0,
+                0
+              ],
+              "ucl": [
+                10,
+                10,
+                10
+              ]
+            },
+            {
+              "runLength": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the limits argument contains an unknown key",
+        "message": "unknown option 'foo' for shewhartRules",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            5,
+            {
+              "lcl": [
+                0,
+                0,
+                0
+              ],
+              "ucl": [
+                10,
+                10,
+                10
+              ],
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "statistics",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Statistics",
+        "help": "Statistics plotted in time order.",
+        "localized": {
+          "ja": {
+            "label": "統計量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "center",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Center line",
+        "help": "Center line, as one value or one value per statistic.",
+        "localized": {
+          "ja": {
+            "label": "中心線"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "limits",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Control limits",
+        "help": "Lower and upper control limits, each as one value per statistic.",
+        "localized": {
+          "ja": {
+            "label": "管理限界"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.runLength",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Run length",
+        "localized": {
+          "ja": {
+            "label": "連の長さ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

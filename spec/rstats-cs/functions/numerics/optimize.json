@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(x: number) => number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "number",
             "required": true,
             "tsType": "number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -57,7 +61,10 @@
             "type": "number",
             "required": true,
             "tsType": "number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -65,7 +72,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -84,18 +90,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Maximise instead of minimise. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tol",
@@ -104,18 +111,31 @@
                 "tsType": "number",
                 "defaultExpression": "eps^0.25",
                 "description": "Accuracy. Default `eps^0.25`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.tol must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -143,14 +163,17 @@
   },
   "semantics": {
     "summary": "Minimum (or maximum) of a function of one variable on an interval, by Brent's golden-section and parabolic\nsearch. Equivalent to R's `optimize()`. `optimum` is the location (R's `minimum`/`maximum`) and `objective` the\nfunction there. `lower` and `upper` must be finite and `lower` less than `upper`, as in R. The search takes NaN and\nInfinity as the largest double and -Infinity as the most negative, warning as R does (through\n{@link setWarningHandler }): \"NA/NaN replaced by maximum positive value\", \"Inf replaced by maximum positive value\",\n\"-Inf replaced by maximally negative value\" (of the value searched, -f with `maximum`).",
-    "details": [],
+    "details": [
+      "lower and upper must be finite and lower must be strictly less than upper; the default tol is eps^0.25.",
+      "optimum is the location of the minimum (or maximum when options.maximum is true) and objective is the function value there.",
+      "NaN and Infinity values returned by f are replaced by the largest double, and -Infinity by the most negative double, with a warning through setWarningHandler; with maximum the replacement applies to the negated value -f.",
+      "Example: optimize((x) => (x - 1 / 3) ** 2, 0, 1).optimum returns 0.3333333333333333."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -164,25 +187,230 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "lower is not finite (including NaN)",
+        "message": "invalid 'xmin' value",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x*x",
+            {
+              "$num": "-Infinity"
+            },
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "upper is not finite (including NaN)",
+        "message": "invalid 'xmax' value",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x*x",
+            0,
+            {
+              "$num": "Infinity"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower is not less than upper",
+        "message": "'xmin' not less than 'xmax'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x*x",
+            1,
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.tol is not a positive finite number",
+        "message": "'tol' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x*x",
+            0,
+            1,
+            {
+              "tol": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower is NaN",
+        "message": "invalid 'xmin' value",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "(x) => x*x",
+            {
+              "$num": "NaN"
+            },
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "f",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Objective function",
+        "localized": {
+          "ja": {
+            "label": "目的関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "lower",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Lower bound",
+        "localized": {
+          "ja": {
+            "label": "下限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "upper",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Upper bound",
+        "localized": {
+          "ja": {
+            "label": "上限"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maximum",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Maximise",
+        "help": "Maximise instead of minimise. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "最大化",
+            "help": "最小化の代わりに最大化します。既定: `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Tolerance",
+        "help": "Accuracy. Default `eps^0.25`.",
+        "localized": {
+          "ja": {
+            "label": "許容誤差",
+            "help": "精度です。既定: `eps^0.25` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

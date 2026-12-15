@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly RocResponseValue[]",
             "description": "The outcome: numbers, strings or booleans (`null` or `NaN` for a missing value).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "predictor",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "The predictor, numeric, of the same length (`NaN` for a missing value).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,18 @@
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "conditional": "samples == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "direction",
@@ -91,19 +92,20 @@
                   "<",
                   ">"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naRm",
@@ -112,18 +114,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -157,17 +160,17 @@
             "required": true,
             "tsType": "string",
             "description": "`\"response ~ predictor\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -176,17 +179,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -202,17 +205,18 @@
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "conditional": "samples == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "direction",
@@ -226,19 +230,20 @@
                   "<",
                   ">"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naRm",
@@ -247,18 +252,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -292,17 +298,17 @@
             "required": true,
             "tsType": "RocSamples",
             "description": "The two samples.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -318,17 +324,18 @@
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+                "conditional": "samples == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "direction",
@@ -342,19 +349,20 @@
                   "<",
                   ">"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naRm",
@@ -363,18 +371,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -402,14 +411,18 @@
   },
   "semantics": {
     "summary": "The ROC curve of a numeric predictor of a binary response. Equivalent to `pROC::roc()` in R.\n\nThe first level of the response is the control, the second the case (with more than two levels the first two are\nused, with pROC's warning). The thresholds are the midpoints between consecutive distinct values, with `-Infinity`\nand `Infinity` at the ends, and the points are stored as pROC stores them, by increasing specificity. The AUC is\ncomputed from the counts as U/(mn) and rounded once. Infinite predictor values are an error (pROC returns NaN with\na warning), as are an empty class and, with `naRm: false`, missing values (pROC returns NA).\nThe ROC curve from a formula `response ~ predictor` and a data frame; the rows where either is missing are dropped.\nThe ROC curve from the predictor values of the controls and of the cases (pROC's `roc(controls =, cases =)`).",
-    "details": [],
+    "details": [
+      "The first level of the response is the control and the second the case; with more than two levels only the first two sorted levels are used, following pROC's warning.",
+      "With direction \"auto\" the rule is \"<\" when the median of the controls is at most the median of the cases, otherwise \">\", so the AUC can fall below 0.5.",
+      "The AUC is computed from the counts as U/(mn) and rounded once; thresholds are midpoints between consecutive distinct values, bounded by -Infinity and Infinity.",
+      "With the formula and data form, rows where the response or the predictor is missing are dropped; with naRm true (the default), missing observations are dropped in every form.",
+      "The levels option cannot be combined with the { controls, cases } form, and an empty control or case class is an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -423,25 +436,475 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the response has fewer than two levels",
+        "message": "'response' must have two levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the predictor contains a non-numeric value",
+        "message": "Predictor must be numeric.",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response and the predictor have different lengths",
+        "message": "Response and predictor must be vectors of the same length.",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a response or predictor value is missing and naRm is false",
+        "message": "missing values in the response or the predictor with naRm false",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1,
+              null
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "naRm": false
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a predictor value is infinite",
+        "message": "infinite values in the predictor: cannot build a valid ROC curve",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the case level given in levels does not occur in the response",
+        "message": "No case observation.",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "a",
+              "b"
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "levels": [
+                "a",
+                "c"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "direction is not one of auto, < or >",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "direction": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "levels does not have exactly two elements",
+        "message": "'levels' argument must have length 2",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "levels": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "response",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Response",
+        "help": "The outcome: numbers, strings or booleans (`null` or `NaN` for a missing value).",
+        "localized": {
+          "ja": {
+            "label": "応答",
+            "help": "応答です。数値、文字列、真偽値のいずれかです (欠測値は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "predictor",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Predictor",
+        "help": "The predictor, numeric, of the same length (`NaN` for a missing value).",
+        "localized": {
+          "ja": {
+            "label": "説明変数",
+            "help": "数値の説明変数です。同じ長さで、欠測値は `NaN` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Response levels",
+        "help": "The control and the case level of the response, in this order (numbers, strings or booleans, compared as R\ncompares them as strings). Default: the first two of the response's sorted levels (numbers in numerical order,\nstrings by code point, `false` before `true`). Not with the `{ controls, cases }` form.",
+        "localized": {
+          "ja": {
+            "label": "応答の水準",
+            "help": "応答の対照と症例の水準を、この順に指定します (数値、文字列、真偽値で、R が文字列として比べるのと同じく比較します)。\n既定: 応答の水準を並べ替えたもののうち最初の 2 つ (数値は数の順、文字列はコードポイント順、`false` は `true` より前)。\n`{ controls, cases }` の形式では指定できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.direction",
+        "widget": "select",
+        "order": 4,
+        "label": "Direction",
+        "help": "`\"auto\"` (default): `\"<\"` when the median of the controls is at most the median of the cases, else `\">\"`\n(pROC's rule: the AUC can then be below 0.5). `\"<\"`: the cases have the higher values; `\">\"`: the lower values.",
+        "localized": {
+          "ja": {
+            "label": "方向",
+            "help": "`\"auto\"` (既定): 対照の中央値が症例の中央値以下なら `\"<\"`、そうでなければ `\">\"` です。\n(pROC の規則。この場合 AUC は 0.5 を下回ることがあります)。`\"<\"` は症例の値が高いこと、`\">\"` は低いことを表します。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "Infer from the medians of controls and cases",
+            "localized": {
+              "ja": {
+                "help": "対照と症例の中央値から推定します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "<",
+            "help": "Cases have the higher predictor values",
+            "localized": {
+              "ja": {
+                "help": "症例の説明変数の値が高いことを表します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": ">",
+            "help": "Cases have the lower predictor values",
+            "localized": {
+              "ja": {
+                "help": "症例の説明変数の値が低いことを表します"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naRm",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Remove missing values",
+        "help": "Drop the observations with a missing response or predictor (default `true`); `false` makes them an error.",
+        "localized": {
+          "ja": {
+            "label": "欠測値を除外",
+            "help": "欠測値のある応答または説明変数の観測値を除外します (既定は `true`)。`false` にすると、欠測値はエラーになります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Formula",
+        "help": "`\"response ~ predictor\"`.",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "`\"response ~ predictor\"`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 7,
+        "label": "Data",
+        "help": "The data frame: an object of columns (`null` or `NaN` for a missing value).",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "データフレーム: 列のオブジェクトです (欠測値は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "samples",
+        "widget": "object-editor",
+        "order": 8,
+        "label": "Samples",
+        "help": "The two samples.",
+        "localized": {
+          "ja": {
+            "label": "標本",
+            "help": "2 つの標本です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

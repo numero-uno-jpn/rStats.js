@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ClmResult",
             "description": "A fit returned by {@link clm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The terms to test (labels of the location formula's terms); omitted for all.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -85,14 +86,17 @@
   },
   "semantics": {
     "summary": "Likelihood-ratio tests of scale effects: each term of the location formula added to the scale part, one at a time.\nEquivalent to R's `ordinal::scale_test()`.",
-    "details": [],
+    "details": [
+      "Each term of the location formula is added to the scale part, one at a time, and tested by a likelihood-ratio test against the original fit.",
+      "The returned table has the columns Df, logLik, AIC, LRT and Pr(>Chi), with one row per tested term.",
+      "When scope is omitted, every term of the location formula is tested.",
+      "Option names are checked against CLM_SCALE_TEST_KEYS, so an unknown option throws."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -106,25 +110,120 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known keys of clmScaleTest",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x + g",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi"
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b"
+                  ]
+                }
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link clm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scope",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Terms to test",
+        "help": "The terms to test (labels of the location formula's terms); omitted for all.",
+        "localized": {
+          "ja": {
+            "label": "検定する項",
+            "help": "検定する項です (位置の式の項のラベル)。省略するとすべての項になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

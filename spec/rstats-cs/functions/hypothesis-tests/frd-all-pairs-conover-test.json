@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
                 "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -92,17 +93,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values, one per block-by-group combination.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "groups",
@@ -111,17 +112,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group label for each response.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "blocks",
@@ -130,17 +131,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Block label for each response; each group/block combination occurs once.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -156,17 +157,18 @@
                 "required": false,
                 "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
                 "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -194,14 +196,17 @@
   },
   "semantics": {
     "summary": "Conover's all-pairs comparison of rank sums after a Friedman test (an unreplicated complete block design).\nEquivalent to `PMCMRplus::frdAllPairsConoverTest()` in R. t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1)))\nfor row i and column j (ranks within blocks, A₁ their sum of squares; computed exactly from the integer doubled\nranks). With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2 with p-values from the studentized\nrange with k means and infinite df (as R); otherwise t with two-sided p-values on (b − 1)(k − 1) df, adjusted.\nConover's all-pairs test from long data: responses, group labels and block labels (each combination once).",
-    "details": [],
+    "details": [
+      "With pAdjustMethod \"single-step\" (the default), the statistic is t√2 and p-values come from the studentized range distribution with k means and infinite degrees of freedom.",
+      "With any other pAdjustMethod, the statistic is t, two-sided p-values are taken from the t distribution on (b − 1)(k − 1) degrees of freedom, and these p-values are then adjusted by the chosen method.",
+      "The groups are labelled \"1\", \"2\", ... in the matrix form, and the statistic is returned as a matrix in which pairs that are not computed are NaN, as in the example.",
+      "The statistic is computed exactly from the integer doubled within-block ranks, so the rank sum of squares does not suffer rounding error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -215,25 +220,190 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not recognised in the matrix overload",
+        "message": "unknown option 'foo' for frdAllPairsConoverTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1.2,
+                3.4,
+                2.2
+              ],
+              [
+                0.8,
+                2.9,
+                1.9
+              ],
+              [
+                1.5,
+                3.1,
+                2.5
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised in the long-data overload",
+        "message": "unknown option 'foo' for frdAllPairsConoverTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              3.4,
+              0.8,
+              2.9,
+              1.5,
+              3.1
+            ],
+            [
+              "1",
+              "2",
+              "1",
+              "2",
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "1",
+              "2",
+              "2",
+              "3",
+              "3"
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Response matrix",
+        "help": "A blocks-by-groups matrix (rows the blocks; the groups are labelled \"1\", \"2\", ...), or the responses with\n`groups` and `blocks`.",
+        "localized": {
+          "ja": {
+            "label": "反応値の行列",
+            "help": "ブロック × 群の行列です (行がブロック、群は \"1\"、\"2\"、... のラベルを付けます)。または、`groups` と `blocks` を付けた反応値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pAdjustMethod",
+        "widget": "union-input",
+        "order": 2,
+        "label": "P-value adjustment",
+        "help": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+        "localized": {
+          "ja": {
+            "label": "p値の調整",
+            "help": "`\"single-step\"` (既定です。全対の比較はスチューデント化範囲、多対一の比較は多変量 t 分布または正規分布を使います) または、t 分布の p 値に適用する {@link pAdjust} の方法です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "groups",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Group labels",
+        "help": "Group label for each response.",
+        "localized": {
+          "ja": {
+            "label": "群ラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "blocks",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Block labels",
+        "help": "Block label for each response; each group/block combination occurs once.",
+        "localized": {
+          "ja": {
+            "label": "ブロックラベル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

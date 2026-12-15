@@ -26,14 +26,18 @@
   },
   "semantics": {
     "summary": "The English words of {@link format } and {@link print} (their default): for a renderer of one's own with\n{@link toBlocks } and {@link resolveText }, or as the start of a locale of one's own.\nNot an R function.",
-    "details": [],
+    "details": [
+      "localeEn() takes no arguments and returns the English word set (a FormatLocale) that format and print use by default.",
+      "The returned words are the labels read by toBlocks and resolveText, so a caller can build its own renderer from them.",
+      "The object can also serve as the starting point for a locale of one's own, by copying it and replacing the words.",
+      "The example localeEn().labels.pValue evaluates to \"p-value\".",
+      "This is a rStats.js helper and not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +53,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

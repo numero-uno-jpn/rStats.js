@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Input series, matrix of series, or first kernel to convolve.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Kernel",
             "description": "Kernel applied to the series or second kernel in a convolution.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,18 +68,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Wrap around the ends (n values; default `false`: the n - 2m values whose windows lie inside).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -113,17 +114,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Matrix with one time series per column.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "k",
@@ -132,17 +133,17 @@
             "required": true,
             "tsType": "Kernel",
             "description": "Smoothing kernel.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -159,18 +160,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Wrap around the ends (n values; default `false`: the n - 2m values whose windows lie inside).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -205,7 +207,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Kernel",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -213,7 +218,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -223,7 +227,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "Kernel",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -231,7 +238,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -252,14 +258,17 @@
   },
   "semantics": {
     "summary": "Smooths a series (or each column) with a kernel: r[i] = sum_j k[j] x[i + j], or convolves two kernels. Equivalent to\nR's `kernapply()`. Without `circular` the result has n - 2m values (the window of the first is x[0..2m]); with it, n\nvalues centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:\nevery value, through fft).\nSmooth each column of a matrix with a kernel.",
-    "details": [],
+    "details": [
+      "Each output value is the direct weighted sum r[i] = sum_j k[j] x[i + j] over the kernel window, so a missing value makes NaN only the outputs whose window contains it.",
+      "Without circular the result has n - 2m values, one for each window that lies inside the series; with circular it has n values centred on each x[i].",
+      "For a matrix input each column is smoothed separately and the result is a matrix with one smoothed column per input column.",
+      "With a kernel as the first argument (sig-03) the two kernels are convolved and a Kernel is returned, with its coefficients and m derived from the two inputs."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -273,25 +282,150 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the series is shorter than the kernel window 2m + 1",
+        "message": "'x' is shorter than kernel 'k'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            {
+              "$call": "kernel",
+              "args": [
+                "daniell",
+                {
+                  "m": 1
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the series is shorter than the kernel window 2m + 1 when circular is true",
+        "message": "'x' is shorter than kernel 'k'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            {
+              "$call": "kernel",
+              "args": [
+                "daniell",
+                {
+                  "m": 1
+                }
+              ]
+            },
+            {
+              "circular": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Series",
+        "help": "Input series, matrix of series, or first kernel to convolve.",
+        "localized": {
+          "ja": {
+            "label": "系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "k",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Kernel",
+        "help": "Kernel applied to the series or second kernel in a convolution.",
+        "localized": {
+          "ja": {
+            "label": "カーネル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.circular",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Circular smoothing",
+        "help": "Wrap around the ends (n values; default `false`: the n - 2m values whose windows lie inside).",
+        "localized": {
+          "ja": {
+            "label": "循環平滑化",
+            "help": "両端で折り返します (n 個の値。既定は `false`: 窓が系列の内側に収まる n - 2m 個の値)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

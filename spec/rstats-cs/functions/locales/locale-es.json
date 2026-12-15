@@ -26,14 +26,18 @@
   },
   "semantics": {
     "summary": "The Spanish words of {@link format } and {@link print}: pass `{ locale: localeEs() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
-    "details": [],
+    "details": [
+      "localeEs() takes no arguments and returns a FormatLocale object holding Spanish words for the output of format and print.",
+      "It is used as { locale: localeEs() } in the options of format or print.",
+      "Words missing from the Spanish table are taken from the English wording, so a partial translation still produces complete output.",
+      "The translations were machine-translated and checked against jamovi's translation, so wording may differ from a human-edited glossary.",
+      "This is an rStats.js helper and has no counterpart among R functions."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +53,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

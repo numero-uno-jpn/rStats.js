@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RocResult",
             "description": "A curve from {@link roc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "\"best\" | number | readonly number[]",
             "description": "Thresholds (a number or an array), or `\"best\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -73,18 +73,19 @@
                   "sensitivity"
                 ],
                 "description": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bestMethod",
@@ -92,17 +93,18 @@
                 "required": false,
                 "tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
                 "description": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
+                "conditional": "x == \"best\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bestWeights",
@@ -110,17 +112,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The weights of the criterion, as {@link coords}' `bestWeights`.",
+                "conditional": "x == \"best\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bestPolicy",
@@ -129,18 +132,31 @@
                 "tsType": "\"omit\" | \"random\" | \"stop\" | (string & {})",
                 "defaultExpression": "stop",
                 "description": "When a replicate has several best thresholds: `\"stop\"` (default; pROC's error), `\"omit\"` (the replicate is left\nout, with pROC's warning) or `\"random\"` (one of them drawn with R's random stream).",
+                "conditional": "x == \"best\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"stop\" or value == \"omit\" or value == \"random\"",
+                    "message": "options.bestPolicy must be one of \"stop\", \"omit\", \"random\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -149,18 +165,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level, in [0, 1]. Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.confLevel must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bootN",
@@ -169,18 +198,42 @@
                 "tsType": "number",
                 "default": 2000,
                 "description": "Number of bootstrap replicates. Default `2000`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 16777216",
+                    "message": "options.bootN must be >= 1 and <= 16777216",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.bootN must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bootStratified",
@@ -189,18 +242,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Resample the controls and the cases separately (default `true`), or all observations together.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -226,14 +280,18 @@
   },
   "semantics": {
     "summary": "Bootstrap confidence intervals of the coordinates of a ROC curve at given thresholds, or at the best threshold of\neach replicate. Equivalent to `pROC::ci.coords(roc, x, input = \"threshold\")` in R.\n\nEach of `bootN` replicates resamples the controls and then the cases (stratified, the default) or all the\nobservations (an index of all of them, as pROC; a replicate without controls or cases is left out with pROC's\nwarning, where pROC stops), with R's random stream; the curve of the replicate keeps the original direction. Its\ncoordinates are those of {@link coords} at the thresholds `x`, or at its best threshold (`x = \"best\"`: the\ninterval of the choice of the threshold itself; several best thresholds follow `bestPolicy`). The interval is the\npercentile interval of the replicates.",
-    "details": [],
+    "details": [
+      "With the default stratified bootstrap, each replicate resamples the controls and then the cases separately; otherwise all observations are resampled together, and a replicate lacking controls or cases is left out with pROC's warning.",
+      "Each replicate keeps the direction of the original curve, and the interval is the percentile interval of the replicate coordinates at the thresholds x, or at the replicate's best threshold when x is \"best\".",
+      "When x is \"best\", the interval reflects the variability of the threshold choice itself; ties among best thresholds are handled by bestPolicy, where \"stop\" is the default.",
+      "The default ret is threshold, specificity and sensitivity; the set of valid coordinate names is that of coords, and at least one must be named.",
+      "Random draws come from R's random stream, so setSeed makes the replicates reproducible."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -247,25 +305,555 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a coordinate name in ret is not a known coordinate",
+        "message": "unknown coordinate in 'ret'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            [
+              3.5
+            ],
+            {
+              "ret": [
+                "foo"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ret is an empty array",
+        "message": "'ret' must name at least one coordinate",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            [
+              3.5
+            ],
+            {
+              "ret": []
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is a string other than \"best\"",
+        "message": "'x' must be thresholds or \"best\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            "median"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bestPolicy is not one of stop, omit or random",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestPolicy": "maybe"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is outside [0, 1]",
+        "message": "confLevel must be a number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            [
+              3.5
+            ],
+            {
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bootN is not a positive integer",
+        "message": "bootN must be an integer from 1 to 2^24",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            [
+              3.5
+            ],
+            {
+              "bootN": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bootStratified is not true or false",
+        "message": "'bootStratified' must be true or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            [
+              3.5
+            ],
+            {
+              "bootStratified": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a stratified bootstrap is requested but the curve has fewer than two controls or fewer than two cases",
+        "message": "needs at least 2 controls and 2 cases",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            [
+              3.5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "curve",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "ROC curve",
+        "help": "A curve from {@link roc}.",
+        "localized": {
+          "ja": {
+            "label": "ROC 曲線",
+            "help": "{@link roc} から得られる曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Thresholds",
+        "help": "Thresholds (a number or an array), or `\"best\"`.",
+        "localized": {
+          "ja": {
+            "label": "閾値",
+            "help": "閾値 (数または配列)、または `\"best\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ret",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Coordinates",
+        "help": "The coordinates (columns of {@link coords}). Default `[\"threshold\", \"specificity\", \"sensitivity\"]` (as pROC).",
+        "localized": {
+          "ja": {
+            "label": "座標",
+            "help": "座標 ({@link coords} の列) です。既定は `[\"threshold\", \"specificity\", \"sensitivity\"]` (pROC と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bestMethod",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Best threshold criterion",
+        "help": "The criterion of `\"best\"`, as {@link coords}' `bestMethod`.",
+        "localized": {
+          "ja": {
+            "label": "最良閾値の基準",
+            "help": "`\"best\"` の基準です。{@link coords} の `bestMethod` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bestWeights",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Criterion weights",
+        "help": "The weights of the criterion, as {@link coords}' `bestWeights`.",
+        "localized": {
+          "ja": {
+            "label": "基準の重み",
+            "help": "基準の重みです。{@link coords} の `bestWeights` と同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bestPolicy",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Tied best thresholds",
+        "help": "When a replicate has several best thresholds: `\"stop\"` (default; pROC's error), `\"omit\"` (the replicate is left\nout, with pROC's warning) or `\"random\"` (one of them drawn with R's random stream).",
+        "localized": {
+          "ja": {
+            "label": "最良閾値の同点処理",
+            "help": "反復に最良の閾値が複数あるとき: `\"stop\"` (既定。pROC のエラー)、`\"omit\"` (その反復を除き、\npROC の警告を出す)、`\"random\"` (R の乱数ストリームでそのうち 1 つを引く)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Confidence level",
+        "help": "Confidence level, in [0, 1]. Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。[0, 1] の範囲で指定します。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootN",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Bootstrap replicates",
+        "help": "Number of bootstrap replicates. Default `2000`.",
+        "localized": {
+          "ja": {
+            "label": "反復回数",
+            "help": "ブートストラップの反復回数。既定は `2000`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootStratified",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Stratified resampling",
+        "help": "Resample the controls and the cases separately (default `true`), or all observations together.",
+        "localized": {
+          "ja": {
+            "label": "層別再標本化",
+            "help": "対照と症例をそれぞれ別に再標本化します (既定は `true`)。そうでない場合は、全観測値をまとめて再標本化します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

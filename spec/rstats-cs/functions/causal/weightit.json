@@ -22,17 +22,51 @@
             "required": true,
             "tsType": "readonly (boolean | number)[]",
             "description": "- the binary treatment assignment, one value per unit.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "tr must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "tr must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1",
+                "message": "tr must be one of 0, 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "covariates",
@@ -41,17 +75,17 @@
             "required": true,
             "tsType": "Readonly<Record<string, CovariateColumn>>",
             "description": "- named numeric or categorical covariate columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -76,19 +110,32 @@
                   "ebal",
                   "ps"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"glm\" or value == \"cbps\" or value == \"ipt\" or value == \"ebal\"",
+                    "message": "options.method must be one of \"glm\", \"cbps\", \"ipt\", \"ebal\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "link",
@@ -103,19 +150,20 @@
                   "cauchit",
                   "cloglog"
                 ],
+                "conditional": "method != \"ebal\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "estimand",
@@ -130,19 +178,20 @@
                   "ATC",
                   "ATO"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stabilize",
@@ -151,18 +200,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning\nby the other methods, an error with another estimand, as R). Default false.",
+                "conditional": "method == \"glm\" and estimand == \"ATE\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -188,14 +238,18 @@
   },
   "semantics": {
     "summary": "Balancing weights for a binary treatment. Equivalent to `WeightIt::weightit()` in R. The call followed is\n`weightit(tr ~ covariates, data, method, link, estimand, stabilize)`.\n\n- `\"glm\"` (`\"ps\"`): the propensity score `p` of a binomial glm with the link, and the weights 1/p and 1/(1 − p)\n  (ATE), 1 and p/(1 − p) (ATT), (1 − p)/p and 1 (ATC), 1 − p and p (ATO, the overlap weights).\n- `\"cbps\"`: the just-identified covariate balancing propensity score: the score whose weights (the same formulas)\n  make the weighted means of every covariate column equal in the two groups (ATT: the controls' to the treated's).\n- `\"ipt\"`: inverse probability tilting, a logistic score per weighted group whose weights move the group's means to\n  the target (ATE: the whole sample's). Not ATO.\n- `\"ebal\"`: entropy balancing: the weights closest to uniform in entropy with the target means, summing to the\n  target size. No propensity score; not ATO.\n\ncbps, ipt and ebal are solved exactly (Newton's method on the balance conditions); R stops its optimisers earlier, so\nthose weights agree with R's to about 1e-8 relative. A string covariate is a factor (levels in code-point order);\nmissing values are an error (R drops or imputes them depending on the method).",
-    "details": [],
+    "details": [
+      "The first overload takes the treatment vector and a named map of covariate columns, and the options object is optional.",
+      "For method \"glm\", the weights are 1/p and 1/(1 − p) for ATE, 1 and p/(1 − p) for ATT, (1 − p)/p and 1 for ATC, and 1 − p and p for ATO.",
+      "With stabilize, the glm ATE weights are multiplied by the share of the unit's group in the sample; for the other methods it is ignored with a warning, as in R.",
+      "The cbps, ipt and ebal methods are solved exactly by Newton's method, so they agree with R to about 1e-8 relative; ipt and ebal do not accept ATO.",
+      "A string covariate is treated as a factor with levels in code-point order, and missing values are an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -209,25 +263,554 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is not one of glm, cbps, ipt or ebal",
+        "message": "unknown method",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "method": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "estimand is not ATE, ATT, ATC or ATO",
+        "message": "unknown estimand",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "estimand": "ATEX"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "link is not available for the chosen method (ebal has no link)",
+        "message": "is not available for method",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "method": "ebal",
+              "link": "probit"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "estimand is ATO with method ipt or ebal",
+        "message": "is not an allowable estimand",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "method": "ipt",
+              "estimand": "ATO"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "stabilize is true with method glm and an estimand other than ATE",
+        "message": "`stabilize` can only be supplied when `estimand = \"ATE\"`.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "estimand": "ATT",
+              "stabilize": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the treatment vector has only one unique value",
+        "message": "The treatment must have at least two unique values.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            {
+              "age": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "covariates has no columns",
+        "message": "'covariates' must have at least one column",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "tr",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Treatment assignment",
+        "help": "- the binary treatment assignment, one value per unit.",
+        "localized": {
+          "ja": {
+            "label": "処置の割り当て"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "covariates",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Covariates",
+        "help": "- named numeric or categorical covariate columns.",
+        "localized": {
+          "ja": {
+            "label": "共変量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 3,
+        "label": "Weighting method",
+        "help": "How the weights are estimated (default `\"glm\"`): see {@link weightit}.",
+        "localized": {
+          "ja": {
+            "label": "重みの推定手法",
+            "help": "重みの推定の仕方です (既定は `\"glm\"`): {@link weightit} を参照してください。"
+          }
+        },
+        "choices": [
+          {
+            "value": "glm",
+            "help": "Propensity score from a binomial glm; inverse-probability weights",
+            "localized": {
+              "ja": {
+                "help": "二項 glm による傾向スコアと逆確率重み"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cbps",
+            "help": "Just-identified covariate balancing propensity score",
+            "localized": {
+              "ja": {
+                "help": "ちょうど識別される共変量バランシング傾向スコア"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ipt",
+            "help": "Inverse probability tilting per weighted group",
+            "localized": {
+              "ja": {
+                "help": "群ごとの逆確率傾斜"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ebal",
+            "help": "Entropy balancing to target covariate means",
+            "localized": {
+              "ja": {
+                "help": "目標の共変量平均へのエントロピーバランシング"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ps",
+            "help": "Alias of glm in the summary; not accepted by the validation",
+            "localized": {
+              "ja": {
+                "help": "要約での glm の別名です。検証では受け付けません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.link",
+        "widget": "select",
+        "order": 4,
+        "label": "Propensity score link",
+        "help": "The link of the propensity score model: `\"logit\"` (default), `\"probit\"`, `\"cauchit\"` or `\"cloglog\"` for glm,\n`\"logit\"` or `\"probit\"` for cbps, `\"logit\"` for ipt; ebal has none.",
+        "localized": {
+          "ja": {
+            "label": "傾向スコアのリンク",
+            "help": "傾向スコアのモデルのリンクです: glm では `\"logit\"` (既定)、`\"probit\"`、`\"cauchit\"` または `\"cloglog\"`、cbps では `\"logit\"` または `\"probit\"`、ipt では `\"logit\"` です。ebal にはありません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "logit",
+            "help": "Logit link; the default for every method that takes a link",
+            "localized": {
+              "ja": {
+                "help": "ロジットリンク (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "probit",
+            "help": "Probit link; for glm and cbps",
+            "localized": {
+              "ja": {
+                "help": "プロビットリンク (glm と cbps)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cauchit",
+            "help": "Cauchit link; for glm only",
+            "localized": {
+              "ja": {
+                "help": "コーシーリンク (glm のみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log link; for glm only",
+            "localized": {
+              "ja": {
+                "help": "補対数対数リンク (glm のみ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.estimand",
+        "widget": "select",
+        "order": 5,
+        "label": "Estimand",
+        "help": "The estimand (default `\"ATE\"`). ipt and ebal do not allow `\"ATO\"`.",
+        "localized": {
+          "ja": {
+            "label": "推定対象",
+            "help": "推定対象です (既定は `\"ATE\"`)。ipt と ebal は `\"ATO\"` を受け付けません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ATT",
+            "help": "Average effect on the treated",
+            "localized": {
+              "ja": {
+                "help": "処置群の平均処置効果"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATE",
+            "help": "Average treatment effect over the whole sample",
+            "localized": {
+              "ja": {
+                "help": "標本全体の平均処置効果"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATC",
+            "help": "Average effect on the controls",
+            "localized": {
+              "ja": {
+                "help": "対照群の平均処置効果"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATO",
+            "help": "Overlap weights; not for ipt or ebal",
+            "localized": {
+              "ja": {
+                "help": "重複重み (ipt と ebal では不可)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stabilize",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Stabilize weights",
+        "help": "Multiply the weights by the share of the unit's group in the sample (glm with ATE only; ignored with a warning\nby the other methods, an error with another estimand, as R). Default false.",
+        "localized": {
+          "ja": {
+            "label": "重みの安定化",
+            "help": "重みに、標本の中で単位の群が占める割合を掛けます (glm の ATE だけです。R と同じく、ほかの手法では警告を出して無視し、ほかの推定対象ではエラーです)。既定は false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "LmResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -48,18 +50,42 @@
                 "tsType": "number",
                 "default": 3,
                 "description": "How many of the most extreme points each panel flags (R's `id.n`). Default `3`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.idN must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.idN must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "cookLevels",
@@ -71,18 +97,19 @@
                   1
                 ],
                 "description": "The levels of Cook's distance contours. Default `[0.5, 1]`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "span",
@@ -91,18 +118,19 @@
                 "tsType": "number",
                 "defaultExpression": "2/3",
                 "description": "The span of the lowess smooths (panel.smooth's). Default `2/3`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,14 +158,18 @@
   },
   "semantics": {
     "summary": "Plot data for the four default diagnostic plots of a linear model ({@link lm }), as R's `plot.lm` (`which = c(1, 2,\n3, 5)`), for the rows of non-zero weight (the residuals weighted as in R).\nNot an R function. R's plots draw these values without returning them.\n\nLayers (`index` is the row of the fit, `extreme` flags the `idN` most extreme points as R labels them):\n`residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical\nquantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and\n`scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;\n`cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of\nleverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).",
-    "details": [],
+    "details": [
+      "Only rows of non-zero weight enter the diagnostics, and the residuals are weighted as in R's plot.lm.",
+      "Each layer's index refers to the row of the fitted model, so flagged points can be traced back to the input data.",
+      "Rows with leverage equal to 1 are left out of the panels that need standardized residuals (residuals–leverage, QQ, and scale–location).",
+      "The residuals–fitted and scale–location panels carry lowess smooths computed with the span option; the leverage panel's smooth uses the same option.",
+      "The default options produce the four panels of R's plot.lm with which = c(1, 2, 3, 5); the function returns the data only and draws nothing."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -153,23 +185,107 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Linear model fit",
+        "localized": {
+          "ja": {
+            "label": "線形モデルの当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.idN",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Points to label",
+        "help": "How many of the most extreme points each panel flags (R's `id.n`). Default `3`.",
+        "localized": {
+          "ja": {
+            "label": "ラベル表示の点数",
+            "help": "各パネルで最も極端な点のうち、ラベルを付ける数です (R の `id.n`)。既定は `3` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cookLevels",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Cook's distance levels",
+        "help": "The levels of Cook's distance contours. Default `[0.5, 1]`.",
+        "localized": {
+          "ja": {
+            "label": "Cook の距離の水準",
+            "help": "Cook の距離の等高線水準です。既定は `[0.5, 1]` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.span",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Smoother span",
+        "help": "The span of the lowess smooths (panel.smooth's). Default `2/3`.",
+        "localized": {
+          "ja": {
+            "label": "平滑線の span",
+            "help": "lowess 平滑線の span です (panel.smooth のもの)。既定は `2/3` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

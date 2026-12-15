@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ClmResult",
             "description": "A fit returned by {@link clm}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "rest",
@@ -42,7 +42,10 @@
             "rest": true,
             "tsType": "(ClmAnovaOptions | OrdinalLikelihoodFit)[]",
             "description": "More fits (likelihood-ratio tests), or the options of the one-fit table.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -50,10 +53,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: ClmResult, ...rest: (ClmAnovaOptions | OrdinalLikelihoodFit)[]): ClmAnovaResult",
@@ -67,14 +67,17 @@
   },
   "semantics": {
     "summary": "Analysis of deviance for cumulative link models: with one fit, the Type I, II or III table of Wald χ² tests of the\nlocation terms (SAS definitions, as lmerTest); with several fits (clm or clmm), likelihood-ratio tests sorted by the\nnumber of parameters. Equivalent to R's `ordinal::anova.clm()`.",
-    "details": [],
+    "details": [
+      "With one fit, the result is the analysis-of-deviance table of Wald χ² tests of the location terms, computed as Type I, II or III sums of squares (SAS definitions, as in lmerTest) and selected with the type option.",
+      "With several fits (clm or clmm objects), the result is a table of likelihood-ratio tests, sorted by the number of estimated parameters, as in R's ordinal::anova.clm().",
+      "At most one options object may be given, and it must follow the fits; the type option applies only to the single-fit table and cannot be combined with several fits.",
+      "Option names are checked against the known list (type only) before the table is computed."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,25 +91,277 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "more than one options object is given",
+        "message": "at most one options object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "mid"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "II"
+            },
+            {
+              "type": "I"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an options object with type is given together with several fits",
+        "message": "'type' applies to one fit only",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "mid"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ 1",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "mid"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "II"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the options object contains a name other than type",
+        "message": "unknown option 'foo' for clmAnova",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "clm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    "lo",
+                    "mid",
+                    "hi",
+                    "lo",
+                    "mid",
+                    "hi",
+                    "hi",
+                    "mid"
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "levels": {
+                    "y": [
+                      "lo",
+                      "mid",
+                      "hi"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fit returned by {@link clm}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link clm} が返した当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "rest",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Additional fits or options",
+        "help": "More fits (likelihood-ratio tests), or the options of the one-fit table.",
+        "localized": {
+          "ja": {
+            "label": "追加の当てはめまたはオプション",
+            "help": "尤度比検定のための追加の当てはめ、または 1 つの当てはめの表のオプションです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

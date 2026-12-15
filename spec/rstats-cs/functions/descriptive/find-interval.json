@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numeric values to locate in the intervals.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "vec",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Non-decreasing numeric interval boundaries.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Treat the last interval as closed on the right (with `leftOpen`, the first as closed on the left).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "allInside",
@@ -89,18 +90,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Give 1 instead of 0 left of the first point and N - 1 instead of N at or right of the last (N = `vec.length`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "leftOpen",
@@ -109,18 +111,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Intervals (v_i, v_(i+1)] instead of [v_i, v_(i+1)).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -146,14 +149,18 @@
   },
   "semantics": {
     "summary": "For each value, the number of break points at or below it (the interval index). Equivalent to R's\n`findInterval()`. `vec` must be non-decreasing.",
-    "details": [],
+    "details": [
+      "Each value receives the number of break points at or below it, so a value equal to a break point falls into the interval starting at that point (for example, 3 gives 3 with break points [1, 2, 3]).",
+      "By default a value below the first break point gets 0 and a value at or above the last gets N, where N is vec.length.",
+      "With rightmostClosed the last interval includes its right end, so a value equal to the last break point gets N - 1; combined with leftOpen, the first interval includes its left end instead.",
+      "With allInside, values left of the first break point get 1 and values at or right of the last get N - 1.",
+      "Repeated break points are allowed because vec only has to be non-decreasing, not strictly increasing."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -164,25 +171,210 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "vec is not sorted in non-decreasing order",
+        "message": "'vec' must be sorted non-decreasingly and not contain NAs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "vec contains a NaN element",
+        "message": "'vec' must be sorted non-decreasingly and not contain NAs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an unknown option name is given",
+        "message": "unknown option 'foo' for findInterval",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Values",
+        "help": "Numeric values to locate in the intervals.",
+        "localized": {
+          "ja": {
+            "label": "値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "vec",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Break points",
+        "help": "Non-decreasing numeric interval boundaries.",
+        "localized": {
+          "ja": {
+            "label": "区切り点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rightmostClosed",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Close rightmost interval",
+        "help": "Treat the last interval as closed on the right (with `leftOpen`, the first as closed on the left).",
+        "localized": {
+          "ja": {
+            "label": "最右区間を閉じる",
+            "help": "最後の区間を右端で閉じた区間として扱います (`leftOpen` と併用する場合は、最初の区間を左端で閉じた区間として扱います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allInside",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Map outside values inside",
+        "help": "Give 1 instead of 0 left of the first point and N - 1 instead of N at or right of the last (N = `vec.length`).",
+        "localized": {
+          "ja": {
+            "label": "外側の値を内側に寄せる",
+            "help": "最初の点より左では 0 の代わりに 1 を、最後の点以上の位置では N の代わりに N - 1 を返します (N は `vec.length`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.leftOpen",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Left-open intervals",
+        "help": "Intervals (v_i, v_(i+1)] instead of [v_i, v_(i+1)).",
+        "localized": {
+          "ja": {
+            "label": "左開区間",
+            "help": "区間は [v_i, v_(i+1)) ではなく (v_i, v_(i+1)] とします。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -26,14 +26,17 @@
   },
   "semantics": {
     "summary": "The Chinese (Simplified) words of {@link format } and {@link print}: pass `{ locale: localeZh() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
-    "details": [],
+    "details": [
+      "The overload takes no arguments and returns a FormatLocale object for use as the `locale` option of format and print.",
+      "Any word the Chinese (Simplified) table lacks is taken from the English locale, so partial coverage does not break output.",
+      "The words are machine-translated and reviewed against jamovi's Chinese translation; the review does not guarantee each word matches jamovi exactly.",
+      "Unlike the R functions it accompanies, this is a rStats.js helper with no R counterpart, so R output is not the reference for its wording."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +52,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

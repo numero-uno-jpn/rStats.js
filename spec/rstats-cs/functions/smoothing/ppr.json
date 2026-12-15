@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Predictor matrix, with one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric response for each observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,41 @@
                 "required": true,
                 "tsType": "number",
                 "description": "The number of terms of the final model.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nterms must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nterms must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxTerms",
@@ -86,18 +110,42 @@
                 "tsType": "number",
                 "defaultExpression": "nterms",
                 "description": "The number of terms to build before removing them down to nterms. Default `nterms`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxTerms must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxTerms must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "optlevel",
@@ -106,18 +154,53 @@
                 "tsType": "number",
                 "default": 2,
                 "description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 3",
+                    "message": "options.optlevel must be >= 0 and <= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.optlevel must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1 or value == 2 or value == 3",
+                    "message": "options.optlevel must be one of 0, 1, 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "smMethod",
@@ -131,19 +214,20 @@
                   "supsmu",
                   "gcvspline"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bass",
@@ -152,7 +236,22 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 10",
+                    "message": "options.bass must be >= 0 and <= 10",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -161,8 +260,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -172,7 +270,22 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.span must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -181,8 +294,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -192,7 +304,10 @@
                 "tsType": "number",
                 "default": 5,
                 "description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -201,8 +316,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -212,7 +326,10 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -221,8 +338,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -231,17 +347,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Case weights (non-negative). Default: equal.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -275,17 +404,17 @@
             "required": true,
             "tsType": "string",
             "description": "Formula with the numeric response on the left and predictors on the right.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -294,17 +423,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame containing the formula variables.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -320,17 +449,41 @@
                 "required": true,
                 "tsType": "number",
                 "description": "The number of terms of the final model.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.nterms must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nterms must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxTerms",
@@ -339,18 +492,42 @@
                 "tsType": "number",
                 "defaultExpression": "nterms",
                 "description": "The number of terms to build before removing them down to nterms. Default `nterms`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxTerms must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxTerms must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "optlevel",
@@ -359,18 +536,53 @@
                 "tsType": "number",
                 "default": 2,
                 "description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 3",
+                    "message": "options.optlevel must be >= 0 and <= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.optlevel must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1 or value == 2 or value == 3",
+                    "message": "options.optlevel must be one of 0, 1, 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "smMethod",
@@ -384,19 +596,20 @@
                   "supsmu",
                   "gcvspline"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bass",
@@ -405,7 +618,22 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 10",
+                    "message": "options.bass must be >= 0 and <= 10",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -414,8 +642,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -425,7 +652,22 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.span must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -434,8 +676,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -445,7 +686,10 @@
                 "tsType": "number",
                 "default": 5,
                 "description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -454,8 +698,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -465,7 +708,10 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
+                "constraints": [],
+                "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -474,8 +720,7 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "conditional"
                 ]
               },
               {
@@ -484,17 +729,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Case weights (non-negative). Default: equal.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -522,14 +780,18 @@
   },
   "semantics": {
     "summary": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.\nProjection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
-    "details": [],
+    "details": [
+      "Each term is a ridge function of a linear combination of the predictors, and the terms are fitted by Friedman's SMART search, so the directions and gof only roughly match R's output.",
+      "maxTerms defaults to nterms; when it is larger, the model is built with maxTerms terms and then pruned back to nterms.",
+      "optlevel 0 skips refitting, 1 refits the ridge functions and coefficients, 2 is the default, and 3 also refits the directions.",
+      "Weights default to equal weights, and at least one weight must be positive.",
+      "The formula overload needs a response on the left-hand side; predictors are taken from the data frame."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -543,25 +805,712 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "nterms is zero",
+        "message": "'nterms' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "maxTerms is smaller than nterms",
+        "message": "'max.terms' must be at least 'nterms'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 2,
+              "maxTerms": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a predictor value is missing (NaN)",
+        "message": "missing or infinite values in 'x' or 'y'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of rows of x differs from the length of y",
+        "message": "'x' and 'y' must have the same number of rows",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "nterms": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "weights have a different length from the number of cases",
+        "message": "'weights' must have one value per case",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 1,
+              "weights": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a weight is negative",
+        "message": "'weights' must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 1,
+              "weights": [
+                1,
+                1,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "all weights are zero",
+        "message": "the weights must not all be 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 1,
+              "weights": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "smMethod is not one of the allowed smoothers",
+        "message": "'sm.method' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0.1,
+                0.4
+              ],
+              [
+                0.5,
+                0.2
+              ],
+              [
+                0.9,
+                0.8
+              ],
+              [
+                0.3,
+                0.9
+              ]
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "nterms": 1,
+              "smMethod": "loess"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Predictor matrix",
+        "help": "Predictor matrix, with one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "説明変数行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Response",
+        "help": "Numeric response for each observation.",
+        "localized": {
+          "ja": {
+            "label": "応答変数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nterms",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of terms",
+        "help": "The number of terms of the final model.",
+        "localized": {
+          "ja": {
+            "label": "項の数",
+            "help": "最終的なモデルの項の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxTerms",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Maximum terms",
+        "help": "The number of terms to build before removing them down to nterms. Default `nterms`.",
+        "localized": {
+          "ja": {
+            "label": "最大項数",
+            "help": "nterms まで減らす前に作る項の数です。既定は `nterms`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optlevel",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Refit level",
+        "help": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
+        "localized": {
+          "ja": {
+            "label": "再当てはめの水準",
+            "help": "項を当てはめ直す程度です。0 (しない)、1 (リッジ関数と係数)、2 (既定) または 3 (方向も)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.smMethod",
+        "widget": "select",
+        "order": 6,
+        "label": "Smoother",
+        "help": "The smoother of the ridge functions: \"supsmu\" (default), \"spline\" (with `df`) or \"gcvspline\".",
+        "localized": {
+          "ja": {
+            "label": "平滑化法",
+            "help": "リッジ関数の平滑化です。\"supsmu\" (既定)、\"spline\" (`df` を使う)、\"gcvspline\" のいずれかです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "spline",
+            "help": "Smoothing spline with fixed equivalent degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "等価自由度を固定した平滑化スプライン"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "supsmu",
+            "help": "Friedman's super smoother with cross-validated span",
+            "localized": {
+              "ja": {
+                "help": "交差検証でスパンを選ぶ Friedman の超平滑化"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "gcvspline",
+            "help": "Smoothing spline chosen by generalized cross-validation",
+            "localized": {
+              "ja": {
+                "help": "一般化交差検証で選ぶ平滑化スプライン"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bass",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Supsmu bass",
+        "help": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "supsmu の bass",
+            "help": "supsmu の bass です (0〜10。範囲の外は R と同じく 0)。既定は `0`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.span",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Supsmu span",
+        "help": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
+        "localized": {
+          "ja": {
+            "label": "supsmu のスパン",
+            "help": "supsmu のスパンです。0 (既定) で交差検証、または 1 までの値 (それより大きい値は R と同じく 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Degrees of freedom",
+        "help": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
+        "localized": {
+          "ja": {
+            "label": "自由度",
+            "help": "\"spline\" のときの各リッジ関数の等価自由度です。既定は `5`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gcvpen",
+        "widget": "number-input",
+        "order": 10,
+        "label": "GCV penalty",
+        "help": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "GCV の罰則",
+            "help": "\"gcvspline\" のときの、GCV での自由度 1 つあたりの罰則です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "array-input",
+        "order": 11,
+        "label": "Case weights",
+        "help": "Case weights (non-negative). Default: equal.",
+        "localized": {
+          "ja": {
+            "label": "ケースの重み",
+            "help": "ケースの重み (非負) です。既定は等しい重み。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 12,
+        "label": "Model formula",
+        "help": "Formula with the numeric response on the left and predictors on the right.",
+        "localized": {
+          "ja": {
+            "label": "モデル式"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 13,
+        "label": "Data frame",
+        "help": "Data frame containing the formula variables.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

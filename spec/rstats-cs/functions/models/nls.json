@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Response and nonlinear mean expression.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Numeric data columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,18 @@
                 "required": false,
                 "tsType": "Record<string, number>",
                 "description": "Named initial parameter values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "algorithm",
@@ -91,18 +92,19 @@
                   "plinear",
                   "port"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -110,17 +112,30 @@
                 "required": false,
                 "tsType": "Sample | string",
                 "description": "Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lower",
@@ -128,17 +143,18 @@
                 "required": false,
                 "tsType": "Record<string, number> | number | readonly number[]",
                 "description": "Lower parameter bounds for the bounded algorithm.",
+                "conditional": "algorithm == \"port\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -146,17 +162,18 @@
                 "required": false,
                 "tsType": "Record<string, number> | number | readonly number[]",
                 "description": "Upper parameter bounds for the bounded algorithm.",
+                "conditional": "algorithm == \"port\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -171,17 +188,41 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Maximum number of iterations.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 1",
+                        "message": "options.control.maxiter must be >= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      },
+                      {
+                        "kind": "domain",
+                        "expression": "isInteger(value)",
+                        "message": "options.control.maxiter must be an integer",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tol",
@@ -189,17 +230,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Relative convergence tolerance.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "options.control.tol must be > 0",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "minFactor",
@@ -207,17 +261,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Minimum step-length factor used by the line search.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0 and value <= 1",
+                        "message": "options.control.minFactor must be > 0 and <= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "warnOnly",
@@ -225,17 +292,18 @@
                     "required": false,
                     "tsType": "boolean",
                     "description": "Whether non-convergence is reported as a warning instead of an error.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "scaleOffset",
@@ -243,31 +311,45 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Positive offset used in the convergence scaling criterion (not with algorithm \"port\", as R).",
+                    "conditional": "algorithm != \"port\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 0",
+                        "message": "options.control.scaleOffset must be >= 0",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -281,19 +363,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -319,14 +402,18 @@
   },
   "semantics": {
     "summary": "Nonlinear least-squares regression. Equivalent to R's `nls()`.\n\nFits a user-specified nonlinear mean function by Gauss-Newton, variable projection, or bound-constrained\nleast squares. Formula expressions are parsed safely and differentiated symbolically.",
-    "details": [],
+    "details": [
+      "The formula must have exactly one '~' and the form response ~ expression; names in the expression that are not data columns are free parameters, which must be given in start unless the model is a self-starting SS model.",
+      "Expressions are parsed without evaluation and differentiated symbolically to build the Jacobian used by the iterations.",
+      "Rows with a NaN or null weight are dropped, and a zero weight is allowed; infinite values in the response or the predictors are rejected rather than treated as missing.",
+      "The number of observations must exceed the number of parameters.",
+      "Non-convergence is an error unless control.warnOnly is true, and control.scaleOffset is not used with algorithm 'port'."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -340,25 +427,705 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the formula is not a string",
+        "message": "formula must be a string",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            42,
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula contains more than one '~'",
+        "message": "formula must contain exactly one '~'",
+        "kind": "SyntaxError",
+        "trigger": {
+          "arguments": [
+            "rate ~ a ~ conc",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": 1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no start is given and the formula has no self-starting SS model",
+        "message": "start must be supplied for a formula without a self-starting model",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "rate ~ a * conc",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a starting value is infinite",
+        "message": "starting values must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rate ~ a * conc",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": {
+                  "$num": "Infinity"
+                }
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a response or predictor value is infinite",
+        "message": "NA/NaN/Inf in the response or the predictors",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rate ~ a * conc",
+            {
+              "conc": [
+                1,
+                {
+                  "$num": "Infinity"
+                },
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": 1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lower or upper bounds are given with the default algorithm",
+        "message": "lower and upper bounds are supported only by algorithm 'port'",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "rate ~ a * conc",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": 1
+              },
+              "lower": {
+                "a": 0
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "control.maxiter is not a positive integer",
+        "message": "maxiter must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rate ~ a * conc",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": 1
+              },
+              "control": {
+                "maxiter": 0
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response does not contain a single formula side with a nonempty right-hand side",
+        "message": "formula has an empty right-hand side",
+        "kind": "SyntaxError",
+        "trigger": {
+          "arguments": [
+            "rate ~ ",
+            {
+              "conc": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "rate": [
+                2,
+                4,
+                6,
+                8
+              ]
+            },
+            {
+              "start": {
+                "a": 1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Formula",
+        "help": "Response and nonlinear mean expression.",
+        "localized": {
+          "ja": {
+            "label": "式",
+            "help": "応答と非線形平均式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "Numeric data columns.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "数値データの列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "record-input",
+        "order": 3,
+        "label": "Starting values",
+        "help": "Named initial parameter values.",
+        "localized": {
+          "ja": {
+            "label": "初期値",
+            "help": "名前付きのパラメータ初期値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.algorithm",
+        "widget": "select",
+        "order": 4,
+        "label": "Algorithm",
+        "help": "Nonlinear least-squares algorithm.",
+        "localized": {
+          "ja": {
+            "label": "アルゴリズム",
+            "help": "非線形最小二乗法のアルゴリズムです。"
+          }
+        },
+        "choices": [
+          {
+            "value": "default",
+            "help": "Gauss-Newton iterations",
+            "localized": {
+              "ja": {
+                "help": "Gauss-Newton 法による反復"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "plinear",
+            "help": "Variable projection for linear parameters",
+            "localized": {
+              "ja": {
+                "help": "線形パラメータを射影する変数射影法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "port",
+            "help": "Bound-constrained least squares",
+            "localized": {
+              "ja": {
+                "help": "境界付き最小二乗法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Weights",
+        "help": "Non-negative observation weights, or the name of a data column. A missing weight (NaN, null) drops its row.",
+        "localized": {
+          "ja": {
+            "label": "重み",
+            "help": "0 以上の観測値の重み、またはデータ列の名前です。欠損の重み (NaN、null) はその行を落とします。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lower",
+        "widget": "union-input",
+        "order": 6,
+        "label": "Lower bounds",
+        "help": "Lower parameter bounds for the bounded algorithm.",
+        "localized": {
+          "ja": {
+            "label": "下限",
+            "help": "境界付きアルゴリズムで使うパラメータの下限です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.upper",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Upper bounds",
+        "help": "Upper parameter bounds for the bounded algorithm.",
+        "localized": {
+          "ja": {
+            "label": "上限",
+            "help": "境界付きアルゴリズムで使うパラメータの上限です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 8,
+        "label": "Convergence controls",
+        "help": "Convergence controls.",
+        "localized": {
+          "ja": {
+            "label": "収束制御",
+            "help": "収束制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.maxiter",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.tol",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Relative tolerance",
+        "help": "Relative convergence tolerance.",
+        "localized": {
+          "ja": {
+            "label": "相対許容誤差",
+            "help": "相対収束許容誤差です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.minFactor",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Minimum step factor",
+        "help": "Minimum step-length factor used by the line search.",
+        "localized": {
+          "ja": {
+            "label": "最小ステップ係数",
+            "help": "直線探索で使うステップ長係数の最小値です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.warnOnly",
+        "widget": "checkbox",
+        "order": 12,
+        "label": "Warn instead of error",
+        "help": "Whether non-convergence is reported as a warning instead of an error.",
+        "localized": {
+          "ja": {
+            "label": "非収束時に警告",
+            "help": "収束しない場合にエラーではなく警告を報告するかどうかです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.scaleOffset",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Scale offset",
+        "help": "Positive offset used in the convergence scaling criterion (not with algorithm \"port\", as R).",
+        "localized": {
+          "ja": {
+            "label": "スケールオフセット",
+            "help": "収束判定のスケーリング基準に使う正のオフセットです (アルゴリズムが \"port\" では使いません。R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 14,
+        "label": "Missing value action",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除く"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows and pad outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

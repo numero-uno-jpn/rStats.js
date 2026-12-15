@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "BtmResult",
             "description": "Bradley–Terry model result returned by the fitting function.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: BtmResult): BtAbilitiesResult",
@@ -46,14 +46,17 @@
   },
   "semantics": {
     "summary": "The abilities of the players of a Bradley-Terry model. They are the estimated abilities with the reference at 0,\nor, for abilities modelled by player covariates, `x_j' beta` (without the random effects) with\nstandard errors from the covariance of beta; contest-level variables are taken as 0.\n\nEquivalent to `BradleyTerry2::BTabilities()` in R.",
-    "details": [],
+    "details": [
+      "Abilities without covariates are the estimates with the reference player fixed at 0.",
+      "Abilities modelled by player covariates are returned as x_j' beta, excluding the random effects.",
+      "Standard errors for covariate-modelled abilities come from the covariance matrix of beta.",
+      "Contest-level variables are taken as 0 when computing the abilities."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +72,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Bradley–Terry model result returned by the fitting function.",
+        "localized": {
+          "ja": {
+            "label": "適合モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

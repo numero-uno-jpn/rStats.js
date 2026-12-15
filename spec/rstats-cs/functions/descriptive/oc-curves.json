@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "QccResult",
             "description": "a result of {@link qcc }",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Group sizes of the curves (xbar, R, S; default the chart's size and 1 or 2, 5, 10, 15, 20).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "c",
@@ -66,17 +67,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Shifts of the mean in sigma units (xbar) or ratios of the new sigma (R, S).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nsigmas",
@@ -84,17 +86,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of sigmas of the limits (default the chart's; probability limits when the chart has them).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -122,14 +125,18 @@
   },
   "semantics": {
     "summary": "Operating characteristic curves of a chart: the probability that a group's statistic stays within the limits after\na shift of the process. For xbar: the normal model with limits `+- L` (L = nsigmas or the quantile of the\nchart's confidence level); R and S: for each size its own limits (with sigma 1) under a scale change, from the\nrange distribution (ptukey) and chi-square; p and np: the binomial over p = 0, 0.01, ..., 1 with the chart's\nlimits; c: the Poisson over 0, 1, ..., ceiling(c + 10 sqrt(c)); u: the c curve of the counts (limits times n) over\n0, ..., ceiling(n u + 10 sqrt(u)). Equal group sizes only.\n\nEquivalent to `qcc::oc.curves()` in R.",
-    "details": [],
+    "details": [
+      "The curves are computed only for charts with equal group sizes; the chart's size is the default first group size, with 1 or 2 and 5, 10, 15, 20 as defaults for the other sizes.",
+      "The xbar curve uses the normal model with limits plus or minus L, where L is nsigmas or the quantile of the chart's confidence level when the chart has probability limits.",
+      "For R and S charts, each group size has its own limits computed with sigma 1, and the curve is taken under a scale change from the range distribution (ptukey) or the chi-square distribution.",
+      "For p, np, c and u charts the curve is evaluated on a discrete grid of values (p from 0 to 1 in steps of 0.01; counts from 0 up to a bound based on the center plus 10 square-root units), and the computation is refused when that grid would exceed 1e6 points.",
+      "Charts of type xbar.one and g have no operating characteristic curves and are rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -143,25 +150,208 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the chart is an individual-measurements chart (xbar.one) or a g chart",
+        "message": "Operating characteristic curves not available for this type of chart.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  10.1,
+                  9.8,
+                  10.3,
+                  10,
+                  10.2
+                ],
+                {
+                  "type": "xbar.one"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the chart's group sizes are not all equal",
+        "message": "Operating characteristic curves available only for equal sample sizes!",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                {
+                  "type": "xbar"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the grid of points for the curve would exceed 1e6 points because the chart's center is too large",
+        "message": "would need",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qcc",
+              "args": [
+                [
+                  2000000,
+                  2000000,
+                  2000000
+                ],
+                {
+                  "type": "c"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "chart",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Control chart",
+        "help": "a result of {@link qcc }",
+        "localized": {
+          "ja": {
+            "label": "管理図",
+            "help": "{@link qcc} の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group sizes",
+        "help": "Group sizes of the curves (xbar, R, S; default the chart's size and 1 or 2, 5, 10, 15, 20).",
+        "localized": {
+          "ja": {
+            "label": "群の大きさ",
+            "help": "曲線の群の大きさです (xbar、R、S。既定は管理図の大きさと、1 または 2、5、10、15、20)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.c",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Mean or scale shifts",
+        "help": "Shifts of the mean in sigma units (xbar) or ratios of the new sigma (R, S).",
+        "localized": {
+          "ja": {
+            "label": "平均または尺度のシフト",
+            "help": "平均のシフト (xbar、標準偏差の単位) または、新しい標準偏差の比 (R、S) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsigmas",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Limit sigmas",
+        "help": "The number of sigmas of the limits (default the chart's; probability limits when the chart has them).",
+        "localized": {
+          "ja": {
+            "label": "管理限界の σ 数",
+            "help": "管理限界の標準偏差の数です (既定は管理図のもの。管理図が確率限界を持つときは確率限界)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

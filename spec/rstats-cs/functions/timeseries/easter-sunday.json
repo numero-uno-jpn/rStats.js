@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "Gregorian calendar year.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(Y: number): [number, number]",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "Easter Sunday of year Y (anonymous Gregorian algorithm) as [month, day]. Not an R function.",
-    "details": [],
+    "details": [
+      "Y is the Gregorian calendar year; the result is [month, day] with the month as a number (3 or 4 for Easter Sunday).",
+      "The validation line passes Y through naNumber, so a NaN year is rejected; the thrown message is not stated in the material supplied.",
+      "The material states no bounds or integrality requirement on Y, so no range constraint is given."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number-pair",
@@ -66,23 +68,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "Y",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Year",
+        "help": "Gregorian calendar year.",
+        "localized": {
+          "ja": {
+            "label": "年"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

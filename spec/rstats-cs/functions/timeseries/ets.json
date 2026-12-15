@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric time series; missing observations are represented by `NaN`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The seasonal period. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "model",
@@ -70,18 +83,19 @@
                 "tsType": "string",
                 "default": "ZZZ",
                 "description": "Three letters (error, trend, season) of A, M, N and Z (chosen); default \"ZZZ\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "damped",
@@ -90,18 +104,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "true / false, or undefined to try both (for a trend given by its letter too, as R's).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -109,17 +124,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed value of the level smoothing parameter. Estimated when undefined.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "beta",
@@ -127,17 +143,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed value of the trend smoothing parameter. Estimated when undefined.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "gamma",
@@ -145,17 +162,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed value of the seasonal smoothing parameter. Estimated when undefined.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "phi",
@@ -163,17 +181,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed value of the damping parameter. Estimated when undefined.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "additiveOnly",
@@ -182,18 +201,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Consider only additive models when a letter is \"Z\". Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "allowMultiplicativeTrend",
@@ -202,18 +222,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Consider a multiplicative trend when the trend letter is \"Z\". Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "restrict",
@@ -222,18 +243,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Skip the models with a multiplicative component and additive errors, and the M,M,A combination. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "ic",
@@ -247,19 +269,20 @@
                   "aicc",
                   "bic"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lambda",
@@ -267,7 +290,12 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A Box-Cox lambda. Default: no transformation.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -275,8 +303,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "default"
                 ]
               },
@@ -287,18 +313,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nmse",
@@ -307,18 +334,31 @@
                 "tsType": "number",
                 "default": 3,
                 "description": "The number of horizons averaged in `amse`. Default 3.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 30",
+                    "message": "options.nmse must be >= 1 and <= 30",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "optCrit",
@@ -331,19 +371,20 @@
                   "mse",
                   "lik"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -369,14 +410,18 @@
   },
   "semantics": {
     "summary": "Exponential smoothing state space model (forecast's `ets()`): one model, or the smallest information criterion\namong the allowed models for the letters given as \"Z\". The parameters are estimated to the optimum of the\nlikelihood within the usual bounds and the admissible region (R's optimiser can stop earlier). As R's, a constant\nseries without missing values and with no model given is simple exponential smoothing (method \"Simple exponential\nsmoothing\", alpha 0.99999, the criteria NaN), and fixed smoothing parameters outside the usual bounds are an error\nwhether the model has the component or not.\nEquivalent to `forecast::ets()` in R.",
-    "details": [],
+    "details": [
+      "NaN values in y are treated as missing observations.",
+      "With no model given and a constant series without missing values, the result is simple exponential smoothing (method \"Simple exponential smoothing\", alpha 0.99999, information criteria NaN).",
+      "The model letters are Z (chosen automatically), A, M or N for error, trend and season; the first letter must be A, M or Z.",
+      "Fixed smoothing parameters outside the usual bounds raise an error whether or not the model contains that component.",
+      "The numeric bounds of the smoothing and damping parameters are not stated in the available material, so their constraints are left open."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -390,25 +435,680 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "model string does not match the three-letter pattern of A, M, N and Z",
+        "message": "ets: invalid model",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "model": "XAN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ic is not aic, aicc or bic",
+        "message": "'arg' should be one of \"aicc\", \"aic\", \"bic\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "ic": "hqc"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "frequency is not positive",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nmse is outside the range 1 to 30",
+        "message": "nmse out of range",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "nmse": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "damped is true for a model without trend (N trend letter)",
+        "message": "Forbidden",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "model": "ANN",
+              "damped": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a seasonal component is requested with frequency 1 or less",
+        "message": "Nonseasonal data",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            {
+              "model": "AAA"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a multiplicative trend or season is requested for data that are not all positive",
+        "message": "a multiplicative component needs positive data",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            {
+              "model": "MAN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a seasonal model is requested on fewer than two full seasonal periods of values",
+        "message": "needs at least",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            {
+              "model": "AAA",
+              "frequency": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time series; missing observations are represented by `NaN`.",
+        "localized": {
+          "ja": {
+            "label": "時系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Seasonal period",
+        "help": "The seasonal period. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "季節周期",
+            "help": "季節の周期です。既定は 1。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.model",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Model",
+        "help": "Three letters (error, trend, season) of A, M, N and Z (chosen); default \"ZZZ\".",
+        "localized": {
+          "ja": {
+            "label": "モデル",
+            "help": "誤差、トレンド、季節成分を表す 3 文字です。各文字は A、M、N、Z (選択) のいずれかで、既定は \"ZZZ\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.damped",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Damped trend",
+        "help": "true / false, or undefined to try both (for a trend given by its letter too, as R's).",
+        "localized": {
+          "ja": {
+            "label": "減衰トレンド",
+            "help": "true / false、または両方を試す場合は undefined です (文字で指定したトレンドでも同じ。R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Level smoothing",
+        "help": "A fixed value of the level smoothing parameter. Estimated when undefined.",
+        "localized": {
+          "ja": {
+            "label": "水準の平滑化",
+            "help": "水準の平滑化パラメータの固定値です。undefined の場合は推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.beta",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Trend smoothing",
+        "help": "A fixed value of the trend smoothing parameter. Estimated when undefined.",
+        "localized": {
+          "ja": {
+            "label": "トレンドの平滑化",
+            "help": "トレンドの平滑化パラメータの固定値です。undefined の場合は推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gamma",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Seasonal smoothing",
+        "help": "A fixed value of the seasonal smoothing parameter. Estimated when undefined.",
+        "localized": {
+          "ja": {
+            "label": "季節の平滑化",
+            "help": "季節の平滑化パラメータの固定値です。undefined の場合は推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.phi",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Damping parameter",
+        "help": "A fixed value of the damping parameter. Estimated when undefined.",
+        "localized": {
+          "ja": {
+            "label": "減衰パラメータ",
+            "help": "減衰パラメータの固定値です。undefined の場合は推定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.additiveOnly",
+        "widget": "checkbox",
+        "order": 9,
+        "label": "Additive models only",
+        "help": "Consider only additive models when a letter is \"Z\". Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "加法モデルのみ",
+            "help": "文字が \"Z\" のとき、加法的なモデルだけを検討します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowMultiplicativeTrend",
+        "widget": "checkbox",
+        "order": 10,
+        "label": "Allow multiplicative trend",
+        "help": "Consider a multiplicative trend when the trend letter is \"Z\". Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "乗法トレンドを許可",
+            "help": "トレンドの文字が \"Z\" のとき、乗法的なトレンドを検討します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.restrict",
+        "widget": "checkbox",
+        "order": 11,
+        "label": "Restrict model set",
+        "help": "Skip the models with a multiplicative component and additive errors, and the M,M,A combination. Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "モデル集合の制限",
+            "help": "乗法的な成分と加法的な誤差を持つモデル、および M,M,A の組み合わせを除外します。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ic",
+        "widget": "select",
+        "order": 12,
+        "label": "Information criterion",
+        "help": "The information criterion used to choose among models. Default `\"aicc\"`.",
+        "localized": {
+          "ja": {
+            "label": "情報量規準",
+            "help": "モデルの選択に使う情報量規準です。既定は `\"aicc\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "aic",
+            "help": "Akaike information criterion for model selection",
+            "localized": {
+              "ja": {
+                "help": "赤池情報量規準によりモデルを選択"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "aicc",
+            "help": "Small-sample corrected AIC for model selection",
+            "localized": {
+              "ja": {
+                "help": "標本数で補正した AIC によりモデルを選択"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "bic",
+            "help": "Bayesian information criterion for model selection",
+            "localized": {
+              "ja": {
+                "help": "ベイズ情報量規準によりモデルを選択"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Box-Cox lambda",
+        "help": "A Box-Cox lambda. Default: no transformation.",
+        "localized": {
+          "ja": {
+            "label": "Box-Cox のラムダ",
+            "help": "Box-Cox の lambda です。既定: 変換なし。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasadj",
+        "widget": "checkbox",
+        "order": 14,
+        "label": "Bias adjustment",
+        "help": "Adjust the back-transformed values for bias (with `lambda`). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "バイアス調整",
+            "help": "(`lambda` を使う場合に) 逆変換した値のバイアスを調整します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nmse",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Horizons averaged",
+        "help": "The number of horizons averaged in `amse`. Default 3.",
+        "localized": {
+          "ja": {
+            "label": "平均する予測期間数",
+            "help": "`amse` で平均する予測期間の数です。既定は 3。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optCrit",
+        "widget": "select",
+        "order": 16,
+        "label": "Estimation criterion",
+        "help": "The estimation criterion: the likelihood (default) or the mean squared one-step error.",
+        "localized": {
+          "ja": {
+            "label": "推定規準",
+            "help": "推定規準です。尤度 (既定) または 1 期先誤差の平均二乗です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "mse",
+            "help": "Mean squared one-step-ahead forecast error",
+            "localized": {
+              "ja": {
+                "help": "1 期先予測誤差の平均二乗"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "lik",
+            "help": "Likelihood of the state space model",
+            "localized": {
+              "ja": {
+                "help": "状態空間モデルの尤度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

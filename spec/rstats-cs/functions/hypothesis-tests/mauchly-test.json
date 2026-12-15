@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "One row per subject, one column per measurement.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "Between-subjects group labels, parallel to the rows of `y` (the residuals are taken from the group means).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "idata",
@@ -66,17 +67,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "The within-subject design: a data frame with one row per column of `y`. Default: a column `index` = 1 ... k.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "M",
@@ -84,17 +86,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "Formula over `idata` whose model matrix spans the space tested. Default: all k dimensions (the identity).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "X",
@@ -103,18 +106,19 @@
                 "tsType": "string",
                 "default": "~0",
                 "description": "Formula over `idata` whose space is projected out. Default `\"~0\"` (nothing).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -142,14 +146,17 @@
   },
   "semantics": {
     "summary": "Mauchly's test of sphericity of the measurements of each subject (a row of `y`), on the contrasts spanned by `M`\nand orthogonal to `X` (both formulas over `idata`). Equivalent to R's `mauchly.test()`. As R's\n`mauchly.test(lm(y ~ 1), X = ~1)` and its variants (`group` for `lm(y ~ group)`, `M`, `X`, `idata`).",
-    "details": [],
+    "details": [
+      "Each row of y is one subject and each column one measurement; the test is run on the contrasts spanned by M that are orthogonal to X, both read as formulas over idata.",
+      "Residuals are taken from the group means when group is given, otherwise from the overall mean of the complete rows.",
+      "Rows containing missing values (NA, given as NaN) are dropped, while infinite values in kept rows are rejected.",
+      "The default M is the identity over all k measurements and the default X is \"~0\", which projects out nothing."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -163,25 +170,366 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "y has no columns",
+        "message": "y must be a matrix with at least one column",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              []
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a row of y has a different length from the first row",
+        "message": "y must be a matrix with at least one column",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "group has a different number of labels from the rows of y",
+        "message": "'group' must have one label per row of y",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                3,
+                4,
+                6
+              ]
+            ],
+            {
+              "group": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a kept row of y contains an infinite value",
+        "message": "y must not contain infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                1,
+                {
+                  "$num": "Infinity"
+                },
+                3
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "there are no residual degrees of freedom (one complete row and no groups)",
+        "message": "no residual degrees of freedom",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            {
+              "X": "~1"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the residual degrees of freedom are fewer than the tested dimensions",
+        "message": "too few residual degrees of freedom for the test",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            {
+              "X": "~1"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "X spans the whole space tested by M, so no dimensions remain",
+        "message": "X spans M: the test has no dimensions",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                10.5,
+                9.8,
+                8.8
+              ],
+              [
+                11.2,
+                10.1,
+                9.9
+              ],
+              [
+                9.7,
+                9.5,
+                9
+              ],
+              [
+                10.9,
+                10.6,
+                9.1
+              ],
+              [
+                10.1,
+                9.2,
+                9.4
+              ]
+            ],
+            {
+              "M": "~ cond",
+              "X": "~ cond",
+              "idata": {
+                "cond": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Measurements matrix",
+        "help": "One row per subject, one column per measurement.",
+        "localized": {
+          "ja": {
+            "label": "測定値行列",
+            "help": "被験者ごとに 1 行、測定ごとに 1 列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.group",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Between-subject groups",
+        "help": "Between-subjects group labels, parallel to the rows of `y` (the residuals are taken from the group means).",
+        "localized": {
+          "ja": {
+            "label": "被験者間の群",
+            "help": "被験者間の群のラベルです。`y` の行と対応します (残差は群の平均から求めます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.idata",
+        "widget": "data-frame-picker",
+        "order": 3,
+        "label": "Within-subject design",
+        "help": "The within-subject design: a data frame with one row per column of `y`. Default: a column `index` = 1 ... k.",
+        "localized": {
+          "ja": {
+            "label": "被験者内計画",
+            "help": "被験者内計画です: `y` の列ごとに 1 行のデータフレームです。既定: 値 1 ... k の列 `index`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.M",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Tested space",
+        "help": "Formula over `idata` whose model matrix spans the space tested. Default: all k dimensions (the identity).",
+        "localized": {
+          "ja": {
+            "label": "検定する空間",
+            "help": "`idata` 上の式で、そのモデル行列が検定する空間を張るものです。既定: k 次元すべて (単位行列)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.X",
+        "widget": "text-input",
+        "order": 5,
+        "label": "Projected-out space",
+        "help": "Formula over `idata` whose space is projected out. Default `\"~0\"` (nothing).",
+        "localized": {
+          "ja": {
+            "label": "射影して除く空間",
+            "help": "`idata` 上の式で、その空間を射影して除くものです。既定は `\"~0\"` (何も除かない) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

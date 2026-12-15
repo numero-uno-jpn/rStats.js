@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Formula specifying the table dimensions and optional frequency weights.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame containing the variables named in `formula`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,18 @@
                 "required": false,
                 "tsType": "Sample | string",
                 "description": "Weights to sum instead of counting rows (as a left-hand side): an array parallel to the rows, or a column's name.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "addNA",
@@ -87,18 +88,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Count missing values as a level `\"NA\"`, the last (R's `addNA = TRUE`). Default `false`: such rows are left out.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dropUnusedLevels",
@@ -107,18 +109,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Leave out the levels with no row (R's `drop.unused.levels`; a row left out for a missing value in another factor still counts, as in R). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -126,17 +129,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -162,14 +166,18 @@
   },
   "semantics": {
     "summary": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).",
-    "details": [],
+    "details": [
+      "Without a left-hand side or `weights`, each cell counts the rows that fall in it; a left-hand column is summed instead.",
+      "The `counts` array is column-major: the first dimension varies fastest, as in the example where `dim` is [3, 2].",
+      "Rows with a missing value in any formula variable are left out unless `addNA` is true, in which case the missing value forms a last level `\"NA\"`.",
+      "With `dropUnusedLevels` set, levels with no row are removed; rows left out for a missing value in another factor still count toward the levels that remain, as in R.",
+      "Levels of string columns are sorted by code point and numeric levels in increasing order unless `levels` gives an explicit order."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -183,25 +191,326 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the formula has more than one '~' so it does not split into a left side and a right side",
+        "message": "the formula must have the form",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ a ~ b",
+            {
+              "y": [
+                1,
+                2
+              ],
+              "a": [
+                "x",
+                "y"
+              ],
+              "b": [
+                "p",
+                "q"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the right-hand side has an empty term, such as two '+' signs in a row",
+        "message": "the right-hand side must be variables joined by '+'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "~ a + + b",
+            {
+              "a": [
+                "x",
+                "y"
+              ],
+              "b": [
+                "p",
+                "q"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the weights are given both as the left-hand side and as the `weights` option",
+        "message": "give the weights as the left-hand side or as 'weights', not both",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "n ~ a",
+            {
+              "a": [
+                "x",
+                "y"
+              ],
+              "n": [
+                1,
+                2
+              ]
+            },
+            {
+              "weights": "n"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a `weights` array does not have one value per row",
+        "message": "the weights must have one value per row",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "~ a",
+            {
+              "a": [
+                "x",
+                "y",
+                "x"
+              ]
+            },
+            {
+              "weights": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a variable named in the formula is not a column of the data frame",
+        "message": "xtabs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ a + b",
+            {
+              "a": [
+                "x",
+                "y"
+              ],
+              "b": [
+                "p",
+                "q"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the variables named in the formula have different lengths",
+        "message": "the variables must have the same length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "~ a + b",
+            {
+              "a": [
+                "x",
+                "y"
+              ],
+              "b": [
+                "p"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Formula",
+        "help": "Formula specifying the table dimensions and optional frequency weights.",
+        "localized": {
+          "ja": {
+            "label": "式"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data frame",
+        "help": "Data frame containing the variables named in `formula`.",
+        "localized": {
+          "ja": {
+            "label": "データフレーム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Weights",
+        "help": "Weights to sum instead of counting rows (as a left-hand side): an array parallel to the rows, or a column's name.",
+        "localized": {
+          "ja": {
+            "label": "重み",
+            "help": "行を数える代わりに合計する重みです (左辺と同様)。行に対応する配列、または列の名前を指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.addNA",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Count missing values",
+        "help": "Count missing values as a level `\"NA\"`, the last (R's `addNA = TRUE`). Default `false`: such rows are left out.",
+        "localized": {
+          "ja": {
+            "label": "欠測値を数える",
+            "help": "欠測値を、最後の水準 `\"NA\"` として数えます (R の `addNA = TRUE`)。既定は `false` で、その場合はそのような行を除外します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dropUnusedLevels",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Drop unused levels",
+        "help": "Leave out the levels with no row (R's `drop.unused.levels`; a row left out for a missing value in another factor still counts, as in R). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "未使用の水準を除く",
+            "help": "該当する行がない水準を除きます (R の `drop.unused.levels`。ほかの因子の欠測値のために除かれた行は、R と同じくやはり数えます)。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 6,
+        "label": "Factor levels",
+        "help": "The levels of factors, by column (as `factor(x, levels = ...)`); values not among them are missing.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準",
+            "help": "因子の水準です。列ごとに指定します (`factor(x, levels = ...)` と同じ)。これに含まれない値は欠測として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

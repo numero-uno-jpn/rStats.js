@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmFormulaResult",
             "description": "Fitted linear-model or ANOVA-strata result.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,18 +49,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "One column per coefficient instead of per term. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "unweightedScale",
@@ -69,18 +70,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -114,17 +116,17 @@
             "required": true,
             "tsType": "AovStrataFit",
             "description": "ANOVA-strata fit returned by {@link aov } with an Error() term.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -141,18 +143,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "One column per coefficient instead of per term. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "unweightedScale",
@@ -161,18 +164,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -200,14 +204,18 @@
   },
   "semantics": {
     "summary": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).\nProjections for an ANOVA fit with multiple error strata.",
-    "details": [],
+    "details": [
+      "Each column is the projection of the response onto one term (or one coefficient with onedf), taken sequentially as in the ANOVA table, so the columns add up to the response.",
+      "The sums of squares of the columns are the sequential sums of squares of the fit.",
+      "Observations with weight 0 receive rows of zeros in the result; R fails in that case.",
+      "For a weighted fit, the default columns are on the scale of sqrt(w) y; unweightedScale = true divides them by sqrt(w).",
+      "An AovStrataFit argument (sig-02) yields a ProjStrataResult with projections for each error stratum."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -221,25 +229,139 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not a known proj option",
+        "message": "unknown option 'foo' for proj",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ g",
+                {
+                  "y": [
+                    5.1,
+                    4.8,
+                    5.5,
+                    6.2,
+                    6.8,
+                    6.1,
+                    4.1,
+                    3.9,
+                    4.4
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Fitted linear-model or ANOVA-strata result.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.onedf",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "One column per coefficient",
+        "help": "One column per coefficient instead of per term. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "係数ごとに1列",
+            "help": "項ごとではなく、係数ごとに 1 列にします。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.unweightedScale",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Unweighted scale",
+        "help": "For a weighted fit: the columns on the scale of y (divided by sqrt(w)) instead of sqrt(w) y. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "非重み付けの尺度",
+            "help": "重み付きの当てはめのとき: 列を sqrt(w) y ではなく y の尺度 (sqrt(w) で割ったもの) にします。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

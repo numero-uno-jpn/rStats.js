@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "A formula such as `\"rating ~ treatment + age\"`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "The data frame: an object of columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -76,19 +76,20 @@
                   "logistic",
                   "loglog"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -96,17 +97,30 @@
                 "required": false,
                 "tsType": "Sample | string",
                 "description": "Non-negative prior weights, or the name of a data column.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -114,17 +128,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Offset added to the linear predictor.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "start",
@@ -132,17 +147,18 @@
                 "required": false,
                 "tsType": "Sample",
                 "description": "Initial slopes followed by the ordered cut-points.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",
@@ -150,17 +166,30 @@
                 "required": false,
                 "tsType": "Record<string, \"contr.helmert\" | \"contr.sum\" | \"contr.treatment\">",
                 "description": "Contrasts for categorical predictors.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"contr.helmert\" or value == \"contr.sum\" or value == \"contr.treatment\"",
+                    "message": "options.contrasts must be one of \"contr.helmert\", \"contr.sum\", \"contr.treatment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -168,17 +197,18 @@
                 "required": false,
                 "tsType": "Record<string, readonly string[]>",
                 "description": "Explicit response and predictor levels.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",
@@ -187,18 +217,42 @@
                 "tsType": "number",
                 "default": 2000,
                 "description": "Maximum optimisation iterations, a positive integer (as multinom's; R's polr takes 0 or less and returns its start). Default `2000`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.maxit must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.maxit must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "reltol",
@@ -207,18 +261,19 @@
                 "tsType": "number",
                 "default": 1e-15,
                 "description": "Relative optimisation tolerance. Default `1e-15`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -232,19 +287,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -270,14 +326,18 @@
   },
   "semantics": {
     "summary": "Fit a cumulative-link ordinal regression. Equivalent to R's `MASS::polr()`.",
-    "details": [],
+    "details": [
+      "The response must be a factor with at least three levels; the default link is \"logistic\".",
+      "A formula offset() term and the options.offset argument cannot both be given.",
+      "options.start cannot be used when the design matrix is rank-deficient; remove the aliased columns first.",
+      "Weights must be finite and non-negative, and every response level needs at least one observation with positive weight.",
+      "Non-convergence of the score or a non-positive-definite Hessian (for example with separated data) is reported as an error."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -291,25 +351,707 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.maxit is not a positive integer",
+        "message": "'maxit' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "maxit": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.method is not one of the five supported links",
+        "message": "unknown method 'gumbel'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "method": "gumbel"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has an offset() term and options.offset is also given",
+        "message": "specify the offset in the formula or options, not both",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose + offset(dose)",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "offset": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response column is numeric rather than a factor",
+        "message": "response must be a factor",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "dose ~ rating",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response factor has fewer than three levels",
+        "message": "response must have 3 or more levels",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose",
+            {
+              "rating": [
+                "low",
+                "high",
+                "low",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a prior weight is negative",
+        "message": "weights must be finite and non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "weights": [
+                1,
+                -1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an offset value is infinite",
+        "message": "offset must contain finite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "offset": [
+                {
+                  "$num": "Infinity"
+                },
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.start is given for a design with aliased (duplicate) columns",
+        "message": "start cannot be given for a rank-deficient design; remove the aliased columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "rating ~ dose + dose2",
+            {
+              "rating": [
+                "low",
+                "medium",
+                "high",
+                "low",
+                "medium",
+                "high"
+              ],
+              "dose": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ],
+              "dose2": [
+                0,
+                1,
+                2,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "start": [
+                0,
+                0,
+                -1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "A formula such as `\"rating ~ treatment + age\"`.",
+        "localized": {
+          "ja": {
+            "label": "モデル式",
+            "help": "`\"rating ~ treatment + age\"` のような式です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "The data frame: an object of columns.",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "データフレームです (列のオブジェクト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 3,
+        "label": "Cumulative link",
+        "help": "Cumulative link. Default `\"logistic\"`.",
+        "localized": {
+          "ja": {
+            "label": "累積リンク",
+            "help": "累積リンクです。既定は `\"logistic\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "probit",
+            "help": "Normal distribution (probit) link",
+            "localized": {
+              "ja": {
+                "help": "正規分布 (プロビット) リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cauchit",
+            "help": "Cauchy (cauchit) link",
+            "localized": {
+              "ja": {
+                "help": "コーシー (cauchit) リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "cloglog",
+            "help": "Complementary log-log link",
+            "localized": {
+              "ja": {
+                "help": "補完 log-log リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logistic",
+            "help": "Logistic link, proportional odds model",
+            "localized": {
+              "ja": {
+                "help": "ロジスティック リンク (比例オッズ・モデル)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglog",
+            "help": "Log-log link",
+            "localized": {
+              "ja": {
+                "help": "log-log リンク"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Prior weights",
+        "help": "Non-negative prior weights, or the name of a data column.",
+        "localized": {
+          "ja": {
+            "label": "事前の重み",
+            "help": "0 以上の事前の重み、またはデータ列の名前です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.offset",
+        "widget": "numeric-vector-input",
+        "order": 5,
+        "label": "Offset",
+        "help": "Offset added to the linear predictor.",
+        "localized": {
+          "ja": {
+            "label": "オフセット",
+            "help": "線形予測子に加えるオフセットです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.start",
+        "widget": "numeric-vector-input",
+        "order": 6,
+        "label": "Starting values",
+        "help": "Initial slopes followed by the ordered cut-points.",
+        "localized": {
+          "ja": {
+            "label": "初期値",
+            "help": "傾きの初期値に続けて、順序付きカットポイントを指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Contrasts",
+        "help": "Contrasts for categorical predictors.",
+        "localized": {
+          "ja": {
+            "label": "対比",
+            "help": "カテゴリ説明変数の対比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Factor levels",
+        "help": "Explicit response and predictor levels.",
+        "localized": {
+          "ja": {
+            "label": "水準",
+            "help": "応答変数と説明変数の水準の明示的な指定です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.maxit",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Maximum iterations",
+        "help": "Maximum optimisation iterations, a positive integer (as multinom's; R's polr takes 0 or less and returns its start). Default `2000`.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "最適化の最大反復回数で、正の整数です (multinom と同じ。R の polr は 0 以下を受け付け、開始値を返します)。既定は `2000` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reltol",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Relative tolerance",
+        "help": "Relative optimisation tolerance. Default `1e-15`.",
+        "localized": {
+          "ja": {
+            "label": "相対許容誤差",
+            "help": "相対最適化許容誤差です。既定は `1e-15` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 11,
+        "label": "Missing values",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除く"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があればエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows, pad per-row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

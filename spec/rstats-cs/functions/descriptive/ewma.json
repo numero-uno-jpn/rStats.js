@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "QccData",
             "description": "one row per group, or individual values",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "center",
@@ -66,17 +67,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The target and starting value (default: the center of the xbar or xbar.one chart of the data).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "stdDev",
@@ -84,17 +86,18 @@
                 "required": false,
                 "tsType": "QccStdDevMethod | number",
                 "description": "The process standard deviation or the method that estimates it (as {@link qcc}).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lambda",
@@ -103,18 +106,31 @@
                 "tsType": "number",
                 "default": 0.2,
                 "description": "The smoothing parameter in [0, 1] (default 0.2).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 1",
+                    "message": "options.lambda must be >= 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nsigmas",
@@ -123,18 +139,19 @@
                 "tsType": "number",
                 "default": 3,
                 "description": "The number of standard deviations of the limits (default 3).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newdata",
@@ -142,17 +159,18 @@
                 "required": false,
                 "tsType": "QccData",
                 "description": "Further groups smoothed on from `data`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newsizes",
@@ -160,17 +178,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The sizes of the groups of `newdata`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -198,14 +217,17 @@
   },
   "semantics": {
     "summary": "An EWMA chart: the exponentially weighted moving average of the group means or individual values, started at the\ncenter. The limits are `center +- nsigmas sigma_i` with `sigma_i = sd / sqrt(n_i) sqrt(lambda / (2 - lambda)\n(1 - (1 - lambda)^(2 i)))`, qcc's form, with each point's own size also when the sizes differ.\n\nEquivalent to `qcc::ewma()` in R.",
-    "details": [],
+    "details": [
+      "Each point i has its own limit half-width nsigmas * sigma_i, where n_i is that point's group size, so unequal group sizes give unequal limits.",
+      "For individual values each size is 1; for a matrix the size of each row is its number of values, and an explicit sizes argument replaces these, as in qcc.",
+      "When center is not given, the starting value is the center line of the xbar (or xbar.one) chart of the data.",
+      "lambda defaults to 0.2 and nsigmas to 3; newdata is smoothed on from the end of data, with newsizes giving the sizes of its groups."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -219,25 +241,276 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "lambda is greater than 1",
+        "message": "lambda must be in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10.1,
+              9.8,
+              10.3,
+              10
+            ],
+            {
+              "lambda": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lambda is less than 0",
+        "message": "lambda must be in [0, 1]",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10.1,
+              9.8,
+              10.3,
+              10
+            ],
+            {
+              "lambda": -0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a name that is not an ewma option",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              10.1,
+              9.8,
+              10.3,
+              10
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data",
+        "help": "one row per group, or individual values",
+        "localized": {
+          "ja": {
+            "label": "データ",
+            "help": "群ごとに 1 行、または個別値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sizes",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Group sizes",
+        "help": "The group sizes (individual values: 1; for a matrix the rows' numbers of values, which sizes given replace, as\nqcc).",
+        "localized": {
+          "ja": {
+            "label": "群の大きさ",
+            "help": "群の大きさです (個別値は 1。行列では行の値の数で、指定した大きさがあればそれが置き換えます。qcc と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.center",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Center line",
+        "help": "The target and starting value (default: the center of the xbar or xbar.one chart of the data).",
+        "localized": {
+          "ja": {
+            "label": "中心線",
+            "help": "目標値と開始値です (既定は、データの xbar または xbar.one 管理図の中心線)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.stdDev",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Standard deviation",
+        "help": "The process standard deviation or the method that estimates it (as {@link qcc}).",
+        "localized": {
+          "ja": {
+            "label": "標準偏差",
+            "help": "工程の標準偏差、またはそれを推定する方法です ({@link qcc} と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lambda",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Smoothing parameter",
+        "help": "The smoothing parameter in [0, 1] (default 0.2).",
+        "localized": {
+          "ja": {
+            "label": "平滑化パラメータ",
+            "help": "[0, 1] の平滑化パラメータです (既定は 0.2)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsigmas",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Limit width (sigmas)",
+        "help": "The number of standard deviations of the limits (default 3).",
+        "localized": {
+          "ja": {
+            "label": "管理限界の幅 (σ)",
+            "help": "管理限界の標準偏差の数です (既定は 3)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Additional data",
+        "help": "Further groups smoothed on from `data`.",
+        "localized": {
+          "ja": {
+            "label": "追加データ",
+            "help": "`data` から続けて平滑化する追加の群です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newsizes",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Additional group sizes",
+        "help": "The sizes of the groups of `newdata`.",
+        "localized": {
+          "ja": {
+            "label": "追加群の大きさ",
+            "help": "`newdata` の群の大きさです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

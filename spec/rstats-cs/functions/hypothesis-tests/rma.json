@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "EscalcResult | readonly number[]",
             "description": "Study effect estimates, or the result of {@link escalc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "viOrOptions",
@@ -65,19 +65,20 @@
                   "GENQ",
                   "GENQM"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mods",
@@ -85,17 +86,18 @@
                 "required": false,
                 "tsType": "MatrixInput | ModeratorMatrix | readonly number[] | string",
                 "description": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "data",
@@ -103,17 +105,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "The data frame that the formula of `mods` refers to.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -122,18 +125,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "test",
@@ -147,19 +151,20 @@
                   "z",
                   "knha"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -168,18 +173,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 100",
+                    "message": "viOrOptions.level must be > 0 and < 100",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -194,17 +212,18 @@
                     "required": false,
                     "tsType": "number",
                     "description": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
+                    "conditional": "method == \"ML\" or method == \"REML\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "threshold",
@@ -213,18 +232,19 @@
                     "tsType": "number",
                     "default": 0.00001,
                     "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "maxiter",
@@ -233,18 +253,19 @@
                     "tsType": "number",
                     "default": 100,
                     "description": "The maximum number of iterations (default 100).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "stepadj",
@@ -253,18 +274,19 @@
                     "tsType": "number",
                     "default": 1,
                     "description": "The multiplier of each Fisher scoring step (default 1).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tol",
@@ -273,18 +295,19 @@
                     "tsType": "number",
                     "default": 1e-14,
                     "description": "The relative tolerance of the root search of the PM and PMM estimators (default 1e-14).",
+                    "conditional": "method == \"PM\" or method == \"PMM\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tau2Max",
@@ -292,31 +315,33 @@
                     "required": false,
                     "tsType": "number",
                     "description": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+                    "conditional": "method == \"EB\" or method == \"PM\" or method == \"PMM\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -324,17 +349,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau^2), A = diag(weights)\n(metafor's `weights`). The estimators GENQ and GENQM use them for tau^2 and require them; the other estimators of\ntau^2 do not depend on them. Default: the inverse-variance weights 1/(vi + tau^2).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "viOrOptions.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -379,19 +417,20 @@
                   "GENQ",
                   "GENQM"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mods",
@@ -399,17 +438,18 @@
                 "required": false,
                 "tsType": "MatrixInput | ModeratorMatrix | readonly number[] | string",
                 "description": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "data",
@@ -417,17 +457,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "The data frame that the formula of `mods` refers to.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -436,18 +477,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "test",
@@ -461,19 +503,20 @@
                   "z",
                   "knha"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -482,18 +525,31 @@
                 "tsType": "number",
                 "default": 95,
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 100",
+                    "message": "maybeOptions.level must be > 0 and < 100",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -508,17 +564,18 @@
                     "required": false,
                     "tsType": "number",
                     "description": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
+                    "conditional": "method == \"ML\" or method == \"REML\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "threshold",
@@ -527,18 +584,19 @@
                     "tsType": "number",
                     "default": 0.00001,
                     "description": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "maxiter",
@@ -547,18 +605,19 @@
                     "tsType": "number",
                     "default": 100,
                     "description": "The maximum number of iterations (default 100).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "stepadj",
@@ -567,18 +626,19 @@
                     "tsType": "number",
                     "default": 1,
                     "description": "The multiplier of each Fisher scoring step (default 1).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tol",
@@ -587,18 +647,19 @@
                     "tsType": "number",
                     "default": 1e-14,
                     "description": "The relative tolerance of the root search of the PM and PMM estimators (default 1e-14).",
+                    "conditional": "method == \"PM\" or method == \"PMM\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tau2Max",
@@ -606,31 +667,33 @@
                     "required": false,
                     "tsType": "number",
                     "description": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+                    "conditional": "method == \"EB\" or method == \"PM\" or method == \"PMM\"",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -638,17 +701,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau^2), A = diag(weights)\n(metafor's `weights`). The estimators GENQ and GENQM use them for tau^2 and require them; the other estimators of\ntau^2 do not depend on them. Default: the inverse-variance weights 1/(vi + tau^2).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "maybeOptions.weights must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -674,14 +750,18 @@
   },
   "semantics": {
     "summary": "Fits an equal-effects or random-effects meta-analysis, including meta-regression. Equivalent to `metafor::rma.uni()` in R.",
-    "details": [],
+    "details": [
+      "Without moderators the model is intercept-only and always contains an intercept; the intercept option only matters when moderators are given.",
+      "The default tau^2 estimator is REML. Estimators GENQ and GENQM need the weights option; the other estimators ignore it.",
+      "The level option is a percentage, but as in metafor a value in (0.5, 1) is read as a proportion and a value in (0, 0.5] as an alpha.",
+      "Zero sampling variances are accepted only with the EE and FE estimators; DL rejects any non-positive sampling variance.",
+      "The second and third positional arguments are either a vector of sampling variances with an options object, or a single options object when yi is an escalc result."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -695,25 +775,822 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "yi and vi are empty or have different lengths",
+        "message": "yi and vi must have the same positive length",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              0.1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an effect estimate is NA, NaN or infinite",
+        "message": "NA/NaN/Inf in foreign function call (arg 1)",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sampling variance is negative",
+        "message": "sampling variances must be non-negative",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              -0.1,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sampling variance is zero and the estimator is not EE or FE (REML is the default)",
+        "message": "random-effects estimators require positive sampling variances",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is GENQ or GENQM and no weights are given",
+        "message": "Must specify the 'weights' argument",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "method": "GENQ"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the weights vector length differs from the number of estimates",
+        "message": "Length of 'yi' and 'weights' are not the same.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "weights": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of the listed estimators",
+        "message": "unknown method 'XX'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "method": "XX"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "level is not strictly between 0 and 100",
+        "message": "level must be between 0 and 100",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "level": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "yi",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Effect estimates",
+        "help": "Study effect estimates, or the result of {@link escalc}.",
+        "localized": {
+          "ja": {
+            "label": "効果量の推定値",
+            "help": "研究ごとの効果量の推定値、または {@link escalc} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "viOrOptions",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Sampling variances",
+        "help": "Sampling variances, or the options when yi is an escalc result.",
+        "localized": {
+          "ja": {
+            "label": "サンプリング分散",
+            "help": "推定値の分散。yi が escalc の結果のときはオプション。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.method",
+        "widget": "select",
+        "order": 3,
+        "label": "tau² estimator",
+        "help": "The estimator of tau^2 (default \"REML\").",
+        "localized": {
+          "ja": {
+            "label": "τ² の推定量",
+            "help": "tau^2 の推定量です (既定 \"REML\")。"
+          }
+        },
+        "choices": [
+          {
+            "value": "EE",
+            "help": "Equal-effects model, no heterogeneity",
+            "localized": {
+              "ja": {
+                "help": "等効果モデル (τ² = 0)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "FE",
+            "help": "Fixed-effects model, same as EE",
+            "localized": {
+              "ja": {
+                "help": "固定効果モデル (EE と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "DL",
+            "help": "DerSimonian-Laird moment estimator",
+            "localized": {
+              "ja": {
+                "help": "DerSimonian-Laird のモーメント推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HE",
+            "help": "Hedges moment estimator",
+            "localized": {
+              "ja": {
+                "help": "Hedges のモーメント推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HS",
+            "help": "Hunter-Schmidt estimator",
+            "localized": {
+              "ja": {
+                "help": "Hunter-Schmidt 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HSk",
+            "help": "Hunter-Schmidt estimator with k correction",
+            "localized": {
+              "ja": {
+                "help": "k 補正付き Hunter-Schmidt 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "SJ",
+            "help": "Sidik-Jonkman estimator",
+            "localized": {
+              "ja": {
+                "help": "Sidik-Jonkman 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ML",
+            "help": "Maximum likelihood estimator",
+            "localized": {
+              "ja": {
+                "help": "最尤推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "REML",
+            "help": "Restricted maximum likelihood estimator (default)",
+            "localized": {
+              "ja": {
+                "help": "制限付き最尤推定量 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "EB",
+            "help": "Empirical Bayes estimator",
+            "localized": {
+              "ja": {
+                "help": "経験ベイズ推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PM",
+            "help": "Paule-Mandel estimator",
+            "localized": {
+              "ja": {
+                "help": "Paule-Mandel 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PMM",
+            "help": "Modified Paule-Mandel estimator",
+            "localized": {
+              "ja": {
+                "help": "修正 Paule-Mandel 推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "GENQ",
+            "help": "Generalized Q-statistic estimator; needs weights",
+            "localized": {
+              "ja": {
+                "help": "一般化 Q 統計量の推定量 (weights が必要)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "GENQM",
+            "help": "Modified generalized Q-statistic estimator; needs weights",
+            "localized": {
+              "ja": {
+                "help": "修正一般化 Q 統計量の推定量 (weights が必要)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.mods",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Moderators",
+        "help": "Moderators: a one-sided formula (with `data`), a vector or a matrix.",
+        "localized": {
+          "ja": {
+            "label": "モデレーター",
+            "help": "モデレーター: 片側の式 (`data` とともに)、ベクトル、または行列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.data",
+        "widget": "data-frame-picker",
+        "order": 5,
+        "label": "Moderator data",
+        "help": "The data frame that the formula of `mods` refers to.",
+        "localized": {
+          "ja": {
+            "label": "モデレーターのデータ",
+            "help": "`mods` の式が参照するデータフレームです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.intercept",
+        "widget": "checkbox",
+        "order": 6,
+        "label": "Include intercept",
+        "help": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
+        "localized": {
+          "ja": {
+            "label": "切片を含める",
+            "help": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.test",
+        "widget": "select",
+        "order": 7,
+        "label": "Coefficient test",
+        "help": "The tests and intervals of the coefficients: \"z\", \"t\" or \"knha\" (default \"z\").",
+        "localized": {
+          "ja": {
+            "label": "係数の検定",
+            "help": "係数の検定と区間です: \"z\"、\"t\"、または \"knha\" (既定 \"z\")。"
+          }
+        },
+        "choices": [
+          {
+            "value": "t",
+            "help": "t-tests and intervals for coefficients",
+            "localized": {
+              "ja": {
+                "help": "係数の t 検定と区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "z",
+            "help": "z-tests and intervals for coefficients (default)",
+            "localized": {
+              "ja": {
+                "help": "係数の z 検定と区間 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "knha",
+            "help": "Knapp-Hartung adjusted tests and intervals",
+            "localized": {
+              "ja": {
+                "help": "Knapp-Hartung 補正による検定と区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.level",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定 95)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control",
+        "widget": "group",
+        "order": 9,
+        "label": "Iteration controls",
+        "help": "Iteration controls.",
+        "localized": {
+          "ja": {
+            "label": "反復計算の制御",
+            "help": "反復計算の制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.tau2Init",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Initial tau²",
+        "help": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
+        "localized": {
+          "ja": {
+            "label": "τ² の初期値",
+            "help": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.threshold",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Convergence threshold",
+        "help": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
+        "localized": {
+          "ja": {
+            "label": "収束の閾値",
+            "help": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.maxiter",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Maximum iterations",
+        "help": "The maximum number of iterations (default 100).",
+        "localized": {
+          "ja": {
+            "label": "反復回数の上限",
+            "help": "反復回数の上限です (既定 100)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.stepadj",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Step multiplier",
+        "help": "The multiplier of each Fisher scoring step (default 1).",
+        "localized": {
+          "ja": {
+            "label": "ステップの倍率",
+            "help": "各 Fisher スコアリングのステップにかける倍率です (既定 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.tol",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Root search tolerance",
+        "help": "The relative tolerance of the root search of the PM and PMM estimators (default 1e-14).",
+        "localized": {
+          "ja": {
+            "label": "求根探索の許容誤差",
+            "help": "PM 推定量と PMM 推定量の求根探索の相対許容誤差です (既定 1e-14)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.control.tau2Max",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Upper bound for tau²",
+        "help": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+        "localized": {
+          "ja": {
+            "label": "τ² の上限",
+            "help": "EB、PM、PMM 推定量の tau^2 の求根探索の上端です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "maybeOptions.weights",
+        "widget": "array-input",
+        "order": 16,
+        "label": "User weights",
+        "help": "User-defined weights of the estimates (non-negative, one per estimate): the coefficients are their weighted least\nsquares estimates with the covariance (X'AX)^-1 X'A M A X (X'AX)^-1, M = diag(vi + tau^2), A = diag(weights)\n(metafor's `weights`). The estimators GENQ and GENQM use them for tau^2 and require them; the other estimators of\ntau^2 do not depend on them. Default: the inverse-variance weights 1/(vi + tau^2).",
+        "localized": {
+          "ja": {
+            "label": "利用者の重み",
+            "help": "推定値の利用者が与える重みです (非負で、推定値ごとに 1 つ)。係数はその重み付き最小二乗推定値で、共分散は (X'AX)^-1 X'A M A X (X'AX)^-1、M = diag(vi + tau^2)、A = diag(weights) です (metafor の `weights`)。推定量 GENQ と GENQM は tau^2 の推定にこれを使い、指定が必須です。他の tau^2 の推定量はこれに依存しません。既定は逆分散の重み 1/(vi + tau^2) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

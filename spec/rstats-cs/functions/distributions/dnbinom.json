@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "T",
             "description": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "size",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Target number of successes (need not be an integer).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +67,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value <= 1",
+                    "message": "options.prob must be > 0 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "mu",
@@ -85,17 +98,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "log",
@@ -104,18 +118,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "If `true`, return the log of the density (or probability). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -140,14 +155,17 @@
   },
   "semantics": {
     "summary": "Probability mass function of the negative binomial distribution (number of failures before the `size`-th success). Equivalent to R's `dnbinom(x, size, prob, mu, log = FALSE)`.\n\nThe distribution is parameterized by `size` and exactly one of `prob` or `mu`. With `mu`, `size = Infinity` gives the Poisson distribution.",
-    "details": [],
+    "details": [
+      "Exactly one of `prob` and `mu` must be supplied; the parameterization is chosen by which one is given.",
+      "With `mu`, `size` may be `Infinity`, which yields the Poisson distribution with mean `mu`.",
+      "`size` need not be an integer, so the distribution is defined for non-integer target counts.",
+      "`x` and `size` are passed through `naNumber`/`naNumbers`, so NA handling for them follows the shared convention; the options are checked by `checkOptions` against the known keys."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-result",
@@ -158,25 +176,174 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "neither `prob` nor `mu` is given",
+        "message": "exactly one of",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            3,
+            5,
+            {}
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "both `prob` and `mu` are given",
+        "message": "exactly one of",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            3,
+            5,
+            {
+              "prob": 0.5,
+              "mu": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Evaluation points",
+        "help": "- Value(s) at which to evaluate: a number, `number[]` or `Float64Array`. The result has the same shape.",
+        "localized": {
+          "ja": {
+            "label": "評価点"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "size",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Target successes",
+        "help": "- Target number of successes (need not be an integer).",
+        "localized": {
+          "ja": {
+            "label": "成功回数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.prob",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Success probability",
+        "help": "Probability of success on each trial (`0 < prob <= 1`). Do not combine with `mu`.",
+        "localized": {
+          "ja": {
+            "label": "成功確率",
+            "help": "各試行での成功確率 (`0 < prob <= 1`)。`mu` と併用しないでください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.mu",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Mean",
+        "help": "Mean (`mu = size * (1 - prob) / prob`). Do not combine with `prob`.",
+        "localized": {
+          "ja": {
+            "label": "平均",
+            "help": "平均 (`mu = size * (1 - prob) / prob`)。`prob` と併用しないでください。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.log",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Return log density",
+        "help": "If `true`, return the log of the density (or probability). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対数密度を返す",
+            "help": "`true` の場合は、密度 (または確率) の対数を返します。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

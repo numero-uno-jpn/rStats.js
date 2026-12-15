@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "T",
             "description": "Statistic value(s).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "number",
             "description": "Sample size.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "type",
@@ -61,7 +61,33 @@
             "tsType": "number",
             "default": 10,
             "description": "Only 10 is supported (11 and 20 are a RangeError).",
+            "constraints": [
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "type must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "enum",
+                "expression": "value == 10",
+                "message": "type must be one of 10",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -69,10 +95,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "<T extends Vectorizable>(q: T, n: number, type?: number): VectorResult<T>",
@@ -86,14 +109,17 @@
   },
   "semantics": {
     "summary": "Cumulative distribution of the type-10 Grubbs statistic. Vectorised over q.\nEquivalent to R's `outliers::pgrubbs()`. Type 10 only.",
-    "details": [],
+    "details": [
+      "q is vectorised: each element of q is evaluated and the result has the same shape as q (VectorResult<T>).",
+      "q, n and type are first converted with naNumber / naNumbers before any other check.",
+      "type defaults to 10. Only type 10 is implemented; the check is type !== 10 after conversion, so any other value, including NaN, is rejected.",
+      "The validation does not bound q or n; no range restriction is stated for them in the validation lines."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-result",
@@ -104,25 +130,150 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "type is 11, which is not supported",
+        "message": "Grubbs type 11 is not supported (type 10 only)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            10,
+            11
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is 20, which is not supported",
+        "message": "Grubbs type 20 is not supported (type 10 only)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            10,
+            20
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is NaN, so the type check fails",
+        "message": "Grubbs type NaN is not supported (type 10 only)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1.5,
+            10,
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Statistic value",
+        "help": "Statistic value(s).",
+        "localized": {
+          "ja": {
+            "label": "統計量の値",
+            "help": "統計量の値。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Sample size",
+        "help": "Sample size.",
+        "localized": {
+          "ja": {
+            "label": "標本サイズ",
+            "help": "標本サイズ。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "type",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Grubbs type",
+        "help": "Only 10 is supported (11 and 20 are a RangeError).",
+        "localized": {
+          "ja": {
+            "label": "Grubbs のタイプ",
+            "help": "10 のみをサポートします (11 と 20 は RangeError)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

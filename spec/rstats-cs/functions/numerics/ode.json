@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -57,7 +61,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "OdeFunc",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -65,7 +72,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -76,7 +82,10 @@
             "required": false,
             "tsType": "readonly number[]",
             "default": [],
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "id": "typescript",
               "position": "typescript",
@@ -85,7 +94,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -109,19 +117,20 @@
                   "rk2",
                   "rk4"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -149,14 +158,17 @@
   },
   "semantics": {
     "summary": "Solve the initial value problem y' = func(t, y, parms), y(times[0]) = y, with one fixed step per interval of\n`times`. Equivalent to `deSolve::ode(y, times, func, parms, method)` in R. That is for `\"euler\"` and `\"rk4\"`; for\n`\"rk2\"`, it is `deSolve::ode(..., method = rkMethod(\"rk2\"))` (or `deSolve::rk(..., method = \"rk2\")`), since deSolve's `ode()`\ndoes not accept `method = \"rk2\"`.",
-    "details": [],
+    "details": [
+      "The solver takes one fixed step per interval between consecutive values of times, so the output contains exactly one row per time, starting with the initial time times[0] and the initial state y.",
+      "The output rows have the form [t, y1, y2, ...]; the first row is [times[0], ...y].",
+      "parms defaults to an empty array; y, times and parms are converted with naNumbers before use.",
+      "The method \"rk2\" is Heun's method; it is not a method name accepted by deSolve::ode(), which requires rkMethod(\"rk2\") or deSolve::rk(). Results agree with R only for \"euler\" and \"rk4\" through deSolve::ode()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -167,25 +179,287 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.method is null (R's NA)",
+        "message": "'arg' should be one of \"euler\", \"rk2\", \"rk4\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ],
+            [
+              0,
+              0.5,
+              1
+            ],
+            "(t, y, p) => [-p[0] * y[0]]",
+            [
+              0.7
+            ],
+            {
+              "method": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.method is a string that is not one of the allowed methods",
+        "message": "unknown method 'heun'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ],
+            [
+              0,
+              0.5,
+              1
+            ],
+            "(t, y, p) => [-p[0] * y[0]]",
+            [
+              0.7
+            ],
+            {
+              "method": "heun"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "times contains a non-finite value",
+        "message": "'times' must be finite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ],
+            [
+              0,
+              {
+                "$num": "Infinity"
+              }
+            ],
+            "(t, y, p) => [-p[0] * y[0]]",
+            [
+              0.7
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that is not a known ODE option",
+        "message": "unknown option 'step' for ode",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ],
+            [
+              0,
+              0.5,
+              1
+            ],
+            "(t, y, p) => [-p[0] * y[0]]",
+            [
+              0.7
+            ],
+            {
+              "step": 0.1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Initial state",
+        "localized": {
+          "ja": {
+            "label": "初期状態"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "times",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Output times",
+        "localized": {
+          "ja": {
+            "label": "出力時刻"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "func",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Derivative function",
+        "localized": {
+          "ja": {
+            "label": "導関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "parms",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Parameters",
+        "localized": {
+          "ja": {
+            "label": "パラメータ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 5,
+        "label": "Integration method",
+        "help": "`\"euler\"`, `\"rk2\"` (Heun) or `\"rk4\"` (classical Runge-Kutta, default).",
+        "localized": {
+          "ja": {
+            "label": "積分法",
+            "help": "`\"euler\"`、`\"rk2\"` (Heun)、または `\"rk4\"` (古典的な Runge-Kutta 法、既定)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "euler",
+            "help": "Explicit Euler method, first order",
+            "localized": {
+              "ja": {
+                "help": "陽的オイラー法（1次）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rk2",
+            "help": "Heun method, second-order Runge-Kutta",
+            "localized": {
+              "ja": {
+                "help": "Heun法（2次のRunge-Kutta法）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rk4",
+            "help": "Classical fourth-order Runge-Kutta method (default)",
+            "localized": {
+              "ja": {
+                "help": "古典的4次Runge-Kutta法（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

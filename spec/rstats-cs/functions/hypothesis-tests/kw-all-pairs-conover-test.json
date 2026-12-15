@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values (missing values are dropped).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,18 @@
                 "required": false,
                 "tsType": "\"single-step\" | (string & {}) | PAdjustMethod",
                 "description": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -104,14 +105,17 @@
   },
   "semantics": {
     "summary": "Conover's all-pairs comparison of mean ranks after a Kruskal-Wallis test. Equivalent to\n`PMCMRplus::kwAllPairsConoverTest()` in R. With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2\nand the p-values come from the studentized range with k means and N − k df; otherwise the statistic is t and the\ntwo-sided t-distribution p-values on N − k df are adjusted by {@link pAdjust}.",
-    "details": [],
+    "details": [
+      "With the default \"single-step\" method the statistic is t√2 and the p-values come from the studentized range with k means and N − k degrees of freedom.",
+      "Any other pAdjustMethod uses the statistic t and two-sided t-distribution p-values on N − k degrees of freedom, adjusted by pAdjust.",
+      "Missing values in x are dropped before the test (x = naNumbers(x)).",
+      "Groups follow the order of the sorted group labels."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -125,25 +129,126 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options contains a field name that is not a known option of kwAllPairsConoverTest",
+        "message": "unknown option",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1.2,
+              2.3,
+              1.8,
+              2.9,
+              3.1,
+              3.6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "pAdjustMet": "holm"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values (missing values are dropped).",
+        "localized": {
+          "ja": {
+            "label": "反応値",
+            "help": "反応値です (欠測値は除かれます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pAdjustMethod",
+        "widget": "union-input",
+        "order": 3,
+        "label": "P-value adjustment",
+        "help": "`\"single-step\"` (the default: the studentized range for all pairs, the multivariate t or normal for many-to-one)\nor a {@link pAdjust} method applied to the t-distribution p-values.",
+        "localized": {
+          "ja": {
+            "label": "p 値の調整方法",
+            "help": "`\"single-step\"` (既定です。全対の比較はスチューデント化範囲、多対一の比較は多変量 t 分布または正規分布を使います) または、t 分布の p 値に適用する {@link pAdjust} の方法です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

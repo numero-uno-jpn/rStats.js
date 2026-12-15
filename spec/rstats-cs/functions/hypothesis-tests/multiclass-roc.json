@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly RocResponseValue[]",
             "description": "The class of each observation (numbers, strings or booleans; `null` or `NaN` for a missing one).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "predictor",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Readonly<Record<string, Sample>> | Sample",
             "description": "One predictor, or the scores of the classes as an object of columns named by the classes.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +68,30 @@
                 "required": false,
                 "tsType": "readonly RocResponseValue[]",
                 "description": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.levels must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "direction",
@@ -92,19 +105,20 @@
                   "<",
                   ">"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,14 +144,18 @@
   },
   "semantics": {
     "summary": "The multi-class area under the ROC curve of Hand and Till (2001). Equivalent to `pROC::multiclass.roc()` in R.\n\nWith one predictor, every pair of classes gives a ROC curve (the first class of the pair the controls), with its own\ndirection by pROC's median rule unless `direction` is given, and the multi-class AUC is the mean of their AUCs. With a\nscore per class (an object of columns named by the classes, such as predicted probabilities), each pair (i, j) gives\nA(i|j), the probability that the score of class i is higher for a member of i than for a member of j (ties half),\nand A(j|i), and the multi-class AUC is the mean over the pairs of (A(i|j) + A(j|i))/2 (direction `\"<\"`: of the\ncomplements). Observations with a missing class or predictor are dropped (with scores per class, a missing score\nonly from the curves of its class's column, as pROC).",
-    "details": [],
+    "details": [
+      "With one predictor, every pair of classes gives its own ROC curve, with the first class of the pair as the controls, and the multi-class AUC is the mean of these AUCs.",
+      "With scores per class, each pair (i, j) contributes (A(i|j) + A(j|i))/2, and direction \"<\" uses the complements of the AUCs.",
+      "The default levels are all levels of the response, sorted as in roc; with scores per class they are the classes that have a score column, in the column order.",
+      "Observations with a missing class or predictor are dropped; with scores per class a missing score is dropped only from the curves of its own class's column.",
+      "Direction \"auto\" is available only with one predictor; with scores per class the option must be \">\" or \"<\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -151,25 +169,400 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the response has fewer than two classes (one predictor, default levels)",
+        "message": "'response' must have at least two levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "a",
+              "a"
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "direction is \"auto\" with scores per class",
+        "message": "not available for multivariate multiclass.roc",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            {
+              "a": [
+                0.1,
+                0.2,
+                0.3,
+                0.4
+              ],
+              "b": [
+                0.9,
+                0.8,
+                0.7,
+                0.6
+              ]
+            },
+            {
+              "direction": "auto"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "direction is neither \"auto\", \"<\" nor \">\"",
+        "message": "'direction' must be \"auto\", \"<\" or \">\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "direction": "x"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "levels repeats a class",
+        "message": "'levels' must not repeat a class",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "levels": [
+                "a",
+                "a"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "levels is not an array",
+        "message": "'levels' must be an array",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "a",
+              "b"
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            {
+              "levels": "a"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response and a single predictor have different lengths",
+        "message": "Response and predictor must be vectors of the same length.",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a score column does not have one value per observation",
+        "message": "the scores of class 'a' must have one value per observation",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b"
+            ],
+            {
+              "a": [
+                0.1
+              ],
+              "b": [
+                0.2,
+                0.3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "no column name of the scores matches a class of the response",
+        "message": "could not be matched to the levels of 'response'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b"
+            ],
+            {
+              "x": [
+                0.1,
+                0.2
+              ],
+              "y": [
+                0.3,
+                0.4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "response",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Class labels",
+        "help": "The class of each observation (numbers, strings or booleans; `null` or `NaN` for a missing one).",
+        "localized": {
+          "ja": {
+            "label": "クラスラベル",
+            "help": "各観測値のクラスです (数値、文字列、真偽値。欠測は `null` または `NaN`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "predictor",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Predictor or class scores",
+        "help": "One predictor, or the scores of the classes as an object of columns named by the classes.",
+        "localized": {
+          "ja": {
+            "label": "説明変数またはクラスごとのスコア",
+            "help": "1 つの説明変数、またはクラスの名前の列からなるオブジェクトとしてのクラスごとのスコアです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Classes compared",
+        "help": "The classes compared (at least two), in their order: default all the response's levels, sorted as {@link roc}\nsorts them. With scores per class, the classes are those with a column, in the columns' order (a class without\nscores and a column that is not a class are left out with pROC's warnings).",
+        "localized": {
+          "ja": {
+            "label": "比較するクラス",
+            "help": "比べるクラス (2 つ以上) で、この順に扱います。既定は応答のすべての水準で、{@link roc} と同じ順に\n並べます。クラスごとのスコアの場合、比べるクラスは列のあるクラスで、列の順です (スコアのない\nクラスと、クラスでない列は、pROC の警告とともに除きます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.direction",
+        "widget": "select",
+        "order": 4,
+        "label": "Direction",
+        "help": "One predictor: `\"auto\"` (default; each pair's direction by pROC's median rule), `\"<\"` or `\">\"`. Scores per class:\n`\">\"` (default; a class's own score is higher for its members) or `\"<\"`.",
+        "localized": {
+          "ja": {
+            "label": "向き",
+            "help": "説明変数が 1 つの場合: `\"auto\"` (既定。各組の向きを pROC の中央値の規則で決めます)、`\"<\"`、`\">\"`。クラスごとのスコアの場合:\n`\">\"` (既定。クラス自身のスコアがそのクラスの観測値で高い) または `\"<\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "One predictor only: each pair's direction by pROC's median rule",
+            "localized": {
+              "ja": {
+                "help": "説明変数が 1 つの場合のみ: 各組の向きを pROC の中央値の規則で決めます"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "<",
+            "help": "Fixed direction; scores per class use their complements",
+            "localized": {
+              "ja": {
+                "help": "向きを固定します。クラスごとのスコアでは補数を使います"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": ">",
+            "help": "Scores per class default: a class's own score is higher for its members",
+            "localized": {
+              "ja": {
+                "help": "クラスごとのスコアの既定: クラス自身のスコアがそのクラスの観測値で高い"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

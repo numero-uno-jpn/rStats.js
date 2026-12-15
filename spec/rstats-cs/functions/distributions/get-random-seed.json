@@ -26,14 +26,18 @@
   },
   "semantics": {
     "summary": "Returns a copy of the current generator state, as reading R's `.Random.seed` does.\nEquivalent to R's `.Random.seed`.",
-    "details": [],
+    "details": [
+      "The function takes no arguments and returns a new Int32Array each time, so changing the returned array does not alter the generator state.",
+      "The call first runs ensureSeeded(), so the generator is initialised before its state is read.",
+      "The array length depends on the active generator: 626 for Mersenne-Twister (kind code plus 625 integers) and 7 for L'Ecuyer-CMRG (kind code plus 6 integers).",
+      "The first element is the kind code, which reflects the current sampleKind setting (10403 by default, 403 for Rounding).",
+      "Passing the returned array to setRandomSeed restores the same state, so the next random draws repeat."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -49,23 +53,21 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
     "controls": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

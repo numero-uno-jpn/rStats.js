@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaResult",
             "description": "A fitted meta-analysis model returned by {@link rma}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -55,19 +55,20 @@
                   "QP",
                   "PL"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -75,17 +76,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -111,14 +125,17 @@
   },
   "semantics": {
     "summary": "Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.",
-    "details": [],
+    "details": [
+      "The default interval type is GENQ when the fit used the estimator GENQ or GENQM, and QP otherwise.",
+      "GENQ is only available for fits made with method GENQ or GENQM; other fits must use QP or PL.",
+      "The level option is read as a percentage by default; a value in (0.5, 1) is treated as a proportion and a value in (0, 0.5] as an alpha, following metafor.",
+      "When level is omitted, the confidence level stored in the fitted model is used."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -132,25 +149,204 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.type is not one of 'QP', 'GENQ' or 'PL'",
+        "message": "type must be 'QP', 'GENQ' or 'PL'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rma",
+              "args": [
+                [
+                  0.2,
+                  0.5,
+                  0.1,
+                  0.4
+                ],
+                [
+                  0.04,
+                  0.05,
+                  0.03,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "type": "FOO"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.type is 'GENQ' but the model was not fitted with method 'GENQ' or 'GENQM'",
+        "message": "Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rma",
+              "args": [
+                [
+                  0.2,
+                  0.5,
+                  0.1,
+                  0.4
+                ],
+                [
+                  0.04,
+                  0.05,
+                  0.03,
+                  0.06
+                ]
+              ]
+            },
+            {
+              "type": "GENQ"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "object",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted meta-analysis model returned by {@link rma}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Interval type",
+        "help": "The interval: \"QP\" (from the Q-profile), \"GENQ\" (the generalized Q-statistic interval of Jackson 2013 with the\nfit's weights; for fits by GENQ and GENQM) or \"PL\" (profile likelihood). Default: \"GENQ\" for the estimators GENQ and\nGENQM, otherwise \"QP\".",
+        "localized": {
+          "ja": {
+            "label": "区間の種類",
+            "help": "区間の種類です: \"QP\" (Q プロファイル)、\"GENQ\" (当てはめの重みによる Jackson 2013 の一般化 Q 統計量の区間。GENQ と GENQM による当てはめで使えます)、または \"PL\" (プロファイル尤度)。既定は、推定量が GENQ と GENQM のとき \"GENQ\"、それ以外は \"QP\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "GENQ",
+            "help": "Generalized Q-statistic interval using the fit's weights",
+            "localized": {
+              "ja": {
+                "help": "当てはめの重みを用いた一般化 Q 統計量の区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "QP",
+            "help": "Q-profile interval",
+            "localized": {
+              "ja": {
+                "help": "Q プロファイルによる区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PL",
+            "help": "Profile likelihood interval",
+            "localized": {
+              "ja": {
+                "help": "プロファイル尤度による区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

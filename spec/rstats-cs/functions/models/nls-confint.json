@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NlsResult",
             "description": "A fitted nonlinear model.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -54,19 +54,20 @@
                   "wald",
                   "profile"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -75,18 +76,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level between zero and one.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "parm",
@@ -94,17 +108,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Parameter names for which to compute intervals; omitted means all estimable parameters.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -130,14 +145,16 @@
   },
   "semantics": {
     "summary": "Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.",
-    "details": [],
+    "details": [
+      "The default method is profile, the default level is 0.95, and omitting parm computes intervals for all estimable parameters.",
+      "Each parameter name in parm must match a parameter of the fitted model; an unmatched name is rejected.",
+      "The result is a confidence interval matrix with two columns, one row per requested parameter."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -151,25 +168,342 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "level is not strictly between 0 and 1",
+        "message": "level must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "rate ~ Vm * conc / (K + conc)",
+                {
+                  "conc": [
+                    0.02,
+                    0.06,
+                    0.11,
+                    0.22,
+                    0.56,
+                    1.1
+                  ],
+                  "rate": [
+                    76,
+                    97,
+                    123,
+                    159,
+                    191,
+                    207
+                  ]
+                },
+                {
+                  "start": {
+                    "Vm": 200,
+                    "K": 0.05
+                  }
+                }
+              ]
+            },
+            {
+              "level": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "level is NaN",
+        "message": "level must be between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "rate ~ Vm * conc / (K + conc)",
+                {
+                  "conc": [
+                    0.02,
+                    0.06,
+                    0.11,
+                    0.22,
+                    0.56,
+                    1.1
+                  ],
+                  "rate": [
+                    76,
+                    97,
+                    123,
+                    159,
+                    191,
+                    207
+                  ]
+                },
+                {
+                  "start": {
+                    "Vm": 200,
+                    "K": 0.05
+                  }
+                }
+              ]
+            },
+            {
+              "level": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is neither 'profile' nor 'wald'",
+        "message": "method must be 'profile' or 'wald'",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "rate ~ Vm * conc / (K + conc)",
+                {
+                  "conc": [
+                    0.02,
+                    0.06,
+                    0.11,
+                    0.22,
+                    0.56,
+                    1.1
+                  ],
+                  "rate": [
+                    76,
+                    97,
+                    123,
+                    159,
+                    191,
+                    207
+                  ]
+                },
+                {
+                  "start": {
+                    "Vm": 200,
+                    "K": 0.05
+                  }
+                }
+              ]
+            },
+            {
+              "method": "bootstrap"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a name in parm is not a parameter of the fitted model",
+        "message": "unknown parameter: Q",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "nls",
+              "args": [
+                "rate ~ Vm * conc / (K + conc)",
+                {
+                  "conc": [
+                    0.02,
+                    0.06,
+                    0.11,
+                    0.22,
+                    0.56,
+                    1.1
+                  ],
+                  "rate": [
+                    76,
+                    97,
+                    123,
+                    159,
+                    191,
+                    207
+                  ]
+                },
+                {
+                  "start": {
+                    "Vm": 200,
+                    "K": 0.05
+                  }
+                }
+              ]
+            },
+            {
+              "parm": [
+                "Q"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted nonlinear model.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "当てはめた非線形モデルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 2,
+        "label": "Interval method",
+        "help": "Confidence-interval method; profile by default.",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "信頼区間の方法です。既定は profile です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "wald",
+            "help": "Wald intervals from the parameter estimates and standard errors",
+            "localized": {
+              "ja": {
+                "help": "推定値と標準誤差に基づく Wald 区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "profile",
+            "help": "Profile-likelihood-style intervals, the default",
+            "localized": {
+              "ja": {
+                "help": "プロファイルに基づく区間（既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "Confidence level between zero and one.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "0 から 1 までの信頼水準です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parm",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Parameters",
+        "help": "Parameter names for which to compute intervals; omitted means all estimable parameters.",
+        "localized": {
+          "ja": {
+            "label": "パラメータ",
+            "help": "区間を計算するパラメータ名です。省略すると、推定可能なすべてのパラメータが対象になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

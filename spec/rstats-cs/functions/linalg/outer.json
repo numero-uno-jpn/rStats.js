@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "First numeric vector.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Second numeric vector.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -60,17 +60,29 @@
             "required": false,
             "tsType": "OuterFun | undefined",
             "description": "Operation applied to each pair; defaults to multiplication.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == \"*\" or value == \"+\" or value == \"-\" or value == \"/\" or value == \"^\"",
+                "message": "fun must be one of \"*\", \"+\", \"-\", \"/\", \"^\"",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, fun?: OuterFun): number[][]",
@@ -92,7 +104,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -100,7 +115,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -110,7 +124,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -118,7 +135,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -136,18 +152,31 @@
                 "tsType": "OuterFun",
                 "default": "*",
                 "description": "The operation. Default `\"*\"`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"*\" or value == \"+\" or value == \"-\" or value == \"/\" or value == \"^\"",
+                    "message": "options.fun must be one of \"*\", \"+\", \"-\", \"/\", \"^\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -177,14 +206,17 @@
   },
   "semantics": {
     "summary": "Outer product of two vectors: the matrix of `fun(x[i], y[j])`. Equivalent to R's `outer()`. `fun` is `\"*\"`\n(default), `\"+\"`, `\"-\"`, `\"/\"`, `\"^\"` or a function of two numbers, given as the third argument or as the option\n`fun` (giving both is a RangeError).\nOuter product of two vectors, with the operation in the options: `outer(x, y, { fun: \"+\" })`.",
-    "details": [],
+    "details": [
+      "The result has one row per element of x and one column per element of y, so result[i][j] equals fun(x[i], y[j]).",
+      "The default operation is multiplication, so outer(x, y) is the ordinary outer product.",
+      "fun may be a string operator or a function of two numbers; it is given either as the third argument or as the option fun, and giving both is a RangeError.",
+      "Elements of x and y are converted with naNumbers, so missing values propagate as NaN into the affected cells of the result."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -195,25 +227,136 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fun is a name that does not resolve to an operation or function",
+        "message": "of mode 'function' was not found",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            "max"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "First vector",
+        "help": "First numeric vector.",
+        "localized": {
+          "ja": {
+            "label": "第1ベクトル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Second vector",
+        "help": "Second numeric vector.",
+        "localized": {
+          "ja": {
+            "label": "第2ベクトル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "fun",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Operation",
+        "help": "Operation applied to each pair; defaults to multiplication.",
+        "localized": {
+          "ja": {
+            "label": "演算"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fun",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Operation",
+        "help": "The operation. Default `\"*\"`.",
+        "localized": {
+          "ja": {
+            "label": "演算",
+            "help": "演算です。既定は `\"*\"` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

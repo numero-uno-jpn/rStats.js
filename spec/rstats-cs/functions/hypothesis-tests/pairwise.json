@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "{ treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[]; }",
             "description": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -54,16 +54,19 @@
                   "RD",
                   "MD"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -73,7 +76,24 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0.5,
+                "conditional": "sm != \"MD\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.incr must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -81,8 +101,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -110,14 +128,17 @@
   },
   "semantics": {
     "summary": "Contrasts from arm-level data (netmeta's `pairwise()`): every pair of arms of each study (treat1 the earlier arm),\nthe studies in the order of their sorted labels. A contrast without a finite estimate is NaN, and so is a standard\nerror of 0 or infinite (as netmeta's NA).\nBinary outcomes (`event`, `n`; sm \"RR\" by default, as netmeta, \"OR\" or \"RD\"): all arms of a study get `incr` (0.5;\nat least 0) when any arm has 0 or n events (log 74); continuous (`mean`, `sd`, `n`; sm \"MD\").\nEquivalent to `netmeta::pairwise()` in R.",
-    "details": [],
+    "details": [
+      "Every pair of arms within each study is formed, with treat1 the earlier arm; studies are processed in the order of their sorted labels.",
+      "For binary outcomes, if any arm of a study has 0 or n events, the value incr is added to the event counts of all arms of that study before the effect is computed.",
+      "A contrast whose estimate is not finite is returned as NaN, and so is a standard error that is 0 or infinite, following netmeta's NA convention.",
+      "Continuous outcomes use mean, sd and n; the effect measure is then the mean difference, which is the default for sm = \"MD\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -131,25 +152,252 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "incr is negative",
+        "message": "Argument 'incr' must be larger equal 0.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "treat": [
+                "A",
+                "B"
+              ],
+              "studlab": [
+                "s1",
+                "s1"
+              ],
+              "n": [
+                10,
+                10
+              ],
+              "event": [
+                1,
+                2
+              ]
+            },
+            {
+              "incr": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "incr is NaN",
+        "message": "Argument 'incr' must be larger equal 0.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "treat": [
+                "A",
+                "B"
+              ],
+              "studlab": [
+                "s1",
+                "s1"
+              ],
+              "n": [
+                10,
+                10
+              ],
+              "event": [
+                1,
+                2
+              ]
+            },
+            {
+              "incr": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "data contains a field that pairwise does not know",
+        "message": "unknown option 'foo' for pairwise",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "treat": [
+                "A",
+                "B"
+              ],
+              "studlab": [
+                "s1",
+                "s1"
+              ],
+              "n": [
+                10,
+                10
+              ],
+              "event": [
+                1,
+                2
+              ],
+              "foo": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Arm-level study data",
+        "help": "Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.",
+        "localized": {
+          "ja": {
+            "label": "アーム単位の研究データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sm",
+        "widget": "select",
+        "order": 2,
+        "label": "Effect measure",
+        "localized": {
+          "ja": {
+            "label": "効果尺度"
+          }
+        },
+        "choices": [
+          {
+            "value": "RR",
+            "help": "Risk ratio on the log scale (default, binary outcomes)",
+            "localized": {
+              "ja": {
+                "help": "リスク比（対数尺度、二値アウトカムの既定）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "OR",
+            "help": "Odds ratio on the log scale (binary outcomes)",
+            "localized": {
+              "ja": {
+                "help": "オッズ比（対数尺度、二値アウトカム）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "RD",
+            "help": "Risk difference (binary outcomes)",
+            "localized": {
+              "ja": {
+                "help": "リスク差（二値アウトカム）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "MD",
+            "help": "Mean difference (continuous outcomes)",
+            "localized": {
+              "ja": {
+                "help": "平均差（連続アウトカム）"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.incr",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Continuity correction",
+        "localized": {
+          "ja": {
+            "label": "連続性補正"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

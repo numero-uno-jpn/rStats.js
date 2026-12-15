@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RocResult",
             "description": "A curve from {@link roc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x",
@@ -42,7 +42,10 @@
             "tsType": "\"all\" | \"best\" | (string & {}) | number | readonly number[]",
             "default": "all",
             "description": "`\"all\"` (default: every point of the curve), `\"best\"`, or thresholds (a number or an array).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -71,18 +71,31 @@
                 "tsType": "\"closest.topleft\" | \"topleft\" | \"youden\" | (string & {})",
                 "defaultExpression": "youden",
                 "description": "The criterion of `\"best\"`: `\"youden\"` (default; the maximum of se + r·sp) or `\"closest.topleft\"` (the minimum of\n(1 − se)² + r(1 − sp)²; `\"topleft\"` is the same); abbreviations are accepted.",
+                "conditional": "x == \"best\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"youden\" or value == \"closest.topleft\" or value == \"topleft\"",
+                    "message": "options.bestMethod must be one of \"youden\", \"closest.topleft\", \"topleft\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bestWeights",
@@ -94,18 +107,31 @@
                   0.5
                 ],
                 "description": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1).",
+                "conditional": "x == \"best\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.bestWeights must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -131,14 +157,18 @@
   },
   "semantics": {
     "summary": "Coordinates of a ROC curve: sensitivity, specificity, the counts, predictive values, likelihood ratios and the\ncriteria of the best threshold, at every point of the curve, at the best threshold(s) or at given thresholds.\nEquivalent to `pROC::coords(roc, x, ret = \"all\")` in R.\n\nEvery column is computed from the integer counts of each threshold and rounded once (pROC rebuilds the counts from\nthe proportions, so that they are not always integers, and loses digits in 1 − specificity). The rows of `\"best\"`\nare all the points whose criterion equals the best one exactly (pROC compares rounded sums and can lose ties). At a\ngiven threshold, an observation equal to it counts as positive.",
-    "details": [],
+    "details": [
+      "Every column is computed from the integer counts of each threshold and rounded once, so the counts are always integers and 1 − specificity keeps full precision.",
+      "The rows returned for \"best\" are all points whose criterion equals the best value exactly, so ties are kept rather than resolved by rounded sums.",
+      "At a given threshold, an observation equal to the threshold counts as positive.",
+      "The weight r = (1 − prevalence)/(cost · prevalence) multiplies specificity in both criteria; bestWeights[1] must lie strictly between 0 and 1, which the constraint above cannot express per element.",
+      "The bestMethod value may be abbreviated when the abbreviation is unambiguous; \"topleft\" is an alias of \"closest.topleft\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -152,25 +182,378 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x is an empty array",
+        "message": "Numeric 'x' has length 0",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            []
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a threshold in x is NaN",
+        "message": "the thresholds must be numbers (not NaN)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            [
+              {
+                "$num": "NaN"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bestWeights is not a numeric array of length 2",
+        "message": "'best.weights' must be a numeric vector of length 2",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestWeights": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
+        "message": "must be in the interval ]0,1[",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestWeights": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the cost bestWeights[0] is not a positive finite number",
+        "message": "the cost ('bestWeights[0]') must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestWeights": [
+                0,
+                0.5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestMethod": "foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bestMethod is null",
+        "message": "must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            },
+            "best",
+            {
+              "bestMethod": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "curve",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "ROC curve",
+        "help": "A curve from {@link roc}.",
+        "localized": {
+          "ja": {
+            "label": "ROC曲線",
+            "help": "{@link roc} から得られる曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Points or thresholds",
+        "help": "`\"all\"` (default: every point of the curve), `\"best\"`, or thresholds (a number or an array).",
+        "localized": {
+          "ja": {
+            "label": "点または閾値",
+            "help": "`\"all\"` (既定。曲線のすべての点)、`\"best\"`、または閾値 (数値または配列)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bestMethod",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Best-threshold criterion",
+        "help": "The criterion of `\"best\"`: `\"youden\"` (default; the maximum of se + r·sp) or `\"closest.topleft\"` (the minimum of\n(1 − se)² + r(1 − sp)²; `\"topleft\"` is the same); abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "最適閾値の基準",
+            "help": "`\"best\"` の基準です。`\"youden\"` (既定。se + r·sp の最大値) または `\"closest.topleft\"` (\n(1 − se)² + r(1 − sp)² の最小値。`\"topleft\"` も同じ)。曖昧さのない省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bestWeights",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Cost and prevalence",
+        "help": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1).",
+        "localized": {
+          "ja": {
+            "label": "コストと有病率",
+            "help": "`[cost, prevalence]` は、基準で特異度にかける重み r = (1 − prevalence)/(cost · prevalence) です。\ncost は正の値で、prevalence は (0, 1) の範囲にします。既定は `[1, 0.5]` (r = 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

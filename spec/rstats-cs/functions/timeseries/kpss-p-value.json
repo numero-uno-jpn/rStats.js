@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "number",
             "description": "KPSS test statistic.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "type",
@@ -45,18 +45,18 @@
               "level",
               "trend"
             ],
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "acceptedValues": "typescript",
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(stat: number, type: \"level\" | \"trend\"): number",
@@ -70,14 +70,17 @@
   },
   "semantics": {
     "summary": "The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. Not an R function.",
-    "details": [],
+    "details": [
+      "The p-value is read from the KPSS critical-value table for the chosen deterministic component by linear interpolation in the statistic between the 10%, 5%, 2.5% and 1% points.",
+      "The result is clamped to the interval [0.01, 0.10], so statistics beyond the table's range return the boundary values.",
+      "The statistic is passed through naNumber before use; the source does not state how a non-numeric statistic is treated beyond that.",
+      "This is an internal helper of the timeseries module and is not an R function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -90,23 +93,93 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "stat",
+        "widget": "number-input",
+        "order": 1,
+        "label": "KPSS statistic",
+        "help": "KPSS test statistic.",
+        "localized": {
+          "ja": {
+            "label": "KPSS 統計量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "type",
+        "widget": "select",
+        "order": 2,
+        "label": "Deterministic component",
+        "help": "Deterministic component used for the level or trend critical-value table.",
+        "localized": {
+          "ja": {
+            "label": "決定的成分"
+          }
+        },
+        "choices": [
+          {
+            "value": "level",
+            "help": "Level-stationarity critical-value table",
+            "localized": {
+              "ja": {
+                "help": "水準定常性の臨界値表"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "trend",
+            "help": "Trend-stationarity critical-value table",
+            "localized": {
+              "ja": {
+                "help": "トレンド定常性の臨界値表"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

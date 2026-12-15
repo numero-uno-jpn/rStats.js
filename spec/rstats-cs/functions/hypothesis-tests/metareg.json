@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MetaResult",
             "description": "Meta-analysis result whose study effects are regressed on moderators.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "mods",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Moderator matrix with one row per study in `m`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "Meta-regression (meta's `metareg()`): rma(TE, seTE^2, mods, method = the meta-analysis's tau2 method) on the studies\nwith finite values. `mods` has one row per study (all studies, as given to the meta function). Studies without\nweight or with a missing (NaN) moderator are left out with metafor's note \"n study / studies with NAs omitted from\nmodel fitting.\" in `warnings`; an infinite moderator is an error, as in R.\nEquivalent to `meta::metareg()` in R.",
-    "details": [],
+    "details": [
+      "The model is fitted to the studies of `m` with finite effects and variances, using the tau2 estimation method of the meta-analysis.",
+      "`mods` must contain one row per study in `m`, including studies that are later excluded from the fit.",
+      "Studies with no weight or with a NaN moderator are omitted, and the count is reported in `warnings` with metafor's note about NAs omitted from model fitting.",
+      "An infinite moderator value causes an error, as in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -86,25 +89,116 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the number of rows in `mods` differs from the number of studies in `m`",
+        "message": "metareg: mods must have one row per study",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metabin",
+              "args": [
+                [
+                  10,
+                  12,
+                  8
+                ],
+                [
+                  50,
+                  60,
+                  40
+                ],
+                [
+                  5,
+                  6,
+                  4
+                ],
+                [
+                  50,
+                  60,
+                  40
+                ]
+              ]
+            },
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "m",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Meta-analysis result",
+        "help": "Meta-analysis result whose study effects are regressed on moderators.",
+        "localized": {
+          "ja": {
+            "label": "メタ分析結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "mods",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Moderator matrix",
+        "help": "Moderator matrix with one row per study in `m`.",
+        "localized": {
+          "ja": {
+            "label": "モデレーター行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

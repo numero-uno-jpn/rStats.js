@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RobustFit",
             "description": "The result of {@link lm } or {@link glm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -60,19 +60,20 @@
                   "HC4m",
                   "HC5"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "omega",
@@ -80,17 +81,18 @@
                 "required": false,
                 "tsType": "((res: number[], hat: number[], df: number) => readonly number[]) | readonly number[]",
                 "description": "The weights omega_i of the meat instead of the type's: an array of one value per row of non-zero weight (or one per\nrow used, those of weight 0 then left out), or a function `(res, hat, df) => omega` of the residual factors, the\nhat values and n - k.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sandwich",
@@ -99,18 +101,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Return the sandwich (default `true`) or the meat only (`false`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -138,14 +141,18 @@
   },
   "semantics": {
     "summary": "Heteroskedasticity-consistent covariance matrix of the coefficients of an `lm` or `glm` fit. Equivalent to R's\n`sandwich::vcovHC()`.\n\nThe sandwich A (X' diag(omega) X) A (Zeileis 2006), A = (X'WX)^-1, with omega_i = res_i^2 (HC0, White 1980), times n\n/ (n - k) (HC1), divided by 1 - h_i (HC2) or (1 - h_i)^2 (HC3, MacKinnon and White 1985), by (1 - h_i)^delta_i\n(HC4, Cribari-Neto 2004; HC4m, Cribari-Neto and da Silva 2011) or by its square root (HC5, Cribari-Neto et al.\n2007), with HC4m's gamma = (1, 1.5) and HC5's k = 0.7 fixed as in sandwich; res_i is w_i e_i for an lm and W_i z_i /\nphi_s for a glm (working weights and residuals). `\"const\"` is the model-based covariance of the fit (R's `vcov(fit)`:\nsigma^2 A, or the dispersion times A for a glm); sandwich's `\"const\"` equals it only for an unweighted lm.\n\nRows of prior weight 0 are left out (R counts them in n and returns different values); a hat value of 1 gives R's\nwarning, and with HC2 to HC5, whose value is then undefined (R's NaN), an error, as is HC1 with as many\nobservations as coefficients. Aliased coefficients are left out of the matrix. Data far from 1 (weights, responses)\nare handled in units of powers of 2: entries that are not representable are Infinity or 0, and {@link coeftest }\nstill gives their standard errors, from a record kept with the matrix object returned (a copy of the matrix loses it:\npass the result or its original matrix). See docs/differences-from-r.md.",
-    "details": [],
+    "details": [
+      "Rows of prior weight 0 are left out of n and of the fit's computations, which differs from R's sandwich::vcovHC(), so values can differ from R when such rows are present.",
+      "Aliased coefficients are removed, so the returned matrix covers only the estimable coefficients.",
+      "A hat value of 1 gives a warning as in R; with HC2 to HC5 the affected observation makes the covariance undefined and an error is thrown.",
+      "Data far from 1 are scaled in powers of 2; entries that cannot be represented become Infinity or 0, and coeftest() recovers standard errors from a record kept with the returned object, so pass that object or its original matrix rather than a copy.",
+      "The omega argument may also be a function (res, hat, df) => omega that receives the residual factors, hat values and n - k."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -159,25 +166,530 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fit is not the result of lm or glm",
+        "message": "'fit' must be the result of lm or glm",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "not a fit"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sandwich is not true or false",
+        "message": "'sandwich' must be true or false",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "sandwich": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "omega is not an array or typed array",
+        "message": "'omega' must give an array of numbers",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "omega": "abc"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "omega has a length different from the number of observations",
+        "message": "'omega' must have one value per observation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "omega": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "omega contains a non-finite value",
+        "message": "'omega' must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "omega": [
+                1,
+                {
+                  "$num": "NaN"
+                },
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is HC2 to HC5 and an observation has hat value 1 (the covariance is undefined)",
+        "message": "covariances are undefined for hat values of 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "HC3"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is HC1 and the number of observations is not more than the number of coefficients",
+        "message": "HC1 covariances need more observations than coefficients",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2
+                  ],
+                  "x": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "HC1"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is not one of the listed estimators or an unambiguous abbreviation of one",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lm",
+              "args": [
+                "y ~ x",
+                {
+                  "y": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "HC9"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "The result of {@link lm } or {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link lm} または {@link glm} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Estimator type",
+        "help": "The estimator: `\"HC3\"` (default), `\"const\"`, `\"HC0\"` (alias `\"HC\"`), `\"HC1\"`, `\"HC2\"`, `\"HC4\"`, `\"HC4m\"` or\n`\"HC5\"`. Unambiguous abbreviations are accepted, as R's `match.arg`.",
+        "localized": {
+          "ja": {
+            "label": "推定量の種類",
+            "help": "推定量です: `\"HC3\"` (既定)、`\"const\"`、`\"HC0\"` (別名 `\"HC\"`)、`\"HC1\"`、`\"HC2\"`、`\"HC4\"`、`\"HC4m\"`、または\n`\"HC5\"`。曖昧さのない省略形は、R の `match.arg` と同じく受け付けます。"
+          }
+        },
+        "choices": [
+          {
+            "value": "const",
+            "help": "Model-based covariance, sigma^2 times A",
+            "localized": {
+              "ja": {
+                "help": "モデルに基づく共分散 (sigma^2 掛ける A)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC",
+            "help": "Alias of HC0",
+            "localized": {
+              "ja": {
+                "help": "HC0 の別名"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC0",
+            "help": "White heteroskedasticity-consistent estimator",
+            "localized": {
+              "ja": {
+                "help": "White の不均一分散に一致する推定量"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC1",
+            "help": "HC0 scaled by n / (n - k)",
+            "localized": {
+              "ja": {
+                "help": "HC0 に n / (n - k) を掛けたもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC2",
+            "help": "Meat divided by 1 minus hat value",
+            "localized": {
+              "ja": {
+                "help": "meat をハット値の 1 からの差で割ったもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC3",
+            "help": "Meat divided by squared 1 minus hat value (default)",
+            "localized": {
+              "ja": {
+                "help": "meat を (1 - ハット値)^2 で割ったもの (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC4",
+            "help": "Meat divided by (1 minus hat) to a leverage-based power",
+            "localized": {
+              "ja": {
+                "help": "meat を (1 - ハット値) の、てこ比に基づく冪で割ったもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC4m",
+            "help": "HC4 with modified exponent using fixed gamma values",
+            "localized": {
+              "ja": {
+                "help": "固定の gamma を用いて指数を変えた HC4"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HC5",
+            "help": "Meat divided by square root of the HC4 factor",
+            "localized": {
+              "ja": {
+                "help": "HC4 の因子の平方根で meat を割ったもの"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.omega",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Meat weights",
+        "help": "The weights omega_i of the meat instead of the type's: an array of one value per row of non-zero weight (or one per\nrow used, those of weight 0 then left out), or a function `(res, hat, df) => omega` of the residual factors, the\nhat values and n - k.",
+        "localized": {
+          "ja": {
+            "label": "meat の重み",
+            "help": "型の既定の重みの代わりに使う、meat の重み omega_i です。重みが 0 でない行ごとに 1 つの値の配列です\n(または、使った行ごとに 1 つ。その場合は重みが 0 の行を除きます)。あるいは、残差の因子、ハット値、n - k を受け取って omega を返す関数\n`(res, hat, df) => omega` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sandwich",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Return sandwich",
+        "help": "Return the sandwich (default `true`) or the meat only (`false`).",
+        "localized": {
+          "ja": {
+            "label": "サンドイッチ全体を返す",
+            "help": "サンドイッチ全体 (既定は `true`) か、meat (中央の行列) のみ (`false`) を返します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

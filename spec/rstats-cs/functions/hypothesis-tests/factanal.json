@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "null | readonly (readonly number[])[]",
             "description": "The data matrix (array of rows), or `null` with `options.covmat`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "factors",
@@ -41,17 +41,40 @@
             "required": true,
             "tsType": "number",
             "description": "The number of factors.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "factors must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "factors must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -67,17 +90,18 @@
                 "required": false,
                 "tsType": "readonly (readonly number[])[]",
                 "description": "A covariance (or correlation) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nObs",
@@ -85,17 +109,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of observations behind `covmat` (for the test statistic). Default: unknown.",
+                "conditional": "covmat != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rotation",
@@ -109,19 +134,20 @@
                   "varimax",
                   "promax"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "scores",
@@ -135,19 +161,20 @@
                   "regression",
                   "Bartlett"
                 ],
+                "conditional": "x != null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -155,17 +182,18 @@
                 "required": false,
                 "tsType": "{ lower?: number; start?: readonly number[]; }",
                 "description": "Settings of the optimisation (part of R's `control` list).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -193,14 +221,18 @@
   },
   "semantics": {
     "summary": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.",
-    "details": [],
+    "details": [
+      "The default rotation is varimax; use \"none\" to obtain the unrotated maximum-likelihood loadings.",
+      "Factor scores are computed from the data standardised by column with denominator n - 1, so they require x; with covmat, scores must stay \"none\".",
+      "With covmat, the number of observations is needed only for the test statistic, and it is unknown unless options.nObs is given.",
+      "The number of factors must leave non-negative degrees of freedom for the model, which depends on the number of variables p and factors q.",
+      "A covmat may be a correlation matrix; its diagonal must be positive and finite values are required throughout."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -214,25 +246,535 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "neither a data matrix nor options.covmat is supplied",
+        "message": "neither 'x' nor 'covmat' supplied",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the analysis has fewer than three variables",
+        "message": "factor analysis requires at least three variables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the number of factors is not a positive integer",
+        "message": "'factors' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1.5,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.72,
+                  0.63
+                ],
+                [
+                  0.72,
+                  1,
+                  0.56
+                ],
+                [
+                  0.63,
+                  0.56,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the requested number of factors leaves negative degrees of freedom",
+        "message": "too many for 3 variables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            3,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.72,
+                  0.63
+                ],
+                [
+                  0.72,
+                  1,
+                  0.56
+                ],
+                [
+                  0.63,
+                  0.56,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "factor scores are requested together with covmat instead of x",
+        "message": "requested scores without an 'x' matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.72,
+                  0.63
+                ],
+                [
+                  0.72,
+                  1,
+                  0.56
+                ],
+                [
+                  0.63,
+                  0.56,
+                  1
+                ]
+              ],
+              "scores": "regression"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.covmat is not symmetric",
+        "message": "'covmat' must be symmetric",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5,
+                  0.3
+                ],
+                [
+                  0.4,
+                  1,
+                  0.2
+                ],
+                [
+                  0.3,
+                  0.2,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a diagonal element of options.covmat is not positive",
+        "message": "the diagonal of 'covmat' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.5,
+                  0.3
+                ],
+                [
+                  0.5,
+                  0,
+                  0.2
+                ],
+                [
+                  0.3,
+                  0.2,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.rotation is not one of the allowed rotations",
+        "message": "unknown rotation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            null,
+            1,
+            {
+              "covmat": [
+                [
+                  1,
+                  0.72,
+                  0.63
+                ],
+                [
+                  0.72,
+                  1,
+                  0.56
+                ],
+                [
+                  0.63,
+                  0.56,
+                  1
+                ]
+              ],
+              "rotation": "oblimin"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Data matrix",
+        "help": "The data matrix (array of rows), or `null` with `options.covmat`.",
+        "localized": {
+          "ja": {
+            "label": "データ行列",
+            "help": "データ行列 (行の配列) です。`options.covmat` を指定する場合は `null` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "factors",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of factors",
+        "help": "The number of factors.",
+        "localized": {
+          "ja": {
+            "label": "因子数",
+            "help": "因子の数です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.covmat",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Covariance matrix",
+        "help": "A covariance (or correlation) matrix to analyse instead of the data `x` (pass `null` as `x`).",
+        "localized": {
+          "ja": {
+            "label": "共分散行列",
+            "help": "データ `x` の代わりに分析する共分散行列 (または相関行列) です (`x` として `null` を渡します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nObs",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Number of observations",
+        "help": "The number of observations behind `covmat` (for the test statistic). Default: unknown.",
+        "localized": {
+          "ja": {
+            "label": "観測数",
+            "help": "`covmat` の元になった観測数です (検定統計量のため)。既定: 不明です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rotation",
+        "widget": "select",
+        "order": 5,
+        "label": "Rotation",
+        "help": "Default `\"varimax\"`.",
+        "localized": {
+          "ja": {
+            "label": "回転法",
+            "help": "既定は `\"varimax\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "No rotation of the loadings",
+            "localized": {
+              "ja": {
+                "help": "負荷量を回転しません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "varimax",
+            "help": "Orthogonal varimax rotation, the default",
+            "localized": {
+              "ja": {
+                "help": "直交のバリマックス回転 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "promax",
+            "help": "Oblique promax rotation",
+            "localized": {
+              "ja": {
+                "help": "斜交のプロマックス回転"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scores",
+        "widget": "select",
+        "order": 6,
+        "label": "Factor scores",
+        "help": "Factor scores to compute from the data (R's `scores`): `\"none\"` (default), `\"regression\"` (Thomson's,\nz R^-1 L) or `\"Bartlett\"` (z W L (L' W L)^-1 with W = diag(1 / uniquenesses)), where z is the data\nstandardised by column (denominator n - 1), R its correlation matrix and L the final loadings. Scores need\n`x`: with `covmat` they are an error.",
+        "localized": {
+          "ja": {
+            "label": "因子得点",
+            "help": "データから計算する因子得点です (R の `scores`)。`\"none\"` (既定)、`\"regression\"` (Thomson の方法、z R^-1 L)、または `\"Bartlett\"` (z W L (L' W L)^-1、ただし W = diag(1 / 独自因子分散)) のいずれかです。z は列ごとに標準化したデータ (分母は n - 1) で、R はその相関行列、L は最終的な負荷量です。得点には `x` が必要です。`covmat` を指定すると、エラーになります。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "Do not compute factor scores",
+            "localized": {
+              "ja": {
+                "help": "因子得点を計算しません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "regression",
+            "help": "Thomson's regression-type scores",
+            "localized": {
+              "ja": {
+                "help": "Thomson の回帰型の得点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Bartlett",
+            "help": "Bartlett's weighted least-squares scores",
+            "localized": {
+              "ja": {
+                "help": "Bartlett の重み付き最小二乗得点"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 7,
+        "label": "Optimisation settings",
+        "help": "Settings of the optimisation (part of R's `control` list).",
+        "localized": {
+          "ja": {
+            "label": "最適化の設定",
+            "help": "最適化の設定です (R の `control` リストの一部です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

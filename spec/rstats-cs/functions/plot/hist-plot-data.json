@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "HistResult | Sample",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -48,18 +50,31 @@
                 "tsType": "\"FD\" | \"Freedman-Diaconis\" | \"Scott\" | \"Sturges\" | number | readonly number[]",
                 "defaultExpression": "Sturges",
                 "description": "Break points (finite: an infinite or NaN one is an error), a number of cells (a suggestion for pretty), or a\nrule: `\"Sturges\"` (default), `\"Scott\"` or `\"FD\"` (Freedman-Diaconis).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"Sturges\" or value == \"Scott\" or value == \"FD\" or value == \"Freedman-Diaconis\"",
+                    "message": "options.breaks must be one of \"Sturges\", \"Scott\", \"FD\", \"Freedman-Diaconis\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "right",
@@ -68,18 +83,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Cells closed on the right, (a, b] (default `true`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "includeLowest",
@@ -88,18 +104,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Close the first cell on the left (the last on the right when `right` is false). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -127,14 +144,18 @@
   },
   "semantics": {
     "summary": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.",
-    "details": [],
+    "details": [
+      "histPlotData is not an R function; it returns the bars that a histogram plot would draw, without drawing them.",
+      "The result has layers.bars, where each bar gives x0 and x1 (the ends of the cell), mid (its midpoint), count and density, plus meta.yLabel.",
+      "When x is a HistResult, its existing breaks and counts are used; when x is a Sample, the bars are computed with the given hist options.",
+      "Breaks given as an array must consist of finite numbers; an infinite or NaN break point is an error.",
+      "The options right and includeLowest control which end of each cell is closed, in the same way as for hist."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -148,25 +169,138 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of breaks, right, includeLowest",
+        "message": "unknown option 'bogus' for histPlotData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4
+            ],
+            {
+              "bogus": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Sample or histogram",
+        "localized": {
+          "ja": {
+            "label": "標本またはヒストグラム"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.breaks",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Breaks",
+        "help": "Break points (finite: an infinite or NaN one is an error), a number of cells (a suggestion for pretty), or a\nrule: `\"Sturges\"` (default), `\"Scott\"` or `\"FD\"` (Freedman-Diaconis).",
+        "localized": {
+          "ja": {
+            "label": "区切り",
+            "help": "区切り点 (有限の値であること。無限大や NaN があるとエラーになります)、階級数 (pretty に対する目安)、または\n規則: `\"Sturges\"` (既定)、`\"Scott\"`、または `\"FD\"` (Freedman-Diaconis)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.right",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Closed on right",
+        "help": "Cells closed on the right, (a, b] (default `true`).",
+        "localized": {
+          "ja": {
+            "label": "右端を閉じる",
+            "help": "階級は右端を閉じた (a, b] とします (既定は `true`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.includeLowest",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Include lowest value",
+        "help": "Close the first cell on the left (the last on the right when `right` is false). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "最小値を含める",
+            "help": "左端の最初の階級 (`right` が false の場合は右端の最後の階級) を閉じます。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaMvResult",
             "description": "A fit of {@link rmaMv}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,18 @@
                 "required": false,
                 "tsType": "readonly [number, number]",
                 "description": "The range of the component. Default: R's, a variance from est / 4 to max(4 est, 0.1), a correlation est +- 0.5\nwithin +-0.99999 (CAR's within [0, 0.99999]), a spatial range from est / 2 to 2 est. The 0.1 does not follow the\nscale of the data: for effect sizes on a small scale (tau2 near 1e-6) give the range here, or the steps will miss\nthe peak.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "steps",
@@ -67,18 +68,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 20,
                 "description": "The number of values from xlim[0] to xlim[1] (default 20), or the values themselves.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2",
+                    "message": "options.steps must be >= 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigma2",
@@ -86,17 +100,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of a sigma^2 component.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.sigma2 must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.sigma2 must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "tau2",
@@ -104,17 +142,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of a tau^2 component.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.tau2 must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.tau2 must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rho",
@@ -122,17 +184,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of a rho component.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.rho must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.rho must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "gamma2",
@@ -140,17 +226,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of a gamma^2 component.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.gamma2 must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.gamma2 must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "phi",
@@ -158,17 +268,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The number of a phi component.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.phi must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.phi must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -193,14 +327,18 @@
   },
   "semantics": {
     "summary": "The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component\n(the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.\nOne component at a time.",
-    "details": [],
+    "details": [
+      "Profiles one variance or correlation component at a time; the other components and the coefficients are re-maximised at each value of the profiled component.",
+      "When xlim is omitted, the default range depends on the component type: a variance runs from est / 4 to max(4 est, 0.1), a correlation from est - 0.5 to est + 0.5 within [-0.99999, 0.99999] (within [0, 0.99999] for CAR), and a spatial range from est / 2 to 2 est.",
+      "The 0.1 upper bound in the default variance range is not scaled to the data, so for effect sizes on a small scale give xlim explicitly.",
+      "steps gives the number of equally spaced values from xlim[0] to xlim[1] (default 20), or the values themselves when an array is given.",
+      "The result holds the component values and the maximised (restricted) log-likelihood at each value."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -214,25 +352,340 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the requested component number does not exist in the fitted model",
+        "message": "has no",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  -0.1,
+                  0,
+                  0.1,
+                  0.5,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.02
+                ],
+                {
+                  "random": "~ 1 | district/school",
+                  "data": {
+                    "district": [
+                      1,
+                      1,
+                      1,
+                      2,
+                      2,
+                      2,
+                      3,
+                      3
+                    ],
+                    "school": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "sigma2": 5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "steps is a number smaller than 2",
+        "message": "Argument 'steps' must be >= 2.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  -0.1,
+                  0,
+                  0.1,
+                  0.5,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.02
+                ],
+                {
+                  "random": "~ 1 | district/school",
+                  "data": {
+                    "district": [
+                      1,
+                      1,
+                      1,
+                      2,
+                      2,
+                      2,
+                      3,
+                      3
+                    ],
+                    "school": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "sigma2": 1,
+              "steps": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Model fit",
+        "help": "A fit of {@link rmaMv}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "{@link rmaMv} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.xlim",
+        "widget": "tuple-input",
+        "order": 2,
+        "label": "Component range",
+        "help": "The range of the component. Default: R's, a variance from est / 4 to max(4 est, 0.1), a correlation est +- 0.5\nwithin +-0.99999 (CAR's within [0, 0.99999]), a spatial range from est / 2 to 2 est. The 0.1 does not follow the\nscale of the data: for effect sizes on a small scale (tau2 near 1e-6) give the range here, or the steps will miss\nthe peak.",
+        "localized": {
+          "ja": {
+            "label": "成分の範囲",
+            "help": "成分の範囲。既定は R と同じで、分散は est / 4 から max(4 est, 0.1) まで、相関は ±0.99999 以内の est ± 0.5\n(CAR では [0, 0.99999] 以内)、空間構造の範囲 (range) は est / 2 から 2 est までです。0.1 はデータの\n尺度に従わないので、小さな尺度の効果量 (tau2 が 1e-6 程度) ではここで範囲を指定してください。そうしないと評価点が\n最大点を外れます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.steps",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Number of steps",
+        "help": "The number of values from xlim[0] to xlim[1] (default 20), or the values themselves.",
+        "localized": {
+          "ja": {
+            "label": "評価点の数",
+            "help": "xlim[0] から xlim[1] までの値の数 (既定は 20)、または値そのものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma2",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Sigma^2 component",
+        "help": "The number of a sigma^2 component.",
+        "localized": {
+          "ja": {
+            "label": "sigma^2 成分",
+            "help": "sigma^2 成分の番号です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tau2",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Tau^2 component",
+        "help": "The number of a tau^2 component.",
+        "localized": {
+          "ja": {
+            "label": "tau^2 成分",
+            "help": "tau^2 成分の番号です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rho",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Rho component",
+        "help": "The number of a rho component.",
+        "localized": {
+          "ja": {
+            "label": "rho 成分",
+            "help": "rho 成分の番号です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gamma2",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Gamma^2 component",
+        "help": "The number of a gamma^2 component.",
+        "localized": {
+          "ja": {
+            "label": "gamma^2 成分",
+            "help": "gamma^2 成分の番号です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.phi",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Phi component",
+        "help": "The number of a phi component.",
+        "localized": {
+          "ja": {
+            "label": "phi 成分",
+            "help": "phi 成分の番号です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

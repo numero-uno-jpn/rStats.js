@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "QR",
             "description": "A QR decomposition from {@link qr}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,7 +49,12 @@
                 "required": false,
                 "tsType": "boolean",
                 "default": false,
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -57,8 +62,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -67,15 +70,41 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.ncol must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.ncol must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -103,14 +132,16 @@
   },
   "semantics": {
     "summary": "Reconstructs the original matrix from a QR decomposition, with columns back in their original order.\nEquivalent to R's `qr.X()`.\n\nIf the decomposition was pivoted, `ncol` smaller than the number of columns is an error (as in R).",
-    "details": [],
+    "details": [
+      "ncol must be a non-negative integer and may not exceed max(nrow, ncol of x), where nrow and ncol of x are the dimensions of the original matrix.",
+      "If the decomposition was pivoted, ncol must be at least the number of columns of the original matrix, so smaller values are rejected as in R.",
+      "The result is returned as an array of rows, with columns restored to their original order."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -121,25 +152,153 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "ncol is not an integer or is negative",
+        "message": "invalid ncol",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qr",
+              "args": [
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              ]
+            },
+            {
+              "ncol": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "ncol is larger than max(nrow, ncol of x)",
+        "message": "ncol must be at most max(nrow, ncol of x)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qr",
+              "args": [
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              ]
+            },
+            {
+              "ncol": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "q",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "QR decomposition",
+        "help": "A QR decomposition from {@link qr}.",
+        "localized": {
+          "ja": {
+            "label": "QR 分解",
+            "help": "{@link qr} が返す QR 分解です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.complete",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Complete basis",
+        "localized": {
+          "ja": {
+            "label": "完全な基底"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.ncol",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of columns",
+        "localized": {
+          "ja": {
+            "label": "列数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

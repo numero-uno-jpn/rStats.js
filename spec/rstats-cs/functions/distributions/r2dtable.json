@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "Number of tables (fractions are truncated, as in R).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > -1 and value < 2147483648",
+                "message": "n must be > -1 and < 2147483648",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "r",
@@ -41,17 +53,40 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Row totals (non-negative integers, at least two).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "r must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "r must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "c",
@@ -60,17 +95,40 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Column totals (non-negative integers, at least two), with the same sum as `r`.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "c must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "c must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, r: readonly number[], c: readonly number[]): number[][][]",
@@ -84,14 +142,17 @@
   },
   "semantics": {
     "summary": "Random two-way tables with given row and column totals. Equivalent to R's `r2dtable()`.\n\nUses Patefield's (1981) algorithm and consumes the same uniforms as R, so after `setSeed` the tables are R's.\nEach table is returned as an array of rows (R returns a list of matrices).",
-    "details": [],
+    "details": [
+      "n must be finite and greater than -1 and less than 2^31; fractional values are truncated as in R.",
+      "r and c must each have at least two elements, and their sums must be equal; the sum check is made before the size limits.",
+      "The grand total must not exceed 2147483647 in any call; when n is at least 1 it must not exceed 2^24 (16777216), because a table of log factorials with total + 1 entries is built.",
+      "Tables are generated with Patefield's (1981) algorithm, consuming the same uniforms as R, so after setSeed the results match R's r2dtable()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -105,25 +166,191 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is NaN, infinite, not greater than -1, or not less than 2^31",
+        "message": "invalid argument 'n'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2147483648,
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the sum of r differs from the sum of c",
+        "message": "arguments 'r' and 'c' must have the same sums",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the grand total is above 2147483647",
+        "message": "the sum of 'r' must be at most 2147483647",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              2147483648,
+              1
+            ],
+            [
+              2147483648,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is at least 1 and the grand total is above 2^24 (16777216)",
+        "message": "the sum of 'r' must be at most 16777216 (2^24) to generate tables",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1,
+            [
+              16777216,
+              1
+            ],
+            [
+              16777216,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Number of tables",
+        "help": "Number of tables (fractions are truncated, as in R).",
+        "localized": {
+          "ja": {
+            "label": "表の個数",
+            "help": "生成する表の個数 (小数は R と同じく切り捨てられます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "r",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Row totals",
+        "help": "Row totals (non-negative integers, at least two).",
+        "localized": {
+          "ja": {
+            "label": "行和",
+            "help": "行和 (非負の整数で、2 個以上)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "c",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Column totals",
+        "help": "Column totals (non-negative integers, at least two), with the same sum as `r`.",
+        "localized": {
+          "ja": {
+            "label": "列和",
+            "help": "列和 (非負の整数で、2 個以上)。総和が `r` と同じである必要があります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

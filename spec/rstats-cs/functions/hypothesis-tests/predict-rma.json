@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RmaResult",
             "description": "A fitted meta-analysis model returned by {@link rma}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "MatrixInput | readonly number[]",
                 "description": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "predtype",
@@ -71,18 +72,19 @@
                   "default",
                   "riley"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -90,17 +92,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -126,14 +141,17 @@
   },
   "semantics": {
     "summary": "Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.",
-    "details": [],
+    "details": [
+      "The result holds pred, se, ci.lb, ci.ub, pi.lb and pi.ub, each a number when one prediction is requested and an array with one entry per row of newmods otherwise, plus a warnings array.",
+      "The level option is a percentage by default; values in (0.5, 1) are read as proportions and values in (0, 0.5] as alpha, following metafor.",
+      "When predtype is omitted, the prediction interval uses the default method of the fitted model; the riley option uses a t critical value on k - p - 1 degrees of freedom.",
+      "Omitted options take the values of the fitted model, so only the options the caller wants to change need to be given."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -147,25 +165,196 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a row of newmods does not have as many columns as the model has coefficients",
+        "message": "newmods has the wrong number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "metareg",
+              "args": [
+                {
+                  "$call": "rma",
+                  "args": [
+                    [
+                      0.1,
+                      0.3,
+                      0.5,
+                      0.2
+                    ],
+                    [
+                      0.04,
+                      0.05,
+                      0.06,
+                      0.03
+                    ]
+                  ]
+                },
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                ]
+              ]
+            },
+            {
+              "newmods": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "object",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted meta-analysis model returned by {@link rma}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newmods",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Moderator values",
+        "help": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+        "localized": {
+          "ja": {
+            "label": "モデレーターの値",
+            "help": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値、2 つ以上のモデルでは 1 行として扱います (metafor と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.predtype",
+        "widget": "select",
+        "order": 3,
+        "label": "Prediction interval type",
+        "help": "The prediction interval: \"default\" or \"riley\" (a t critical value on k - p - 1 degrees of freedom).",
+        "localized": {
+          "ja": {
+            "label": "予測区間の種類",
+            "help": "予測区間です: \"default\" または \"riley\" (自由度 k - p - 1 の t 分布の臨界値)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "default",
+            "help": "Default prediction interval from the fitted model",
+            "localized": {
+              "ja": {
+                "help": "当てはめモデルによる既定の予測区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "riley",
+            "help": "t critical value on k - p - 1 degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "自由度 k - p - 1 の t 臨界値を使用"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Confidence level",
+        "help": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

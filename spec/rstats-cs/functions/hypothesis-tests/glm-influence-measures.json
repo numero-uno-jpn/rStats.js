@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmResult",
             "description": "Result returned by {@link glm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): InfluenceMeasures",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The influence diagnostics of a generalized linear model in one table, with R's flags. Equivalent to R's\n`influence.measures()`. As R 4.6, for a `glm` fit.",
-    "details": [],
+    "details": [
+      "The only argument is a GlmResult returned by glm(); the function takes no options.",
+      "The result is an InfluenceMeasures table of influence diagnostics for the fitted generalized linear model, such as im.cookD in the example.",
+      "The function is documented as equivalent to R's influence.measures() for a glm fit, with R's flags included."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +71,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted GLM",
+        "help": "Result returned by {@link glm }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめた GLM"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

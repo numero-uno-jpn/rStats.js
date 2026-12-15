@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Response values (missing values are dropped).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "g",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly GroupLabel[]",
             "description": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,31 @@
                 "tsType": "\"Chisquare\" | \"Tukey\" | (string & {})",
                 "defaultExpression": "Tukey",
                 "description": "`\"Tukey\"` (default: the studentized range) or `\"Chisquare\"` (k − 1 df, corrected for ties).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"Tukey\" or value == \"Chisquare\"",
+                    "message": "options.dist must be one of \"Tukey\", \"Chisquare\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -106,14 +119,17 @@
   },
   "semantics": {
     "summary": "Nemenyi's all-pairs comparison of mean ranks after a Kruskal-Wallis test (the Tukey-Kramer-Nemenyi test).\nEquivalent to `PMCMRplus::kwAllPairsNemenyiTest()` in R. With `dist` `\"Tukey\"` (the default) the statistic is\n|R̄_i − R̄_j| / √(N (N + 1)/12 (1/n_i + 1/n_j)) × √2 with p-values from the studentized range (k means, infinite df),\nnot corrected for ties (as R, with its warning); with `\"Chisquare\"` it is the square of the unscaled statistic\ndivided by Sachs's tie factor 1 − Σ(t³ − t)/(N³ − N), on k − 1 df.",
-    "details": [],
+    "details": [
+      "The default dist \"Tukey\" uses the studentized range with k means and infinite degrees of freedom; its statistic is not corrected for ties, as in R, and the library emits the same warning R does.",
+      "With dist \"Chisquare\" the statistic is the squared unscaled difference of mean ranks divided by Sachs's tie factor 1 − Σ(t³ − t)/(N³ − N), referred to a chi-square distribution with k − 1 degrees of freedom.",
+      "Missing values in x are dropped before ranking, and the groups are taken in the order of the sorted distinct labels in g.",
+      "The example returns a (k − 1) × (k − 1) lower-triangular p-value matrix with NaN in the remaining cells."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -127,25 +143,196 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.dist is null",
+        "message": "'arg' must be NULL or a character vector: 'dist' is null",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "dist": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.dist is a string that matches neither \"Tukey\" nor \"Chisquare\"",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "dist": "Normal"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.dist is the empty string",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              "a",
+              "a",
+              "b",
+              "b",
+              "c",
+              "c"
+            ],
+            {
+              "dist": ""
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Response values",
+        "help": "Response values (missing values are dropped).",
+        "localized": {
+          "ja": {
+            "label": "反応値",
+            "help": "反応値です (欠測値は除かれます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "g",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Group labels",
+        "help": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
+        "localized": {
+          "ja": {
+            "label": "群ラベル",
+            "help": "群のラベルです。`x` と対応します (群は並べ替えたラベルの順序です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dist",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Statistic distribution",
+        "help": "`\"Tukey\"` (default: the studentized range) or `\"Chisquare\"` (k − 1 df, corrected for ties).",
+        "localized": {
+          "ja": {
+            "label": "統計量の分布",
+            "help": "`\"Tukey\"` (既定: スチューデント化範囲) または `\"Chisquare\"` (k − 1 自由度、同順位の補正あり) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

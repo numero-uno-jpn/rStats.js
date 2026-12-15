@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Long data: one row per observation.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -47,17 +47,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "Column of the subject identifiers.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dv",
@@ -65,17 +66,18 @@
                 "required": true,
                 "tsType": "string",
                 "description": "Column of the response.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "between",
@@ -83,17 +85,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "Between-subjects factors (columns).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "within",
@@ -101,17 +104,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "Within-subjects factors (columns).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -120,18 +124,53 @@
                 "tsType": "2 | 3",
                 "default": 3,
                 "description": "Type of the sums of squares: 3 (default) or 2.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2 and value <= 3",
+                    "message": "options.type must be >= 2 and <= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.type must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 2 or value == 3",
+                    "message": "options.type must be one of 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "correction",
@@ -145,19 +184,20 @@
                   "GG",
                   "HF"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "es",
@@ -166,18 +206,31 @@
                 "tsType": "AovEzEffectSize | readonly AovEzEffectSize[]",
                 "default": "ges",
                 "description": "Effect sizes: `\"ges\"` (default), `\"pes\"`, or both.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"ges\" or value == \"pes\"",
+                    "message": "options.es must be one of \"ges\", \"pes\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "observed",
@@ -185,17 +238,18 @@
                 "required": false,
                 "tsType": "readonly string[] | string",
                 "description": "Observed (not manipulated) factors, for the generalized eta squared.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -222,14 +276,18 @@
   },
   "semantics": {
     "summary": "Repeated-measures (within-subjects), between-subjects and mixed analysis of variance from long data. Equivalent to\n`afex::aov_ez()` in R. As afex's\n`aov_ez(id, dv, data, between, within, type, observed, anova_table = list(correction, es))`, it returns afex's\nanova table and car's univariate tests, sphericity corrections (Greenhouse-Geisser, Huynh-Feldt) and Mauchly tests.\n\nBetween-subjects factors use `contr.sum` and sorted levels; the levels of within-subjects factors are taken in order\nof first appearance. Several rows for a subject and a cell are averaged (with afex's warning); subjects that miss\na cell are removed (with a warning).",
-    "details": [],
+    "details": [
+      "Between-subjects factors are coded with contr.sum and their levels are sorted; the levels of within-subjects factors are taken in order of first appearance.",
+      "When a subject has several rows in one cell, the values are averaged and a warning is issued.",
+      "Subjects that lack a cell of the within-subjects design are removed, with a warning.",
+      "The result contains the afex-style anova table (rowNames include the factor effects), the univariate tests, and Mauchly sphericity tests with the corrections selected by correction.",
+      "Default values: type 3, correction \"GG\", es \"ges\"."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -243,25 +301,588 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "neither between nor within is given",
+        "message": "Either between or within need to be non-NULL!",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a factor name is repeated within the same factor list",
+        "message": "duplicated factor names in",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": [
+                "W",
+                "W"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the same factor appears in both between and within",
+        "message": "factors in both 'between' and 'within'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "between": "W",
+              "within": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is neither 2 nor 3",
+        "message": "invalid type (4): use 2 or 3",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": "W",
+              "type": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "correction is not GG, HF or none",
+        "message": "invalid 'correction'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": "W",
+              "correction": "Foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response column is not numeric",
+        "message": "must be numeric",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1"
+              ],
+              "W": [
+                "a",
+                "b"
+              ],
+              "y": [
+                "x",
+                "y"
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response contains a non-finite value",
+        "message": "must be finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "a"
+              ],
+              "y": [
+                1,
+                {
+                  "$num": "NaN"
+                }
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a within-subjects or between-subjects factor has only one level",
+        "message": "consists of one level only",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                "s1",
+                "s1",
+                "s2",
+                "s2"
+              ],
+              "W": [
+                "a",
+                "a",
+                "a",
+                "a"
+              ],
+              "y": [
+                4.1,
+                5,
+                3.8,
+                4.9
+              ]
+            },
+            {
+              "id": "id",
+              "dv": "y",
+              "within": "W"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "Long data",
+        "help": "Long data: one row per observation.",
+        "localized": {
+          "ja": {
+            "label": "縦長データ",
+            "help": "縦長のデータです: 観測値ごとに 1 行です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.id",
+        "widget": "text-input",
+        "order": 2,
+        "label": "Subject ID column",
+        "help": "Column of the subject identifiers.",
+        "localized": {
+          "ja": {
+            "label": "被験者 ID 列",
+            "help": "被験者の識別子の列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dv",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Response column",
+        "help": "Column of the response.",
+        "localized": {
+          "ja": {
+            "label": "応答変数列",
+            "help": "応答変数の列です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.between",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Between-subjects factors",
+        "help": "Between-subjects factors (columns).",
+        "localized": {
+          "ja": {
+            "label": "被験者間因子",
+            "help": "被験者間因子 (列) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.within",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Within-subjects factors",
+        "help": "Within-subjects factors (columns).",
+        "localized": {
+          "ja": {
+            "label": "被験者内因子",
+            "help": "被験者内因子 (列) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 6,
+        "label": "Sums of squares type",
+        "help": "Type of the sums of squares: 3 (default) or 2.",
+        "localized": {
+          "ja": {
+            "label": "平方和の型",
+            "help": "平方和の型: 3 (既定) または 2。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correction",
+        "widget": "select",
+        "order": 7,
+        "label": "Sphericity correction",
+        "help": "Sphericity correction of the anova table: `\"GG\"` (default), `\"HF\"` or `\"none\"`.",
+        "localized": {
+          "ja": {
+            "label": "球面性の補正",
+            "help": "分散分析表の球面性の補正です: `\"GG\"` (既定)、`\"HF\"`、または `\"none\"`。"
+          }
+        },
+        "choices": [
+          {
+            "value": "none",
+            "help": "No sphericity correction in the anova table",
+            "localized": {
+              "ja": {
+                "help": "分散分析表で球面性の補正をしません"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "GG",
+            "help": "Greenhouse-Geisser corrected degrees of freedom (default)",
+            "localized": {
+              "ja": {
+                "help": "Greenhouse-Geisser による補正自由度 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "HF",
+            "help": "Huynh-Feldt corrected degrees of freedom",
+            "localized": {
+              "ja": {
+                "help": "Huynh-Feldt による補正自由度"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.es",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Effect sizes",
+        "help": "Effect sizes: `\"ges\"` (default), `\"pes\"`, or both.",
+        "localized": {
+          "ja": {
+            "label": "効果量",
+            "help": "効果量: `\"ges\"` (既定)、`\"pes\"`、または両方です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.observed",
+        "widget": "union-input",
+        "order": 9,
+        "label": "Observed factors",
+        "help": "Observed (not manipulated) factors, for the generalized eta squared.",
+        "localized": {
+          "ja": {
+            "label": "観測因子",
+            "help": "観測された (操作していない) 因子です。一般化イータ二乗のためのものです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NetmetaResult",
             "description": "Result returned by {@link netmeta}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,15 +48,18 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -84,14 +87,16 @@
   },
   "semantics": {
     "summary": "Network measures (netmeta's `netmeasures()`): the direct evidence proportion of each comparison, v_network / v_direct\n(0 without direct evidence), for the random-effects model (default, as netmeta when the fit has one) or the\ncommon-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).\nEquivalent to `netmeta::netmeasures()` in R.",
-    "details": [],
+    "details": [
+      "By default the random-effects model is used when the fit contains one, as in netmeta; otherwise the common-effect model is used.",
+      "The proportion is v_network / v_direct for each comparison, and is 0 for comparisons without direct evidence.",
+      "The result also carries a warnings array; the mean path length and minimal parallelism of netmeta are not provided."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -105,25 +110,114 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known options of netmeasures",
+        "message": "unknown option 'foo' for netmeasures",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "netmeta",
+              "args": [
+                [
+                  0.5,
+                  0.3,
+                  0.4
+                ],
+                [
+                  0.2,
+                  0.2,
+                  0.3
+                ],
+                [
+                  "A",
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "C",
+                  "C"
+                ],
+                [
+                  "s1",
+                  "s2",
+                  "s3"
+                ]
+              ]
+            },
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Network fit",
+        "help": "Result returned by {@link netmeta}.",
+        "localized": {
+          "ja": {
+            "label": "ネットワーク当てはめ結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.random",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Random-effects model",
+        "localized": {
+          "ja": {
+            "label": "変量効果モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

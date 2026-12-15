@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Numeric time series to decompose into structural components.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -55,19 +55,20 @@
                   "trend",
                   "BSM"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "frequency",
@@ -76,18 +77,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The number of observations per unit of time (positive, as R's ts(); the seasonal period of \"BSM\"). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.frequency must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "init",
@@ -95,17 +109,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The starting values of the variances (all of them, in the order of the coefficients; positive).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.init must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "fixed",
@@ -113,17 +140,30 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Fixed variances, NaN for those to estimate (all of them, in the order of the coefficients).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.fixed must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "optimControl",
@@ -139,18 +179,19 @@
                     "tsType": "number",
                     "default": 500,
                     "description": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "reltol",
@@ -159,18 +200,19 @@
                     "tsType": "number",
                     "defaultExpression": "sqrt(eps)",
                     "description": "Relative convergence tolerance. Default `sqrt(eps)`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "defaultExpression": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "abstol",
@@ -179,18 +221,19 @@
                     "tsType": "number",
                     "defaultExpression": "-Infinity",
                     "description": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "defaultExpression": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "parscale",
@@ -199,18 +242,19 @@
                     "tsType": "number | readonly number[]",
                     "default": 1,
                     "description": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "fnscale",
@@ -219,18 +263,19 @@
                     "tsType": "number",
                     "default": 1,
                     "description": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "ndeps",
@@ -239,18 +284,19 @@
                     "tsType": "number | readonly number[]",
                     "default": 0.001,
                     "description": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "alpha",
@@ -259,18 +305,19 @@
                     "tsType": "number",
                     "default": 1,
                     "description": "Nelder-Mead reflection factor. Default 1.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "beta",
@@ -279,18 +326,19 @@
                     "tsType": "number",
                     "default": 0.5,
                     "description": "Nelder-Mead contraction factor. Default 0.5.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "gamma",
@@ -299,18 +347,19 @@
                     "tsType": "number",
                     "default": 2,
                     "description": "Nelder-Mead expansion factor. Default 2.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "type",
@@ -318,17 +367,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "enum",
+                        "expression": "value == 1 or value == 2 or value == 3",
+                        "message": "options.optimControl.type must be one of 1, 2, 3",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "lmm",
@@ -337,18 +399,19 @@
                     "tsType": "number",
                     "default": 5,
                     "description": "L-BFGS-B: number of corrections kept. Default 5.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "factr",
@@ -357,18 +420,19 @@
                     "tsType": "number",
                     "default": 10000000,
                     "description": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "pgtol",
@@ -377,18 +441,19 @@
                     "tsType": "number",
                     "default": 0,
                     "description": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "temp",
@@ -397,18 +462,19 @@
                     "tsType": "number",
                     "default": 10,
                     "description": "SANN: starting temperature. Default 10.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tmax",
@@ -417,32 +483,34 @@
                     "tsType": "number",
                     "default": 10,
                     "description": "SANN: evaluations per temperature. Default 10.",
+                    "conditional": "false",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -468,14 +536,18 @@
   },
   "semantics": {
     "summary": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;\nother starts can end at other local optima, as R's).",
-    "details": [],
+    "details": [
+      "The default type is \"BSM\" when frequency is above 1 and \"trend\" otherwise; the default frequency is 1.",
+      "init and fixed give one value per variance in coefficient order and must have exactly as many entries as there are free or fixed variances; a NaN in fixed marks that variance for estimation, and at least one variance must remain free.",
+      "Missing values (NaN) after the first observation are treated as unobserved, but the first value must be observed and at least two observed values are required.",
+      "The optimiser is L-BFGS-B, so the Nelder-Mead, CG and SANN settings (alpha, beta, gamma, CG type, temp, tmax) have no effect in this function.",
+      "Variances are estimated by maximum likelihood from the starting values; with R's default start and optimiser they agree with R to about 1e-6 relative, while other starts may end at other local optima."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -489,25 +561,729 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is not positive",
+        "message": "'frequency' must be positive",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              2,
+              4,
+              3
+            ],
+            {
+              "frequency": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is not one of the allowed names",
+        "message": "'type' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              2,
+              4,
+              3
+            ],
+            {
+              "type": "seasonal"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "type is BSM and frequency is not an integer of at least 2",
+        "message": "frequency must be a positive integer >= 2 for BSM",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              2,
+              4,
+              3
+            ],
+            {
+              "type": "BSM",
+              "frequency": 2.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the first value of the series is missing",
+        "message": "the first value of the time series must not be missing",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              },
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the series contains an infinite value",
+        "message": "infinite values in the series",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "Infinity"
+              },
+              3,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fewer than 2 observed values are given",
+        "message": "StructTS needs at least 2 observed values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the series is constant",
+        "message": "the series is constant",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "fixed does not have one entry per variance of the chosen type",
+        "message": "'fixed' must have",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3,
+              2,
+              4,
+              3
+            ],
+            {
+              "type": "level",
+              "fixed": [
+                0.5
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Time series",
+        "help": "Numeric time series to decompose into structural components.",
+        "localized": {
+          "ja": {
+            "label": "時系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 2,
+        "label": "Model type",
+        "help": "\"level\", \"trend\" or \"BSM\". Default: \"BSM\" when the frequency is above 1, else \"trend\".",
+        "localized": {
+          "ja": {
+            "label": "モデルの種類",
+            "help": "\"level\"、\"trend\"、\"BSM\" です。既定: frequency が 1 より大きければ \"BSM\"、そうでなければ \"trend\"。"
+          }
+        },
+        "choices": [
+          {
+            "value": "level",
+            "help": "Local level model",
+            "localized": {
+              "ja": {
+                "help": "ローカルレベルモデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "trend",
+            "help": "Local linear trend model",
+            "localized": {
+              "ja": {
+                "help": "ローカル線形トレンドモデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "BSM",
+            "help": "Basic structural model with dummy seasonal",
+            "localized": {
+              "ja": {
+                "help": "ダミー季節成分付きの基本構造モデル"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Observations per unit time",
+        "help": "The number of observations per unit of time (positive, as R's ts(); the seasonal period of \"BSM\"). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "単位時間あたりの観測数",
+            "help": "単位時間あたりの観測数です (正の値。R の ts() と同じ。\"BSM\" の季節の周期)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.init",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Starting variances",
+        "help": "The starting values of the variances (all of them, in the order of the coefficients; positive).",
+        "localized": {
+          "ja": {
+            "label": "初期分散",
+            "help": "分散の初期値です (すべての分散を係数の順序で指定します。正の値)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.fixed",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Fixed variances",
+        "help": "Fixed variances, NaN for those to estimate (all of them, in the order of the coefficients).",
+        "localized": {
+          "ja": {
+            "label": "固定する分散",
+            "help": "固定する分散です。推定するものは NaN とします (すべての分散を係数の順序で指定します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl",
+        "widget": "group",
+        "order": 6,
+        "label": "Optimiser settings",
+        "help": "The control of {@link optim} (L-BFGS-B).",
+        "localized": {
+          "ja": {
+            "label": "最適化の設定",
+            "help": "{@link optim} (L-BFGS-B) の制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.maxit",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。既定: Nelder-Mead では 500、SANN では 10000、それ以外では 100 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.reltol",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Relative tolerance",
+        "help": "Relative convergence tolerance. Default `sqrt(eps)`.",
+        "localized": {
+          "ja": {
+            "label": "相対許容誤差",
+            "help": "相対的な収束の許容誤差です。既定: `sqrt(eps)` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.abstol",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Absolute tolerance",
+        "help": "Absolute convergence tolerance (stop when the value falls to it). Default `-Infinity`.",
+        "localized": {
+          "ja": {
+            "label": "絶対許容誤差",
+            "help": "絶対収束の許容誤差です (値がこの値まで下がったら停止します)。既定: `-Infinity` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.parscale",
+        "widget": "union-input",
+        "order": 10,
+        "label": "Parameter scaling",
+        "help": "Scaling of the parameters: the optimisation is on `par / parscale`. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "パラメータの尺度",
+            "help": "パラメータのスケーリングです: 最適化は `par / parscale` に対して行われます。既定: 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.fnscale",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Objective scaling",
+        "help": "Scaling of the objective: `fn / fnscale` is minimised (negative to maximise). Default 1.",
+        "localized": {
+          "ja": {
+            "label": "目的関数の尺度",
+            "help": "目的関数のスケーリングです: `fn / fnscale` が最小化されます (最大化するには負の値にします)。既定: 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.ndeps",
+        "widget": "union-input",
+        "order": 12,
+        "label": "Gradient step sizes",
+        "help": "Steps of the finite-difference gradient, in the scaled parameters. Default 1e-3.",
+        "localized": {
+          "ja": {
+            "label": "勾配の刻み幅",
+            "help": "スケール後のパラメータにおける、有限差分による勾配のステップです。既定: 1e-3 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.alpha",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Reflection factor",
+        "help": "Nelder-Mead reflection factor. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "反射係数",
+            "help": "Nelder-Mead の反射係数です。既定: 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.beta",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Contraction factor",
+        "help": "Nelder-Mead contraction factor. Default 0.5.",
+        "localized": {
+          "ja": {
+            "label": "縮小係数",
+            "help": "Nelder-Mead の縮小係数です。既定: 0.5 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.gamma",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Expansion factor",
+        "help": "Nelder-Mead expansion factor. Default 2.",
+        "localized": {
+          "ja": {
+            "label": "拡大係数",
+            "help": "Nelder-Mead の拡大係数です。既定: 2 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.type",
+        "widget": "number-input",
+        "order": 16,
+        "label": "CG update type",
+        "help": "CG update: 1 Fletcher-Reeves (default), 2 Polak-Ribière, 3 Beale-Sorenson.",
+        "localized": {
+          "ja": {
+            "label": "CG の更新式",
+            "help": "CG の更新式: 1 は Fletcher-Reeves (既定)、2 は Polak-Ribière、3 は Beale-Sorenson です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.lmm",
+        "widget": "number-input",
+        "order": 17,
+        "label": "Stored corrections",
+        "help": "L-BFGS-B: number of corrections kept. Default 5.",
+        "localized": {
+          "ja": {
+            "label": "保持する修正数",
+            "help": "L-BFGS-B: 保持する修正の数です。既定: 5 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.factr",
+        "widget": "number-input",
+        "order": 18,
+        "label": "Reduction tolerance",
+        "help": "L-BFGS-B: relative reduction tolerance in units of the machine epsilon. Default 1e7.",
+        "localized": {
+          "ja": {
+            "label": "減少の許容誤差",
+            "help": "L-BFGS-B: 機械イプシロンを単位とする相対的な減少の許容誤差です。既定: 1e7 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.pgtol",
+        "widget": "number-input",
+        "order": 19,
+        "label": "Projected gradient tolerance",
+        "help": "L-BFGS-B: tolerance on the projected gradient. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "射影勾配の許容誤差",
+            "help": "L-BFGS-B: 射影勾配の許容誤差です。既定: 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.temp",
+        "widget": "number-input",
+        "order": 20,
+        "label": "Starting temperature",
+        "help": "SANN: starting temperature. Default 10.",
+        "localized": {
+          "ja": {
+            "label": "初期温度",
+            "help": "SANN: 初期温度です。既定: 10 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.optimControl.tmax",
+        "widget": "number-input",
+        "order": 21,
+        "label": "Evaluations per temperature",
+        "help": "SANN: evaluations per temperature. Default 10.",
+        "localized": {
+          "ja": {
+            "label": "温度ごとの評価回数",
+            "help": "SANN: 温度ごとの評価回数です。既定: 10 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "CoxphFormulaResult",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,18 @@
   },
   "semantics": {
     "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
-    "details": [],
+    "details": [
+      "The fit must be a Cox model created by coxph from a formula; a fit made from matrices or vectors is rejected.",
+      "Each factor contributes a reference row with level as the reference level, estimate 1, and no confidence limits.",
+      "A numeric covariate has level set to an empty string and coef set to the coefficient name.",
+      "The n value of each row counts the rows of the data that were used in the fit for that level.",
+      "The function returns the plot data only; ggforest draws these values without returning them."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -66,25 +72,101 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the fit argument is not a coxph result created from a formula",
+        "message": "coxphForestData needs a coxph fit from a formula",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                [
+                  5,
+                  3,
+                  8,
+                  1,
+                  9,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  [
+                    1.2
+                  ],
+                  [
+                    0.3
+                  ],
+                  [
+                    -0.5
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    0.7
+                  ],
+                  [
+                    0.1
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Cox model fit",
+        "localized": {
+          "ja": {
+            "label": "Cox モデルの当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly (number | string)[] | readonly (readonly number[])[]",
             "description": "Square table of counts as an array of rows, or the first of two paired samples of category codes.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -49,18 +61,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Apply the continuity correction (2 x 2 tables only). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -89,18 +102,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Apply the continuity correction (2 x 2 tables only). Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -126,14 +140,17 @@
   },
   "semantics": {
     "summary": "McNemar's chi-squared test for symmetry of rows and columns in a square table of counts. Equivalent to R's\n`mcnemar.test()`. Takes a matrix, or two factors given as paired category codes.",
-    "details": [],
+    "details": [
+      "The correction is meaningful only for 2 x 2 tables; for larger square tables it has no effect.",
+      "When x is not a table, y must be the second array of paired category codes; the two codes are cross-tabulated into a square table.",
+      "Option fields may be given in y (positional) or in options; both are checked against the same known keys.",
+      "The default for correct is true."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -147,25 +164,249 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x is not square or has fewer than two rows",
+        "message": "'x' must be square with at least two rows and columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count in x is negative or not finite",
+        "message": "all entries of 'x' must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                -1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a count in x is NaN",
+        "message": "all entries of 'x' must be nonnegative and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                {
+                  "$num": "NaN"
+                },
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is not a table and y is not supplied",
+        "message": "'y' is required when 'x' is not a table",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              "a",
+              "b",
+              "a"
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the table has no off-diagonal (discordant) counts",
+        "message": "the table has no discordant pairs",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                5
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for mcnemarTest",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Table or first sample",
+        "help": "Square table of counts as an array of rows, or the first of two paired samples of category codes.",
+        "localized": {
+          "ja": {
+            "label": "分割表または第1標本",
+            "help": "度数の正方表を行の配列として与えるか、カテゴリコードからなる対応のある 2 標本の 1 つ目です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Second paired sample",
+        "help": "Second paired sample of category codes, when `x` is a sample. May be omitted (and the options passed in\nits place) when `x` is a table.",
+        "localized": {
+          "ja": {
+            "label": "第2の対応標本",
+            "help": "`x` が標本のとき、カテゴリコードからなる対応のある 2 つ目の標本です。\n`x` が表のときは省略できます (その場合は、そのかわりにオプションを渡します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.correct",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Continuity correction",
+        "help": "Apply the continuity correction (2 x 2 tables only). Default `true`.",
+        "localized": {
+          "ja": {
+            "label": "連続性補正",
+            "help": "連続性補正を適用します (2 x 2 表のみ)。既定は `true`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

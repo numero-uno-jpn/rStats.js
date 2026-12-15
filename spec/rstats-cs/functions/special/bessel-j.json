@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "- Argument, `x >= 0` (`NaN` for negative `x`).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "x must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "nu",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "number",
             "description": "- Order, any real number. For `nu < 0`, `J(x, -nu) = cos(pi nu) J(x, nu) - sin(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: number, nu: number): number",
@@ -65,14 +77,17 @@
   },
   "semantics": {
     "summary": "Bessel function of the first kind. Equivalent to R's `besselJ(x, nu)`. Takes single numbers.",
-    "details": [],
+    "details": [
+      "For a negative x the result is NaN rather than an error.",
+      "For a negative order nu, J is obtained from the reflection formula J(x, -nu) = cos(pi nu) J(x, nu) - sin(pi nu) Y(x, nu), as in R, so a negative non-integer order also needs Y and uses the stricter step limit.",
+      "The computation method depends on x relative to nu: a continued fraction for x somewhat above nu, a recurrence near the turning point x about nu, and the asymptotic expansion for large x. The time and step limits are checked before computing, and a call that exceeds them throws instead of returning a value.",
+      "For very large x relative to nu (above about 90 nu) the phase correction nu^2 / (2x) exceeds 2^26, so the result is not resolved in double precision."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "number",
@@ -83,25 +98,103 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x is between nu and about 90.9 nu so that the continued fraction needs more than 2^25 terms",
+        "message": "needs a continued fraction of about",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            500000000,
+            100000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is just below nu so that the recurrence needs more than 2^31 steps",
+        "message": "needs a recurrence of about",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2900000000,
+            3000000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Argument",
+        "help": "- Argument, `x >= 0` (`NaN` for negative `x`).",
+        "localized": {
+          "ja": {
+            "label": "引数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "nu",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Order",
+        "help": "- Order, any real number. For `nu < 0`, `J(x, -nu) = cos(pi nu) J(x, nu) - sin(pi nu) Y(x, nu)`\n(A&S 9.1.2, as in R).",
+        "localized": {
+          "ja": {
+            "label": "次数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

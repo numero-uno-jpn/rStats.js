@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly Counts[]",
             "description": "A table of counts (nonnegative, finite) as an array of rows; rows and columns in their order.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +62,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Confidence level of `confInt`, in (0, 1). Default `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -87,14 +112,17 @@
   },
   "semantics": {
     "summary": "Goodman and Kruskal's gamma of a table of two ordered classifications, with its asymptotic standard error and a\nWald confidence interval. Equivalent to `DescTools::GoodmanKruskalGamma()` in R.\n\n`gamma = (C - D) / (C + D)` with C and D the numbers of concordant and discordant pairs. The standard error is the\nnon-null ASE1 (Agresti 2010, section 7.1): `sqrt(sum x psi^2)` with `psi_ij = 2 (D Pc_ij - C Pd_ij) / (C + D)^2`,\n`Pc_ij` the counts above-left and below-right of cell (i, j) and `Pd_ij` those above-right and below-left. The\ninterval is `[max(-1, gamma - z ase), min(1, gamma + z ase)]`, z the normal quantile of `1 - (1 - confLevel) / 2`.\nWithout concordant or discordant pairs (a table with one row, for example) gamma and the interval are NaN, as\nDescTools. No test of gamma = 0 is given (it would need the null standard error).",
-    "details": [],
+    "details": [
+      "gamma is (C - D) / (C + D), where C and D count the concordant and discordant pairs of the table.",
+      "The standard error is the non-null ASE1 of Agresti (2010, section 7.1), so no test of gamma = 0 is provided.",
+      "The confidence interval is Wald-type, [max(-1, gamma - z ase), min(1, gamma + z ase)], with z the normal quantile of 1 - (1 - confLevel) / 2.",
+      "When the table has no concordant or no discordant pairs (for example, a table with one row), gamma and the interval are NaN, as in DescTools."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -108,25 +136,98 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "confLevel is not a single number strictly between 0 and 1",
+        "message": "'confLevel' must be a single number in (0, 1)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                10,
+                5
+              ],
+              [
+                3,
+                8
+              ]
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "table",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Contingency table",
+        "help": "A table of counts (nonnegative, finite) as an array of rows; rows and columns in their order.",
+        "localized": {
+          "ja": {
+            "label": "分割表",
+            "help": "度数の表 (非負の有限値) を、行の配列として与えます。行と列は、その並び順のまま使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Confidence level",
+        "help": "Confidence level of `confInt`, in (0, 1). Default `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "`confInt` の信頼水準。(0, 1) の範囲です。既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

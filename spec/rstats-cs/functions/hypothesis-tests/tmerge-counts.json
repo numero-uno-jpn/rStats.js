@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame returned by {@link tmerge}, containing the time-dependent event and covariate columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: DataFrame): Record<string, Record<TmergeMatchType, number>>",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The counts of the match types of each operation of the calls that made a {@link tmerge} result (R's\n`attr(x, \"tcount\")`, kept here apart from the data frame): early, late, gap, within, boundary, leading, trailing,\ntied, missid. Not an R function.",
-    "details": [],
+    "details": [
+      "The result is a record keyed by operation name, and each operation maps to counts for the match types early, late, gap, within, boundary, leading, trailing, tied and missid.",
+      "The counts are stored apart from the data frame, so they do not appear as a column or attribute of the data frame itself.",
+      "The argument must be the data frame returned by tmerge; any other data frame is rejected."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -67,25 +69,72 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the argument is not a data frame returned by tmerge, so no stored counts exist",
+        "message": "not a result of tmerge",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "id": [
+                1,
+                2
+              ],
+              "x": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "data-frame-picker",
+        "order": 1,
+        "label": "tmerge result",
+        "help": "Data frame returned by {@link tmerge}, containing the time-dependent event and covariate columns.",
+        "localized": {
+          "ja": {
+            "label": "tmerge の結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

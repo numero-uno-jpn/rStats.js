@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "StructTSResult",
             "description": "Result returned by {@link structTS}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: StructTSResult): Record<string, number[]>",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The smoothed states of a structural model fit: level, (slope), (sea), from all observations (the fixed-interval\nsmoother on the model at the start, predicting before every observation, as R). Equivalent to R's\n`tsSmooth()`. For StructTS fits.",
-    "details": [],
+    "details": [
+      "The returned object holds one array per state component of the fitted model: level, and slope and sea when the model type includes them.",
+      "Each smoothed state uses all observations, computed by a fixed-interval smoother run on the model at its starting values, with prediction before every observation, as in R.",
+      "The argument must be a StructTSResult from structTS(); other inputs are not covered by this function."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +71,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted structural model",
+        "help": "Result returned by {@link structTS}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめた構造時系列モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "The sampling variances.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "vi must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +60,18 @@
                 "required": true,
                 "tsType": "readonly (number | string)[]",
                 "description": "The cluster of each estimate (e.g. the study).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "subgroup",
@@ -66,17 +79,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "Independent subgroups within the clusters.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "obs",
@@ -84,17 +98,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "Different observations of the same construct (needs rho).",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -102,17 +117,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "Different types of constructs (needs rho; with obs, rho is [within, between]).",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "time1",
@@ -120,17 +136,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "Time points (needs phi); of the first condition when time2 is given.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "time2",
@@ -138,17 +155,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The time points of the second condition of contrast-type estimates (with time1, grp1, grp2 and phi): the estimate\nis the contrast of the conditions (grp1, time1) and (grp2, time2), within-subjects when the groups are the same.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "grp1",
@@ -156,17 +174,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "The group of the first condition of contrast-type estimates (needs grp2).",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "grp2",
@@ -174,17 +193,18 @@
                 "required": false,
                 "tsType": "readonly (number | string)[]",
                 "description": "The group of the second condition of contrast-type estimates (needs grp1).",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "w1",
@@ -193,18 +213,19 @@
                 "tsType": "readonly number[]",
                 "default": 1,
                 "description": "The size (or inverse-variance weight) of the first condition's group; default 1 for every estimate.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "w2",
@@ -213,18 +234,19 @@
                 "tsType": "readonly number[]",
                 "default": 1,
                 "description": "The size (or inverse-variance weight) of the second condition's group; default 1 for every estimate.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rho",
@@ -232,17 +254,30 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The correlation of observations or types: a number, or [within, between] with obs and type together.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= -1 and value <= 1",
+                    "message": "options.rho must be >= -1 and <= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "phi",
@@ -250,17 +285,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The autocorrelation for one unit of time.",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "checkpd",
@@ -269,18 +305,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Check that the blocks are positive definite (warning otherwise; default true).",
+                "conditional": "rvars == null",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "rvars",
@@ -288,17 +325,18 @@
                 "required": false,
                 "tsType": "readonly (readonly (null | number)[])[]",
                 "description": "The correlation matrices of the clusters given row by row, as R's `rvars`: an array of columns (each of length k,\nNaN or null where not used), as many as the rows of the largest cluster. The a-th row of a cluster holds in its\nfirst a columns the lower triangle of the cluster's matrix (its diagonal included); the rows of each cluster (and\nsubgroup) must be consecutive. The other arguments except cluster and subgroup are then ignored (R's warning).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -323,14 +361,17 @@
   },
   "semantics": {
     "summary": "The variance-covariance matrix of the sampling errors of dependent estimates (the V of {@link rmaMv }) from their\nvariances and the structure of the dependence: clusters and subgroups, observations and types of constructs\n(correlation rho), time points (autocorrelation phi), and contrasts sharing a condition (groups grp1, grp2 with the\nweights w1, w2; time points of both conditions with time2), or from the clusters' correlation matrices (rvars). Equivalent to `metafor::vcalc()` in R.",
-    "details": [],
+    "details": [
+      "The weights w1 and w2 default to 1 for every estimate, and checkpd defaults to true.",
+      "When obs and type are both given, rho must have length 2 and is read as [within, between]; with only obs or only type, rho is a single number.",
+      "When rvars is given, the other options except cluster and subgroup are ignored, with a warning as in R, and the rows of each cluster must be consecutive.",
+      "Blocks that are not positive definite produce warnings, which are returned with the matrix."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -344,25 +385,605 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "rvars has fewer columns than the largest cluster has rows",
+        "message": "clusters with more rows",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2,
+              3
+            ],
+            {
+              "cluster": [
+                1,
+                1,
+                2
+              ],
+              "rvars": [
+                [
+                  1,
+                  0.5,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a sampling variance is negative",
+        "message": "Sampling variances must be non-negative.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              -0.2,
+              0.3
+            ],
+            {
+              "cluster": [
+                1,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a correlation rho is outside [-1, 1]",
+        "message": "Correlations must be between -1 and 1.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2,
+              0.3
+            ],
+            {
+              "cluster": [
+                1,
+                1,
+                2
+              ],
+              "obs": [
+                1,
+                2,
+                1
+              ],
+              "rho": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "grp1 is given without grp2",
+        "message": "Must specify both 'grp1' and 'grp2' (or neither).",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "cluster": [
+                1,
+                2
+              ],
+              "grp1": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "time2 is given without time1",
+        "message": "Either specify only 'time1'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "cluster": [
+                1,
+                2
+              ],
+              "time2": [
+                1,
+                2
+              ],
+              "grp2": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "obs is given without rho",
+        "message": "Must specify 'rho' when 'obs' or 'type' is specified.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "cluster": [
+                1,
+                2
+              ],
+              "obs": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "w1 does not have the same length as vi",
+        "message": "Length of 'w1' and 'w2' must match the length of 'vi'.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "cluster": [
+                1,
+                2
+              ],
+              "w1": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "time1 is given without phi",
+        "message": "Must specify 'phi' when 'time1' and/or 'time2' is specified.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0.1,
+              0.2
+            ],
+            {
+              "cluster": [
+                1,
+                2
+              ],
+              "time1": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "vi",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Sampling variances",
+        "help": "The sampling variances.",
+        "localized": {
+          "ja": {
+            "label": "推定値の分散",
+            "help": "推定値の分散です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.cluster",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Cluster",
+        "help": "The cluster of each estimate (e.g. the study).",
+        "localized": {
+          "ja": {
+            "label": "クラスタ",
+            "help": "推定値ごとのクラスタです (例: 研究)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.subgroup",
+        "widget": "array-input",
+        "order": 3,
+        "label": "Subgroup",
+        "help": "Independent subgroups within the clusters.",
+        "localized": {
+          "ja": {
+            "label": "部分群",
+            "help": "クラスタ内の独立した部分群です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.obs",
+        "widget": "array-input",
+        "order": 4,
+        "label": "Observation",
+        "help": "Different observations of the same construct (needs rho).",
+        "localized": {
+          "ja": {
+            "label": "観測",
+            "help": "同じ構成概念の異なる観測です (rho が必要)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Construct type",
+        "help": "Different types of constructs (needs rho; with obs, rho is [within, between]).",
+        "localized": {
+          "ja": {
+            "label": "構成概念の型",
+            "help": "構成概念の異なる型です (rho が必要。obs とともに使うと rho は [within, between])。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.time1",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Time point",
+        "help": "Time points (needs phi); of the first condition when time2 is given.",
+        "localized": {
+          "ja": {
+            "label": "時点",
+            "help": "時点です (phi が必要)。time2 を与えたときは第 1 条件の時点です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.time2",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Second time point",
+        "help": "The time points of the second condition of contrast-type estimates (with time1, grp1, grp2 and phi): the estimate\nis the contrast of the conditions (grp1, time1) and (grp2, time2), within-subjects when the groups are the same.",
+        "localized": {
+          "ja": {
+            "label": "第 2 時点",
+            "help": "対比型の推定値の第 2 条件の時点です (time1、grp1、grp2、phi とともに)。推定値は条件 (grp1, time1) と (grp2, time2) の対比で、群が同じなら被験者内の対比です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.grp1",
+        "widget": "array-input",
+        "order": 8,
+        "label": "First group",
+        "help": "The group of the first condition of contrast-type estimates (needs grp2).",
+        "localized": {
+          "ja": {
+            "label": "第 1 群",
+            "help": "対比型の推定値の 1 つ目の条件の群です (grp2 が必要です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.grp2",
+        "widget": "array-input",
+        "order": 9,
+        "label": "Second group",
+        "help": "The group of the second condition of contrast-type estimates (needs grp1).",
+        "localized": {
+          "ja": {
+            "label": "第 2 群",
+            "help": "対比型の推定値の 2 つ目の条件の群です (grp1 が必要です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.w1",
+        "widget": "array-input",
+        "order": 10,
+        "label": "First condition weight",
+        "help": "The size (or inverse-variance weight) of the first condition's group; default 1 for every estimate.",
+        "localized": {
+          "ja": {
+            "label": "第 1 条件の重み",
+            "help": "1 つ目の条件の群の大きさ (または逆分散の重み) です。既定は、どの推定値も 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.w2",
+        "widget": "array-input",
+        "order": 11,
+        "label": "Second condition weight",
+        "help": "The size (or inverse-variance weight) of the second condition's group; default 1 for every estimate.",
+        "localized": {
+          "ja": {
+            "label": "第 2 条件の重み",
+            "help": "2 つ目の条件の群の大きさ (または逆分散の重み) です。既定は、どの推定値も 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rho",
+        "widget": "union-input",
+        "order": 12,
+        "label": "Correlation",
+        "help": "The correlation of observations or types: a number, or [within, between] with obs and type together.",
+        "localized": {
+          "ja": {
+            "label": "相関",
+            "help": "観測または型の相関です: 数値、または obs と type を併用する場合は [within, between]。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.phi",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Autocorrelation",
+        "help": "The autocorrelation for one unit of time.",
+        "localized": {
+          "ja": {
+            "label": "自己相関",
+            "help": "時間 1 単位あたりの自己相関です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.checkpd",
+        "widget": "checkbox",
+        "order": 14,
+        "label": "Check positive definiteness",
+        "help": "Check that the blocks are positive definite (warning otherwise; default true).",
+        "localized": {
+          "ja": {
+            "label": "正定値性の確認",
+            "help": "ブロックが正定値かどうかを確認します (そうでなければ警告。既定 true)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.rvars",
+        "widget": "array-input",
+        "order": 15,
+        "label": "Cluster correlation matrices",
+        "help": "The correlation matrices of the clusters given row by row, as R's `rvars`: an array of columns (each of length k,\nNaN or null where not used), as many as the rows of the largest cluster. The a-th row of a cluster holds in its\nfirst a columns the lower triangle of the cluster's matrix (its diagonal included); the rows of each cluster (and\nsubgroup) must be consecutive. The other arguments except cluster and subgroup are then ignored (R's warning).",
+        "localized": {
+          "ja": {
+            "label": "クラスタの相関行列",
+            "help": "クラスタの相関行列を行ごとに与えます (R の `rvars`)。列の配列 (それぞれ長さ k で、使わない所は NaN か null) で、列の数は最大のクラスタの行数と同じです。クラスタの a 番目の行は、最初の a 列にクラスタの行列の下三角 (対角を含む) を持ちます。各クラスタ (と部分群) の行は連続していなければなりません。このとき cluster と subgroup 以外の引数は無視します (R の警告)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

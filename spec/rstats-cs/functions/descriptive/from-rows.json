@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly Readonly<Record<string, unknown>>[]",
             "description": "Records to convert into column-oriented data-frame storage.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -85,14 +86,16 @@
   },
   "semantics": {
     "summary": "A data frame (an object of columns) from an array of row objects, the usual shape of JSON and of parsed CSV:\n`[{ age: 30, score: 5 }, { age: 41, score: 7 }]` becomes `{ age: [30, 41], score: [5, 7] }`. A key that a row\nlacks, and `undefined`, become `null` (a missing value). Values must be numbers, strings, booleans or `null`, and\none column may not mix numbers, strings and booleans. Not an R function. R reads data as data frames directly.",
-    "details": [],
+    "details": [
+      "Columns are ordered by first appearance across the rows unless options.columns gives an explicit order, in which case only the listed keys are taken.",
+      "A key that a row lacks, and a value of undefined, are stored as null in that row's position, so every column has one entry per row.",
+      "A value of null is stored as a missing value; the type-consistency check concerns the non-missing values of a column."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "data-frame",
@@ -106,25 +109,139 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for fromRows",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "a": 1
+              }
+            ],
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a row value is an object, array or other non-scalar value",
+        "message": "values must be numbers, strings, booleans or null",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "a": {
+                  "b": 1
+                }
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "one column mixes numbers and strings",
+        "message": "column 'x' mixes number and string values",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "x": 1
+              },
+              {
+                "x": "a"
+              }
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "rows",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Rows",
+        "help": "Records to convert into column-oriented data-frame storage.",
+        "localized": {
+          "ja": {
+            "label": "行"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.columns",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Columns",
+        "help": "The columns to take, in this order. Default: every key that occurs in some row, in the order of first\nappearance.",
+        "localized": {
+          "ja": {
+            "label": "列",
+            "help": "取り出す列を、この順で指定します。既定: いずれかの行に現れるすべてのキーを、\n最初に現れた順です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

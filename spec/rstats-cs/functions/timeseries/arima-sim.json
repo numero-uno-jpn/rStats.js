@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ArimaSimModel",
             "description": "ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -41,17 +41,40 @@
             "required": true,
             "tsType": "number",
             "description": "Number of innovations to generate (before integration adds the initial differencing values).",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "n must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +91,18 @@
                 "required": false,
                 "tsType": "(n: number) => number[]",
                 "description": "The generator of innovations, given the number of values. Default: normal with standard deviation `sd`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sd",
@@ -87,18 +111,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The standard deviation of the default generator. Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "innov",
@@ -106,17 +131,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The n innovations (the burn-in draws are still made, as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nStart",
@@ -125,18 +151,31 @@
                 "tsType": "number",
                 "defaultExpression": "p + q + ceiling(6 / log(minroots))",
                 "description": "The length of the burn-in. Default `p + q + ceiling(6 / log(minroots))` (p + q without an AR part).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nStart must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "startInnov",
@@ -144,17 +183,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The burn-in innovations (the first nStart are used).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -180,14 +220,17 @@
   },
   "semantics": {
     "summary": "Simulates an ARIMA process, drawing as R does (the burn-in first, then the n innovations, from R's random stream; see\n{@link setSeed }), so the values equal R's for the same seed. Equivalent to R's `arima.sim()`. The output has n values,\nor n + d with d integrations (the first d are 0). Unlike R, an `innov` shorter than n, unknown model fields and a\nnon-integer n are errors.",
-    "details": [],
+    "details": [
+      "The output has n values, or n + d values when the model has d integrations; in that case the first d values are 0.",
+      "The burn-in draws are made from the random stream even when innov is given, as R does.",
+      "The default nStart is p + q + ceiling(6 / log(minroots)); without an AR part it is p + q, so nStart must be at least p + q.",
+      "sd is used only by the default generator; it has no effect when randGen is supplied."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -198,25 +241,350 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is not a positive integer",
+        "message": "'n' must be a positive integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                0.7
+              ]
+            },
+            0
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the AR part is not stationary",
+        "message": "'ar' part of model is not stationary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                1.5
+              ]
+            },
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the model has an unknown field",
+        "message": "unknown model element 'foo'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                0.7
+              ],
+              "foo": 1
+            },
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an AR coefficient is not finite",
+        "message": "invalid polynomial coefficient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                {
+                  "$num": "NaN"
+                }
+              ]
+            },
+            3
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the burn-in length is shorter than p + q",
+        "message": "burn-in 'n.start' must be as long as 'ar + ma'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ma": [
+                0.5
+              ]
+            },
+            3,
+            {
+              "nStart": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "innov has fewer than n values",
+        "message": "'innov' is too short: need 3 values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                0.7
+              ]
+            },
+            3,
+            {
+              "innov": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "startInnov has fewer than nStart values",
+        "message": "'start.innov' is too short",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "ar": [
+                0.7
+              ]
+            },
+            3,
+            {
+              "nStart": 5,
+              "startInnov": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "model",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Model",
+        "help": "ARIMA orders and coefficients; `ar`, `ma`, and `d` specify the process.",
+        "localized": {
+          "ja": {
+            "label": "モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "n",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of values",
+        "help": "Number of innovations to generate (before integration adds the initial differencing values).",
+        "localized": {
+          "ja": {
+            "label": "値の個数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.randGen",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Innovation generator",
+        "help": "The generator of innovations, given the number of values. Default: normal with standard deviation `sd`.",
+        "localized": {
+          "ja": {
+            "label": "イノベーション生成関数",
+            "help": "イノベーションを生成する関数で、値の個数を受け取ります。既定: 標準偏差 `sd` の正規分布。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sd",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Standard deviation",
+        "help": "The standard deviation of the default generator. Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "標準偏差",
+            "help": "既定の生成関数の標準偏差です。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.innov",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Innovations",
+        "help": "The n innovations (the burn-in draws are still made, as R).",
+        "localized": {
+          "ja": {
+            "label": "イノベーション",
+            "help": "n 個のイノベーションです (R と同じく、助走 (バーンイン) の乱数も引きます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nStart",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Burn-in length",
+        "help": "The length of the burn-in. Default `p + q + ceiling(6 / log(minroots))` (p + q without an AR part).",
+        "localized": {
+          "ja": {
+            "label": "助走の長さ",
+            "help": "助走 (バーンイン) の長さです。既定は `p + q + ceiling(6 / log(minroots))` です (AR 部がない場合は p + q)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.startInnov",
+        "widget": "array-input",
+        "order": 7,
+        "label": "Burn-in innovations",
+        "help": "The burn-in innovations (the first nStart are used).",
+        "localized": {
+          "ja": {
+            "label": "助走用イノベーション",
+            "help": "助走 (バーンイン) 用のイノベーションです (先頭の nStart 個を使います)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

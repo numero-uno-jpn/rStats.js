@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "CoxmeResult",
             "description": "A {@link coxme} fit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "type",
@@ -46,8 +46,11 @@
               "lp",
               "risk"
             ],
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
               "acceptedValues": "typescript",
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -55,10 +58,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CoxmeResult, type?: \"lp\" | \"risk\"): number[]",
@@ -72,14 +72,16 @@
   },
   "semantics": {
     "summary": "Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used (`\"lp\"`, not centred, as R's) or their\nexponentials (`\"risk\"`). R does not support new data, nor does this. Equivalent to R's `coxme::predict.coxme()`.",
-    "details": [],
+    "details": [
+      "Predictions are returned for the rows used in the fit; no new data can be supplied.",
+      "The \"lp\" values are Xβ + Zb without centring, as in R; \"risk\" returns their exponentials.",
+      "The type check is performed in coxmePredictRows, which coxmePredict uses to produce the values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -90,25 +92,184 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "type is neither \"lp\" nor \"risk\"",
+        "message": "invalid 'type'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxme",
+              "args": [
+                "Surv(time, status) ~ x + (1 | g)",
+                {
+                  "time": [
+                    5,
+                    8,
+                    2,
+                    9,
+                    4,
+                    7,
+                    3,
+                    6,
+                    10,
+                    1,
+                    12,
+                    11
+                  ],
+                  "status": [
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "x": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c",
+                    "d",
+                    "d",
+                    "d"
+                  ]
+                },
+                {
+                  "vfixed": [
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "median"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Coxme fit",
+        "help": "A {@link coxme} fit.",
+        "localized": {
+          "ja": {
+            "label": "coxme 当てはめ",
+            "help": "{@link coxme} の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "type",
+        "widget": "select",
+        "order": 2,
+        "label": "Prediction type",
+        "help": "`\"lp\"` (default) or `\"risk\"`.",
+        "localized": {
+          "ja": {
+            "label": "予測の種類",
+            "help": "`\"lp\"` (既定) または `\"risk\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "lp",
+            "help": "Linear predictor Xβ + Zb, not centred.",
+            "localized": {
+              "ja": {
+                "help": "中心化しない線形予測子 Xβ + Zb"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "risk",
+            "help": "Exponential of the linear predictor.",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の指数"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

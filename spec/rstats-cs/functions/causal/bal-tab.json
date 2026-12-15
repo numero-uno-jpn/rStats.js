@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "readonly (boolean | number)[]",
             "description": "- the binary treatment assignment, one value per unit.",
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1 or value == true or value == false",
+                "message": "tr must be one of 0, 1, true, false",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "covariates",
@@ -41,17 +53,17 @@
             "required": true,
             "tsType": "Readonly<Record<string, readonly number[] | readonly string[]>>",
             "description": "- named numeric or categorical covariate columns to assess.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -68,17 +80,18 @@
                 "required": false,
                 "tsType": "MatchResult",
                 "description": "The result of {@link match}: gives the weights ({@link matchWeights}), the estimand and, with a caliper, the\ndiscarded units. Alternative to `weights` and `estimand`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weightit",
@@ -86,17 +99,18 @@
                 "required": false,
                 "tsType": "WeightitResult",
                 "description": "The result of {@link weightit}: gives the weights, the estimand and the propensity score (the first row,\n`\"prop.score\"`, when the method has one). Alternative to `match`, `weights` and `estimand`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -104,17 +118,18 @@
                 "required": false,
                 "tsType": "readonly number[]",
                 "description": "The weights after matching or weighting; without them only the unadjusted columns are filled.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "estimand",
@@ -128,18 +143,19 @@
                   "ATC",
                   "ATO"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -147,17 +163,18 @@
                 "required": false,
                 "tsType": "Readonly<Record<string, readonly string[]>>",
                 "description": "The order of the levels of string covariates (R's factor levels); default code-point order.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "binary",
@@ -170,19 +187,20 @@
                   "raw",
                   "std"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -208,14 +226,17 @@
   },
   "semantics": {
     "summary": "Covariate balance of two groups before and after matching or weighting: standardised mean differences and variance\nratios. Equivalent to `cobalt::bal.tab()` in R. The calls followed are\n`bal.tab(m, formula = tr ~ ..., data, un = TRUE, disp.v.ratio = TRUE, binary)` for a `Match` object `m` and\n`bal.tab(w, stats = c(\"mean.diffs\", \"variance.ratios\"), un = TRUE, binary)` for a `weightit` object `w`.\n\nThe difference is `(mean treated − mean control) / s`, with means weighted after adjustment. The SD `s` is the same\nbefore and after: of the unadjusted treated for ATT, of the unadjusted controls for ATC, `sqrt((s1² + s0²) / 2)` for\nATE; for ATO that of the whole sample weighted by the (overlap) weights (weighted variance with divisor\n`sum w − sum w² / sum w`). For a binary covariate (with `binary: \"std\"`) `p(1 − p)` takes the place of the variance.\nAs cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (in the covariate's units) is replaced by that of the whole sample.\nVariance ratios are treated / control. A string covariate is a factor: one binary row per level.",
-    "details": [],
+    "details": [
+      "Give at most one of options.match and options.weightit; when neither is given, options.weights is used directly as the adjustment weights.",
+      "Without weights only the unadjusted balance columns are filled, and options.estimand defaults to that of match or weightit, otherwise to the pooled SD of the two groups.",
+      "Variance ratios are computed as treated over control, and an SD below sqrt(eps) is replaced by the SD of the whole sample.",
+      "A string covariate is treated as a factor and yields one binary row per level, with levels ordered by options.levels or by code-point order."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -229,25 +250,644 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "tr contains only one of the two groups",
+        "message": "'tr' must contain both groups",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            {
+              "age": [
+                52,
+                40,
+                61,
+                58
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "both options.match and options.weightit are given",
+        "message": "give 'match' or 'weightit', not both",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "age": [
+                52,
+                40,
+                61,
+                58,
+                33,
+                47,
+                50,
+                45
+              ]
+            },
+            {
+              "match": {
+                "$call": "match",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    0.4,
+                    -0.9,
+                    1.2,
+                    1,
+                    -1.5,
+                    0.1,
+                    0.3,
+                    -0.2
+                  ]
+                ]
+              },
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.weights does not have the length of tr",
+        "message": "'weights' must have the length of 'tr'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "age": [
+                52,
+                40,
+                61,
+                58,
+                33,
+                47,
+                50,
+                45
+              ]
+            },
+            {
+              "weights": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.estimand is 'ATO' and no weights are available",
+        "message": "estimand 'ATO' needs the weights",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "age": [
+                52,
+                40,
+                61,
+                58,
+                33,
+                47,
+                50,
+                45
+              ]
+            },
+            {
+              "estimand": "ATO"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a covariate column does not have the length of tr",
+        "message": "must have the length of 'tr'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "age": [
+                52,
+                40,
+                61
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a covariate mixes numbers and strings",
+        "message": "must be all numbers or all strings",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "x": [
+                1,
+                "a",
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a string covariate has a value not among the declared levels of options.levels",
+        "message": "has values not among its levels",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "g": [
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b",
+                "a",
+                "b"
+              ]
+            },
+            {
+              "levels": {
+                "g": [
+                  "a"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a numeric covariate contains NaN or an infinite value",
+        "message": "has missing or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            {
+              "age": [
+                52,
+                {
+                  "$num": "NaN"
+                },
+                61,
+                58,
+                33,
+                47,
+                50,
+                45
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "tr",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Treatment assignment",
+        "help": "- the binary treatment assignment, one value per unit.",
+        "localized": {
+          "ja": {
+            "label": "処置割り当て"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "covariates",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Covariates",
+        "help": "- named numeric or categorical covariate columns to assess.",
+        "localized": {
+          "ja": {
+            "label": "共変量"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.match",
+        "widget": "group",
+        "order": 3,
+        "label": "Match result",
+        "help": "The result of {@link match}: gives the weights ({@link matchWeights}), the estimand and, with a caliper, the\ndiscarded units. Alternative to `weights` and `estimand`.",
+        "localized": {
+          "ja": {
+            "label": "マッチング結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weightit",
+        "widget": "group",
+        "order": 4,
+        "label": "Weighting result",
+        "help": "The result of {@link weightit}: gives the weights, the estimand and the propensity score (the first row,\n`\"prop.score\"`, when the method has one). Alternative to `match`, `weights` and `estimand`.",
+        "localized": {
+          "ja": {
+            "label": "重み付け結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "array-input",
+        "order": 5,
+        "label": "Weights",
+        "help": "The weights after matching or weighting; without them only the unadjusted columns are filled.",
+        "localized": {
+          "ja": {
+            "label": "重み",
+            "help": "マッチングまたは重み付けの後の重みです。無いときは調整前の列だけを埋めます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.estimand",
+        "widget": "select",
+        "order": 6,
+        "label": "Estimand",
+        "help": "The estimand, which chooses the SD of the denominator; `\"ATO\"` needs the weights. Default: that of `match` or\n`weightit`, else the pooled SD of the two groups (cobalt's `s.d.denom = \"pooled\"`, as for `\"ATE\"`).",
+        "localized": {
+          "ja": {
+            "label": "推定対象",
+            "help": "推定対象です。分母の SD をこれで決めます。`\"ATO\"` には重みが必要です。既定は `match` または `weightit` のもので、なければ 2 群の併合した SD です (cobalt の `s.d.denom = \"pooled\"`。`\"ATE\"` と同じ)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "ATT",
+            "help": "Effect on the treated; SD of unadjusted treated",
+            "localized": {
+              "ja": {
+                "help": "処置群の効果。調整前の処置群の SD"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATE",
+            "help": "Average effect; pooled SD of both groups",
+            "localized": {
+              "ja": {
+                "help": "平均的効果。両群を併合した SD"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATC",
+            "help": "Effect on the controls; SD of unadjusted controls",
+            "localized": {
+              "ja": {
+                "help": "対照群の効果。調整前の対照群の SD"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "ATO",
+            "help": "Overlap estimand; needs weights; weighted whole-sample SD",
+            "localized": {
+              "ja": {
+                "help": "重複推定量。重みが必要。重み付き全体の SD"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 7,
+        "label": "Factor levels",
+        "help": "The order of the levels of string covariates (R's factor levels); default code-point order.",
+        "localized": {
+          "ja": {
+            "label": "因子の水準",
+            "help": "文字列の共変量の水準の順序です (R の因子の水準)。既定はコードポイント順です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.binary",
+        "widget": "select",
+        "order": 8,
+        "label": "Binary covariates",
+        "help": "Binary covariates: `\"raw\"` difference in proportions (default, as cobalt) or `\"std\"` standardised.",
+        "localized": {
+          "ja": {
+            "label": "2値の共変量",
+            "help": "2 値の共変量: `\"raw\"` は割合の差 (既定、cobalt と同じ)、`\"std\"` は標準化した差です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "raw",
+            "help": "Difference in proportions (cobalt default)",
+            "localized": {
+              "ja": {
+                "help": "割合の差 (cobalt の既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "std",
+            "help": "Standardised difference using p(1 − p)",
+            "localized": {
+              "ja": {
+                "help": "p(1 − p) で標準化した差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

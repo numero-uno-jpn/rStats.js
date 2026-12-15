@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Observed counts or proportions used by the overdispersion test.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The sample sizes (binomial data).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -72,19 +73,20 @@
                   "binomial",
                   "poisson"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -110,14 +112,16 @@
   },
   "semantics": {
     "summary": "The overdispersion test for binomial or Poisson counts. It refers D = var(x) / theoretical\nvariance * (k - 1) against chi-square on k - 1 degrees of freedom; the theoretical variance is mean(size) p (1 - p)\nwith p = sum(x) / sum(size), or mean(x).\n\nEquivalent to `qcc::qcc.overdispersion.test()` in R.",
-    "details": [],
+    "details": [
+      "Missing values in x are removed before the test is computed.",
+      "The default type is \"binomial\"; for binomial data p is estimated as sum(x) / sum(size) and the theoretical variance is mean(size) * p * (1 - p).",
+      "For Poisson data the theoretical variance is mean(x), and the statistic D = var(x) / theoretical variance * (k - 1) is compared with a chi-square distribution on k - 1 degrees of freedom, where k is the number of observations."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -131,25 +135,140 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.size is not given (undefined), regardless of type",
+        "message": "size must be given for binomial data",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              3,
+              5,
+              4
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Observed counts",
+        "help": "Observed counts or proportions used by the overdispersion test.",
+        "localized": {
+          "ja": {
+            "label": "観測計数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.size",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Sample sizes",
+        "help": "The sample sizes (binomial data).",
+        "localized": {
+          "ja": {
+            "label": "標本の大きさ",
+            "help": "標本の大きさです (二項データ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 3,
+        "label": "Data type",
+        "help": "`\"binomial\"` (default when sizes are given) or `\"poisson\"`.",
+        "localized": {
+          "ja": {
+            "label": "データの種類",
+            "help": "`\"binomial\"` (大きさが与えられたときの既定) または `\"poisson\"` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "binomial",
+            "help": "Binomial data; theoretical variance from sample sizes",
+            "localized": {
+              "ja": {
+                "help": "二項データ。標本の大きさから理論分散を求める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "poisson",
+            "help": "Poisson data; theoretical variance is the mean of x",
+            "localized": {
+              "ja": {
+                "help": "Poissonデータ。理論分散は x の平均"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

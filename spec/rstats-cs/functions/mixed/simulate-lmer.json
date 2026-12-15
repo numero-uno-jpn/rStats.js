@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmerResult",
             "description": "Result returned by {@link lmer }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Number of simulated response vectors. Default 1.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seed",
@@ -69,17 +70,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Set the shared R-compatible random stream before simulation. Null or omitted uses its current state.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "useU",
@@ -87,17 +89,18 @@
                 "required": false,
                 "tsType": "boolean | number",
                 "description": "Condition on all fitted random effects, or generate new effects. Cannot be combined with reForm.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "reForm",
@@ -105,17 +108,18 @@
                 "required": false,
                 "tsType": "null | string",
                 "description": "Random-effects terms to condition on: null (all), \"NA\" or \"~0\" (none), or a formula selecting whole terms.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newdata",
@@ -123,17 +127,18 @@
                 "required": false,
                 "tsType": "DataFrame",
                 "description": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict }). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "newparams",
@@ -141,17 +146,18 @@
                 "required": false,
                 "tsType": "{ theta?: readonly number[]; beta?: readonly number[]; sigma?: number; }",
                 "description": "Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),\n`beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of\nthe glmer families that have one). A part left out is the fit's; leaving out theta or beta gives R's warning\n(sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "allowNewLevels",
@@ -160,18 +166,19 @@
                 "tsType": "boolean | number",
                 "default": false,
                 "description": "Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's\n`allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term\ndraws new effects for a new level.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -197,14 +204,18 @@
   },
   "semantics": {
     "summary": "Simulations from a linear mixed-model fit. Equivalent to R's `lme4::simulate.merMod()`.",
-    "details": [],
+    "details": [
+      "The result is a list of simulated response vectors, one per simulation, named sim_1, sim_2 and so on; nsim defaults to 1.",
+      "useU and reForm cannot be given together; reForm null conditions on all random effects, \"NA\" or \"~0\" on none.",
+      "Omitting theta or beta in newparams takes the fit's values and gives R's warning; omitting sigma takes the fit's value without a warning.",
+      "For a binomial fit, the trial counts come from newdata (the sum of a cbind() response or the weights column), otherwise 1.",
+      "Levels absent from the fit are rejected unless allowNewLevels is true; a conditioned term then adds 0 for them, while an unconditioned term draws new effects."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -218,25 +229,421 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "fit is not an object returned by lmer (for example null)",
+        "message": "fit must be a result returned by lmer",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            null
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a field name that simulateLmer does not know",
+        "message": "unknown option 'bogus' for simulateLmer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    1.9,
+                    4.1,
+                    3.6,
+                    4.4,
+                    2.2,
+                    2.8,
+                    3.1
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.newparams contains a field name that is not theta, beta or sigma",
+        "message": "unknown option 'phi'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    1.9,
+                    4.1,
+                    3.6,
+                    4.4,
+                    2.2,
+                    2.8,
+                    3.1
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "newparams": {
+                "phi": 1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "useU and reForm are both given",
+        "message": "reForm",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    1.9,
+                    4.1,
+                    3.6,
+                    4.4,
+                    2.2,
+                    2.8,
+                    3.1
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "useU": true,
+              "reForm": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newdata contains a grouping level the fit does not have and allowNewLevels is false",
+        "message": "allowNewLevels",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "lmer",
+              "args": [
+                "y ~ 1 + (1 | g)",
+                {
+                  "y": [
+                    1.2,
+                    2.3,
+                    1.9,
+                    4.1,
+                    3.6,
+                    4.4,
+                    2.2,
+                    2.8,
+                    3.1
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c"
+                  ]
+                }
+              ]
+            },
+            {
+              "newdata": {
+                "g": [
+                  "a",
+                  "d"
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link lmer }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsim",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Number of simulations",
+        "help": "Number of simulated response vectors. Default 1.",
+        "localized": {
+          "ja": {
+            "label": "シミュレーション数",
+            "help": "シミュレーションする応答ベクトルの数です。既定は 1 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seed",
+        "widget": "union-input",
+        "order": 3,
+        "label": "Random seed",
+        "help": "Set the shared R-compatible random stream before simulation. Null or omitted uses its current state.",
+        "localized": {
+          "ja": {
+            "label": "乱数の種",
+            "help": "シミュレーションの前に、R と互換性のある共有乱数ストリームを設定します。null または省略した場合は、現在の状態を使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.useU",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Condition on fitted effects",
+        "help": "Condition on all fitted random effects, or generate new effects. Cannot be combined with reForm.",
+        "localized": {
+          "ja": {
+            "label": "当てはめた効果に条件付け",
+            "help": "当てはめたすべての変量効果に条件付けするか、新しい効果を生成します。reForm と同時には指定できません。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.reForm",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Random-effects terms",
+        "help": "Random-effects terms to condition on: null (all), \"NA\" or \"~0\" (none), or a formula selecting whole terms.",
+        "localized": {
+          "ja": {
+            "label": "変量効果の項",
+            "help": "条件付けする変量効果の項です。null (すべて)、\"NA\" または \"~0\" (なし)、または項全体を選ぶ式を指定します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newdata",
+        "widget": "data-frame-picker",
+        "order": 6,
+        "label": "New data",
+        "help": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict }). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1).",
+        "localized": {
+          "ja": {
+            "label": "新しいデータ",
+            "help": "シミュレーションする新しい行です (R の `newdata`)。固定部分と変量部分の変数を持つデータフレームです ({@link lmerPredict}\nと同じ)。新しい効果は、そこに現れる水準について生成します。条件付けする項は、その水準の当てはめた\n条件付きモードを使います。二項分布の当てはめでは、試行回数は newdata のものです。`cbind()` の応答の 2 列の和、\nまたは当てはめの重みを列名で与えた場合はその重みの列です\n(それ以外は 1)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.newparams",
+        "widget": "group",
+        "order": 7,
+        "label": "Replacement parameters",
+        "help": "Parameters in place of the fit's (R's `newparams`): `theta` (the covariance parameters, as the fit's `theta`),\n`beta` (the fixed effects) and `sigma` (the residual standard deviation of lmer, the dispersion's square root of\nthe glmer families that have one). A part left out is the fit's; leaving out theta or beta gives R's warning\n(sigma: none). A conditioned term keeps the fit's spherical conditional modes u, so its effects are Λ(θ) u.",
+        "localized": {
+          "ja": {
+            "label": "置き換えるパラメータ",
+            "help": "当てはめの値の代わりに使うパラメータです (R の `newparams`)。`theta` (共分散パラメータ。当てはめの `theta` と同じ形)、`beta` (固定効果)、`sigma` (lmer の残差標準偏差、分散パラメータを持つ glmer の family では分散パラメータの平方根) です。省いた部分は当てはめの値を使います。theta または beta を省くと R の警告が出ます (sigma では出ません)。条件付けする項は当てはめの球面化された条件付きモード u を保つので、その効果は Λ(θ) u です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.allowNewLevels",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Allow new levels",
+        "help": "Allow levels of the grouping factors that the fit does not have, and missing grouping values, in newdata (R's\n`allow.new.levels`; default false, R's error otherwise): a conditioned term adds 0 for them, an unconditioned term\ndraws new effects for a new level.",
+        "localized": {
+          "ja": {
+            "label": "新しい水準を許可",
+            "help": "当てはめにないグループ化因子の水準と、欠測したグループの値を newdata に許すかどうかです (R の\n`allow.new.levels`。既定は false で、そのときは R のエラーです)。条件付けする項はそれらに 0 を加え、条件付けしない項は\n新しい水準にも新しい効果を生成します。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

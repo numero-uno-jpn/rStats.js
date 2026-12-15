@@ -22,17 +22,29 @@
             "required": true,
             "tsType": "number",
             "description": "A 32-bit integer. Fractions are truncated toward zero.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= -2147483647 and value <= 2147483647",
+                "message": "seed must be >= -2147483647 and <= 2147483647",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(seed: number): void",
@@ -46,14 +58,16 @@
   },
   "semantics": {
     "summary": "Seeds the random number generator. Equivalent to R's `set.seed()`.\n\nSeeds the current generator, R's default `RNGkind(\"Mersenne-Twister\", \"Inversion\", \"Rejection\")`\nunless {@link RNGkind} chose another, so every `r*` function and `sample`/`sampleInt` produce the\nsame numbers as in R after the same seed. R's `set.seed(seed, kind, sample.kind = ...)` is\n`RNGkind({ kind, sampleKind })` followed by `setSeed(seed)` (R itself does the same). As in R\nthere is a single global stream shared by all functions; if no seed is set, one is chosen from\nthe clock or `crypto.getRandomValues`.",
-    "details": [],
+    "details": [
+      "The seed is truncated toward zero before use, so 1.9 behaves like 1 and -1.9 like -1.",
+      "setSeed seeds the single global generator shared by all random functions; it does not change the generator kind or sample kind chosen by RNGkind.",
+      "If setSeed is never called, the generator is seeded from the clock or crypto.getRandomValues, so results are not reproducible."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "undefined",
@@ -64,25 +78,102 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "seed is NaN (or NA, which is converted to NaN)",
+        "message": "seed must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$num": "NaN"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "seed is positive or negative infinity",
+        "message": "seed must be a finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$num": "Infinity"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "seed is finite but its absolute value exceeds 2147483647",
+        "message": "seed must be a 32-bit integer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            2147483648
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "seed",
+        "widget": "number-input",
+        "order": 1,
+        "label": "Seed",
+        "help": "A 32-bit integer. Fractions are truncated toward zero.",
+        "localized": {
+          "ja": {
+            "label": "シード値",
+            "help": "32 ビットの整数。小数は 0 に向かって切り捨てられます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

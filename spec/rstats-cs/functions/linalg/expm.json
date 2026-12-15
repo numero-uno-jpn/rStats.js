@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "A square matrix (array of rows).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -58,19 +58,20 @@
                   "PadeO",
                   "TaylorO"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "order",
@@ -79,18 +80,42 @@
                 "tsType": "number",
                 "default": 8,
                 "description": "Degree of the Padé approximant or the Taylor polynomial (a positive integer up to 2147483647, R's integer range,\nand with order * (n^3 + 64) at most 2^31 for an n x n matrix, a bound on the time), used only by `\"Pade\"`,\n`\"Taylor\"`, `\"PadeO\"` and `\"TaylorO\"`. Default: 8.",
+                "conditional": "method == \"Pade\" or method == \"Taylor\" or method == \"PadeO\" or method == \"TaylorO\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 2147483647",
+                    "message": "options.order must be >= 1 and <= 2147483647",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.order must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -116,14 +141,18 @@
   },
   "semantics": {
     "summary": "Matrix exponential. Equivalent to `expm::expm(x, method, order)` in R. The methods are `\"Higham08.b\"` (the\ndefault), `\"Higham08\"`, `\"Pade\"`, `\"Taylor\"`, `\"PadeO\"` and `\"TaylorO\"`.\n\n`\"Higham08.b\"` and `\"Higham08\"` use the scaling and squaring method with Padé approximants of degree 3, 5, 7, 9 or\n13 (Higham 2005), with or without balancing first, and throw if a linear system of the method is computationally\nsingular. The other methods use scaling and squaring with a Taylor polynomial or a diagonal Padé approximant of\ndegree `order` (the Padé quotient by the conjugate gradient squared method, as expm does).",
-    "details": [],
+    "details": [
+      "The default method is \"Higham08.b\", which balances the matrix before the Padé scaling and squaring; \"Higham08\" skips balancing.",
+      "The order option is used only by \"Pade\", \"Taylor\", \"PadeO\" and \"TaylorO\"; for the Higham methods it is neither read nor validated.",
+      "The bound order * (n^3 + 64) <= 2^31 is a time limit checked only when order is used, so it applies to the order-based methods.",
+      "The methods \"PadeO\" and \"TaylorO\" compute the same results as \"Pade\" and \"Taylor\" respectively.",
+      "The method names are checked before the matrix shape and values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -134,25 +163,317 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "method is not one of the six listed method names",
+        "message": "unknown method: Foo",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            {
+              "method": "Foo"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "order is used by the method but is not a positive integer up to 2147483647",
+        "message": "order must be a positive integer at most 2147483647",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            {
+              "method": "Taylor",
+              "order": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x is not a square matrix",
+        "message": "must be square (got 2 x 3)",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "order is used and order * (n^3 + 64) exceeds 2^31 for an n x n matrix",
+        "message": "is too large for a 2 x 2 matrix",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            {
+              "method": "Pade",
+              "order": 2147483647
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "x contains a NaN or infinite element",
+        "message": "the matrix contains NaN or infinite values",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                0,
+                {
+                  "$num": "NaN"
+                }
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "matrix-picker",
+        "order": 1,
+        "label": "Square matrix",
+        "help": "A square matrix (array of rows).",
+        "localized": {
+          "ja": {
+            "label": "正方行列",
+            "help": "正方行列です (行の配列です)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 2,
+        "label": "Method",
+        "help": "`\"Higham08.b\"` (default): Higham's scaling and squaring with Padé approximants after balancing (LAPACK's\n`dgebal`, permutation then scaling). `\"Higham08\"`: the same without balancing. `\"Pade\"` and `\"Taylor\"` (and\n`\"PadeO\"`, `\"TaylorO\"`, which compute the same): scaling and squaring with a diagonal Padé approximant or a\nTaylor polynomial of degree `order` (Shapira and Firth's code in the expm package).",
+        "localized": {
+          "ja": {
+            "label": "近似法",
+            "help": "`\"Higham08.b\"` (既定): 平衡化 (LAPACK の\n`dgebal`、置換の後に尺度化) の後に、Padé 近似を使う Higham の尺度化と二乗法を行います。\n`\"Higham08\"`: 平衡化をしない以外は同じです。`\"Pade\"` と `\"Taylor\"` (および `\"PadeO\"`、`\"TaylorO\"`。これらは同じ計算をします): 対角の Padé 近似、または次数 `order` の Taylor 多項式による尺度化と二乗法です\n(expm パッケージの Shapira と Firth のコードです)。"
+          }
+        },
+        "choices": [
+          {
+            "value": "Higham08.b",
+            "help": "Higham scaling and squaring with balancing (default)",
+            "localized": {
+              "ja": {
+                "help": "平衡化を行う Higham の尺度化と二乗法 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Higham08",
+            "help": "Higham scaling and squaring without balancing",
+            "localized": {
+              "ja": {
+                "help": "平衡化を行わない Higham の尺度化と二乗法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Pade",
+            "help": "Scaling and squaring with diagonal Padé approximant",
+            "localized": {
+              "ja": {
+                "help": "対角 Padé 近似による尺度化と二乗法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Taylor",
+            "help": "Scaling and squaring with Taylor polynomial",
+            "localized": {
+              "ja": {
+                "help": "Taylor 多項式による尺度化と二乗法"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "PadeO",
+            "help": "Same computation as Pade",
+            "localized": {
+              "ja": {
+                "help": "Pade と同じ計算"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "TaylorO",
+            "help": "Same computation as Taylor",
+            "localized": {
+              "ja": {
+                "help": "Taylor と同じ計算"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.order",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Approximation order",
+        "help": "Degree of the Padé approximant or the Taylor polynomial (a positive integer up to 2147483647, R's integer range,\nand with order * (n^3 + 64) at most 2^31 for an n x n matrix, a bound on the time), used only by `\"Pade\"`,\n`\"Taylor\"`, `\"PadeO\"` and `\"TaylorO\"`. Default: 8.",
+        "localized": {
+          "ja": {
+            "label": "次数",
+            "help": "Padé 近似または Taylor 多項式の次数です (2147483647 以下の正の整数で、R の整数の範囲です。\nn x n の行列では order * (n^3 + 64) が 2^31 以下でなければなりません。これは時間の上限です)。\n`\"Pade\"`、`\"Taylor\"`、`\"PadeO\"`、`\"TaylorO\"` でのみ使われます。既定: 8 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

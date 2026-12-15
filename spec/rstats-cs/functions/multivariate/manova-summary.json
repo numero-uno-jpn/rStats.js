@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "ManovaFit",
             "description": "A result of {@link manova}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "number",
                 "default": 1e-7,
                 "description": "Numerical tolerance used when recomputing the generalized roots. Default 1e-7.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.tol must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "intercept",
@@ -70,18 +83,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Include the sequential intercept row when the fitted model has one. Default false.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -107,14 +121,17 @@
   },
   "semantics": {
     "summary": "Summary tables for all four MANOVA statistics, with optional sequential intercept row. Equivalent to R's `summary.manova()`.",
-    "details": [],
+    "details": [
+      "The summary gives tables for all four MANOVA statistics, and the default output omits the sequential intercept row.",
+      "The intercept row is included only when options.intercept is true and the fitted model has an intercept.",
+      "options.tol is the tolerance used when the generalized roots are recomputed from the fitted model.",
+      "The result is intended to be equivalent to R's summary.manova()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -128,25 +145,275 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.tol is negative",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "manova",
+              "args": [
+                "cbind(y1, y2) ~ x",
+                {
+                  "y1": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y2": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "tol": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.tol is NaN",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "manova",
+              "args": [
+                "cbind(y1, y2) ~ x",
+                {
+                  "y1": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y2": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "tol": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options.tol is infinite",
+        "message": "'tol' must be a non-negative finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "manova",
+              "args": [
+                "cbind(y1, y2) ~ x",
+                {
+                  "y1": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y2": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "tol": {
+                "$num": "Infinity"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a key that is not a known option of manovaSummary",
+        "message": "unknown option 'foo' for manovaSummary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "manova",
+              "args": [
+                "cbind(y1, y2) ~ x",
+                {
+                  "y1": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "y2": [
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    3,
+                    2,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted MANOVA model",
+        "help": "A result of {@link manova}.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ済み MANOVA モデル",
+            "help": "{@link manova} の結果。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.tol",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Numerical tolerance",
+        "help": "Numerical tolerance used when recomputing the generalized roots. Default 1e-7.",
+        "localized": {
+          "ja": {
+            "label": "数値許容誤差",
+            "help": "一般化根を再計算するときに使用する数値許容誤差です。既定: 1e-7。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.intercept",
+        "widget": "checkbox",
+        "order": 3,
+        "label": "Include intercept row",
+        "help": "Include the sequential intercept row when the fitted model has one. Default false.",
+        "localized": {
+          "ja": {
+            "label": "切片行を含める",
+            "help": "当てはめたモデルに切片がある場合、逐次切片行を含めます。既定: false。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

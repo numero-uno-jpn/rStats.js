@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Sample.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample",
             "description": "Second sample.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "The equivalence margin: equivalence means |mean difference| < epsilon. Positive. Default `1` (as R).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.epsilon must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "paired",
@@ -89,18 +102,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Paired TOST on `x - y` (pairs with `NaN` are dropped). Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "varEqual",
@@ -109,18 +123,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "Pooled variance (Student's t) instead of Welch's. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "confLevel",
@@ -129,18 +144,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "One minus the level of each one-sided test, in (0.5, 1); the interval is a 1 - 2(1 - confLevel) interval.\nDefault `0.95`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0.5 and value < 1",
+                    "message": "options.confLevel must be > 0.5 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "alpha",
@@ -148,17 +176,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The level of each one-sided test, in (0, 0.5); overrides `confLevel` (which becomes `1 - alpha`).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 0.5",
+                    "message": "options.alpha must be > 0 and < 0.5",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -184,14 +225,18 @@
   },
   "semantics": {
     "summary": "Two one-sided t tests (TOST) of equivalence of two means. Equivalent to `equivalence::tost()` in R.\n\nEquivalence, |mean(x) - mean(y)| < epsilon, is shown at level alpha = 1 - confLevel when both one-sided t tests of\nH01: d <= -epsilon and H02: d >= epsilon reject; the p-value is the larger of their p-values and `confInt` the dual\n1 - 2 alpha interval (90% for the default `confLevel` 0.95). The difference, standard error and degrees of freedom are\nthose of {@link tTest} (Welch's by default, pooled with `varEqual`, paired with `paired`), with tTest's checks and\nerrors. Used on 0/1 data it compares two proportions with a t approximation; for counts\n{@link binomDiffEquivalenceTest} is the better test.\n\nUnlike R, a level of 0.5 or less (`confLevel`) or of 0.5 or more (`alpha`) is an error (the interval would be empty),\nand so is a margin that is not positive.",
-    "details": [],
+    "details": [
+      "Each one-sided test is run at level alpha = 1 - confLevel, so the default confLevel of 0.95 gives a 90% confInt.",
+      "When alpha is given, it sets the level of each one-sided test directly and overrides confLevel.",
+      "With paired set to true, the test is run on x - y, and pairs containing NaN are dropped.",
+      "The reported p-value is the larger of the two one-sided p-values.",
+      "Unlike R, confLevel must be strictly greater than 0.5 and alpha strictly less than 0.5, so that the interval is not empty."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -205,25 +250,321 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "epsilon is zero, negative, or not finite",
+        "message": "'epsilon' must be a positive number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6,
+              5.8
+            ],
+            [
+              5.3,
+              5,
+              5.5,
+              5.7
+            ],
+            {
+              "epsilon": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is 0.5 or less",
+        "message": "'confLevel' must be greater than 0.5",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6
+            ],
+            [
+              5.3,
+              5,
+              5.5
+            ],
+            {
+              "confLevel": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "confLevel is 1 or greater",
+        "message": "'conf.level' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6
+            ],
+            [
+              5.3,
+              5,
+              5.5
+            ],
+            {
+              "confLevel": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "alpha is 0.5 or greater (or not in (0, 0.5))",
+        "message": "'alpha' must be a single number in (0, 0.5)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6
+            ],
+            [
+              5.3,
+              5,
+              5.5
+            ],
+            {
+              "alpha": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "y is not supplied",
+        "message": "'y' is required",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5.1,
+              4.9,
+              5.6
+            ],
+            {
+              "$undefined": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "numeric-vector-input",
+        "order": 1,
+        "label": "Sample x",
+        "help": "Sample.",
+        "localized": {
+          "ja": {
+            "label": "標本 x",
+            "help": "標本です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "numeric-vector-input",
+        "order": 2,
+        "label": "Sample y",
+        "help": "Second sample.",
+        "localized": {
+          "ja": {
+            "label": "標本 y",
+            "help": "2 つ目の標本です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.epsilon",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Equivalence margin",
+        "help": "The equivalence margin: equivalence means |mean difference| < epsilon. Positive. Default `1` (as R).",
+        "localized": {
+          "ja": {
+            "label": "同等性マージン",
+            "help": "同等性マージン: 同等性は |平均の差| < epsilon を意味します。正の値です。既定は `1` (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.paired",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Paired test",
+        "help": "Paired TOST on `x - y` (pairs with `NaN` are dropped). Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "対応のある検定",
+            "help": "`x - y` の対応のある TOST (`NaN` のある組は除かれます)。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.varEqual",
+        "widget": "checkbox",
+        "order": 5,
+        "label": "Pooled variance",
+        "help": "Pooled variance (Student's t) instead of Welch's. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "併合分散を使用",
+            "help": "Welch の代わりに併合分散 (Student の t) を使います。既定は `false`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "One minus the level of each one-sided test, in (0.5, 1); the interval is a 1 - 2(1 - confLevel) interval.\nDefault `0.95`.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "各片側検定の有意水準を 1 から引いた値 (0.5, 1 の範囲)。区間は 1 - 2(1 - confLevel) の区間です。\n 既定は `0.95`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.alpha",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Significance level",
+        "help": "The level of each one-sided test, in (0, 0.5); overrides `confLevel` (which becomes `1 - alpha`).",
+        "localized": {
+          "ja": {
+            "label": "有意水準",
+            "help": "各片側検定の有意水準。(0, 0.5) の範囲です。`confLevel` より優先され、その値は `1 - alpha` になります。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "LmResult",
             "description": "Result returned by {@link lm }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult): InfluenceMeasures",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The influence diagnostics of a linear model in one table: dfbetas, DFFITS, COVRATIO, Cook's distances and the\nleverages, with R's flags of the influential values. Equivalent to R's `influence.measures()`. For an `lm` fit.",
-    "details": [],
+    "details": [
+      "The result is a single table of influence diagnostics: dfbetas, DFFITS, COVRATIO, Cook's distances and leverages (hat values), together with flags marking the influential values.",
+      "The flags follow R's influence.measures() convention, as the example shows: in the example the last point's leverage is flagged in isInfluential.hat.",
+      "The function takes no options; the only input is the LmResult returned by lm()."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,23 +71,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Linear model fit",
+        "help": "Result returned by {@link lm }.",
+        "localized": {
+          "ja": {
+            "label": "線形モデルの当てはめ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

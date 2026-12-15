@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "SplineObject",
             "description": "Spline object whose knot sequence is returned.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(s: SplineObject): number[]",
@@ -46,14 +46,16 @@
   },
   "semantics": {
     "summary": "The knots of a spline object. Equivalent to `splines::splineKnots()` in R.",
-    "details": [],
+    "details": [
+      "Returns the knot sequence stored in the spline object s as an array of numbers.",
+      "For a spline built by interpSpline(x, y), the example shows the knots equal the x values, e.g. [1, 2, 4, 5] for x = [1, 2, 4, 5].",
+      "The call validates the keys of s against the known spline-knot keys (SPLINE_KNOTS_KEYS), so s must be a SplineObject without unrecognised fields."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -66,23 +68,43 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "s",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Spline object",
+        "help": "Spline object whose knot sequence is returned.",
+        "localized": {
+          "ja": {
+            "label": "スプラインオブジェクト"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

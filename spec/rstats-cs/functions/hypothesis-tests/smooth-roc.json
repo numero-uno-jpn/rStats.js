@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "RocResult",
             "description": "A curve from {@link roc }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "\"binormal\" | \"density\" | (string & {})",
                 "defaultExpression": "binormal",
                 "description": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"binormal\" or value == \"density\"",
+                    "message": "options.method must be one of \"binormal\", \"density\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "n",
@@ -70,18 +83,42 @@
                 "tsType": "number",
                 "default": 512,
                 "description": "The number of points of the smoothed curve (besides its two ends). Default `512`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 2 and value <= 16777216",
+                    "message": "options.n must be >= 2 and <= 16777216",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.n must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bw",
@@ -90,18 +127,31 @@
                 "tsType": "\"nrd\" | \"nrd0\" | (string & {}) | number",
                 "defaultExpression": "nrd0",
                 "description": "`\"density\"`: the bandwidth, a positive number or the rule `\"nrd0\"` (default) or `\"nrd\"`, applied to all the\nobservations together (as pROC).",
+                "conditional": "method == \"density\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.bw must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "adjust",
@@ -110,18 +160,19 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "`\"density\"`: the bandwidth is multiplied by `adjust` (R's density). Default `1`.",
+                "conditional": "method == \"density\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "kernel",
@@ -130,18 +181,19 @@
                 "tsType": "string",
                 "default": "gaussian",
                 "description": "`\"density\"`: the kernel of R's density (default `\"gaussian\"`).",
+                "conditional": "method == \"density\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -167,14 +219,18 @@
   },
   "semantics": {
     "summary": "A smoothed ROC curve: binormal or by kernel densities. Equivalent to `pROC::smooth()` in R.\n\n`\"binormal\"` fits the straight line qnorm(sp) = a + b qnorm(se) by least squares to the curve's points whose\nsensitivity and specificity are both strictly between 0 and 1 (at least two are needed), and gives the curve se =\nΦ(z), sp = Φ(a + b z) at z = qnorm of `n` equally spaced values from 0 to 1, with the area Φ(a/√(1 + b²)).\n`\"density\"` estimates the densities of the controls and of the cases with R's density on a common grid of `n`\npoints from the smallest value minus three (adjusted) bandwidths to the largest plus three (the bandwidth from all\nthe observations), and cumulates them from the top: se = the share of the cases' density at or above each grid point,\nsp = 1 − the controls' (for direction `\">\"` from the bottom); the area is that of the trapezoids. Both curves start\nat (se, sp) = (1, 0) and end at (0, 1).",
-    "details": [],
+    "details": [
+      "The default method is binormal; the density method estimates the densities of controls and cases on a common grid and cumulates them from the top.",
+      "For the binormal method the fit uses only curve points with sensitivity and specificity both strictly between 0 and 1, so a curve with fewer than two such points cannot be smoothed.",
+      "The bandwidth rule and its numeric value apply to all observations together; the bandwidth is then multiplied by adjust, as in R's density.",
+      "The options bw, adjust and kernel are accepted only with the density method and throw a RangeError when given with the binormal method.",
+      "Both smoothed curves start at (se, sp) = (1, 0) and end at (0, 1); the area is that of the trapezoids for density and Φ(a/√(1 + b²)) for binormal."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -188,25 +244,474 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "The binormal method is used and fewer than two curve points lie strictly inside the unit square",
+        "message": "ROC curve not smoothable (not enough points).",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is below 2",
+        "message": "'n' must be an integer from 2 to 2^24",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "n": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is not an integer",
+        "message": "'n' must be an integer from 2 to 2^24",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "n": 2.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "bw is a number that is not positive and finite",
+        "message": "'bw' must be a positive finite number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "method": "density",
+              "bw": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "adjust is NaN",
+        "message": "'adjust' must be a number",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "method": "density",
+              "adjust": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of the choices or their accepted abbreviations",
+        "message": "'arg' should be one of",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "method": "spline"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is null",
+        "message": "'arg' must be NULL or a character vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "method": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a density-only option (bw, adjust or kernel) is given with the binormal method",
+        "message": "applies only to the density method",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "roc",
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6
+                ]
+              ]
+            },
+            {
+              "adjust": 2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "curve",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "ROC curve",
+        "help": "A curve from {@link roc }.",
+        "localized": {
+          "ja": {
+            "label": "ROC 曲線",
+            "help": "{@link roc} から得られる曲線です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Smoothing method",
+        "help": "`\"binormal\"` (default) or `\"density\"`; abbreviations are accepted.",
+        "localized": {
+          "ja": {
+            "label": "平滑化の方法",
+            "help": "`\"binormal\"` (既定) または `\"density\"` です。省略形も受け付けます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.n",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Number of points",
+        "help": "The number of points of the smoothed curve (besides its two ends). Default `512`.",
+        "localized": {
+          "ja": {
+            "label": "点の数",
+            "help": "平滑化した曲線の点の数です (両端を除く)。既定は `512`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bw",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Bandwidth",
+        "help": "`\"density\"`: the bandwidth, a positive number or the rule `\"nrd0\"` (default) or `\"nrd\"`, applied to all the\nobservations together (as pROC).",
+        "localized": {
+          "ja": {
+            "label": "バンド幅",
+            "help": "`\"density\"`: バンド幅です。正の数、または規則 `\"nrd0\"` (既定) か `\"nrd\"` で、すべての観測値をまとめて\n当てはめます (pROC と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Bandwidth adjustment",
+        "help": "`\"density\"`: the bandwidth is multiplied by `adjust` (R's density). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "バンド幅の調整",
+            "help": "`\"density\"`: バンド幅に `adjust` を掛けます (R の density)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.kernel",
+        "widget": "text-input",
+        "order": 6,
+        "label": "Kernel",
+        "help": "`\"density\"`: the kernel of R's density (default `\"gaussian\"`).",
+        "localized": {
+          "ja": {
+            "label": "カーネル",
+            "help": "`\"density\"`: R の density のカーネルです (既定は `\"gaussian\"`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

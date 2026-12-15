@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -39,7 +41,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "(x: number[]) => number",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -47,7 +52,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -65,17 +69,18 @@
                 "required": false,
                 "tsType": "(x: number[]) => number[]",
                 "description": "The gradient of the objective. Default: central differences.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "hessian",
@@ -83,17 +88,18 @@
                 "required": false,
                 "tsType": "(x: number[]) => number[][]",
                 "description": "The hessian of the objective (rows), used to refine the solution.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "scale",
@@ -102,18 +108,31 @@
                 "tsType": "number | readonly number[]",
                 "default": 1,
                 "description": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.scale must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -129,18 +148,19 @@
                     "tsType": "number",
                     "default": 200,
                     "description": "The largest number of evaluations of the objective. Default `200`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "iterMax",
@@ -149,18 +169,19 @@
                     "tsType": "number",
                     "default": 150,
                     "description": "The largest number of iterations. Default `150`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "absTol",
@@ -169,18 +190,31 @@
                     "tsType": "number",
                     "default": 0,
                     "description": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 0",
+                        "message": "options.control.absTol must be >= 0",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "relTol",
@@ -189,18 +223,31 @@
                     "tsType": "number",
                     "default": 1e-10,
                     "description": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 2.2e-16 and value <= 0.1",
+                        "message": "options.control.relTol must be >= 2.2e-16 and <= 0.1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "xTol",
@@ -209,18 +256,31 @@
                     "tsType": "number",
                     "default": 1.5e-8,
                     "description": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 0 and value <= 1",
+                        "message": "options.control.xTol must be >= 0 and <= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "xfTol",
@@ -228,17 +288,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's false-convergence tolerance). From 0 to 1.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 0 and value <= 1",
+                        "message": "options.control.xfTol must be >= 0 and <= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "stepMin",
@@ -246,17 +319,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's smallest step). Finite and above 0.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "options.control.stepMin must be > 0",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "stepMax",
@@ -264,17 +350,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's largest step). Finite and above 0.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value > 0",
+                        "message": "options.control.stepMax must be > 0",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "singTol",
@@ -282,17 +381,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 0 and value <= 1",
+                        "message": "options.control.singTol must be >= 0 and <= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "scaleInit",
@@ -300,17 +412,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's initial scale). Finite and at least -10.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= -10",
+                        "message": "options.control.scaleInit must be >= -10",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "diffG",
@@ -318,17 +443,30 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [
+                      {
+                        "kind": "range",
+                        "expression": "value >= 2.2e-16 and value <= 1",
+                        "message": "options.control.diffG must be >= 2.2e-16 and <= 1",
+                        "provenance": {
+                          "expression": "llm",
+                          "kind": "llm",
+                          "message": "llm"
+                        },
+                        "llmModel": "anthropic/claude-haiku-5.5"
+                      }
+                    ],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "trace",
@@ -336,31 +474,33 @@
                     "required": false,
                     "tsType": "number",
                     "description": "Accepted (R's tracing interval; nothing is printed).",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "lower",
@@ -369,18 +509,19 @@
                 "tsType": "number | readonly number[]",
                 "defaultExpression": "-Infinity",
                 "description": "Lower bounds (recycled). Default `-Infinity`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -389,18 +530,19 @@
                 "tsType": "number | readonly number[]",
                 "defaultExpression": "Infinity",
                 "description": "Upper bounds (recycled). Default `Infinity`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -428,14 +570,18 @@
   },
   "semantics": {
     "summary": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.",
-    "details": [],
+    "details": [
+      "The minimisation works on scale * x, so the scale option sets the size of the steps taken for each parameter.",
+      "When a control value is out of its range, no error is thrown; the start is returned with convergence 1.",
+      "If no gradient is given, central differences are used.",
+      "When a hessian is given, it is used to refine the solution with projected Newton steps under the bounds.",
+      "The solution agrees with R's to within relTol 1e-10 and xTol 1.5e-8, while the counts are rStats.js's own and the message names the same kinds of ending as R's PORT messages."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -449,25 +595,623 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "start is empty",
+        "message": "'d' must be a nonempty numeric (double) vector",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [],
+            "(x) => x[0] ** 2"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "scale is zero, negative, or not finite",
+        "message": "'scale' must be positive and finite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              2
+            ],
+            "(x) => x[0] ** 2 + x[1] ** 2",
+            {
+              "scale": 0
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a start value is NaN (missing)",
+        "message": "missing value in 'start'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              {
+                "$num": "NaN"
+              },
+              1
+            ],
+            "(x) => x[0] ** 2 + x[1] ** 2"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a lower bound is greater than the matching upper bound",
+        "message": "'lower' must not be greater than 'upper'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1
+            ],
+            "(x) => x[0] ** 2 + x[1] ** 2",
+            {
+              "lower": [
+                2,
+                0
+              ],
+              "upper": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the objective is not finite at the start",
+        "message": "the objective is not finite at the start",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0
+            ],
+            "(x) => Infinity"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the hessian returns a NaN entry",
+        "message": "NA/NaN Hessian evaluation",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1
+            ],
+            "(x) => x[0] ** 2 + x[1] ** 2",
+            {
+              "hessian": "(x) => [[NaN, 0], [0, 1]]"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the gradient has the wrong length or contains missing values",
+        "message": "gradient",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1
+            ],
+            "(x) => x[0] ** 2 + x[1] ** 2",
+            {
+              "gradient": "(x) => [2 * x[0]]"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "start",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Start values",
+        "localized": {
+          "ja": {
+            "label": "初期値"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "objective",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Objective function",
+        "localized": {
+          "ja": {
+            "label": "目的関数"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.gradient",
+        "widget": "object-editor",
+        "order": 3,
+        "label": "Gradient",
+        "help": "The gradient of the objective. Default: central differences.",
+        "localized": {
+          "ja": {
+            "label": "勾配",
+            "help": "目的関数の勾配です。既定: 中心差分です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hessian",
+        "widget": "object-editor",
+        "order": 4,
+        "label": "Hessian",
+        "help": "The hessian of the objective (rows), used to refine the solution.",
+        "localized": {
+          "ja": {
+            "label": "ヘッセ行列",
+            "help": "目的関数のヘッセ行列です (行の配列)。解の仕上げに使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.scale",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Parameter scale",
+        "help": "The scaling of the parameters (recycled): the minimisation works on scale * x, as R's PORT routines, so that\nparameters of very different sizes can be given steps of one size (scale about 1 / the parameter's size). Default `1`.",
+        "localized": {
+          "ja": {
+            "label": "パラメータの尺度",
+            "help": "パラメータの尺度です (循環して使います)。R の PORT のルーチンと同じく scale * x の上で最小化するので、大きさが大きく違うパラメータにも同じ大きさの刻みを与えられます (scale はおよそパラメータの大きさの逆数)。既定は `1`。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 6,
+        "label": "Control settings",
+        "help": "The control.",
+        "localized": {
+          "ja": {
+            "label": "制御設定",
+            "help": "制御です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.evalMax",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Maximum evaluations",
+        "help": "The largest number of evaluations of the objective. Default `200`.",
+        "localized": {
+          "ja": {
+            "label": "評価回数の上限",
+            "help": "目的関数の評価回数の上限です。既定は `200` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.iterMax",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Maximum iterations",
+        "help": "The largest number of iterations. Default `150`.",
+        "localized": {
+          "ja": {
+            "label": "反復回数の上限",
+            "help": "反復の最大回数です。既定は `150` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.absTol",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Absolute tolerance",
+        "help": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
+        "localized": {
+          "ja": {
+            "label": "絶対許容誤差",
+            "help": "目的関数がこの値まで下がったら停止します (非負の目的関数の場合)。有限で 0 以上です。既定は `0` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.relTol",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Relative tolerance",
+        "help": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
+        "localized": {
+          "ja": {
+            "label": "相対許容誤差",
+            "help": "目的関数の相対許容誤差です。機械イプシロン (2.2e-16) から 0.1 までです。既定は `1e-10` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.xTol",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Parameter tolerance",
+        "help": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
+        "localized": {
+          "ja": {
+            "label": "パラメータの許容誤差",
+            "help": "パラメータの相対許容誤差です。0 から 1 までです。既定は `1.5e-8` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.xfTol",
+        "widget": "number-input",
+        "order": 12,
+        "label": "False-convergence tolerance",
+        "help": "Accepted (R's false-convergence tolerance). From 0 to 1.",
+        "localized": {
+          "ja": {
+            "label": "偽収束の許容誤差",
+            "help": "受け付けます (R の偽収束の許容誤差)。0 から 1 までです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.stepMin",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Minimum step",
+        "help": "Accepted (R's smallest step). Finite and above 0.",
+        "localized": {
+          "ja": {
+            "label": "最小ステップ",
+            "help": "受け付けます (R のステップの最小値)。有限で 0 より大きいです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.stepMax",
+        "widget": "number-input",
+        "order": 14,
+        "label": "Maximum step",
+        "help": "Accepted (R's largest step). Finite and above 0.",
+        "localized": {
+          "ja": {
+            "label": "最大ステップ",
+            "help": "受け付けます (R のステップの最大値)。有限で 0 より大きいです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.singTol",
+        "widget": "number-input",
+        "order": 15,
+        "label": "Singular tolerance",
+        "help": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
+        "localized": {
+          "ja": {
+            "label": "特異の許容誤差",
+            "help": "受け付けます (R の特異収束の許容誤差)。0 から 1 までです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.scaleInit",
+        "widget": "number-input",
+        "order": 16,
+        "label": "Initial scale",
+        "help": "Accepted (R's initial scale). Finite and at least -10.",
+        "localized": {
+          "ja": {
+            "label": "初期尺度",
+            "help": "受け付けます (R の初期の尺度)。有限で −10 以上です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.diffG",
+        "widget": "number-input",
+        "order": 17,
+        "label": "Difference step factor",
+        "help": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
+        "localized": {
+          "ja": {
+            "label": "差分ステップの係数",
+            "help": "受け付けます (R の差分のステップの係数)。機械イプシロン (2.2e-16、含む) より大きく、1 以下です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.trace",
+        "widget": "number-input",
+        "order": 18,
+        "label": "Trace interval",
+        "help": "Accepted (R's tracing interval; nothing is printed).",
+        "localized": {
+          "ja": {
+            "label": "追跡の間隔",
+            "help": "受け付けます (R の追跡の間隔。何も出力しません)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.lower",
+        "widget": "union-input",
+        "order": 19,
+        "label": "Lower bounds",
+        "help": "Lower bounds (recycled). Default `-Infinity`.",
+        "localized": {
+          "ja": {
+            "label": "下限",
+            "help": "下限です (リサイクルされます)。既定は `-Infinity` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.upper",
+        "widget": "union-input",
+        "order": 20,
+        "label": "Upper bounds",
+        "help": "Upper bounds (recycled). Default `Infinity`.",
+        "localized": {
+          "ja": {
+            "label": "上限",
+            "help": "上限です (リサイクルされます)。既定は `Infinity` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

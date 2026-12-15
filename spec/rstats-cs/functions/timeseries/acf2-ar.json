@@ -21,7 +21,10 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           }
@@ -45,14 +47,17 @@
   },
   "semantics": {
     "summary": "The autoregressive coefficients of orders 1..n-1 fitted by the Yule-Walker equations to an autocorrelation (or\nautocovariance) sequence acf[0..n-1]: row p holds the AR(p) coefficients (zeros after them); the diagonal is the\npartial autocorrelation. Equivalent to R's `acf2AR()`. Unlike R, a sequence that is not positive definite (a partial\nautocorrelation of modulus 1 or more) is an error.",
-    "details": [],
+    "details": [
+      "The input acf[0..n-1] is a sequence of autocorrelations or autocovariances, with acf[0] the lag-0 value; it must have at least two values and every value must be finite.",
+      "The result has n-1 rows. Row p (for p = 1..n-1) holds the AR(p) coefficients in its first p entries and zeros in the remaining entries, so each row has length n-1.",
+      "The diagonal entry of row p is the partial autocorrelation at lag p, so the diagonal can be read as the PACF.",
+      "Because the first value must be strictly positive and every partial autocorrelation must have modulus below 1, a sequence that is not positive definite is rejected, unlike R, which does not check this."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -63,25 +68,128 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the sequence has fewer than two values",
+        "message": "'acf' must be of length two or more",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a value of the sequence is missing or infinite",
+        "message": "missing or infinite values in 'acf'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              {
+                "$num": "NaN"
+              },
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "acf[0] is not strictly positive",
+        "message": "'acf' is not positive definite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              0,
+              0.5,
+              0.2
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a partial autocorrelation has modulus 1 or more, so the sequence is not positive definite",
+        "message": "'acf' is not positive definite",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "acf",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Autocorrelation sequence",
+        "localized": {
+          "ja": {
+            "label": "自己相関系列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

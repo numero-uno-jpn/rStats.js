@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "VectorOrMatrix",
             "description": "A matrix (array of rows) or a vector.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "y",
@@ -42,7 +42,10 @@
             "tsType": "VectorOrMatrix | undefined",
             "defaultExpression": "x",
             "description": "A matrix or a vector with the same number of columns as `x`. Defaults to `x`.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
@@ -50,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: VectorOrMatrix, y?: VectorOrMatrix): number[][]",
@@ -67,14 +67,17 @@
   },
   "semantics": {
     "summary": "Matrix cross-product `x %*% t(y)`, or `x %*% t(x)` when `y` is omitted. Equivalent to R's `tcrossprod()`.\n\nA vector argument is treated as a one-column matrix.",
-    "details": [],
+    "details": [
+      "The result has nrow(x) rows and nrow(y) columns, and each entry is the dot product of a row of x with a row of y.",
+      "When y is omitted, the result is x %*% t(x), which is symmetric.",
+      "A vector argument is treated as a one-column matrix, so a vector x paired with a vector y gives the outer product of the two vectors.",
+      "x and y must have the same number of columns; a vector counts as one column."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "matrix",
@@ -85,25 +88,102 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "x and y have a different number of columns",
+        "message": "non-conformable arguments",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-input",
+        "order": 1,
+        "label": "Matrix x",
+        "help": "A matrix (array of rows) or a vector.",
+        "localized": {
+          "ja": {
+            "label": "行列 x",
+            "help": "行列 (行の配列) またはベクトルです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "y",
+        "widget": "vector-or-matrix-input",
+        "order": 2,
+        "label": "Matrix y",
+        "help": "A matrix or a vector with the same number of columns as `x`. Defaults to `x`.",
+        "localized": {
+          "ja": {
+            "label": "行列 y",
+            "help": "行列またはベクトルです。列数は `x` と同じです。既定は `x` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

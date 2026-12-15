@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "AccuracyTraining",
             "description": "Training observations and fitted values used to calculate in-sample accuracy measures.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,31 @@
                 "tsType": "number",
                 "default": 1,
                 "description": "Seasonal period used when scaling the mean absolute scaled error (MASE).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.frequency must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "test",
@@ -69,17 +82,18 @@
                 "required": false,
                 "tsType": "AccuracyTestSet",
                 "description": "Optional held-out observations and their forecasts.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -105,14 +119,16 @@
   },
   "semantics": {
     "summary": "Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean\n|y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded\n(half to even, as R's); a frequency below 1 is an error (R's ts() stops at 0 and below, and R's lag rounds 0.5 to 0),\nas is a row without an observed error (R stops).\nEquivalent to `forecast::accuracy()` in R.",
-    "details": [],
+    "details": [
+      "The seasonal lag m is the frequency rounded half to even, and it is used only to scale MASE by the mean absolute difference of the training observations at lag m.",
+      "Theil's U is reported only when a test set is given; without one, the result contains only the training row.",
+      "A frequency of 1 (the default) gives the non-seasonal scaling of MASE."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -126,25 +142,222 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "frequency is below 1 (rounding is not applied before this check), including NaN",
+        "message": "'frequency' must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "fitted": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "frequency": 0.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "frequency is NaN",
+        "message": "'frequency' must be at least 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "fitted": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "frequency": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the options object contains a name that is not a known option",
+        "message": "unknown option 'bogus'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "fitted": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the test set object contains a name that is not a known field",
+        "message": "unknown option 'bogus'",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "fitted": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "test": {
+                "y": [
+                  4
+                ],
+                "fitted": [
+                  4
+                ],
+                "bogus": 1
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "training",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Training data",
+        "help": "Training observations and fitted values used to calculate in-sample accuracy measures.",
+        "localized": {
+          "ja": {
+            "label": "学習データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.frequency",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Seasonal period",
+        "help": "Seasonal period used when scaling the mean absolute scaled error (MASE).",
+        "localized": {
+          "ja": {
+            "label": "季節周期"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.test",
+        "widget": "group",
+        "order": 3,
+        "label": "Test set",
+        "help": "Optional held-out observations and their forecasts.",
+        "localized": {
+          "ja": {
+            "label": "テストセット"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

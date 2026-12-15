@@ -21,7 +21,10 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "HclustFit",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,7 +32,6 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
               "description"
             ]
           },
@@ -48,18 +50,19 @@
                 "tsType": "number",
                 "default": 0.1,
                 "description": "The fraction of the height range by which a leaf hangs below the merge that takes it in (R's `hang`). Default\n`0.1`, as `plot.hclust`; a negative value puts every leaf at height 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -87,14 +90,18 @@
   },
   "semantics": {
     "summary": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust }): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).",
-    "details": [],
+    "details": [
+      "The leaves are placed at x = 1, ..., n in the order of the clustering, and each merge is placed at its height, centred over the two clusters it joins.",
+      "The result is plot data only: it describes the lines and points that R's plot.hclust would draw and is not itself a plot.",
+      "The hang fraction is applied to the height range of the tree, so a leaf hangs below the merge that takes it in by that share of the range; the default is 0.1.",
+      "A negative hang value places every leaf at height 0.",
+      "The meta object gives the y-axis label and the clustering method of the fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -108,25 +115,112 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option key is not one of the known dendrogramData options",
+        "message": "unknown option 'bogus' for dendrogramData",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "hclust",
+              "args": [
+                {
+                  "$call": "dist",
+                  "args": [
+                    [
+                      [
+                        1
+                      ],
+                      [
+                        2
+                      ],
+                      [
+                        6
+                      ],
+                      [
+                        7
+                      ],
+                      [
+                        15
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Clustering fit",
+        "localized": {
+          "ja": {
+            "label": "クラスタリング結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.hang",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Leaf hang fraction",
+        "help": "The fraction of the height range by which a leaf hangs below the merge that takes it in (R's `hang`). Default\n`0.1`, as `plot.hclust`; a negative value puts every leaf at height 0.",
+        "localized": {
+          "ja": {
+            "label": "葉の垂下割合",
+            "help": "葉を取り込む結合位置より下に垂らす高さの割合です (R の `hang`)。既定は `0.1` で、`plot.hclust` と同じです。負の値ではすべての葉の高さを 0 にします。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

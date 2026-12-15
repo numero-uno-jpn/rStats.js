@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "GlmerResult",
             "description": "Result returned by {@link glmer }.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -50,18 +50,19 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "Two-sided confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "method",
@@ -75,19 +76,20 @@
                   "Wald",
                   "profile"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "parm",
@@ -95,17 +97,18 @@
                 "required": false,
                 "tsType": "number | readonly (number | string)[] | string",
                 "description": "Parameter names, one-based positions, \"theta_\" (variance parameters), or \"beta_\" (fixed effects).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "signames",
@@ -113,17 +116,18 @@
                 "required": false,
                 "tsType": "boolean | number",
                 "description": "Use lme4's .sig01 names (default), or descriptive standard-deviation and correlation names.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nsim",
@@ -132,18 +136,19 @@
                 "tsType": "number",
                 "default": 500,
                 "description": "The number of bootstrap replicates (`method: \"boot\"`; R's `nsim`). Default 500, as R's.",
+                "conditional": "method == \"boot\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "bootType",
@@ -157,19 +162,20 @@
                   "basic",
                   "perc"
                 ],
+                "conditional": "method == \"boot\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "seed",
@@ -177,17 +183,18 @@
                 "required": false,
                 "tsType": "null | number",
                 "description": "Set the shared R-compatible random stream before the bootstrap (`method: \"boot\"`; R's `seed` passed to bootMer).",
+                "conditional": "method == \"boot\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -213,14 +220,17 @@
   },
   "semantics": {
     "summary": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.\n\nThe profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the\nadaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: \"boot\"` they are\nthose of the parametric bootstrap (as {@link bootMerGlmer}).",
-    "details": [],
+    "details": [
+      "The profile intervals are those of the deviance the fit minimised: the Laplace approximation for nAGQ = 1 or adaptive Gauss-Hermite quadrature for nAGQ > 1.",
+      "A fit made with nAGQ = 0 has no profile intervals, so method \"profile\" fails for it; use \"Wald\" or \"boot\" instead.",
+      "The \"Wald\" method returns intervals for the fixed effects only.",
+      "With method \"boot\" the intervals are those of the parametric bootstrap, computed as in bootMerGlmer, and bootType and seed apply only to that method."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -234,25 +244,669 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "level is not a number",
+        "message": "'level' must be a number",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5,
+                    4,
+                    6,
+                    9,
+                    8,
+                    13,
+                    0,
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "d",
+                    "d",
+                    "d",
+                    "d",
+                    "d"
+                  ]
+                },
+                {
+                  "family": "poisson"
+                }
+              ]
+            },
+            {
+              "level": "0.9"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is not one of \"profile\", \"Wald\", \"boot\"",
+        "message": "invalid 'method': bogus",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5,
+                    4,
+                    6,
+                    9,
+                    8,
+                    13,
+                    0,
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "d",
+                    "d",
+                    "d",
+                    "d",
+                    "d"
+                  ]
+                },
+                {
+                  "family": "poisson"
+                }
+              ]
+            },
+            {
+              "method": "bogus"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "method is \"profile\" (the default) and the fit was made with nAGQ = 0",
+        "message": "profile intervals for glmer require nAGQ >= 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5,
+                    4,
+                    6,
+                    9,
+                    8,
+                    13,
+                    0,
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "d",
+                    "d",
+                    "d",
+                    "d",
+                    "d"
+                  ]
+                },
+                {
+                  "family": "poisson",
+                  "nAGQ": 0
+                }
+              ]
+            },
+            {
+              "method": "profile"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "options contains a name that is not a known option",
+        "message": "unknown option 'foo' for confintGlmer",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "glmer",
+              "args": [
+                "y ~ x + (1 | g)",
+                {
+                  "y": [
+                    2,
+                    3,
+                    6,
+                    7,
+                    8,
+                    1,
+                    0,
+                    3,
+                    2,
+                    5,
+                    4,
+                    6,
+                    9,
+                    8,
+                    13,
+                    0,
+                    2,
+                    1,
+                    4,
+                    3
+                  ],
+                  "x": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "g": [
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "a",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "b",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "c",
+                    "d",
+                    "d",
+                    "d",
+                    "d",
+                    "d"
+                  ]
+                },
+                {
+                  "family": "poisson"
+                }
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "Result returned by {@link glmer }.",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 2,
+        "label": "Confidence level",
+        "help": "Two-sided confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "両側の信頼水準です。既定は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.method",
+        "widget": "select",
+        "order": 3,
+        "label": "Interval method",
+        "help": "\"profile\" (default), \"Wald\" (fixed effects only) or \"boot\" (the parametric bootstrap: `nsim` refits to responses\nsimulated from the fit, as {@link bootMerLmer}).",
+        "localized": {
+          "ja": {
+            "label": "区間の方法",
+            "help": "\"profile\" (既定)、\"Wald\" (固定効果のみ)、または \"boot\" (パラメトリック・ブートストラップ。当てはめからシミュレーションした\n応答への `nsim` 回の当てはめ直し。{@link bootMerLmer} と同じ) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "boot",
+            "help": "Parametric bootstrap intervals with nsim refits",
+            "localized": {
+              "ja": {
+                "help": "nsim 回の当てはめ直しによるパラメトリック・ブートストラップ区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "Wald",
+            "help": "Wald intervals for fixed effects only",
+            "localized": {
+              "ja": {
+                "help": "固定効果のみのWald区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "profile",
+            "help": "Profile intervals of the fitted deviance (default)",
+            "localized": {
+              "ja": {
+                "help": "当てはめた逸脱度のプロファイル区間 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parm",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Parameters",
+        "help": "Parameter names, one-based positions, \"theta_\" (variance parameters), or \"beta_\" (fixed effects).",
+        "localized": {
+          "ja": {
+            "label": "対象パラメータ",
+            "help": "パラメータ名、1 始まりの位置、\"theta_\" (分散パラメータ)、または \"beta_\" (固定効果) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.signames",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Descriptive parameter names",
+        "help": "Use lme4's .sig01 names (default), or descriptive standard-deviation and correlation names.",
+        "localized": {
+          "ja": {
+            "label": "説明的なパラメータ名",
+            "help": "lme4 の .sig01 という名前 (既定)、または標準偏差と相関を表す名前を使います。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nsim",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Bootstrap replicates",
+        "help": "The number of bootstrap replicates (`method: \"boot\"`; R's `nsim`). Default 500, as R's.",
+        "localized": {
+          "ja": {
+            "label": "ブートストラップ反復数",
+            "help": "ブートストラップの反復回数です (`method: \"boot\"`。R の `nsim`)。既定は R と同じく 500 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.bootType",
+        "widget": "select",
+        "order": 7,
+        "label": "Bootstrap interval type",
+        "help": "The bootstrap interval (`method: \"boot\"`; R's `boot.type`): \"perc\" (default; the percentile interval), \"basic\"\n(2 t0 minus the percentiles) or \"norm\" (the normal interval with the bootstrap's bias correction).",
+        "localized": {
+          "ja": {
+            "label": "ブートストラップ区間の種類",
+            "help": "ブートストラップ区間の種類です (`method: \"boot\"`。R の `boot.type`)。\"perc\" (既定。パーセンタイル区間)、\"basic\"\n(2 t0 からパーセンタイルを引いたもの)、または \"norm\" (ブートストラップのバイアス補正を加えた正規近似の区間) です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "norm",
+            "help": "Normal interval with bias correction",
+            "localized": {
+              "ja": {
+                "help": "バイアス補正を加えた正規近似区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "basic",
+            "help": "2 t0 minus the percentiles",
+            "localized": {
+              "ja": {
+                "help": "2 t0 からパーセンタイルを引いた区間"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "perc",
+            "help": "Percentile interval (default)",
+            "localized": {
+              "ja": {
+                "help": "パーセンタイル区間 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.seed",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Random seed",
+        "help": "Set the shared R-compatible random stream before the bootstrap (`method: \"boot\"`; R's `seed` passed to bootMer).",
+        "localized": {
+          "ja": {
+            "label": "乱数の種",
+            "help": "ブートストラップの前に、R と互換性のある共有乱数ストリームを設定します (`method: \"boot\"`。bootMer に渡される R の `seed`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

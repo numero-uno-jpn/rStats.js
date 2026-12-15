@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "MatrixInput | Sample",
             "description": "Rows of observations; a vector is treated as one row.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "center",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "Sample | false",
             "description": "Centre vector, or `false` to calculate distances without centring.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "cov",
@@ -60,17 +60,17 @@
             "required": true,
             "tsType": "MatrixInput",
             "description": "Covariance matrix; when `options.inverted` is true, supply its inverse.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -88,18 +88,19 @@
                 "tsType": "boolean",
                 "default": false,
                 "description": "`cov` is already the inverse of the covariance matrix. Default `false`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -125,14 +126,18 @@
   },
   "semantics": {
     "summary": "Squared Mahalanobis distances (x - center)' cov^-1 (x - center) of the rows of `x` (a vector is one row). Equivalent\nto R's `mahalanobis()`. `center` `false` means no centring.",
-    "details": [],
+    "details": [
+      "A vector `x` is treated as a single row, so the result has one element per row of `x`.",
+      "`center` set to `false` skips centring, so the quadratic form is computed on `x` as given.",
+      "When `options.inverted` is `true`, `cov` is used directly as the inverse of the covariance matrix and is not inverted again.",
+      "The number of columns of `x`, the length of `center` and the dimensions of `cov` must agree; otherwise a RangeError is thrown.",
+      "A singular `cov` (when not inverted) also throws a RangeError, as stated in the TSDoc."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "numeric-vector",
@@ -143,25 +148,190 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the number of columns of x, the length of center, or the dimensions of cov do not agree",
+        "message": "must have the same number of columns",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            [
+              2,
+              1.5,
+              1
+            ],
+            [
+              [
+                1,
+                0.2
+              ],
+              [
+                0.2,
+                0.5
+              ]
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for mahalanobis",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            {
+              "foo": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "vector-or-matrix-picker",
+        "order": 1,
+        "label": "Observation rows",
+        "help": "Rows of observations; a vector is treated as one row.",
+        "localized": {
+          "ja": {
+            "label": "観測値の行"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "center",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Centre vector",
+        "help": "Centre vector, or `false` to calculate distances without centring.",
+        "localized": {
+          "ja": {
+            "label": "中心ベクトル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "cov",
+        "widget": "matrix-picker",
+        "order": 3,
+        "label": "Covariance matrix",
+        "help": "Covariance matrix; when `options.inverted` is true, supply its inverse.",
+        "localized": {
+          "ja": {
+            "label": "共分散行列"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.inverted",
+        "widget": "checkbox",
+        "order": 4,
+        "label": "Covariance is inverted",
+        "help": "`cov` is already the inverse of the covariance matrix. Default `false`.",
+        "localized": {
+          "ja": {
+            "label": "共分散の逆行列を指定",
+            "help": "`cov` が既に共分散行列の逆行列であることを示します。既定は `false` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

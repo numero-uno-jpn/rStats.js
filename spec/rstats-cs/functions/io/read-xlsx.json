@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "FileBytes",
             "description": "- the file's bytes",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,17 +48,41 @@
                 "required": false,
                 "tsType": "number | string",
                 "description": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1",
+                    "message": "options.sheet must be >= 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.sheet must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "range",
@@ -66,17 +90,18 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colNames",
@@ -85,18 +110,19 @@
                 "tsType": "boolean | readonly string[]",
                 "default": true,
                 "description": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "colTypes",
@@ -105,18 +131,19 @@
                 "tsType": "XlsxColType | readonly XlsxColType[]",
                 "default": "guess",
                 "description": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "na",
@@ -124,17 +151,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "trimWs",
@@ -143,18 +171,19 @@
                 "tsType": "boolean",
                 "default": true,
                 "description": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "skip",
@@ -163,18 +192,42 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.skip must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.skip must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nMax",
@@ -182,17 +235,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The most data rows to read (readxl's `n_max`). Default all",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.nMax must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nMax must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "guessMax",
@@ -200,17 +277,41 @@
                 "required": false,
                 "tsType": "number",
                 "description": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.guessMax must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.guessMax must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dates",
@@ -223,19 +324,20 @@
                   "number",
                   "iso"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -263,14 +365,17 @@
   },
   "semantics": {
     "summary": "Reads a sheet of an Excel workbook (`.xlsx`), as readxl's `read_excel` does: the names from the first row\n(repaired as readxl repairs them: \"...3\" for an empty name, \"x...1\", \"x...3\" for a repeated one), the type of each\ncolumn guessed from its first `guessMax` cells (logical, date, numeric, text, the most general found), and each\ncell coerced to its column's type with readxl's warning when it does not fit. Leading empty rows and columns and\ntrailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC\n(readxl's POSIXct), in the workbook's date system (1900 or 1904).\n\nNot read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to\n`readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)",
-    "details": [],
+    "details": [
+      "Names are repaired as readxl repairs them: an empty name becomes \"...3\", and a repeated name gets a suffix such as \"x...1\" and \"x...3\".",
+      "Each column's type is guessed from its first guessMax data cells, choosing the most general of logical, date, numeric and text that is found.",
+      "Leading and trailing empty rows and columns are left out unless range gives the cells; with range, the cells are read as given, empty ones included.",
+      "Dates are date-times in the workbook's date system (1900 or 1904). The old .xls format is not read, formulas give their last computed values, and cell formatting is ignored."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -284,25 +389,461 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "skip is negative, fractional, or Infinity",
+        "message": "skip must be a whole number, 0 or more",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "skip": -1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "nMax is negative or fractional",
+        "message": "nMax must be a whole number, 0 or more",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "nMax": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "guessMax is negative or fractional",
+        "message": "guessMax must be a whole number, 0 or more",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "guessMax": -2
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sheet is a number outside 1 to the number of sheets",
+        "message": "sheet: can't retrieve sheet in position",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "sheet": 3
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "sheet is a name that the workbook does not contain",
+        "message": "sheet: no sheet named",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "sheet": "missing"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "colNames has a different number of names than the sheet has columns",
+        "message": "colNames: the sheet has",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "sheet": "data",
+              "colNames": [
+                "only one"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "colTypes has a different number of types than the sheet has columns",
+        "message": "colTypes: the sheet has",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "sheet": "data",
+              "colTypes": [
+                "text"
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the cells to read exceed 2^27 cells and no smaller range is given",
+        "message": "pass `range` to read a part of the sheet",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "two-sheets.xlsx",
+            {
+              "range": "A1:XFD1048576"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "bytes",
+        "widget": "union-input",
+        "order": 1,
+        "label": "Workbook file",
+        "help": "- the file's bytes",
+        "localized": {
+          "ja": {
+            "label": "ブックファイル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sheet",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Sheet",
+        "help": "The sheet: its name, or its position from 1 (readxl's `sheet`). Default the first, or the one `range` names",
+        "localized": {
+          "ja": {
+            "label": "シート",
+            "help": "シートです。名前、または 1 から数える位置で指定します (readxl の `sheet`)。既定は最初のシート、または `range` が名指しするシートです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.range",
+        "widget": "text-input",
+        "order": 3,
+        "label": "Cell range",
+        "help": "The cells to read, in A1 notation (readxl's `range`): \"B3:E6\", \"Sheet2!A1:C10\". It overrides `skip` and `nMax`;\nthe rows and columns are read as given, empty ones included.",
+        "localized": {
+          "ja": {
+            "label": "セル範囲",
+            "help": "読むセルを A1 形式で指定します (readxl の `range`): \"B3:E6\"、\"Sheet2!A1:C10\"。`skip` と `nMax` より優先されます。行と列は空のものも含め、指定のとおりに読みます。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colNames",
+        "widget": "union-input",
+        "order": 4,
+        "label": "Column names",
+        "help": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
+        "localized": {
+          "ja": {
+            "label": "列名",
+            "help": "`true` (既定): 最初の行が名前です。`false`: 名前なしで、列は \"...1\"、\"...2\"、...になります。文字列の配列: 名前です (列ごとに 1 つ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.colTypes",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Column types",
+        "help": "The type of every column, or one per column (readxl's `col_types`). Default \"guess\"",
+        "localized": {
+          "ja": {
+            "label": "列の型",
+            "help": "すべての列の型、または列ごとの型です (readxl の `col_types`)。既定は \"guess\" です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.na",
+        "widget": "array-input",
+        "order": 6,
+        "label": "Missing value texts",
+        "help": "The texts that are missing values (readxl's `na`), compared with the cell's text as stored. Default [\"\"]",
+        "localized": {
+          "ja": {
+            "label": "欠測値の文字列",
+            "help": "欠測値を表す文字列です (readxl の `na`)。セルに保存されたテキストと比べます。既定は [\"\"] です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.trimWs",
+        "widget": "checkbox",
+        "order": 7,
+        "label": "Trim whitespace",
+        "help": "Drop the blanks around texts and names (readxl's `trim_ws`). Default true",
+        "localized": {
+          "ja": {
+            "label": "空白を取り除く",
+            "help": "テキストと名前の前後の空白を取り除きます (readxl の `trim_ws`)。既定は true です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.skip",
+        "widget": "number-input",
+        "order": 8,
+        "label": "Rows to skip",
+        "help": "The rows to skip before the names (readxl's `skip`); empty rows after them are skipped too. Default 0",
+        "localized": {
+          "ja": {
+            "label": "読み飛ばす行数",
+            "help": "名前の前に読み飛ばす行数です (readxl の `skip`)。その後の空行も読み飛ばします。既定は 0 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.nMax",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Maximum data rows",
+        "help": "The most data rows to read (readxl's `n_max`). Default all",
+        "localized": {
+          "ja": {
+            "label": "データ行数の上限",
+            "help": "読むデータ行数の上限です (readxl の `n_max`)。既定はすべてです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.guessMax",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Rows for type guess",
+        "help": "The data rows the guess of the types looks at (readxl's `guess_max`). Default the smaller of 1000 and `nMax`",
+        "localized": {
+          "ja": {
+            "label": "型推定の行数",
+            "help": "型の推定で見るデータ行の数です (readxl の `guess_max`)。既定は 1000 と `nMax` の小さいほうです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dates",
+        "widget": "select",
+        "order": 11,
+        "label": "Date format",
+        "help": "Date-times as numbers (`\"number\"`, the default: seconds since 1970-01-01 UTC) or strings (`\"iso\"`)",
+        "localized": {
+          "ja": {
+            "label": "日付の形式",
+            "help": "日時を数値 (`\"number\"`、既定: 1970-01-01 UTC からの秒数) か文字列 (`\"iso\"`) で与えます。"
+          }
+        },
+        "choices": [
+          {
+            "value": "number",
+            "help": "Seconds since 1970-01-01 UTC",
+            "localized": {
+              "ja": {
+                "help": "1970-01-01 UTC からの秒数"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "iso",
+            "help": "ISO 8601 date-time strings",
+            "localized": {
+              "ja": {
+                "help": "ISO 8601 形式の日時文字列"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

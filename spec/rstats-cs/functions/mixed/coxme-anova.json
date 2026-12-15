@@ -23,7 +23,10 @@
             "rest": true,
             "tsType": "(CoxmeResult | CoxphFormulaResult)[]",
             "description": "One coxme fit, or several fits.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -31,10 +34,7 @@
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(...fits: (CoxmeResult | CoxphFormulaResult)[]): CoxmeAnovaResult",
@@ -48,14 +48,18 @@
   },
   "semantics": {
     "summary": "Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood\n(no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each\nmodel refitted with the random terms; R refits through the fit's call, which fails for more than one term, log\n3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph } formula fits, from the\nsmallest): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one\nbefore, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a\ncoxph fit).",
-    "details": [],
+    "details": [
+      "With one fit, the table has a NULL row for the null log partial likelihood (no covariates and no random effects), then one row per fixed term, each giving the integrated likelihood of the model with that term added in turn.",
+      "Each model in the single-fit table is refitted with the random terms of the original fit, by re-running the fit's call. This fails when there is more than one fixed term (R's error, log item 3.7).",
+      "Df for a single-fit row is the number of coefficients of that term.",
+      "With several fits, rows follow the order given (the text says from the smallest model, but the order is not checked). Each row gives the log likelihood (integrated for coxme fits) and a likelihood-ratio test against the row before it.",
+      "Df in the several-fit table is the change in degrees of freedom: the integrated df for a coxme fit, and the number of coefficients for a coxph formula fit."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -69,25 +73,110 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "no fit is given",
+        "message": "coxmeAnova needs a fit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": []
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "a single fit is not a coxme fit (for example, a coxph formula fit)",
+        "message": "one fit must be a coxme fit",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "coxph",
+              "args": [
+                "Surv(time, status) ~ x",
+                {
+                  "time": [
+                    5,
+                    3,
+                    8,
+                    1,
+                    9,
+                    4
+                  ],
+                  "status": [
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "x": [
+                    1.2,
+                    0.3,
+                    -0.5,
+                    2,
+                    0.7,
+                    0.1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fits",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Model fits",
+        "help": "One coxme fit, or several fits.",
+        "localized": {
+          "ja": {
+            "label": "当てはめ",
+            "help": "coxme の当てはめ 1 つ、または複数の当てはめです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

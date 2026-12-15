@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "NetmetaResult",
             "description": "Result returned by {@link netmeta}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -48,15 +48,18 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               },
@@ -70,8 +73,13 @@
                   "desirable",
                   "undesirable"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "id": "typescript",
                   "required": "typescript",
@@ -79,8 +87,6 @@
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -108,14 +114,17 @@
   },
   "semantics": {
     "summary": "P-scores (netmeta's `netrank()`, Ruecker and Schwarzer 2015): for each treatment the mean over the others of the\nprobability that it is better, pnorm((TE_j - TE_i) / se_ij) when small values are desirable (default) or\npnorm((TE_i - TE_j) / se_ij) when undesirable.\nEquivalent to `netmeta::netrank()` in R.",
-    "details": [],
+    "details": [
+      "For each treatment the P-score is the mean, over all other treatments, of the probability that it is better than that treatment, computed with pnorm.",
+      "With smallValues 'desirable' (default) the probability for treatments i and j is pnorm((TE_j - TE_i) / se_ij); with 'undesirable' it is pnorm((TE_i - TE_j) / se_ij).",
+      "The result is a record keyed by treatment name, with one P-score per treatment.",
+      "The function is equivalent to netmeta::netrank() in R."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -129,25 +138,162 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known netrank options",
+        "message": "unknown option 'foo' for netrank",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "netmeta",
+              "args": [
+                [
+                  0.5,
+                  0.2,
+                  0.8
+                ],
+                [
+                  0.1,
+                  0.1,
+                  0.1
+                ],
+                [
+                  "A",
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "C",
+                  "C"
+                ],
+                [
+                  "s1",
+                  "s2",
+                  "s3"
+                ]
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Network meta-analysis result",
+        "help": "Result returned by {@link netmeta}.",
+        "localized": {
+          "ja": {
+            "label": "ネットワークメタanalysis結果"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.random",
+        "widget": "checkbox",
+        "order": 2,
+        "label": "Random-effects model",
+        "localized": {
+          "ja": {
+            "label": "ランダム効果モデル"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.smallValues",
+        "widget": "select",
+        "order": 3,
+        "label": "Desirable direction",
+        "localized": {
+          "ja": {
+            "label": "望ましい方向"
+          }
+        },
+        "choices": [
+          {
+            "value": "desirable",
+            "help": "Small effect values are better (default)",
+            "localized": {
+              "ja": {
+                "help": "小さい値ほど望ましい (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "undesirable",
+            "help": "Large effect values are better",
+            "localized": {
+              "ja": {
+                "help": "大きい値ほど望ましい"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "Regression formula for the latent response and predictors.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "data",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "DataFrame",
             "description": "Data frame containing the response and predictor columns.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -69,18 +69,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "Left limit: responses at or below it are left censored at it (default 0; `-Infinity` for none).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "right",
@@ -89,18 +90,19 @@
                 "tsType": "number",
                 "defaultExpression": "Infinity",
                 "description": "Right limit: responses at or above it are right censored at it (default `Infinity`, none).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "dist",
@@ -121,19 +123,20 @@
                   "lognormal",
                   "loglogistic"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -142,18 +145,31 @@
                 "tsType": "number",
                 "default": 4,
                 "description": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same (give one).",
+                "conditional": "dist == \"t\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 3",
+                    "message": "options.df must be >= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "parms",
@@ -161,17 +177,30 @@
                 "required": false,
                 "tsType": "number",
                 "description": "R's name for `df` (tobit and survreg take the degrees of freedom of the t distribution as `parms`).",
+                "conditional": "dist == \"t\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 3",
+                    "message": "options.parms must be >= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -179,17 +208,30 @@
                 "required": false,
                 "tsType": "Sample | string",
                 "description": "Case weights, one per row of `data` (positive), or the name of a column of `data`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.weights must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",
@@ -197,17 +239,18 @@
                 "required": false,
                 "tsType": "Record<string, DesignContrast>",
                 "description": "A contrast per factor of the formula (default treatment contrasts).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "control",
@@ -223,18 +266,19 @@
                     "tsType": "number",
                     "default": 30,
                     "description": "Maximum number of iterations. Default `30`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "relTolerance",
@@ -243,18 +287,19 @@
                     "tsType": "number",
                     "default": 1e-9,
                     "description": "Relative tolerance for convergence. Default `1e-9`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   },
                   {
                     "id": "tolerChol",
@@ -263,32 +308,34 @@
                     "tsType": "number",
                     "default": 1e-10,
                     "description": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
+                    "conditional": "always",
+                    "llmModel": "anthropic/claude-haiku-5.5",
+                    "constraints": [],
                     "provenance": {
+                      "conditional": "llm",
+                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    },
-                    "pending": [
-                      "conditional",
-                      "constraints"
-                    ]
+                    }
                   }
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "options": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "naAction",
@@ -302,19 +349,20 @@
                   "fail",
                   "exclude"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -340,14 +388,18 @@
   },
   "semantics": {
     "summary": "Tobit regression: a linear model for a response censored at a left and/or right limit, fitted by maximum likelihood\nwith {@link survreg} on the response clipped to [left, right]. Equivalent to R's `AER::tobit()`.\n\nA response at or below `left` is left censored at `left`, at or above `right` right censored at `right`. The\nclassical tobit model is the default (left censoring at 0, gaussian errors). `loglik` holds the log-likelihoods of\nthe intercept-only model and of the model (McFadden's R² is `1 - loglik[1] / loglik[0]`), and `chi`, `chiDf`, `chiP`\ntheir likelihood-ratio test.",
-    "details": [],
+    "details": [
+      "Each response is clipped to [left, right] and the clipped response is then fitted by survreg; a response at or below left is left censored and one at or above right is right censored.",
+      "The default left = 0 with right = Infinity gives the classical tobit model; pass -Infinity as left or Infinity as right to drop that limit.",
+      "The limits must satisfy left < right; a NaN limit is rejected.",
+      "The result's counts give the total, left-censored, uncensored and right-censored case numbers.",
+      "The formula must have a response, and offset() terms are not supported."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -361,25 +413,726 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the lower limit is not below the upper limit",
+        "message": "all(left < right) is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                0,
+                1,
+                2
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "left": 1,
+              "right": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the left limit is NaN",
+        "message": "all(left < right) is not TRUE",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                0,
+                1,
+                2
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "left": {
+                "$num": "NaN"
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula has no response on its left-hand side",
+        "message": "the formula must have a response",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "~ x",
+            {
+              "x": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the formula contains an offset() term",
+        "message": "offset() terms are not supported by tobit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x + offset(z)",
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ],
+              "z": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "the response column is not numeric",
+        "message": "the response must be numeric",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "g ~ x",
+            {
+              "g": [
+                "a",
+                "b",
+                "c"
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "an option name is not recognised",
+        "message": "unknown option 'foo' for tobit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                1,
+                2,
+                3
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "naAction is \"fail\" and a model variable has a missing value",
+        "message": "missing values in object",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            "y ~ x",
+            {
+              "y": [
+                1,
+                {
+                  "$num": "NaN"
+                },
+                3
+              ],
+              "x": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "naAction": "fail"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "formula",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Model formula",
+        "help": "Regression formula for the latent response and predictors.",
+        "localized": {
+          "ja": {
+            "label": "モデルの式"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "data",
+        "widget": "data-frame-picker",
+        "order": 2,
+        "label": "Data",
+        "help": "Data frame containing the response and predictor columns.",
+        "localized": {
+          "ja": {
+            "label": "データ"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.left",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Left limit",
+        "help": "Left limit: responses at or below it are left censored at it (default 0; `-Infinity` for none).",
+        "localized": {
+          "ja": {
+            "label": "左限界",
+            "help": "左の限界です: これ以下の応答はそこで左打ち切りになります (既定は 0、なしは `-Infinity`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.right",
+        "widget": "number-input",
+        "order": 4,
+        "label": "Right limit",
+        "help": "Right limit: responses at or above it are right censored at it (default `Infinity`, none).",
+        "localized": {
+          "ja": {
+            "label": "右限界",
+            "help": "右の限界です: これ以上の応答はそこで右打ち切りになります (既定は `Infinity`、なし)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.dist",
+        "widget": "select",
+        "order": 5,
+        "label": "Error distribution",
+        "help": "The error distribution (survreg's): `\"gaussian\"` (default, the classical tobit model), `\"logistic\"`, `\"t\"`,\n`\"extreme\"`, or one for positive responses (`\"weibull\"`, `\"exponential\"`, `\"rayleigh\"`, `\"lognormal\"` /\n`\"loggaussian\"`, `\"loglogistic\"`), where the limits are on the scale of the response.",
+        "localized": {
+          "ja": {
+            "label": "誤差分布",
+            "help": "誤差分布です (survreg のもの): `\"gaussian\"` (既定、古典的な tobit モデル)、`\"logistic\"`、`\"t\"`、`\"extreme\"`、または正の応答用のもの (`\"weibull\"`、`\"exponential\"`、`\"rayleigh\"`、`\"lognormal\"` / `\"loggaussian\"`、`\"loglogistic\"`) で、後者では限界は応答の尺度で指定します。"
+          }
+        },
+        "choices": [
+          {
+            "value": "t",
+            "help": "Student t errors with the degrees of freedom df",
+            "localized": {
+              "ja": {
+                "help": "自由度 df の t 分布の誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "weibull",
+            "help": "Weibull errors for positive responses",
+            "localized": {
+              "ja": {
+                "help": "正の応答用の Weibull 誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "gaussian",
+            "help": "Normal errors; the classical tobit model (default)",
+            "localized": {
+              "ja": {
+                "help": "正規誤差です。古典的な tobit モデル (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "extreme",
+            "help": "Extreme value errors",
+            "localized": {
+              "ja": {
+                "help": "極値誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "logistic",
+            "help": "Logistic errors",
+            "localized": {
+              "ja": {
+                "help": "ロジスティック誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exponential",
+            "help": "Exponential errors for positive responses",
+            "localized": {
+              "ja": {
+                "help": "正の応答用の指数誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "rayleigh",
+            "help": "Rayleigh errors for positive responses",
+            "localized": {
+              "ja": {
+                "help": "正の応答用のレイリー誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loggaussian",
+            "help": "Log-normal errors, same as lognormal",
+            "localized": {
+              "ja": {
+                "help": "対数正規誤差 (lognormal と同じ)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "lognormal",
+            "help": "Log-normal errors for positive responses",
+            "localized": {
+              "ja": {
+                "help": "正の応答用の対数正規誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "loglogistic",
+            "help": "Log-logistic errors for positive responses",
+            "localized": {
+              "ja": {
+                "help": "正の応答用の対数ロジスティック誤差"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Degrees of freedom",
+        "help": "Degrees of freedom of the t distribution (default 4, at least 3); `parms` is the same (give one).",
+        "localized": {
+          "ja": {
+            "label": "自由度",
+            "help": "t 分布の自由度です (既定は 4、3 以上)。`parms` も同じです (どちらか一方を渡します)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.parms",
+        "widget": "number-input",
+        "order": 7,
+        "label": "Degrees of freedom (parms)",
+        "help": "R's name for `df` (tobit and survreg take the degrees of freedom of the t distribution as `parms`).",
+        "localized": {
+          "ja": {
+            "label": "自由度 (parms)",
+            "help": "`df` の R での名前です (tobit と survreg は t 分布の自由度を `parms` で受けます)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.weights",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Case weights",
+        "help": "Case weights, one per row of `data` (positive), or the name of a column of `data`.",
+        "localized": {
+          "ja": {
+            "label": "ケースの重み",
+            "help": "ケースの重みで、`data` の行ごとに 1 つ (正)、または `data` の列名です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.contrasts",
+        "widget": "record-input",
+        "order": 9,
+        "label": "Factor contrasts",
+        "help": "A contrast per factor of the formula (default treatment contrasts).",
+        "localized": {
+          "ja": {
+            "label": "因子のコントラスト",
+            "help": "式の各因子に対するコントラストです (既定は処理コントラスト)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control",
+        "widget": "group",
+        "order": 10,
+        "label": "Iteration control",
+        "help": "Iteration control, as {@link survreg}'s.",
+        "localized": {
+          "ja": {
+            "label": "反復制御",
+            "help": "反復の制御で、{@link survreg} のものと同じです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.maxiter",
+        "widget": "number-input",
+        "order": 11,
+        "label": "Maximum iterations",
+        "help": "Maximum number of iterations. Default `30`.",
+        "localized": {
+          "ja": {
+            "label": "最大反復回数",
+            "help": "反復の最大回数です。既定は `30` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.relTolerance",
+        "widget": "number-input",
+        "order": 12,
+        "label": "Relative tolerance",
+        "help": "Relative tolerance for convergence. Default `1e-9`.",
+        "localized": {
+          "ja": {
+            "label": "相対許容誤差",
+            "help": "収束の相対許容誤差です。既定は `1e-9` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.control.tolerChol",
+        "widget": "number-input",
+        "order": 13,
+        "label": "Cholesky tolerance",
+        "help": "Tolerance for the Cholesky decomposition of the information matrix. Default `1e-10`.",
+        "localized": {
+          "ja": {
+            "label": "Cholesky 許容誤差",
+            "help": "情報行列の Cholesky 分解の許容誤差です。既定は `1e-10` です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 14,
+        "label": "Missing values",
+        "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
+        "localized": {
+          "ja": {
+            "label": "欠測値の扱い",
+            "help": "モデルの変数に欠測値 (NaN、データフレームでは null) のある行の扱いです。`\"omit\"` (既定) はその行を除きます。`\"exclude\"` はその行を除いたうえで、取り出しの関数の行ごとの出力 (残差、当てはめ値、影響の指標、新しいデータなしの予測) のその行に NaN を詰めます。`\"fail\"` は \"missing values in object\" のエラーにします。R の `na.action = na.omit`、`na.exclude`、`na.fail` です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Drop rows with missing values (default)",
+            "localized": {
+              "ja": {
+                "help": "欠測値のある行を除く (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Throw an error on missing values",
+            "localized": {
+              "ja": {
+                "help": "欠測値があるとエラーにする"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "exclude",
+            "help": "Drop rows and pad row outputs with NaN",
+            "localized": {
+              "ja": {
+                "help": "行を除き、行ごとの出力に NaN を詰める"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

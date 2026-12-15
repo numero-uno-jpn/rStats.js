@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "EmmGrid",
             "description": "A grid from {@link refGrid }, {@link emmeans}, {@link contrast}, {@link emtrends} or {@link regrid}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -49,17 +49,30 @@
                 "required": false,
                 "tsType": "boolean | readonly [boolean, boolean]",
                 "description": "[intervals, tests] (one value for both). Defaults: intervals for means, tests for contrasts.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == true or value == false",
+                    "message": "options.infer must be one of true, false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "level",
@@ -68,18 +81,31 @@
                 "tsType": "number",
                 "default": 0.95,
                 "description": "The confidence level. Default 0.95.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.level must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "adjust",
@@ -87,17 +113,30 @@
                 "required": false,
                 "tsType": "string",
                 "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"tukey\" or value == \"scheffe\" or value == \"sidak\" or value == \"bonferroni\" or value == \"dunnettx\" or value == \"mvt\" or value == \"none\" or value == \"holm\" or value == \"hochberg\" or value == \"hommel\" or value == \"BH\" or value == \"BY\" or value == \"fdr\"",
+                    "message": "options.adjust must be one of \"tukey\", \"scheffe\", \"sidak\", \"bonferroni\", \"dunnettx\", \"mvt\", \"none\", \"holm\", \"hochberg\", \"hommel\", \"BH\", \"BY\", \"fdr\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "by",
@@ -105,17 +144,18 @@
                 "required": false,
                 "tsType": "null | readonly string[] | string",
                 "description": "The `by` variables of the families (null: one family). Default: the grid's.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -127,18 +167,19 @@
                   "link",
                   "response"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "null",
@@ -147,18 +188,19 @@
                 "tsType": "number | readonly number[]",
                 "default": 0,
                 "description": "The null value(s) on the linear-predictor scale. Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "side",
@@ -167,18 +209,31 @@
                 "tsType": "\"!=\" | \"+\" | \"-\" | \"<\" | \"=\" | \">\" | \"both\" | \"equivalence\" | \"left\" | \"noninferiority\" | \"nonsuperiority\" | \"right\" | \"two-sided\" | -1 | 0 | 1 | 2",
                 "default": 0,
                 "description": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"!=\" or value == \"+\" or value == \"-\" or value == \"<\" or value == \"=\" or value == \">\" or value == \"both\" or value == \"equivalence\" or value == \"left\" or value == \"noninferiority\" or value == \"nonsuperiority\" or value == \"right\" or value == \"two-sided\" or value == -1 or value == 0 or value == 1 or value == 2",
+                    "message": "options.side must be one of \"!=\", \"+\", \"-\", \"<\", \"=\", \">\", \"both\", \"equivalence\", \"left\", \"noninferiority\", \"nonsuperiority\", \"right\", \"two-sided\", -1, 0, 1, 2",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "delta",
@@ -187,18 +242,19 @@
                 "tsType": "number",
                 "default": 0,
                 "description": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is taken as |δ| (as R).",
+                "conditional": "side == 0 or side == 1 or side == -1 or side == \"equivalence\" or side == \"noninferiority\" or side == \"nonsuperiority\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -206,17 +262,18 @@
                 "required": false,
                 "tsType": "number",
                 "description": "A fixed df for every row (Infinity for asymptotic results).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "crossAdjust",
@@ -224,17 +281,30 @@
                 "required": false,
                 "tsType": "string",
                 "description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"holm\" or value == \"hochberg\" or value == \"hommel\" or value == \"bonferroni\" or value == \"BH\" or value == \"BY\" or value == \"fdr\" or value == \"none\" or value == \"sidak\"",
+                    "message": "options.crossAdjust must be one of \"holm\", \"hochberg\", \"hommel\", \"bonferroni\", \"BH\", \"BY\", \"fdr\", \"none\", \"sidak\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "biasAdjust",
@@ -242,17 +312,18 @@
                 "required": false,
                 "tsType": "boolean",
                 "description": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the\nlimits on the linear-predictor scale (the tests are unchanged). σ is `sigma`, else the grid's (the fit's residual\nSD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the\ngrid's `biasAdjust`, else false.",
+                "conditional": "type == \"response\"",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sigma",
@@ -260,17 +331,18 @@
                 "required": false,
                 "tsType": "number | readonly number[]",
                 "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+                "conditional": "biasAdjust == true",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -296,14 +368,18 @@
   },
   "semantics": {
     "summary": "The summary of a grid: one row per row of the grid with the estimate (back-transformed with `type: \"response\"`),\nits standard error, df, confidence interval and/or test, as R's `summary(emm, infer, level, adjust, type, null,\nside)` (columns named as R's). Adjustments apply within each `by` group. Intervals are computed on the\nlinear-predictor scale and back-transformed; tests stay on that scale. Equivalent to `emmeans::summary.emmGrid()` in R.",
-    "details": [],
+    "details": [
+      "Each row of the grid gives one line of the summary, with the estimate, its standard error, df, and the interval and/or test requested by infer.",
+      "Adjustments (adjust) are applied within each by group; crossAdjust applies an adjustment across by groups of equal size.",
+      "Intervals are computed on the linear-predictor scale and then back-transformed when type is response; tests stay on the linear-predictor scale.",
+      "The default for infer is intervals for means and tests for contrasts; the default level is 0.95, null is 0 and side is 0 (two-sided).",
+      "With biasAdjust, sigma (or the grid's sigma, e.g. the residual SD of an lm, lmer or gaussian glm fit) is used; without a valid sigma the adjustment is skipped with R's warning."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -317,25 +393,389 @@
     ]
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name is not one of the known emmSummary options",
+        "message": "unknown option 'foo' for emmSummary",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "emmeans",
+              "args": [
+                {
+                  "$call": "lm",
+                  "args": [
+                    "y ~ g",
+                    {
+                      "y": [
+                        5,
+                        7,
+                        6,
+                        9,
+                        11,
+                        10
+                      ],
+                      "g": [
+                        "a",
+                        "a",
+                        "b",
+                        "b",
+                        "c",
+                        "c"
+                      ]
+                    }
+                  ]
+                },
+                "g"
+              ]
+            },
+            {
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "grid",
+        "widget": "object-editor",
+        "order": 1,
+        "label": "Reference grid",
+        "help": "A grid from {@link refGrid }, {@link emmeans}, {@link contrast}, {@link emtrends} or {@link regrid}.",
+        "localized": {
+          "ja": {
+            "label": "参照グリッド",
+            "help": "{@link refGrid}、{@link emmeans}、{@link contrast}、{@link emtrends}、{@link regrid} によるグリッドです。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.infer",
+        "widget": "union-input",
+        "order": 2,
+        "label": "Intervals and tests",
+        "help": "[intervals, tests] (one value for both). Defaults: intervals for means, tests for contrasts.",
+        "localized": {
+          "ja": {
+            "label": "区間と検定",
+            "help": "[区間, 検定] (両方に 1 つの値)。既定: 平均には区間、対比には検定。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.level",
+        "widget": "number-input",
+        "order": 3,
+        "label": "Confidence level",
+        "help": "The confidence level. Default 0.95.",
+        "localized": {
+          "ja": {
+            "label": "信頼水準",
+            "help": "信頼水準です。既定値は 0.95 です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.adjust",
+        "widget": "text-input",
+        "order": 4,
+        "label": "Multiplicity adjustment",
+        "help": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+        "localized": {
+          "ja": {
+            "label": "多重性の調整",
+            "help": "多重性の調整です: tukey、scheffe、sidak、bonferroni、dunnettx、mvt、none、holm、hochberg、hommel、BH、BY、fdr。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.by",
+        "widget": "union-input",
+        "order": 5,
+        "label": "Adjustment families",
+        "help": "The `by` variables of the families (null: one family). Default: the grid's.",
+        "localized": {
+          "ja": {
+            "label": "調整の族",
+            "help": "族ごとの `by` の変数です (null の場合は 1 つの族)。既定: グリッドのもの。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.type",
+        "widget": "select",
+        "order": 6,
+        "label": "Estimate scale",
+        "help": "\"response\" back-transforms (the link and the response transformation); \"link\" does not.",
+        "localized": {
+          "ja": {
+            "label": "推定値の尺度",
+            "help": "\"response\" は逆変換を行います (リンクと応答の変換)。\"link\" は行いません。"
+          }
+        },
+        "choices": [
+          {
+            "value": "link",
+            "help": "Estimates on the linear-predictor scale, not back-transformed.",
+            "localized": {
+              "ja": {
+                "help": "線形予測子の尺度のままで、逆変換しません。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "response",
+            "help": "Back-transforms estimates to the response scale.",
+            "localized": {
+              "ja": {
+                "help": "推定値を応答の尺度に逆変換します。"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.null",
+        "widget": "union-input",
+        "order": 7,
+        "label": "Null value",
+        "help": "The null value(s) on the linear-predictor scale. Default 0.",
+        "localized": {
+          "ja": {
+            "label": "帰無値",
+            "help": "線形予測子の尺度での帰無値です。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.side",
+        "widget": "select",
+        "order": 8,
+        "label": "Test direction",
+        "help": "-1 (left-tailed: \"<\", \"-\", \"left\", \"nonsuperiority\"), 0 (two-sided: 2, \"=\", \"!=\", \"two-sided\", \"both\",\n\"equivalence\") or 1 (right-tailed: \">\", \"+\", \"right\", \"noninferiority\"). Default 0.",
+        "localized": {
+          "ja": {
+            "label": "検定の方向",
+            "help": "-1 (左側: \"<\"、\"-\"、\"left\"、\"nonsuperiority\")、0 (両側: 2、\"=\"、\"!=\"、\"two-sided\"、\"both\"、\n\"equivalence\")、1 (右側: \">\"、\"+\"、\"right\"、\"noninferiority\")。既定は 0。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.delta",
+        "widget": "number-input",
+        "order": 9,
+        "label": "Equivalence margin",
+        "help": "The threshold δ of equivalence (side 0), non-inferiority (side 1) and non-superiority (side −1) tests, on the\nlinear-predictor scale (R's `delta`). Default 0 (the ordinary tests). A negative value is taken as |δ| (as R).",
+        "localized": {
+          "ja": {
+            "label": "同等性の閾値",
+            "help": "同等性 (side 0)・非劣性 (side 1)・非優越性 (side −1) の検定の閾値 δ で、\n線形予測子の尺度で与えます (R の `delta`)。既定は 0 (通常の検定)。負の値は |δ| とみなします (R と同じ)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.df",
+        "widget": "number-input",
+        "order": 10,
+        "label": "Fixed degrees of freedom",
+        "help": "A fixed df for every row (Infinity for asymptotic results).",
+        "localized": {
+          "ja": {
+            "label": "固定の自由度",
+            "help": "すべての行に使う固定の自由度です (漸近的な結果では Infinity)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.crossAdjust",
+        "widget": "text-input",
+        "order": 11,
+        "label": "Cross-family adjustment",
+        "help": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
+        "localized": {
+          "ja": {
+            "label": "族間の調整",
+            "help": "同じ大きさの `by` の群にまたがる調整です: pAdjust の方法のいずれか、または \"sidak\"。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.biasAdjust",
+        "widget": "checkbox",
+        "order": 12,
+        "label": "Bias adjustment",
+        "help": "Adjust back-transformed estimates (`type: \"response\"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h\nthe inverse transformation, its SE |h'(η) + h'''(η) σ²/2| × SE and the interval limits the same function of the\nlimits on the linear-predictor scale (the tests are unchanged). σ is `sigma`, else the grid's (the fit's residual\nSD for lm, lmer and gaussian glm fits); without a valid σ the adjustment is skipped with R's warning. Default: the\ngrid's `biasAdjust`, else false.",
+        "localized": {
+          "ja": {
+            "label": "偏りの補正",
+            "help": "逆変換した推定値 (`type: \"response\"`) の偏りを補正します (R の `bias.adjust`): h を逆変換として h(η) + h''(η) σ²/2、\nその SE は |h'(η) + h'''(η) σ²/2| × SE、区間の限界は線形予測子の尺度の限界に同じ関数を適用したものです (検定は\n変わりません)。σ は `sigma`、なければグリッドのもの (lm、lmer、gaussian の glm の当てはめでは残差の\nSD) です。有効な σ が無いときは、R の警告を出して補正しません。既定はグリッドの `biasAdjust`、なければ false です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.sigma",
+        "widget": "union-input",
+        "order": 13,
+        "label": "Error SD",
+        "help": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
+        "localized": {
+          "ja": {
+            "label": "誤差の SD",
+            "help": "偏りの補正に使う誤差の SD σ です。1 つの値、または行ごとの値 (繰り返して使います) です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

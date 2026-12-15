@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "CumincResult",
             "description": "Result of {@link cuminc}.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "times",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "readonly number[]",
             "description": "Evaluation times.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CumincResult, times: readonly number[]): TimepointsResult",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "Evaluate cumulative-incidence curves at requested times. Equivalent to `cmprsk::timepoints()` in R.\nAt a requested time the last corner at or before it is used; values before zero or after a\ngroup's final follow-up are NaN.",
-    "details": [],
+    "details": [
+      "The result has one row per curve and one column per sorted unique requested time.",
+      "At each requested time the value is taken from the last corner of the curve at or before that time.",
+      "Values before time zero, or after a group's final follow-up time, are NaN.",
+      "The times argument is passed through naNumbers before evaluation, so entries that are not numbers are treated as NaN."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,23 +91,66 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Cumulative incidence fit",
+        "help": "Result of {@link cuminc}.",
+        "localized": {
+          "ja": {
+            "label": "累積発生率の結果",
+            "help": "{@link cuminc} の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "times",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Evaluation times",
+        "help": "Evaluation times.",
+        "localized": {
+          "ja": {
+            "label": "評価時刻",
+            "help": "評価する時刻です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "object",
             "description": "A fitted model (its field `naAction`).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "values",
@@ -41,17 +41,17 @@
             "required": true,
             "tsType": "ArrayLike<T>",
             "description": "One value (or one row) per row used in the fit.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "<T>(fit: object, values: ArrayLike<T>): (T | null | number)[]",
@@ -65,14 +65,17 @@
   },
   "semantics": {
     "summary": "Pads a per-row output of a fit with missing values at the input rows that the fit left out, when the fit was made\nwith `naAction: \"exclude\"`; otherwise returns the values as they are (a copy). A vector gets NaN, an array of rows\na row of NaN (of the width of the first row), an array of strings or labels `null`. Values whose length is not the\nnumber of rows used are returned unchanged. Equivalent to R's `naresid()`.",
-    "details": [],
+    "details": [
+      "The function pads only when the fit was made with `naAction: \"exclude\"`; otherwise it returns a copy of `values` unchanged.",
+      "Padding uses NaN for a numeric vector, a row of NaN (of the width of the first row) for an array of rows, and `null` for an array of strings or labels.",
+      "If the length of `values` is not the number of rows used in the fit, the values are returned unchanged and no padding is applied.",
+      "The result has one entry per input row, so the missing entries fall at the positions of the rows the fit excluded."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "typescript-type",
@@ -88,23 +91,66 @@
   "errors": {
     "conditions": [],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
       "warnings"
     ]
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "fit",
+        "widget": "model-result-picker",
+        "order": 1,
+        "label": "Fitted model",
+        "help": "A fitted model (its field `naAction`).",
+        "localized": {
+          "ja": {
+            "label": "当てはめモデル",
+            "help": "当てはめたモデル (そのフィールド `naAction`)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "values",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Values per row",
+        "help": "One value (or one row) per row used in the fit.",
+        "localized": {
+          "ja": {
+            "label": "行ごとの値",
+            "help": "当てはめで使った行ごとに 1 つの値 (または行)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {
