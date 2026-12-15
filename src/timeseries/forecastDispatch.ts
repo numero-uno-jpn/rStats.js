@@ -80,15 +80,38 @@ export interface ForecastOutput {
 }
 
 /**
+ * Options for an STL decomposition with a fitted model for the seasonally adjusted series.
+ * @category Time series
+ */
+export interface StlmOptions {
+  /** Seasonal period of the input series; must exceed 1. */
+  frequency: number;
+  /** Model used for the seasonally adjusted series. */
+  method?: "ets" | "arima";
+  /** ETS model specification when `method` is `ets`. */
+  etsModel?: string;
+  /** Seasonal smoothing window, or `"periodic"` for a fixed seasonal pattern. */
+  sWindow?: number | "periodic";
+  /** Whether robust STL decomposition is used. */
+  robust?: boolean;
+  /** Box-Cox transformation parameter; omitted means no transformation. */
+  lambda?: number;
+  /** Whether to apply bias adjustment when back-transforming fitted values. */
+  biasadj?: boolean;
+}
+
+/**
  * STL decomposition with a model of the seasonally adjusted series (forecast's `stlm()`): mstl of the series (Box-Cox
  * transformed with `lambda`), then `ets(adjusted, etsModel)` (default "ZZN") or, with `method: "arima"`,
  * `auto.arima(adjusted, seasonal = FALSE)` (log 93: R's model has no seasonal part). A frequency of 1 or below, or a
  * series of two periods or less, is an error (as R's).
  * Equivalent to `forecast::stlm()` in R.
  *
+ * @param y Seasonal time-series observations to decompose and model.
+ * @param options Seasonal period and STL, ETS/ARIMA, and Box-Cox settings.
  * @category Time series
  */
-export function stlm(y: readonly number[], options: { frequency: number; method?: "ets" | "arima"; etsModel?: string; sWindow?: number | "periodic"; robust?: boolean; lambda?: number; biasadj?: boolean }): StlmResult {
+export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   checkOptions(options, STLM_KEYS, "stlm"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
