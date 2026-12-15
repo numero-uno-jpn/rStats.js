@@ -913,3 +913,10 @@ main への統合、merge、PR 作成は行わない。
 - これらの commit に対する push workflow run は照会時点で返らず、metadata 再生成後の help coverage 件数は未確認。
 
 - `examples/ui-generated-app/README.md` を更新し、LMM / GLMM の推定・比較フォーム、multi-fit picker、実際の integration / Chromium test を利用者向けに記載。以前の「比較フォームは未追加」という古い記述を除去した。commit `2301122`。
+
+
+## 2026-12-15 — mixed-model integration test: first CI feedback
+
+- Workflow run `49428435805` (commit `b54ee92`) で TypeScript typecheck は成功し、Vitest は 64 tests 中 63 成功。LMM / GLMM の実 fit と comparison は両方成功した。
+- 失敗は multi-fit adapter の custom validity message の先頭大文字 `At` に対して test が小文字 `at` を期待していた assertion のみ。adapter の挙動不良ではない。
+- assertion を実際のメッセージに合わせて修正: commit `0647d59`。workflow run `49428606529` で再検証中。Chromium browser test はこの時点では未実行。
