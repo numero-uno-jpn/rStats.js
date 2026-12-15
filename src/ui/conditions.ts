@@ -65,10 +65,17 @@ function tokenize(source: string): Token[] {
   return tokens;
 }
 
-function readContextValue(name: string, context: UiConditionContext): unknown {
-  if (name === "overload") return context.overload;
+function lookupContextValue(
+  name: string,
+  context: UiConditionContext,
+): { readonly found: boolean; readonly value: unknown } {
+  if (name === "overload") {
+    return { found: context.overload !== undefined, value: context.overload };
+  }
   if (context.values) {
-    if (Object.hasOwn(context.values, name)) return context.values[name];
+    if (Object.hasOwn(context.values, name)) {
+      return { found: true, value: context.values[name] };
+    }
     let current: unknown = context.values;
     let found = true;
     for (const part of name.split(".")) {
@@ -78,11 +85,17 @@ function readContextValue(name: string, context: UiConditionContext): unknown {
       }
       current = (current as Record<string, unknown>)[part];
     }
-    if (found) return current;
+    if (found) return { found: true, value: current };
   }
-  if (context.identifiers?.includes(name)) return undefined;
-  if (context.literals?.includes(name)) return name;
-  throw new ReferenceError("Unknown UI condition identifier: " + name);
+  if (context.identifiers?.includes(name)) return { found: true, value: undefined };
+  if (context.literals?.includes(name)) return { found: true, value: name };
+  return { found: false, value: undefined };
+}
+
+function readContextValue(name: string, context: UiConditionContext): unknown {
+  const result = lookupContextValue(name, context);
+  if (!result.found) throw new ReferenceError("Unknown UI condition identifier: " + name);
+  return result.value;
 }
 
 function compareOrderedValues(
@@ -148,6 +161,21 @@ export function evaluateUiCondition(
       return token.value === "-" ? -next.value : next.value;
     }
     if (token.kind !== "identifier") throw new SyntaxError("Expected a value in UI condition.");
+    if (peek()?.kind === "punctuation" && peek()?.value === "(") {
+      if (token.value !== "exists" && token.value !== "length") {
+        throw new SyntaxError("Unknown UI condition function: " + token.value);
+      }
+      expectPunctuation("(");
+      const argument = take();
+      if (argument.kind !== "identifier") {
+        throw new SyntaxError(token.value + "() requires one identifier or dotted path.");
+      }
+      expectPunctuation(")");
+      if (token.value === "exists") return lookupContextValue(argument.value, context).found;
+      const value = readContextValue(argument.value, context);
+      if (typeof value === "string" || Array.isArray(value)) return value.length;
+      throw new TypeError("length() requires a string or array value.");
+    }
     if (token.value === "true") return true;
     if (token.value === "false") return false;
     if (token.value === "null") return null;
