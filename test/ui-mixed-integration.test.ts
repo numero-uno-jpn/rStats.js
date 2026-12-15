@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { glmer, glmerAnova, lmer, lmerAnova, type GlmerResult, type LmerResult, type LmerCompareTable } from "../src/entries/mixed.js";
-import { invokeUiFunction } from "../src/ui/arguments.js";
+import { buildFunctionArguments, invokeUiFunction } from "../src/ui/arguments.js";
 import type { ResolvedUiDefinition } from "../src/ui/types.js";
 import type { UiWidgetAdapter } from "../src/ui/domRenderer.js";
 import { createModelResultMultiPickerAdapter } from "../examples/ui-generated-app/model-multi-adapter.js";
@@ -128,6 +128,72 @@ describe("generated mixed-model comparison workflow", () => {
     expect(invoked.value.Chisq.slice(1).every(Number.isFinite)).toBe(true);
     expect(invoked.value.pValue.slice(1).every((p) => Number.isFinite(p) && p >= 0 && p <= 1)).toBe(true);
   }, 120_000);
+
+  it("accepts explicit undefined for optional properties in adapted result and options objects", () => {
+    const definition: ResolvedUiDefinition = {
+      functionId: "test.optional-undefined",
+      name: "optionalUndefined",
+      description: "",
+      areas: ["mixed"],
+      uiRole: "analysis",
+      overloadId: "objects",
+      overloadIds: ["objects"],
+      signature: "optionalUndefined(fits, options)",
+      returnType: "void",
+      parameters: [
+        {
+          name: "fits",
+          position: 1,
+          required: true,
+          rest: false,
+          typeText: "readonly Fit[]",
+          shape: {
+            kind: "array",
+            text: "readonly Fit[]",
+            element: {
+              kind: "object",
+              text: "Fit",
+              properties: [
+                { name: "formula", optional: false, type: { kind: "string", text: "string" } },
+                { name: "optionalValue", optional: true, type: { kind: "boolean", text: "boolean" } },
+              ],
+            },
+          },
+        },
+        {
+          name: "options",
+          position: 2,
+          required: false,
+          rest: false,
+          typeText: "Options | undefined",
+          shape: {
+            kind: "object",
+            text: "Options",
+            properties: [
+              { name: "refit", optional: true, type: { kind: "boolean", text: "boolean" } },
+              {
+                name: "names",
+                optional: true,
+                type: {
+                  kind: "array",
+                  text: "readonly string[]",
+                  element: { kind: "string", text: "string" },
+                },
+              },
+            ],
+          },
+        },
+      ],
+      controls: [],
+      initialValues: {},
+    };
+    const fits = [{ formula: "y ~ x", optionalValue: undefined }];
+    const options = { refit: undefined, names: ["small"] };
+    const result = buildFunctionArguments(definition, { fits, options });
+
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.args).toEqual([fits, options]);
+  });
 
   it("exercises multi-fit selection, minimum validity, identity and emitted overload value", () => {
     const first = {};
