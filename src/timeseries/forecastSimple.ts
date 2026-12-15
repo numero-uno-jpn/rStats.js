@@ -150,8 +150,7 @@ interface StlfOptions {
 interface SimpleForecastOptions {
   /** Number of future observations to forecast. Default 10. */
   h?: number;
-  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. * @param y Numeric time-series observations.
- * @param options See {@link RwfOptions}.
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95].
  *
  */
   level?: readonly number[];
@@ -387,8 +386,7 @@ interface TslmOptions {
   frequency?: number;
   /** Include a linear time trend. Default true. */
   trend?: boolean;
-  /** Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data. * @param y Numeric time-series observations.
- * @param options See {@link ThetafOptions}.
+  /** Include seasonal indicator variables when frequency exceeds 1. Default true for seasonal data.
  */
   season?: boolean;
 }
