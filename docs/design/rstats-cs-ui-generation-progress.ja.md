@@ -1411,3 +1411,11 @@ main への統合、merge、PR 作成は行わない。
 - Documented multivariate-normal integration bounds, t degrees of freedom, tail and log-probability options, distribution parameters, and the random-generation inputs for Smirnov and Wishart statistics.
 - Added help to `distSummary` for its distribution catalog name and named parameter record, and to `rkumar` for sample size and shape parameters.
 - No probability formulas, random-number streams, or sampling algorithms changed.
+
+
+## 2026-12-15 — linear algebra and special-function help
+
+- Added input descriptions to LU factorization, PCA via `prcomp`, matrix multiplication and elementwise operations, outer products, transpose / diagonal helpers, row and column binding, matrix construction, Kronecker products, and sequence generation.
+- Documented incomplete-gamma evaluation, inverse error functions, and ordered permutations.
+- Added random-generator parameter help for Kumaraswamy and Wishart draws.
+- No linear-algebra factorization, numerical special-function approximation, or random stream implementation changed.

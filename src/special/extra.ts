@@ -52,6 +52,8 @@ export interface GammaincResult {
  * gammainc(2, 3).lower; // 0.6466471676338731 (2 - 10 e^-2)
  * ```
  *
+ * @param x Nonnegative argument at which to evaluate the incomplete gamma function.
+ * @param a Positive shape parameter of the gamma function.
  * @category Special functions
  */
 export function gammainc(x: number, a: number): GammaincResult {
@@ -122,6 +124,7 @@ function smallTail(x: number, a: number, lower: boolean): [number, number] {
  * erfcinv(1e-20);  // 6.601580622355143
  * ```
  *
+ * @param z Value in [0, 2] whose complementary-error-function inverse is returned.
  * @category Special functions
  */
 export function erfcinv(z: number): number {
@@ -142,6 +145,7 @@ export function erfcinv(z: number): number {
  * erfinv(0.5); // 0.4769362762044699
  * ```
  *
+ * @param y Value in [-1, 1] whose error-function inverse is returned.
  * @category Special functions
  */
 export function erfinv(y: number): number {
@@ -170,6 +174,8 @@ export function erfinv(y: number): number {
  * perm(5, 2); // 20
  * ```
  *
+ * @param n Number of available items.
+ * @param k Number of items selected in order.
  * @category Special functions
  */
 export function perm(n: number, k: number): number {

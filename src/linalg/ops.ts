@@ -63,6 +63,8 @@ function checkRows(x: readonly (readonly number[])[]): number
  * matMul([1, 2, 3], [4, 5, 6]);         // [[32]]
  * ```
  *
+ * @param x Left vector or matrix operand.
+ * @param y Right vector or matrix operand; its dimensions must be conformable with `x`.
  * @category Linear algebra
  */
 export function matMul(x: Operand, y: Operand): number[][]
@@ -184,6 +186,8 @@ function elementwise(x: Operand, y: Operand, f: (a: number, b: number) => number
  * add([1, 2, 3], 2);             // [3, 4, 5]
  * ```
  *
+ * @param x Left scalar, vector, or matrix operand.
+ * @param y Right scalar, vector, or matrix operand.
  * @category Linear algebra
  */
 export function add(x: Operand, y: Operand): number[] | number[][]
@@ -203,6 +207,8 @@ export function add(x: Operand, y: Operand): number[] | number[][]
  * subtract([1, 2, 3], 2);             // [-1, 0, 1]
  * ```
  *
+ * @param x Left scalar, vector, or matrix operand.
+ * @param y Right scalar, vector, or matrix operand.
  * @category Linear algebra
  */
 export function subtract(x: Operand, y: Operand): number[] | number[][]
@@ -222,6 +228,8 @@ export function subtract(x: Operand, y: Operand): number[] | number[][]
  * multiply([1, 2, 3], 2);             // [2, 4, 6]
  * ```
  *
+ * @param x Left scalar, vector, or matrix operand.
+ * @param y Right scalar, vector, or matrix operand.
  * @category Linear algebra
  */
 export function multiply(x: Operand, y: Operand): number[] | number[][]
@@ -241,6 +249,8 @@ export function multiply(x: Operand, y: Operand): number[] | number[][]
  * divide([1, 2, 3], 2);             // [0.5, 1, 1.5]
  * ```
  *
+ * @param x Numerator scalar, vector, or matrix operand.
+ * @param y Denominator scalar, vector, or matrix operand.
  * @category Linear algebra
  */
 export function divide(x: Operand, y: Operand): number[] | number[][]
@@ -288,6 +298,9 @@ export interface OuterOptions {
  * outer([1, 2], [1, 2, 3], "+"); // [[2, 3, 4], [3, 4, 5]]
  * ```
  *
+ * @param x First numeric vector.
+ * @param y Second numeric vector.
+ * @param fun Operation applied to each pair; defaults to multiplication.
  * @category Linear algebra
  */
 export function outer(x: Sample, y: Sample, fun?: OuterFun): number[][];
@@ -323,6 +336,7 @@ export function outer(x: Sample, y: Sample, ...args: unknown[]): number[][]
  * t([1, 2]);                 // [[1, 2]]
  * ```
  *
+ * @param x Numeric vector or matrix to transpose.
  * @category Linear algebra
  */
 export function t(x: Operand): number[][]
@@ -360,6 +374,8 @@ export interface DiagOptions {
  * diag(3);                // [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
  * ```
  *
+ * @param x Vector or matrix used to construct or extract a diagonal.
+ * @param options See {@link DiagOptions}; controls matrix dimensions when constructing a diagonal matrix.
  * @category Linear algebra
  */
 export function diag(x: Operand, options: DiagOptions = {}): number[] | number[][]
@@ -464,6 +480,7 @@ function framesOf(args: readonly (Operand | DataFrame)[]): DataFrame[] | undefin
  * cbind([[1, 2], [3, 4]], 0); // [[1, 2, 0], [3, 4, 0]]
  * ```
  *
+ * @param args Numeric vectors, matrices, or data frames to combine as columns.
  * @category Linear algebra
  */
 export function cbind(...args: Operand[]): number[][];
@@ -484,6 +501,7 @@ export function cbind(...args: (Operand | DataFrame)[]): number[][] | DataFrame 
  * rbind([[1, 2], [3, 4]], [5, 6]); // [[1, 2], [3, 4], [5, 6]]
  * ```
  *
+ * @param args Numeric vectors, matrices, or data frames to combine as rows.
  * @category Linear algebra
  */
 export function rbind(...args: Operand[]): number[][];
@@ -560,6 +578,8 @@ function dimArg(d: number | undefined, name: string): number | undefined {
  * matrix(0, { nrow: 2, ncol: 3 });         // [[0, 0, 0], [0, 0, 0]]
  * ```
  *
+ * @param data Scalar fill value or vector of matrix entries.
+ * @param options See {@link MatrixOptions}; specifies dimensions and fill order.
  * @category Linear algebra
  */
 export function matrix(data: number | Sample, options: MatrixOptions = {}): number[][]
@@ -596,6 +616,8 @@ export function matrix(data: number | Sample, options: MatrixOptions = {}): numb
  * kronecker([1, 2], [1, 10]);           // [1, 10, 2, 20]
  * ```
  *
+ * @param x First scalar, vector, or matrix operand.
+ * @param y Second scalar, vector, or matrix operand.
  * @category Linear algebra
  */
 export function kronecker(x: Operand, y: Operand): number[] | number[][]
@@ -638,6 +660,9 @@ export interface SeqOptions {
  * seq(0, 1, { lengthOut: 3 }); // [0, 0.5, 1]
  * ```
  *
+ * @param from First value of the sequence (default 1).
+ * @param to Last value of the sequence.
+ * @param options See {@link SeqOptions}; selects the step size or requested output length.
  * @category Linear algebra
  */
 export function seq(from?: number, to?: number, options: SeqOptions = {}): number[]

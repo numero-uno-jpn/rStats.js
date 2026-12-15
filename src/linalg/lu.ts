@@ -52,6 +52,7 @@ export interface LuResult {
  * // { P: [[0, 1], [1, 0]], L: [[1, 0], [0.3333333333333333, 1]], U: [[3, 4], [0, 0.6666666666666667]] }
  * ```
  *
+ * @param x Numeric matrix to factorize.
  * @category Linear algebra
  */
 export function lu(x: MatrixInput): LuResult
@@ -150,6 +151,8 @@ export interface PrcompResult {
  * prcomp([[1, 2], [2, 1], [3, 4], [4, 3]], { rank: 1 }).rotation.length; // 2 (variables; one column each)
  * ```
  *
+ * @param x Numeric data matrix, with observations in rows and variables in columns.
+ * @param options See {@link PrcompOptions}; controls centering, scaling, retained components, and returned scores.
  * @category Linear algebra
  */
 export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResult
