@@ -138,6 +138,11 @@ describe("generated mixed-model comparison workflow", () => {
         { name: "internalState", optional: false, type: { kind: "object" as const, text: "InternalState", properties: [] } },
       ],
     };
+    const emmGridShape = {
+      kind: "object" as const,
+      text: "EmmGrid",
+      properties: [{ name: "grid", optional: false, type: { kind: "object" as const, text: "GridData", properties: [] } }],
+    };
     const glmerUnionShape = {
       kind: "union" as const,
       text: "GlmerResult | LmerResult | GlmResult",
@@ -147,7 +152,9 @@ describe("generated mixed-model comparison workflow", () => {
         { ...lmerResultShape, text: "GlmResult" },
       ],
     };
-    const definitionFor = (element: typeof lmerResultShape | typeof glmerUnionShape): ResolvedUiDefinition => ({
+    const definitionFor = (
+      element: typeof lmerResultShape | typeof glmerUnionShape | typeof emmGridShape,
+    ): ResolvedUiDefinition => ({
       functionId: "test.model-result-shape",
       name: "modelResultShape",
       description: "",
@@ -172,10 +179,12 @@ describe("generated mixed-model comparison workflow", () => {
 
     const lmerResult = buildFunctionArguments(definitionFor(lmerResultShape), { fits: [originalFit] });
     const glmerResult = buildFunctionArguments(definitionFor(glmerUnionShape), { fits: [originalFit] });
+    const gridResult = buildFunctionArguments(definitionFor(emmGridShape), { fits: [originalFit] });
     const invalid = buildFunctionArguments(definitionFor(lmerResultShape), { fits: [null] });
 
     expect(lmerResult.ok).toBe(true);
     expect(glmerResult.ok).toBe(true);
+    expect(gridResult.ok).toBe(true);
     expect(invalid.ok).toBe(false);
     if (lmerResult.ok) expect((lmerResult.args[0] as unknown[])[0]).toBe(originalFit);
   });
