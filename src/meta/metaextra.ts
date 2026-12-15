@@ -190,6 +190,28 @@ function lmT(X: number[][], y: number[], j: number, weights?: number[]): { est: 
 }
 
 /**
+ * Counts required by the binary-outcome Harbord and Peters funnel-asymmetry tests.
+ */
+interface MetabiasCounts {
+  /** Event counts in the first group, one value per study. */
+  e1: readonly number[];
+  /** Total sample sizes in the first group, one value per study. */
+  n1: readonly number[];
+  /** Event counts in the second group, one value per study. */
+  e2: readonly number[];
+  /** Total sample sizes in the second group, one value per study. */
+  n2: readonly number[];
+}
+
+/** Options for tests of funnel-plot asymmetry. */
+interface MetabiasOptions {
+  /** Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests. */
+  method?: "Egger" | "Begg" | "Thompson" | "Harbord" | "Peters";
+  /** Per-study 2 x 2 event counts, required for Harbord and Peters. */
+  counts?: MetabiasCounts;
+}
+
+/**
  * Tests for funnel plot asymmetry (meta's `metabias()`): "Egger" (default for continuous outcomes: the intercept of
  * TE/seTE on 1/seTE, t on k - 2), "Begg" (Kendall's S of the standardised deviations against the variances, no
  * continuity correction), "Thompson" (Thompson-Sharp: the REML meta-regression on seTE, its z with t(k - 2) p),
@@ -198,9 +220,11 @@ function lmT(X: number[][], y: number[], j: number, weights?: number[]): { est: 
  * lm(TE ~ 1/N) with weights 1/(1/(a + c) + 1/(b + d))). Harbord and Peters need the 2 x 2 counts (`counts`).
  * Equivalent to `meta::metabias()` in R.
  *
+ * @param m Meta-analysis result containing the study effect estimates, standard errors, and pooling method.
+ * @param options Choice of asymmetry test and, for Harbord/Peters, per-study binary event counts.
  * @category Meta-analysis
  */
-export function metabias(m: MetaResult, options: { method?: "Egger" | "Begg" | "Thompson" | "Harbord" | "Peters"; counts?: { e1: readonly number[]; n1: readonly number[]; e2: readonly number[]; n2: readonly number[] } } = {}): MetabiasResult {
+export function metabias(m: MetaResult, options: MetabiasOptions = {}): MetabiasResult {
   checkOptions(options, METABIAS_KEYS, "metabias"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "counts"), METABIAS_COUNTS_KEYS, "metabias", "counts"); // generated: option-keys.mjs
   // meta's metabias notes only the studies without weight (experiments/check134-C-log.md, 1;
