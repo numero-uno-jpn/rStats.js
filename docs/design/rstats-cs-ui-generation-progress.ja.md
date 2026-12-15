@@ -1330,3 +1330,12 @@ main への統合、merge、PR 作成は行わない。
 
 - src/timeseries/kalman.ts: documented observed series, state-space model, and KalmanOptions for kalmanLike and kalmanRun, complementing the earlier kalmanForecast, kalmanSmooth, and makeArima documentation.
 - Commit: e4ea31b. Kalman recursions and likelihood calculations unchanged. CI / metadata counts pending.
+
+
+## 2026-12-15 — model-result and multiple-comparison overload help
+
+- src/models/glmnet.ts: documented coefficient extraction inputs for scalar and multinomial fits.
+- src/models/aovTables.ts: documented aliasing and both linear-model / stratified-ANOVA projection overloads.
+- src/models/rq.ts: added overload-specific parameter help for the simple, joint, and reduced-model rqAnova forms.
+- src/htest/multipleComparisons.ts: documented response, group, and option inputs for dunnTest, dunnettTest, and kwManyOneDunnTest.
+- Commits: cfe5a55, 53b95c6, ae374f3, 01a7978, a77bc0a, 13c7262, a68654c. No model fitting, coefficient extraction, or multiple-comparison calculations changed. CI / metadata counts pending.
