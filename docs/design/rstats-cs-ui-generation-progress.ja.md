@@ -1138,3 +1138,11 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run 49440547796 passed on 02e5520 (artifact 16832922942): 1,080 controls without help overall and 903 analysis-role controls, down from 1,092 / 915.
 - TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM comparison interactions all passed.
 - This run includes the overload-specific survfitCoxph help, ForecastOptions, PredictHoltWintersOptions, and the fourier / seasonal-dummy / calendar option contracts. Non-exported helper interfaces did not widen the package's public export inventory.
+
+
+## 2026-12-15 — meta-analysis input contracts
+
+- src/meta/metabin.ts: documented the four event / total vectors and the existing MetabinOptions contract.
+- src/meta/metaother.ts: added a non-exported MetaincOptions interface with property help for effect measure, pooling method, and continuity correction; documented the event and person-time inputs.
+- src/meta/netmeta.ts: added a non-exported NetleagueOptions interface with property help for effect type, digits, bracket, and interval separator; documented the fitted network model input.
+- Commits: 9f4c2ed, ad8df42, 57247dd. No meta-analysis algorithms or runtime behavior changed. CI / metadata counts are pending.
