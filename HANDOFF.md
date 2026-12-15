@@ -5,15 +5,21 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-15、セッション 82: デバッグの段階、1.44.7 は公開の途中)
+## 今の状態 (2026-12-15、セッション 83: 1.44.7 を公開、1.45.0 = 共通仕様 (rStats-CS) を全関数に を作業中)
 
-**再開したら最初に: 1.44.7 の公開の続き。** main 43f1e484 (1.44.7) は push 済み (2026-12-15)、CI はその時点で実行中。
-1. `gh run list --workflow CI --branch main` で 43f1e484 の CI が緑か確かめる (全体の試験)。
-2. 緑なら `git tag v1.44.7 43f1e484` (軽量タグ、前の版と同じ) → ユーザーが `! git -C ~/repos/EMUYN/rStats.js push origin v1.44.7`。
-3. release.yml が npm に承認待ちで置く → ユーザーが npm で承認。承認までデモは v1.44.6 に退避して動く。
-4. 公開後の確認: npm の latest 1.44.7、jsDelivr の dist、Pages の API 英日 1.44.7、公開中のデモ (playwright、退避なし、エラー 0)。
-5. 作業ブランチ dev/roc-1.44.7 (中身は main と同じ) を消してよいかユーザーに聞く。公開の記録を HANDOFF に書いて push
-   (`[skip ci]` は複数コミットの先頭に付けると Pages も止まるので、単独の記録のコミットにだけ付ける)。
+**再開したら最初に: 1.45.0 の作業の続き。** 計画 ~/.claude/plans/expressive-splashing-quilt.md (ユーザーの承認 2026-12-15)、
+作業ブランチ dev/cs-1.45 (手元だけ、worktree `.claude/worktrees/cs145`)、記録 **experiments/cs145-log.md** (まずここの末尾)。
+- 元は外部のエージェントのブランチ docs/rstats-common-spec-plan (1543 コミット、UI の自動生成と共通仕様)。ユーザーの決定:
+  全関数の中身まで埋める・使い手は外部の開発者・共通仕様も全関数に・中身の作成は OpenRouter の安価なモデル (GLM に限らず、
+  20 関数の試走で 3 つを比べてユーザーが選ぶ)・**仕様と抽出は rStats.js、UI の実行部分は別の repo・別のパッケージ (rstats-ui、
+  名前と作成は作る前に確認)**。機能追加の段階 (1.44.0 で終了) をこの件に限って再開。
+- A1 (取り込み) は済み (e7a46aee)。次は A2 (骨組みを機械で) と A3 の試走。
+- 元のブランチを archive のタグにして消すかは未定 (ユーザーに聞く)。
+
+**1.44.7 を 2026-12-15 に公開** (main 43f1e484、タグ v1.44.7、npm 承認済み (staged 0746d604)): Obuchowski の分散を式 4 に (R005)。
+タグの push はユーザーが `!` で。公開後の確認: npm の latest 1.44.7、jsDelivr の入口 18 (ESM) と browser の 19 + chunk 78 すべて 200、
+Pages の API 英日 1.44.7、公開中のデモ (playwright: 1.44.7、退避なし、エラー 0)。手元の dev/roc-1.44.7 (中身は main と同じ) は
+消すかユーザーに聞く。npm の承認は `npm stage approve <id>` (id は release.yml のログの "staged with id"、対話の端末で)。
 
 **報告の見直しは送付済みの分を終えた** (ユーザーと 1 件ずつ、下の「報告の見直し」)。ユーザーが見たかったのは送付済みだけで、
 未送付の下書き (R077・R078・MASS の R071〜R076 ほか) の方針はまだ決めていない (R077 は説明しただけ)。
