@@ -1477,3 +1477,11 @@ main への統合、merge、PR 作成は行わない。
 - CI identified that the new `mstl` kind had been inserted into the fit-only `NA_RESID_FIT_KINDS` list rather than the broader app result-kind universe.
 - Moved `mstl` to `APP_MODEL_RESULT_KINDS` and retained `MstlResult` type resolution, while keeping decomposition results out of the fit-only `naResid` picker.
 - The correction preserves the intended consumer boundary; the next CI run is the acceptance check.
+
+
+## 2026-12-15 — NLS browser-fixture correction
+
+- The first Chromium run passed the existing LMM and GLMM form checks but timed out after invoking the initial NLS fit.
+- Replaced the minimal one-parameter sample with the repository's already-tested Puromycin nested-model fixture: the reduced Michaelis–Menten model and the treatment-interaction extension, with their validated starting values.
+- Replaced the long blind wait with immediate output diagnostics so any subsequent NLS form failure reports the rendered error and current form values.
+- The next browser run determines whether the sample UI now reaches the NLS comparison stage.

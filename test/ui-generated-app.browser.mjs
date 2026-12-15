@@ -80,14 +80,24 @@ try {
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
   const nlsTextareas = page.locator("#nls-settings textarea");
-  await nlsTextareas.nth(0).fill("response ~ a * x");
-  await nlsTextareas.nth(1).fill('{"a":1}');
+  await nlsTextareas.nth(0).fill("rate ~ Vm * conc / (K + conc)");
+  await nlsTextareas.nth(1).fill('{"Vm":200,"K":0.05}');
   await page.click("#run-nls");
-  await page.waitForFunction(() => document.querySelector("#nls-result")?.textContent?.includes("coefficients"));
-  await nlsTextareas.nth(0).fill("response ~ a * x + b");
-  await nlsTextareas.nth(1).fill('{"a":1,"b":0}');
+  await page.waitForTimeout(150);
+  const firstNlsText = await page.locator("#nls-result").textContent();
+  if (!firstNlsText.includes("coefficients")) {
+    const fields = await nlsTextareas.evaluateAll((items) => items.map((item) => item.value));
+    throw new Error("First NLS fit failed: " + firstNlsText + "; form values: " + JSON.stringify(fields) + "; browser errors: " + pageErrors.join(" | "));
+  }
+  await nlsTextareas.nth(0).fill("rate ~ (Vm + delV * treated) * conc / (K + conc)");
+  await nlsTextareas.nth(1).fill('{"Vm":160,"delV":40,"K":0.05}');
   await page.click("#run-nls");
-  await page.waitForFunction(() => document.querySelector("#nls-result")?.textContent?.includes("coefficients"));
+  await page.waitForTimeout(150);
+  const secondNlsText = await page.locator("#nls-result").textContent();
+  if (!secondNlsText.includes("coefficients")) {
+    const fields = await nlsTextareas.evaluateAll((items) => items.map((item) => item.value));
+    throw new Error("Second NLS fit failed: " + secondNlsText + "; form values: " + JSON.stringify(fields) + "; browser errors: " + pageErrors.join(" | "));
+  }
   const nlsPicker = page.locator("#nls-anova-settings select[aria-label='Fits']");
   await nlsPicker.waitFor();
   await nlsPicker.selectOption([]);

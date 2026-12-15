@@ -88,8 +88,9 @@ const glmerData = {
 };
 
 const nlsData = {
-  x: [1, 2, 3, 4, 5],
-  response: [2, 3, 5, 7, 8],
+  conc: [0.02, 0.02, 0.06, 0.06, 0.11, 0.11, 0.22, 0.22, 0.56, 0.56, 1.1, 1.1, 0.02, 0.02, 0.06, 0.06, 0.11, 0.11, 0.22, 0.22, 0.56, 0.56, 1.1],
+  rate: [76, 47, 97, 107, 123, 139, 159, 152, 191, 201, 207, 200, 67, 51, 84, 86, 98, 115, 131, 124, 144, 158, 160],
+  treated: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 };
 
 function createValuePickerAdapter<T>(
@@ -328,9 +329,9 @@ async function main(): Promise<void> {
   const nlsAnovaDefinition = resolveUiDefinition(metadata, nlsAnovaMetadata.id, nlsAnovaOverload.id);
   let nlsValues: Record<string, unknown> = {
     ...nlsDefinition.initialValues,
-    formula: "response ~ a * x",
+    formula: "rate ~ Vm * conc / (K + conc)",
     data: nlsData,
-    options: { start: { a: 1 } },
+    options: { start: { Vm: 200, K: 0.05 } },
   };
   let nlsAnovaValues: Record<string, unknown> = { ...nlsAnovaDefinition.initialValues, fits: [] };
   let lmerValues: Record<string, unknown> = {
