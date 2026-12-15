@@ -269,6 +269,7 @@ function padInfluence(fit: object, b: InfluenceBase): LmInfluence {
  * inf.coefficients[4]; // the change of the intercept and the slope without the last point
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmInfluence(fit: LmResult): LmInfluence {
@@ -289,6 +290,7 @@ export function lmInfluenceRows(fit: LmResult): LmInfluence {
  * lmDfbeta(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmDfbeta(fit: LmResult): number[][] {
@@ -310,6 +312,7 @@ export function lmDfbetaRows(fit: LmResult): number[][] {
  * lmDfbetas(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmDfbetas(fit: LmResult): number[][] {
@@ -331,6 +334,7 @@ export function lmDfbetasRows(fit: LmResult): number[][] {
  * lmDffits(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmDffits(fit: LmResult): number[] {
@@ -352,6 +356,7 @@ export function lmDffitsRows(fit: LmResult): number[] {
  * lmCovratio(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmCovratio(fit: LmResult): number[] {
@@ -455,6 +460,7 @@ function padMeasures(fit: object, m: InfluenceMeasures, weights: number[] | unde
  * im.isInfluential.hat; // the last point's leverage is flagged
  * ```
  *
+ * @param fit Result returned by {@link lm}.
  * @category Linear models and ANOVA
  */
 export function lmInfluenceMeasures(fit: LmResult): InfluenceMeasures {
@@ -478,6 +484,7 @@ export function lmInfluenceMeasuresRows(fit: LmResult): InfluenceMeasures {
  * glmInfluence(fit).coefficients;
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmInfluence(fit: GlmResult): LmInfluence {
@@ -498,6 +505,7 @@ export function glmInfluenceRows(fit: GlmResult): LmInfluence {
  * glmDfbeta(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmDfbeta(fit: GlmResult): number[][] {
@@ -518,6 +526,7 @@ export function glmDfbetaRows(fit: GlmResult): number[][] {
  * glmDfbetas(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmDfbetas(fit: GlmResult): number[][] {
@@ -538,6 +547,7 @@ export function glmDfbetasRows(fit: GlmResult): number[][] {
  * glmDffits(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmDffits(fit: GlmResult): number[] {
@@ -559,6 +569,7 @@ export function glmDffitsRows(fit: GlmResult): number[] {
  * glmCovratio(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmCovratio(fit: GlmResult): number[] {
@@ -580,6 +591,7 @@ export function glmCovratioRows(fit: GlmResult): number[] {
  * glmRstudent(glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" }));
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmRstudent(fit: GlmResult): number[] {
@@ -601,6 +613,7 @@ export function glmRstudentRows(fit: GlmResult): number[] {
  * im.cookD;
  * ```
  *
+ * @param fit Result returned by {@link glm}.
  * @category Generalized linear models
  */
 export function glmInfluenceMeasures(fit: GlmResult): InfluenceMeasures {

@@ -1372,3 +1372,11 @@ main への統合、merge、PR 作成は行わない。
 - Documented the paired-curve overload of `powerRocTest`, including the shared-response requirement and its power-design options.
 - Clarified that `netconnection` uses optional study labels to count distinct studies; the labels are not required to be parallel to the treatment vectors by the current implementation.
 - Documentation-only; no ROC inference, permutation, network connectivity, or public signatures changed.
+
+
+## 2026-12-15 — linear / generalized-linear model influence and interval help
+
+- Added fitted-model parameter help to the public linear-model diagnostics: `lmHatvalues`, `lmRstandard`, `lmRstudent`, `lmCooksDistance`, `lmInfluence`, `lmDfbeta`, `lmDfbetas`, `lmDffits`, `lmCovratio`, and `lmInfluenceMeasures`.
+- Added the corresponding GLM influence inputs for `glmInfluence`, `glmDfbeta`, `glmDfbetas`, `glmDffits`, `glmCovratio`, `glmRstudent`, and `glmInfluenceMeasures`.
+- Documented the fit and options for `glmConfint`, including coefficient selection, confidence level, and likelihood-ratio / score inference.
+- These descriptions identify the existing fit objects and method options only; no diagnostic formula, interval calculation, or model behavior changed.

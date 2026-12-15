@@ -523,10 +523,7 @@ export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
  * @category Hypothesis tests
  */
 export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
-/** Two paired curves from {@link roc}.  * @param roc1 First paired ROC curve returned by {@link roc}.
- * @param roc2 Second paired ROC curve returned by {@link roc}; it must represent the same response.
- * @param options See {@link PowerRocTestOptions}; sets the power target, sample sizes, significance level, and AUC assumptions.
-*/
+/** Two paired curves from {@link roc}. */
 export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
 /** Two curves from their binormal parameters. */
 /** Calculate power from the binormal parameters of two ROC curves.
