@@ -955,3 +955,17 @@ main への統合、merge、PR 作成は行わない。
 1. Complete CI for the current TSDoc batch and inspect the new metadata gap report; verify that every overload's parameter help is actually populated.
 2. Continue with the highest-count analysis `missing-help` functions from the report, prioritizing statistical tests, model fitting/prediction, and time-series/meta-analysis APIs. Add property-level documentation only where source types support it; keep option helper interfaces internal.
 3. Re-run metadata generation after each batch and compare the counts. Do not add speculative help text or weaken the independent public API coverage gate.
+
+
+## 2026-12-15 — normality and variance-test parameter help
+
+- `src/htest/normalityTests.ts`: added overload-local `@param x` documentation to `adTest`, `cvmTest`, `lillieTest`, `sfTest`, and `pearsonTest`; documented the `PearsonTestOptions` argument as well. Sample type, missing-value handling, and documented minimum/maximum sample sizes follow the existing public function documentation and signatures.
+- `src/htest/leveneTest.ts`: documented the `options` parameter with the existing `LeveneTestOptions` contract, complementing the existing `y` and `g` descriptions.
+- Commits: `5e758f3` (normality tests), `c3ae34e` (Levene options).
+- These are TSDoc-only changes; no statistical implementation, public signatures, defaults, or runtime behavior changed. CI / metadata regeneration for these commits has not yet been confirmed.
+
+### 次の段階
+
+1. Confirm the UI metadata workflow for the two documentation commits and compare the generated missing-help counts against the prior baseline (1,262 controls overall; 1,085 analysis-role controls).
+2. Continue with analysis-role functions whose parameter help can be stated directly from their public signatures, option interfaces, and existing examples; prioritize statistical tests and model/time-series inputs. Do not infer semantics from parameter names alone.
+3. Record each batch and its CI-generated counts; leave `main`, PRs, and merges untouched.
