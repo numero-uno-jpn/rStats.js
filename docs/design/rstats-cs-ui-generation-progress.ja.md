@@ -969,3 +969,17 @@ main への統合、merge、PR 作成は行わない。
 1. Confirm the UI metadata workflow for the two documentation commits and compare the generated missing-help counts against the prior baseline (1,262 controls overall; 1,085 analysis-role controls).
 2. Continue with analysis-role functions whose parameter help can be stated directly from their public signatures, option interfaces, and existing examples; prioritize statistical tests and model/time-series inputs. Do not infer semantics from parameter names alone.
 3. Record each batch and its CI-generated counts; leave `main`, PRs, and merges untouched.
+
+
+## 2026-12-15 — hypothesis-test input help: normality, scale, and variance tests
+
+- Normality-test overloads: `adTest`, `cvmTest`, `lillieTest`, `sfTest`, and `pearsonTest` now document their numeric sample argument; `pearsonTest` also documents `PearsonTestOptions`. The stated missing-value and sample-size rules match the existing function docs and signatures.
+- Scale / variance tests: `moodTest`, `varTest`, `ansariTest`, and `brunnerMunzelTest` now document their two sample arguments and option-interface contracts. The formula overloads of `moodTest`, `varTest`, and `ansariTest` also document their options argument. `leveneTest` now documents `LeveneTestOptions`.
+- Commits: `5e758f3`, `c3ae34e`, `350dc2c`, `98d8194`, `c0e5879`, `c9c3d3c`.
+- These changes only add overload-local TSDoc. No calculations, public signatures, defaults, or runtime behavior changed. The preceding baseline from workflow `49435964378` was 1,262 controls without help overall and 1,085 analysis-role controls; the new batch's generated counts remain unverified pending a non-cancelled workflow run.
+
+### 次の段階
+
+1. Allow the latest documentation commit's UI metadata workflow to complete; inspect its TypeScript, tests, metadata generation, and package checks, and compare the new missing-help counts.
+2. Review the remaining high-use hypothesis-test and model-fitting functions for genuinely undocumented overload parameters; use existing interface / implementation contracts rather than parameter-name guesses.
+3. Continue incremental help batches and checkpoint each batch. Keep `main`, PRs, and merges untouched.
