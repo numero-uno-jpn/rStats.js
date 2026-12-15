@@ -45,6 +45,17 @@ try {
 
   await page.click("#run-mixed");
   await page.waitForFunction(() => document.querySelector("#mixed-result")?.textContent?.includes("fixedEffects"));
+  const emmeansPicker = page.locator("#emmeans-settings select");
+  await emmeansPicker.waitFor();
+  await emmeansPicker.selectOption("lmer-treatment-1");
+  await page.click("#run-emmeans");
+  await page.waitForTimeout(100);
+  const lmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
+  const lmerEmmeans = JSON.parse(lmerEmmeansText);
+  const lmerEmmeansNumbers = Object.values(lmerEmmeans.data ?? {}).flat()
+    .filter((value) => typeof value === "number" && Number.isFinite(value));
+  check("emmeans consumes a registered LmerResult",
+    lmerEmmeans.columns?.length > 0 && lmerEmmeansNumbers.length > 0, lmerEmmeansText);
   const lmerPicker = page.locator("#lmer-anova-settings select[aria-label='Fits']");
   await lmerPicker.waitFor();
   await lmerPicker.selectOption([]);
@@ -63,6 +74,23 @@ try {
 
   await page.click("#run-glmer");
   await page.waitForFunction(() => document.querySelector("#glmer-result")?.textContent?.includes("logLikelihood"));
+  const specsControl = page.locator('#emmeans-settings [data-path="specs"] input, #emmeans-settings [data-path="specs"] textarea, #emmeans-settings [data-path="specs"] select');
+  const specsTag = await specsControl.evaluate((element) => element.tagName.toLowerCase());
+  if (specsTag === "select") {
+    await specsControl.selectOption("f");
+  } else {
+    await specsControl.fill("f");
+    await specsControl.press("Tab");
+  }
+  await emmeansPicker.selectOption("glmer-full-1");
+  await page.click("#run-emmeans");
+  await page.waitForTimeout(100);
+  const glmerEmmeansText = await page.locator("#emmeans-result").textContent() ?? "";
+  const glmerEmmeans = JSON.parse(glmerEmmeansText);
+  const glmerEmmeansNumbers = Object.values(glmerEmmeans.data ?? {}).flat()
+    .filter((value) => typeof value === "number" && Number.isFinite(value));
+  check("emmeans consumes a registered GlmerResult",
+    glmerEmmeans.columns?.length > 0 && glmerEmmeansNumbers.length > 0, glmerEmmeansText);
   const glmerPicker = page.locator("#glmer-anova-settings select[aria-label='Fits']");
   await glmerPicker.waitFor();
   await glmerPicker.selectOption([]);

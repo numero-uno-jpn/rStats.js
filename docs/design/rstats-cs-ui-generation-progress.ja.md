@@ -1548,3 +1548,10 @@ main への統合、merge、PR 作成は行わない。
 - Workflow run 799 passed end-to-end after switching the NLS start-record control to `numericRecordAdapter()`; this verifies the specialized numeric record adapter in the real NLS fit path, along with both NLS result consumers.
 - Workflow run 801 passed TypeScript, selected UI runtime tests, localization validation, and metadata-gap generation; package verification is still running at this checkpoint.
 - The new matrix invocation test is now added to the UI workflow's Vitest command so the 10-function / 11-path numerical assertions are executed in CI, not merely typechecked.
+
+
+## 2026-12-15 — Matrix adapter invocation tests added to CI
+
+- The matrix invocation test file typechecked and the UI workflow's Vitest step passed after the explicit adapter-registration guard; all ten functions and the optional PCA covariance path therefore passed their numerical assertions in run 802.
+- The workflow also completed localization and metadata definition validation; npm package/prepack and browser stages are still in progress at this checkpoint.
+- Added browser-level emmeans consumer checks for both registered `LmerResult` and `GlmerResult` values. The test changes the specs factor from `treatment` to `f` for the GLMM and asserts finite numeric marginal-mean summaries, exercising the combined typed model-result picker rather than only its registry filter.
