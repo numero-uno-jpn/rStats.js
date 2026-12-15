@@ -354,6 +354,7 @@ function compareFits(fits: readonly LmerResult[], options: LmerCompareOptions): 
  * the one before by the likelihood-ratio test.
  *
  * @param fit A result of {@link lmer} (the object it returned, not a copy), or an array of at least two.
+ * @param fits An array of at least two original results of {@link lmer}, fitted to the same data object and rows. Fixed effects and random-effects terms must be nested for the likelihood-ratio test.
  * @param options For one fit `type`; for several `refit` and `names`.
  *
  * @example
