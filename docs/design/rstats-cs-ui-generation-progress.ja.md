@@ -1611,3 +1611,27 @@ main への統合、merge、PR 作成は行わない。
 - Verification is deliberately pending: TypeScript, Vitest, metadata generation, schema checks, and Chromium were not run because the user reported that the GitHub Actions free quota is exhausted. Do not describe these new tests as passing.
 - Next actions, in order: (1) when a non-exhausted local/CI execution path is available, run the focused UI adapter and UI invocation tests first; (2) inspect the newly visible emmeans error if the browser still fails and fix the actual cause rather than adding further waits; (3) add actual emmeans invocation coverage for the remaining ordinal / survival result kinds where existing fixtures support it; (4) regenerate metadata and gap reports and continue the planned help-coverage batches.
 - Current branch head at handoff: `f96f29732cf62b6da38fe0b36f7b5059e9cda33a`.
+
+
+## 2026-12-15 — UI generation code review and static hardening
+
+基準: fa5fe706beffa5982fabcedf456f1cf32517b706（レビュー開始時点）。対象は UI runtime、argument builder、condition evaluator、DOM renderer、metadata generator、sample adapters / model registry / browser flow。GitHub Actions は起動していない。
+
+### レビューで確認し、修正した事項
+
+- **P1 — prototype-sensitive path construction:** resolveUiDefinition と buildFunctionArguments の nested path setter が通常の代入を使っていたため、__proto__ を含む control path が prototype setter に到達し得た。own-property の確認と Object.defineProperty による data property 作成へ変更し、nested clone 時も own property のみを辿るようにした。prototype-sensitive path の回帰テストを追加。
+- **P1 — hidden stale value の二重表現:** form state に flat path（options.x）と nested object（options: { x }）が同時に存在すると、hidden control の flat key だけが消え、nested 側の stale value が残る経路を確認。両表現を削除するよう修正し、混在状態の回帰ケースを追加。
+- **P1 — nested group の DOM 配置:** controls は order 順に描画される一方、生成器の nested property order は親 group より前になる場合がある。Renderer が親 fieldset 作成前に子 control を処理すると、子が group の外へ配置される。全 group fieldset を先に生成してから control を配置する方式に変更。
+- **P1 — multi-fit の実行時最小件数:** multi-select adapter の setCustomValidity だけでは、フォーム外の実行ボタンからの呼び出しを止められない。LMM / GLMM / NLS の各比較アクションに、呼び出し前の2 fit 以上の検査を追加。Chromium browser test にも、1 fit 未満で実行ボタンを押した際の拒否確認を追加。
+- **P2 — 条件式の順序比較:** JavaScript の暗黙 coercion により、文字列と数値の大小比較が成立してしまう。順序比較を number 同士または string 同士に限定し、型が異なる場合は metadata 条件エラーとして例外にする回帰ケースを追加。
+
+主な変更コミット: 6119395, 75a72c9, 027b752, 97c788b, faa2c44, a804ee5, 11faa58, 8616586, dca6cb9, 80a5b52, fa0ad45, 4d4d78b。
+
+### 残るレビュー指摘・既知の制約
+
+1. **条件式 DSL の計画差分:** 現在の evaluator は比較・and / or / not・括弧を扱うが、完成計画に記載された存在判定や配列長判定の構文はまだない。現状の sample 条件式は単純比較で足りているが、共通仕様の機能としては未完了。
+2. **sample app の例外表示:** emmeans の実行 handler には例外表示を追加したが、LMM / GLMM / NLS / PCA / prediction / rotation 等の他の handler は、関数内部で同期例外が発生すると uncaught page error になり得る。invokeUiFunction は統計関数の例外を握りつぶさず伝播する設計なので、sample app 側で一貫した境界を設ける余地がある。
+3. **検証未実施:** 今回追加したテスト・browser assertions を含め、TypeScript、Vitest、Chromium、metadata generation、schema validation は実行していない。Actions quota を消費する workflow も起動していない。修正は静的レビューに基づくもので、成功済みとは扱わない。
+4. **metadata 集計:** generated manifest / gap report は再生成していない。既存の集計値は今回の変更後の最新値ではない。
+
+このレビューでは main への変更、merge、PR 作成は行っていない。
