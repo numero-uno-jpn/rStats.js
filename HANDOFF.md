@@ -98,6 +98,19 @@ Python 3 本、test/synthetic-air-quality.test.ts、README 英日の末尾の節
   double の間隔 1.2e-4 より小さい)。ユーザーの指示で生成を直し作り直した: 1e12 + 0, 0.5, …, 3 (double で正確、repr で書く)。
   他の列とほかの合成データは不変。rStats.js の variance は有理数での正確な値 1.0018229166666666 と一致。metadata の
   tiny_scale・huge_scale の範囲の説明も実際の値 (1e-150〜2.56e-148、1e150〜2.56e152) に直した。
+- **デモの「標本サイズと検出力」タブ** (`power`、計画 ~/.claude/plans/glowing-kindling-squirrel.md、記録 experiments/power-tab-log.md):
+  手引き 15 章 7 節の対応表の 15 項目の入力欄 (demo/powerForms.js、areaForms.js の仕組みに title・when・optionI18n を足した)、
+  例 14 本を power タブへ (検定・生存時間から)、検出力の関数を呼ぶ他のタブの例も出す (examples.js の ctx.crossTab)。入力欄の
+  R のコードは R で照合 (scripts/demo-power-forms.mjs → oracle/demopower.R → test/fixtures/demo-power-forms.json、
+  test/demoPowerForms.test.ts、53 件、緩めた許容は D1077・D0663・D1453 の 3 か所)。src 不変で npm なし。試験: demo の vitest、
+  test:browser (run 16・demo 1796) 通過。
+- **報告の台帳** (2026-12-15、ユーザーが 12-09 に転送したメールと Bugzilla・GitHub): R043 fisher.test・R069 periodicSpline
+  (R-devel 12-07)・R018 wilcox.test (R-devel r91087、12-14)・R003 emmeans (開発版) が fixed。R012 は 11-20 に送付済みだった。
+  survival #353 を R079 として登録 (D0274)。R021 は Bolker の質問にユーザーが 12-07 に回答済み、R003 は Lenth の質問に
+  ユーザーが 12-15 に回答 (文案 experiments/report-replies-2026-12-15.md)。送って未解決は 13 件。
+  **R018 の申し送り**: 修正後の R は水準を元のデータの順位の分布で測る。rStats.js の規則 (D0079) は c(1, 2, 2, 4) と
+  c(2, 3, 5, 5) では同じ 0.9714 だが、c(1, 2, 3) と c(3, 4, 5) の 0.92 では 0.95 (修正後の R は保守者の読みでは 1)、1 標本も
+  直った。r91087 を含む R-devel か次の版で照合し、合わせるかをユーザーと決める。
 
 **次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
