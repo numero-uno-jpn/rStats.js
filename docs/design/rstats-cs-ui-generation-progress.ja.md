@@ -1152,3 +1152,10 @@ main への統合、merge、PR 作成は行わない。
 
 - UI metadata run 49440724496 passed on 9ad7f2e (artifact 16833585748): 1,070 controls without help overall and 893 analysis-role controls, down from 1,080 / 903.
 - The two Friedman blocked-design comparison functions now have parameter help for both matrix and long-data overloads. The run passed typecheck, UI tests, metadata/schema validation, package/prepack checks, generated sample build, and Chromium sample interactions.
+
+
+## 2026-12-15 — mixed-model contrast and LDA overload help
+
+- src/models/lmerTest.ts: added overload-local parameter help for the fixed-effect contrast test's joint-F, row-wise-t, and general overloads. The option reference uses the existing property-documented LmerContestOptions interface.
+- src/multivariate/lda.ts: documented the matrix and formula leave-one-out cross-validation overloads separately, including their CV: true contract and the correct input form.
+- Commits: f785fca, 7a95279. Documentation-only; no fitting, classification, or test calculations changed. CI / metadata counts are pending.
