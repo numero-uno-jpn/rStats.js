@@ -629,6 +629,9 @@ function tQuantile(level: number, df: number): number {
  * Confidence intervals for the coefficients of a linear model (NaN for aliased columns), for an `lm` fit.
  * Equivalent to R's `confint()`.
  *
+ * @param fit The fitted linear model.
+ * @param options See {@link ConfintOptions}.
+ *
  * @example
  * ```ts
  * const fit = lm([1, 2, 3, 4, 5], [2.1, 3.9, 6.2, 7.8, 10.1]);
@@ -696,6 +699,9 @@ export interface PredictOptions {
  *   frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,
  *   `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;
  *   rows with a missing value give NaN.
+ *
+ * @param fit The fitted linear model.
+ * @param options See {@link PredictOptions}; `interval` selects confidence or prediction intervals.
  *
  * @example
  * ```ts
