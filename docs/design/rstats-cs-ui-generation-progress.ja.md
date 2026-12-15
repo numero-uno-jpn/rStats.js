@@ -1238,3 +1238,9 @@ main への統合、merge、PR 作成は行わない。
 
 - src/timeseries/tseries.ts: added internal, property-documented option interfaces and parameter help for poTest and terasvirtaTest. The options describe demeaning / lag truncation and the lag, reference distribution, and scaling controls.
 - Commit: e42a257. Test statistics and defaults were not changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — CI verification: nonlinear self-start models
+
+- UI metadata run 49442551053 passed on 9230f2b (artifact 16834961461): 959 controls without help overall and 782 analysis-role controls, down from 1,009 / 832.
+- This validates parameter help for the eight self-start nonlinear regression models and the corrected Gompertz parameter description. Typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack, sample build, and Chromium LMM / GLMM interactions all passed.
