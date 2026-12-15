@@ -47,9 +47,12 @@ export function boxCox(x: readonly number[], lambda: number): number[] {
  * lambda z + 1 < 0: R's adjustment there divides by b^(2 lambda), whose sign (or NaN) is wrong.
  * Equivalent to `forecast::InvBoxCox()` in R.
  *
+ * @param z Values on the Box-Cox transformed scale.
+ * @param lambda Box-Cox transformation parameter.
+ * @param options See {@link InvBoxCoxOptions}.
  * @category Time series
  */
-export function invBoxCox(z: readonly number[], lambda: number, options: { biasadj?: boolean; fvar?: number | readonly number[] } = {}): number[] {
+export function invBoxCox(z: readonly number[], lambda: number, options: InvBoxCoxOptions = {}): number[] {
   checkOptions(options, INV_BOX_COX_KEYS, "invBoxCox"); // generated: option-keys.mjs
   z = naNumbers(z); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
@@ -472,7 +475,29 @@ export function ppStatisticConst(y: readonly number[], type: "level" | "trend"):
  *
  * @category Time series
  */
-export function ndiffs(x: readonly number[], options: { alpha?: number; test?: "kpss" | "adf" | "pp"; type?: "level" | "trend"; maxD?: number } = {}): number {
+/** Options of {@link ndiffs}. */
+interface NdiffsOptions {
+  /** Significance level for the unit-root test. Default 0.05 (clamped to the supported table range). */
+  alpha?: number;
+  /** Unit-root test: KPSS (default), ADF or Phillips-Perron. */
+  test?: "kpss" | "adf" | "pp";
+  /** Deterministic component used by the KPSS test: level (default) or trend. */
+  type?: "level" | "trend";
+  /** Maximum number of differences. Default 2. */
+  maxD?: number;
+}
+
+/** Options of {@link invBoxCox}. */
+interface InvBoxCoxOptions {
+  /** Apply forecast bias adjustment. Default false; requires fvar when true. */
+  biasadj?: boolean;
+  /** Forecast variance on the transformed scale, as one value or one per observation. * @param x Numeric time series to difference until the selected stationarity test no longer rejects.
+ * @param options See {@link NdiffsOptions}.
+ */
+  fvar?: number | readonly number[];
+}
+
+export function ndiffs(x: readonly number[], options: NdiffsOptions = {}): number {
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let alpha = options.alpha ?? 0.05; const test = options.test ?? "kpss"; const type = options.type ?? "level"; const maxD = options.maxD ?? 2;
