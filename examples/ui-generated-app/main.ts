@@ -711,14 +711,22 @@ async function main(): Promise<void> {
   });
 
   runEmmeansButton.addEventListener("click", () => {
-    const result = invokeUiFunction(emmeans, emmeansDefinition, emmeansValues);
-    if (!result.ok) {
-      emmeansResultOutput.textContent = result.errors
-        .map((error) => error.path + ": " + error.message)
-        .join("\n");
-      return;
+    try {
+      const result = invokeUiFunction(emmeans, emmeansDefinition, emmeansValues);
+      if (!result.ok) {
+        emmeansResultOutput.textContent = result.errors
+          .map((error) => error.path + ": " + error.message)
+          .join("\n");
+        return;
+      }
+      emmeansResultOutput.textContent = JSON.stringify(emmSummary(result.value), null, 2);
+    } catch (error) {
+      // Keep synchronous model / covariance failures visible in the sample UI.
+      // Without this boundary, an exception leaves the initial placeholder in
+      // place and makes a failed invocation look like a click-handler failure.
+      emmeansResultOutput.textContent = "emmeans 実行エラー: " +
+        (error instanceof Error ? error.message : String(error));
     }
-    emmeansResultOutput.textContent = JSON.stringify(emmSummary(result.value), null, 2);
   });
 
   renderLmer();
