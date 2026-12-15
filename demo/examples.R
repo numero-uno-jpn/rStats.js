@@ -990,7 +990,147 @@ examples <- list(
   list(id = "io-read-delim2", title = "readDelim2: tabs and the decimal comma",
        value = function() { d <- read.delim2(text = "x\ty\n1,5\t2,25\n-0,5\t4\n"); c(d$x, d$y) }),
   list(id = "io-read-table", title = "readTable: white space between the fields; a header one name short makes the first column the row names",
-       value = function() { d <- read.table(text = "a b\nr1 1 2\nr2 3 4\nr3 5 6\n"); c(nrow(d), ncol(d), d$a, d$b) })
+       value = function() { d <- read.table(text = "a b\nr1 1 2\nr2 3 4\nr3 5 6\n"); c(nrow(d), ncol(d), d$a, d$b) }),
+  list(id = "ds-penguins-anova", title = "One-way ANOVA: body mass by species, then Tukey's HSD (differences, and the p of Chinstrap–Adelie)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv")
+         { a <- aov(body_mass_g ~ species, d); s <- summary(a)[[1]]; tk <- TukeyHSD(a)$species; c(unlist(s[1, ]), unlist(s[2, 1:3]), tk[, "diff"], tk[1, "p adj"]) }
+       }),
+  list(id = "ds-penguins-simpson", title = "Simpson's paradox: bill depth falls with bill length overall, and rises with it within each species",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv")
+         { a <- summary(lm(bill_depth_mm ~ bill_length_mm, d)); w <- summary(lm(bill_depth_mm ~ bill_length_mm + species, d)); c(coef(a)[, 1], coef(a)[, 2], coef(w)[, 1], coef(w)[, 2], w$r.squared) }
+       }),
+  list(id = "ds-penguins-welch", title = "Welch's t-test: flipper length of females and males (the rows without sex left out)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv")
+         { tt <- t.test(flipper_length_mm ~ sex, d); c(tt$statistic, tt$parameter, tt$p.value, tt$conf.int, tt$estimate) }
+       }),
+  list(id = "ds-iris-manova", title = "MANOVA: the four measurements by species (Pillai, Wilks, Hotelling–Lawley, Roy)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv")
+         { f <- manova(cbind(sepal.length, sepal.width, petal.length, petal.width) ~ class, d); p <- summary(f, test = "Pillai")$stats; w <- summary(f, test = "Wilks")$stats; hl <- summary(f, test = "Hotelling-Lawley")$stats; ro <- summary(f, test = "Roy")$stats; c(p[1, "Pillai"], p[1, "approx F"], w[1, "Wilks"], w[1, "approx F"], hl[1, "Hotelling-Lawley"], ro[1, "Roy"]) }
+       }),
+  list(id = "ds-iris-lda", title = "Linear discriminant analysis: the singular values, the training errors and the posterior of the 71st flower",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv")
+         { f <- MASS::lda(class ~ sepal.length + sepal.width + petal.length + petal.width, d); p <- predict(f); c(f$svd, sum(as.character(p$class) != d$class), p$posterior[71, ]) }
+       }),
+  list(id = "ds-iris-prcomp", title = "Principal components of the four measurements, standardized (standard deviations and loadings)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv")
+         { p <- prcomp(d[, 1:4], scale. = TRUE); c(p$sdev, abs(t(p$rotation))) }
+       }),
+  list(id = "ds-wine-welch", title = "Welch's t-test: alcohol of red and white wines",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv")
+         { tt <- t.test(alcohol ~ color, d); c(tt$statistic, tt$parameter, tt$p.value, tt$conf.int, tt$estimate) }
+       }),
+  list(id = "ds-wine-lm", title = "Multiple regression: quality on alcohol, volatile acidity, sulphates, residual sugar and color",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv")
+         { f <- lm(quality ~ alcohol + volatile_acidity + sulphates + residual_sugar + color, d); s <- summary(f); c(coef(f), coef(s)[, 2], s$r.squared, s$sigma) }
+       }),
+  list(id = "ds-wine-polr", title = "Ordered logistic regression (polr): the quality score (3 to 9) on alcohol and volatile acidity",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv")
+         { f <- MASS::polr(factor(quality) ~ alcohol + volatile_acidity, data = d, Hess = TRUE, control = list(reltol = 1e-14, maxit = 1000)); c(coef(f), f$zeta, deviance(f)) }
+       }),
+  list(id = "ds-student-lm", title = "Multiple regression: the final grade G3 on study time, past failures and sex",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv")
+         { s <- summary(lm(G3 ~ studytime + failures + sex, d)); c(coef(s)[, 1], coef(s)[, 2], coef(s)[, 4], s$r.squared, s$fstatistic[1]) }
+       }),
+  list(id = "ds-student-aov2", title = "Two-way ANOVA with interaction: G3 by school and sex (sequential sums of squares)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv")
+         { s <- summary(aov(G3 ~ school * sex, d))[[1]]; c(t(as.matrix(s))) }
+       }),
+  list(id = "ds-bank-chisq", title = "Chi-squared test of independence: job and the subscription (the unknown jobs, read as NA, left out)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv", na.strings = c("NA", "NaN"))
+         { ct <- chisq.test(d$job, d$y); c(ct$statistic, ct$parameter, ct$p.value) }
+       }),
+  list(id = "ds-bank-glm", title = "Logistic regression: the subscription on age, balance, call duration, contacts, housing and personal loans",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv", na.strings = c("NA", "NaN"))
+         { d$yes <- as.integer(d$y == "yes"); f <- glm(yes ~ age + balance + duration + campaign + housing + loan, binomial, d); c(coef(f), sqrt(diag(vcov(f))), deviance(f), AIC(f)) }
+       }),
+  list(id = "ds-bank-roc", title = "ROC of the logistic regression's fitted probabilities: the AUC and DeLong's 95% interval (pROC)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv", na.strings = c("NA", "NaN"))
+         { d$yes <- as.integer(d$y == "yes"); f <- glm(yes ~ age + balance + duration + campaign + housing + loan, binomial, d); r <- pROC::roc(d$yes, fitted(f), quiet = TRUE); ci <- pROC::ci.auc(r); c(as.numeric(r$auc), ci[1], ci[3]) }
+       }),
+  list(id = "ds-metro-acf", title = "Autocorrelation of the hourly traffic, one row per time (the repeated times dropped; missing hours not filled)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv")
+         { v <- d$traffic_volume[!duplicated(d$date_time)]; c(length(v), as.vector(acf(v, lag.max = 24, plot = FALSE)$acf)) }
+       }),
+  list(id = "ds-metro-lm", title = "Regression of the traffic on the hour of the day and the weekend (one row per time)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv")
+         { k <- !duplicated(d$date_time); time <- d$date_time[k]; x <- data.frame(volume = d$traffic_volume[k], hour = substr(time, 12, 13), weekend = ifelse(as.POSIXlt(substr(time, 1, 10), tz = "UTC")$wday %in% c(0, 6), "yes", "no")); f <- lm(volume ~ hour + weekend, x); c(coef(f), summary(f)$r.squared, sigma(f)) }
+       }),
+  list(id = "ds-cancer-glm-roc", title = "Logistic regression of the diagnosis on radius, texture and concave points, and the ROC of its fit (AUC, DeLong's interval)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv")
+         { d$malignant <- as.integer(d$Diagnosis == "M"); f <- glm(malignant ~ radius1 + texture1 + concave_points1, binomial, d); r <- pROC::roc(d$malignant, fitted(f), quiet = TRUE); ci <- pROC::ci.auc(r); c(coef(f), sqrt(diag(vcov(f))), deviance(f), as.numeric(r$auc), ci[1], ci[3]) }
+       }),
+  list(id = "ds-cancer-prcomp", title = "Principal components of the ten mean features, standardized (standard deviations and the first loadings)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv")
+         { p <- prcomp(d[, 2:11], scale. = TRUE); c(p$sdev, abs(p$rotation[, 1])) }
+       }),
+  list(id = "ds-survival-logrank", title = "Log-rank test of the treatment (observed and expected events)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv")
+         { s <- survival::survdiff(survival::Surv(follow_up_time, event) ~ treatment, d); c(s$chisq, s$pvalue, s$obs, s$exp) }
+       }),
+  list(id = "ds-survival-km", title = "Kaplan–Meier by treatment: the median follow-up time to the event and its 95% interval, and the restricted mean",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv")
+         { f <- survival::survfit(survival::Surv(follow_up_time, event) ~ treatment, d); tb <- summary(f)$table[, c("rmean", "se(rmean)", "median", "0.95LCL", "0.95UCL")]; c(t(tb)) }
+       }),
+  list(id = "ds-survival-cox", title = "Cox regression on treatment, age and the biomarker (the data were made with log hazard ratios −0.35, 0.025 and 0.30)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv")
+         { s <- summary(survival::coxph(survival::Surv(follow_up_time, event) ~ treatment + age_years + biomarker_z, d)); c(s$coefficients[, "coef"], s$coefficients[, "se(coef)"], s$coefficients[, "Pr(>|z|)"], s$logtest[1]) }
+       }),
+  list(id = "ds-longitudinal-lmer", title = "Linear mixed model with random intercepts and slopes by subject: treatment × time (fixed effects, their SEs, the variance components)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/longitudinal-mixed/data.csv")
+         { fit <- lme4::lmer(outcome ~ treatment * time + age_years + baseline_z + (time | subject_id), d); vc <- lme4::VarCorr(fit)$subject_id; c(lme4::fixef(fit), sqrt(diag(as.matrix(vcov(fit)))), attr(vc, "stddev"), attr(vc, "correlation")[1, 2], sigma(fit), lme4::REMLcrit(fit)) }
+       }),
+  list(id = "ds-meta-rma", title = "Random-effects (REML) and fixed-effect meta-analysis of the log odds ratios: estimate, SE, τ², Q, I² and the prediction interval",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv")
+         { vi <- d$standard_error_cc^2; re <- metafor::rma(d$log_odds_ratio_cc, vi); fe <- metafor::rma(d$log_odds_ratio_cc, vi, method = "FE"); p <- predict(re); c(re$beta, re$se, re$tau2, re$QE, re$I2, p$pi.lb, p$pi.ub, fe$beta, fe$se) }
+       }),
+  list(id = "ds-meta-mh", title = "Mantel–Haenszel meta-analysis of the odds ratios from the counts",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv")
+         { f <- metafor::rma.mh(measure = "OR", ai = d$events_treatment, n1i = d$n_treatment, ci = d$events_control, n2i = d$n_control); c(f$beta, f$se, f$QE, f$MH, f$TA) }
+       }),
+  list(id = "ds-stress-rank", title = "An almost duplicate predictor: lm finds the rank deficiency and gives NA for the aliased coefficient (4 rows with NA left out)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv")
+         { f <- lm(response ~ x + x_almost_duplicate, d); c(coef(f), f$rank, f$df.residual) }
+       }),
+  list(id = "ds-stress-scale", title = "Extreme scales: mean, SD and variance of values from 1e-150 and from 1e+150, their covariance and correlation (no underflow or overflow)",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv")
+         c(mean(d$tiny_scale), sd(d$tiny_scale), var(d$tiny_scale), mean(d$huge_scale), sd(d$huge_scale), var(d$huge_scale), cov(d$tiny_scale, d$huge_scale), cor(d$tiny_scale, d$huge_scale))
+       }),
+  list(id = "ds-air-lm", title = "Regression with known coefficients: CO(GT) on T and RH gives 2.0, 0.035 and 0.012 by design",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv")
+         { s <- summary(lm(CO.GT. ~ T + RH, d)); c(coef(s)[, 1], coef(s)[, 2], s$sigma) }
+       }),
+  list(id = "ds-air-stl", title = "Seasonal decomposition (STL) of hourly CO with a daily period: the first day of the seasonal, trend and remainder",
+       value = function() {
+         d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv")
+         { s <- stl(ts(d$CO.GT., frequency = 24), s.window = "periodic"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }
+       })
 )
 
 if (!exists(".rstats_oracle")) {

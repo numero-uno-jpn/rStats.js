@@ -1966,5 +1966,145 @@
  "io-read-table": {
   "code": "const r = readTable(\"a b\\nr1 1 2\\nr2 3 4\\nr3 5 6\\n\");\nr;",
   "values": "[r.nrow, r.columns.length, ...r.data.a, ...r.data.b]"
+ },
+ "ds-penguins-anova": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")).text()).data;\nconst s = aovSummary(aov(\"body_mass_g ~ species\", d));\nconst t = TukeyHSD(d.body_mass_g, d.species);\nt;",
+  "values": "[...s.table[0], ...s.table[1].slice(0, 3), ...t.diff, t.pAdj[0]]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")\n{ a <- aov(body_mass_g ~ species, d); s <- summary(a)[[1]]; tk <- TukeyHSD(a)$species; c(unlist(s[1, ]), unlist(s[2, 1:3]), tk[, \"diff\"], tk[1, \"p adj\"]) }"
+ },
+ "ds-penguins-simpson": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")).text()).data;\nconst all = lm(\"bill_depth_mm ~ bill_length_mm\", d);\nconst within = lm(\"bill_depth_mm ~ bill_length_mm + species\", d);\nwithin;",
+  "values": "[...all.coefficients, ...all.coefTable.stdError, ...within.coefficients, ...within.coefTable.stdError, within.rSquared]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")\n{ a <- summary(lm(bill_depth_mm ~ bill_length_mm, d)); w <- summary(lm(bill_depth_mm ~ bill_length_mm + species, d)); c(coef(a)[, 1], coef(a)[, 2], coef(w)[, 1], coef(w)[, 2], w$r.squared) }"
+ },
+ "ds-penguins-welch": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")).text()).data;\nconst r = tTest(\"flipper_length_mm ~ sex\", d);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, ...r.estimate]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv\")\n{ tt <- t.test(flipper_length_mm ~ sex, d); c(tt$statistic, tt$parameter, tt$p.value, tt$conf.int, tt$estimate) }"
+ },
+ "ds-iris-manova": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")).text()).data;\nconst s = manovaSummary(manova(\"cbind(sepal.length, sepal.width, petal.length, petal.width) ~ class\", d));\ns;",
+  "values": "[s.Pillai.values[0][1], s.Pillai.values[0][2], s.Wilks.values[0][1], s.Wilks.values[0][2], s[\"Hotelling-Lawley\"].values[0][1], s.Roy.values[0][1]]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")\n{ f <- manova(cbind(sepal.length, sepal.width, petal.length, petal.width) ~ class, d); p <- summary(f, test = \"Pillai\")$stats; w <- summary(f, test = \"Wilks\")$stats; hl <- summary(f, test = \"Hotelling-Lawley\")$stats; ro <- summary(f, test = \"Roy\")$stats; c(p[1, \"Pillai\"], p[1, \"approx F\"], w[1, \"Wilks\"], w[1, \"approx F\"], hl[1, \"Hotelling-Lawley\"], ro[1, \"Roy\"]) }"
+ },
+ "ds-iris-lda": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")).text()).data;\nconst f = lda(\"class ~ sepal.length + sepal.width + petal.length + petal.width\", d);\nconst p = ldaPredict(f);\np;",
+  "values": "[...f.svd, p.class.filter((c, i) => c !== d.class[i]).length, ...p.posterior.values[70]]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")\n{ f <- MASS::lda(class ~ sepal.length + sepal.width + petal.length + petal.width, d); p <- predict(f); c(f$svd, sum(as.character(p$class) != d$class), p$posterior[71, ]) }"
+ },
+ "ds-iris-prcomp": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")).text()).data;\nconst p = prcomp(cbind(d[\"sepal.length\"], d[\"sepal.width\"], d[\"petal.length\"], d[\"petal.width\"]), { scale: true });\np;",
+  "values": "[...p.sdev, ...p.rotation.flat().map(Math.abs)]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/iris/data.csv\")\n{ p <- prcomp(d[, 1:4], scale. = TRUE); c(p$sdev, abs(t(p$rotation))) }"
+ },
+ "ds-wine-welch": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")).text()).data;\nconst r = tTest(\"alcohol ~ color\", d);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue, ...r.confInt, ...r.estimate]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")\n{ tt <- t.test(alcohol ~ color, d); c(tt$statistic, tt$parameter, tt$p.value, tt$conf.int, tt$estimate) }"
+ },
+ "ds-wine-lm": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")).text()).data;\nconst f = lm(\"quality ~ alcohol + volatile_acidity + sulphates + residual_sugar + color\", d);\nf;",
+  "values": "[...f.coefficients, ...f.coefTable.stdError, f.rSquared, f.sigma]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")\n{ f <- lm(quality ~ alcohol + volatile_acidity + sulphates + residual_sugar + color, d); s <- summary(f); c(coef(f), coef(s)[, 2], s$r.squared, s$sigma) }"
+ },
+ "ds-wine-polr": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")).text()).data;\nconst f = polr(\"factor(quality) ~ alcohol + volatile_acidity\", d);\nf;",
+  "values": "[...Object.values(f.coefficients), ...Object.values(f.zeta), f.deviance]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv\")\n{ f <- MASS::polr(factor(quality) ~ alcohol + volatile_acidity, data = d, Hess = TRUE, control = list(reltol = 1e-14, maxit = 1000)); c(coef(f), f$zeta, deviance(f)) }"
+ },
+ "ds-student-lm": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv\")).text()).data;\nconst f = lm(\"G3 ~ studytime + failures + sex\", d);\nf;",
+  "values": "[...f.coefficients, ...f.coefTable.stdError, ...f.coefTable.pValue, f.rSquared, f.fStatistic.value]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv\")\n{ s <- summary(lm(G3 ~ studytime + failures + sex, d)); c(coef(s)[, 1], coef(s)[, 2], coef(s)[, 4], s$r.squared, s$fstatistic[1]) }"
+ },
+ "ds-student-aov2": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv\")).text()).data;\naovSummary(aov(\"G3 ~ school * sex\", d)).table.flat();",
+  "values": null,
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv\")\n{ s <- summary(aov(G3 ~ school * sex, d))[[1]]; c(t(as.matrix(s))) }"
+ },
+ "ds-bank-chisq": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\")).text(), { naStrings: [\"NA\", \"NaN\"] }).data;\nconst r = chisqTest(d.job, d.y);\nr;",
+  "values": "[r.statistic, r.parameter, r.pValue]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\", na.strings = c(\"NA\", \"NaN\"))\n{ ct <- chisq.test(d$job, d$y); c(ct$statistic, ct$parameter, ct$p.value) }"
+ },
+ "ds-bank-glm": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\")).text(), { naStrings: [\"NA\", \"NaN\"] }).data;\nconst f = glm(\"yes ~ age + balance + duration + campaign + housing + loan\", { ...d, yes: d.y.map((v) => (v === \"yes\" ? 1 : 0)) }, { family: \"binomial\" });\nconst s = glmSummary(f);\ns;",
+  "values": "[...f.coefficients, ...s.stdError, f.deviance, f.aic]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\", na.strings = c(\"NA\", \"NaN\"))\n{ d$yes <- as.integer(d$y == \"yes\"); f <- glm(yes ~ age + balance + duration + campaign + housing + loan, binomial, d); c(coef(f), sqrt(diag(vcov(f))), deviance(f), AIC(f)) }"
+ },
+ "ds-bank-roc": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\")).text(), { naStrings: [\"NA\", \"NaN\"] }).data;\nconst f = glm(\"yes ~ age + balance + duration + campaign + housing + loan\", { ...d, yes: d.y.map((v) => (v === \"yes\" ? 1 : 0)) }, { family: \"binomial\" });\nconst r = roc(f.y, f.fittedValues);\nr;",
+  "values": "[r.auc, ...ciAuc(r).confInt]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/bank-marketing/data.csv\", na.strings = c(\"NA\", \"NaN\"))\n{ d$yes <- as.integer(d$y == \"yes\"); f <- glm(yes ~ age + balance + duration + campaign + housing + loan, binomial, d); r <- pROC::roc(d$yes, fitted(f), quiet = TRUE); ci <- pROC::ci.auc(r); c(as.numeric(r$auc), ci[1], ci[3]) }"
+ },
+ "ds-metro-acf": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv\")).text()).data;\nconst keep = d.date_time.map((t, i) => i === 0 || t !== d.date_time[i - 1]);\nconst v = d.traffic_volume.filter((_, i) => keep[i]);\nv;",
+  "values": "[v.length, ...acf(v, { lagMax: 24 }).acf]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv\")\n{ v <- d$traffic_volume[!duplicated(d$date_time)]; c(length(v), as.vector(acf(v, lag.max = 24, plot = FALSE)$acf)) }"
+ },
+ "ds-metro-lm": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv\")).text()).data;\nconst keep = d.date_time.map((t, i) => i === 0 || t !== d.date_time[i - 1]);\nconst time = d.date_time.filter((_, i) => keep[i]);\nconst x = { volume: d.traffic_volume.filter((_, i) => keep[i]), hour: time.map((t) => t.slice(11, 13)), weekend: time.map((t) => [0, 6].includes(new Date(`${t.slice(0, 10)}T00:00:00Z`).getUTCDay()) ? \"yes\" : \"no\") };\nconst f = lm(\"volume ~ hour + weekend\", x);\nf;",
+  "values": "[...f.coefficients, f.rSquared, f.sigma]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/metro-interstate-traffic-volume/data.csv\")\n{ k <- !duplicated(d$date_time); time <- d$date_time[k]; x <- data.frame(volume = d$traffic_volume[k], hour = substr(time, 12, 13), weekend = ifelse(as.POSIXlt(substr(time, 1, 10), tz = \"UTC\")$wday %in% c(0, 6), \"yes\", \"no\")); f <- lm(volume ~ hour + weekend, x); c(coef(f), summary(f)$r.squared, sigma(f)) }"
+ },
+ "ds-cancer-glm-roc": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv\")).text()).data;\nconst f = glm(\"malignant ~ radius1 + texture1 + concave_points1\", { ...d, malignant: d.Diagnosis.map((v) => (v === \"M\" ? 1 : 0)) }, { family: \"binomial\" });\nconst r = roc(f.y, f.fittedValues);\nr;",
+  "values": "[...f.coefficients, ...glmSummary(f).stdError, f.deviance, r.auc, ...ciAuc(r).confInt]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv\")\n{ d$malignant <- as.integer(d$Diagnosis == \"M\"); f <- glm(malignant ~ radius1 + texture1 + concave_points1, binomial, d); r <- pROC::roc(d$malignant, fitted(f), quiet = TRUE); ci <- pROC::ci.auc(r); c(coef(f), sqrt(diag(vcov(f))), deviance(f), as.numeric(r$auc), ci[1], ci[3]) }"
+ },
+ "ds-cancer-prcomp": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv\")).text()).data;\nconst names = [\"radius1\", \"texture1\", \"perimeter1\", \"area1\", \"smoothness1\", \"compactness1\", \"concavity1\", \"concave_points1\", \"symmetry1\", \"fractal_dimension1\"];\nconst p = prcomp(cbind(...names.map((n) => d[n])), { scale: true });\np;",
+  "values": "[...p.sdev, ...p.rotation.map((row) => Math.abs(row[0]))]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/real/breast-cancer-wisconsin-diagnostic/data.csv\")\n{ p <- prcomp(d[, 2:11], scale. = TRUE); c(p$sdev, abs(p$rotation[, 1])) }"
+ },
+ "ds-survival-logrank": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")).text()).data;\nconst s = survdiff(d.follow_up_time, d.event, d.treatment);\ns;",
+  "values": "[s.chisq, s.pValue, ...s.obs, ...s.exp]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")\n{ s <- survival::survdiff(survival::Surv(follow_up_time, event) ~ treatment, d); c(s$chisq, s$pvalue, s$obs, s$exp) }"
+ },
+ "ds-survival-km": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")).text()).data;\nconst f = survfit(\"Surv(follow_up_time, event) ~ treatment\", d);\nf;",
+  "values": "f.table.table.flatMap((row) => row.slice(4))",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")\n{ f <- survival::survfit(survival::Surv(follow_up_time, event) ~ treatment, d); tb <- summary(f)$table[, c(\"rmean\", \"se(rmean)\", \"median\", \"0.95LCL\", \"0.95UCL\")]; c(t(tb)) }"
+ },
+ "ds-survival-cox": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")).text()).data;\nconst f = coxph(\"Surv(follow_up_time, event) ~ treatment + age_years + biomarker_z\", d);\nf;",
+  "values": "[...f.coefficients, ...f.se, ...f.p, f.logtest.statistic]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/survival-cohort/data.csv\")\n{ s <- summary(survival::coxph(survival::Surv(follow_up_time, event) ~ treatment + age_years + biomarker_z, d)); c(s$coefficients[, \"coef\"], s$coefficients[, \"se(coef)\"], s$coefficients[, \"Pr(>|z|)\"], s$logtest[1]) }"
+ },
+ "ds-longitudinal-lmer": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/longitudinal-mixed/data.csv\")).text()).data;\nconst fit = lmer(\"outcome ~ treatment * time + age_years + baseline_z + (time | subject_id)\", d);\nfit;",
+  "values": "[...fit.fixef, ...fit.coefTable.stdError, ...fit.varCorr[0].sd, fit.varCorr[0].corr[0][1], fit.sigma, fit.REMLcrit]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/longitudinal-mixed/data.csv\")\n{ fit <- lme4::lmer(outcome ~ treatment * time + age_years + baseline_z + (time | subject_id), d); vc <- lme4::VarCorr(fit)$subject_id; c(lme4::fixef(fit), sqrt(diag(as.matrix(vcov(fit)))), attr(vc, \"stddev\"), attr(vc, \"correlation\")[1, 2], sigma(fit), lme4::REMLcrit(fit)) }"
+ },
+ "ds-meta-rma": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv\")).text()).data;\nconst vi = d.standard_error_cc.map((s) => s * s);\nconst re = rma(d.log_odds_ratio_cc, vi);\nconst fe = rma(d.log_odds_ratio_cc, vi, { method: \"FE\" });\nconst p = predictRma(re);\np;",
+  "values": "[re.beta.rows[0][0], re.se, re.tau2, re.QE, re.I2, p[\"pi.lb\"], p[\"pi.ub\"], fe.beta.rows[0][0], fe.se]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv\")\n{ vi <- d$standard_error_cc^2; re <- metafor::rma(d$log_odds_ratio_cc, vi); fe <- metafor::rma(d$log_odds_ratio_cc, vi, method = \"FE\"); p <- predict(re); c(re$beta, re$se, re$tau2, re$QE, re$I2, p$pi.lb, p$pi.ub, fe$beta, fe$se) }"
+ },
+ "ds-meta-mh": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv\")).text()).data;\nconst f = rmaMh({ measure: \"OR\", ai: d.events_treatment, bi: d.n_treatment.map((n, i) => n - d.events_treatment[i]), ci: d.events_control, di: d.n_control.map((n, i) => n - d.events_control[i]) });\nf;",
+  "values": "[f.beta, f.se, f.QE, f.MH, f.TA]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/meta-analysis/data.csv\")\n{ f <- metafor::rma.mh(measure = \"OR\", ai = d$events_treatment, n1i = d$n_treatment, ci = d$events_control, n2i = d$n_control); c(f$beta, f$se, f$QE, f$MH, f$TA) }"
+ },
+ "ds-stress-rank": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv\")).text()).data;\nconst f = lm(\"response ~ x + x_almost_duplicate\", d);\nf;",
+  "values": "[...f.coefficients, f.rank, f.dfResidual]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv\")\n{ f <- lm(response ~ x + x_almost_duplicate, d); c(coef(f), f$rank, f$df.residual) }"
+ },
+ "ds-stress-scale": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv\")).text()).data;\n[mean(d.tiny_scale), sd(d.tiny_scale), variance(d.tiny_scale), mean(d.huge_scale), sd(d.huge_scale), variance(d.huge_scale), cov(d.tiny_scale, d.huge_scale), cor(d.tiny_scale, d.huge_scale)];",
+  "values": null,
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/numerical-stress/data.csv\")\nc(mean(d$tiny_scale), sd(d$tiny_scale), var(d$tiny_scale), mean(d$huge_scale), sd(d$huge_scale), var(d$huge_scale), cov(d$tiny_scale, d$huge_scale), cor(d$tiny_scale, d$huge_scale))"
+ },
+ "ds-air-lm": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")).text()).data;\nconst f = lm(\"CO.GT. ~ T + RH\", d);\nf;",
+  "values": "[...f.coefficients, ...f.coefTable.stdError, f.sigma]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")\n{ s <- summary(lm(CO.GT. ~ T + RH, d)); c(coef(s)[, 1], coef(s)[, 2], s$sigma) }"
+ },
+ "ds-air-stl": {
+  "code": "const d = readCsv(await (await fetch(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")).text()).data;\nconst s = stl(d[\"CO.GT.\"], { frequency: 24, sWindow: \"periodic\" });\ns;",
+  "values": "[...s.seasonal.slice(0, 24), ...s.trend.slice(0, 24), ...s.remainder.slice(0, 24)]",
+  "r": "d <- read.csv(\"https://numero-uno-jpn.github.io/rStats.js/datasets/synthetic/air-quality-timeseries/data.csv\")\n{ s <- stl(ts(d$CO.GT., frequency = 24), s.window = \"periodic\"); c(s$time.series[1:24, 1], s$time.series[1:24, 2], s$time.series[1:24, 3]) }"
  }
 }
