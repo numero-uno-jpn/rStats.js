@@ -91,15 +91,7 @@ export function meanf(y: readonly number[], options: SimpleForecastOptions = {})
   return reported("meanf", { mean, ...iv, level, fitted: y.map(() => mu), residuals: y.map((v) => v - mu), method: "Mean", warnings: [] });
 }
 
-/**
- * Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2))
- * without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). The forecasts start from
- * the last observed value (of the same season for a `lag` above 1), as R's for a series that ends in missing values; a
- * horizon `h` below 1 is an error (as R's) and a fractional one is truncated.
- * Equivalent to `forecast::rwf()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link rwf}. */
 interface RwfOptions {
   /** Number of future observations to forecast. Default 10. */
@@ -165,6 +157,17 @@ interface SimpleForecastOptions {
   level?: readonly number[];
 }
 
+/**
+ * Random walk forecasts (forecast's `rwf()`), with a drift (y_n - y_1)/(n - 1) when `drift`. sigma = sqrt(mean(res^2))
+ * without a drift, sd(res) with one; se_h = sigma sqrt(h) or sigma sqrt(h (1 + h/(n - 1))). The forecasts start from
+ * the last observed value (of the same season for a `lag` above 1), as R's for a series that ends in missing values; a
+ * horizon `h` below 1 is an error (as R's) and a fractional one is truncated.
+ * Equivalent to `forecast::rwf()` in R.
+ *
+ * @param y Numeric time-series observations.
+ * @param options See {@link RwfOptions}.
+ * @category Time series
+ */
 export function rwf(y: readonly number[], options: RwfOptions = {}): SimpleForecast {
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -367,16 +370,7 @@ function acfValues(x0: readonly number[], maxLag: number): number[] {
   return Array.from({ length: maxLag }, (_, k) => { let s = 0; for (let t = k + 1; t < n; t++) s += (x[t]! - m) * (x[t - k - 1]! - m); return s / n / c0; });
 }
 
-/**
- * The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a
- * multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)
- * with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised
- * (R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the
- * adjusted scale); the user's decision, log 91-92.
- * Equivalent to `forecast::thetaf()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link thetaf}. */
 interface ThetafOptions {
   /** Seasonal period. Default 1 (non-seasonal). */
@@ -399,6 +393,18 @@ interface TslmOptions {
   season?: boolean;
 }
 
+/**
+ * The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a
+ * multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)
+ * with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised
+ * (R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the
+ * adjusted scale); the user's decision, log 91-92.
+ * Equivalent to `forecast::thetaf()` in R.
+ *
+ * @param y Numeric time-series observations.
+ * @param options See {@link ThetafOptions}.
+ * @category Time series
+ */
 export function thetaf(y: readonly number[], options: ThetafOptions = {}): SimpleForecast {
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
