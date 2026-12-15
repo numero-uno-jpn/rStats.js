@@ -577,6 +577,8 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
  * Equivalent to `forecast::ets()` in R.
  *
  * @category Time series
+ * @param y Numeric time series; missing observations are represented by `NaN`.
+ * @param options See {@link EtsOptions}.
  */
 export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   checkOptions(options, ETS_KEYS, "ets"); // generated: option-keys.mjs
