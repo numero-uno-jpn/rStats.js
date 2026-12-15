@@ -71,6 +71,18 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
   });
 }
 
+/** Options for choosing a Box-Cox transformation parameter. */
+interface BoxCoxLambdaOptions {
+  /** Selection method: Guerrero's coefficient-of-variation criterion or profile log-likelihood. */
+  method?: "guerrero" | "loglik";
+  /** Lower bound of the lambda search interval. */
+  lower?: number;
+  /** Upper bound of the lambda search interval. */
+  upper?: number;
+  /** Seasonal frequency used to form subseries for Guerrero's method. */
+  frequency?: number;
+}
+
 /**
  * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data
  * that are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two
@@ -78,9 +90,11 @@ export function invBoxCox(z: readonly number[], lambda: number, options: { biasa
  * a value there), as is a frequency of 0 or below.
  * Equivalent to `forecast::BoxCox.lambda()` in R.
  *
+ * @param x Positive time-series observations to transform or use for lambda selection.
+ * @param options Selection method, lambda search bounds, and seasonal frequency.
  * @category Time series
  */
-export function boxCoxLambda(x: readonly number[], options: { method?: "guerrero" | "loglik"; lower?: number; upper?: number; frequency?: number } = {}): number {
+export function boxCoxLambda(x: readonly number[], options: BoxCoxLambdaOptions = {}): number {
   checkOptions(options, BOX_COX_LAMBDA_KEYS, "boxCoxLambda"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const lower = options.lower ?? -1, upper = options.upper ?? 2; const m = options.frequency ?? 1;
@@ -291,14 +305,28 @@ export interface ForecastResult {
   warnings: string[];
 }
 
+/** Options for forecasts from an ARIMA fit. */
+interface ForecastFromArimaOptions {
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Future values for each external regressor used when fitting the model. */
+  xreg?: readonly (readonly number[])[];
+  /** Whether to bias-adjust the inverse Box-Cox transformation of the point forecast. */
+  biasadj?: boolean;
+}
+
 /**
  * Point forecasts and prediction intervals from a {@link forecastArima} fit (forecast's `forecast.Arima()`). A horizon
  * `h` below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param fit Fitted ARIMA result returned by {@link forecastArima}.
+ * @param options Forecast horizon, interval levels, future external regressors, and Box-Cox bias adjustment.
  * @category Time series
  */
-export function forecastFromArima(fit: ForecastArimaResult, options: { h?: number; level?: readonly number[]; xreg?: readonly (readonly number[])[]; biasadj?: boolean } = {}): ForecastResult {
+export function forecastFromArima(fit: ForecastArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
   // a horizon below 1 is an error (R: "non-conformable arguments" for 0 and 0.5, experiments/fuzz1351-timeseries-fcarima.json), a fraction truncated
