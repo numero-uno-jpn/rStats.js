@@ -1521,3 +1521,6 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Run 796 narrowed the data-path selector issue: the NLS formula control is not a textarea, so the path wrapper was correct but the child element type was too restrictive. The browser test now accepts either an input or textarea under the exact `data-path` wrapper; the start-value record control remains path-scoped. The LMM/GLMM browser checks continue to pass.
+
+
+- Run 797 showed that the exact `data-path` wrapper plus child-tag selector still did not match the generated NLS formula control. The test now identifies the unique `.rstats-ui-field` wrappers by their rendered label text, then targets the contained input/textarea. It also asserts each field is unique and prints all rendered labels on failure, avoiding further assumptions about widget element type or path spelling.

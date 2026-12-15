@@ -80,10 +80,17 @@ try {
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
   const nlsSettings = page.locator("#nls-settings");
-  const nlsFormulaInput = nlsSettings.locator('[data-path="formula"] input, [data-path="formula"] textarea');
+  const nlsFormulaField = nlsSettings.locator(".rstats-ui-field").filter({ hasText: "Model formula" });
+  const nlsStartField = nlsSettings.locator(".rstats-ui-field").filter({ hasText: "Start value" });
+  if (await nlsFormulaField.count() !== 1 || await nlsStartField.count() !== 1) {
+    throw new Error("NLS formula/start fields were not uniquely rendered: " +
+      JSON.stringify(await nlsSettings.locator("label").evaluateAll((items) =>
+        items.map((item) => item.textContent))));
+  }
+  const nlsFormulaInput = nlsFormulaField.locator("input, textarea");
   await nlsFormulaInput.fill("rate ~ Vm * conc / (K + conc)");
   await nlsFormulaInput.press("Tab");
-  const nlsStartInput = nlsSettings.locator('[data-path="options.start"] input, [data-path="options.start"] textarea');
+  const nlsStartInput = nlsStartField.locator("input, textarea");
   await nlsStartInput.fill('{"Vm":200,"K":0.05}');
   await nlsStartInput.press("Tab");
   await page.click("#run-nls");
