@@ -527,7 +527,17 @@ function contrastRows(L: readonly number[] | readonly (readonly number[])[], p: 
  * @category Mixed models
  */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions & { joint?: true }): LmerContestF;
+/**
+ * @param fit A result of {@link lmer} (the object it returned, not a copy).
+ * @param L A contrast vector, or a matrix whose rows are contrasts over the fixed effects.
+ * @param options See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.
+ */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options: LmerContestOptions & { joint: false }): LmerContestT;
+/**
+ * @param fit A result of {@link lmer} (the object it returned, not a copy).
+ * @param L A contrast vector, or a matrix whose rows are contrasts over the fixed effects.
+ * @param options See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.
+ */
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT;
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT {
   checkLmerOptions("lmerContest", options, CONTEST_UNSUPPORTED);
