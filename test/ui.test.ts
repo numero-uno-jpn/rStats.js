@@ -492,6 +492,27 @@ describe("framework-neutral UI metadata", () => {
     expect(() => evaluateUiCondition("window.alert(1)", { overload: "formula" })).toThrow();
     expect(evaluateUiCondition('value > "2"', { values: { value: "10" } })).toBe(false);
     expect(() => evaluateUiCondition("value > 2", { values: { value: "10" } })).toThrow(/same number or string type/);
+    expect(evaluateUiCondition("exists(options.weights)", {
+      values: { options: { weights: [1, 2] } },
+    })).toBe(true);
+    expect(evaluateUiCondition("exists(options.missing)", {
+      values: { options: {} },
+    })).toBe(false);
+    expect(evaluateUiCondition("exists(options.nullable)", {
+      values: { options: { nullable: null } },
+    })).toBe(true);
+    expect(evaluateUiCondition("length(options.weights) == 2", {
+      values: { options: { weights: [1, 2] } },
+    })).toBe(true);
+    expect(evaluateUiCondition('length(options.label) >= 4', {
+      values: { options: { label: "test" } },
+    })).toBe(true);
+    expect(() => evaluateUiCondition("length(options.flag)", {
+      values: { options: { flag: true } },
+    })).toThrow(/length\(\) requires a string or array/);
+    expect(() => evaluateUiCondition("unknown(options.x)", {
+      values: { options: { x: [] } },
+    })).toThrow(/Unknown UI condition function/);
   });
 
 
