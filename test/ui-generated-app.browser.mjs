@@ -80,10 +80,16 @@ try {
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
   const nlsSettings = page.locator("#nls-settings");
-  const nlsFormulaInput = nlsSettings.getByLabel("Formula");
+  const nlsTextareas = nlsSettings.locator("textarea");
+  if (await nlsTextareas.count() < 2) {
+    throw new Error("NLS form should expose formula and starting-value textareas; labels: " +
+      JSON.stringify(await nlsSettings.locator("label").evaluateAll((items) =>
+        items.map((item) => item.textContent))));
+  }
+  const nlsFormulaInput = nlsTextareas.nth(0);
   await nlsFormulaInput.fill("rate ~ Vm * conc / (K + conc)");
   await nlsFormulaInput.press("Tab");
-  const nlsStartInput = nlsSettings.getByLabel("Start");
+  const nlsStartInput = nlsSettings.locator("textarea").nth(1);
   await nlsStartInput.fill('{"Vm":200,"K":0.05}');
   await nlsStartInput.press("Tab");
   await page.click("#run-nls");
@@ -94,12 +100,12 @@ try {
     throw new Error("First NLS fit failed: " + firstNlsText + "; form labels: " + JSON.stringify(fields) + "; browser errors: " + pageErrors.join(" | "));
   }
   const nestedFormula = "rate ~ (Vm + delV * treated) * conc / (K + conc)";
-  await nlsSettings.getByLabel("Formula").fill(nestedFormula);
-  await nlsSettings.getByLabel("Formula").press("Tab");
-  await nlsSettings.getByLabel("Start").fill('{"Vm":160,"delV":40,"K":0.05}');
-  await nlsSettings.getByLabel("Start").press("Tab");
-  const committedFormula = await nlsSettings.getByLabel("Formula").inputValue();
-  const committedStartText = await nlsSettings.getByLabel("Start").inputValue();
+  await nlsSettings.locator("textarea").nth(0).fill(nestedFormula);
+  await nlsSettings.locator("textarea").nth(0).press("Tab");
+  await nlsSettings.locator("textarea").nth(1).fill('{"Vm":160,"delV":40,"K":0.05}');
+  await nlsSettings.locator("textarea").nth(1).press("Tab");
+  const committedFormula = await nlsSettings.locator("textarea").nth(0).inputValue();
+  const committedStartText = await nlsSettings.locator("textarea").nth(1).inputValue();
   const committedStart = JSON.parse(committedStartText);
   if (committedFormula !== nestedFormula ||
       JSON.stringify(committedStart) !== JSON.stringify({ Vm: 160, delV: 40, K: 0.05 })) {
