@@ -1321,6 +1321,9 @@ export function glmnetPredict(
 
 /** Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.
  *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response vector; use numeric values for gaussian/poisson and class labels for binomial/multinomial families.
+ * @param options Model family, penalty path, fold assignment, loss measure, weights, offsets, and fitting controls.
  * @category Regression
  */
 function cvGlmnetMultinomial(
@@ -1438,6 +1441,12 @@ function cvGlmnetMultinomial(
  * @category Regression
  */
 export function cvGlmnet(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult;
+/** Cross-validate a binomial or multinomial penalized model.
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Class labels for the binomial or multinomial response.
+ * @param options Model family, penalty path, fold assignment, loss measure, weights, offsets, and fitting controls.
+ * @category Regression
+ */
 export function cvGlmnet(x: readonly (readonly number[])[], y: readonly string[], options: CvGlmnetOptions & { family: "binomial" | "multinomial" }): CvGlmnetResult;
 export function cvGlmnet(
   x: readonly (readonly number[])[], y: readonly (number | string)[], options: CvGlmnetOptions,
