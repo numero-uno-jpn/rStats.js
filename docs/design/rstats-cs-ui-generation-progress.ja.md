@@ -1543,3 +1543,8 @@ main への統合、merge、PR 作成は行わない。
 
 
 - The first matrix-invocation CI attempt (run 800) stopped at TypeScript strict indexed-access checking: the adapter map lookup is potentially undefined. Added an explicit registration guard before invoking it; no numerical assertion has run yet.
+
+
+- Workflow run 799 passed end-to-end after switching the NLS start-record control to `numericRecordAdapter()`; this verifies the specialized numeric record adapter in the real NLS fit path, along with both NLS result consumers.
+- Workflow run 801 passed TypeScript, selected UI runtime tests, localization validation, and metadata-gap generation; package verification is still running at this checkpoint.
+- The new matrix invocation test is now added to the UI workflow's Vitest command so the 10-function / 11-path numerical assertions are executed in CI, not merely typechecked.
