@@ -1291,3 +1291,11 @@ main への統合、merge、PR 作成は行わない。
 - src/random/extra.ts: documented sample count and distribution parameters for rtriang, rarcsine, rlaplace, and rpareto.
 - src/descriptive/qcc.ts: documented statistics, center line, control limits, and run-length options for shewhartRules; documented time/order, measurements, and EwmaSmoothOptions for ewmaSmooth.
 - Commits: bb26074, 9a0a3de, eeed0bf. No random-generation or control-chart calculations changed. CI / metadata counts pending.
+
+
+## 2026-12-15 — CI verification: TSDoc attachment and meta-analysis corrections
+
+- UI metadata run 49444318714 passed on 650fe30 (artifact 16834113273): 872 controls without help overall and 695 analysis-role controls, down from 959 / 782.
+- This run validates the moved function-level TSDoc for time-series and meta-analysis functions, clean option-property comments, thetaMl/thetaMd/thetaMm overload help, conditional logistic and polychoric inputs, and the earlier model / forecast batches.
+- TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interactions all passed.
+- Cumulative verified reduction from the original 1,262 / 1,085 baseline is 390 missing-help controls overall and 390 analysis-role controls.
