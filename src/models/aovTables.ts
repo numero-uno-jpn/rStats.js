@@ -114,6 +114,8 @@ function stateOf(fit: AovStrataFit): StrataState {
  * proj(lm("y ~ g", d)).values[0]; // [5.2111, -0.077778, -0.033333]
  * ```
  *
+ * @param fit Fitted linear-model or ANOVA-strata result.
+ * @param options See {@link ProjOptions}; controls the projection calculation.
  * @category Linear models and ANOVA
  */
 export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
@@ -563,6 +565,8 @@ export interface AliasResult {
  * alias(lm("y ~ x1 + x2", d)).complete!.values; // [[0, 2]]
  * ```
  *
+ * @param fit Fitted linear model whose coefficient aliasing is examined.
+ * @param options Set `complete` and `partial` to request exact dependencies and estimate correlations.
  * @category Linear models and ANOVA
  */
 export function alias(fit: LmFormulaResult, options: { /** Whether to compute `complete`. Default `true` (it is still absent without aliasing). */ complete?: boolean; /** Whether to compute `partial`. Default `false`. */ partial?: boolean } = {}): AliasResult {
