@@ -63,6 +63,11 @@
     <div id="nls-anova-settings"></div>
     <button id="run-nls-anova" type="button">非線形回帰モデルを比較</button>
     <output id="nls-anova-result" aria-live="polite">入れ子モデルを2つ以上登録してください。</output>
+    <h3>非線形モデルの要約（Single-fit model-result adapter）</h3>
+    <p>登録済みの NLS fit object を kind-filtered registry から選び、同じオブジェクト参照を <code>nlsSummary</code> に渡します。</p>
+    <div id="nls-summary-settings"></div>
+    <button id="run-nls-summary" type="button">選択した NLS モデルの要約</button>
+    <output id="nls-summary-result" aria-live="polite">先に NLS モデルを推定してください。</output>
     <hr>
     <h2>推定周辺平均（Model-result adapter の例）</h2>
     <p>推定済みの lmer fit object を kind-filtered registry から選び、既存の <code>emmeans</code> を呼び出します。</p>

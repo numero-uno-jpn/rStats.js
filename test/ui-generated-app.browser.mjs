@@ -119,6 +119,21 @@ try {
     const fields = await page.locator("#nls-settings label").evaluateAll((items) => items.map((item) => item.textContent));
     throw new Error("Second NLS fit failed: " + secondNlsText + "; form labels: " + JSON.stringify(fields) + "; browser errors: " + pageErrors.join(" | "));
   }
+  const nlsSummaryPicker = page.locator("#nls-summary-settings select");
+  const nlsSummaryOptionValues = (await nlsSummaryPicker.locator("option").evaluateAll((options) =>
+    options.map((option) => option.value))).filter((value) => value !== "");
+  if (nlsSummaryOptionValues.length < 2) {
+    throw new Error("NLS summary picker should expose the registered NlsResult fits: " +
+      JSON.stringify(nlsSummaryOptionValues));
+  }
+  await nlsSummaryPicker.selectOption(nlsSummaryOptionValues[0]);
+  await page.click("#run-nls-summary");
+  const nlsSummaryText = await page.locator("#nls-summary-result").textContent() ?? "";
+  const nlsSummaryValue = JSON.parse(nlsSummaryText);
+  check("NLS single-fit model-result picker invokes nlsSummary",
+    nlsSummaryValue.coefficients?.rows?.includes("Vm") === true &&
+    nlsSummaryValue.coefficients?.values?.every((row) => row.every(Number.isFinite)) === true);
+
   const nlsPicker = page.locator("#nls-anova-settings select[aria-label='Fits']");
   await nlsPicker.waitFor();
   await nlsPicker.selectOption([]);
