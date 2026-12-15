@@ -251,7 +251,9 @@ function staticLiteral(node) {
   }
   return { known: false };
 }
-function documentedDefault(description, type) {
+function documentedDefault(rawDescription, type) {
+  // R's default is not this function's ("\`"lp"\` (default) ... R's default "response""): leave such phrases out
+  const description = rawDescription.replace(/\bR(?:'s|’s)?\s+(?:own\s+)?defaults?\b[^.;)\n]*/gi, "");
   const explicit = /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+`([^`]+)`/i.exec(description) ??
     /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
   const quotedBeforeDefault = /["']([^"']+)["']\s*,?\s*\(?\s*default\b/i.exec(description.replace(/`/g, ""));
