@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { glmer, glmerAnova, lmer, lmerAnova } from "../src/entries/mixed.js";
+import { glmer, glmerAnova, lmer, lmerAnova, type GlmerResult, type LmerResult, type LmerCompareTable } from "../src/entries/mixed.js";
 import { invokeUiFunction } from "../src/ui/arguments.js";
-import type { ResolvedUiDefinition, UiWidgetAdapter } from "../src/ui/types.js";
+import type { ResolvedUiDefinition } from "../src/ui/types.js";
+import type { UiWidgetAdapter } from "../src/ui/domRenderer.js";
 import { createModelResultMultiPickerAdapter } from "../examples/ui-generated-app/model-multi-adapter.js";
 
 const mixedData = {
@@ -98,7 +99,8 @@ describe("generated mixed-model comparison workflow", () => {
     const full = lmer("response ~ treatment + (1 | subject)", mixedData);
     const reduced = lmer("response ~ 1 + (1 | subject)", mixedData);
     const definition = comparisonDefinition();
-    const invoked = invokeUiFunction(lmerAnova, definition, { fits: [full, reduced] });
+    const compare = lmerAnova as (fits: readonly LmerResult[]) => LmerCompareTable;
+    const invoked = invokeUiFunction(compare, definition, { fits: [full, reduced] });
 
     expect(invoked.ok).toBe(true);
     if (!invoked.ok) return;
@@ -114,7 +116,8 @@ describe("generated mixed-model comparison workflow", () => {
     const reduced = glmer("y ~ x + (1 | g)", glmerData, { family: "binomial" });
     const full = glmer("y ~ x + f + (1 | g)", glmerData, { family: "binomial" });
     const definition = comparisonDefinition();
-    const invoked = invokeUiFunction(glmerAnova, definition, { fits: [reduced, full] });
+    const compare = glmerAnova as (fits: readonly GlmerResult[]) => LmerCompareTable;
+    const invoked = invokeUiFunction(compare, definition, { fits: [reduced, full] });
 
     expect(invoked.ok).toBe(true);
     if (!invoked.ok) return;
