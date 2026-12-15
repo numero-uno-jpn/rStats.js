@@ -1274,12 +1274,12 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   return { fit: predicted, lower, upper, level, type };
 }
 
-/** Wald test of equality of slopes across the quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.
+/**
+ * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
  *
- * @category Regression
- */
-/** Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
- *
+ * @param fit Fitted quantile-regression result returned by {@link rq}.
+ * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
+ * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
  * @category Regression
  */
 export function rqAnova(fit: RqResult): RqWaldResult;
