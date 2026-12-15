@@ -184,9 +184,11 @@ export function diffinv(x: readonly number[], options: DiffInvOptions = {}): num
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["xi"]); // generated: na-normalize.mjs
-  const lag = options.lag ?? 1; const d = options.differences ?? 1;
+  // 1.45.0 (LB4): truncated towards 0, as R (lag 2.5 is 2, and xi's length is the truncated lag times differences;
+  // experiments/cs145-lib/p1-crash-arraylen.txt): a fraction failed with the engine's "Invalid array length"
+  const lag = Math.trunc(options.lag ?? 1); const d = Math.trunc(options.differences ?? 1);
   // as R: a lag or a number of differences below 1 is an error (experiments/fuzz1351-timeseries-filter.json)
-  if (!(lag >= 1) || !(d >= 1)) throw new RangeError("bad value for 'lag' or 'differences'");
+  if (!(lag >= 1 && Number.isFinite(lag)) || !(d >= 1 && Number.isFinite(d))) throw new RangeError("bad value for 'lag' or 'differences'");
   const xi = options.xi ?? new Array<number>(lag * d).fill(0);
   if (xi.length !== lag * d) throw new RangeError("'xi' does not have the right length");
   if (d === 1) {

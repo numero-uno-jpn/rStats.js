@@ -566,7 +566,9 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
       let ref = method === "trt.vs.ctrlk" ? k - 1 : 0;
       if (opts.ref !== undefined && method !== "trt.vs.ctrl1" && method !== "trt.vs.ctrlk") {
         ref = typeof opts.ref === "number" ? opts.ref - 1 : labels.indexOf(opts.ref);
-        if (!(ref >= 0 && ref < k)) throw new RangeError(`${fn}: invalid 'ref' ${String(opts.ref)}`);
+        // 1.45.0 (LB5): a fractional position is an error, as emmeans' ("'ref' levels are out of range"); it gave
+        // contrasts against an undefined level
+        if (!(Number.isInteger(ref) && ref >= 0 && ref < k)) throw new RangeError(`${fn}: invalid 'ref' ${String(opts.ref)}`);
       }
       const K: number[][] = [];
       const names: string[] = [];
@@ -785,7 +787,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
         const all = labels.length;
         const refAll = method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl1" || (ref === undefined && (method === "trt.vs.ctrl" || method === "dunnett")) ? 0 : typeof ref === "number" ? ref - 1 : ref === undefined ? -1 : labels.indexOf(ref);
         if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
-          if (!(refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
+          if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
           if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
           ref = inc.indexOf(refAll) + 1;
         }

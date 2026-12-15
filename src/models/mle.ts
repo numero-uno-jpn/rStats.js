@@ -319,9 +319,10 @@ export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MlePro
   if (st === undefined) throw new RangeError("mleProfile: not an mle fit");
   const alpha = options.alpha ?? 0.01;
   const zmax = options.zmax ?? (qnorm(1 - alpha / 2) as number);
-  // (an alpha outside [0, 1) without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
-  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
-  if (Number.isNaN(zmax) || zmax === -Infinity) throw new RangeError("mleProfile: alpha must be in [0, 1) when zmax is not given");
+  // (an alpha outside [0, 1] without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
+  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k; 1.45.0 (LB11): also for alpha in (1, 2), which gave the
+  // estimate alone here, experiments/cs145-lib/p4; alpha 1 is R's estimate alone)
+  if (Number.isNaN(zmax) || zmax === -Infinity || (options.zmax === undefined && alpha > 1)) throw new RangeError("mleProfile: alpha must be in [0, 1] when zmax is not given");
   const del = options.del ?? zmax / 5;
   const maxsteps = options.maxsteps ?? 100;
   const which = (options.which ?? fit.free).map((w) => (typeof w === "number" ? w : fit.free.indexOf(w)));

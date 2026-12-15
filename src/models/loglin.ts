@@ -224,6 +224,9 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
   if (!(eps > 0)) throw new RangeError("'eps' must be positive");
   // (R errors for iter = 0: "incorrect specification of 'table' or 'start'")
   if (!Number.isInteger(iter) || iter < 1) throw new RangeError("'iter' must be a positive integer");
+  // 1.45.0 (LB10): a negative start is an error, as R's loglin and loglm ("incorrect specification of 'table' or
+  // 'start'"; a zero is accepted; experiments/cs145-lib/p4, p5); it was fitted, with a negative deviance
+  if (start.some((v) => v < 0)) throw new RangeError("'start' must be non-negative");
   const r = ipf(t.counts, t.dim, margins, start, eps, iter);
   const dimNames = t.dim.map((_, k) => t.names?.[k] ?? String(k + 1));
   const terms = modelTerms(margins);

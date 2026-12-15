@@ -551,6 +551,10 @@ export function powerRocTest(
   // (its own check of the options: their position depends on the form; scripts/option-keys.mjs's OWN_CHECK)
   const opts = isCurve(a) && isCurve(b) ? c : isCurve(a) || (typeof a === "object" && a !== null && "A1" in a) ? b : a;
   checkOptions(opts as Record<string, unknown> | undefined, POWER_ROC_TEST_OPTION_KEYS, "powerRocTest");
+  // 1.45.0 (LB15): an unknown focus is an error in every form, as with two curves (pROC ignores it where no partial AUC
+  // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
+  const focus = (opts as PowerRocTestOptions | undefined)?.focus;
+  if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
   if (isCurve(a)) {
     const o = (b ?? {}) as PowerRocTestOptions;

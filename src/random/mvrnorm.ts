@@ -198,6 +198,9 @@ export function mvrnorm(n: number, mu: readonly number[], Sigma: MatrixInput, op
   if (S.some((r) => r.length !== S[0]!.length)) throw new TypeError("all rows of the matrix must have the same length");
   const p = mu.length;
   checkCovariance(S, p);
+  // a fractional n is truncated: R's values where it gives them (any n for one dimension, n = 2.4 for two), where R
+  // stops ("non-conformable arguments") whenever floor(p n) draws do not fill floor(n) rows (experiments/cs145-lib/
+  // p7-mvrnorm.txt; D1480)
   const count = Math.trunc(n);
   // R's mvrnorm errors for n = 0 ("non-conformable arguments")
   if (!(count >= 1)) throw new RangeError(count === 0 ? "non-conformable arguments" : "invalid arguments");

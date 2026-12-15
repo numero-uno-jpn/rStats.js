@@ -160,6 +160,10 @@ export function pretty(x: Sample, options: PrettyOptions = {}): number[]
     }
     k = minN;
   }
+  // 1.45.0 (LB1): a result beyond 2^27 values is an error before it is allocated: an n near 2^31 asked for about 2.4e9
+  // values and killed the process (V8's "invalid table size"); R stops there too ("cannot allocate vector of size
+  // 13.9 Gb", experiments/cs145-lib/p1-crash-arraylen.txt), its bound being the memory (D1475)
+  if (k + 1 > 2 ** 27) throw new RangeError(`cannot allocate ${k + 1} values, more than 2^27 (134217728): use a smaller 'n'`);
   const from = Math.min(lo, ns * unit);
   const to = Math.max(up, nu * unit);
   const s = seqLength(from, to, k + 1);

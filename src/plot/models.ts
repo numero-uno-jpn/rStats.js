@@ -84,10 +84,13 @@ export function lmDiagnosticsData(
 ) {
   checkOptions(options, LM_DIAGNOSTICS_DATA_KEYS, "lmDiagnosticsData"); // generated: option-keys.mjs
   options = naOptions(options, ["cookLevels"]); // generated: na-normalize.mjs
-  const idN = options.idN ?? 3;
   const span = options.span ?? 2 / 3;
   const rowsAll = fit.rows ?? fit.residuals.map((_, i) => i);
   const used = fit.residuals.flatMap((_, i) => ((fit.weights?.[i] ?? 1) > 0 ? [i] : []));
+  // 1.45.0 (LB13): truncated towards 0 and from 0 to the number of points, as plot.lm's id.n (-0.5 and 5.5 of 5 points
+  // are drawn, -1 and 6 stop: "'id.n' must be in {1,..,5}"; experiments/cs145-lib/p4, p5); a negative one was taken
+  const idN = Math.trunc(options.idN ?? 3);
+  if (!(idN >= 0 && idN <= used.length)) throw new RangeError(`'idN' must be from 0 to ${used.length}`);
   const index = used.map((i) => rowsAll[i] ?? i);
   const fitted = used.map((i) => fit.fittedValues[i]!);
   const res = used.map((i) => Math.sqrt(fit.weights?.[i] ?? 1) * fit.residuals[i]!);

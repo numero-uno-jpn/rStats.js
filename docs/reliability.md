@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 629 |
-| R fails | 389 |
+| design choice | 631 |
+| R fails | 391 |
 | R inaccurate | 223 |
-| R bug | 117 |
+| R bug | 119 |
 | matched to R | 49 |
 | unsupported | 34 |
 | note | 33 |
-| **total** | 1474 |
+| **total** | 1480 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,24 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| LB18 | ppr rounded a fractional optlevel (0.5 to 1, 2.5 to 3) where R truncates it (0.5 is 0), so 0.5 and 1.5 fitted another backfitting level than R; it is now truncated | low | 1.33.0 | 1.45.0 | machine check |
+| LB17 | monthdays, bizdays and easter took a fractional startYear, startPeriod or n: a year 2000.5 was a leap year for February and a period 1.5 a month of its own (wrong day counts, silently); they must now be integers | medium | 1.20.0 | 1.45.0 | machine check |
+| LB16 | ocsbTest took a negative maxlag (-1 gave a statistic of its own, -0.301 where maxlag 0 gives -2.099) and failed on a fractional one with "0 (non-NA) cases"; it is now the error "'maxlag' must be a non-negative integer", as forecast's | medium | 1.20.0 | 1.45.0 | machine check |
+| LB15 | powerRocTest took an unknown focus silently for one curve and for binormal parameters (two curves refused it); it is now an error in every form (pROC ignores it there; D1477) | low | 1.28.0 | 1.45.0 | machine check |
+| LB14 | funnelPlotData took an unknown reference silently (the common effect, or an rma fit's estimate); it is now an error naming the choices | low | 1.21.0 | 1.45.0 | machine check |
+| LB13 | lmDiagnosticsData took a negative idN or one above the number of points; idN is now truncated and must be from 0 to n, as plot.lm's id.n ("'id.n' must be in {1,..,n}") | low | 1.21.0 | 1.45.0 | machine check |
+| LB12 | the formula models (lm, glm, multinom, polr, ...) took contrasts that were not an object and read the characters of a string as variable names; it is now a TypeError (R's lm and multinom ignore it with a warning, polr fails; D1477) | low | 0.12.0 | 1.45.0 | machine check |
+| LB11 | mleProfile with alpha in (1, 2) and no zmax returned the estimate alone; it is now an error, as R's profile ("missing value where TRUE/FALSE needed"); alpha 1 still gives the estimate alone, as R | low | 1.35.1 | 1.45.0 | machine check |
+| LB10 | loglin and loglm took a negative start and fitted it, with a negative deviance (-12.07); it is now the error "'start' must be non-negative" (R: "incorrect specification of 'table' or 'start'"; a zero start is still accepted, as R) | medium | 1.17.0 | 1.45.0 | machine check |
+| LB9 | rmaMv took an unknown Rscale silently when R was not given; it is now checked always, as metafor's ("'arg' should be one of ...") | low | 1.35.0 | 1.45.0 | machine check |
+| LB8 | confintRma, predictRma, regtest, predictRmaMv, confintRmaMv and rmaGlmm took a level below 0 (an interval with its ends swapped) or above 100 (NaN); it is now the error "level must be between 0 and 100", as metafor's | medium | 1.35.1 | 1.45.0 | machine check |
+| LB7 | the epiR sample sizes and powers (epiSsequb, epiSssupb, ...) took alpha 0 or 1, against D1314 (epiSssupb's power was 2 at alpha 1, as epiR's); alpha must now be strictly between 0 and 1 | medium | 1.5.0 | 1.45.0 | machine check |
+| LB6 | epiSsninfb, epiSsninfc, epiSssupb and epiSssupc took an unknown type silently (epiR has no type there: "unused argument"); type is now checked in every design, as sidedTest | low | 1.5.0 | 1.45.0 | machine check |
+| LB5 | contrast with method trt.vs.ctrl or dunnett and a fractional ref (1.5) returned contrasts against an undefined level ("a - undefined" with wrong estimates); it is now the error "invalid 'ref'", as emmeans' "'ref' levels are out of range" | medium | 1.23.0 | 1.45.0 | machine check |
+| LB4 | diffinv with a fractional lag or differences (1.5, 2.5) failed with the engine's "Invalid array length"; they are now truncated, as R, with R's values | low | 1.20.0 | 1.45.0 | machine check |
+| LB3 | smoothSpline with a fractional nknots (4.5) failed with the engine's "Invalid array length"; it is now the error "'nknots' must be an integer" (R fits nonsense with the warning "should never happen!"; D1476) | low | 1.30.0 | 1.45.0 | machine check |
+| LB2 | tabulate with nbins (or a largest bin) near 2^31 killed the whole process (heap out of memory); a table of more than 2^27 bins is now a RangeError before it is allocated (R: "cannot allocate vector of size 8.0 Gb"; D1475) | high | 0.6.1 | 1.45.0 | machine check |
+| LB1 | pretty with an n near 2^31 (inside its documented range) killed the whole process (V8's "invalid table size"); a result of more than 2^27 values is now a RangeError before it is allocated (R stops on its memory: "cannot allocate vector of size 13.9 Gb"; D1475) | high | 0.6.1 | 1.45.0 | machine check |
 | SI1 | sampleInt without weights and without replacement allocated its output before the check of n < 2^31, so a size of 2^32 or more failed with the engine's "Invalid array length" instead of rStats.js's message; the error is now the documented one (no draws, no other change) | low | 0.8.0 | 1.45.0 | user |
 | OB1 | varRoc's Obuchowski variance and powerRocTest's Obuchowski variances added the A-B covariance term that Obuchowski and McClish's equation 4 leaves out on purpose (for conservative sample sizes), so they differed from the paper and pROC (powers too high, sample sizes too small for a full AUC); now equation 4, as R | medium | 1.28.0 | 1.44.7 | user |
 | PA3 | kmeans with centers NaN (R's NA) stopped with the message of an inner function's option (sampleInt's size); now an error naming centers | low | ? | 1.44.6 | machine check |

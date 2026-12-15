@@ -689,6 +689,9 @@ export function ocsbTest(
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
   // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)
   if (!(m > 1)) throw new RangeError("Data must be seasonal to use `ocsb.test`. Check your ts frequency.");
+  // 1.45.0 (LB16): a negative or fractional maxlag is an error, as forecast's ("argument must be coercible to
+  // non-negative integer" for -1, an error for 0.5; experiments/cs145-lib/p4); -1 gave a statistic
+  if (!(Number.isInteger(maxlag) && maxlag >= 0)) throw new RangeError("'maxlag' must be a non-negative integer");
   let L = maxlag;
   if (method !== "fixed" && maxlag > 0) {
     let best = Infinity; L = 0;

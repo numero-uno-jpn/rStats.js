@@ -120,7 +120,10 @@ function epi(
   const r = naNumber(options.r) ?? 1;
   const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA;
   const nfractional = options.nfractional ?? false;
-  const type = kind === "equivalence" ? matchChoice(options.type, ["equivalence", "equality"] as const) : "equivalence";
+  // 1.45.0 (LB6): type is checked in every design, as sidedTest below (epiR's other functions have no type: "unused
+  // argument"); an unknown type was taken silently outside equivalence
+  const typeGiven = matchChoice(options.type, ["equivalence", "equality"] as const);
+  const type = kind === "equivalence" ? typeGiven : "equivalence";
   const sides = naNumber(options.sidedTest) ?? 1;
   if (kind === "equivalence" && type !== "equivalence" && type !== "equality") {
     throw new RangeError("'type' should be one of “equivalence”, “equality”");
@@ -135,6 +138,9 @@ function epi(
   }
   checkNumber(r, "r", positive, "'r' must be positive and finite");
   checkAlpha(alpha);
+  // 1.45.0 (LB7): alpha 0 or 1 is an error, as D1314 says (epiR gives the power 2 of epi.sssupb at alpha 1, 3 of
+  // epi.ssequb; experiments/cs145-lib/p3-tests-power.txt, p4)
+  if (!(alpha > 0 && alpha < 1)) throw new RangeError("'alpha' must be strictly between 0 and 1");
   if (kind !== "equivalence" || type !== "equality") checkNumber(delta!, "delta", (v) => finite(v) && v >= 0, "'delta' must be nonnegative and finite");
   // 1.44.3 (X8): checked for every design, though only superiority uses it (epiR's other functions have no sided.test:
   // "unused argument"); 7 was taken silently

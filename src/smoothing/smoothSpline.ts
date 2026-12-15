@@ -246,6 +246,10 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   else nknots = options.nknots ?? nknotsSmspl(nx);
   if (nknots > nx) throw new RangeError("cannot use more inner knots than unique 'x' values");
   if (!(nknots >= 4)) throw new RangeError("'nknots' must be at least 4");
+  // 1.45.0 (LB3): a fractional nknots failed with the engine's "Invalid array length"; R fits it with the warning
+  // "bvalue() mflag != 0: should never happen!" and a df that does not depend on it (3.208 for 4.000004, 4.5 and 4.9;
+  // experiments/cs145-lib/p2-distributions.txt), so it is rStats.js's error (D1476)
+  if (!Number.isInteger(nknots)) throw new RangeError("'nknots' must be an integer");
   const inner = options.allKnots === true ? xbar.slice() : Array.from({ length: nknots }, (_, i) => xbar[Math.floor(1 + i * ((nx - 1) / (nknots - 1))) - 1]!);
   const knot = [inner[0]!, inner[0]!, inner[0]!, ...inner, inner[nknots - 1]!, inner[nknots - 1]!, inner[nknots - 1]!];
   const nk = nknots + 2;

@@ -299,6 +299,15 @@ const utc = (Y: number, mo0: number, d: number): number => { const t = new Date(
 const daysInMonth = (Y: number, mo: number): number => new Date(utc(Y, mo, 0)).getUTCDate();
 /** The periods of a calendar function: n at least 1 (R's ts() stops) */
 const calendarLength = (n: number): void => { if (!(n >= 1)) throw new RangeError("'ts' object must have one or more observations"); };
+/**
+ * 1.45.0 (LB17): the start and the length are whole numbers (a year of 2000.5 was read as a leap year for February, a
+ * period of 1.5 as a month of its own; R's ts reads a fractional start as a time, July for 2000.5, and its monthdays
+ * is then NA; experiments/cs145-lib/p4); then n at least 1
+ */
+const calendarArgs = (o: { startYear: number; startPeriod?: number; n: number }): void => {
+  if (![o.startYear, o.startPeriod ?? 1, o.n].every((v) => Number.isInteger(v))) throw new RangeError("'startYear', 'startPeriod' and 'n' must be integers");
+  calendarLength(o.n);
+};
 const periodsOf = (startYear: number, startPeriod: number, n: number, frequency: 12 | 4): { Y: number; p: number }[] =>
   Array.from({ length: n }, (_, i) => { const k = startPeriod - 1 + i; return { Y: startYear + Math.floor(k / frequency), p: (k % frequency) + 1 }; });
 const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ? [p] : [3 * p - 2, 3 * p - 1, 3 * p]);
@@ -311,7 +320,7 @@ const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ?
  */
 export function monthdays(options: MonthdaysOptions): number[] {
   checkOptions(options, MONTHDAYS_KEYS, "monthdays"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; calendarLength(options.n);
+  const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => monthsOf(p, f).reduce((a, mo) => a + daysInMonth(Y, mo), 0));
 }
 
@@ -341,7 +350,7 @@ export function easterSunday(Y: number): [number, number] {
  */
 export function easter(options: EasterOptions): number[] {
   checkOptions(options, EASTER_KEYS, "easter"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; calendarLength(options.n);
+  const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
     const [mo, d] = easterSunday(Y); const sun = utc(Y, mo - 1, d);
     const days = Array.from({ length: options.easterMon ? 4 : 3 }, (_, i) => new Date(sun + (i - 2) * 86400000));
@@ -404,7 +413,7 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
  */
 export function bizdays(options: BizdaysOptions): number[] {
   checkOptions(options, BIZDAYS_KEYS, "bizdays"); // generated: option-keys.mjs
-  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarLength(options.n);
+  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarArgs(options);
   const cache = new Map<number, Set<Ymd>>();
   const isHol = (x: Ymd): boolean => { const Y = new Date(x * 86400000).getUTCFullYear(); if (!cache.has(Y)) cache.set(Y, new Set(hol(Y))); return cache.get(Y)!.has(x); };
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {

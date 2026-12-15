@@ -896,6 +896,10 @@
     "autoArima": [6,"37eb63dd2e01"],
     "fourier": [36,"ed1cc1075276"],
     "invBoxCox": [3,"6d30acfb3d38"],
-    "seasonaldummy": [36,"2c1650fc0f5e"]
+    "seasonaldummy": [36,"2c1650fc0f5e"],
+    "mleProfile": [209,"005e0b0dcbc1"],
+    "bizdays": [274,"6b08857105c5"],
+    "easter": [174,"be873db7d199"],
+    "monthdays": [112,"2f998f77384a"]
   }
 }

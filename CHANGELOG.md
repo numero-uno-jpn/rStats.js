@@ -15,6 +15,29 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
   message "n must be less than 2^31 to sample without replacement with size above n / 2"; the output was allocated
   before that check, so the engine's "Invalid array length" came first. No draw is taken before the error, and every
   other sample is the same as before (reliability/bugs.json SI1).
+- `pretty` with an `n` near 2^31 and `tabulate` with `nbins` (or a bin) near 2^31 killed the whole process (V8's
+  "invalid table size", heap out of memory); a result of more than 2^27 values is now a RangeError before it is
+  allocated (R stops on its memory there; D1475; LB1, LB2).
+- `smoothSpline` with a fractional `nknots` is the error "'nknots' must be an integer" (it failed with the engine's
+  "Invalid array length"; R fits nonsense with "should never happen!": D1476); `diffinv` truncates a fractional `lag`
+  or `differences`, as R (it failed the same way) (LB3, LB4).
+- `contrast` with `trt.vs.ctrl` or `dunnett` and a fractional `ref` is an error, as emmeans' (it gave contrasts
+  against an undefined level, "a - undefined") (LB5).
+- `epiSsninfb`, `epiSsninfc`, `epiSssupb` and `epiSssupc` check `type` (an unknown one was ignored), and the epiR
+  sample sizes and powers refuse `alpha` 0 or 1, as D1314 says (`epiSssupb` gave the power 2 at `alpha: 1`) (LB6, LB7).
+- metafor's `level` outside [0, 100] is an error in `confintRma`, `predictRma`, `regtest`, `predictRmaMv`,
+  `confintRmaMv` and `rmaGlmm`, as metafor's (a negative level swapped the interval's ends); `rmaMv` checks `Rscale`
+  also without `R` (LB8, LB9).
+- `loglin` and `loglm` refuse a negative `start` (it gave a negative deviance), as R; `mleProfile` refuses an `alpha`
+  above 1 without `zmax`, as R (LB10, LB11).
+- `contrasts` that is not an object is a TypeError in every formula model (`lm`, `glm`, `multinom`, `polr`, ...): the
+  characters of a string were read as variable names (R ignores it with a warning; D1477) (LB12).
+- `lmDiagnosticsData`'s `idN` is truncated and must be from 0 to the number of points, as plot.lm's `id.n`;
+  `funnelPlotData` refuses an unknown `reference`; `powerRocTest` refuses an unknown `focus` in every form (D1477)
+  (LB13-LB15).
+- `ocsbTest` refuses a negative or fractional `maxlag`, as forecast's (-1 gave a statistic); `monthdays`, `bizdays`
+  and `easter` refuse a fractional `startYear`, `startPeriod` or `n` (a year 2000.5 counted a leap February); `ppr`
+  truncates a fractional `optlevel`, as R (it rounded 0.5 to 1) (LB16-LB18).
 
 ## 1.44.7 - 2026-12-15
 

@@ -80,6 +80,10 @@ export function tabulate(bin: Sample, ...args: unknown[]): number[]
     if (given >= 2 ** 31) throw new RangeError("attempt to make a table with >= 2^31 elements");
     nbins = Math.trunc(given) + 0;
   }
+  // 1.45.0 (LB2): a table beyond 2^27 bins is an error before it is allocated (2^31 - 1 bins killed the process with
+  // V8's heap out of memory); R stops there too ("cannot allocate vector of size 8.0 Gb"), its bound being the memory
+  // (D1475)
+  if (nbins > 2 ** 27) throw new RangeError(`cannot allocate a table of ${nbins} bins, more than 2^27 (134217728)`);
   const out = new Array<number>(nbins).fill(0);
   for (const b of bins) if (b >= 1 && b <= nbins) out[b - 1]!++;
   return out;

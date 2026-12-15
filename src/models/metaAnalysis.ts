@@ -38,10 +38,14 @@ const REGTEST_KEYS = ["model", "predictor", "ni", "retFit", "level"] as const;
 /**
  * metafor's `level` (its help page misc-options): values of 1 and above are percentages, values in (0.5, 1) proportions
  * and values in (0, 0.5] two-sided alpha levels, so 95, 0.95 and 0.05 are the same level; the result is the percentage
- * (1.35.1: earlier versions took every value as a percentage, so 0.95 was a 0.95% interval). 0 and other values are
- * returned as they are (checked by the caller). @internal
+ * (1.35.1: earlier versions took every value as a percentage, so 0.95 was a 0.95% interval). 0 and other values in
+ * [0, 100] are returned as they are (checked by the caller); a number outside [0, 100] is an error. @internal
  */
 export function metaforLevel(level: number): number {
+  // 1.45.0 (LB8): outside [0, 100] (or NaN) an error, as metafor's "Argument 'level' must be between 0 and 100."
+  // (experiments/cs145-lib/p4, p5): confintRma, predictRma, regtest, predictRmaMv, confintRmaMv and rmaGlmm took a
+  // negative level (an interval with its ends swapped) and one above 100 (NaN); rma, rmaMv and rmaMh check (0, 100)
+  if (typeof level === "number" && !(level >= 0 && level <= 100)) throw new RangeError("level must be between 0 and 100");
   if (typeof level !== "number" || !(level > 0) || level >= 1) return level;
   return level > 0.5 ? 100 * level : 100 * (1 - level);
 }
