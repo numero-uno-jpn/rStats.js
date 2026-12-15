@@ -104,7 +104,14 @@ try {
   await nlsPicker.selectOption([]);
   check("NLS multi-fit picker rejects fewer than two selected fits",
     !(await nlsPicker.evaluate((element) => element.validity.valid)));
-  await nlsPicker.selectOption(["nls-1", "nls-2"]);
+  const nlsOptionValues = await nlsPicker.locator("option").evaluateAll((options) =>
+    options.map((option) => (option as HTMLOptionElement).value));
+  if (nlsOptionValues.length < 2) {
+    throw new Error("NLS multi-fit picker should expose both registered fits; options: " +
+      JSON.stringify(nlsOptionValues) + "; first fit: " + firstNlsText + "; second fit: " +
+      secondNlsText + "; browser errors: " + pageErrors.join(" | "));
+  }
+  await nlsPicker.selectOption(nlsOptionValues.slice(0, 2));
   check("NLS multi-fit picker accepts two selected fits",
     await nlsPicker.evaluate((element) => element.validity.valid));
   await page.click("#run-nls-anova");
