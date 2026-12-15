@@ -173,6 +173,70 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
  *
  * @category Time series
  */
+/** Options of {@link fourier}. */
+interface FourierOptions {
+  /** Seasonal period; required and must be positive. */
+  frequency: number;
+  /** Number of Fourier harmonics; required and between 1 and frequency / 2. */
+  K: number;
+  /** Number of rows in the historical series; required. */
+  n: number;
+  /** Number of future rows to generate instead of historical rows. */
+  h?: number;
+}
+
+/** Options of {@link seasonaldummy}. */
+interface SeasonalDummyOptions {
+  /** Seasonal period; required and must exceed 1. */
+  frequency: number;
+  /** Number of historical rows; required. */
+  n: number;
+  /** Cycle position of the first row (1-based). Default 1. */
+  start?: number;
+  /** Number of future rows to generate instead of historical rows. */
+  h?: number;
+}
+
+/** Options of {@link bizdays}. */
+interface BizdaysOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+  /** Financial centre whose public holidays are excluded. Default "New York". */
+  finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich";
+}
+
+/** Options of {@link easter}. */
+interface EasterOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+  /** Include Easter Monday in addition to Good Friday through Easter Sunday. Default false. */
+  easterMon?: boolean;
+}
+
+/** Options of {@link monthdays}. */
+interface MonthdaysOptions {
+  /** First calendar year; required. */
+  startYear: number;
+  /** First month (monthly data) or quarter (quarterly data). Default 1. */
+  startPeriod?: number;
+  /** Number of months or quarters to return; required. */
+  n: number;
+  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
+  frequency?: 12 | 4;
+}
+
 export function fourier(options: { frequency: number; K: number; n: number; h?: number }): {
   /** The column names, "S1-12", "C1-12", ... */
   names: string[];
