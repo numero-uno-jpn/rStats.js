@@ -91,7 +91,29 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: Ts
  *
  * @category Time series
  */
-export function boxTest(x: readonly number[], options: { lag?: number; type?: "Box-Pierce" | "Ljung-Box"; fitdf?: number } = {}): {
+/** Options of {@link boxTest}. */
+interface BoxTestOptions {
+  /** Number of autocorrelation lags included. Default 1. */
+  lag?: number;
+  /** Test statistic: Box-Pierce (default) or Ljung-Box. */
+  type?: "Box-Pierce" | "Ljung-Box";
+  /** Degrees of freedom consumed by fitted model parameters. Default 0. */
+  fitdf?: number;
+}
+
+/** Options of {@link decompose}. */
+interface DecomposeOptions {
+  /** Seasonal period; required and must exceed 1. */
+  frequency: number;
+  /** Decomposition type: additive (default) or multiplicative. */
+  type?: "additive" | "multiplicative";
+  /** Symmetric moving-average filter; defaults to the classical frequency-dependent filter. * @param x Numeric time-series observations.
+ * @param options See {@link BoxTestOptions}.
+ */
+  filter?: readonly number[];
+}
+
+export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
   /** The test statistic Q. */
   statistic: number;
   /** The degrees of freedom of the chi-squared distribution (lag - fitdf). */
@@ -192,9 +214,11 @@ export interface DecomposeResult {
  * of the first observation in the cycle; `figure` starts at that position, as R's.
  * Equivalent to R's `decompose()`.
  *
+ * @param x Numeric seasonal time series with at least two complete periods.
+ * @param options See {@link DecomposeOptions}.
  * @category Time series
  */
-export function decompose(x: readonly number[], options: { frequency: number; type?: "additive" | "multiplicative"; filter?: readonly number[] }): DecomposeResult {
+export function decompose(x: readonly number[], options: DecomposeOptions): DecomposeResult {
   checkOptions(options, DECOMPOSE_KEYS, "decompose"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["filter"]); // generated: na-normalize.mjs
