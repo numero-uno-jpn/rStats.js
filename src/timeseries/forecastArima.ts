@@ -31,6 +31,8 @@ const NDIFFS_KEYS = ["alpha", "test", "type", "maxD"] as const;
  * The Box-Cox transformation: log(x) for lambda = 0, (sign(x) |x|^lambda - 1) / lambda otherwise. Equivalent to
  * `forecast::BoxCox()` in R.
  *
+ * @param x Numeric values to transform.
+ * @param lambda Box-Cox power parameter; zero selects the logarithm.
  * @category Time series
  */
 export function boxCox(x: readonly number[], lambda: number): number[] {
@@ -225,6 +227,8 @@ export interface ForecastArimaResult extends ArimaResult {
  * forecast's innovations variance, AICc and BIC.
  * Equivalent to `forecast::Arima()` in R.
  *
+ * @param y Numeric time series to fit.
+ * @param options See {@link ForecastArimaOptions}; specifies ARIMA orders, seasonal orders, drift, and transformation settings.
  * @category Time series
  */
 export function forecastArima(y: readonly number[], options: ForecastArimaOptions = {}): ForecastArimaResult {
