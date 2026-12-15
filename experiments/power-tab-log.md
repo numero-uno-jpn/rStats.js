@@ -71,3 +71,26 @@ tab, and the R check of every form's R code. In time order, failed attempts incl
   noncentrality, so both give the same n (11.93 for the power-stats example's 4 groups, 1 and 3) up to their root
   finders; wp.rmanova 205.02 at the defaults (the guide).
 - Variables named `aov` and `rm` would hide R's functions: `oneway` and `rmanova`.
+
+## 5. The R check (scripts/demo-power-forms.mjs, oracle/demopower.R, test/demoPowerForms.test.ts)
+
+- Each form's `check` has inputs (overrides of the defaults: both "solve for" choices where there are two, the other
+  hypotheses of survNI, other alternatives, unequal groups, other levels), `js(result, d)` and `r(d)`. The generator
+  writes, for each of the 53 cases, the R code the form shows and the check's expression literally into
+  oracle/demopower.R (no parse or eval in R); `node scripts/r-experiment-check.mjs oracle/demopower.R` passed before
+  the run. The fixture keeps each case's program, so that the test sees a fixture older than the forms.
+- Run: `sh scripts/oracle.sh demopower` (rstats-oracle-amd64:4.6.2, `--network none`), about 8 minutes under
+  emulation; every case ran in R (no error), R 4.6.2 x86_64.
+- First comparison at 1e-8: 51 of 56 tests passed. The 5 failures were two known differences:
+  - meanCI/1 (no N): epiSssimpleestc's unrounded size 59.714069 against R's 59.713719 (5.9e-6). D1077: without N,
+    epiR takes N = 1e7, rStats.js the infinite population (about n / 1e7 off); the rounded sizes agree (60). Tolerance
+    1e-5 for the unrounded size of a case without N only.
+  - mcnemar (all 4 cases): powerPaired2x2's power 2.7e-7 to 5.2e-7 (absolute) from R's; npairs and McNemar.Test
+    agree. D0663: exact2x2 leaves out tails up to errbound (1e-6) and rStats.js is within errbound of it. Tolerance
+    1e-6 absolute (the errbound) for the exact power only.
+- The errors of every other number (relative): TrialSize, epiR, pwr's closed forms, clinfun and the selection design
+  below 8e-15; power.t.test and pwr.t.test (root finders) up to 1.6e-12; gamma = 0 in TrialSize's survival 2.6e-9
+  (R at gamma = 1e-6, D1450); WebPower's solved n up to 2.1e-8 (wp.rmanova, anova/2) and pwr's anova n 5.7e-10.
+  WebPower's n get D1453's tolerance (uniroot's, absolute 1.3e-4), written once as `{ abs: 1.3e-4 }`; the first
+  version used 1e-4 relative, changed to the absolute tolerance the difference is about. All 56 tests pass.
+- No form disagrees with R beyond a known difference: no suspected library bug.

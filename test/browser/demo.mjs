@@ -654,6 +654,116 @@ async function testAreas(page) {
   check("tests: example cards only of tests", testCards.length === all.filter((e) => e.tab === "tests").length, String(testCards.length));
 }
 
+/** The numbers of a result view (every number in its text) */
+const viewNumbers = (text) => [...text.matchAll(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g)].map((m) => Number(m[0]));
+/** Whether some number of the text, rounded as the guide prints it, is that number */
+const showsGuide = (text, want) => {
+  const digits = (String(want).split(".")[1] ?? "").length;
+  return viewNumbers(text).some((x) => Number(x.toFixed(digits)) === want);
+};
+
+/**
+ * The Sample size and power tab: its menu table, its 15 forms with the guide's numbers at the defaults (and after
+ * switching what to solve for), every choice of every select without an error, its examples and those of other tabs
+ * that call its functions, the moved examples gone from the tests tab, and the tab in Japanese
+ */
+async function testPower(page) {
+  const all = JSON.parse(readFileSync(examplesPath, "utf8")).examples;
+  await page.click(tid("tab-power"));
+  await settle(page);
+  await noErrors(page, "power", tid("panel-power"));
+  check("power: intro", (await page.$$(tid("area-power"))).length === 1);
+  check("power: the table of EZR's and ReactiveStat's menus", (await page.$$(`${tid("power-menus")} tbody tr`)).length === 17);
+  const forms = ["phase2", "propCI", "oneProp", "twoProps", "propNI", "selection", "meanCI", "twoMeans", "meanNI", "paired", "survCurves", "survNI", "mcnemar", "correlation", "anova"];
+  const listed = await page.$$eval(`${tid("forms-power-fn")} option`, (os) => os.map((o) => o.value));
+  check("power: the 15 forms", JSON.stringify(listed) === JSON.stringify(forms), listed.join());
+  // the guide's numbers (docs/guide/15-sample-size.md) at the defaults, then with "solve for" power
+  const guide = {
+    phase2: [33, 43, 20.58], propCI: [545], twoProps: [72.39, 70.85, 69.66], propNI: [157.66], selection: [44, 0.9028], meanCI: [31],
+    twoMeans: [63.77, 62.79], meanNI: [137.39, 190.31], survCurves: [40.23], survNI: [772.82], mcnemar: [58.63], correlation: [83.95, 84.07], anova: [205.02],
+  };
+  const guidePower = { twoMeans: [0.6969], survCurves: [0.6205], correlation: [0.5729] };
+  const key = "forms-power";
+  for (const fn of forms) {
+    await page.selectOption(tid(`${key}-fn`), fn);
+    await settle(page);
+    await noErrors(page, `power form ${fn}`, tid("panel-power"));
+    const view = await page.textContent(tid(`${key}-view`));
+    const jsCode = await page.textContent(`${tid(`${key}-code-js`)} code`);
+    const rCode = await page.textContent(`${tid(`${key}-code-r`)} code`);
+    check(`power form ${fn}: a table of the methods`, (await page.$$(`${tid(`${key}-view`)} ${tid("forms-power-table")} tbody tr`)).length > 0 && !view.includes("NaN"), view.slice(0, 80));
+    check(`power form ${fn}: JS and R code shown`, jsCode.length > 20 && rCode.length > 20, jsCode.slice(0, 60));
+    check(`power form ${fn}: its title and description`, (await page.textContent(tid(`${key}-desc`))).length > 40 && !(await page.textContent(`${tid(`${key}-fn`)} option:checked`)).startsWith("forms."));
+    for (const want of guide[fn] ?? []) check(`power form ${fn}: the guide's ${want}`, showsGuide(view, want), view.slice(0, 200));
+    // every choice of every select (what to solve for, the hypothesis, the alternative, ...) runs without an error
+    const selects = await page.$$eval(`${tid("panel-power")} .forms-inputs select`, (ss) => ss.map((s) => ({ id: s.dataset.testid, values: [...s.options].map((o) => o.value), value: s.value })));
+    for (const s of selects) {
+      for (const v of s.values) {
+        await page.selectOption(tid(s.id), v);
+        await settle(page);
+        await noErrors(page, `power form ${fn}: ${s.id} ${v}`, tid("panel-power"));
+        const shown = await page.textContent(tid(`${key}-view`));
+        check(`power form ${fn}: ${s.id} ${v} shows a result`, shown.trim().length > 10, shown.slice(0, 80));
+        if (s.id === `${key}-solve` && v === "power") for (const want of guidePower[fn] ?? []) check(`power form ${fn}: the guide's power ${want}`, showsGuide(shown, want), shown.slice(0, 200));
+      }
+      await page.selectOption(tid(s.id), s.value);
+      await settle(page);
+    }
+    // the inputs of the other choice are hidden: "solve for power" shows n and hides the target power
+    if (selects.some((s) => s.id === `${key}-solve`)) {
+      const visible = async (k) => page.$eval(tid(`${key}-${k}`), (e) => e.offsetParent !== null).catch(() => false);
+      check(`power form ${fn}: the power input only when solving for n`, await visible("power"), "power hidden");
+      await page.selectOption(tid(`${key}-solve`), "power");
+      await settle(page);
+      check(`power form ${fn}: no target power when solving for power`, !(await visible("power")));
+      await page.selectOption(tid(`${key}-solve`), "n");
+      await settle(page);
+    }
+  }
+  // the code of a form runs in the [Run] modal
+  await page.selectOption(tid(`${key}-fn`), "twoMeans");
+  await settle(page);
+  await page.click(tid(`${key}-code-js-run`));
+  await page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]')?.dataset.state === "idle" && document.querySelector('[data-testid="run-out"]').children.length > 0, null, { timeout: 30000 });
+  const out = await page.textContent(tid("run-out"));
+  check("power form: its JS code runs in the modal", (await page.$$(tid("run-error"))).length === 0 && out.includes("63.7657"), out.slice(0, 120));
+  await page.keyboard.press("Escape");
+  // a bad number is shown as an error, and cleared
+  await page.fill(tid(`${key}-delta`), "0.5x");
+  await page.waitForSelector(`${tid(`${key}-error`)}:not([hidden])`, { timeout: 5000 }).catch(() => {});
+  check("power form: a bad number shows an error", (await shownErrors(page, tid("panel-power"))).length === 1);
+  await page.fill(tid(`${key}-delta`), "0.5");
+  await page.waitForSelector(`${tid(`${key}-error`)}[hidden]`, { state: "attached", timeout: 5000 }).catch(() => {});
+  check("power form: and clears it", (await shownErrors(page, tid("panel-power"))).length === 0);
+  // its examples, and those of the other tabs that call its functions
+  const ids = await page.$$eval(`${tid("panel-power")} [data-testid="example-card"]`, (cs) => cs.map((c) => c.dataset.id));
+  const own = all.filter((e) => e.tab === "power").map((e) => e.id);
+  check("power: its 9 examples", own.length === 9 && own.every((id) => ids.includes(id)), ids.join());
+  check("power: the examples of other tabs that call its functions", ["roc-partial-var-power", "free1way-power-133"].every((id) => ids.includes(id)), ids.join());
+  // the moved examples are no longer on the tests tab (nor survival's on the survival tab)
+  const testIds = await page.$$eval(`${tid("panel-tests")} [data-testid="example-card"]`, (cs) => cs.map((c) => c.dataset.id));
+  check("tests: the moved examples are gone", own.every((id) => !testIds.includes(id)) && testIds.length === all.filter((e) => e.tab === "tests").length, String(testIds.length));
+  const survivalIds = await page.$$eval(`${tid("panel-survival")} [data-testid="example-card"]`, (cs) => cs.map((c) => c.dataset.id));
+  check("survival: the moved example is gone", !survivalIds.includes("survival-sample-size-and-power"));
+  // in Japanese: the tab, the menus, the form's title and description
+  await page.click(tid("lang-toggle"));
+  await settle(page);
+  check("power in Japanese: tab label", (await page.textContent(tid("tab-power"))) === "標本サイズと検出力");
+  check("power in Japanese: the form's title", (await page.textContent(`${tid(`${key}-fn`)} option:checked`)) === "2 群の平均 (I、J、Q)");
+  check("power in Japanese: the description", /[ぁ-んァ-ヶ一-龠]/.test(await page.textContent(tid(`${key}-desc`))));
+  check("power in Japanese: the menus", (await page.textContent(tid("power-menus"))).includes("単群の第 II 相試験"));
+  const jaView = await page.textContent(tid(`${key}-view`));
+  check("power in Japanese: the table's headings", jaView.includes("切り上げ") && showsGuide(jaView, 63.77), jaView.slice(0, 120));
+  await page.selectOption(tid(`${key}-solve`), "power");
+  await settle(page);
+  await noErrors(page, "power in Japanese, solving for power", tid("panel-power"));
+  await page.selectOption(tid(`${key}-solve`), "n");
+  await page.click(tid("lang-toggle"));
+  await settle(page);
+  check("power in English again", (await page.textContent(tid("tab-power"))) === "Sample size and power");
+  await noErrors(page, "power after the language switch", tid("panel-power"));
+}
+
 async function testDescriptive(page) {
   await page.click(tid("tab-descriptive"));
   await settle(page);
@@ -991,7 +1101,7 @@ async function testLanguage(page) {
 async function testNoHorizontalScroll(browser) {
   const { context, page, errors } = await openDemo(browser, { contextOptions: { viewport: { width: 360, height: 780 } } });
   await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-  for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
+  for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "power", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
     await page.click(tid(`tab-${tab}`));
     await settle(page);
     if (tab === "datasets") await page.waitForSelector(tid("datasets-card"), { timeout: 20000 });
@@ -1012,7 +1122,7 @@ async function screenshots(browser) {
   for (const { name, contextOptions } of configs) {
     const { context, page } = await openDemo(browser, { contextOptions });
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-    for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
+    for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "power", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
       await page.click(tid(`tab-${tab}`));
       await settle(page);
       if (tab === "datasets") await page.waitForSelector(tid("datasets-card"), { timeout: 20000 });
@@ -1065,6 +1175,7 @@ try {
       ["hypothesis tests", testTests],
       ["area tabs", testAreas],
       ["area forms", testAreaForms],
+      ["sample size and power", testPower],
       ["linear algebra", testLinalg],
       ["numerical methods", testNumerics],
       ["plots", testPlots],

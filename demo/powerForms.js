@@ -8,7 +8,8 @@
 // the numbers of the result, and `r(d)` an R expression evaluated after the R code the form shows, giving the same
 // numbers. scripts/demo-power-forms.mjs writes oracle/demopower.R from them; R's numbers (test/fixtures/
 // demo-power-forms.json) are compared with run() by test/demoPowerForms.test.ts. A `tol(d)` looser than 1e-8 for some
-// numbers comes with `tolNote`, its reason (a known difference from R, with its D number).
+// numbers comes with `tolNote`, its reason (a known difference from R, with its D number); a tolerance is relative, or
+// absolute when written { abs }.
 
 import { t } from "./i18n.js";
 import { h, jsNum, jsStr, rNum, rStr, table } from "./util.js";
@@ -109,11 +110,15 @@ const rArgs = (pairs) => pairs.filter(([, v]) => v !== undefined).map(([k, v]) =
 const unless = (v, def) => (v === def ? undefined : v);
 
 /**
- * The tolerance of WebPower's solved n in the R check: wp.correlation and wp.rmanova solve with R's uniroot at its
- * default tolerance (about 1.22e-4 absolute on n), rStats.js to the last digits (D1453, whose tests compare at 1e-4)
+ * The tolerance of WebPower's solved n in the R check, absolute: wp.correlation and wp.rmanova stop R's uniroot at its
+ * default tolerance (about 1.22e-4 on n), rStats.js solves to the last digits (D1453). The checks' n agree to 2e-8
+ * (relative) at most, but a root finder stopping anywhere within its tolerance is R's documented behaviour
  */
-const WEBPOWER_TOL = 1e-4;
-const WEBPOWER_NOTE = "D1453: WebPower solves n with uniroot's default tolerance (about 1.22e-4 on n); rStats.js solves to the last digits";
+const WEBPOWER_TOL = { abs: 1.3e-4 };
+const WEBPOWER_NOTE = "D1453: WebPower solves n with uniroot's default tolerance (about 1.22e-4 on n, absolute); rStats.js solves to the last digits";
+
+/** The tolerance of exact2x2's power: its default errbound, an absolute error (D0663) */
+const EXACT2X2_TOL = { abs: 1e-6 };
 
 /** Solving for the sample size or for the power (the options' words are power.solve.*) */
 const solve = (def = "n") => ({ key: "solve", label: "solve for", kind: "select", def, options: ["n", "power"], optionI18n: "power.solve" });
@@ -401,6 +406,10 @@ export const POWER = [
       inputs: [{}, { N: 0, error: "relative", epsilon: 0.05, conf: 0.99 }],
       js: (x) => [x.n, x.exact],
       r: () => "c(n, exact)",
+      // without N, epiR takes N = 1e7 and rStats.js the infinite population: the unrounded sizes differ by about n / 1e7
+      // (6e-6 for the 60 here), the rounded ones not (D1077)
+      tol: (d) => (d.N > 0 ? 1e-8 : [1e-8, 1e-5]),
+      tolNote: "D1077: without N, epiR's epi.sssimpleestc takes N = 1e7 (rStats.js an infinite population), about n / 1e7 off",
     },
   },
   {
@@ -691,6 +700,10 @@ export const POWER = [
       inputs: [{}, { solve: "power" }, { p10: 0.3, p01: 0.1, alpha: 0.01, power: 0.9 }, { solve: "power", n: 40, p10: 0.25, p01: 0.1, alpha: 0.1 }],
       js: (x, d) => (ifN(d) ? [x.trialsize, x.exact.npairs, x.exact.power] : [x.exact.power]),
       r: (d) => (ifN(d) ? "c(trialsize, npairs, exact$power)" : "exact$power"),
+      // exact2x2's power leaves out tails of the number of discordant pairs up to errbound (1e-6); rStats.js's value is
+      // within errbound of R's (D0663)
+      tol: (d) => (ifN(d) ? [1e-8, 1e-8, EXACT2X2_TOL] : [EXACT2X2_TOL]),
+      tolNote: "D0663: exact2x2's powerPaired2x2 leaves out tails up to its errbound (1e-6, absolute); rStats.js is within errbound of it",
     },
   },
   {
