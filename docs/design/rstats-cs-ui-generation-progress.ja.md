@@ -1515,3 +1515,6 @@ main への統合、merge、PR 作成は行わない。
 
 
 - Run 794's argument-state diagnostic corrected the earlier hypothesis: `options.weights` contained the same object as the intended start values. The browser test's positional textarea selector had targeted the weights control, not the start-value control. The NLS API metadata and numerical fitter were not implicated. The test now uses the actual generated accessible labels `Model formula` and `Start value`; the temporary sample-value workaround and debug output were removed. The NLS summary picker remains included and awaits browser verification.
+
+
+- Run 795 confirmed the remaining failure was also selector-only: Playwright could not resolve the generated label association even though the label text was visible. The test now targets the renderer's stable `data-path` wrappers (`formula` and `options.start`) rather than positional textareas or accessible-name matching. No application or statistical code changed in this correction.
