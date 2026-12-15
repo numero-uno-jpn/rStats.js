@@ -1031,12 +1031,12 @@ examples <- list(
          d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv")
          { f <- lm(quality ~ alcohol + volatile_acidity + sulphates + residual_sugar + color, d); s <- summary(f); c(coef(f), coef(s)[, 2], s$r.squared, s$sigma) }
        }),
-  list(id = "ds-wine-polr", title = "Ordered logistic regression (polr): the quality score (3 to 9) on alcohol and volatile acidity",
+  list(id = "ds-wine-polr", title = "Ordered logistic regression (polr): the quality score (3 to 9) on alcohol and volatile acidity (R's optim stops at about 9 digits)",
        value = function() {
          d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/wine-quality/data.csv")
          { f <- MASS::polr(factor(quality) ~ alcohol + volatile_acidity, data = d, Hess = TRUE, control = list(reltol = 1e-14, maxit = 1000)); c(coef(f), f$zeta, deviance(f)) }
        }),
-  list(id = "ds-student-lm", title = "Multiple regression: the final grade G3 on study time, past failures and sex",
+  list(id = "ds-student-lm", title = "Multiple regression: the final grade G3 on study time, past failures and sex (the intercept's p of 1e-141 agrees to 11 digits)",
        value = function() {
          d <- read.csv("https://numero-uno-jpn.github.io/rStats.js/datasets/real/student-performance/data.csv")
          { s <- summary(lm(G3 ~ studytime + failures + sex, d)); c(coef(s)[, 1], coef(s)[, 2], coef(s)[, 4], s$r.squared, s$fstatistic[1]) }
