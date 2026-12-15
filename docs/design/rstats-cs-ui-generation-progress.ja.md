@@ -1124,3 +1124,10 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the current survival / forecast utility batch (survfitCoxph, forecast, predictHoltWinters, fourier, seasonaldummy, bizdays, easter, monthdays).
 2. Record the updated missing-help counts and inspect any schema / declaration issues from the non-exported option interfaces.
 3. Continue with the next highest-value analysis functions from the generated gap report.
+
+
+## 2026-12-15 — blocked-rank multiple-comparison overload help
+
+- src/htest/conoverNemenyi.ts: completed parameter help for both matrix and long-data overloads of frdAllPairsConoverTest and frdManyOneNemenyiTest.
+- The long-data overloads now describe the response vector, group labels, block labels, and option contract. The matrix overloads now document their test-specific options. Existing option interfaces already carry property-level descriptions.
+- Commit: 9ad7f2e. Documentation-only; no rank calculations or accepted input shapes changed. CI / metadata counts are pending.
