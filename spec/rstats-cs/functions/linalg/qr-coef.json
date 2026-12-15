@@ -202,6 +202,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
+      "conditions": "scaffold",
       "warnings": "scaffold"
     },
     "pending": [

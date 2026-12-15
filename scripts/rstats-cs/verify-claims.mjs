@@ -364,9 +364,15 @@ export async function verifyFunction(spec, answers, bundlePath, opts = {}) {
       if (outcome !== "refuted" || !opts.write) kept.push(e);
     }
     if (opts.write) {
+      const removed = spec.errors.conditions.length - kept.length;
       spec.errors.conditions = kept;
       if (kept.some((e) => e.provenance?.trigger === "verified")) spec.errors.provenance.conditions = "verified";
-      if (kept.length === 0) { delete spec.errors.provenance.conditions; spec.errors.pending = [...new Set([...(spec.errors.pending ?? []), "conditions"])].sort(); }
+      // pending again only when refuted claims were removed and none is left (an empty list from the LLM is its claim
+      // that no error is documented, kept as llm); the empty placeholder is a machine value (provenance scaffold)
+      if (kept.length === 0 && removed > 0) {
+        spec.errors.provenance.conditions = "scaffold";
+        spec.errors.pending = [...new Set([...(spec.errors.pending ?? []), "conditions"])].sort();
+      }
     }
   }
   if (spec.semantics?.provenance?.details === "llm") claims.push({ kind: "details", path: "semantics.details", outcome: "unverifiable", note: `${spec.semantics.details.length} sentence(s), prose` });
