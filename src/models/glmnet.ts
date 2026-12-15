@@ -1129,6 +1129,9 @@ function glmnetMultinomial(
 /**
  * Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.
  *
+ * @param x Predictor matrix with one observation per row and one predictor per column.
+ * @param y Response values; numeric responses are used for gaussian, binomial, and poisson families, while labels are accepted for binomial and multinomial fits.
+ * @param options Family, elastic-net penalty, lambda path, observation weights, offsets, coefficient constraints, and convergence controls.
  * @category Regression
  */
 export function glmnet(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: "gaussian" | "binomial" | "poisson" }): GlmnetScalarResult;
@@ -1210,6 +1213,9 @@ export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): n
 
 /** Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
  *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
  * @category Regression
  */
 export function glmnetPredict(
