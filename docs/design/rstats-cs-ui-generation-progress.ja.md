@@ -1586,3 +1586,12 @@ main への統合、merge、PR 作成は行わない。
 
 - Follow-up regression coverage: the existing generated-invocation unit test already fits an LMM and calls `emmeans`; extended it to run the same returned grid through `emmSummary` and assert a non-empty summary schema plus at least one finite numeric result. This isolates the sample's full emmeans → summary pipeline from browser event wiring.
 - The new assertion is committed but unexecuted; no Actions run was started because the free quota is exhausted. Commit: `7d32a48f0cdcc035d29587c7f1b359e9545dbf66`.
+
+
+## 2026-12-15 — single-fit model-result picker extraction
+
+- Extracted the sample's single-fit `model-result-picker` from `main.ts` into the reusable `model-multi-adapter.ts` module, alongside the existing multi-fit adapter. It filters by the consumer allowlist, keeps registry IDs UI-only, preserves object identity, and supports a dynamic model-list callback.
+- Added adapter-level regression tests for allowlist filtering, placeholder rendering, selected-fit identity, and callback return value. This makes the single-fit adapter contract independently testable without a browser workflow.
+- The emmeans sample now uses the shared exported adapter; no statistical function or public API changed.
+- Commits: `c1826089d21f3a4b4d3e7245807d17488b5a689a` (extract), `88e89f89603c9036b3ec54afbe8d165d2a5dc219` (sample wiring), `9c2402bddf5e54320e12d429aacfb9e9fedbf895` (tests).
+- Tests and TypeScript checks are unexecuted; no Actions run was started because the free quota is exhausted.
