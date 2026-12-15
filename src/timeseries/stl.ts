@@ -326,6 +326,9 @@ export interface SupsmuOptions {
  * ```
  *
  * @throws RangeError for a span outside [0, 1], weights of the wrong length, or periodic x outside [0, 1].
+ * @param x Numeric predictor or time values.
+ * @param y Numeric response values corresponding to `x`.
+ * @param options See {@link SupsmuOptions}; controls the smoothing span and periodicity.
  * @category Smoothing
  */
 export function supsmu(x: readonly number[], y: readonly number[], options: SupsmuOptions = {}): {
@@ -527,6 +530,7 @@ export function mstlFit(x: readonly number[], options: { frequency?: number; sWi
 /**
  * The seasonally adjusted series of an mstl / stl decomposition (data - seasonal). Equivalent to `forecast::seasadj()` in R.
  *
+ * @param dec Seasonal decomposition returned by {@link mstl} or {@link stl}.
  * @category Time series
  */
 export function seasadj(dec: MstlResult): number[] {
@@ -606,6 +610,7 @@ const OCSB_LIMIT = -1.652202;
  * d - exp(a + b log m + c log^2 m), which tends to d = -1.652202 for large m (R's own values at m = 2..400, 500, 730,
  * 1000 and 8766); a non-integer m is rounded half to even first. Not an R function.
  *
+ * @param m Seasonal period for which the 5% OCSB critical value is required.
  * @category Time series
  */
 export function ocsbCritical(m: number): number {

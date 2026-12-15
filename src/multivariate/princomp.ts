@@ -343,6 +343,7 @@ export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Samp
  * princompSummary(princomp([[2.1, 1.0], [3.4, 0.7], [1.9, 1.5], [5.2, 2.2], [4.4, 1.9]])).proportion;
  * ```
  *
+ * @param fit Result returned by {@link princomp}.
  * @category Multivariate analysis
  */
 export function princompSummary(fit: PrincompResult): {

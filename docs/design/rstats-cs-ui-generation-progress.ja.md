@@ -1380,3 +1380,11 @@ main への統合、merge、PR 作成は行わない。
 - Added the corresponding GLM influence inputs for `glmInfluence`, `glmDfbeta`, `glmDfbetas`, `glmDffits`, `glmCovratio`, `glmRstudent`, and `glmInfluenceMeasures`.
 - Documented the fit and options for `glmConfint`, including coefficient selection, confidence level, and likelihood-ratio / score inference.
 - These descriptions identify the existing fit objects and method options only; no diagnostic formula, interval calculation, or model behavior changed.
+
+
+## 2026-12-15 — time-series and multivariate result-input help
+
+- Added parameter help to `princompSummary` and the AR prediction helper `predictAr`.
+- Documented inputs and controls for KPSS statistic / p-value helpers, AR spectral analysis, linear-model cross-validation, frequency estimation, missing-value interpolation, and MSTL component accessors.
+- Documented the inputs for `supsmu`, seasonal adjustment, OCSB critical values, AR polynomial root-modulus calculation, automatic ARIMA selection, structural time-series fitting / smoothing / diagnostics, periodogram and spectrum functions, and ACF / PACF / CCF.
+- The changes are TSDoc-only. Time-series filters, model selection, smoothing, spectral estimates, and inference algorithms were not changed.

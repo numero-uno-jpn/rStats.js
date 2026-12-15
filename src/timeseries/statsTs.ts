@@ -431,6 +431,8 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
 /**
  * Predictions from an {@link ar} fit (stats' `predict.ar`): the AR recursion about the mean, se = sqrt(var.pred cumsum(psi^2)). Equivalent to R's `predict()`.
  *
+ * @param fit Result returned by {@link ar}.
+ * @param nAhead Number of future observations to predict (default 1).
  * @category Time series
  */
 export function predictAr(fit: ArResult, nAhead = 1): {

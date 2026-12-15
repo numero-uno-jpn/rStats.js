@@ -40,6 +40,8 @@ const CPGRAM_KEYS = ["taper", "frequency"] as const;
  * ```
  *
  * @throws RangeError when p is not between 0 and 0.5.
+ * @param x Numeric time series to taper.
+ * @param p Proportion of observations tapered at each end (default 0.1).
  * @category Time series
  */
 export function specTaper(x: readonly number[], p = 0.1): number[] {
@@ -170,6 +172,8 @@ function naRows(cols: readonly (readonly number[])[], action: SpecNaAction): [nu
  *
  * @throws RangeError for a series of fewer than 2 values, columns of unequal length, missing values under "fail", a
  *   kernel longer than the padded series, or an invalid taper or spans.
+ * @param x Numeric series or a matrix of series, with observations in rows.
+ * @param options See {@link SpecPgramOptions}; controls tapering, padding, smoothing kernel, and spectral scaling.
  * @category Time series
  */
 export function specPgram(x: readonly number[] | readonly (readonly number[])[], options: SpecPgramOptions = {}): SpecResult {
@@ -295,6 +299,8 @@ export interface SpectrumOptions extends SpecPgramOptions {
  * spectrum([1, 3, 2, 5, 4, 6, 5, 8], { method: "pgram", taper: 0 }).freq; // [0.125, 0.25, 0.375, 0.5]
  * ```
  *
+ * @param x Numeric series or a matrix of series, with observations in rows.
+ * @param options See {@link SpectrumOptions}; selects the spectral method and its options.
  * @category Time series
  */
 export function spectrum(x: readonly number[] | readonly (readonly number[])[], options: SpectrumOptions = {}): SpecResult | SpecArResult {
@@ -355,6 +361,8 @@ export interface CpgramResult {
  * ```
  *
  * @throws RangeError for fewer than 4 values.
+ * @param x Numeric time series for the cumulative periodogram.
+ * @param options See {@link CpgramOptions}; controls tapering and frequency.
  * @category Time series
  */
 export function cpgram(x: readonly number[], options: CpgramOptions = {}): CpgramResult {

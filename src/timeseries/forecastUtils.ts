@@ -312,6 +312,7 @@ export function monthdays(options: MonthdaysOptions): number[] {
 /**
  * Easter Sunday of year Y (anonymous Gregorian algorithm) as [month, day]. Not an R function.
  *
+ * @param Y Gregorian calendar year.
  * @category Time series
  */
 export function easterSunday(Y: number): [number, number] {
@@ -493,6 +494,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
  * coefficients as rows, and the adjusted R^2 NaN without residual degrees of freedom.
  * Equivalent to `forecast::CV()` in R.
  *
+ * @param x Numeric predictor matrix, one row per observation and one column per predictor.
+ * @param y0 Numeric response vector, one value per row of `x`.
  * @category Time series
  */
 export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): {
@@ -686,6 +689,8 @@ export interface SpecArResult {
  *
  * @throws RangeError for a negative order or one not below the length, nFreq below 1, a frequency of 0 or below, or the
  *   errors of {@link ar}.
+ * @param x Numeric series or an autoregressive fit returned by {@link ar}.
+ * @param options See {@link SpecArOptions}; controls the spectral frequency grid and related settings.
  * @category Time series
  */
 export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
@@ -721,6 +726,7 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
  * the largest value after the spectrum first rises (1 if that is the last frequency).
  * Equivalent to `forecast::findfrequency()` in R.
  *
+ * @param x Numeric time series, with missing observations allowed.
  * @category Time series
  */
 export function findfrequency(x: readonly number[]): number {
@@ -772,6 +778,8 @@ function approxRule2(x: readonly number[]): number[] {
  * linearly.
  * Equivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).
  *
+ * @param x Numeric time series in which missing values are to be interpolated.
+ * @param options Optional seasonal frequency used for the seasonal adjustment before interpolation.
  * @category Time series
  */
 export function naInterp(x: readonly number[], options: { frequency?: number } = {}): number[] {
@@ -906,6 +914,7 @@ export function tsclean(x: readonly number[], options: TscleanOptions = {}): num
 /**
  * The seasonal component of an {@link mstl} decomposition (forecast's `seasonal()`; zeros without one). Equivalent to `forecast::seasonal()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function seasonalComponent(dec: MstlResult): number[] {
@@ -915,6 +924,7 @@ export function seasonalComponent(dec: MstlResult): number[] {
 /**
  * The trend-cycle component of an {@link mstl} decomposition (forecast's `trendcycle()`). Equivalent to `forecast::trendcycle()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function trendcycle(dec: MstlResult): number[] {
@@ -924,6 +934,7 @@ export function trendcycle(dec: MstlResult): number[] {
 /**
  * The remainder component of an {@link mstl} decomposition (forecast's `remainder()`). Equivalent to `forecast::remainder()` in R.
  *
+ * @param dec Result returned by {@link mstl}.
  * @category Time series
  */
 export function remainder(dec: MstlResult): number[] {

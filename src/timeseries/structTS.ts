@@ -141,6 +141,8 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
  *
  * @throws RangeError for a missing first value, fewer than 2 values, a constant series, a "BSM" frequency that is not
  *   an integer of at least 2, or `init` / `fixed` of the wrong length or with invalid values.
+ * @param x Numeric time series to decompose into structural components.
+ * @param options See {@link StructTSOptions}; selects the structural model and optimization controls.
  * @category Time series
  */
 export function structTS(x: readonly number[], options: StructTSOptions = {}): StructTSResult {
@@ -235,6 +237,7 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
  * tsSmooth(structTS(y, { type: "level" })).level.length; // 12
  * ```
  *
+ * @param fit Result returned by {@link structTS}.
  * @category Time series
  */
 export function tsSmooth(fit: StructTSResult): Record<string, number[]> {
@@ -288,6 +291,8 @@ export interface TsdiagResult {
  * tsdiag(structTS(y, { type: "level" }), { gofLag: 3 }).pValues.length; // 3
  * ```
  *
+ * @param fit Result returned by {@link structTS} or an ARIMA fitting function.
+ * @param options Optional goodness-of-fit diagnostic lag (`gofLag`).
  * @category Time series
  */
 export function tsdiag(fit: StructTSResult | ArimaResult, options: { gofLag?: number } = {}): TsdiagResult {

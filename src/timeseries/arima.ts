@@ -192,6 +192,7 @@ function arToPacf(aIn: readonly number[]): number[] {
  * is accurate where the computed roots of a double root spread by about 1e-8; two roots closer than about 1e-7 count
  * as one, as in R. Not an R function.
  *
+ * @param c Coefficients after the constant term of the polynomial `1 + c[0] z + c[1] z² + ...`.
  * @category Time series
  */
 export function minRootModulus(c: readonly number[]): number {

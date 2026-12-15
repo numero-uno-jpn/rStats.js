@@ -133,6 +133,8 @@ interface Spec { p: number; d: number; q: number; P: number; D: number; Q: numbe
  * With approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin
  * is not known (it does not change the choice), so the trace values here are the CSS AICc themselves.
  *
+ * @param y Numeric time series to model.
+ * @param options See {@link AutoArimaOptions}; controls differencing, seasonal terms, candidate search, and approximation.
  * @category Time series
  */
 export function autoArima(y: readonly number[], options: AutoArimaOptions = {}): AutoArimaResult {

@@ -380,6 +380,9 @@ const KPSS_P = [0.1, 0.05, 0.025, 0.01];
 /**
  * The KPSS statistic with a given truncation lag (residuals on 1, or on 1 and t). Not an R function.
  *
+ * @param x Time-series observations.
+ * @param type Deterministic component in the KPSS regression: level or level plus trend.
+ * @param lag Truncation lag used in the long-run variance estimate.
  * @category Time series
  */
 export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag: number): number {
@@ -397,6 +400,8 @@ export function kpssStatistic(x: readonly number[], type: "level" | "trend", lag
 /**
  * The KPSS table's p-value, linear in the statistic between the 10%, 5%, 2.5%, 1% points, clamped to [0.01, 0.10]. Not an R function.
  *
+ * @param stat KPSS test statistic.
+ * @param type Deterministic component used for the level or trend critical-value table.
  * @category Time series
  */
 export function kpssPValue(stat: number, type: "level" | "trend"): number {
