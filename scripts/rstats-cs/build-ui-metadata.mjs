@@ -7,6 +7,7 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ALWAYS, PREDICATES, evaluate, parseExpression } from "./lib/expressions.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
@@ -14,6 +15,23 @@ const inventory = await readJson("spec/rstats-cs/generated/public-api-inventory.
 const catalog = await readJson("spec/rstats-cs/catalog.json");
 const uiPresets = await readJson("spec/rstats-cs/ui-presets.json");
 const presetByAlias = uiPresets.typeAliases ?? {};
+
+// The Japanese translations of the TSDoc (docs/ja/api/*.json, the Japanese API reference): English text -> Japanese,
+// for helps taken from the TSDoc that the contract does not translate.
+const normalizeDocText = (text) => String(text ?? "").replace(/^\s*-\s+/, "").replace(/\{@link\s+([^}\s]+)\s*\}/g, "{@link $1}").replace(/\s+/g, " ").trim();
+const japaneseDocs = new Map();
+{
+  const { readdir } = await import("node:fs/promises");
+  const dir = resolve(root, "docs/ja/api");
+  for (const file of (await readdir(dir)).filter((name) => name.endsWith(".json")).sort()) {
+    for (const entry of Object.values(JSON.parse(await readFile(resolve(dir, file), "utf8")))) {
+      if (typeof entry?.en === "string" && typeof entry?.ja === "string" && entry.ja.trim()) {
+        const key = normalizeDocText(entry.en);
+        if (!japaneseDocs.has(key)) japaneseDocs.set(key, entry.ja.trim());
+      }
+    }
+  }
+}
 
 const contracts = await Promise.all(catalog.catalog.map(async (entry) => {
   const spec = await readJson("spec/rstats-cs/" + entry.spec);
@@ -196,65 +214,152 @@ function makeParameter(parameter) {
 }
 
 
-const COMMON_CONTROL_LABELS = new Map([
-  ["options", "Options"],
-  ["x", "Input values"],
-  ["data", "Data"],
-  ["formula", "Model formula"],
-  ["alternative", "Alternative hypothesis"],
-  ["paired", "Paired samples"],
-  ["varEqual", "Assume equal variances"],
-  ["mu", "Null hypothesis value"],
-  ["confLevel", "Confidence level"],
-  ["naRm", "Remove missing values"],
-  ["naAction", "Missing-value action"],
-  ["exact", "Exact calculation"],
-  ["df", "Degrees of freedom"],
-  ["logP", "Log probability"],
-  ["lowerTail", "Lower tail"],
-  ["upperTail", "Upper tail"],
-  ["mean", "Mean"],
-  ["sd", "Standard deviation"],
-  ["family", "Model family"],
-  ["link", "Link function"],
-  ["weights", "Weights"],
-  ["offset", "Offset"],
-  ["method", "Method"],
-  ["n", "Sample size"],
-  ["sigLevel", "Significance level"],
-  ["frequency", "Frequency"],
-  ["power", "Statistical power"],
-  ["delta", "Difference"],
-  ["start", "Start value"],
-  ["input", "Input"],
-  ["table", "Data table"],
-  ["newdata", "New data"],
-  ["newx", "New predictor values"],
-  ["levels", "Factor levels"],
-  ["contrasts", "Contrasts"],
-  ["adjust", "Adjustment method"],
-  ["correct", "Apply continuity correction"],
-  ["scale", "Scale"],
-  ["lag", "Lag"],
-  ["sizes", "Group sizes"],
-  ["shape", "Shape parameter"],
-  ["shape1", "First shape parameter"],
-  ["shape2", "Second shape parameter"],
-  ["rate", "Rate parameter"],
-  ["prob", "Probability parameter"],
-  ["ncp", "Noncentrality parameter"],
-  ["lambda", "Lambda parameter"],
-  ["size", "Size parameter"],
-  ["fit", "Fitted model"],
-  ["object", "Input object"],
-  ["specs", "Specification"],
-  ["cov", "Covariance matrix"],
-]);
+// Labels of common argument and option names, in English and Japanese, for controls that the contract does not label
+// (labelSource "dictionary"; the Japanese is part of this table, not of a contract).
+const COMMON_CONTROL_LABELS = new Map(Object.entries({
+  x: ["Input values", "入力値"],
+  y: ["Second values", "2 つ目の値"],
+  data: ["Data", "データ"],
+  formula: ["Model formula", "モデル式"],
+  alternative: ["Alternative hypothesis", "対立仮説"],
+  paired: ["Paired samples", "対応のある標本"],
+  varEqual: ["Assume equal variances", "等分散を仮定"],
+  mu: ["Null hypothesis value", "帰無仮説の値"],
+  confLevel: ["Confidence level", "信頼水準"],
+  level: ["Confidence level", "信頼水準"],
+  naRm: ["Remove missing values", "欠損値を除く"],
+  naAction: ["Missing-value action", "欠損値の扱い"],
+  exact: ["Exact calculation", "正確な計算"],
+  df: ["Degrees of freedom", "自由度"],
+  logP: ["Log probability", "確率の対数"],
+  lowerTail: ["Lower tail", "下側確率"],
+  upperTail: ["Upper tail", "上側確率"],
+  mean: ["Mean", "平均"],
+  sd: ["Standard deviation", "標準偏差"],
+  family: ["Model family", "分布族"],
+  link: ["Link function", "リンク関数"],
+  weights: ["Weights", "重み"],
+  offset: ["Offset", "オフセット"],
+  method: ["Method", "方法"],
+  n: ["Sample size", "標本サイズ"],
+  sigLevel: ["Significance level", "有意水準"],
+  frequency: ["Frequency", "頻度"],
+  power: ["Statistical power", "検出力"],
+  delta: ["Difference", "差"],
+  start: ["Start value", "初期値"],
+  input: ["Input", "入力"],
+  table: ["Data table", "データの表"],
+  newdata: ["New data", "新しいデータ"],
+  newx: ["New predictor values", "新しい説明変数の値"],
+  levels: ["Factor levels", "因子の水準"],
+  contrasts: ["Contrasts", "対比"],
+  adjust: ["Adjustment method", "調整の方法"],
+  correct: ["Apply continuity correction", "連続修正を行う"],
+  scale: ["Scale", "尺度"],
+  lag: ["Lag", "ラグ"],
+  sizes: ["Group sizes", "群の大きさ"],
+  shape: ["Shape parameter", "形状パラメーター"],
+  shape1: ["First shape parameter", "1 つ目の形状パラメーター"],
+  shape2: ["Second shape parameter", "2 つ目の形状パラメーター"],
+  rate: ["Rate parameter", "率パラメーター"],
+  prob: ["Probability parameter", "確率パラメーター"],
+  ncp: ["Noncentrality parameter", "非心度"],
+  lambda: ["Lambda parameter", "ラムダ"],
+  size: ["Size parameter", "サイズ"],
+  fit: ["Fitted model", "当てはめモデル"],
+  fits: ["Fitted models", "当てはめモデル"],
+  object: ["Input object", "入力オブジェクト"],
+  specs: ["Specification", "指定"],
+  cov: ["Covariance matrix", "共分散行列"],
+  g: ["Groups", "群"],
+  groups: ["Groups", "群"],
+  blocks: ["Blocks", "ブロック"],
+  eps: ["Tolerance", "許容誤差"],
+  epsilon: ["Tolerance", "許容誤差"],
+  tol: ["Tolerance", "許容誤差"],
+  reltol: ["Relative tolerance", "相対許容誤差"],
+  abstol: ["Absolute tolerance", "絶対許容誤差"],
+  iterMax: ["Maximum iterations", "最大反復回数"],
+  maxiter: ["Maximum iterations", "最大反復回数"],
+  maxit: ["Maximum iterations", "最大反復回数"],
+  trace: ["Trace output", "途中経過の出力"],
+  lower: ["Lower bound", "下限"],
+  upper: ["Upper bound", "上限"],
+  theta: ["Covariance parameters (theta)", "共分散パラメーター (θ)"],
+  beta: ["Fixed effects (beta)", "固定効果 (β)"],
+  fixef: ["Fixed effects", "固定効果"],
+  sigma: ["Residual standard deviation", "残差の標準偏差"],
+  coef: ["Coefficients", "係数"],
+  m: ["Half-width", "半幅"],
+  name: ["Name", "名前"],
+  e1: ["Events in group 1", "群 1 のイベント数"],
+  n1: ["Total in group 1", "群 1 の総数"],
+  e2: ["Events in group 2", "群 2 のイベント数"],
+  n2: ["Total in group 2", "群 2 の総数"],
+  forecast: ["Forecasts", "予測値"],
+  sigma2Init: ["Initial sigma^2 values", "σ² の初期値"],
+  tau2Init: ["Initial tau^2 values", "τ² の初期値"],
+  rhoInit: ["Initial rho values", "ρ の初期値"],
+  gamma2Init: ["Initial gamma^2 values", "γ² の初期値"],
+  phiInit: ["Initial phi values", "φ の初期値"],
+  verbose: ["Verbose output", "詳しい出力"],
+  seed: ["Random seed", "乱数の種"],
+  k: ["Kernel", "カーネル"],
+  a: ["Input", "入力"],
+  z: ["Input values", "入力値"],
+  history: ["Past values", "過去の値"],
+  fc: ["Forecast", "予測"],
+  grid: ["Reference grid", "参照グリッド"],
+  given: ["Given values", "与える値"],
+  acf: ["Autocorrelations", "自己相関"],
+  r: ["Upper triangular matrix", "上三角行列"],
+  l: ["Lower triangular matrix", "下三角行列"],
+  s: ["Penalty values", "罰則の値"],
+  L: ["Contrast matrix", "対比の行列"],
+  grouping: ["Grouping", "群分け"],
+  strata: ["Strata", "層"],
+  covariates: ["Covariates", "共変量"],
+  newsizes: ["New sample sizes", "新しい標本サイズ"],
+}).map(([name, [en, ja]]) => [name, { en, ja }]));
+// Japanese for English labels of contract controls written without a translation (labels of the hand-authored hints of
+// the first UI draft); the same table as COMMON_CONTROL_LABELS, keyed by the English label.
+const LABEL_TRANSLATIONS = new Map(Object.entries({
+  "Alternative": "対立仮説", "Alternative hypothesis": "対立仮説", "Assume equal variances": "等分散を仮定",
+  "CDF or second sample": "分布関数または 2 つ目の標本", "Center": "中心", "Confidence interval": "信頼区間",
+  "Confidence level": "信頼水準", "Contingency table": "分割表", "Continuity / Edgeworth correction": "連続修正 / Edgeworth 補正",
+  "Continuity correction": "連続修正", "Convergence tolerance": "収束の許容誤差", "Count threshold(s).": "回数の閾値",
+  "Count value(s).": "回数の値", "Counts or contingency table": "度数または分割表", "Data": "データ",
+  "Data frame": "データフレーム", "Degrees of freedom": "自由度", "Differences": "差", "Evaluation point(s)": "評価する点",
+  "Evaluation point(s).": "評価する点", "Exact calculation": "正確な計算", "Exact p-value": "正確な p 値",
+  "Expected probabilities": "期待確率", "Factor contrasts": "因子の対比", "Factor levels": "因子の水準", "Family": "分布族",
+  "First data input": "1 つ目のデータ", "First sample": "1 つ目の標本", "Formula": "モデル式", "Include intercept": "切片を含める",
+  "Lag": "ラグ", "Link function": "リンク関数", "Log probability": "確率の対数", "Lower tail": "下側確率",
+  "Maximum iterations": "最大反復回数", "Mean": "平均", "Method": "方法", "Mid-p test": "mid-p 検定",
+  "Missing-row action": "欠損のある行の扱い", "Missing-value action": "欠損値の扱い", "Missing-value placement": "欠損値の位置",
+  "Missing-value policy": "欠損値の扱い", "Model formula": "モデル式", "Monte Carlo p-value": "モンテカルロ法の p 値",
+  "N-1 statistic": "N-1 統計量", "Null odds ratio": "帰無仮説のオッズ比", "Null probability": "帰無仮説の確率",
+  "Null shift": "帰無仮説の位置のずれ", "Null-hypothesis mean or difference": "帰無仮説の平均または差",
+  "Number of trials": "試行回数", "Numeric observations": "数値の観測値", "Offset": "オフセット", "P-values": "p 値",
+  "Paired": "対応あり", "Paired test": "対応のある検定", "Predictors": "説明変数", "Prior weights": "事前の重み",
+  "Probability value(s)": "確率の値", "Probability value(s), or log probabilities when logP is true.": "確率の値 (logP が真なら確率の対数)",
+  "Quantile definition": "分位点の定義", "Quantile point(s)": "分位点", "Quantile probabilities": "分位点の確率",
+  "Quantile(s)": "分位点", "Rate / mean": "率 / 平均", "Remove missing values": "欠損値を除く", "Replicates": "反復回数",
+  "Rescale probabilities": "確率を合計 1 に直す", "Response": "応答", "Return log density": "密度の対数を返す",
+  "Return log probability": "確率の対数を返す", "Root tolerance": "根の許容誤差", "Sample": "標本",
+  "Second data input": "2 つ目のデータ", "Second factor": "2 つ目の因子", "Second sample": "2 つ目の標本",
+  "Second sample or options": "2 つ目の標本またはオプション", "Shape": "形状パラメーター", "Shape 1": "形状パラメーター 1",
+  "Shape 2": "形状パラメーター 2", "Standard deviation": "標準偏差", "Starting coefficients": "係数の初期値",
+  "Success count or pair": "成功回数または (成功, 失敗) の組", "Success probability": "成功確率", "Tie method": "同順位の扱い",
+  "Trim fraction": "刈り込みの割合", "Yates correction": "Yates の連続修正", "a": "a", "alpha": "α", "b": "b",
+  "df1": "自由度 1", "df2": "自由度 2", "log": "対数で返す", "logP": "確率の対数", "lowerTail": "下側確率",
+}));
+// The label of a container of optional settings (an `options` parameter, or a group without a contract label).
+const CONTAINER_LABEL = { en: "Options", ja: "オプション" };
+const CONTAINER_HELP = { en: "Optional settings.", ja: "省略できる設定です。" };
+const isContainerName = (segment) => /^(?:maybe)?options$/i.test(segment);
 
 function fallbackControlLabel(path) {
   const segment = path.split(".").at(-1) ?? path;
-  const known = COMMON_CONTROL_LABELS.get(segment);
-  if (known) return known;
   const words = segment
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
@@ -268,26 +373,190 @@ const MACHINE_SOURCES = new Set(["typescript", "tsdoc", "scaffold"]);
 function judgedDescriptor(descriptor) {
   const provenance = descriptor.provenance ?? {};
   return Object.fromEntries(Object.entries(descriptor).filter(([key]) =>
-    key === "id" || key === "options" || !MACHINE_SOURCES.has(provenance[key])));
+    key === "id" || key === "options" || key === "provenance" || !MACHINE_SOURCES.has(provenance[key])));
 }
 
-function flattenControls(parameters, contractArguments, hints) {
+// An object type that is the result of a library function (MatchResult, LmerResult, EmmGrid ...): given as a whole by a
+// model-result picker, never expanded into a group of its fields.
+const isResultObjectShape = (shape) => shape?.kind === "object" &&
+  /(?:Result|Fit|Grid)$/.test(String(shape.alias ?? shape.text ?? "").trim());
+
+/** A localized text pair from a contract control or choice ({ ja: { label, help } }), or undefined. */
+function localizedOf(item) {
+  const ja = item?.localized?.ja;
+  if (!ja || typeof ja !== "object") return undefined;
+  const out = {};
+  if (typeof ja.label === "string" && ja.label) out.label = ja.label;
+  if (typeof ja.help === "string" && ja.help) out.help = ja.help;
+  return Object.keys(out).length > 0 ? { ja: out } : undefined;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Applicability conditions (the contract's `conditional` of an option) as the manifest's visibleWhen, over control
+// paths and fitClass. `overload` is decided here (each manifest overload has its own controls): compared with an ID
+// of the contract's overloads it becomes true or false; with another name (an overload described by a word, such as
+// "formula") it becomes true (the condition cannot exclude this overload). Returns { expression } or { error }.
+
+function printCondition(node) {
+  if ("lit" in node) return typeof node.lit === "string" ? JSON.stringify(node.lit) : String(node.lit);
+  if ("id" in node) return node.id;
+  if ("pred" in node) return node.pred + "(" + node.arg + ")";
+  if ("not" in node) return "not (" + printCondition(node.not) + ")";
+  if ("and" in node) return "(" + printCondition(node.and[0]) + " and " + printCondition(node.and[1]) + ")";
+  if ("or" in node) return "(" + printCondition(node.or[0]) + " or " + printCondition(node.or[1]) + ")";
+  return printCondition(node.left) + " " + node.op + " " + printCondition(node.right);
+}
+function simplifyCondition(node) {
+  if (typeof node === "boolean") return node;
+  if ("not" in node) {
+    const inner = simplifyCondition(node.not);
+    return typeof inner === "boolean" ? !inner : { not: inner };
+  }
+  if ("and" in node || "or" in node) {
+    const isAnd = "and" in node;
+    const [a, b] = (isAnd ? node.and : node.or).map(simplifyCondition);
+    if (typeof a === "boolean" || typeof b === "boolean") {
+      const [constant, other] = typeof a === "boolean" ? [a, b] : [b, a];
+      if (isAnd) return constant ? other : false;
+      return constant ? true : other;
+    }
+    return isAnd ? { and: [a, b] } : { or: [a, b] };
+  }
+  return node;
+}
+function applicabilityToVisibleWhen(source, context) {
+  let tree;
+  try { tree = parseExpression(source); } catch (error) { return { error: "parse: " + error.message }; }
+  const problems = [];
+  // an argument or option of this overload is its control path; one of another overload of the contract (or of this
+  // overload without a control) is absent here, so null
+  const mapId = (name) => {
+    if (name === "fitClass") return { id: name };
+    const resolved = context.resolve(name);
+    if (resolved === null) { problems.push("unknown identifier " + name); return { id: name }; }
+    return resolved.absent ? { lit: null } : { id: resolved.path };
+  };
+  const rewrite = (node) => {
+    if ("lit" in node) return node;
+    if ("id" in node) return mapId(node.id);
+    if ("pred" in node) {
+      const target = mapId(node.arg);
+      return "lit" in target ? false : { pred: node.pred, arg: target.id };
+    }
+    if ("not" in node) return { not: rewrite(node.not) };
+    if ("and" in node) return { and: node.and.map(rewrite) };
+    if ("or" in node) return { or: node.or.map(rewrite) };
+    const sides = [node.left, node.right];
+    const overloadSide = sides.findIndex((side) => "id" in side && side.id === "overload");
+    if (overloadSide >= 0 && ["==", "!="].includes(node.op)) {
+      const other = sides[1 - overloadSide];
+      const name = "lit" in other ? other.lit : "id" in other ? other.id : null;
+      if (typeof name !== "string") { problems.push("overload compared with a non-name"); return true; }
+      if (!context.contractOverloadIds.includes(name)) return true;
+      const same = name === context.contractOverloadId;
+      return node.op === "==" ? same : !same;
+    }
+    // a bare name on the right of == / != that is not an argument or option is a string (expressions.mjs)
+    const right = ["==", "!="].includes(node.op) && "id" in node.right && node.right.id !== "fitClass" &&
+      !context.isName(node.right.id) ? { lit: node.right.id } : rewrite(node.right);
+    const left = rewrite(node.left);
+    if (typeof left === "boolean" || typeof right === "boolean") { problems.push("a predicate compared"); return true; }
+    if ("lit" in left && "lit" in right) {
+      // both sides known here (an absent argument compared with null, ...): decide now
+      switch (node.op) {
+        case "==": return left.lit === right.lit;
+        case "!=": return left.lit !== right.lit;
+        default: return left.lit === null || right.lit === null ? false : evaluate({ op: node.op, left, right }, {});
+      }
+    }
+    return { op: node.op, left, right };
+  };
+  const rewritten = simplifyCondition(rewrite(tree));
+  if (problems.length > 0) return { error: problems.join("; ") };
+  if (rewritten === true) return { expression: null };
+  if (rewritten === false) return { expression: "false", note: "never applies in this overload" };
+  return { expression: printCondition(rewritten) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Value constraints (expressions over `value`) as min / max / integer. Every conjunct of a constraint is a necessary
+// condition, so the recognised conjuncts are kept and the others ignored; a disjunction, a negation or an expression
+// over family or link is ignored as a whole.
+function constraintsToRange(constraints) {
+  const range = {};
+  const tighten = (key, value, exclusive) => {
+    const isMin = key === "min";
+    const current = range[key];
+    const tighter = current === undefined || (isMin ? value > current : value < current) ||
+      (value === current && exclusive && !range[isMin ? "exclusiveMin" : "exclusiveMax"]);
+    if (!tighter) return;
+    range[key] = value;
+    if (exclusive) range[isMin ? "exclusiveMin" : "exclusiveMax"] = true;
+    else delete range[isMin ? "exclusiveMin" : "exclusiveMax"];
+  };
+  let used = 0;
+  for (const constraint of constraints ?? []) {
+    if (!constraint || typeof constraint.expression !== "string" || constraint.severity === "info") continue;
+    let tree;
+    try { tree = parseExpression(constraint.expression); } catch { continue; }
+    const conjuncts = [];
+    const collect = (node) => { if ("and" in node) node.and.forEach(collect); else conjuncts.push(node); };
+    collect(tree);
+    for (const node of conjuncts) {
+      if ("pred" in node && node.arg === "value") {
+        if (node.pred === "isInteger" || node.pred === "allInteger") { range.integer = true; used++; }
+        else if (node.pred === "allNonNegativeFinite") { tighten("min", 0, false); used++; }
+        continue;
+      }
+      if (!("op" in node) || ["==", "!="].includes(node.op)) continue;
+      const valueLeft = "id" in node.left && node.left.id === "value" && "lit" in node.right && typeof node.right.lit === "number";
+      const valueRight = "id" in node.right && node.right.id === "value" && "lit" in node.left && typeof node.left.lit === "number";
+      if (!valueLeft && !valueRight) continue;
+      const bound = valueLeft ? node.right.lit : node.left.lit;
+      // normalise to "value <op> bound"
+      const op = valueLeft ? node.op : { "<": ">", "<=": ">=", ">": "<", ">=": "<=" }[node.op];
+      if (op === ">") tighten("min", bound, true);
+      else if (op === ">=") tighten("min", bound, false);
+      else if (op === "<") tighten("max", bound, true);
+      else if (op === "<=") tighten("max", bound, false);
+      used++;
+    }
+  }
+  return used > 0 ? range : null;
+}
+
+/** The identifiers (control paths, fitClass) of a visibleWhen expression. */
+const conditionIdentifiers = (source) => [...source.replace(/"(?:[^"\\]|\\.)*"/g, "").matchAll(/[A-Za-z_][A-Za-z0-9_.]*/g)]
+  .map((match) => match[0])
+  .filter((token) => !["and", "or", "not", "true", "false", "null", ...PREDICATES].includes(token));
+
+function flattenControls(parameters, contractArguments, hints, context) {
   const descriptors = new Map();
+  // the argument and option paths of each name (an identifier of an applicability condition)
+  const pathsByName = new Map();
   const visitDescriptors = (items, prefix = "") => {
     for (const descriptor of items ?? []) {
       const path = prefix ? prefix + "." + descriptor.id : descriptor.id;
       descriptors.set(path, judgedDescriptor(descriptor));
+      pathsByName.set(descriptor.id, [...(pathsByName.get(descriptor.id) ?? []), path]);
       visitDescriptors(descriptor.options, path);
     }
   };
   visitDescriptors(contractArguments);
   const controls = [];
+  const diagnostics = [];
+  const pending = new Map(); // control path -> its applicability condition, converted once every control is known
   const visit = (path, shape, required, description, staticDefault, documentedDefault, defaultExpression, position, expandObject = false) => {
     const descriptor = descriptors.get(path);
     const hint = hints.find((item) => item.argument === path) ?? null;
     const properties = Array.isArray(shape?.properties) ? shape.properties : [];
-    const expandable = expandObject && shape?.kind === "object" && properties.length > 0;
-    const widget = hint?.widget ?? (expandable ? "group" : suggestedWidget(shape, path));
+    const resultObject = isResultObjectShape(shape);
+    const expandable = expandObject && shape?.kind === "object" && properties.length > 0 && !resultObject;
+    const segment = path.split(".").at(-1) ?? path;
+    const widget = expandable ? "group"
+      : resultObject ? "model-result-picker"
+      : hint?.widget && hint.widget !== "group" ? hint.widget
+      : suggestedWidget(shape, path);
     const hasStaticDefault = staticDefault !== undefined;
     const hasContractDefault = Boolean(descriptor && Object.hasOwn(descriptor, "default"));
     const hasDocumentedDefault = documentedDefault !== undefined;
@@ -299,36 +568,87 @@ function flattenControls(parameters, contractArguments, hints) {
       : hasDocumentedDefault ? "typescript-doc" : undefined;
     const defaultConflict = hasDocumentedDefault && effectiveDefault !== undefined &&
       !Object.is(effectiveDefault, documentedDefault);
+
+    // label: the contract's (hint, then argument descriptor), a container's, the dictionary's, or one made from the name
     const explicitLabel = hint?.label ?? descriptor?.label;
+    const dictionary = COMMON_CONTROL_LABELS.get(segment);
+    const container = widget === "group" || isContainerName(segment);
+    const labelSource = explicitLabel ? "explicit" : container && isContainerName(segment) ? "container"
+      : dictionary ? "dictionary" : container ? "container" : "generated";
+    const label = explicitLabel ? explicitLabel
+      : labelSource === "container" && isContainerName(segment) ? CONTAINER_LABEL.en
+      : dictionary ? dictionary.en : fallbackControlLabel(path);
+    // help: the hint's, the TSDoc of the declaration, a judged contract description, a container's
+    const tsHelp = typeof description === "string" ? description.trim() : "";
+    const help = hint?.help || tsHelp || descriptor?.description || (container ? CONTAINER_HELP.en : "");
+    const helpSource = hint?.help ? "contract-control" : tsHelp ? "tsdoc"
+      : descriptor?.description ? "contract-argument" : container && help ? "container" : undefined;
+    const hintLocalized = localizedOf(hint);
+    const jaLabel = (explicitLabel ? (hint?.label === explicitLabel ? hintLocalized?.ja.label : undefined)
+      : label === CONTAINER_LABEL.en ? CONTAINER_LABEL.ja
+      : labelSource === "dictionary" ? dictionary.ja : undefined) ?? LABEL_TRANSLATIONS.get(label);
+    const jaHelp = (helpSource === "contract-control" ? hintLocalized?.ja.help : undefined)
+      ?? (helpSource === "container" ? CONTAINER_HELP.ja : undefined)
+      ?? (help ? japaneseDocs.get(normalizeDocText(help)) : undefined);
+    const ja = { ...(jaLabel ? { label: jaLabel } : {}), ...(jaHelp ? { help: jaHelp } : {}) };
+
+    // choices: one per accepted value when the values are known (the contract's descriptor where it has one)
+    const acceptedValues = descriptor?.acceptedValues ?? shape?.acceptedValues;
+    let choices;
+    if (Array.isArray(hint?.choices) && hint.choices.length > 0) {
+      const describe = (choice) => ({
+        value: choice.value,
+        ...(choice.label !== undefined ? { label: choice.label } : {}),
+        ...(choice.help !== undefined ? { help: choice.help } : {}),
+        ...(choice.labelMessageId ? { labelMessageId: choice.labelMessageId } : {}),
+        ...(choice.helpMessageId ? { helpMessageId: choice.helpMessageId } : {}),
+        ...(localizedOf(choice) ? { localized: localizedOf(choice) } : {}),
+      });
+      if (Array.isArray(acceptedValues) && acceptedValues.length > 0) {
+        choices = acceptedValues.map((value) => {
+          const found = hint.choices.find((choice) => Object.is(choice.value, value));
+          return found ? describe(found) : { value };
+        });
+        const extra = hint.choices.filter((choice) => !acceptedValues.some((value) => Object.is(value, choice.value)));
+        if (extra.length > 0) diagnostics.push({ path, code: "choice-not-accepted", values: extra.map((choice) => choice.value) });
+      } else {
+        choices = hint.choices.map(describe);
+      }
+    }
+
+    // visibleWhen: the hint's interface condition and the contract's applicability condition
+    const conditional = typeof descriptor?.conditional === "string" && descriptor.conditional !== ALWAYS
+      ? descriptor.conditional : undefined;
+    if (conditional || hint?.visibleWhen || hint?.enabledWhen) {
+      pending.set(path, { conditional, provenance: descriptor?.provenance?.conditional ?? "contract",
+        visibleWhen: hint?.visibleWhen, enabledWhen: hint?.enabledWhen });
+    }
+    const range = constraintsToRange(descriptor?.constraints);
     const control = {
       path,
       widget,
       ...(requiresApplicationAdapter(widget) ? { requiresAdapter: true } : {}),
       source: hint ? "contract-ui-hint" : descriptor ? "contract+typescript" : shape?.preset ? "ui-preset+typescript" : "typescript",
       ...(shape?.preset?.commonType ? { semanticType: shape.preset.commonType } : {}),
-      label: explicitLabel || fallbackControlLabel(path),
-      labelSource: explicitLabel ? "explicit" : "generated",
-      help: hint?.help ?? descriptor?.description ?? description ?? "",
+      label,
+      labelSource,
+      help,
+      ...(helpSource ? { helpSource } : {}),
+      ...(Object.keys(ja).length > 0 ? { localized: { ja } } : {}),
       ...(hint?.labelMessageId ? { labelMessageId: hint.labelMessageId } : {}),
       ...(hint?.helpMessageId ? { helpMessageId: hint.helpMessageId } : {}),
-      // the manifest's choice descriptor (value, label, help, message IDs); the contract's localized texts and
-      // provenance stay in the contract (the UI package builds its locale catalogue from them)
-      ...(hint?.choices ? { choices: hint.choices.map(({ value, label, help, labelMessageId, helpMessageId }) => ({
-        value, ...(label !== undefined ? { label } : {}), ...(help !== undefined ? { help } : {}),
-        ...(labelMessageId ? { labelMessageId } : {}), ...(helpMessageId ? { helpMessageId } : {}) })) } : {}),
+      ...(choices ? { choices } : {}),
       required: descriptor?.required ?? required,
       ...(defaultSource ? { defaultValue: effectiveDefault, defaultSource } : {}),
       ...(hasDocumentedDefault ? { documentedDefaultValue: documentedDefault } : {}),
       ...(defaultExpression ? { defaultExpression } : {}),
       ...(defaultConflict ? { defaultConflict: true } : {}),
-      ...(descriptor?.acceptedValues ? { acceptedValues: descriptor.acceptedValues } : {}),
-      ...(shape?.acceptedValues && !descriptor?.acceptedValues ? { acceptedValues: shape.acceptedValues } : {}),
+      ...(acceptedValues ? { acceptedValues } : {}),
       ...(hint?.group ? { group: hint.group } : path.startsWith("options.") ? { group: "options" } : {}),
       ...(hint?.order !== undefined ? { order: hint.order } : { order: position }),
-      ...(hint?.visibleWhen ? { visibleWhen: hint.visibleWhen } : {}),
-      ...(hint?.enabledWhen ? { enabledWhen: hint.enabledWhen } : {}),
       ...(hint?.advanced !== undefined ? { advanced: hint.advanced } : {}),
       ...(hint?.options ? { options: hint.options } : {}),
+      ...(range ? { ...range, constraintSource: descriptor.provenance?.constraints ?? "contract" } : {}),
     };
     controls.push(control);
     if (expandable) {
@@ -352,7 +672,66 @@ function flattenControls(parameters, contractArguments, hints) {
       parameter.defaultExpression,
       parameter.position, expand);
   }
-  return controls;
+  // applicability conditions: a name is the control of this overload with that path (the argument, or the one option
+  // field of that name that has a control); a name of the contract without a control here is absent (null)
+  const paths = new Set(controls.map((control) => control.path));
+  const resolve = (name) => {
+    const existing = (pathsByName.get(name) ?? []).filter((path) => paths.has(path));
+    if (existing.includes(name)) return { path: name };
+    if (existing.length === 1) return { path: existing[0] };
+    if (existing.length > 1) return null;
+    return pathsByName.has(name) || context.contractNames.has(name) ? { absent: true } : null;
+  };
+  const isName = (name) => pathsByName.has(name) || context.contractNames.has(name);
+  // the interface conditions of the contract controls name only overloads (decided here, as in applicability)
+  const overloadOnly = { resolve: () => null, isName: () => false };
+  const convert = (control, condition, names) => {
+    const converted = applicabilityToVisibleWhen(condition, {
+      ...names,
+      contractOverloadId: context.contractOverloadId,
+      contractOverloadIds: context.contractOverloadIds,
+    });
+    if (converted.error) {
+      diagnostics.push({ path: control.path, code: "condition-not-converted", condition, reason: converted.error });
+      return null;
+    }
+    if (converted.note) diagnostics.push({ path: control.path, code: "condition-never-applies", condition, reason: converted.note });
+    return converted.expression;
+  };
+  for (const control of controls) {
+    const item = pending.get(control.path);
+    if (!item) continue;
+    const parts = [];
+    let source;
+    if (item.visibleWhen) {
+      const expression = convert(control, item.visibleWhen, overloadOnly);
+      if (expression) { parts.push(expression); source = "contract-control"; }
+    }
+    if (item.conditional) {
+      const expression = convert(control, item.conditional, { resolve, isName });
+      if (expression) { parts.push(expression); source ??= item.provenance; }
+    }
+    if (parts.length > 0) {
+      control.visibleWhen = parts.length === 1 ? parts[0] : parts.map((part) => "(" + part + ")").join(" and ");
+      control.visibleWhenSource = source;
+    }
+    if (item.enabledWhen) {
+      const expression = convert(control, item.enabledWhen, overloadOnly);
+      if (expression) control.enabledWhen = expression;
+    }
+  }
+  // a condition may name only controls of this overload
+  for (const control of controls) {
+    if (!control.visibleWhen || control.visibleWhenSource === "contract-control") continue;
+    const unknown = conditionIdentifiers(control.visibleWhen).filter((id) => id !== "fitClass" && !paths.has(id));
+    if (unknown.length > 0) {
+      diagnostics.push({ path: control.path, code: "condition-not-converted", condition: control.visibleWhen,
+        reason: "no control for " + unknown.join(", ") });
+      delete control.visibleWhen;
+      delete control.visibleWhenSource;
+    }
+  }
+  return { controls, diagnostics };
 }
 
 const unique = new Map();
@@ -401,6 +780,37 @@ for (const [functionId, overloadMap] of Object.entries(controlExclusions)) {
   }
 }
 
+// The contract overload of a TypeScript signature: the contract overloads with the same argument names at the same
+// positions; when several have them (overloads that differ only in types), the one with the same signature text
+// (union members in any order), else the same ID, else the one at the same index. Returns the overload and how it
+// was matched.
+const normalizeSignature = (text) => String(text ?? "").replace(/\s+/g, "")
+  .replace(/[^,():]+(?:\|[^,():]+)+/g, (union) => union.split("|").sort().join("|"));
+function matchContractOverload(contractOverloads, signature, index) {
+  const sameNames = contractOverloads.filter((candidate) =>
+    candidate.arguments.length === signature.parameters.length &&
+    candidate.arguments.every((argument, position) =>
+      argument.id === signature.parameters[position]?.name && argument.position === position + 1));
+  if (sameNames.length === 1) return { overload: sameNames[0], match: "names" };
+  if (sameNames.length === 0) return { overload: null, match: "none" };
+  const bySignature = sameNames.filter((candidate) =>
+    normalizeSignature(candidate.tsSignature) === normalizeSignature(signature.text));
+  if (bySignature.length === 1) return { overload: bySignature[0], match: "signature" };
+  const byId = sameNames.filter((candidate) => candidate.id === signature.id);
+  if (byId.length === 1) return { overload: byId[0], match: "id" };
+  const atIndex = contractOverloads[index];
+  if (atIndex && sameNames.includes(atIndex)) return { overload: atIndex, match: "index" };
+  return { overload: null, match: "ambiguous" };
+}
+
+/** Every argument and option name of a contract (all overloads). */
+function contractNames(contract) {
+  const names = new Set();
+  const walk = (items) => { for (const item of items ?? []) { names.add(item.id); walk(item.options); } };
+  for (const overload of contract?.overloads ?? []) walk(overload.arguments);
+  return names;
+}
+
 const functions = [...unique.values()].sort((a, b) =>
   a.name.localeCompare(b.name) || String(a.symbol).localeCompare(String(b.symbol)),
 ).map((item) => {
@@ -408,12 +818,14 @@ const functions = [...unique.values()].sort((a, b) =>
   const candidates = (contractByImplementation.get(source + "#" + symbol) ?? [])
     .filter((contract) => contract.name === item.name);
   const contract = candidates.length === 1 ? candidates[0] : null;
-  const overloads = item.overloads.map((signature) => {
-    const matchingContractOverloads = (contract?.overloads ?? []).filter((candidate) =>
-      candidate.arguments.length === signature.parameters.length &&
-      candidate.arguments.every((argument, index) =>
-        argument.id === signature.parameters[index]?.name && argument.position === index + 1));
-    const contractOverload = matchingContractOverloads.length === 1 ? matchingContractOverloads[0] : null;
+  const overloadIdMap = new Map();
+  const matches = item.overloads.map((signature, index) => {
+    const matched = matchContractOverload(contract?.overloads ?? [], signature, index);
+    if (matched.overload) overloadIdMap.set(matched.overload.id, signature.id);
+    return matched;
+  });
+  const overloads = item.overloads.map((signature, signatureIndex) => {
+    const { overload: contractOverload, match: contractMatch } = matches[signatureIndex];
     const hints = contractOverload
       ? contract.controls.filter((control) => {
           const path = typeof control.argument === "string" ? control.argument : null;
@@ -421,10 +833,13 @@ const functions = [...unique.values()].sort((a, b) =>
             path === argument.id || path.startsWith(argument.id + "."));
         })
       : [];
-    const generatedControls = flattenControls(
+    const { controls: generatedControls, diagnostics: controlDiagnostics } = flattenControls(
       signature.parameters.map(makeParameter),
       contractOverload?.arguments ?? [],
       hints,
+      { functionName: item.name, overloadId: signature.id, contractOverloadId: contractOverload?.id ?? null,
+        contractOverloadIds: (contract?.overloads ?? []).map((overload) => overload.id), overloadIdMap,
+        contractNames: contractNames(contract) },
     );
     const excludedPaths = controlExclusions[item.id]?.[signature.id] ?? [];
     const unknownExclusions = excludedPaths.filter((path) =>
@@ -445,6 +860,8 @@ const functions = [...unique.values()].sort((a, b) =>
       controls,
       controlExclusions: excludedPaths,
       contractOverloadId: contractOverload?.id ?? null,
+      contractMatch,
+      ...(controlDiagnostics.length > 0 ? { diagnostics: controlDiagnostics } : {}),
     };
   });
   return {

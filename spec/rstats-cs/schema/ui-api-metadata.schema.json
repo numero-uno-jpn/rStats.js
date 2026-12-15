@@ -384,6 +384,49 @@
           "items": {
             "$ref": "#/$defs/control"
           }
+        },
+        "contractMatch": {
+          "enum": [
+            "names",
+            "signature",
+            "id",
+            "index",
+            "none",
+            "ambiguous"
+          ],
+          "description": "How the contract overload was matched: the only one with the same argument names and positions (names), else by signature text, overload ID or index; none or ambiguous when no contract overload was matched."
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "code"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "code": {
+                "enum": [
+                  "condition-not-converted",
+                  "choice-not-accepted",
+                  "condition-never-applies"
+                ]
+              },
+              "condition": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": false
+          }
         }
       }
     },
@@ -684,6 +727,8 @@
         "labelSource": {
           "enum": [
             "explicit",
+            "container",
+            "dictionary",
             "generated"
           ]
         },
@@ -780,10 +825,91 @@
               "helpMessageId": {
                 "type": "string",
                 "minLength": 1
+              },
+              "localized": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ja": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "help": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
               }
             }
           },
           "uniqueItems": true
+        },
+        "helpSource": {
+          "enum": [
+            "contract-control",
+            "tsdoc",
+            "contract-argument",
+            "container"
+          ]
+        },
+        "localized": {
+          "type": "object",
+          "description": "Translations of label and help by language (ja: from the contract or the label dictionary).",
+          "additionalProperties": false,
+          "properties": {
+            "ja": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "help": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "visibleWhenSource": {
+          "enum": [
+            "contract-control",
+            "llm",
+            "verified",
+            "human",
+            "contract"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "exclusiveMin": {
+          "type": "boolean"
+        },
+        "exclusiveMax": {
+          "type": "boolean"
+        },
+        "integer": {
+          "type": "boolean"
+        },
+        "constraintSource": {
+          "enum": [
+            "llm",
+            "verified",
+            "human",
+            "contract"
+          ]
         }
       }
     }
