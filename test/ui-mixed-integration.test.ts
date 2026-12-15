@@ -177,7 +177,7 @@ describe("generated mixed-model comparison workflow", () => {
     expect(lmerResult.ok).toBe(true);
     expect(glmerResult.ok).toBe(true);
     expect(invalid.ok).toBe(false);
-    if (lmerResult.ok) expect(lmerResult.args[0]?.[0]).toBe(originalFit);
+    if (lmerResult.ok) expect((lmerResult.args[0] as unknown[])[0]).toBe(originalFit);
   });
 
   it("accepts explicit undefined for optional properties in adapted result and options objects", () => {
