@@ -825,6 +825,20 @@ function formatRVector(xs: readonly number[]): string[] {
 /** R's round(x, digits) for the league table (digits a whole number): the decimal string of x at `digits` places */
 const roundTo = (x: number, digits: number): number => (Number.isFinite(x) ? Number(x.toFixed(Math.min(digits, 100))) + 0 : x);
 
+
+/** Options of {@link netleague}. */
+interface NetleagueOptions {
+  /** Use random-effects (default) or common-effect network estimates. */
+  random?: boolean;
+  /** Number of decimal places for estimates and interval limits. Default 2. */
+  digits?: number;
+  /** Opening bracket for confidence intervals. Default "(". */
+  bracket?: "(" | "[";
+  /** Separator between lower and upper confidence limits. Default " to ".
+ */
+  separator?: string;
+}
+
 /**
  * The league table (netmeta's `netleague()`): the diagonal the treatments, the lower triangle [i][j] the network
  * estimate of the column treatment against the row treatment (TE[j][i]) with its interval, the upper triangle the direct
@@ -835,22 +849,10 @@ const roundTo = (x: number, digits: number): number => (Number.isFinite(x) ? Num
  * common decimals with trailing zeros dropped, a common width, scientific notation where it is narrower (1e+08).
  * Equivalent to `netmeta::netleague()` in R.
  *
+ * @param fit A fitted network meta-analysis returned by {@link netmeta}.
+ * @param options See {@link NetleagueOptions}.
  * @category Meta-analysis
  */
-/** Options of {@link netleague}. */
-interface NetleagueOptions {
-  /** Use random-effects (default) or common-effect network estimates. */
-  random?: boolean;
-  /** Number of decimal places for estimates and interval limits. Default 2. */
-  digits?: number;
-  /** Opening bracket for confidence intervals. Default "(". */
-  bracket?: "(" | "[";
-  /** Separator between lower and upper confidence limits. Default " to ". * @param fit A fitted network meta-analysis returned by {@link netmeta}.
- * @param options See {@link NetleagueOptions}.
- */
-  separator?: string;
-}
-
 export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): string[][] {
   checkOptions(options, NETLEAGUE_KEYS, "netleague"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const digits = options.digits ?? 2;
