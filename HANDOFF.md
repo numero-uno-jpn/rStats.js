@@ -87,7 +87,15 @@ Python 3 本、test/synthetic-air-quality.test.ts、README 英日の末尾の節
   day_of_week (月の中の日)、Iris の UCI 版と R の iris の違い (35・38 行の 3 値、R 4.6.2 で確認)。
 - ユーザーの決定: 枝の workflow (curate-uci-datasets.yml、その枝への push だけで動き自動コミット) は main に入れない。
   datasets/ は Pages に含める (_config.yml の exclude に足さない)。
-- README の枝の版は 1.44.3 の時点なので丸ごと持ってこない (追加の節だけを当てた)。元の枝を消すかはユーザーに聞く。
+- README の枝の版は 1.44.3 の時点なので丸ごと持ってこない (追加の節だけを当てた)。元の枝と dev/datasets は消した
+  (ユーザーの指示)。日本語の文書のコロンと括弧は半角にそろえた (5f5bc45f)。
+- **デモのサンプルデータのタブ** (計画 ~/.claude/plans/glowing-kindling-squirrel.md、記録 experiments/datasets-demo-log.md):
+  demo/datasets.js (一覧・中身・例) と demo/datasetSource.js (読み込みの行と選択肢)。例 28 本は examples.json の `data`
+  (catalog の id) で変数 `d` を受け、R 4.6.2 と一致 (oracle は datasets/ を /datasets に読み取り専用で mount)。ページを開いた
+  だけでは CSV を落とさない (タブか比較タブが求めたときだけ)。src は変えていないので npm の公開なし。試験: demo の vitest 528、
+  test:browser (run 16・demo 1613) 通過。
+- 所見 (未対応、ユーザーに相談): numerical-stress の `near_constant` は 256 行すべて 1e+12 (生成の `.12g` で揺らぎが消え、
+  そもそも 1e-4 は 1e12 での double の間隔 1.2e-4 より小さい)。文書の「ほぼ定数」と合わない。
 
 **次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
