@@ -291,7 +291,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | [R018](https://bugs.r-project.org/show_bug.cgi?id=19404) | R (stats) | wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference | sent | 2026-12-06 | 2026-12-12 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | withdrawn |  | 2026-11-30 | D0081 |
 | R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | draft |  | 2026-11-30 | D0086 |
-| [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | sent | 2026-12-06 | 2026-12-06 | D0087 |
+| [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | sent | 2026-12-06 | 2026-12-07 | D0087 |
 | [R022](https://bugs.r-project.org/show_bug.cgi?id=16008) | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | withdrawn |  | 2026-11-30 | D0101 |
 | R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | draft |  | 2026-11-30 | D0102 |
 | R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | draft |  | 2026-11-30 | D0106 |

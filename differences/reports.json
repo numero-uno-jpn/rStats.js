@@ -1163,7 +1163,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": "2026-12-06",
+      "lastChecked": "2026-12-07",
       "resolved": null
     },
     "drafts": [],
@@ -1174,11 +1174,9 @@
       "D0087"
     ],
     "summary": "An IRLS step that increases the deviance is accepted and the fit reports convergence at coefficients of 1e15 (binomial y ~ x with all weights 1000)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R021).",
+    "response": "Ben Bolker asked for the use case (2026-12-06); the user answered (2026-12-07). No change of status on Bugzilla as of the user's paste of 2026-12-15.",
     "fixedIn": null,
-    "followUp": [
-      "Answer Ben Bolker's question on the use case (draft 2026-12-15)"
-    ],
+    "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no bugzilla duplicate found; related R-devel threads July 2017 (Wrongly converging glm()) and August 2020 (converged TRUE with residual deviance above null), no change; glm2 (Marschner 2011) never adopted. New finding on R 4.6.2 before sending: the default start depends on the weights (mustart = (1000 y + 0.5)/1001 gives the same bad fit; mustart 0.5 or (y + 0.5)/2 converges to the MLE with weights 1000); weights 1 to 100 fine, 300 fails. Sent with that.",
     "bugReport": {
       "title": "glm.fit accepts an IRLS step that increases the deviance and reports convergence at coefficients of 1e15",
@@ -1218,6 +1216,12 @@
         "on": "2026-12-06",
         "from": "Ben Bolker",
         "summary": "Asked: out of curiosity, what was the use case where this arose? The user's answer is pending (draft prepared 2026-12-15). From the notification e-mail (the user's forward of 2026-12-09).",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19403"
+      },
+      {
+        "on": "2026-12-07",
+        "from": "user",
+        "summary": "The user answered Ben Bolker (comment 2, 2026-12-07 07:18 UTC): noticed while debugging a clean-room reimplementation of glm() in JavaScript, checking that results stay the same when all observations get the same large prior weight. (The draft of 2026-12-15 was not needed.) Waiting for R core.",
         "url": "https://bugs.r-project.org/show_bug.cgi?id=19403"
       }
     ]

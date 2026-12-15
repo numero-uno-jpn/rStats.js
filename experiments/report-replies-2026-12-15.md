@@ -9,6 +9,10 @@ Recorded in differences/reports.json (R021, R003). After posting: `node scripts/
 
 The question (2026-12-06): "Out of curiosity, what was the use case where this arose?"
 
+**Not needed: the user had already answered on 2026-12-07 (comment 2: found while debugging a clean-room
+reimplementation of glm() in JavaScript, with all observations given the same large prior weight). The draft is kept
+only as a record.**
+
 Post on https://bugs.r-project.org/show_bug.cgi?id=19403:
 
 ```
