@@ -37,7 +37,7 @@ jobs:
         run: npm run example:ui
       - name: Install Chromium for generated UI browser tests
         run: npx playwright install --with-deps chromium
-      - name: Exercise generated LMM and GLMM comparison forms in Chromium
+      - name: Exercise generated LMM, GLMM, and NLS comparison forms in Chromium
         run: node test/ui-generated-app.browser.mjs
       - name: Upload generated UI metadata and gap report
         uses: actions/upload-artifact@v6

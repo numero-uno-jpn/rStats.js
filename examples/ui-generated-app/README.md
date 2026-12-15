@@ -1,17 +1,18 @@
 # UI 自動生成サンプル
 
-このサンプルは、生成済み UI metadata から `mean`、`tTest` formula overload、LMM / GLMM の推定・比較、`princomp`、`princompPredict` の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
+このサンプルは、生成済み UI metadata から `mean`、`tTest` formula overload、LMM / GLMM / NLS の推定・比較、`princomp`、`princompPredict` の設定フォームを構築し、入力値を既存の rStats.js 関数へ渡すブラウザーアプリです。関数専用のフォーム項目は手書きしていません。
 
 - `mean`: built-in numeric-vector input
 - `tTest`: アプリ側の `data-frame-picker` adapter で DataFrame を選択
 - `lmer` / `lmerAnova`: DataFrame adapter で反復測定データを選び、入れ子の2モデルを推定して multi-fit picker から尤度比比較を実行
 - `glmer` / `glmerAnova`: binomial の grouped data で入れ子の GLMM を推定し、multi-fit picker から尤度比比較を実行
+- `nls` / `nlsAnova`: 同じ DataFrame に対する入れ子の非線形モデルを順に登録し、NLS 専用 multi-fit picker から F 検定を実行
 - `emmeans`: `model-registry.ts` の kind registry を通じ、元の lmer fit object を選び、推定周辺平均を計算
 - `princomp` / `varimax`: 同じ `matrix-picker` adapter で観測データ行列と矩形の因子負荷量行列を入力
 - `princompPredict`: `model-result-picker` adapter で直前に作成した PCA fit を選び、別の数値行列を渡す
 - `record-input`: `record-adapters.ts` に汎用 JSON record と、数値 map / 文字列ペア map / callback registry / named matrix / time-operation registry の専用 adapter factory を用意
 
-`matrix-adapters.ts` の `createAnalysisMatrixAdapters(functionName, defaults)` は、関数名と許可された引数 path を照合して共通 matrix adapter を接続します。JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。adapter 生成時には default matrix の形状・有限性と登録 path も検査し、初期値の不正や関数への誤接続を早期に拒否します。analysis role の matrix controls は cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax の10関数・11 parameter paths で同じ adapter を再利用できます。princomp は `x` に加え `options.covmat` も matrix control なので、両 path に個別の default matrix を登録します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans の fit kind（lm / aov / glm / manova / lmer / glmer / clm / clmm / polr / coxph / coxme）と emmprep / EmmGrid の結果 kind を登録できる app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
+`matrix-adapters.ts` の `createAnalysisMatrixAdapters(functionName, defaults)` は、関数名と許可された引数 path を照合して共通 matrix adapter を接続します。JSON を解析し、空行列・不揃いの行・非数値・非有限値を拒否してから数値行列を渡します。adapter 生成時には default matrix の形状・有限性と登録 path も検査し、初期値の不正や関数への誤接続を早期に拒否します。analysis role の matrix controls は cov2cor / covWt / glm / mahalanobis / mauchlyTest / mvrnorm / promax / rWishart / princomp / varimax の10関数・11 parameter paths で同じ adapter を再利用できます。princomp は `x` に加え `options.covmat` も matrix control なので、両 path に個別の default matrix を登録します。record adapter は JSON object のみを受け付け、null / 配列 / scalar を拒否します。vector-or-matrix adapter は有限な数値ベクトルも受け付け、API が許す両方の形を保持します。model-result adapter も UI 用 ID ではなく、選択した fit object 本体を渡します。`model-registry.ts` は emmeans に加え、betareg / nls / multinom / rlm / rq / glmnet / rma / rmaMv / AR / ARIMA / ETS / StructTS / clustering / distance / MSTL の typed result kind と consumer-specific allowlist を登録する app-side registry です。実際に利用可能な候補はアプリが生成・保持した object だけです。
 
 ## 起動方法
 
@@ -152,3 +153,8 @@ Most fitted-result inputs are resolved from their declared TypeScript result ali
 - `naResid` uses a fit-only allowlist. It excludes `EmmGrid`, `emmprep`, forecast outputs, and plot-only objects; its input is a fitted result whose optional `naAction` metadata can restore omitted rows.
 
 `test/ui-model-result-consumers.test.ts` guards these consumer-specific lists and verifies that broad `object` types remain unresolved by the type-alias resolver.
+
+
+### 追加した typed consumer の例
+
+`nls` / `nlsAnova` は、同じデータで推定した2つ以上の NLS fit を選択する multi-fit picker の実例です。登録順を保持するため、簡単なモデルを先に、パラメータを追加した入れ子モデルを後に推定します。Chromium browser test は選択数の検証、元の fit object の比較入力、有限な F 統計量まで確認します。

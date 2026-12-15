@@ -79,6 +79,32 @@ try {
   check("GLMM comparison returns a finite likelihood-ratio statistic",
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
+  const nlsTextareas = page.locator("#nls-settings textarea");
+  await nlsTextareas.nth(0).fill("response ~ a * x");
+  await nlsTextareas.nth(1).fill('{"a":1}');
+  await page.click("#run-nls");
+  await page.waitForFunction(() => document.querySelector("#nls-result")?.textContent?.includes("coefficients"));
+  await nlsTextareas.nth(0).fill("response ~ a * x + b");
+  await nlsTextareas.nth(1).fill('{"a":1,"b":0}');
+  await page.click("#run-nls");
+  await page.waitForFunction(() => document.querySelector("#nls-result")?.textContent?.includes("coefficients"));
+  const nlsPicker = page.locator("#nls-anova-settings select[aria-label='Fits']");
+  await nlsPicker.waitFor();
+  await nlsPicker.selectOption([]);
+  check("NLS multi-fit picker rejects fewer than two selected fits",
+    !(await nlsPicker.evaluate((element) => element.validity.valid)));
+  await nlsPicker.selectOption(["nls-1", "nls-2"]);
+  check("NLS multi-fit picker accepts two selected fits",
+    await nlsPicker.evaluate((element) => element.validity.valid));
+  await page.click("#run-nls-anova");
+  await page.waitForTimeout(100);
+  const nlsText = await page.locator("#nls-anova-result").textContent();
+  if (!nlsText.includes("F value")) throw new Error("NLS comparison output did not contain F value: " + nlsText + "; browser errors: " + pageErrors.join(" | "));
+  const nlsResult = JSON.parse(nlsText);
+  const nlsF = Number(nlsResult.table["F value"][1]);
+  check("NLS comparison returns a finite nested-model F statistic",
+    Number.isFinite(nlsF), JSON.stringify(nlsResult.table["F value"]));
+
   check("sample page has no uncaught browser errors", pageErrors.length === 0, pageErrors.join(" | "));
 } finally {
   await browser.close();

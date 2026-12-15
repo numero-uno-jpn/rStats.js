@@ -1462,3 +1462,11 @@ main への統合、merge、PR 作成は行わない。
 - Added a generated `nlsAnova` form backed by the NLS-specific multi-fit registry allowlist. The adapter preserves original fit-object references and registry order.
 - The sample workflow instructs users to fit the reduced formula first, then the nested model with an added parameter; the multi-fit selector requires at least two fits.
 - Updated the sample page with a dedicated nonlinear-model comparison panel. Typecheck / build / browser acceptance is pending; no runtime success is claimed.
+
+
+## 2026-12-15 — NLS browser integration and sample documentation
+
+- Extended the Chromium sample test to fit a reduced NLS model, fit a nested model with one additional parameter, verify the two-fit minimum and picker validity, invoke `nlsAnova`, and assert a finite nested-model F statistic.
+- Updated the UI metadata workflow step to include the NLS comparison form.
+- Updated the sample README to document the new NLS workflow and the expanded typed-result consumer registry.
+- Browser execution is delegated to the current GitHub Actions run; this log does not claim it passed.
