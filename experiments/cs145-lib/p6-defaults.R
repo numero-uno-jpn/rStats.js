@@ -1,0 +1,17 @@
+# cs145-lib probe 6: candidate 5, R's defaults behind the four TSDoc/implementation conflicts of the scaffold
+# (escalc add, forwardsolve upper.tri, kappa norm, predict.survreg type). Public calls only.
+suppressPackageStartupMessages({ library(metafor); library(survival) })
+tr <- function(label, e) cat(label, ":", tryCatch(paste(format(unlist(e), digits = 12), collapse = " "), error = function(err) paste("ERROR", conditionMessage(err))), "\n")
+tr("escalc OR zero cell default", escalc("OR", ai = 0, bi = 10, ci = 5, di = 5)$yi)
+tr("escalc OR zero cell add 1/2", escalc("OR", ai = 0, bi = 10, ci = 5, di = 5, add = 1/2)$yi)
+tr("escalc OR zero cell add 1", escalc("OR", ai = 0, bi = 10, ci = 5, di = 5, add = 1)$yi)
+L <- matrix(c(2, 1, 0, 3), 2); U <- t(L)
+tr("forwardsolve(L, 1:2) default", forwardsolve(L, c(1, 2)))
+tr("forwardsolve upper.tri FALSE", forwardsolve(L, c(1, 2), upper.tri = FALSE))
+tr("forwardsolve(U) upper.tri TRUE", forwardsolve(U, c(1, 2), upper.tri = TRUE))
+M <- matrix(c(4, 1, 2, 3, 5, 1, 0, 2, 6), 3)
+tr("kappa default", kappa(M)); tr("kappa norm 1", kappa(M, norm = "1")); tr("kappa norm O", kappa(M, norm = "O"))
+tr("kappa exact default", kappa(M, exact = TRUE)); tr("kappa exact norm 2", kappa(M, exact = TRUE, norm = "2"))
+fit <- survreg(Surv(c(1, 2, 3, 4, 5, 6), c(1, 1, 0, 1, 0, 1)) ~ c(0, 1, 0, 1, 0, 1), dist = "weibull")
+tr("predict.survreg default", predict(fit)[1:2]); tr("predict.survreg lp", predict(fit, type = "lp")[1:2])
+tr("predict.survreg response", predict(fit, type = "response")[1:2])
