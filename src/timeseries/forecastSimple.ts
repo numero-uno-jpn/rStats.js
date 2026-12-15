@@ -72,9 +72,12 @@ const horizonOf = (h: number, what: string): number => {
  * below 1 is an error (as R's) and a fractional one is truncated.
  * Equivalent to `forecast::meanf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SimpleForecastOptions}.
+ *
  * @category Time series
  */
-export function meanf(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
+export function meanf(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
   checkOptions(options, MEANF_KEYS, "meanf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -97,7 +100,72 @@ export function meanf(y: readonly number[], options: { h?: number; level?: reado
  *
  * @category Time series
  */
-export function rwf(y: readonly number[], options: { h?: number; drift?: boolean; level?: readonly number[]; lag?: number } = {}): SimpleForecast {
+/** Options of {@link rwf}. */
+interface RwfOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Include a drift estimated from the observed steps. Default false. */
+  drift?: boolean;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Seasonal lag used to find the previous value. Default 1. */
+  lag?: number;
+}
+
+/** Options of {@link ses}. */
+interface SesOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+  /** Initialization method: optimize the initial level (default) or start it at the first observation. */
+  initial?: "optimal" | "simple";
+  /** Fixed smoothing parameter; estimated when omitted. */
+  alpha?: number;
+}
+
+/** Options of {@link croston}. */
+interface CrostonOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Smoothing parameter for non-zero demand sizes and inter-demand intervals. Default 0.1. */
+  alpha?: number;
+  /** Forecast variant: "croston" (default), bias-adjusted "sba", or "sbj". */
+  type?: "croston" | "sba" | "sbj";
+}
+
+/** Options of {@link snaive}. */
+interface SnaiveOptions {
+  /** Seasonal period; required. */
+  frequency: number;
+  /** Number of future observations to forecast. Default twice the seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link stlf}. */
+interface StlfOptions {
+  /** Seasonal period; must exceed 1. */
+  frequency: number;
+  /** Number of future observations to forecast. Default twice the seasonal period. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. */
+  level?: readonly number[];
+}
+
+/** Options of {@link meanf} and {@link naive}. */
+interface SimpleForecastOptions {
+  /** Number of future observations to forecast. Default 10. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. Default [80, 95]. * @param y Numeric time-series observations.
+ * @param options See {@link RwfOptions}.
+ *
+ */
+  level?: readonly number[];
+}
+
+export function rwf(y: readonly number[], options: RwfOptions = {}): SimpleForecast {
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -139,9 +207,12 @@ export function rwf(y: readonly number[], options: { h?: number; drift?: boolean
 /**
  * Naive forecasts (forecast's `naive()`): {@link rwf} without a drift. Equivalent to `forecast::naive()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SimpleForecastOptions}.
+ *
  * @category Time series
  */
-export function naive(y: readonly number[], options: { h?: number; level?: readonly number[] } = {}): SimpleForecast {
+export function naive(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
   checkOptions(options, NAIVE_KEYS, "naive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -153,9 +224,12 @@ export function naive(y: readonly number[], options: { h?: number; level?: reado
  * `frequency` is required and must be at least 1 (R takes the series' and, below 1, warns and returns NA).
  * Equivalent to `forecast::snaive()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SnaiveOptions}.
+ *
  * @category Time series
  */
-export function snaive(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
+export function snaive(y: readonly number[], options: SnaiveOptions): SimpleForecast {
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -180,9 +254,12 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
  * y_1 and alpha minimising the one-step SSE.
  * Equivalent to `forecast::ses()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link SesOptions}.
+ *
  * @category Time series
  */
-export function ses(y: readonly number[], options: { h?: number; level?: readonly number[]; initial?: "optimal" | "simple"; alpha?: number } = {}): SimpleForecast {
+export function ses(y: readonly number[], options: SesOptions = {}): SimpleForecast {
   checkOptions(options, SES_KEYS, "ses"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -339,9 +416,12 @@ export function thetaf(y: readonly number[], options: { frequency?: number; h?: 
  * forecasts from the state after it.
  * Equivalent to `forecast::croston()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link CrostonOptions}.
+ *
  * @category Time series
  */
-export function croston(y: readonly number[], options: { h?: number; alpha?: number; type?: "croston" | "sba" | "sbj" } = {}): {
+export function croston(y: readonly number[], options: CrostonOptions = {}): {
   /** The point forecast, the same value for every horizon. */
   mean: number[];
   /** The in-sample fitted values (NaN at the first time). */
@@ -383,9 +463,12 @@ export function croston(y: readonly number[], options: { h?: number; alpha?: num
  * before the ETS fit; the fitted values and residuals stay missing there.
  * Equivalent to `forecast::stlf()` in R.
  *
+ * @param y Numeric time-series observations.
+ * @param options See {@link StlfOptions}.
+ *
  * @category Time series
  */
-export function stlf(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[] }): SimpleForecast {
+export function stlf(y: readonly number[], options: StlfOptions): SimpleForecast {
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
