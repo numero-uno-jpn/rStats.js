@@ -100,7 +100,35 @@ const finite = (x: readonly number[], what: string): number[] => {
  *
  * @category Time series
  */
-export function adfTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; k?: number } = {}): TseriesTest {
+/** Options of {@link adfTest}. */
+interface AdfTestOptions {
+  /** Alternative hypothesis: stationary (default) or explosive. */
+  alternative?: "stationary" | "explosive";
+  /** Number of lagged differences; defaults to trunc((n - 1)^(1/3)). */
+  k?: number;
+}
+
+/** Options of {@link kpssTest}. */
+interface KpssTestOptions {
+  /** Null hypothesis: level stationarity (default) or trend stationarity. */
+  null?: "Level" | "Trend";
+  /** Use the short truncation-lag rule. Default true. */
+  lshort?: boolean;
+}
+
+/** Options of {@link ppTest}. */
+interface PpTestOptions {
+  /** Alternative hypothesis: stationary (default) or explosive. */
+  alternative?: "stationary" | "explosive";
+  /** Phillips-Perron statistic: Z(alpha) (default) or Z(t_alpha). */
+  type?: "Z(alpha)" | "Z(t_alpha)";
+  /** Use the short truncation-lag rule. Default true. * @param x Numeric observations of the time series.
+ * @param options See {@link AdfTestOptions}.
+ */
+  lshort?: boolean;
+}
+
+export function adfTest(x: readonly number[], options: AdfTestOptions = {}): TseriesTest {
   checkOptions(options, ADF_TEST_KEYS, "adfTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "adfTest"))); const k = options.k ?? Math.trunc((y.length - 1) ** (1 / 3));
@@ -137,9 +165,11 @@ function kpssMissing(y: readonly number[], type: "level" | "trend", lag: number)
  * or trunc(12 (n/100)^0.25); p interpolated in the KPSS table (clamped to [0.01, 0.10]).
  * Equivalent to `tseries::kpss.test()` in R. A constant series gives NaN.
  *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link KpssTestOptions}.
  * @category Time series
  */
-export function kpssTest(x: readonly number[], options: { null?: "Level" | "Trend"; lshort?: boolean } = {}): TseriesTest {
+export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): TseriesTest {
   checkOptions(options, KPSS_TEST_KEYS, "kpssTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(tsInput(x, "kpssTest", { missing: "allow", minLength: 2 }))); const n = y.length; const type = options.null === "Trend" ? "trend" : "level";
@@ -166,9 +196,11 @@ export function kpssTest(x: readonly number[], options: { null?: "Level" | "Tren
  * or trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; "explosive" gives 1 - p.
  * Equivalent to `tseries::pp.test()` in R.
  *
+ * @param x Numeric observations of the time series.
+ * @param options See {@link PpTestOptions}.
  * @category Time series
  */
-export function ppTest(x: readonly number[], options: { alternative?: "stationary" | "explosive"; type?: "Z(alpha)" | "Z(t_alpha)"; lshort?: boolean } = {}): TseriesTest {
+export function ppTest(x: readonly number[], options: PpTestOptions = {}): TseriesTest {
   checkOptions(options, PP_TEST_KEYS, "ppTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "ppTest"))); const n = y.length; const nn = n - 1;
