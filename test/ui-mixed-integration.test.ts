@@ -64,7 +64,7 @@ function fakeSelectDocument(): {
     options: Array<{ value: string; textContent: string | null; selected: boolean }>;
     selectedOptions: Array<{ value: string }>;
     validity: string;
-    listener?: () => void;
+    listener: (() => void) | undefined;
     setAttribute(name: string, value: string): void;
     append(option: { value: string; textContent: string | null; selected: boolean }): void;
     addEventListener(type: string, listener: () => void): void;
