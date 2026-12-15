@@ -164,7 +164,19 @@ export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
  *
  * @category Time series
  */
-export function diffinv(x: readonly number[], options: { lag?: number; differences?: number; xi?: readonly number[] } = {}): number[] {
+/** Options of {@link diffinv}. */
+interface DiffInvOptions {
+  /** Lag of the differencing operation. Default 1. */
+  lag?: number;
+  /** Number of times differencing was applied. Default 1. */
+  differences?: number;
+  /** Initial values for the inverse operation; length must equal lag * differences. Default all zeros. * @param x Differenced time-series values.
+ * @param options See {@link DiffInvOptions}.
+ */
+  xi?: readonly number[];
+}
+
+export function diffinv(x: readonly number[], options: DiffInvOptions = {}): number[] {
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["xi"]); // generated: na-normalize.mjs
