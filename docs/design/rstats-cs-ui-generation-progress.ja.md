@@ -1159,3 +1159,11 @@ main への統合、merge、PR 作成は行わない。
 - src/models/lmerTest.ts: added overload-local parameter help for the fixed-effect contrast test's joint-F, row-wise-t, and general overloads. The option reference uses the existing property-documented LmerContestOptions interface.
 - src/multivariate/lda.ts: documented the matrix and formula leave-one-out cross-validation overloads separately, including their CV: true contract and the correct input form.
 - Commits: f785fca, 7a95279. Documentation-only; no fitting, classification, or test calculations changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — data aggregation and smoothing overload help
+
+- src/data/grouping.ts: documented the formula and data-frame overloads of aggregate, including grouping labels and the per-group summary function.
+- src/smoothing/loess.ts: added input help for matrix and formula/data-frame overloads, referencing the existing property-documented LoessOptions.
+- src/smoothing/ppr.ts: added input help for matrix and formula/data-frame overloads, referencing PprOptions and its required nterms setting.
+- Commits: 8bcdd53, 918d800, 8973333. Documentation-only; no aggregation or smoothing behavior changed. CI / metadata counts are pending.
