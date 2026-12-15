@@ -1072,3 +1072,10 @@ main への統合、merge、PR 作成は行わない。
 - UI metadata run `49438987077` passed on `4d77fe3` (artifact `16832328017`). The generated report shows 1,174 controls without help overall and 997 analysis-role controls, down from 1,180 / 1,003.
 - TypeScript typecheck, UI tests, localization validation, metadata/schema validation, package/prepack verification, sample build, and the Chromium LMM / GLMM comparison flow all passed. The UI test suite remains at 69 tests across 6 files.
 - The emmeans grid/inference documentation commit `8acf00f` is now running through the same pipeline; its results are not yet claimed.
+
+
+## 2026-12-15 — CI verification: emmeans grid/inference help
+
+- UI metadata run `49439378731` passed on `8acf00f` (artifact `16832911782`). The report shows 1,166 controls without help overall and 989 analysis-role controls, down from 1,174 / 997.
+- TypeScript typecheck, 69 UI tests, localization validation, metadata/schema validation, package/prepack verification, generated sample build, and Chromium LMM / GLMM comparison interactions all passed.
+- Cumulative verified reduction from the earlier 1,262 / 1,085 baseline is now 96 missing-help controls overall and 96 in analysis-role controls.
