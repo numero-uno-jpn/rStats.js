@@ -145,6 +145,7 @@ const isNum = (v: unknown): v is number => typeof v === "number" && !Number.isNa
  * selectionDesign({ p: 0.2, D: 0.15, k: 3, n: 20 }).probability; // 0.7695876916937201
  * ```
  *
+ * @param options See {@link SelectionDesignOptions}; specifies the selection rule, effect sizes, sample sizes, and target operating characteristics.
  * @category Effect sizes and power
  */
 export function selectionDesign(options: SelectionDesignOptions): SelectionDesignResult {

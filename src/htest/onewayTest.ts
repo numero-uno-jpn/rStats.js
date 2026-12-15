@@ -215,6 +215,7 @@ export function onewayTest(
  * r.pValue;    // 0.7704047318146288
  * ```
  *
+ * @param x Numeric sample to test for normality.
  * @category Hypothesis tests
  */
 export function shapiroTest(x: Sample): Omit<HTest, "alternative"> {

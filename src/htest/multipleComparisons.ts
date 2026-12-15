@@ -396,6 +396,8 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
  * dscfAllPairsTest(x, g).pValue; // [[0.12122941216677251, NaN], [0.12122941216677251, 0.12122941216677251]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response value.
  * @category Multiple comparisons
  */
 export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
@@ -500,6 +502,8 @@ export function tamhaneT2Test(
  * gamesHowellTest(x, g).pValue; // [[0.05271565998164183, NaN], [0.009781818487986175, 0.08494498877912128]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response value.
  * @category Multiple comparisons
  */
 export function gamesHowellTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
@@ -527,6 +531,8 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[]): PMCMRResul
  * tukeyTest(x, g).pValue; // [[0.03403130149294014, NaN], [0.001492661804896774, 0.04527523376597547]]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response value.
  * @category Multiple comparisons
  */
 export function tukeyTest(x: Sample, g: readonly GroupLabel[]): PMCMRResult {
@@ -730,6 +736,9 @@ export interface GlhtDunnettResult {
  * r.p;     // [0.02601829573165104, 0.0011091043143827048]
  * ```
  *
+ * @param x Numeric response values.
+ * @param g Group label for each response value.
+ * @param options See {@link GlhtDunnettOptions}; specifies the control group and simultaneous inference settings.
  * @category Multiple comparisons
  */
 export function glhtDunnett(x: Sample, g: readonly GroupLabel[], options: GlhtDunnettOptions = {}): GlhtDunnettResult {

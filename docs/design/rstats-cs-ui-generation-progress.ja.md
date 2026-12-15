@@ -1419,3 +1419,12 @@ main への統合、merge、PR 作成は行わない。
 - Documented incomplete-gamma evaluation, inverse error functions, and ordered permutations.
 - Added random-generator parameter help for Kumaraswamy and Wishart draws.
 - No linear-algebra factorization, numerical special-function approximation, or random stream implementation changed.
+
+
+## 2026-12-15 — hypothesis tests, multiple comparisons, and power help
+
+- Added input help to the one-sample / two-sample `zTest` overloads and the Shapiro–Wilk test.
+- Documented the fit, summary, confidence-interval, random-generation, and power inputs for the `free1way` family.
+- Added response / group inputs to DSCF all-pairs, Games–Howell, and Tukey tests, and option help to Dunnett simultaneous inference.
+- Documented the input contract of pairwise Wilcoxon tests, selection-design calculations, and repeated-measures ANOVA / correlation power calculations.
+- No test statistic, p-value adjustment, confidence interval, power equation, or randomization method changed.

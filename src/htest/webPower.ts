@@ -149,6 +149,7 @@ function rmanovaPower(n: number, ng: number, nm: number, f: number, nscor: numbe
  * wpRmanova({ ng: 3, nm: 4, f: 0.36, nscor: 0.7, power: 0.8 }).n; // 109.25
  * ```
  *
+ * @param options See {@link WpRmanovaOptions}; specifies the repeated-measures ANOVA design, effect size, and target power or sample size.
  * @category Effect sizes and power
  */
 export function wpRmanova(options: WpRmanovaOptions): WpRmanovaResult {
@@ -309,6 +310,7 @@ function correlationPower(n: number, r: number, p: number, rho0: number, alpha: 
  * wpCorrelation({ r: 0.3, power: 0.8 }).n; // 83.9493
  * ```
  *
+ * @param options See {@link WpCorrelationOptions}; specifies the correlation effect, sample size, and target power or significance level.
  * @category Effect sizes and power
  */
 export function wpCorrelation(options: WpCorrelationOptions = {}): WpCorrelationResult {
