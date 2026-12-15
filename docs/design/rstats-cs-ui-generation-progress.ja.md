@@ -1053,3 +1053,15 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the current linear-model prediction documentation batch (`lm.predict`, `lm.confint`, `glmPredict`) and record its generated counts.
 2. Continue with other high-use analysis prediction / inference functions only where the public signature and option type establish the semantics.
 3. Maintain the separate public API coverage backlog and do not merge or create a PR.
+
+
+## 2026-12-15 — estimated-marginal-means grid and inference help
+
+- `src/models/emmeans.ts`: documented grid and option inputs for `emmTest`, `regrid`, `emmConfint`, and `pairs`. The descriptions link to the existing option contracts and distinguish the grid being transformed/tested from the configuration applied to it.
+- Commit: `8acf00f`. Documentation-only; no contrast, inference, or transformation logic changed. Awaiting UI metadata CI and gap counts.
+
+### 次の段階
+
+1. Complete the current LM / GLM prediction help CI and compare generated help-gap counts.
+2. Verify this emmeans batch in the same pipeline; preserve overload-specific docs and consumer-specific model-kind allowlists.
+3. Continue the remaining high-use model-result consumers only when their argument semantics are clear from the public API.
