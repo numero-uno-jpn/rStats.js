@@ -76,6 +76,12 @@ function pool(TE: number[], seTE: number[], options: MetaCommonOptions & { nullT
   return { ...core, TE, seTE, k: idx.length, "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings };
 }
 
+/** Options specific to continuous-outcome meta-analysis. */
+interface MetaContOptions extends MetaCommonOptions {
+  /** Effect measure: mean difference (MD), Hedges' standardized mean difference (SMD), or log ratio of means (ROM). */
+  sm?: "MD" | "SMD" | "ROM";
+}
+
 /**
  * Meta-analysis of continuous outcomes (meta's `metacont()`): sm "MD" (default), "SMD" (Hedges' g with the exact J;
  * variance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or "ROM" (log ratio of means).
@@ -86,9 +92,16 @@ function pool(TE: number[], seTE: number[], options: MetaCommonOptions & { nullT
  * has TE and seTE NaN (R's NA, with R's warning "NaNs produced"; before 1.34.0 its seTE was a number) and no weight.
  * Equivalent to `meta::metacont()` in R.
  *
+ * @param n1 Sample sizes in the first group, one value per study.
+ * @param m1 Means in the first group, one value per study.
+ * @param sd1 Standard deviations in the first group, one value per study.
+ * @param n2 Sample sizes in the second group, one value per study.
+ * @param m2 Means in the second group, one value per study.
+ * @param sd2 Standard deviations in the second group, one value per study.
+ * @param options Effect measure and common meta-analysis estimation settings.
  * @category Meta-analysis
  */
-export function metacont(n1: readonly number[], m1: readonly number[], sd1: readonly number[], n2: readonly number[], m2: readonly number[], sd2: readonly number[], options: MetaCommonOptions & { sm?: "MD" | "SMD" | "ROM" } = {}): MetaResult {
+export function metacont(n1: readonly number[], m1: readonly number[], sd1: readonly number[], n2: readonly number[], m2: readonly number[], sd2: readonly number[], options: MetaContOptions = {}): MetaResult {
   checkOptions(options, METACONT_KEYS, "metacont"); // generated: option-keys.mjs
   n1 = naNumbers(n1); // generated: na-normalize.mjs
   m1 = naNumbers(m1); // generated: na-normalize.mjs
