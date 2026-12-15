@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-15、セッション 80: デバッグの段階、1.44.5 公開済み)
+## 今の状態 (2026-12-15、セッション 81: デバッグの段階、1.44.6 公開済み)
 
 - **機能追加の段階は 1.44.0 で終了** (ユーザーの決定 2026-12-12)。今は「バグを探してつぶし、信頼性を客観的に示す」段階。
   計画は ~/.claude/plans/fancy-fluttering-nova.md、記録はすべて **experiments/debug144-log.md** (決定・所見・修正の経緯を時系列で。
@@ -59,13 +59,24 @@ NAN_OPTIONS と briefs/debug/nan-handled.json)。契約の監査の性質 option
 - R への報告 R077 (smooth の 3 つの値の kind "3") と R078 (cpgram の点の数) は、外部の読み手 (ChatGPT) の裏取りの後に文面と
   R 4.6.2 の再現まで (differences/reports/R077.md・R078.md)。**送るのはユーザー** (下の「ユーザーがすること」)。
 
-**次の版 1.44.6 = 位置の引数の NaN の点検** (ユーザーの決定 2026-12-15)。1.44.4 の位置の null と同じやり方:
-`RSTATS_TS5=~/.claude/jobs/e76da9c2/tmp/ts5 node scripts/positional-null-sweep.mjs` (TypeScript 5 の置き場所。消えていたら
-npm で typescript@5 を一時のフォルダに入れる) で省略できる位置の引数 (1.44.4 で 17 個) を出し、NaN と省略を比べる
-(1.44.4 の tmp の posnull-call.mts と同じ形)。1.44.4 で分かっていること: psigamma の deriv・qbirthday の prob は NaN で NaN
-(R の NA と同じ)、predictAr・predictArima の nAhead は NaN もエラー済み。黙って既定値になる所は、選択肢と同じ文でエラーに。
-範囲の外として挙げていた naiveBayesPredict の eps・threshold の NaN は 1.44.5 で片付いた。
-**「完成」の条件は 1.44.6 の後にユーザーが決める**。1.44.2・1.44.3 の記録は
+**1.44.6 (2026-12-15、セッション 81)**: 位置の引数の NaN の点検 (ユーザーの決定)。計画 ~/.claude/plans/purring-churning-pebble.md
+(範囲を数の位置の引数すべてに広げることもユーザーの承認)、作業ブランチ dev/posnan-1.44.6 (手元だけ)、記録
+**experiments/posnan1446-log.md**、道具と出力 experiments/posnan1446/。
+- HANDOFF の範囲 (省略できる位置の引数 12 個) は所見 0。`scripts/positional-null-sweep.mjs --numeric` で数を含む位置の引数 472 個を
+  洗い出し、データと分布の母数を除く 122 関数・293 呼び出しに NaN (1 呼び出しずつ worker で時間制限)。
+- 修正: ma の order (NaN・1 未満・端数)、powerFree1wayTest の n (NaN・正の整数でない、R は 10.5 を受ける → D1474)、kpssStatistic の
+  lag (NaN・負・端数で lag 0 の値)、kmeans の centers (内部の関数の文)。共通の checkArgNotNaN (src/internal/optionalArgs.ts)。
+  shewhartRules の center の NaN は qcc と同じ (連なし) で据え置き。台帳 PA1〜PA3、手引き 14 章。
+- 差分のレビュー (GLM): 本物 2 (kpss の負の lag、free1way の n = 10.5) を修正。glm-review.mjs は報告を review1443-glm-diff1-diff.* に
+  書くので、使った後は 1.44.3 の報告を git で戻して名前を変える (experiments/review1446-glm-diff1-diff.md)。
+- 残したもの (記録のみ): kmeans の centers = 2.5 は 2 個 (R も切り捨てと思われるが未確認)。
+- **1.44.6 を 2026-12-15 に公開**: main 0f90afbf、CI 緑 (Node 24・22・browser)、タグ v1.44.6、npm 承認済み (staged 0363a46f)。main と
+  タグの push はユーザーが `!` で (私の push は auto mode が止める)。公開後の確認: npm の latest 1.44.6、jsDelivr 97 ファイル 200、
+  Pages の API 英日 1.44.6、公開中のデモ (v1.44.6、退避なし、エラー 0)。
+- 注意: 同じ repo の別の枝 docs/rstats-common-spec-plan で「rStats-CS UI metadata generation」の失敗が続いていた (別の作業、触っていない)。
+  `gh run list` は `--workflow CI --branch main` で絞る。
+
+**次の版は未定**。「完成」の条件をユーザーが決める (1.44.6 の後、ユーザーの決定 2026-12-15)。1.44.2・1.44.3 の記録は
 briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
 
 ## ユーザーがすること (待ち)

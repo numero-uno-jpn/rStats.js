@@ -73,3 +73,9 @@
 - 版上げ (package.json、demo の VERSION v1.44.6・PREVIOUS v1.44.5、README・docs の CDN、CHANGELOG の日付、ROADMAP)、build、
   size-tables、api-ja-extract (stale 0)、differences check、demo-examples --check、fuzz-coverage (未照合の関数 0)。
 - 全体の試験 Node 24 (版上げの後): 1117 ファイルすべて通過。
+
+## 8. 公開 (2026-12-15)
+- main 0f90afbf (作業ブランチ ad54be3c の木を 1 コミットに)、CI 緑 (Node 24・22・browser)、タグ v1.44.6、npm 承認済み
+  (staged 0363a46f-ea36-4fce-a5c8-8e820f949a82)。main とタグの push はユーザーが `!` で (私の main への push は auto mode が止めた)。
+- 公開後の確認: npm の latest 1.44.6、jsDelivr 97 ファイル (入口 19・chunk 78) すべて 200、Pages の API 英日 1.44.6、公開中の
+  デモ (playwright: v1.44.6 を jsDelivr から、923 関数、一つ前の版への退避なし、エラー 0)。
