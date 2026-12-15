@@ -133,7 +133,10 @@ function shapeMismatchPath(
     case "array": {
       if (!Array.isArray(value) && !(shape.typedArray && isTypedArray(value)) &&
           !(shape.arrayLike && value !== null && typeof value === "object" &&
-            typeof (value as { length?: unknown }).length === "number")) return path;
+            typeof (value as { length?: unknown }).length === "number")) {
+        const actual = value === undefined ? "undefined" : value === null ? "null" : typeof value;
+        return path + " (expected array, got " + actual + ")";
+      }
       if (!shape.element) return path;
       for (let index = 0; index < (value as ArrayLike<unknown>).length; index++) {
         const itemPath = path + "[" + index + "]";
