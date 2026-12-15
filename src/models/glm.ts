@@ -1465,6 +1465,9 @@ export interface GlmPredictOptions {
  * Predictions of a generalized linear model with their standard errors, for a `glm` fit. Equivalent to R's
  * `predict(fit, newdata, type, se.fit = TRUE)`. Aliased columns are left out, as R does.
  *
+ * @param given The fitted generalized linear model.
+ * @param options See {@link GlmPredictOptions}; includes new predictor values and the prediction scale.
+ *
  * @example
  * ```ts
  * const fit = glm([1, 2, 3, 4, 5, 6], [0, 0, 1, 0, 1, 1], { family: "binomial" });
