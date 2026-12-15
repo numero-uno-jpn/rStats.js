@@ -323,6 +323,198 @@ export const POWER = [
       r: (d) => (ifN(d) ? "unname(c(nis, equivalence, epi$n.total, epi$n.treat, epi$n.control))" : "epi$power"),
     },
   },
+  {
+    id: "selection",
+    title: true,
+    fns: ["selectionDesign"],
+    inputs: [
+      { key: "solve", label: "solve for", kind: "select", def: "n", options: ["n", "power"], optionI18n: "power.select" },
+      { key: "p", label: "p (response rate of the other arms)", kind: "num", def: 0.2 },
+      { key: "D", label: "D (the best arm's advantage)", kind: "num", def: 0.15 },
+      { key: "k", label: "k (arms)", kind: "int", def: 3 },
+      { key: "probability", label: "probability of selecting the best arm", kind: "num", def: 0.9, when: ifN },
+      { key: "n", label: "n (per arm)", kind: "int", def: 44, when: ifPower },
+    ],
+    run: (l, d) => collect(l, () => ({ design: l.selectionDesign({ p: d.p, D: d.D, k: d.k, ...(ifN(d) ? { probability: d.probability } : { n: d.n }) }) })),
+    code: (d) => {
+      const pdk = (n) => [n(d.p), n(d.D), n(d.k)].join(", ");
+      return {
+        r: [
+          "# R has no function for the selection design: the probability of selecting the best arm (ties broken at random),",
+          "# summed over every outcome of n patients per arm",
+          "correct <- function(n, p, D, k) {",
+          "  x <- 0:n",
+          "  fb <- dbinom(x, n, p + D)",
+          "  fo <- dbinom(x, n, p)",
+          "  Fo <- c(0, cumsum(fo))[seq_along(x)]",
+          "  s <- 0",
+          "  for (i in seq_along(x)) for (j in 0:(k - 1)) s <- s + fb[i] * choose(k - 1, j) * fo[i]^j * Fo[i]^(k - 1 - j) / (j + 1)",
+          "  s",
+          "}",
+          ...(ifN(d) ? ["n <- 1", `while (correct(n, ${pdk(rNum)}) < ${rNum(d.probability)}) n <- n + 1`, `c(n, correct(n, ${pdk(rNum)}))`] : [`correct(${rNum(d.n)}, ${pdk(rNum)})`]),
+        ].join("\n"),
+        js: `const design = selectionDesign(${jsOpts([["p", d.p], ["D", d.D], ["k", d.k], ifN(d) ? ["probability", unless(d.probability, 0.9)] : ["n", d.n]])});\n${ifN(d) ? "[design.n, design.probability];" : "design.probability;"}`,
+      };
+    },
+    view: ({ design, warnings }) => h("div", {}, warn({ warnings }), methods(["method", "n", "probability"], [[t("power.selection"), design.n, design.probability]], "forms-power-table")),
+    check: {
+      inputs: [{}, { solve: "power" }, { p: 0.3, D: 0.15, k: 2, probability: 0.85 }, { solve: "power", n: 20, p: 0.1, D: 0.2, k: 4 }],
+      js: ({ design }, d) => (ifN(d) ? [design.n, design.probability] : [design.probability]),
+      r: (d) => (ifN(d) ? `c(n, correct(n, ${rNum(d.p)}, ${rNum(d.D)}, ${rNum(d.k)}))` : `correct(${rNum(d.n)}, ${rNum(d.p)}, ${rNum(d.D)}, ${rNum(d.k)})`),
+    },
+  },
+  {
+    id: "meanCI",
+    title: true,
+    fns: ["epiSssimpleestc"],
+    inputs: [
+      { key: "xbar", label: "xbar (expected mean)", kind: "num", def: 200 },
+      { key: "sigma", label: "sigma (expected standard deviation)", kind: "num", def: 30 },
+      { key: "epsilon", label: "epsilon (largest error)", kind: "num", def: 10 },
+      { key: "error", label: "error", kind: "select", def: "absolute", options: ["absolute", "relative"] },
+      { key: "conf", label: "confidence level", kind: "num", def: 0.95 },
+      { key: "N", label: "N (population size, 0 = infinite)", kind: "num", def: 278 },
+    ],
+    run: (l, d) => collect(l, () => ({ n: l.epiSssimpleestc(d.xbar, d.sigma, d.epsilon, meanCiOpts(d)), exact: l.epiSssimpleestc(d.xbar, d.sigma, d.epsilon, { ...meanCiOpts(d), nfractional: true }) })),
+    code: (d) => {
+      const o = meanCiOpts(d);
+      const js = (fractional) => {
+        const pairs = [...Object.entries(o), ...(fractional ? [["nfractional", true]] : [])];
+        return `epiSssimpleestc(${[d.xbar, d.sigma, d.epsilon].map(jsNum).join(", ")}${pairs.length ? `, ${jsOpts(pairs)}` : ""})`;
+      };
+      const r = (fractional) => `epi.sssimpleestc(${rArgs([["N", d.N > 0 ? d.N : NA], ["xbar", d.xbar], ["sigma", d.sigma], ["epsilon", d.epsilon], ["error", d.error], ["nfractional", fractional], ["conf.level", d.conf]])})`;
+      return {
+        rPre: ["library(epiR)"],
+        r: `n <- ${r(false)}\nexact <- ${r(true)}\nc(n, exact)`,
+        js: `const n = ${js(false)};\nconst exact = ${js(true)};\n[n, exact];`,
+      };
+    },
+    view: (x) => h("div", {}, warn(x), methods(["method", "R", "n", "unrounded"], [["epiR", "epi.sssimpleestc", x.n, x.exact]], "forms-power-table")),
+    check: {
+      inputs: [{}, { N: 0, error: "relative", epsilon: 0.05, conf: 0.99 }],
+      js: (x) => [x.n, x.exact],
+      r: () => "c(n, exact)",
+    },
+  },
+  {
+    id: "twoMeans",
+    title: true,
+    fns: ["powerTTest", "pwrTTest", "pwrT2nTest", "twoSampleMeanEquality"],
+    inputs: [
+      solve(),
+      { key: "delta", label: "delta (difference of the means)", kind: "num", def: 0.5 },
+      { key: "sd", label: "sd (standard deviation)", kind: "num", def: 1 },
+      alpha(),
+      power(),
+      { key: "k", label: "k = n1/n2 (TrialSize)", kind: "num", def: 1, when: ifN },
+      { key: "n1", label: "n1", kind: "num", def: 50, when: ifPower },
+      { key: "n2", label: "n2", kind: "num", def: 50, when: ifPower },
+    ],
+    run: (l, d) =>
+      collect(l, () => {
+        if (ifN(d)) return { t: l.powerTTest({ delta: d.delta, sd: d.sd, power: d.power, sigLevel: d.alpha }), cohen: l.pwrTTest({ d: d.delta / d.sd, power: d.power, sigLevel: d.alpha }), trialsize: l.twoSampleMeanEquality(d.alpha, 1 - d.power, d.sd, d.k, d.delta) };
+        return { t: d.n1 === d.n2 ? l.powerTTest({ n: d.n1, delta: d.delta, sd: d.sd, sigLevel: d.alpha }) : null, cohen: l.pwrT2nTest({ n1: d.n1, n2: d.n2, d: d.delta / d.sd, sigLevel: d.alpha }) };
+      }),
+    code: (d) => {
+      const sl = unless(d.alpha, 0.05);
+      const es = (n) => `${n(d.delta)} / ${n(d.sd)}`;
+      if (ifN(d))
+        return {
+          rPre: ["library(pwr)", "library(TrialSize)"],
+          r: `ttest <- power.t.test(${rArgs([["delta", d.delta], ["sd", d.sd], ["sig.level", sl], ["power", d.power]])})\ncohen <- pwr.t.test(d = ${es(rNum)}, ${rArgs([["sig.level", sl], ["power", d.power]])})\ntrialsize <- TwoSampleMean.Equality(${rNum(d.alpha)}, 1 - ${rNum(d.power)}, ${rNum(d.sd)}, ${rNum(d.k)}, ${rNum(d.delta)})\nc(ttest$n, cohen$n, trialsize)`,
+          js: `const ttest = powerTTest(${jsOpts([["delta", d.delta], ["sd", d.sd], ["power", d.power], ["sigLevel", sl]])});\nconst cohen = pwrTTest(${jsOpts([["power", d.power], ["sigLevel", sl]]).replace("{ ", `{ d: ${es(jsNum)}, `)});\nconst trialsize = twoSampleMeanEquality(${jsNum(d.alpha)}, 1 - ${jsNum(d.power)}, ${jsNum(d.sd)}, ${jsNum(d.k)}, ${jsNum(d.delta)});\n[ttest.n, cohen.n, trialsize];`,
+        };
+      const equal = d.n1 === d.n2;
+      return {
+        rPre: ["library(pwr)"],
+        r: `${equal ? `ttest <- power.t.test(${rArgs([["n", d.n1], ["delta", d.delta], ["sd", d.sd], ["sig.level", sl]])})\n` : ""}cohen <- pwr.t2n.test(${rArgs([["n1", d.n1], ["n2", d.n2]])}, d = ${es(rNum)}${sl === undefined ? "" : `, sig.level = ${rNum(sl)}`})\n${equal ? "c(ttest$power, cohen$power)" : "cohen$power"}`,
+        js: `${equal ? `const ttest = powerTTest(${jsOpts([["n", d.n1], ["delta", d.delta], ["sd", d.sd], ["sigLevel", sl]])});\n` : ""}const cohen = pwrT2nTest(${jsOpts([["n1", d.n1], ["n2", d.n2], ["sigLevel", sl]]).replace(/ }$/, `, d: ${es(jsNum)} }`)});\n${equal ? "[ttest.power, cohen.power];" : "cohen.power;"}`,
+      };
+    },
+    view: (x, d) =>
+      h(
+        "div",
+        {},
+        warn(x),
+        ifN(d)
+          ? methods(answerHeads(d), [["stats (noncentral t)", "power.t.test", ...answer(d, x.t.n)], ["pwr (Cohen's d)", "pwr.t.test", ...answer(d, x.cohen.n)], ["TrialSize (n1, normal)", "TwoSampleMean.Equality", ...answer(d, x.trialsize)]], "forms-power-table")
+          : methods(answerHeads(d), [["stats (noncentral t)", "power.t.test", x.t ? x.t.power : t("power.equalOnly")], ["pwr (Cohen's d)", "pwr.t2n.test", x.cohen.power]], "forms-power-table"),
+      ),
+    check: {
+      inputs: [{}, { solve: "power" }, { solve: "power", n1: 40, n2: 60, alpha: 0.01 }, { k: 2 }, { delta: 3, sd: 8, alpha: 0.01, power: 0.9 }],
+      js: (x, d) => (ifN(d) ? [x.t.n, x.cohen.n, x.trialsize] : [...(x.t ? [x.t.power] : []), x.cohen.power]),
+      r: (d) => (ifN(d) ? "c(ttest$n, cohen$n, trialsize)" : d.n1 === d.n2 ? "c(ttest$power, cohen$power)" : "cohen$power"),
+    },
+  },
+  {
+    id: "meanNI",
+    title: true,
+    fns: ["twoSampleMeanNis", "twoSampleMeanEquivalence"],
+    inputs: [
+      { key: "sigma", label: "sigma (standard deviation)", kind: "num", def: 1 },
+      { key: "diff", label: "true difference (TrialSize's margin)", kind: "num", def: 0 },
+      { key: "margin", label: "margin (positive)", kind: "num", def: 0.3 },
+      { key: "k", label: "k = n1/n2 (TrialSize)", kind: "num", def: 1 },
+      alpha(),
+      { key: "power", label: "power (1 − beta)", kind: "num", def: 0.8 },
+    ],
+    run: (l, d) => collect(l, () => ({ nis: l.twoSampleMeanNis(d.alpha, 1 - d.power, d.sigma, d.k, -d.margin, d.diff), equivalence: l.twoSampleMeanEquivalence(d.alpha, 1 - d.power, d.sigma, d.k, d.margin, d.diff) })),
+    code: (d) => {
+      const a = (n, m) => [n(d.alpha), `1 - ${n(d.power)}`, n(d.sigma), n(d.k), n(m), n(d.diff)].join(", ");
+      return {
+        rPre: ["library(TrialSize)"],
+        r: `nis <- TwoSampleMean.NIS(${a(rNum, -d.margin)})\nequivalence <- TwoSampleMean.Equivalence(${a(rNum, d.margin)})\nc(nis, equivalence)`,
+        js: `const nis = twoSampleMeanNis(${a(jsNum, -d.margin)});\nconst equivalence = twoSampleMeanEquivalence(${a(jsNum, d.margin)});\n[nis, equivalence];`,
+      };
+    },
+    view: (x) => h("div", {}, warn(x), methods(["method", "R", "n", "ceiling"], [["TrialSize: non-inferiority (n1)", "TwoSampleMean.NIS", x.nis, Math.ceil(x.nis)], ["TrialSize: equivalence (n1)", "TwoSampleMean.Equivalence", x.equivalence, Math.ceil(x.equivalence)]], "forms-power-table")),
+    check: {
+      inputs: [{}, { diff: 0.1, margin: 0.4, k: 2, power: 0.9, sigma: 2 }],
+      js: (x) => [x.nis, x.equivalence],
+      r: () => "c(nis, equivalence)",
+    },
+  },
+  {
+    id: "paired",
+    title: true,
+    fns: ["powerTTest", "pwrTTest"],
+    inputs: [
+      solve(),
+      { key: "delta", label: "delta (mean difference)", kind: "num", def: 0.5 },
+      { key: "sd", label: "sd (of the differences)", kind: "num", def: 1 },
+      alpha(),
+      power(),
+      { key: "n", label: "n (pairs)", kind: "num", def: 34, when: ifPower },
+      { key: "alternative", label: "alternative", kind: "select", def: "two.sided", options: ["two.sided", "one.sided"] },
+    ],
+    run: (l, d) =>
+      collect(l, () => {
+        const given = ifN(d) ? { power: d.power } : { n: d.n };
+        return {
+          t: l.powerTTest({ ...given, delta: d.delta, sd: d.sd, sigLevel: d.alpha, type: "paired", alternative: d.alternative }),
+          cohen: l.pwrTTest({ ...given, d: d.delta / d.sd, sigLevel: d.alpha, type: "paired", alternative: pwrSide(d) }),
+        };
+      }),
+    code: (d) => {
+      const sl = unless(d.alpha, 0.05);
+      const given = ifN(d) ? ["power", d.power] : ["n", d.n];
+      const es = (n) => `${n(d.delta)} / ${n(d.sd)}`;
+      const side = unless(d.alternative, "two.sided");
+      // (pwr's one-sided test is "greater": a positive difference, as power.t.test's one.sided)
+      const pside = unless(pwrSide(d), "two.sided");
+      return {
+        rPre: ["library(pwr)"],
+        r: `ttest <- power.t.test(${rArgs([["delta", d.delta], ["sd", d.sd], given, ["sig.level", sl], ["type", "paired"], ["alternative", side]])})\ncohen <- pwr.t.test(d = ${es(rNum)}, ${rArgs([given, ["sig.level", sl], ["type", "paired"], ["alternative", pside]])})\nc(ttest$${d.solve}, cohen$${d.solve})`,
+        js: `const ttest = powerTTest(${jsOpts([["delta", d.delta], ["sd", d.sd], given, ["sigLevel", sl], ["type", "paired"], ["alternative", side]])});\nconst cohen = pwrTTest(${jsOpts([given, ["sigLevel", sl], ["type", "paired"], ["alternative", pside]]).replace("{ ", `{ d: ${es(jsNum)}, `)});\n[ttest.${d.solve}, cohen.${d.solve}];`,
+      };
+    },
+    view: (x, d) => h("div", {}, warn(x), methods(answerHeads(d), [["stats (noncentral t)", "power.t.test", ...answer(d, x.t.n, x.t.power)], ["pwr (Cohen's d)", "pwr.t.test", ...answer(d, x.cohen.n, x.cohen.power)]], "forms-power-table")),
+    check: {
+      inputs: [{}, { solve: "power" }, { alternative: "one.sided", delta: 0.3, alpha: 0.025 }, { solve: "power", n: 20, alternative: "one.sided", sd: 2, delta: 1.2 }],
+      js: (x, d) => [x.t[d.solve], x.cohen[d.solve]],
+      r: (d) => `c(ttest$${d.solve}, cohen$${d.solve})`,
+    },
+  },
 ];
 
 /** The options of epiSssimpleestb other than its defaults (N 0 is no finite population) */
@@ -331,6 +523,14 @@ function propCiOpts(d) {
     [["N", d.N > 0 ? d.N : undefined], ["error", unless(d.error, "relative")], ["se", unless(d.se, 1)], ["sp", unless(d.sp, 1)], ["confLevel", unless(d.conf, 0.95)]].filter(([, v]) => v !== undefined),
   );
 }
+
+/** The options of epiSssimpleestc other than its defaults (N 0 is no finite population) */
+function meanCiOpts(d) {
+  return Object.fromEntries([["N", d.N > 0 ? d.N : undefined], ["error", unless(d.error, "relative")], ["confLevel", unless(d.conf, 0.95)]].filter(([, v]) => v !== undefined));
+}
+
+/** pwr's alternative for power.t.test's: pwr's one-sided test of a positive difference is "greater" */
+const pwrSide = (d) => (d.alternative === "one.sided" ? "greater" : "two.sided");
 
 /** The headings of a form's answers: the sample size and its ceiling, or the power */
 const answerHeads = (d) => (ifN(d) ? ["method", "R", "n", "ceiling"] : ["method", "R", "power"]);

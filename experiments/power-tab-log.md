@@ -40,3 +40,14 @@ tab, and the R check of every form's R code. In time order, failed attempts incl
 - The TrialSize functions return a bare number and report their warnings (the null side, D1451) only to the warning
   handler: the forms collect them with setWarningHandler around run() and show them above the table.
 - twoProps in "solve for power" shows power.prop.test only for equal groups (it has one n).
+
+## 3. Forms 6 to 10 (selection, meanCI, twoMeans, meanNI, paired)
+
+- selection: R has no function; its R code is the sum over every outcome of oracle/guide15.R (as the selection-design
+  example), with the search for the smallest n. At the defaults 44 and 0.9028 (the guide).
+- meanCI: epiSssimpleestc(200, 30, 10, { N: 278, error: "absolute" }) = 31 (TSDoc's example) at the defaults.
+- twoMeans: power.t.test 63.77 and TwoSampleMean.Equality 62.79 at the defaults, 0.6969 for n = 50 per group (the
+  guide); pwr.t.test (equal groups) next to them; for the power, pwr.t2n.test with unequal groups.
+- meanNI: TwoSampleMean.NIS 137.39 and .Equivalence 190.31 at the defaults (the guide).
+- paired: power.t.test(type = "paired") and pwr.t.test(type = "paired"); pwr's one-sided test is "greater".
+- A first version named a variable `t` in the R code (it hides R's t()); renamed `ttest`.
