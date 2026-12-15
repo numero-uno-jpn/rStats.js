@@ -211,6 +211,23 @@ function checkMultiarm(TE: readonly number[], t1: readonly string[], t2: readonl
 const matOf = (trts: readonly string[], f: (i: number, j: number) => number): TreatmentMatrix => ({ rows: [...trts], cols: [...trts], values: trts.map((_, i) => trts.map((__, j) => f(i, j))) });
 
 /**
+ * Options for a frequentist network meta-analysis.
+ * @category Meta-analysis
+ */
+export interface NetmetaOptions {
+  /** Treatment used as the reference for relative treatment effects. */
+  referenceGroup?: string;
+  /** Confidence level used for heterogeneity intervals. */
+  level?: number;
+  /** Confidence level used for network common- and random-effects estimates. */
+  levelMa?: number;
+  /** Confidence level used for prediction intervals. */
+  levelPredict?: number;
+  /** Prespecified between-study heterogeneity variance; when omitted it is estimated from the network. */
+  tau2?: number;
+}
+
+/**
  * Frequentist network meta-analysis (netmeta's `netmeta()`): contrasts TE (treat1 versus treat2) with standard errors
  * seTE from studies studlab; the common effects by weighted least squares on the network graph (Ruecker 2012; multi-arm
  * studies by the effective resistances of their comparisons), Q on sum(arms - 1) - (n - 1) df, tau2 by the DL
@@ -218,9 +235,15 @@ const matOf = (trts: readonly string[], f: (i: number, j: number) => number): Tr
  * prediction interval (t on df.Q), and Q split into heterogeneity (within designs) and inconsistency (between).
  * Equivalent to `netmeta::netmeta()` in R.
  *
+ * @param TE Direct treatment-effect estimates, each comparing the treatment in `treat1` with the treatment in `treat2`.
+ * @param seTE Standard errors corresponding to the direct treatment-effect estimates in `TE`.
+ * @param treat1 First treatment label for each direct comparison.
+ * @param treat2 Second treatment label for each direct comparison.
+ * @param studlab Study identifier for each direct comparison; comparisons with the same identifier belong to the same study.
+ * @param options Reference treatment, confidence levels, and optional prespecified heterogeneity variance.
  * @category Meta-analysis
  */
-export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: { referenceGroup?: string; level?: number; levelMa?: number; levelPredict?: number; tau2?: number } = {}): NetmetaResult {
+export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: NetmetaOptions = {}): NetmetaResult {
   checkOptions(options, NETMETA_KEYS, "netmeta"); // generated: option-keys.mjs
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
