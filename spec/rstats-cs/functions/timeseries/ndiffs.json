@@ -52,29 +52,18 @@
                 "description": "Significance level for the unit-root test. Default 0.05 (clamped to the supported table range).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0.01 and value <= 0.1",
-                    "message": "options.alpha must be >= 0.01 and <= 0.1",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "test",
@@ -222,10 +211,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of \"kpss\", \"adf\", \"pp\""
       },
       {
         "when": "options contains a key that is not a known ndiffs option",
@@ -253,16 +243,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for ndiffs (known: alpha, test, type, maxD)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

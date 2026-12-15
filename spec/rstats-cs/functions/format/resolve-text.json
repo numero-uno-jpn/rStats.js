@@ -100,10 +100,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "resolveText: 'locale' must be a locale object such as localeJa(), not null"
       },
       {
         "when": "locale is a value that is not an object, such as a number",
@@ -118,10 +119,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "resolveText: 'locale' must be a locale object such as localeJa(), not 3"
       },
       {
         "when": "text is an object with a key that resolveText does not know",
@@ -138,16 +140,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for resolveText (known: msg, params, label, term, join, sep, explain, family)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

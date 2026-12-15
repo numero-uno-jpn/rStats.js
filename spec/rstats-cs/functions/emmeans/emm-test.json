@@ -397,16 +397,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for emmTest (known: joint, level, adjust, by, type, null, side, delta, df, crossAdjust, biasAdjust, sigma)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

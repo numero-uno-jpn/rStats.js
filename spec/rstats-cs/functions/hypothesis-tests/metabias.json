@@ -197,10 +197,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "metabias: at least three studies"
       },
       {
         "when": "Harbord or Peters requested without counts",
@@ -241,10 +242,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "metabias: method 'Harbord' needs the 2 x 2 counts"
       },
       {
         "when": "a counts vector has a different length from the number of studies in m",
@@ -306,16 +308,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "metabias: counts.e1 must have one value per study (3), not 2"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

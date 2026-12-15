@@ -192,29 +192,18 @@
                     "description": "Stop when the objective falls to this value (a non-negative objective). Finite and at least 0. Default `0`.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 0",
-                        "message": "options.control.absTol must be >= 0",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "relTol",
@@ -225,29 +214,18 @@
                     "description": "The relative tolerance of the objective. From the machine epsilon (2.2e-16) to 0.1. Default `1e-10`.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 2.2e-16 and value <= 0.1",
-                        "message": "options.control.relTol must be >= 2.2e-16 and <= 0.1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "xTol",
@@ -258,29 +236,18 @@
                     "description": "The relative tolerance of the parameters. From 0 to 1. Default `1.5e-8`.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 0 and value <= 1",
-                        "message": "options.control.xTol must be >= 0 and <= 1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "xfTol",
@@ -290,28 +257,17 @@
                     "description": "Accepted (R's false-convergence tolerance). From 0 to 1.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 0 and value <= 1",
-                        "message": "options.control.xfTol must be >= 0 and <= 1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "stepMin",
@@ -321,28 +277,17 @@
                     "description": "Accepted (R's smallest step). Finite and above 0.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value > 0",
-                        "message": "options.control.stepMin must be > 0",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "stepMax",
@@ -352,28 +297,17 @@
                     "description": "Accepted (R's largest step). Finite and above 0.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value > 0",
-                        "message": "options.control.stepMax must be > 0",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "singTol",
@@ -383,28 +317,17 @@
                     "description": "Accepted (R's singular-convergence tolerance). From 0 to 1.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 0 and value <= 1",
-                        "message": "options.control.singTol must be >= 0 and <= 1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "scaleInit",
@@ -414,28 +337,17 @@
                     "description": "Accepted (R's initial scale). Finite and at least -10.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= -10",
-                        "message": "options.control.scaleInit must be >= -10",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "diffG",
@@ -445,28 +357,17 @@
                     "description": "Accepted (R's finite-difference step factor). Above the machine epsilon (2.2e-16, included) and at most 1.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 2.2e-16 and value <= 1",
-                        "message": "options.control.diffG must be >= 2.2e-16 and <= 1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "trace",
@@ -609,10 +510,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'d' must be a nonempty numeric (double) vector"
       },
       {
         "when": "scale is zero, negative, or not finite",
@@ -633,10 +535,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'scale' must be positive and finite"
       },
       {
         "when": "a start value is NaN (missing)",
@@ -656,10 +559,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing value in 'start'"
       },
       {
         "when": "a lower bound is greater than the matching upper bound",
@@ -687,10 +591,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'lower' must not be greater than 'upper'"
       },
       {
         "when": "the objective is not finite at the start",
@@ -764,7 +669,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

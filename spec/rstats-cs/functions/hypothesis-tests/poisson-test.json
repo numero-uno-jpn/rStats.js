@@ -114,16 +114,16 @@
                     "expression": "value >= 0",
                     "message": "options.r must be >= 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -171,29 +171,18 @@
                 "description": "Confidence level of the interval. Default `0.95`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0 and value < 1",
-                    "message": "options.confLevel must be > 0 and < 1",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               }
             ],
             "provenance": {
@@ -261,10 +250,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "incorrect length of 'x'"
       },
       {
         "when": "a count in x is not a nonnegative integer",
@@ -278,10 +268,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be finite, nonnegative, and integer"
       },
       {
         "when": "T has a different length from x",
@@ -303,10 +294,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' and 'T' have incompatible length"
       },
       {
         "when": "a time base in T is zero or negative",
@@ -323,10 +315,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'T' must be positive"
       },
       {
         "when": "r is negative",
@@ -343,10 +336,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'r' must be a single positive number"
       },
       {
         "when": "alternative is a string that does not match exactly one option",
@@ -363,30 +357,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "confLevel is 1, outside the open interval (0, 1)",
-        "message": "'conf.level' must be a single number between 0 and 1",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            137,
-            {
-              "confLevel": 1
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
       },
       {
         "when": "alternative is null",
@@ -412,7 +387,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

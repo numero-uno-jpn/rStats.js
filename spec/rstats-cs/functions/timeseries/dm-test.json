@@ -104,16 +104,16 @@
                     "expression": "value >= 1",
                     "message": "options.h must be >= 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -216,10 +216,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "h must be at least 1"
       },
       {
         "when": "h is larger than the number of forecast errors",
@@ -245,10 +246,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "h cannot be longer than the number of forecast errors"
       },
       {
         "when": "e1 and e2 have different lengths",
@@ -270,10 +272,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "dmTest: e1 and e2 must have the same length"
       },
       {
         "when": "alternative is not one of the allowed values",
@@ -299,10 +302,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of \"two.sided\", \"less\", \"greater\""
       },
       {
         "when": "the loss differential has a missing value between its first and last valid times",
@@ -329,10 +333,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "time series contains internal NAs"
       },
       {
         "when": "all times contain a missing value",
@@ -355,10 +360,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all times contain an NA"
       },
       {
         "when": "the variance of the DM statistic is zero at horizon 1",
@@ -385,16 +391,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Variance of DM statistic is zero"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

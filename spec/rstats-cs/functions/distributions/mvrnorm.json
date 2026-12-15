@@ -28,16 +28,16 @@
                 "expression": "value >= 1",
                 "message": "n must be >= 1",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -189,10 +189,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "incompatible arguments"
       },
       {
         "when": "Sigma has a negative eigenvalue beyond the tolerance relative to the largest eigenvalue",
@@ -220,10 +221,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'Sigma' is not positive definite"
       },
       {
         "when": "n is 0",
@@ -251,10 +253,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "non-conformable arguments"
       },
       {
         "when": "n is negative",
@@ -282,10 +285,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid arguments"
       },
       {
         "when": "an element of Sigma is not finite (infinite)",
@@ -315,10 +319,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'Sigma' must be finite"
       },
       {
         "when": "rows of Sigma have different lengths",
@@ -345,10 +350,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all rows of the matrix must have the same length"
       },
       {
         "when": "options.tol is NaN or null",
@@ -381,16 +387,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing value where TRUE/FALSE needed"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

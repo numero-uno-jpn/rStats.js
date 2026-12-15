@@ -262,7 +262,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -355,7 +355,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -386,7 +386,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -406,7 +406,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -482,7 +482,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -782,7 +782,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -875,7 +875,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -906,7 +906,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -926,7 +926,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1002,7 +1002,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1302,7 +1302,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -1395,7 +1395,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -1426,7 +1426,7 @@
                 "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -1446,7 +1446,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1522,7 +1522,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1647,10 +1647,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "emmeans: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid"
       },
       {
         "when": "a variable named in specs is not a variable of the grid",
@@ -1688,10 +1689,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "emmeans: 'z' is not a variable of the grid (g)"
       },
       {
         "when": "a vector of weights is given while the factors are nested",
@@ -1748,16 +1750,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "emmeans: a vector of weights is not supported with nested factors"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

@@ -28,16 +28,16 @@
                 "expression": "value > 0 and value < 1",
                 "message": "power must be > 0 and < 1",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -59,16 +59,16 @@
                 "expression": "value > 0",
                 "message": "theta must be > 0",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -90,16 +90,16 @@
                 "expression": "value >= 0 and value <= 1",
                 "message": "psi must be >= 0 and <= 1",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -151,16 +151,16 @@
                     "expression": "value > 0 and value < 1",
                     "message": "options.alpha must be > 0 and < 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -238,10 +238,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizeEpiInt: 'power' must be strictly between 0 and 1"
       },
       {
         "when": "power is NaN",
@@ -265,10 +266,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizeEpiInt: 'power' must be strictly between 0 and 1"
       },
       {
         "when": "theta is not positive",
@@ -290,10 +292,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizeEpiInt: 'theta' must be positive and finite"
       },
       {
         "when": "psi is not a probability",
@@ -315,10 +318,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizeEpiInt: 'psi' must be a probability"
       },
       {
         "when": "covariates contains a key that is not a known covariate option",
@@ -341,16 +345,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'extra' for ssizeEpiInt (known: p, G, rho2, p00, p01, p10, p11, mya, myb, myc, myd)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

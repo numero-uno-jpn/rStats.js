@@ -119,16 +119,16 @@
                     "expression": "value >= 0",
                     "message": "options.tol must be >= 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -258,10 +258,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "x and y must have the same number of rows"
       },
       {
         "when": "x has fewer than two rows",
@@ -285,10 +286,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least two rows and one column are required"
       },
       {
         "when": "x contains NaN, NA or infinite values",
@@ -328,10 +330,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "NA/NaN/Inf in foreign function call (arg 1)"
       },
       {
         "when": "tol is negative",
@@ -372,10 +375,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tol' must be a non-negative finite number"
       },
       {
         "when": "every column of x is constant, so x has rank 0",
@@ -413,16 +417,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least one non-constant column is required in each matrix"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

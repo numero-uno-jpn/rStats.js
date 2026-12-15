@@ -227,16 +227,16 @@
                     "expression": "value >= 0",
                     "message": "options.sd1i must be >= 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -258,16 +258,16 @@
                     "expression": "value > 1",
                     "message": "options.n1i must be > 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -308,16 +308,16 @@
                     "expression": "value >= 0",
                     "message": "options.sd2i must be >= 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -339,16 +339,16 @@
                     "expression": "value > 1",
                     "message": "options.n2i must be > 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -762,10 +762,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "One or more correlations are > 1 or < -1."
       },
       {
         "when": "a required argument of the measure is missing",
@@ -826,10 +827,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ"
       },
       {
         "when": "a group size is not greater than 1, or a standard deviation is negative",
@@ -863,41 +865,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "a count of a 2x2 table is negative",
-        "message": "One or more counts are negative.",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            "RR",
-            {
-              "ai": [
-                -1
-              ],
-              "bi": [
-                2
-              ],
-              "ci": [
-                3
-              ],
-              "di": [
-                4
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid means, standard deviations, or sample sizes"
       },
       {
         "when": "a person-time is zero or negative",
@@ -925,10 +897,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "One or more person-times are not positive."
       },
       {
         "when": "the required single-group argument xi is missing for PLO",
@@ -947,10 +920,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing required arguments for measure PLO (xi)"
       },
       {
         "when": "an option name is not recognised",
@@ -967,16 +941,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for escalc (known: ai, bi, ci, di, m1i, sd1i, n1i, m2i, sd2i, n2i, ri, ni, x1i, t1i, x2i, t2i, xi, mi, ti, add, to, drop00)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

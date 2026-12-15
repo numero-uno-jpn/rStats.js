@@ -28,16 +28,16 @@
                 "expression": "value >= 0",
                 "message": "x must be >= 0",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -53,29 +53,18 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numbers of trials.",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value > 0",
-                "message": "n must be > 0",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "score",
@@ -125,16 +114,16 @@
                 "expression": "value >= 0",
                 "message": "x must be >= 0",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -150,29 +139,18 @@
             "required": true,
             "tsType": "Sample",
             "description": "Numbers of trials in the groups, corresponding to `x`.",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value > 0",
-                "message": "n must be > 0",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "options",
@@ -283,10 +261,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x', 'n' and 'score' must have the same length"
       },
       {
         "when": "an element of n is zero",
@@ -307,10 +286,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "elements of 'n' must be positive and finite"
       },
       {
         "when": "an element of x is larger than the matching element of n",
@@ -331,10 +311,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "elements of 'x' must be between 0 and 'n'"
       },
       {
         "when": "all proportions are 0",
@@ -357,10 +338,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
       },
       {
         "when": "all proportions are 1",
@@ -383,10 +365,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all proportions are 0 or all are 1: the test for trend is not defined"
       },
       {
         "when": "a non-missing score is infinite",
@@ -416,10 +399,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "non-missing scores must be finite"
       },
       {
         "when": "all non-missing scores are equal",
@@ -447,10 +431,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least 2 distinct non-missing scores are needed"
       },
       {
         "when": "every score is NaN, so no group remains for the regression",
@@ -479,16 +464,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no non-missing scores"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

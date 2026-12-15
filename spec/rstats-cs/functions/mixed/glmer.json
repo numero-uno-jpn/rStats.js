@@ -181,28 +181,17 @@
                 "description": "1 (default): the Laplace approximation, the deviance minimised over θ and β; 0: over θ only, with β from the\npenalised IRLS (faster, less exact); 2 to 100: adaptive Gauss-Hermite quadrature with that many points, more\nexact than the Laplace approximation. A non-integer is truncated as in R (−0.5 is 0); negative values after that\nare a RangeError (R uses 0), above 100 R's error. Above 1 the model must have a single random-effects term with one column, such as\n`(1 | g)` (otherwise R's errors `nAGQ > 1 is only available for models with a single, scalar random-effects\nterm` or `AGQ only defined for a single scalar random-effects term`), and the family must be binomial or\npoisson: for Gamma, inverse.gaussian and gaussian it is a RangeError, since lme4 holds the dispersion at 1 there\nand its estimates are not maximum likelihood (R fits them). With the identity link of the binomial, a node of the\nquadrature whose probability is outside [0, 1] has likelihood 0 (it adds nothing to the integral); R's `logLik()`\nis then −Inf and its estimates are those of nAGQ = 0, without a warning.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > -1 and value <= 100",
-                    "message": "options.nAGQ must be > -1 and <= 100",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "start",
@@ -372,10 +361,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "\"quasi\" families cannot be used in glmer"
       },
       {
         "when": "family is gaussian with the identity link (a linear mixed model)",
@@ -413,10 +403,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "family gaussian with the identity link is a linear mixed model: use lmer (R's glmer calls lmer with a deprecation warning)"
       },
       {
         "when": "nAGQ > 1 with the gaussian family",
@@ -494,10 +485,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "glmer: the poisson response has a non-integer count (1.5), where the log-likelihood is -Inf for every parameter: no estimate (R warns \"non-integer x = 1.500000\" and returns its starting values)"
       },
       {
         "when": "options is not an object",
@@ -532,10 +524,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "options must be an object"
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -572,10 +565,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
       },
       {
         "when": "the start information of a random-effects column is above 2^40 (poisson counts near 1e12)",
@@ -612,16 +606,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "glmer: the scale of the response (or of the prior weights) is outside what the Laplace criterion can resolve: the information about the random effects at the start is 7000000000000.186 (about 2^-40 to 2^40 is supported; lme4's Laplace criterion leaves out the dispersion, so for poisson, inverse.gaus"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

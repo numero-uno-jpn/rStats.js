@@ -27,16 +27,16 @@
                 "expression": "value == true or value == false or value == 0 or value == 1",
                 "message": "tr must be one of true, false, 0, 1",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -117,9 +117,9 @@
                     "expression": "value >= 1",
                     "message": "options.M must be >= 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   },
@@ -128,16 +128,16 @@
                     "expression": "isInteger(value)",
                     "message": "options.M must be an integer",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -160,16 +160,16 @@
                     "expression": "value > 0",
                     "message": "options.caliper must be > 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -249,10 +249,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "length(Tr) != nrow(X)"
       },
       {
         "when": "options.estimand is not ATT, ATE or ATC",
@@ -276,10 +277,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid 'estimand': ATX"
       },
       {
         "when": "options.M is not a positive integer",
@@ -303,10 +305,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'M' must be a positive integer"
       },
       {
         "when": "options.caliper is not a positive finite number",
@@ -330,10 +333,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'caliper' must be a positive number"
       },
       {
         "when": "tr contains NaN",
@@ -356,10 +360,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Match(): input includes NAs"
       },
       {
         "when": "x contains a non-finite value",
@@ -382,10 +387,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Match(): input includes NAs"
       },
       {
         "when": "tr contains only treated or only control observations",
@@ -406,16 +412,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Treatment indicator ('Tr') must contain both treatment and control observations"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

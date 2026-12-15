@@ -166,35 +166,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "the table for m and n would exceed 2^29 steps to build",
-        "message": "dwilcox",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            5,
-            1100,
-            1100
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'bogus' for dwilcox (known: log)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

@@ -22,29 +22,18 @@
             "required": true,
             "tsType": "number",
             "description": "the probability of a discordant pair with control 0 and treatment 1",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "pb must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "pc",
@@ -53,29 +42,18 @@
             "required": true,
             "tsType": "number",
             "description": "the probability of a discordant pair with control 1 and treatment 0",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "pc must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "power",
@@ -90,16 +68,16 @@
                 "expression": "value > 0 and value < 1",
                 "message": "power must be > 0 and < 1",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -126,40 +104,18 @@
                 "description": "The largest number of pairs tried. Default 2000.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1",
-                    "message": "options.nmax must be >= 1",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.nmax must be an integer",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "sigLevel",
@@ -170,29 +126,18 @@
                 "description": "The significance level. Default `0.05`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0 and value < 1",
-                    "message": "options.sigLevel must be > 0 and < 1",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "alternative",
@@ -209,16 +154,16 @@
                     "expression": "value == \"two.sided\" or value == \"one.sided\"",
                     "message": "options.alternative must be one of \"two.sided\", \"one.sided\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -257,29 +202,18 @@
                 "description": "The odds ratio of the discordant pairs under the null hypothesis. Default `1`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.nullOddsRatio must be > 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "errbound",
@@ -290,29 +224,18 @@
                 "description": "Probability budget omitted from the extreme tails of the discordant-pair count. Default 1e-6; zero uses all counts.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0 and value < 1",
-                    "message": "options.errbound must be >= 0 and < 1",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "tsmethod",
@@ -329,16 +252,16 @@
                     "expression": "value == \"central\" or value == \"minlike\" or value == \"blaker\"",
                     "message": "options.tsmethod must be one of \"central\", \"minlike\", \"blaker\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -411,10 +334,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizePaired2x2: 'power' must be strictly between 0 and 1"
       },
       {
         "when": "nmax is not a positive integer",
@@ -433,10 +357,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizePaired2x2: 'nmax' must be a positive integer"
       },
       {
         "when": "the target power is not reached with at most nmax pairs",
@@ -455,10 +380,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "ssizePaired2x2: the power does not reach 0.8 with at most 5 pairs"
       },
       {
         "when": "an option name is not recognised",
@@ -477,16 +403,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for ssizePaired2x2 (known: nmax, sigLevel, alternative, strict, nullOddsRatio, errbound, tsmethod)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

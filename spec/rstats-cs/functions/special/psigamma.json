@@ -42,22 +42,8 @@
             "tsType": "number",
             "default": 0,
             "description": "- Order of the derivative, an integer from 0 to 100 (rounded half to even; default 0, digamma).",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 100",
-                "message": "deriv must be >= 0 and <= 100",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -65,7 +51,10 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "options",
@@ -159,16 +148,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for psigamma (known: rCompatible)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

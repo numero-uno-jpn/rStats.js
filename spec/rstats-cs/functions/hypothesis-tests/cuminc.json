@@ -28,16 +28,16 @@
                 "expression": "value >= 0",
                 "message": "time must be >= 0",
                 "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
+                  "expression": "verified",
+                  "kind": "verified",
+                  "message": "verified"
                 },
                 "llmModel": "anthropic/claude-haiku-5.5"
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
+              "constraints": "verified",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
@@ -205,34 +205,6 @@
   "errors": {
     "conditions": [
       {
-        "when": "a follow-up time is not finite",
-        "message": "'time' must contain only finite values",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            [
-              1,
-              {
-                "$num": "NaN"
-              },
-              3
-            ],
-            [
-              1,
-              0,
-              2
-            ]
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
         "when": "a follow-up time is negative",
         "message": "'time' must be non-negative",
         "kind": "RangeError",
@@ -253,10 +225,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time' must be non-negative"
       },
       {
         "when": "time and status have different lengths",
@@ -278,10 +251,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'time' and 'status' must have the same length"
       },
       {
         "when": "options.group has a different length from time",
@@ -310,10 +284,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'group' must have the same length as 'time'"
       },
       {
         "when": "options.strata has a different length from time",
@@ -342,10 +317,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'strata' must have the same length as 'time'"
       },
       {
         "when": "no observation is complete",
@@ -366,10 +342,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no complete observations"
       },
       {
         "when": "rho is not finite and Gray's test is requested with two or more groups",
@@ -405,10 +382,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'rho' must be finite when Gray's test is requested"
       },
       {
         "when": "there are no events of any cause",
@@ -431,16 +409,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "there are no events of any cause"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

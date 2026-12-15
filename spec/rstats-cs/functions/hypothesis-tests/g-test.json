@@ -22,29 +22,18 @@
             "required": true,
             "tsType": "Counts | readonly Counts[]",
             "description": "Counts (nonnegative, finite; not all 0), or a contingency table as an array of rows.",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0",
-                "message": "x must be >= 0",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "options",
@@ -211,10 +200,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all entries of 'x' must be nonnegative and finite"
       },
       {
         "when": "all counts are 0",
@@ -231,10 +221,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "at least one entry of 'x' must be positive"
       },
       {
         "when": "a count is infinite",
@@ -253,10 +244,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all entries of 'x' must be nonnegative and finite"
       },
       {
         "when": "x is neither an array of counts nor of rows",
@@ -270,10 +262,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'x' must be an array of counts or of rows"
       },
       {
         "when": "an entry of a vector x is not a number",
@@ -319,10 +312,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “none”, “williams”, “yates”"
       },
       {
         "when": "correct is given as null",
@@ -357,7 +351,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

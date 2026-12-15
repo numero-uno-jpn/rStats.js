@@ -104,10 +104,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "anova() needs fits from lm() or aov() with a formula"
       },
       {
         "when": "two fits were made on datasets of different sizes",
@@ -158,10 +159,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "models were not all fitted to the same size of dataset"
       },
       {
         "when": "two fits of the same size were made on different rows of the data, because missing values fell on different rows",
@@ -214,72 +216,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "two fits on the same rows have different response values",
-        "message": "models were not all fitted to the same response values",
-        "kind": "Error",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "lm",
-              "args": [
-                "y ~ x",
-                {
-                  "y": [
-                    1,
-                    2,
-                    3,
-                    4
-                  ],
-                  "x": [
-                    1,
-                    3,
-                    2,
-                    5
-                  ]
-                }
-              ]
-            },
-            {
-              "$call": "lm",
-              "args": [
-                "w ~ x",
-                {
-                  "w": [
-                    2,
-                    3,
-                    1,
-                    4
-                  ],
-                  "x": [
-                    1,
-                    3,
-                    2,
-                    5
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "models were not all fitted to the same rows of the data"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

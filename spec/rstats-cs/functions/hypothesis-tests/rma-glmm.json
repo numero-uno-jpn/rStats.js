@@ -177,7 +177,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -196,7 +196,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -215,7 +215,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -234,7 +234,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -253,7 +253,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -272,7 +272,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -291,7 +291,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -310,7 +310,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -447,16 +447,16 @@
                     "expression": "value == 0.5 or value == 1 or value == 0",
                     "message": "options.coding must be one of 0.5, 1, 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -476,7 +476,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -521,29 +521,18 @@
                 "description": "Confidence level in percent (default 95); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.level must be > 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "btt",
@@ -739,10 +728,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Unknown 'measure' specified."
       },
       {
         "when": "model is not one of the four model types",
@@ -759,10 +749,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Unknown 'model' specified."
       },
       {
         "when": "a conditional model is requested for RR or RD",
@@ -779,10 +770,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Cannot use this measure with model='CM.EL' or model='CM.AL'."
       },
       {
         "when": "method is neither ML nor EE",
@@ -799,10 +791,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Unknown 'method' specified (ML or EE)."
       },
       {
         "when": "coding is not 0.5, 1 or 0",
@@ -819,10 +812,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Unknown 'coding' option specified."
       },
       {
         "when": "the number of studies k is not larger than the number of coefficients p",
@@ -858,10 +852,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Processing terminated since k <= p."
       },
       {
         "when": "btt refers to a coefficient position that does not exist",
@@ -904,16 +899,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Non-existent coefficient(s) specified via 'btt'."
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

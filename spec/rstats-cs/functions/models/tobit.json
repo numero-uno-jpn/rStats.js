@@ -161,7 +161,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -193,7 +193,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -442,10 +442,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "all(left < right) is not TRUE"
       },
       {
         "when": "the left limit is NaN",
@@ -500,10 +501,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the formula must have a response"
       },
       {
         "when": "the formula contains an offset() term",
@@ -534,10 +536,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "offset() terms are not supported by tobit"
       },
       {
         "when": "the response column is not numeric",
@@ -563,10 +566,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the response must be numeric"
       },
       {
         "when": "an option name is not recognised",
@@ -595,10 +599,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown option 'foo' for tobit (known: naAction, left, right, dist, df, parms, weights, contrasts, control)"
       },
       {
         "when": "naAction is \"fail\" and a model variable has a missing value",
@@ -629,16 +634,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

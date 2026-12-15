@@ -42,33 +42,8 @@
             "required": false,
             "tsType": "number",
             "default": 3,
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 1",
-                "message": "k must be >= 1",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "k must be an integer",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "default": "typescript",
               "id": "typescript",
               "position": "typescript",
@@ -77,6 +52,7 @@
               "type": "typescript"
             },
             "pending": [
+              "constraints",
               "description"
             ]
           }
@@ -136,10 +112,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "bandwidth 'k' must be >= 1 and odd!"
       },
       {
         "when": "k is less than 1",
@@ -162,16 +139,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "bandwidth 'k' must be >= 1 and odd!"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

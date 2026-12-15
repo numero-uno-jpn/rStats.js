@@ -85,16 +85,16 @@
                     "expression": "value > 0",
                     "message": "options.frequency must be > 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -309,7 +309,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -330,7 +330,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -351,7 +351,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -383,7 +383,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -466,7 +466,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -487,7 +487,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -584,10 +584,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'frequency' must be positive"
       },
       {
         "when": "type is not one of the allowed names",
@@ -611,10 +612,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' should be one of \"level\", \"trend\", \"BSM\""
       },
       {
         "when": "type is BSM and frequency is not an integer of at least 2",
@@ -639,10 +641,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "frequency must be a positive integer >= 2 for BSM"
       },
       {
         "when": "the first value of the series is missing",
@@ -663,10 +666,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the first value of the time series must not be missing"
       },
       {
         "when": "the series contains an infinite value",
@@ -687,10 +691,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "infinite values in the series"
       },
       {
         "when": "fewer than 2 observed values are given",
@@ -706,10 +711,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "StructTS needs at least 2 observed values"
       },
       {
         "when": "the series is constant",
@@ -728,10 +734,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the series is constant: the variances cannot be estimated"
       },
       {
         "when": "fixed does not have one entry per variance of the chosen type",
@@ -758,16 +765,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'fixed' must have 2 values (level, epsilon)"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

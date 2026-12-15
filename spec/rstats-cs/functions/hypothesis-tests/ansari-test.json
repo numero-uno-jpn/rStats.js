@@ -154,7 +154,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -354,7 +354,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -457,10 +457,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "not enough 'x' observations"
       },
       {
         "when": "y has no non-NaN values",
@@ -478,10 +479,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "not enough 'y' observations"
       },
       {
         "when": "x consists only of NaN values, so no observations remain",
@@ -503,10 +505,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "not enough 'x' observations"
       },
       {
         "when": "alternative is not one of the allowed values or their unambiguous abbreviations",
@@ -530,10 +533,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid alternative \"up\" (expected \"two.sided\", \"less\" or \"greater\")"
       },
       {
         "when": "alternative is given as null",
@@ -557,37 +561,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "confLevel is not a finite number strictly between 0 and 1",
-        "message": "'conf.level' must be a single number between 0 and 1",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            [
-              1,
-              2
-            ],
-            [
-              3,
-              4
-            ],
-            {
-              "confLevel": 1.5
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "option 'alternative' of ansariTest is null (R's NA); leave it out for its default"
       },
       {
         "when": "a formula variable has a missing value and naAction is \"fail\"",
@@ -618,16 +596,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing values in object"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

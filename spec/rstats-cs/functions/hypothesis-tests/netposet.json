@@ -22,29 +22,18 @@
             "required": true,
             "tsType": "readonly (readonly number[])[]",
             "description": "Matrix of treatment ranking scores, with treatments in rows and outcomes in columns; scores must lie in [0, 1] or be missing.",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0 and value <= 1",
-                "message": "P must be >= 0 and <= 1",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           }
         ],
         "tsSignature": "(P: readonly (readonly number[])[]): number[][]",
@@ -101,16 +90,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "All elements of ranking matrix must be between 0 and 1."
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

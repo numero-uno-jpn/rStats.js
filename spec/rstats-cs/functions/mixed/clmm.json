@@ -158,28 +158,17 @@
                 "description": "1 (default): the Laplace approximation; K > 1: adaptive Gauss-Hermite quadrature with K points; K < −1:\nnon-adaptive with |K| points (one scalar random-effects term only). Rounded to an integer as R's (half to even:\n0.5 is 0, 1.5 is 2); 0 is the Laplace approximation, as in R. −1 (after rounding) is a RangeError: R's\nnon-adaptive rule with one point does not depend on the variance, which stays at its start.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= -100 and value <= 100",
-                    "message": "options.nAGQ must be >= -100 and <= 100",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "start",
@@ -355,10 +344,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'nAGQ' must be 0 or 1 (Laplace), an integer from 2 to 100, or from -2 to -100"
       },
       {
         "when": "link is not one of the supported links",
@@ -401,10 +391,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'link' should be one of \"logit\", \"probit\", \"cloglog\", \"loglog\", \"cauchit\""
       },
       {
         "when": "threshold is not one of the supported structures",
@@ -447,10 +438,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'threshold' should be one of \"flexible\", \"symmetric\", \"symmetric2\", \"equidistant\""
       },
       {
         "when": "a case weight is negative",
@@ -500,10 +492,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "negative weights or weights of NA, NaN or Inf are not allowed"
       },
       {
         "when": "quadrature is requested with more than one random-effects term or column",
@@ -546,10 +539,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Quadrature methods are only available with a single random effects term with one column"
       },
       {
         "when": "start has the wrong length for the thresholds, fixed effects and variance parameters",
@@ -595,10 +589,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "length of start is 2 should equal 4"
       },
       {
         "when": "the response in the formula is not a factor",
@@ -638,10 +633,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "response in 'formula' needs to be a factor"
       },
       {
         "when": "data is not an object of columns",
@@ -656,16 +652,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "data must be an object of columns"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

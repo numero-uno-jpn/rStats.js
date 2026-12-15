@@ -58,16 +58,16 @@
                     "expression": "value == \"plug-in\"",
                     "message": "options.method must be one of \"plug-in\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -128,9 +128,9 @@
                     "expression": "value >= 1",
                     "message": "options.dimen must be >= 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   },
@@ -139,16 +139,16 @@
                     "expression": "isInteger(value)",
                     "message": "options.dimen must be an integer",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -249,10 +249,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "only method = 'plug-in' is supported"
       },
       {
         "when": "a newdata row has a different number of columns from the fitted model",
@@ -303,10 +304,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newdata must be a finite matrix with the fitted number of columns"
       },
       {
         "when": "a newdata element is infinite",
@@ -358,10 +360,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newdata must be a finite matrix with the fitted number of columns"
       },
       {
         "when": "dimen is 0",
@@ -406,64 +409,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "dimen is not an integer",
-        "message": "dimen must be between 1 and the number of discriminant dimensions",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "lda",
-              "args": [
-                [
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    2,
-                    3
-                  ],
-                  [
-                    3,
-                    1
-                  ],
-                  [
-                    4,
-                    5
-                  ]
-                ],
-                [
-                  "a",
-                  "a",
-                  "b",
-                  "b"
-                ]
-              ]
-            },
-            {
-              "dimen": 1.5
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "dimen must be between 1 and the number of discriminant dimensions"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

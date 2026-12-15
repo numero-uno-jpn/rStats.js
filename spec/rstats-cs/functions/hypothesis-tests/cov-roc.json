@@ -71,29 +71,18 @@
                 "description": "`\"delong\"` (default for a full AUC), `\"bootstrap\"` (default for a partial AUC) or `\"obuchowski\"` (binormal);\nabbreviations are accepted.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "enum",
-                    "expression": "value == \"delong\" or value == \"bootstrap\" or value == \"obuchowski\"",
-                    "message": "options.method must be one of \"delong\", \"bootstrap\", \"obuchowski\"",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "partialAuc",
@@ -129,16 +118,16 @@
                     "expression": "value == \"specificity\" or value == \"sensitivity\"",
                     "message": "options.focus must be one of \"specificity\", \"sensitivity\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -177,40 +166,18 @@
                 "description": "Number of bootstrap replicates. Default `2000`.",
                 "conditional": "method == \"bootstrap\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 1 and value <= 16777216",
-                    "message": "options.bootN must be >= 1 and <= 16777216",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  },
-                  {
-                    "kind": "domain",
-                    "expression": "isInteger(value)",
-                    "message": "options.bootN must be an integer",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "bootStratified",
@@ -311,58 +278,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "DeLong's covariance is requested but roc1 has fewer than 2 controls or fewer than 2 cases",
-        "message": "needs at least 2 controls and 2 cases",
-        "kind": "Error",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "roc",
-              "args": [
-                [
-                  0,
-                  1,
-                  1
-                ],
-                [
-                  1,
-                  2,
-                  3
-                ]
-              ]
-            },
-            {
-              "$call": "roc",
-              "args": [
-                [
-                  0,
-                  0,
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1,
-                  4,
-                  3
-                ]
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "roc1 and roc2 must be curves from roc()"
       },
       {
         "when": "bootN is not an integer from 1 to 2^24 for the bootstrap method",
@@ -413,16 +333,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "bootN must be an integer from 1 to 2^24"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

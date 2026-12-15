@@ -71,10 +71,14 @@ export async function bundle() {
 class Runner {
   constructor(bundlePath, init) { this.bundlePath = bundlePath; this.init = init; this.seq = 0; }
   async start() {
-    this.worker = new Worker(join(ROOT, "scripts/rstats-cs/lib/verify-worker.mjs"), { workerData: { bundle: this.bundlePath } });
+    // a heap limit, so that a call that allocates without bound ends the worker (an error, then a fresh worker) rather
+    // than the process
+    this.worker = new Worker(join(ROOT, "scripts/rstats-cs/lib/verify-worker.mjs"), { workerData: { bundle: this.bundlePath },
+      resourceLimits: { maxOldGenerationSizeMb: 2048 } });
+    this.dead = false;
     this.pending = new Map();
     this.worker.on("message", (m) => { if (m.ready) this.readyResolve?.(); else this.pending.get(m.id)?.(m); });
-    this.worker.on("error", (e) => { for (const r of this.pending.values()) r({ internal: String(e?.message ?? e) }); this.pending.clear(); });
+    this.worker.on("error", (e) => { this.dead = true; for (const r of this.pending.values()) r({ internal: String(e?.message ?? e) }); this.pending.clear(); });
     await new Promise((r) => { this.readyResolve = r; });
     this.initAnswer = await this.raw({ ...this.init, type: "init" }, TIMEOUT * 4);
     return this.initAnswer;
@@ -93,7 +97,7 @@ class Runner {
   }
   async request(msg) {
     const r = await this.raw(msg);
-    if (r.timeout) await this.start(); // a fresh worker with the same base calls
+    if (r.timeout || this.dead) await this.start(); // a fresh worker with the same base calls
     return r;
   }
   stop() { return this.worker.terminate(); }
@@ -451,11 +455,13 @@ async function main() {
   const totals = tally(results);
   const summary = { dir, functions: results.length, wallMs: Date.now() - started, totals, results };
   const outDir = dir === SPEC ? join(SPEC, "generated") : dir;
-  writeFileSync(join(outDir, "verify-summary.json"), `${JSON.stringify(summary, null, 1)}\n`);
+  // --summary-name: verify-all.mjs runs chunks of functions in separate processes, each with a summary of its own
+  const summaryName = flag("summary-name") ?? "verify-summary";
+  writeFileSync(join(outDir, `${summaryName}.json`), `${JSON.stringify(summary, null, 1)}\n`);
   const md = ["| claim kind | verified | refuted | unverifiable |", "|---|---:|---:|---:|",
     ...KINDS.map((k) => `| ${k} | ${totals[k].verified} | ${totals[k].refuted} | ${totals[k].unverifiable} |`), "",
     "Refuted:", "", ...results.flatMap((r) => r.claims.filter((c) => c.outcome === "refuted").map((c) => `- ${r.name} ${c.kind} ${c.path}${c.expression ? ` (${c.expression})` : ""}: ${c.note}`))];
-  writeFileSync(join(outDir, "verify-summary.md"), `${md.join("\n")}\n`);
+  writeFileSync(join(outDir, `${summaryName}.md`), `${md.join("\n")}\n`);
   console.log(md.slice(0, KINDS.length + 2).join("\n"));
 }
 

@@ -87,7 +87,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -302,10 +302,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid prediction type"
       },
       {
         "when": "newX rows do not have the number of columns of the fitted coefficients",
@@ -373,10 +374,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newX has the wrong number of columns"
       },
       {
         "when": "newStrata has a different length from newX",
@@ -446,83 +448,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "newOffset has a different length from newX",
-        "message": "variable lengths differ (found for 'newOffset')",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "survreg",
-              "args": [
-                [
-                  1,
-                  2,
-                  3,
-                  4,
-                  5,
-                  6
-                ],
-                [
-                  1,
-                  1,
-                  0,
-                  1,
-                  0,
-                  1
-                ],
-                [
-                  [
-                    0
-                  ],
-                  [
-                    1
-                  ],
-                  [
-                    0
-                  ],
-                  [
-                    1
-                  ],
-                  [
-                    0
-                  ],
-                  [
-                    1
-                  ]
-                ],
-                {
-                  "dist": "weibull"
-                }
-              ]
-            },
-            {
-              "newX": [
-                [
-                  0
-                ],
-                [
-                  1
-                ]
-              ],
-              "newOffset": [
-                0
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ (found for 'newStrata')"
       },
       {
         "when": "newdata is given but the fit was not made from a formula",
@@ -587,16 +517,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "newdata needs a fit from survreg with a formula"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

@@ -22,29 +22,18 @@
             "required": true,
             "tsType": "number",
             "description": "- Argument, `x >= 0` (`NaN` for negative `x`; `-Infinity` at 0).",
-            "constraints": [
-              {
-                "kind": "range",
-                "expression": "value >= 0",
-                "message": "x must be >= 0",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "nu",
@@ -98,33 +87,14 @@
     }
   },
   "errors": {
-    "conditions": [
-      {
-        "when": "the order is so large that the recurrence would need more than 2^28 steps (here x and nu are both 2.7e8, so no out-of-range shortcut applies)",
-        "message": "",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            270000000,
-            270000000
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      }
-    ],
+    "conditions": [],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
+      "conditions",
       "warnings"
     ]
   },

@@ -93,10 +93,10 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
+      "conditions",
       "warnings"
     ]
   },

@@ -190,39 +190,17 @@
                     "description": "Maximum number of iterations.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
-                    "constraints": [
-                      {
-                        "kind": "range",
-                        "expression": "value >= 1",
-                        "message": "options.control.maxiter must be >= 1",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      },
-                      {
-                        "kind": "domain",
-                        "expression": "isInteger(value)",
-                        "message": "options.control.maxiter must be an integer",
-                        "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
-                        },
-                        "llmModel": "anthropic/claude-haiku-5.5"
-                      }
-                    ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
                       "tsType": "typescript",
                       "type": "typescript"
-                    }
+                    },
+                    "pending": [
+                      "constraints"
+                    ]
                   },
                   {
                     "id": "tol",
@@ -238,16 +216,16 @@
                         "expression": "value > 0",
                         "message": "options.control.tol must be > 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
@@ -269,16 +247,16 @@
                         "expression": "value > 0 and value <= 1",
                         "message": "options.control.minFactor must be > 0 and <= 1",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
@@ -319,16 +297,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.scaleOffset must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
@@ -454,10 +432,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "formula must be a string"
       },
       {
         "when": "the formula contains more than one '~'",
@@ -490,10 +469,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "formula must contain exactly one '~'"
       },
       {
         "when": "no start is given and the formula has no self-starting SS model",
@@ -521,10 +501,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "start must be supplied for a formula without a self-starting model"
       },
       {
         "when": "a starting value is infinite",
@@ -559,10 +540,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "starting values must be finite"
       },
       {
         "when": "a response or predictor value is infinite",
@@ -597,10 +579,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "NA/NaN/Inf in the response or the predictors: row 2 has an infinite value"
       },
       {
         "when": "lower or upper bounds are given with the default algorithm",
@@ -636,10 +619,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "lower and upper bounds are supported only by algorithm 'port'"
       },
       {
         "when": "control.maxiter is not a positive integer",
@@ -675,10 +659,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "maxiter must be a positive integer"
       },
       {
         "when": "the response does not contain a single formula side with a nonempty right-hand side",
@@ -711,16 +696,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "formula has an empty right-hand side"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

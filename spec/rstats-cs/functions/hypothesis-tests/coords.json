@@ -87,7 +87,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -107,7 +107,6 @@
                   0.5
                 ],
                 "description": "`[cost, prevalence]`: the weight r = (1 − prevalence)/(cost · prevalence) of the specificity in the criteria.\nThe cost must be positive and the prevalence in (0, 1). Default `[1, 0.5]` (r = 1).",
-                "conditional": "x == \"best\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
                   {
@@ -123,7 +122,6 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -131,7 +129,10 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "conditional"
+                ]
               }
             ],
             "provenance": {
@@ -212,10 +213,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Numeric 'x' has length 0"
       },
       {
         "when": "a threshold in x is NaN",
@@ -250,10 +252,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the thresholds must be numbers (not NaN)"
       },
       {
         "when": "bestWeights is not a numeric array of length 2",
@@ -289,10 +292,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'best.weights' must be a numeric vector of length 2"
       },
       {
         "when": "the prevalence bestWeights[1] is not in the open interval (0, 1)",
@@ -329,10 +333,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "prevalence ('best.weights[2]') must be in the interval ]0,1[."
       },
       {
         "when": "the cost bestWeights[0] is not a positive finite number",
@@ -369,10 +374,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the cost ('bestWeights[0]') must be a positive finite number"
       },
       {
         "when": "bestMethod is not one of the listed criteria or an unambiguous abbreviation of them",
@@ -406,10 +412,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “youden”, “closest.topleft”, “topleft”"
       },
       {
         "when": "bestMethod is null",
@@ -443,16 +450,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' must be NULL or a character vector: 'bestMethod' is null"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

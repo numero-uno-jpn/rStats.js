@@ -41,40 +41,18 @@
             "required": false,
             "tsType": "readonly (boolean | number)[] | undefined",
             "description": "Event/status indicator; for interval data use 0=right, 1=exact, 2=left, 3=interval.",
-            "constraints": [
-              {
-                "kind": "domain",
-                "expression": "isInteger(value)",
-                "message": "event must be an integer",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              },
-              {
-                "kind": "enum",
-                "expression": "value == 0 or value == 1 or value == 2 or value == 3",
-                "message": "event must be one of 0, 1, 2, 3",
-                "provenance": {
-                  "expression": "llm",
-                  "kind": "llm",
-                  "message": "llm"
-                },
-                "llmModel": "anthropic/claude-haiku-5.5"
-              }
-            ],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
-              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            }
+            },
+            "pending": [
+              "constraints"
+            ]
           },
           {
             "id": "x",
@@ -141,7 +119,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -267,16 +245,16 @@
                     "expression": "value > 0",
                     "message": "options.scale must be > 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -326,7 +304,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -358,7 +336,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -389,9 +367,9 @@
                         "expression": "value >= 0",
                         "message": "options.control.maxiter must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       },
@@ -400,16 +378,16 @@
                         "expression": "isInteger(value)",
                         "message": "options.control.maxiter must be an integer",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -433,16 +411,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.relTolerance must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -466,16 +444,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.tolerChol must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -722,9 +700,9 @@
                         "expression": "value >= 0",
                         "message": "options.control.maxiter must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       },
@@ -733,16 +711,16 @@
                         "expression": "isInteger(value)",
                         "message": "options.control.maxiter must be an integer",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -766,16 +744,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.relTolerance must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -799,16 +777,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.tolerChol must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -855,7 +833,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -879,16 +857,16 @@
                     "expression": "value > 0",
                     "message": "options.scale must be > 0",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -952,7 +930,7 @@
                   }
                 ],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -1071,10 +1049,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "variable lengths differ"
       },
       {
         "when": "the distribution name is not one of the supported distributions",
@@ -1111,10 +1090,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'arg' should be one of “extreme”, “logistic”, “gaussian”, “weibull”, “exponential”, “rayleigh”, “loggaussian”, “lognormal”, “loglogistic”, “t”"
       },
       {
         "when": "the censoring type is not one of the supported types",
@@ -1151,10 +1131,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "invalid survival type"
       },
       {
         "when": "interval data is requested without options.time2",
@@ -1191,10 +1172,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "time2 is required for interval data"
       },
       {
         "when": "both options.df and options.parms are given",
@@ -1238,10 +1220,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "give the degrees of freedom of the t distribution as 'df' or as 'parms', not both"
       },
       {
         "when": "a case weight is zero or negative",
@@ -1282,10 +1265,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Invalid weights, must be >0"
       },
       {
         "when": "a predictor value is infinite",
@@ -1321,10 +1305,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "data contains an infinite predictor"
       },
       {
         "when": "a fixed scale is given together with more than one stratum",
@@ -1366,16 +1351,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "The scale argument is not valid with multiple strata"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

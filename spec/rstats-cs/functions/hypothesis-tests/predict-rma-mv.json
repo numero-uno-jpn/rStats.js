@@ -154,28 +154,17 @@
                 "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value > 0",
-                    "message": "options.level must be > 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "robust",
@@ -245,170 +234,14 @@
     ]
   },
   "errors": {
-    "conditions": [
-      {
-        "when": "tau2Levels is given without gamma2Levels (or the reverse) for a model with two inner terms",
-        "message": "Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "rmaMv",
-              "args": [
-                [
-                  0.1,
-                  0.3,
-                  0.2,
-                  -0.1,
-                  0,
-                  0.1,
-                  0.5,
-                  0.4
-                ],
-                [
-                  0.02,
-                  0.03,
-                  0.02,
-                  0.04,
-                  0.02,
-                  0.03,
-                  0.05,
-                  0.02
-                ],
-                {
-                  "random": "~ 1 | district/school",
-                  "data": {
-                    "district": [
-                      1,
-                      1,
-                      1,
-                      2,
-                      2,
-                      2,
-                      3,
-                      3
-                    ],
-                    "school": [
-                      1,
-                      2,
-                      3,
-                      1,
-                      2,
-                      3,
-                      1,
-                      2
-                    ]
-                  }
-                }
-              ]
-            },
-            {
-              "tau2Levels": [
-                1
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "newmods has a different number of rows from the predictions required for an intercept-only model (no moderator columns)",
-        "message": "Dimensions of 'newmods' (1) do not match the number of coefficients (0).",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "rmaMv",
-              "args": [
-                [
-                  0.1,
-                  0.3,
-                  0.2,
-                  0.4
-                ],
-                [
-                  0.02,
-                  0.03,
-                  0.02,
-                  0.04
-                ]
-              ]
-            },
-            {
-              "newmods": [
-                [
-                  1.5
-                ]
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "the model has moderators and newmods is not given",
-        "message": "Need to specify 'newmods' argument for a model with moderators.",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "rmaMv",
-              "args": [
-                [
-                  0.1,
-                  0.3,
-                  0.2,
-                  0.4
-                ],
-                [
-                  0.02,
-                  0.03,
-                  0.02,
-                  0.04
-                ],
-                {
-                  "mods": "~ x",
-                  "data": {
-                    "x": [
-                      1,
-                      2,
-                      3,
-                      4
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      }
-    ],
+    "conditions": [],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
+      "conditions",
       "warnings"
     ]
   },

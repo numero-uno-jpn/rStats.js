@@ -383,7 +383,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -403,7 +403,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -424,7 +424,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -445,7 +445,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -466,7 +466,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -487,7 +487,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -558,16 +558,16 @@
                     "expression": "value >= 1",
                     "message": "options.outerIterations must be >= 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -702,10 +702,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "initial value is not in the interior of the feasible region"
       },
       {
         "when": "a row of ui has a different length from theta",
@@ -738,10 +739,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "non-conformable arguments"
       },
       {
         "when": "ci does not have one value per row of ui",
@@ -774,10 +776,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'ci' must have one value per row of 'ui'"
       },
       {
         "when": "method is BFGS or CG and no grad is given",
@@ -814,10 +817,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "a gradient ('grad') is needed for method \"BFGS\""
       },
       {
         "when": "outerIterations is less than 1",
@@ -854,10 +858,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'outerIterations' must be at least 1"
       },
       {
         "when": "the objective is not finite at the starting value",
@@ -900,7 +905,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

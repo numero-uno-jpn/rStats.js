@@ -188,42 +188,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "all interior knots lie on a boundary knot",
-        "message": "boundary",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            [
-              1,
-              2,
-              3,
-              4,
-              5
-            ],
-            {
-              "knots": [
-                1
-              ],
-              "boundaryKnots": [
-                1,
-                5
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "no non-missing values of 'x'"
       },
       {
         "when": "an interior knot lies outside the boundary knots",
@@ -257,7 +226,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

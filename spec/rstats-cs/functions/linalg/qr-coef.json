@@ -198,55 +198,14 @@
     }
   },
   "errors": {
-    "conditions": [
-      {
-        "when": "a diagonal element of R used in the solve is exactly zero (the decomposed matrix has linearly dependent columns that are pivoted into the solve)",
-        "message": "exact singularity in qrCoef",
-        "kind": "Error",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "qr",
-              "args": [
-                [
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    1,
-                    2
-                  ]
-                ]
-              ]
-            },
-            [
-              1,
-              2,
-              3
-            ]
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      }
-    ],
+    "conditions": [],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
+      "conditions",
       "warnings"
     ]
   },

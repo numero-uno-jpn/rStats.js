@@ -432,10 +432,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'b' is null (R's NA); leave it out for the inverse"
       },
       {
         "when": "a is not square",
@@ -460,10 +461,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the matrix must be square (got 2 x 3)"
       },
       {
         "when": "b has a row count different from the order of a",
@@ -491,10 +493,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "b (3 x 1) is not compatible with a (2 x 2)"
       },
       {
         "when": "a is exactly singular",
@@ -521,10 +524,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "the system is exactly singular: U[2, 2] = 0"
       },
       {
         "when": "tol is NaN",
@@ -559,38 +563,12 @@
           "when": "llm"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "a is nonsingular but its estimated reciprocal condition number is below tol",
-        "message": "the system is computationally singular",
-        "kind": "Error",
-        "trigger": {
-          "arguments": [
-            [
-              [
-                1,
-                2
-              ],
-              [
-                2,
-                4.0000000001
-              ]
-            ]
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

@@ -131,38 +131,6 @@
   "errors": {
     "conditions": [
       {
-        "when": "options.sei is given (the validation line throws whenever sei is not undefined)",
-        "message": "Must specify 'vi' or 'sei' argument.",
-        "kind": "TypeError",
-        "trigger": {
-          "arguments": [
-            [
-              0.1,
-              0.4,
-              -0.2,
-              0.5,
-              0.3
-            ],
-            {
-              "sei": [
-                0.1,
-                0.2,
-                0.14,
-                0.3,
-                0.22
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
         "when": "the number of estimates differs from the number of variances",
         "message": "Length of 'yi' and 'vi' (or 'sei') is not the same.",
         "kind": "RangeError",
@@ -184,10 +152,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Length of 'yi' and 'vi' (or 'sei') is not the same."
       },
       {
         "when": "fewer than two estimates are supplied",
@@ -208,16 +177,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "Need at least 2 estimates for the test."
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

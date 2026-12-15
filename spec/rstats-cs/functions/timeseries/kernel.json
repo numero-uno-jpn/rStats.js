@@ -95,28 +95,17 @@
                 "description": "The order of the Dirichlet (at least 0) and Fejer (at least 1) kernels (required for them).",
                 "conditional": "coef == \"dirichlet\" or coef == \"fejer\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
-                "constraints": [
-                  {
-                    "kind": "range",
-                    "expression": "value >= 0",
-                    "message": "options.r must be >= 0",
-                    "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
-                    },
-                    "llmModel": "anthropic/claude-haiku-5.5"
-                  }
-                ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "constraints"
+                ]
               },
               {
                 "id": "name",
@@ -191,26 +180,6 @@
   "errors": {
     "conditions": [
       {
-        "when": "the coefficients do not sum to 1 within 1e-10",
-        "message": "coefficients do not add to 1",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            [
-              0.5,
-              0.25
-            ]
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
         "when": "a coefficient is NaN",
         "message": "missing value in the coefficients",
         "kind": "RangeError",
@@ -228,10 +197,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "missing value in the coefficients"
       },
       {
         "when": "the name is not one of the known kernels",
@@ -248,10 +218,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown named kernel"
       },
       {
         "when": "m is not an integer",
@@ -268,10 +239,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'m' must be numeric with non-negative integers"
       },
       {
         "when": "m is a vector for the Dirichlet kernel",
@@ -292,30 +264,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "m is less than 1",
-        "message": "'m' is less than 1",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            "daniell",
-            {
-              "m": 0
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'m' must be a single number for the Dirichlet and Fejer kernels"
       },
       {
         "when": "r is omitted for the Dirichlet kernel",
@@ -329,10 +282,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "argument \"r\" is missing, with no default"
       },
       {
         "when": "r is less than 1 for the Fejer kernel",
@@ -349,16 +303,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'r' is less than 1"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

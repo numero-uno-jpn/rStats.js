@@ -1,0 +1,301 @@
+| claim kind | verified | refuted | unverifiable |
+|---|---:|---:|---:|
+| label | 4262 | 0 | 0 |
+| choice | 1353 | 0 | 0 |
+| constraint-none | 0 | 0 | 3137 |
+| applies | 156 | 7 | 2607 |
+| details | 0 | 0 | 833 |
+| constraint | 516 | 230 | 341 |
+| error | 2092 | 43 | 182 |
+
+Crashed (process died): pretty, tabulate
+
+Refuted:
+
+- qccOverdispersionTest error options.size is not given (undefined), regardless of type: the trigger call did not throw
+- qcc constraint options.nsigmas ((value > 0)): -0.000001 invalid but accepted
+- weightedMean constraint w ((value >= 0)): -0.000001 invalid but accepted
+- dnbinom constraint options.prob ((value > 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- dsignrank error n is so large that the required table cannot be allocated: the trigger call did not throw
+- dwilcox error the table for m and n would exceed 2^29 steps to build: the trigger call did not throw
+- phyper error The number of terms needed for the sum exceeds 2^26 (about 67 million) at the given q, so the comput: the trigger call did not throw
+- pnbinom constraint options.prob ((value > 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- psignrank error n is so large that the required table cannot be allocated: the trigger call did not throw
+- pwilcox error min(m, n) times the table length exceeds 2^29 steps, so the table would take too long to build: the trigger call did not throw
+- pwilcox error m and n are so large that the required table cannot be allocated: the trigger call did not throw
+- pwilcox error m = n is about 550 or more and q lies near the centre, where the table loses accuracy: the trigger call did not throw
+- qbirthday error prob is NaN: the trigger call did not throw
+- qgeom constraint prob ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- qhyper constraint m ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- qhyper constraint n ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- qhyper constraint k ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- qmvt constraint df ((value >= 0)): -0.000001 invalid but accepted
+- qmvt constraint options.corr ((value >= -1 and value <= 1)): -1 valid but threw: qmvt: the matrix must be 2 x 2 | -0.999999 valid but threw: qmvt: the matrix must be 2 x 2 | 1 valid but threw: qmvt: the matrix must be 2 x 2 | 0.999999 valid but threw: qmvt: the matrix must be 2 x 2
+- qmvt error df is negative: the trigger call did not throw
+- qnbinom constraint options.prob ((value > 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- qsignrank error n is so large that the table required for the computation cannot be allocated: the trigger call did not throw
+- qsmirnov constraint p ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- qwilcox constraint m ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- qwilcox constraint n ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- rWishart constraint n ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- r2dtable constraint r ((value >= 0) and (isInteger(value))): 1 valid but threw: arguments 'r' and 'c' must have the same sums
+- r2dtable constraint c ((value >= 0) and (isInteger(value))): 1 valid but threw: arguments 'r' and 'c' must have the same sums
+- rbinom constraint prob ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- rgeom constraint prob ((value > 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- rkumar constraint a ((value > 0)): -0.000001 invalid but accepted
+- rkumar constraint b ((value > 0)): -0.000001 invalid but accepted
+- rsignrank constraint nn ((isInteger(value))): 2.5 invalid but accepted
+- rwilcox constraint m ((value <= 2147483647)): 2147483647 valid but threw: m + n must be at most 2147483647
+- sampleInt constraint n ((value >= 0 and value <= 4500000000000000)): 0.000001 valid but threw: cannot take a sample from an empty population
+- sampleInt constraint options.size ((value >= 0)): -0.000001 invalid but accepted
+- sample constraint options.size ((value >= 0)): -0.000001 invalid but accepted
+- contrast applies options.ref (method == "trt.vs.ctrl" or method == "dunnett"): false on base 0 (emmeans) but 2 changed the result
+- emmprep constraint options.sigma ((value >= 0)): -0.000001 invalid but accepted
+- anova error two fits on the same rows have different response values: the trigger call did not throw
+- ansariTest error confLevel is not a finite number strictly between 0 and 1: the trigger call did not throw
+- binomCI constraint n ((value > 0) and (isInteger(value))): 1 valid but threw: 'x' must not be greater than 'n'
+- binomDiffCI constraint n1 ((value > 0 and value <= 9007199254740992) and (isInteger(value))): 1 valid but threw: 'x1' must not be greater than 'n1'
+- binomDiffCI constraint n2 ((value > 0 and value <= 9007199254740992) and (isInteger(value))): 1 valid but threw: 'x2' must not be greater than 'n2'
+- binomDiffEquivalenceTest constraint n1 ((value >= 1 and value <= 9007199254740992) and (isInteger(value))): 1 valid but threw: 'x1' must not be greater than 'n1' | 2 valid but threw: 'x1' must not be greater than 'n1'
+- binomDiffEquivalenceTest constraint n2 ((value >= 1 and value <= 9007199254740992) and (isInteger(value))): 1 valid but threw: 'x2' must not be greater than 'n2' | 2 valid but threw: 'x2' must not be greater than 'n2'
+- binomRatioCI constraint n1 ((value >= 1) and (isInteger(value))): 1 valid but threw: 'x1' must not be greater than 'n1' | 2 valid but threw: 'x1' must not be greater than 'n1'
+- binomRatioCI constraint n2 ((value >= 1) and (isInteger(value))): 1 valid but threw: 'x2' must not be greater than 'n2' | 2 valid but threw: 'x2' must not be greater than 'n2'
+- boschlooTest constraint table ((value >= 0) and (isInteger(value))): 1 valid but threw: 'table' must be a 2 x 2 table
+- ciAuc constraint options.bootN ((value >= 1 and value <= 16777216) and (isInteger(value))): 16777217 invalid but accepted | 1.5 invalid but accepted
+- cochranQTest constraint y ((value >= 0 and value <= 1) and (isInteger(value)) and (value == 0 or value == 1)): 1 valid but threw: r.some is not a function
+- confintRma constraint options.level ((value > 0)): -0.000001 invalid but accepted
+- coords applies options.bestWeights (x == "best"): false on base 0 (roc) but [2,0.3] changed the result
+- covRoc constraint options.method ((value == "delong" or value == "bootstrap" or value == "obuchowski")): "obuchowski" valid but threw: ROC curve not smoothable (not enough points).
+- covRoc constraint options.bootN ((value >= 1 and value <= 16777216) and (isInteger(value))): 16777217 invalid but accepted | 1.5 invalid but accepted
+- covRoc error DeLong's covariance is requested but roc1 has fewer than 2 controls or fewer than 2 cases: the trigger call did not throw
+- coxEquality constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: coxEquality: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(1 - b
+- coxEquivalence constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: coxEquivalence: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(1 
+- coxNis constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: coxNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(1 - beta) 
+- coxNis constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: coxNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(1 - beta) 
+- coxphResiduals error collapse is an array whose length equals the number of data rows (6): the trigger call did not throw
+- cuminc error a follow-up time is not finite: the trigger call did not throw
+- diagnosticTests constraint table ((value >= 0) and (isInteger(value))): 1 valid but threw: 'table' must be a 2 x 2 table (an array of two rows of two counts)
+- epiSsequb constraint options.r ((value > 0)): 0.000001 valid but threw: 'n' is too small for the allocation ratio 'r': a group would be empty
+- epiSsequb constraint options.alpha ((value > 0 and value < 1)): 1 invalid but accepted
+- epiSsninfb constraint options.type ((value == "equality" or value == "equivalence")): "__not_an_allowed_value__" invalid but accepted
+- epiSsninfc constraint options.type ((value == "equivalence" or value == "equality")): "__not_an_allowed_value__" invalid but accepted
+- epiSssupb constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of 'n' and 'power' must be NULL | 0.999999 valid but threw: exactly one of 'n' and 'power' must be NULL
+- epiSssupb constraint options.r ((value > 0)): 0.000001 valid but threw: 'n' is too small for the allocation ratio 'r': a group would be empty
+- epiSssupb constraint options.type ((value == "equality" or value == "equivalence")): "__not_an_allowed_value__" invalid but accepted
+- epiSssupb constraint options.alpha ((value > 0 and value < 1)): 1 invalid but accepted
+- epiSssupc constraint options.type ((value == "equality" or value == "equivalence")): "__not_an_allowed_value__" invalid but accepted
+- esW2 constraint p ((value >= 0 and value <= 1)): 0.000001 valid but threw: 'P' must be a non-empty matrix (rows of the same length) | 1 valid but threw: 'P' must be a non-empty matrix (rows of the same length) | 0.999999 valid but threw: 'P' must be a non-empty matrix (rows of the same length)
+- escalc error a count of a 2x2 table is negative: the trigger call did not throw
+- factanal constraint factors ((value >= 1) and (isInteger(value))): 2 valid but threw: 2 factors are too many for 3 variables
+- gTest constraint x ((value >= 0)): 0.000001 valid but threw: the entries of 'x' must be numbers
+- goodmanKruskalGamma constraint table ((value >= 0)): 0.000001 valid but threw: 'table' must be an array of rows
+- gsdesignBinomial constraint ifrac ((value > 0 and value <= 1)): 1 valid but threw: gsdesignBinomial: 'ifrac' must increase in (0, 1]
+- gsdesignBinomial constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: gsdesignBinomial: 'power' must exceed the one-sided significance level 0.025: no positive drift gives it
+- gsdesignNormal constraint ifrac ((value > 0 and value <= 1)): 1 valid but threw: gsdesignNormal: 'ifrac' must increase in (0, 1]
+- gsdesignNormal constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: gsdesignNormal: 'power' must exceed the one-sided significance level 0.025: no positive drift gives it
+- gsdesignSurvival constraint ifrac ((value > 0 and value <= 1)): 1 valid but threw: gsdesignSurvival: 'ifrac' must increase in (0, 1]
+- gsdesignSurvival constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: gsdesignSurvival: 'power' must exceed the one-sided significance level 0.025: no positive drift gives it
+- lblTest constraint table ((value >= 0)): 0.000001 valid but threw: 'table' must be an array of rows
+- mantelhaenTest constraint strata ((value >= 0)): 0.000001 valid but threw: each dimension in table must be >= 2
+- mcnemarSampleSize constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: mcnemarSampleSize: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z
+- mcnemarTest constraint x ((value >= 0)): 0.000001 valid but threw: 'y' is required when 'x' is not a table
+- netposet constraint P ((value >= 0 and value <= 1)): 0.000001 valid but threw: row2.some is not a function | 1 valid but threw: row2.some is not a function | 0.999999 valid but threw: row2.some is not a function
+- oddsRatio constraint table ((value >= 0) and (isInteger(value))): 1 valid but threw: 'table' must be a 2 x 2 table
+- partialR constraint i ((value >= 0) and (isInteger(value))): 1 valid but threw: 'i' and 'j' must be different columns
+- pearsonTest constraint options.nClasses ((value > 1) and (isInteger(value))): 2 valid but threw: 'nClasses' must be an integer leaving positive degrees of freedom
+- ph2simon constraint pu ((value >= 0 and value <= 1)): 1 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 100. | 0.999999 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 100.
+- ph2simon constraint pa ((value >= 0 and value <= 1)): 0.000001 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 100.
+- ph2simon constraint ep1 ((value >= 0 and value <= 1)): 0.000001 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 100.
+- ph2simon constraint ep2 ((value >= 0 and value <= 1)): 0.000001 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 100.
+- ph2simon constraint options.nmax ((value >= 1 and value <= 1000) and (isInteger(value))): 1 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 1. | 2 valid but threw:   No feasible solution found. 
+	Increase maximum sample size.  Current nmax value = 2.
+- ph2single constraint pu ((value >= 0 and value < 1)): 0.999999 valid but threw: 'pu' must be below 'pa' (no design exists otherwise)
+- ph2single constraint pa ((value > 0 and value <= 1)): 0.000001 valid but threw: 'pu' must be below 'pa' (no design exists otherwise)
+- ph2single constraint options.nmax ((value >= 1 and value <= 1048576) and (isInteger(value))): 1 valid but threw: no design with n at most 1: increase 'nmax' | 2 valid but threw: no design with n at most 2: increase 'nmax'
+- poissonTest constraint options.confLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- poissonTest error confLevel is 1, outside the open interval (0, 1): the trigger call did not throw
+- polychor constraint table ((value >= 0)): 0.000001 valid but threw: give a table (array of rows) or two vectors
+- polychor error the first argument is a vector of counts rather than an array of rows: the trigger call did not throw
+- powerAnovaTest constraint options.power ((value >= 0 and value <= 1)): 0.000001 valid but threw: exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL | 1 valid but threw: exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL | 0.999999 valid but threw: exactly one of 'groups', 'n', 'between.var', 'within.var', 'power', and 'sig.level' must be NULL
+- powerFree1wayTest constraint n ((value >= 1) and (isInteger(value))): 1 valid but threw: powerFree1wayTest: 'prob' must hold at least two non-negative probabilities
+- powerFree1wayTest constraint options.power ((value < 1)): 0.999999 valid but threw: exactly one of 'n', 'delta' and 'power' must be missing
+- powerPaired2x2 constraint pb ((value >= 0 and value <= 1)): 1 valid but threw: probabilities must be finite, non-negative and not all 0 | 0.999999 valid but threw: probabilities must be finite, non-negative and not all 0
+- powerPaired2x2 constraint pc ((value >= 0 and value <= 1)): 1 valid but threw: probabilities must be finite, non-negative and not all 0 | 0.999999 valid but threw: probabilities must be finite, non-negative and not all 0
+- powerPropTest constraint options.power ((value >= 0 and value <= 1)): 0.000001 valid but threw: exactly one of 'n', 'p1', 'p2', 'power', and 'sig.level' must be NULL | 1 valid but threw: exactly one of 'n', 'p1', 'p2', 'power', and 'sig.level' must be NULL | 0.999999 valid but threw: exactly one of 'n', 'p1', 'p2', 'power', and 'sig.level' must be NULL
+- powerRocTest constraint options.focus ((value == "sensitivity" or value == "specificity")): "__not_an_allowed_value__" invalid but accepted
+- powerRocTest error correct is true and a partial AUC is specified (one or two curves, or parameters): the trigger call did not throw
+- powerTTest constraint options.power ((value >= 0 and value <= 1)): 0.000001 valid but threw: exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL | 1 valid but threw: exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL | 0.999999 valid but threw: exactly one of 'n', 'delta', 'sd', 'power', and 'sig.level' must be NULL
+- predictRmaMv constraint options.level ((value > 0)): -0.000001 invalid but accepted
+- predictRmaMv error tau2Levels is given without gamma2Levels (or the reverse) for a model with two inner terms: the trigger call did not throw
+- predictRmaMv error newmods has a different number of rows from the predictions required for an intercept-only model (no: the trigger call did not throw
+- predictRmaMv error the model has moderators and newmods is not given: the trigger call did not throw
+- propTrendTest constraint n ((value > 0)): 0.000001 valid but threw: elements of 'x' must be between 0 and 'n'
+- pwrAnovaTest constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- pwrAnovaTest constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of k, n, f, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of k, n, f, power, and sig.level must be NULL
+- pwrChisqTest constraint options.power ((value >= 0 and value <= 1)): 0.000001 valid but threw: exactly one of w, N, power, and sig.level must be NULL | 1 valid but threw: exactly one of w, N, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of w, N, power, and sig.level must be NULL
+- pwrF2Test constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- pwrF2Test constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of u, v, f2, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of u, v, f2, power, and sig.level must be NULL
+- pwrTTest constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- pwrTTest constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of n, d, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of n, d, power, and sig.level must be NULL
+- pwrT2nTest constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- pwrT2nTest constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of n1, n2, d, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of n1, n2, d, power, and sig.level must be NULL
+- pwr2p2nTest constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- pwr2p2nTest constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: exactly one of h, n1, n2, power, and sig.level must be NULL | 0.999999 valid but threw: exactly one of h, n1, n2, power, and sig.level must be NULL
+- ranktest error options.sei is given (the validation line throws whenever sei is not undefined): the trigger call did not throw
+- rmaGlmm constraint options.level ((value > 0)): -0.000001 invalid but accepted
+- rmaMv constraint options.Rscale ((value == "cor" or value == "none" or value == "cor0" or value == "cov0" or value == 0 or value == 1 or value == 2 or value == 3 or value == true or value == false)): "__not_an_allowed_value__" invalid but accepted
+- rmaMv applies options.dfs (test == "t"): false on base 0 (example) but "contain" changed the result
+- rmaPeto constraint options.ai ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- rmaPeto constraint options.bi ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- rmaPeto constraint options.ci ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- rmaPeto constraint options.di ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- rmst2 constraint status ((isInteger(value)) and (value == 0 or value == 1 or value == 2)): -1 invalid but accepted | 3 invalid but accepted | -987654.5 invalid but accepted | 0.5 invalid but accepted
+- rmst2 constraint options.tau ((value > 0)): 0.000001 valid but threw: 'tau' must not be below the first observed time
+- rocTest constraint options.method ((value == "delong" or value == "bootstrap" or value == "venkatraman" or value == "specificity" or value == "sensitivity")): "delong" valid but threw: DeLong's test is not supported for partial AUC. Use method="bootstrap" instead. | "venkatraman" valid but threw: Partial AUC is not supported for Venkatraman's test. | "specificity" valid but threw: Argument 'specificity' must be numeric of length 1 for a specificity test. | "sensitivity" valid but threw: Argument 'sensitivity' must be numeric of length 1 for a sensitivity test.
+- rocTest constraint options.specificity ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- rocTest constraint options.sensitivity ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- rocTest constraint options.bootN ((value >= 1 and value <= 16777216) and (isInteger(value))): 1 valid but threw: fewer than 2 bootstrap replicates had both controls and cases
+- rocTest applies options.partialAuc (method == "bootstrap"): false on base 1 (fuzz1351) but [0.8,1] changed the result
+- rocTest error bootN is not an integer from 1 to 2^24: the trigger call did not throw
+- selectionDesign constraint options.p ((value >= 0 and value < 1)): 0.999999 valid but threw: selectionDesign: 'p + D' must not exceed 1
+- selectionDesign constraint options.D ((value > 0)): 0.000001 valid but threw: selectionDesign: the probability does not reach 0.9 with at most 10000 patients per arm
+- selectionDesign constraint options.nMax ((value >= 1 and value < 16777216) and (isInteger(value))): 1 valid but threw: selectionDesign: the probability does not reach 0.9 with at most 1 patients per arm | 2 valid but threw: selectionDesign: the probability does not reach 0.9 with at most 2 patients per arm
+- sfTest constraint x ((value >= 5 and value <= 5000)): 4.999995 invalid but accepted | 5000.005 invalid but accepted
+- smoothRoc constraint options.n ((value >= 2 and value <= 16777216) and (isInteger(value))): 16777216 valid but threw: Invalid string length | 16777215 valid but threw: Invalid string length
+- smoothRoc constraint options.bw ((value > 0)): 0.000001 valid but threw: 'bw' applies only to the density method
+- ssizePaired2x2 constraint pb ((value >= 0 and value <= 1)): 1 valid but threw: probabilities must be finite, non-negative and not all 0 | 0.999999 valid but threw: probabilities must be finite, non-negative and not all 0
+- ssizePaired2x2 constraint pc ((value >= 0 and value <= 1)): 1 valid but threw: probabilities must be finite, non-negative and not all 0 | 0.999999 valid but threw: probabilities must be finite, non-negative and not all 0
+- ssizePaired2x2 constraint options.nmax ((value >= 1) and (isInteger(value))): 1 valid but threw: ssizePaired2x2: the power does not reach 0.8 with at most 1 pairs | 2 valid but threw: ssizePaired2x2: the power does not reach 0.8 with at most 2 pairs
+- ssizePaired2x2 constraint options.sigLevel ((value > 0 and value < 1)): 1 invalid but accepted
+- ssizePaired2x2 constraint options.nullOddsRatio ((value > 0)): 0.000001 valid but threw: ssizePaired2x2: the power does not reach 0.8 with at most 2000 pairs
+- ssizePaired2x2 constraint options.errbound ((value >= 0 and value < 1)): 0.999999 valid but threw: ssizePaired2x2: the power does not reach 0.8 with at most 2000 pairs
+- step constraint options.steps ((isInteger(value))): 2.5 invalid but accepted
+- stuartMaxwellTest constraint table ((value >= 0)): 0.000001 valid but threw: 'x' must be square with at least two rows and columns
+- survivalROC constraint options.lambda ((value > 0)): -0.000001 invalid but accepted
+- survregPredict error newOffset has a different length from newX: the trigger call did not throw
+- survreg constraint event ((isInteger(value)) and (value == 0 or value == 1 or value == 2 or value == 3)): -1 invalid but accepted | 4 invalid but accepted | -987654.5 invalid but accepted | 0.5 invalid but accepted
+- twoSampleMeanEquality constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleMeanEquality: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha)
+- twoSampleMeanEquivalence constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleMeanEquivalence: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alp
+- twoSampleMeanNis constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleMeanNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(
+- twoSampleMeanNis constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleMeanNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) + z(
+- twoSampleProportionEquality constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleProportionEquality: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - 
+- twoSampleProportionEquivalence constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleProportionEquivalence: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1
+- twoSampleProportionNis constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleProportionNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha
+- twoSampleProportionNis constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleProportionNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha
+- twoSampleSurvivalEquality constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleSurvivalEquality: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - al
+- twoSampleSurvivalEquality constraint ttotal ((value > 0)): 0.000001 valid but threw: twoSampleSurvivalEquality: 'taccrual' must not exceed 'ttotal'
+- twoSampleSurvivalEquivalence constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleSurvivalEquivalence: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 -
+- twoSampleSurvivalEquivalence constraint ttotal ((value > 0)): 0.000001 valid but threw: twoSampleSurvivalEquivalence: 'taccrual' must not exceed 'ttotal'
+- twoSampleSurvivalNis constraint alpha ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleSurvivalNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) 
+- twoSampleSurvivalNis constraint beta ((value > 0 and value < 1)): 0.999999 valid but threw: twoSampleSurvivalNis: the power (1 - beta) must exceed the level (alpha, or alpha/2 for a two-sided test): z(1 - alpha) 
+- twoSampleSurvivalNis constraint ttotal ((value > 0)): 0.000001 valid but threw: twoSampleSurvivalNis: 'taccrual' must not exceed 'ttotal'
+- wpCorrelation constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: wpCorrelation: exactly one of 'n', 'r', 'power' and 'alpha' must be left out (or null) | 0.999999 valid but threw: wpCorrelation: exactly one of 'n', 'r', 'power' and 'alpha' must be left out (or null)
+- wpRmanova constraint options.ng ((value >= 1) and (isInteger(value))): 1 valid but threw: wpRmanova: the between-effect test needs at least 2 groups (ng >= 2)
+- wpRmanova constraint options.nm ((value >= 2) and (isInteger(value))): 2 valid but threw: wpRmanova: 'nscor' must be in [1/(nm - 1), 1] = [1, 1]
+- wpRmanova constraint options.power ((value > 0 and value < 1)): 0.000001 valid but threw: wpRmanova: exactly one of 'n', 'f' and 'power' must be left out (or null) | 0.999999 valid but threw: wpRmanova: exactly one of 'n', 'f' and 'power' must be left out (or null)
+- zTest constraint options.sigmaX ((value > 0)): -0.000001 invalid but accepted
+- zTest constraint options.sigmaY ((value > 0)): -0.000001 invalid but accepted
+- zTest constraint options.confLevel ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- diag constraint options.nrow ((value >= 0)): 0.000001 valid but threw: 'nrow' or 'ncol' cannot be specified when 'x' is a matrix
+- matrix constraint options.ncol ((value >= 0) and (isInteger(value))): 0.5 invalid but accepted
+- qrCoef error a diagonal element of R used in the solve is exactly zero (the decomposed matrix has linearly depend: the trigger call did not throw
+- seq constraint options.lengthOut ((value >= 0)): -0.000001 invalid but accepted | 0.000001 valid but threw: too many arguments
+- solve error a is nonsingular but its estimated reciprocal condition number is below tol: the trigger call did not throw
+- clmm constraint options.nAGQ ((value >= -100 and value <= 100)): -100.0001 invalid but accepted | 100.0001 invalid but accepted
+- glmer constraint options.nAGQ ((value > -1 and value <= 100)): 100.0001 invalid but accepted
+- geePredict error the fit used a vector offset and newoffset is not given: the trigger call did not throw
+- geeglm constraint options.scale.value ((value > 0)): 0.000001 valid but threw: unknown option 'scale' for geeglm (known: id, waves, family, link, corstr, std.err, zcor, weights, offset, scale.fix, sc
+- glmNb constraint options.maxit ((value > 0)): 0.000001 valid but threw: maximum number of iterations must be > 0
+- glmnet error the lambda sequence is not strictly decreasing or contains a non-positive value: the trigger call did not throw
+- loglm constraint options.start ((value >= 0)): -0.000001 invalid but accepted
+- mleProfile constraint options.alpha ((value >= 0 and value < 1)): 1 invalid but accepted | 1.000001 invalid but accepted
+- multinom constraint options.contrasts ((value == "contr.helmert" or value == "contr.sum" or value == "contr.treatment")): "__not_an_allowed_value__" invalid but accepted
+- multinom error a predictor is a variable of several columns such as poly(): the trigger call did not throw
+- nls constraint options.control.maxiter ((value >= 1) and (isInteger(value))): 1 valid but threw: number of iterations exceeded; nonlinear fit did not converge | 2 valid but threw: number of iterations exceeded; nonlinear fit did not converge
+- polr constraint options.contrasts ((value == "contr.helmert" or value == "contr.sum" or value == "contr.treatment")): "__not_an_allowed_value__" invalid but accepted
+- psiHampel constraint options.b ((value > 0)): 0.000001 valid but threw: psiHampel requires 0 < a < b < c
+- psiHampel constraint options.c ((value > 0)): 0.000001 valid but threw: psiHampel requires 0 < a < b < c
+- rlm error method is "MM" while psi is the default "huber": the trigger call did not throw
+- rqPredictInterval error interval is given as a value other than "confidence", such as "none": the trigger call did not throw
+- isoMDS constraint options.k ((value >= 1) and (isInteger(value))): 1 valid but threw: invalid initial configuration
+- ldaPredict error dimen is not an integer: the trigger call did not throw
+- approx constraint options.n ((value >= 1)): 0.999999 invalid but accepted
+- grad constraint options.eps ((value >= 0)): -0.000001 invalid but accepted
+- grad constraint options.d ((value >= 0)): -0.000001 invalid but accepted
+- integrate constraint options.subdivisions ((value >= 1 and value <= 2147483647) and (isInteger(value))): 1 valid but threw: maximum number of subdivisions reached | 2 valid but threw: maximum number of subdivisions reached
+- nlminb constraint options.control.absTol ((value >= 0)): -0.000001 invalid but accepted
+- nlminb constraint options.control.relTol ((value >= 2.2e-16 and value <= 0.1)): -9.999999997799999e-7 invalid but accepted | 0.100001 invalid but accepted
+- nlminb constraint options.control.xTol ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- nlminb constraint options.control.xfTol ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- nlminb constraint options.control.stepMin ((value > 0)): -0.000001 invalid but accepted
+- nlminb constraint options.control.stepMax ((value > 0)): -0.000001 invalid but accepted
+- nlminb constraint options.control.singTol ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- nlminb constraint options.control.scaleInit ((value >= -10)): -10.00001 invalid but accepted
+- nlminb constraint options.control.diffG ((value >= 2.2e-16 and value <= 1)): -9.999999997799999e-7 invalid but accepted | 1.000001 invalid but accepted
+- optim applies options.lower (method == "L-BFGS-B" or method == "Brent"): false on base 0 (example) but -5 changed the result
+- optim applies options.upper (method == "L-BFGS-B" or method == "Brent"): false on base 0 (example) but 5 changed the result
+- spline constraint options.n ((value >= 1)): 0.999999 invalid but accepted
+- spline error y is neither increasing nor decreasing: the trigger call did not throw
+- uniroot constraint options.maxiter ((value >= 1) and (isInteger(value))): 1.5 invalid but accepted
+- densityPlotData constraint options.bw ((value > 0) and (value == "nrd0" or value == "nrd")): 0.000001 invalid but accepted | "nrd0" invalid but accepted | "nrd" invalid but accepted
+- funnelPlotData constraint options.reference ((value == "common" or value == "random")): "__not_an_allowed_value__" invalid but accepted
+- lmDiagnosticsData constraint options.idN ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 0.5 invalid but accepted
+- loess constraint options.span ((value > 0)): 0.000001 valid but threw: span is too small
+- ns error all interior knots lie on a boundary knot: the trigger call did not throw
+- periodicSpline constraint options.period ((value > 0)): 0.000001 valid but threw: the range of 'x' values exceeds one period
+- ppr constraint options.optlevel ((value >= 0 and value <= 3) and (isInteger(value)) and (value == 0 or value == 1 or value == 2 or value == 3)): -1 invalid but accepted | 4 invalid but accepted | -987654.5 invalid but accepted | 0.5 invalid but accepted
+- ppr constraint options.bass ((value >= 0 and value <= 10)): -0.000001 invalid but accepted | 10.00001 invalid but accepted
+- ppr constraint options.span ((value >= 0 and value <= 1)): -0.000001 invalid but accepted | 1.000001 invalid but accepted
+- runmed constraint k ((value >= 0)): -0.000001 invalid but accepted
+- runmed error no odd span fits the input, so no running medians can be computed: the trigger call did not throw
+- smoothEnds constraint k ((value >= 1) and (isInteger(value))): 2 valid but threw: bandwidth 'k' must be >= 1 and odd!
+- smoothSpline constraint options.df ((value > 1)): 1 invalid but accepted | 0.999999 invalid but accepted
+- smoothSpline constraint options.nknots ((value >= 4)): 4.000004 valid but threw: Invalid array length
+- besselI constraint x ((value >= 0)): -0.000001 invalid but accepted
+- besselI error Debye's expansion is used (nu above 2^28), the result is in range, and x is near 0.66 nu with exponS: the trigger call did not throw
+- besselJ constraint x ((value >= 0)): -0.000001 invalid but accepted
+- besselK constraint x ((value >= 0)): -0.000001 invalid but accepted
+- besselY constraint x ((value >= 0)): -0.000001 invalid but accepted
+- besselY error the order is so large that the recurrence would need more than 2^28 steps (here x and nu are both 2.: the trigger call did not throw
+- erfcinv constraint z ((value >= 0 and value <= 2)): -0.000001 invalid but accepted | 2.000002 invalid but accepted
+- erfinv constraint y ((value >= -1 and value <= 1)): -1.000001 invalid but accepted | 1.000001 invalid but accepted
+- gammainc constraint x ((value >= 0)): -0.000001 invalid but accepted
+- gammainc constraint a ((value > 0)): -0.000001 invalid but accepted
+- log1mexp constraint x ((value >= 0)): -0.000001 invalid but accepted
+- log1pmx constraint x ((value >= -1)): -1.000001 invalid but accepted
+- perm constraint n ((value >= 0)): -0.000001 invalid but accepted
+- psigamma constraint deriv ((value >= 0 and value <= 100)): -0.000001 invalid but accepted | 100.0001 invalid but accepted
+- acf constraint options.lagMax ((value >= 0)): -0.000001 invalid but accepted
+- bizdays constraint options.startYear ((isInteger(value))): 2.5 invalid but accepted
+- bizdays constraint options.startPeriod ((value >= 1) and (isInteger(value))): 1.5 invalid but accepted
+- bizdays constraint options.n ((isInteger(value))): 2.5 invalid but accepted
+- boxCoxLambda constraint options.frequency ((value > 0)): 0.000001 valid but threw: 'xmin' not less than 'xmax'
+- boxCoxLambda applies options.frequency (method == "guerrero"): false on base 2 (fuzz1351) but 12 changed the result
+- boxTest constraint options.lag ((value >= 0)): -0.000001 invalid but accepted
+- ccf constraint options.lagMax ((value >= 0)): -0.000001 invalid but accepted
+- diffinv constraint options.lag ((value >= 1)): 1.000001 valid but threw: Invalid array length
+- diffinv constraint options.differences ((value >= 1)): 1.000001 valid but threw: Invalid array length
+- holt constraint options.h ((isInteger(value))): 2.5 invalid but accepted
+- kernel constraint options.r ((value >= 0)): -0.000001 invalid but accepted
+- kernel error the coefficients do not sum to 1 within 1e-10: the trigger call did not throw
+- kernel error m is less than 1: the trigger call did not throw
+- monthdays constraint options.startPeriod ((value >= 1) and (isInteger(value))): 1.5 invalid but accepted
+- monthdays constraint options.n ((isInteger(value))): 2.5 invalid but accepted
+- ndiffs constraint options.alpha ((value >= 0.01 and value <= 0.1)): 0.009999000000000001 invalid but accepted | 0.100001 invalid but accepted
+- ocsbTest constraint options.frequency ((value > 1)): 1.000001 valid but threw: 0 (non-NA) cases
+- ocsbTest constraint options.maxlag ((value >= 0) and (isInteger(value))): -1 invalid but accepted | 1 valid but threw: 0 (non-NA) cases
+- poTest constraint x ((value >= 2 and value <= 6) and (isInteger(value))): 2 valid but threw: x.map is not a function | 3 valid but threw: x.map is not a function | 6 valid but threw: x.map is not a function | 5 valid but threw: x.map is not a function
+- rwf constraint options.lag ((value >= 1)): 1.000001 valid but threw: 0 (non-NA) cases
+- ses constraint options.h ((isInteger(value))): 2.5 invalid but accepted
+- specAr constraint options.nFreq ((value >= 1)): 0.999999 invalid but accepted
+- specAr constraint options.order ((value >= 0)): 0.000001 valid but threw: 'order.max' must be >= 1
+- specPgram constraint options.spans ((isInteger(value))): 2.5 invalid but accepted
+- spectrum error method is not "pgram" (the only value the current implementation accepts): the trigger call did not throw
+- spectrum error x is a matrix of several series: the trigger call did not throw
+- tslm constraint options.frequency ((value > 0)): 0.000001 valid but threw: Non-seasonal data cannot be modelled using a seasonal factor

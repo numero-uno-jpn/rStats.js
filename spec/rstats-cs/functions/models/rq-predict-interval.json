@@ -81,9 +81,9 @@
                     "expression": "value == \"confidence\"",
                     "message": "options.interval must be one of \"confidence\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
@@ -91,7 +91,7 @@
                 "provenance": {
                   "acceptedValues": "typescript",
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -120,9 +120,9 @@
                     "expression": "value == \"none\" or value == \"direct\"",
                     "message": "options.type must be one of \"none\", \"direct\"",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
@@ -130,7 +130,7 @@
                 "provenance": {
                   "acceptedValues": "typescript",
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -154,16 +154,16 @@
                     "expression": "value > 0 and value < 1",
                     "message": "options.level must be > 0 and < 1",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -264,57 +264,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "interval is given as a value other than \"confidence\", such as \"none\"",
-        "message": "interval must be 'none' or 'confidence'",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "rq",
-              "args": [
-                "y ~ x",
-                {
-                  "x": [
-                    1,
-                    2,
-                    3,
-                    4
-                  ],
-                  "y": [
-                    2,
-                    1,
-                    4,
-                    3
-                  ]
-                },
-                {
-                  "tau": 0.5
-                }
-              ]
-            },
-            {
-              "x": [
-                2.5
-              ]
-            },
-            {
-              "interval": "none"
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "level must be between 0 and 1"
       },
       {
         "when": "type is \"percentile\"",
@@ -359,10 +313,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "percentile prediction intervals require bootstrap inference"
       },
       {
         "when": "the direct bandwidth h places tau minus h or tau plus h outside the unit interval",
@@ -407,16 +362,17 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "direct interval bandwidth leaves the unit interval"
       }
     ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

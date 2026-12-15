@@ -73,7 +73,7 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
+                  "conditional": "verified",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
@@ -119,11 +119,9 @@
                 "tsType": "number | readonly number[]",
                 "defaultExpression": "-Infinity",
                 "description": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.",
-                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -131,7 +129,10 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "conditional"
+                ]
               },
               {
                 "id": "upper",
@@ -140,11 +141,9 @@
                 "tsType": "number | readonly number[]",
                 "defaultExpression": "Infinity",
                 "description": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.",
-                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
                 "provenance": {
-                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -152,7 +151,10 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                }
+                },
+                "pending": [
+                  "conditional"
+                ]
               },
               {
                 "id": "hessian",
@@ -197,9 +199,9 @@
                         "expression": "value <= 2147483647",
                         "message": "options.control.maxit must be <= 2147483647",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       },
@@ -208,16 +210,16 @@
                         "expression": "isInteger(value)",
                         "message": "options.control.maxit must be an integer",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -241,16 +243,16 @@
                         "expression": "value >= 0",
                         "message": "options.control.reltol must be >= 0",
                         "provenance": {
-                          "expression": "llm",
-                          "kind": "llm",
-                          "message": "llm"
+                          "expression": "verified",
+                          "kind": "verified",
+                          "message": "verified"
                         },
                         "llmModel": "anthropic/claude-haiku-5.5"
                       }
                     ],
                     "provenance": {
                       "conditional": "llm",
-                      "constraints": "llm",
+                      "constraints": "verified",
                       "defaultExpression": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -354,7 +356,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -375,7 +377,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -396,7 +398,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -439,7 +441,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -459,7 +461,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -480,7 +482,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -501,7 +503,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -534,7 +536,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -578,7 +580,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -673,10 +675,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "unknown method 'Foo'"
       },
       {
         "when": "maxit is infinite or beyond the integer range",
@@ -700,10 +703,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'maxit' is not an integer"
       },
       {
         "when": "reltol is negative",
@@ -725,10 +729,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'reltol' must be a non-negative finite number"
       },
       {
         "when": "tmax is less than 1 for SANN",
@@ -751,10 +756,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'tmax' is not a positive integer"
       },
       {
         "when": "temp is not positive for SANN",
@@ -777,10 +783,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'temp' must be a positive finite number"
       },
       {
         "when": "method Brent is used with more than one parameter",
@@ -803,10 +810,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "method = \"Brent\" is only available for one-dimensional optimization"
       },
       {
         "when": "method Brent is used with an infinite lower or upper bound",
@@ -826,10 +834,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'lower' and 'upper' must be finite values"
       },
       {
         "when": "method L-BFGS-B evaluates fn to a non-finite value",
@@ -858,7 +867,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

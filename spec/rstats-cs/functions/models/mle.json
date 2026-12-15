@@ -292,7 +292,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -313,7 +313,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -334,7 +334,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -377,7 +377,7 @@
                       }
                     ],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "description": "tsdoc",
                       "id": "typescript",
@@ -397,7 +397,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -418,7 +418,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -439,7 +439,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -460,7 +460,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -481,7 +481,7 @@
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
                     "provenance": {
-                      "conditional": "llm",
+                      "conditional": "verified",
                       "constraints": "llm",
                       "default": "tsdoc",
                       "description": "tsdoc",
@@ -520,16 +520,16 @@
                     "expression": "isInteger(value)",
                     "message": "options.nobs must be an integer",
                     "provenance": {
-                      "expression": "llm",
-                      "kind": "llm",
-                      "message": "llm"
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
                     },
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
                 "provenance": {
                   "conditional": "llm",
-                  "constraints": "llm",
+                  "constraints": "verified",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -605,10 +605,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "some named values are not arguments to the supplied log-likelihood"
       },
       {
         "when": "a name in `lower` or `upper` is not a parameter named in `start`",
@@ -630,10 +631,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "some named values are not arguments to the supplied log-likelihood"
       },
       {
         "when": "the likelihood is flat in some direction at the optimum, so the Hessian is singular",
@@ -684,7 +686,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

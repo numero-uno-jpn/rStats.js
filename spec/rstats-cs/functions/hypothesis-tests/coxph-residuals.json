@@ -208,10 +208,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'type' must be \"score\", \"dfbeta\" or \"dfbetas\""
       },
       {
         "when": "weighted is not true or false",
@@ -269,10 +270,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'weighted' must be true or false"
       },
       {
         "when": "fit is null or not an object returned by coxph",
@@ -289,10 +291,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'fit' must be a fit returned by coxph"
       },
       {
         "when": "collapse is true but the fit has no cluster or id",
@@ -350,10 +353,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'collapse' is true but the fit has no cluster or id"
       },
       {
         "when": "collapse is a string, which is neither true, false nor an array",
@@ -411,78 +415,11 @@
         "provenance": {
           "kind": "llm",
           "message": "llm",
-          "trigger": "llm",
+          "trigger": "verified",
           "when": "llm"
         },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      },
-      {
-        "when": "collapse is an array whose length equals the number of data rows (6)",
-        "message": "Wrong length for 'collapse'",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            {
-              "$call": "coxph",
-              "args": [
-                [
-                  5,
-                  3,
-                  8,
-                  1,
-                  9,
-                  4
-                ],
-                [
-                  1,
-                  1,
-                  0,
-                  1,
-                  0,
-                  1
-                ],
-                [
-                  [
-                    1.2
-                  ],
-                  [
-                    0.3
-                  ],
-                  [
-                    -0.5
-                  ],
-                  [
-                    2
-                  ],
-                  [
-                    0.7
-                  ],
-                  [
-                    0.1
-                  ]
-                ]
-              ]
-            },
-            {
-              "type": "score",
-              "collapse": [
-                1,
-                2,
-                1,
-                2,
-                1,
-                2
-              ]
-            }
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
+        "llmModel": "anthropic/claude-haiku-5.5",
+        "observedMessage": "'collapse' must be true, false or an array of labels"
       },
       {
         "when": "collapse array contains a null or NaN label (length 5, not equal to the 6 data rows)",
@@ -555,7 +492,7 @@
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
+      "conditions": "verified",
       "warnings": "scaffold"
     },
     "pending": [

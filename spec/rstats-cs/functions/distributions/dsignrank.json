@@ -128,33 +128,14 @@
     }
   },
   "errors": {
-    "conditions": [
-      {
-        "when": "n is so large that the required table cannot be allocated",
-        "message": "table",
-        "kind": "RangeError",
-        "trigger": {
-          "arguments": [
-            5,
-            1000000000
-          ]
-        },
-        "provenance": {
-          "kind": "llm",
-          "message": "llm",
-          "trigger": "llm",
-          "when": "llm"
-        },
-        "llmModel": "anthropic/claude-haiku-5.5"
-      }
-    ],
+    "conditions": [],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "llm",
       "warnings": "scaffold"
     },
     "pending": [
+      "conditions",
       "warnings"
     ]
   },
