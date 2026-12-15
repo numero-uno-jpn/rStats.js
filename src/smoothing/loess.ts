@@ -321,6 +321,10 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  * one.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,
  * rows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.
  *
+ * @param x Predictor vector or matrix, with one row per observation.
+ * @param y Numeric response for each observation.
+ * @param options See {@link LoessOptions}.
+ *
  * @example
  * ```ts
  * const fit = loess([4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25], [2, 4, 16, 10, 18, 17, 24, 34, 26, 54, 32, 40, 42, 36, 48, 66, 54, 70, 85]);
@@ -334,6 +338,10 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
 export function loess(x: readonly number[] | readonly (readonly number[])[], y: readonly number[], options?: LoessOptions): LoessResult;
 /**
  * LOESS with a formula `"y ~ x"` or `"y ~ x1 + x2"` and a data frame (rows with a missing value left out).
+ *
+ * @param formula Formula with the numeric response on the left and predictors on the right.
+ * @param data Data frame containing the formula variables.
+ * @param options See {@link LoessOptions}.
  *
  * @example
  * ```ts
