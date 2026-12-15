@@ -155,6 +155,10 @@ export interface KalmanLikeResult {
  * The likelihood of a series under a state-space model by the Kalman filter (missing values skipped). Equivalent to
  * R's `KalmanLike()`.
  *
+ * @param y Observed time series; missing values are skipped by the filter.
+ * @param mod State-space model containing transition, observation, and covariance matrices.
+ * @param options See {@link KalmanOptions}; controls the diffuse-initialization mode.
+ *
  * @example
  * ```ts
  * const mod = { T: [[1]], Z: [1], h: 0.5, V: [[0.3]], a: [1.2], P: [[2]], Pn: [[2]] };
@@ -191,6 +195,10 @@ export interface KalmanRunResult {
 /**
  * Runs the Kalman filter: the likelihood, the standardised innovations and the filtered states. Equivalent to R's
  * `KalmanRun()`.
+ *
+ * @param y Observed time series; missing values are skipped by the filter.
+ * @param mod State-space model containing transition, observation, and covariance matrices.
+ * @param options See {@link KalmanOptions}; controls the diffuse-initialization mode.
  *
  * @example
  * ```ts
