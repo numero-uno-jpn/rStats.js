@@ -1271,3 +1271,10 @@ main への統合、merge、PR 作成は行わない。
 - src/models/glmNb.ts: added overload-specific fit and vector-input help for thetaMl, thetaMd, and thetaMm (425d55e).
 - src/models/clogit.ts and src/htest/polycor.ts: documented conditional-logistic inputs and clarified polychoric table/vector option descriptions (e80efa4, c7d8e22).
 - These are documentation / internal option metadata changes only; no statistical formulas, model fits, or defaults were changed. The next UI metadata run must verify this combined batch.
+
+
+## 2026-12-15 — correction: meta-analysis option-interface TSDoc attachment
+
+- The same interface-insertion ordering issue was found in MetaincOptions and NetleagueOptions: function @param tags had been appended to the final option property's comment.
+- Moved the metainc and netleague function TSDoc blocks to the function declarations, removed the misplaced tags from the internal option interfaces, and preserved their property-level descriptions.
+- Commits: 99c0bf3, 78f65b9. A scan of the relevant meta-analysis and time-series option interfaces now finds no @param tags inside interface property comments.
