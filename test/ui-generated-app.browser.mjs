@@ -54,8 +54,10 @@ try {
   check("LMM multi-fit picker accepts two selected fits",
     await lmerPicker.evaluate((element) => element.validity.valid));
   await page.click("#run-lmer-anova");
-  await page.waitForFunction(() => document.querySelector("#lmer-anova-result")?.textContent?.includes("Chisq"));
-  const lmerResult = JSON.parse(await page.locator("#lmer-anova-result").textContent());
+  await page.waitForTimeout(100);
+  const lmerText = await page.locator("#lmer-anova-result").textContent();
+  if (!lmerText.includes("Chisq")) throw new Error("LMM comparison output did not contain Chisq: " + lmerText);
+  const lmerResult = JSON.parse(lmerText);
   check("LMM comparison returns a finite likelihood-ratio statistic",
     lmerResult.Chisq.length === 2 && Number.isFinite(lmerResult.Chisq[1]), JSON.stringify(lmerResult.Chisq));
 
@@ -70,8 +72,10 @@ try {
   check("GLMM multi-fit picker accepts two selected fits",
     await glmerPicker.evaluate((element) => element.validity.valid));
   await page.click("#run-glmer-anova");
-  await page.waitForFunction(() => document.querySelector("#glmer-anova-result")?.textContent?.includes("Chisq"));
-  const glmerResult = JSON.parse(await page.locator("#glmer-anova-result").textContent());
+  await page.waitForTimeout(100);
+  const glmerText = await page.locator("#glmer-anova-result").textContent();
+  if (!glmerText.includes("Chisq")) throw new Error("GLMM comparison output did not contain Chisq: " + glmerText);
+  const glmerResult = JSON.parse(glmerText);
   check("GLMM comparison returns a finite likelihood-ratio statistic",
     glmerResult.Chisq.length === 2 && Number.isFinite(glmerResult.Chisq[1]), JSON.stringify(glmerResult.Chisq));
 
