@@ -1470,3 +1470,10 @@ main への統合、merge、PR 作成は行わない。
 - Updated the UI metadata workflow step to include the NLS comparison form.
 - Updated the sample README to document the new NLS workflow and the expanded typed-result consumer registry.
 - Browser execution is delegated to the current GitHub Actions run; this log does not claim it passed.
+
+
+## 2026-12-15 — registry kind correction from CI typecheck
+
+- CI identified that the new `mstl` kind had been inserted into the fit-only `NA_RESID_FIT_KINDS` list rather than the broader app result-kind universe.
+- Moved `mstl` to `APP_MODEL_RESULT_KINDS` and retained `MstlResult` type resolution, while keeping decomposition results out of the fit-only `naResid` picker.
+- The correction preserves the intended consumer boundary; the next CI run is the acceptance check.

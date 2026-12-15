@@ -43,7 +43,7 @@ export const NA_RESID_FIT_KINDS = [
   ...EMMEANS_FIT_KINDS,
   "ar", "arima", "betareg", "btm", "crr", "ets",
   "free1way", "gee", "glmnet", "hclust", "holtWinters", "lda", "loglm",
-  "loess", "mle", "multinom", "mstl", "naiveBayes", "netmeta", "nls", "ppr",
+  "loess", "mle", "multinom", "naiveBayes", "netmeta", "nls", "ppr",
   "prcomp", "princomp", "rlm", "rma", "rmaMh", "rmaMv", "rq",
   "smoothSpline", "stlm", "structTS", "survfit", "survreg", "tobit",
 ] as const satisfies readonly AppModelResultKind[];
@@ -56,7 +56,7 @@ export const APP_MODEL_RESULT_KINDS = [
   ...EMMEANS_MODEL_RESULT_KINDS,
   "ar", "arima", "betareg", "blandAltman", "dist", "btm", "crr", "cuminc", "cusum",
   "ets", "ewma", "forecastArima", "free1way", "gee", "glmnet", "hclust",
-  "holtWinters", "lda", "loglm", "loess", "mle", "multinom", "naiveBayes",
+  "holtWinters", "lda", "loglm", "loess", "mle", "multinom", "mstl", "naiveBayes",
   "netgraph", "netmeta", "nls", "ppr", "prcomp", "princomp", "qcc", "rlm",
   "rma", "rmaMh", "rmaMv", "roc", "rq", "smoothSpline", "splineBasis", "stlm",
   "structTS", "survfit", "survreg", "tobit",
