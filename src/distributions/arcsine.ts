@@ -157,6 +157,8 @@ export function darcsine<T extends Vectorizable>(x: T, options: ArcsineParams & 
  * parcsine(1, { a: 0, b: 4 });     // 0.3333333333333333
  * ```
  *
+ * @param q Quantiles at which to evaluate the arcsine distribution function.
+ * @param options See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.
  * @category Distributions
  */
 export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
@@ -177,6 +179,8 @@ export function parcsine<T extends Vectorizable>(q: T, options: ArcsineParams & 
  * qarcsine(0.25, { a: 0, b: 4 });  // 0.5857864376269049
  * ```
  *
+ * @param p Probabilities at which to evaluate the arcsine quantile function.
+ * @param options See {@link ArcsineParams} and {@link TailOptions}; sets the support endpoints and tail / log-probability convention.
  * @category Distributions
  */
 export function qarcsine<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {

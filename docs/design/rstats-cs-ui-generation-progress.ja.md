@@ -1403,3 +1403,11 @@ main への統合、merge、PR 作成は行わない。
 - Added input and option descriptions to correspondence analysis (`ca`, `caSummary`, `caCoord`), classical multidimensional scaling, distance conversion, hierarchical clustering / tree cutting, non-metric MDS, k-means, multiple correspondence analysis, and Sammon mapping.
 - Descriptions distinguish dissimilarity inputs from raw observation tables and explain the role of initial cluster centers / configuration and model-result objects.
 - No clustering, ordination, distance, or optimization algorithm changed.
+
+
+## 2026-12-15 — probability distributions and random-number help
+
+- Added parameter help to arcsine, birthday, inverse-gamma, Kumaraswamy, Laplace, multivariate normal / t, Pareto, and triangular distribution probability / quantile APIs.
+- Documented multivariate-normal integration bounds, t degrees of freedom, tail and log-probability options, distribution parameters, and the random-generation inputs for Smirnov and Wishart statistics.
+- Added help to `distSummary` for its distribution catalog name and named parameter record, and to `rkumar` for sample size and shape parameters.
+- No probability formulas, random-number streams, or sampling algorithms changed.

@@ -222,6 +222,9 @@ export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options: 
  * pinvgamma(0.5, 3, { beta: 2 }); // 0.23810330555354436
  * ```
  *
+ * @param q Quantiles at which to evaluate the inverse-gamma distribution function.
+ * @param alpha Shape parameter of the inverse-gamma distribution.
+ * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
 export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
@@ -243,6 +246,9 @@ export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options: 
  * qinvgamma(0.95, 3, { beta: 2 }); // 2.445910382133402
  * ```
  *
+ * @param p Probabilities at which to evaluate the inverse-gamma quantile function.
+ * @param alpha Shape parameter of the inverse-gamma distribution.
+ * @param options See {@link InvgammaParams} and {@link TailOptions}; sets the scale and tail / log-probability convention.
  * @category Distributions
  */
 export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {

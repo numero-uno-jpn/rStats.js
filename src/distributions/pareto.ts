@@ -112,6 +112,8 @@ export function dpareto<T extends Vectorizable>(x: T, options: ParetoParams & De
  * ppareto(3, { a: 2, b: 1.5 });  // 0.75
  * ```
  *
+ * @param q Quantiles at which to evaluate the Pareto distribution function.
+ * @param options See {@link ParetoParams} and {@link TailOptions}; sets the minimum, shape, and tail / log-probability convention.
  * @category Distributions
  */
 export function ppareto<T extends Vectorizable>(q: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {
@@ -131,6 +133,8 @@ export function ppareto<T extends Vectorizable>(q: T, options: ParetoParams & Ta
  * qpareto(0.9, { a: 2, b: 1.5 }); // 4.74341649025257
  * ```
  *
+ * @param p Probabilities at which to evaluate the Pareto quantile function.
+ * @param options See {@link ParetoParams} and {@link TailOptions}; sets the minimum, shape, and tail / log-probability convention.
  * @category Distributions
  */
 export function qpareto<T extends Vectorizable>(p: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {

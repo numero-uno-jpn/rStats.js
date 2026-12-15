@@ -211,6 +211,9 @@ export interface RsmirnovOptions {
  * rsmirnov(3, [5, 7]); // [0.65714, 0.42857, 0.31429]
  * ```
  *
+ * @param n Number of random statistics to generate.
+ * @param sizes Sample sizes of the groups in the two-sample Smirnov statistic.
+ * @param options See {@link RsmirnovOptions}; controls the sampling method and related settings.
  * @category Random numbers
  */
 export function rsmirnov(n: number, sizes: readonly number[], options: RsmirnovOptions = {}): number[] {

@@ -549,6 +549,8 @@ function hypergeometric(m: number, n: number, k: number): DistSummary {
  * distSummary("binom", { size: 9, prob: 0.5 }).mode; // 5 (4 and 5 are equally likely: the larger)
  * ```
  *
+ * @param distribution Distribution name from the supported distribution catalog.
+ * @param params Named numeric parameters for the selected distribution; omitted parameters use that distribution's defaults.
  * @category Distributions
  */
 export function distSummary(distribution: DistName, params: Record<string, number | undefined> = {}): DistSummary {

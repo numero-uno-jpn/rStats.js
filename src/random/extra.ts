@@ -65,6 +65,9 @@ export function rinvgamma(n: number, alpha: number, options: { beta?: number } =
  * rkumar(2, 2, 3); // [0.5977236, 0.5298335]
  * ```
  *
+ * @param n Number of random variates to generate.
+ * @param a First positive shape parameter of the Kumaraswamy distribution.
+ * @param b Second positive shape parameter of the Kumaraswamy distribution.
  * @category Random numbers
  */
 export function rkumar(n: number, a: number, b: number): number[] {

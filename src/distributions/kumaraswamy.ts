@@ -151,6 +151,10 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
  * pkumar(0.5, 2, 3, { lowerTail: false }); // 0.421875
  * ```
  *
+ * @param q Quantiles at which to evaluate the Kumaraswamy distribution function.
+ * @param a First positive shape parameter.
+ * @param b Second positive shape parameter.
+ * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
 export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
@@ -171,6 +175,10 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
  * qkumar([0.1, 0.9], 2, 3); // [0.18577032969333462, 0.7320116915997463]
  * ```
  *
+ * @param p Probabilities at which to evaluate the Kumaraswamy quantile function.
+ * @param a First positive shape parameter.
+ * @param b Second positive shape parameter.
+ * @param options See {@link TailOptions}; selects lower / upper tail and log-probability handling.
  * @category Distributions
  */
 export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
