@@ -188,6 +188,10 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
  * As effectsize, `warnings` has "'y' is numeric but has only 2 unique values. ..." where `y` has exactly 2 distinct
  * values (a grouping variable is given as two samples here) and "Missing values detected. NAs dropped." for `NaN`.
  *
+ * @param x Numeric sample; `NaN` values are omitted.
+ * @param y Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.
+ * @param options See {@link CohensDOptions}.
+ *
  * @example
  * ```ts
  * cohensD([5.1, 4.9, 6.2, 5.8], [4.1, 4.5, 3.9, 5.0]).value; // 2.049693834034246
@@ -205,6 +209,10 @@ export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): Co
 /**
  * Hedges' g: Cohen's d and its interval multiplied by the small-sample correction J(df). Equivalent to
  * `effectsize::hedges_g()` in R.
+ *
+ * @param x Numeric sample; `NaN` values are omitted.
+ * @param y Optional second sample; when omitted, `x` is compared with `mu`. When `paired` is true, complete pairs are used.
+ * @param options See {@link CohensDOptions} (without `adjust`).
  *
  * @example
  * ```ts
@@ -571,6 +579,9 @@ function strataEffectSize(model: StrataModel, kind: Kind, options: EtaSquaredOpt
  * against the residual of its error stratum, the totals add up all strata, and the result has the stratum of each
  * row in `groups`; for a result of {@link aovEz}, the same from car's univariate tests (rows as afex's table).
  *
+ * @param model ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.
+ * @param options See {@link EtaSquaredOptions}.
+ *
  * @example
  * ```ts
  * const data = { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: ["a", "a", "b", "b", "c", "c"] };
@@ -594,6 +605,9 @@ export function etaSquared(model: AnovaEffectSizeModel, options: EtaSquaredOptio
  * Omega squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see
  * {@link etaSquared}). Equivalent to `effectsize::omega_squared()` in R.
  *
+ * @param model ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.
+ * @param options See {@link AnovaEffectSizeOptions}.
+ *
  * @example
  * ```ts
  * const data = { y: [2.1, 3.9, 6.2, 7.8, 10.1, 11.8], g: ["a", "a", "b", "b", "c", "c"] };
@@ -610,6 +624,9 @@ export function omegaSquared(model: AnovaEffectSizeModel, options: AnovaEffectSi
 /**
  * Epsilon squared of the terms of an analysis-of-variance table, also of repeated-measures designs (see
  * {@link etaSquared}). Equivalent to `effectsize::epsilon_squared()` in R.
+ *
+ * @param model ANOVA table or supported ANOVA fit / summary; see {@link AnovaEffectSizeModel}.
+ * @param options See {@link AnovaEffectSizeOptions}.
  *
  * @example
  * ```ts
