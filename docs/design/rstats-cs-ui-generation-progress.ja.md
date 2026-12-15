@@ -1011,3 +1011,17 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the latest UI metadata workflow and inspect its generated missing-help counts, including overload-level coverage for all recent batches.
 2. Review high-use analysis gaps remaining in the generated report. Prefer public fit, prediction, and statistical-test entry points; exclude internal helpers and avoid generic speculative text.
 3. Preserve the separate public API inventory gate and keep `main`, PRs, and merges untouched.
+
+
+## 2026-12-15 — power analysis and conventional effect-size help
+
+- `src/htest/power.ts`: documented the options contract for `powerTTest`, `powerPropTest`, and `powerAnovaTest`, including the solve-for-one-quantity usage already described by their option interfaces.
+- `src/htest/pwr.ts`: documented the options inputs for the pwr-style power functions (`pwrTTest`, `pwrT2nTest`, `pwr2pTest`, `pwrPTest`, `pwrNormTest`, `pwr2p2nTest`, `pwrRTest`, `pwrChisqTest`, `pwrAnovaTest`, `pwrF2Test)); documented the test / size overloads of `cohenES` and the numeric inputs of `esH`, `esW1`, and `esW2`.
+- Commits: `7d30ca8`, `c0af369`, `3334091`. Documentation-only; no power calculations or public APIs changed.
+- These changes are awaiting the latest metadata workflow. The prior verified baseline remains 1,262 controls without help overall / 1,085 analysis controls until a fresh completed run reports otherwise.
+
+### 次の段階
+
+1. Verify the newest UI metadata workflow after the model, meta-analysis, and power-help commits; compare the total and analysis-role missing-help counts and inspect any diagnostics.
+2. Continue the next high-use analysis gaps only where the existing public API and option types provide enough information for accurate parameter help.
+3. Keep CI coverage gates unchanged; no `main`, PR, or merge operations.
