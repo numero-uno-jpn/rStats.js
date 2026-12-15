@@ -331,15 +331,37 @@ export function terasvirtaTest(x: readonly number[], options: { lag?: number; ty
 }
 
 /**
+ * Options for White's neural-network test of neglected nonlinearity.
+ */
+interface WhiteTestOptions {
+  /** Number of autoregressive lags included in the null model. */
+  lag?: number;
+  /** Number of principal components of the hidden-unit outputs retained in the auxiliary model. */
+  qstar?: number;
+  /** Number of logistic hidden units generated for the auxiliary model. */
+  q?: number;
+  /** Width of the uniform interval used to initialize hidden-unit weights. */
+  range?: number;
+  /** Reference statistic: chi-squared or F. */
+  type?: "Chisq" | "F";
+  /** Whether the input series is centered and standardized before constructing the test. */
+  scale?: boolean;
+  /** Optional seed for reproducible hidden-unit weights. */
+  seed?: number;
+}
+
+/**
  * White's neural network test for neglected nonlinearity (tseries' `white.test()`): q logistic hidden units with
  * weights runif((lag + 1) q, -range/2, range/2) (by columns, the first row on the constant), their principal components
  * 2..qstar + 1 (standardised), then the statistic as {@link terasvirtaTest} (log 15). The weights come from rStats.js's
  * R-compatible generator: with `seed` (R's `set.seed`) the value equals R's; without, the current stream is used.
  * Equivalent to `tseries::white.test()` in R.
  *
+ * @param x Time-series observations tested for neglected nonlinear structure.
+ * @param options Lag order, hidden-unit and principal-component counts, weight initialization range, statistic type, scaling, and optional random seed.
  * @category Time series
  */
-export function whiteTest(x: readonly number[], options: { lag?: number; qstar?: number; q?: number; range?: number; type?: "Chisq" | "F"; scale?: boolean; seed?: number } = {}): TseriesTest {
+export function whiteTest(x: readonly number[], options: WhiteTestOptions = {}): TseriesTest {
   checkOptions(options, WHITE_TEST_KEYS, "whiteTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   let y = finite(x, "whiteTest"); if (options.scale ?? true) y = standardise(centred(y)); const lag = options.lag ?? 1; const q = options.q ?? 10; const qstar = options.qstar ?? 2; const range = options.range ?? 4;
