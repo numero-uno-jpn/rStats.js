@@ -156,6 +156,8 @@ export interface StlResult {
  * robustness weights use the true median of |remainder| (R takes a wrong order statistic for some even-length series:
  * R bug 19370, see the documentation's departures from R).
  *
+ * @param x Numeric seasonal time series to decompose.
+ * @param options See {@link StlOptions}.
  * @category Time series
  */
 export function stl(x: readonly number[], options: StlOptions): StlResult {
