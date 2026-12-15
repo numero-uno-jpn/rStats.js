@@ -427,8 +427,8 @@ const inadmissibleWarning = (rho: number): string => `inadmissible correlation s
  * alone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers
  * stop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.
  *
- * @param table - A contingency table (array of rows of counts).
- * @param options - `ML` and `stdErr` (see {@link PolycorOptions}).
+ * @param table A contingency table (array of rows of counts).
+ * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.
  *
  * @example
  * ```ts
@@ -443,9 +443,9 @@ export function polychor(table: readonly (readonly number[])[], options?: Polyco
 /**
  * Polychoric correlation of two ordinal variables given as vectors of category codes (see the table form).
  *
- * @param x - Categories of the first variable.
- * @param y - Categories of the second variable, the same length.
- * @param options - `ML` and `stdErr` (see {@link PolycorOptions}).
+ * @param x Category codes of the first ordinal variable.
+ * @param y Category codes of the second ordinal variable, with the same length as `x`.
+ * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood and `stdErr` adds uncertainty estimates.
  */
 export function polychor(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true }): PolychorStdErrResult;
 export function polychor(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult;
