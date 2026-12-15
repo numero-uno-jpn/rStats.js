@@ -1580,6 +1580,16 @@
    "area": "tests",
    "en": "varRoc's Obuchowski variance and powerRocTest's Obuchowski variances added the A-B covariance term that Obuchowski and McClish's equation 4 leaves out on purpose (for conservative sample sizes), so they differed from the paper and pROC (powers too high, sample sizes too small for a full AUC); now equation 4, as R",
    "ja": "varRoc の Obuchowski の分散と powerRocTest の Obuchowski の分散が、Obuchowski と McClish の式 4 が (保守的な標本サイズのため) 意図して外す A-B の共分散の項を入れていて、論文と pROC と違った (全体の AUC で検出力が高すぎ、標本サイズが小さすぎた)。今は式 4 で R と同じ"
+  },
+  {
+   "id": "SI1",
+   "since": "0.8.0",
+   "fixed": "1.45.0",
+   "severity": "low",
+   "foundBy": "user",
+   "area": "distributions",
+   "en": "sampleInt without weights and without replacement allocated its output before the check of n < 2^31, so a size of 2^32 or more failed with the engine's \"Invalid array length\" instead of rStats.js's message; the error is now the documented one (no draws, no other change)",
+   "ja": "sampleInt の重みなし・非復元の経路が、n < 2^31 の検査より前に出力の配列を確保していて、抽出数 2^32 以上ではエンジンの \"Invalid array length\" が先に出て rStats.js のエラーの文にならなかった。今は文書どおりのエラー (乱数は引かず、ほかの変化はない)"
   }
  ]
 }

@@ -7,6 +7,15 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.45.0 - Unreleased
+
+### Fixed
+
+- `sampleInt` (and `sample`) without weights and without replacement: a size of 2^32 or more now fails with rStats.js's
+  message "n must be less than 2^31 to sample without replacement with size above n / 2"; the output was allocated
+  before that check, so the engine's "Invalid array length" came first. No draw is taken before the error, and every
+  other sample is the same as before (reliability/bugs.json SI1).
+
 ## 1.44.7 - 2026-12-15
 
 A debugging release: no new functions. Obuchowski's variance of a ROC curve (`varRoc` with `method: "obuchowski"`, and

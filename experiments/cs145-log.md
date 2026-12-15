@@ -60,3 +60,12 @@
 - 残り・要確認: TSDoc と実装の既定値が違う 4 関数 (escalc add、forwardsolve upperTri、kappa norm、survregPredict type: 実装を
   採用)、型に合わない既定値 8 件 (null の番兵・tmerge tstart の "default 0" など、pending)。tTest の formula の overload の
   paired は手書きで意図的に外してあり drift の警告が 1 件出続ける。結果の fields (587) は抽出していない。Node 22 では未実行。
+
+## 2026-12-15 (セッション 83) — sampleInt の確保の順 (SI1)
+
+- ユーザーの別マシン (rStats-Studio 開発用) の未 push のコミット bb533c99 の指摘 (ブランチ keep/sampleInt-alloc、こちらには
+  取り込まず書き直した、ユーザーの了承)。sampleInt1 の重みなし・非復元で `new Array(k)` が n < 2^31 の検査より前にあり、
+  k ≥ 2^32 (`sampleInt(2**32)`、`sampleInt(2**33, { size: 2**32 + 1 })`) で V8 の "Invalid array length" が先に出た。
+  2^31 ≤ k < 2^32 は sparse な配列で通り、正しいエラーだった。値と乱数は不変 (修正前の main と同じ抽出を試験で確認)。
+- 修正: 復元の経路は自分で確保、非復元は検査の後で確保。試験 test/sampleIntAlloc145.test.ts (修正前で 2 件落ちることを確認)。
+  CHANGELOG 1.45.0、台帳 SI1 (since 0.8.0 = 検査が入った版)。1.44.8 は出さず 1.45.0 に入れる (ユーザーの了承)。
