@@ -90,15 +90,23 @@ function compareOrderedValues(
   right: unknown,
   operator: ">" | ">=" | "<" | "<=",
 ): boolean {
-  if (typeof left !== typeof right || (typeof left !== "number" && typeof left !== "string")) {
-    throw new TypeError("Ordered UI condition comparisons require two values of the same number or string type.");
+  if (typeof left === "number" && typeof right === "number") {
+    switch (operator) {
+      case ">": return left > right;
+      case ">=": return left >= right;
+      case "<": return left < right;
+      case "<=": return left <= right;
+    }
   }
-  switch (operator) {
-    case ">": return left > right;
-    case ">=": return left >= right;
-    case "<": return left < right;
-    case "<=": return left <= right;
+  if (typeof left === "string" && typeof right === "string") {
+    switch (operator) {
+      case ">": return left > right;
+      case ">=": return left >= right;
+      case "<": return left < right;
+      case "<=": return left <= right;
+    }
   }
+  throw new TypeError("Ordered UI condition comparisons require two values of the same number or string type.");
 }
 
 export function evaluateUiCondition(
