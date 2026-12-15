@@ -297,6 +297,13 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
  */
 export function lda(x: VectorOrMatrix, grouping: readonly GroupLabel[], options?: LdaOptions & { CV?: false }): LdaFit;
 /** Leave-one-out cross-validation result overload. */
+/**
+ * Leave-one-out cross-validation result overload.
+ *
+ * @param x Predictor matrix or vector-or-matrix input.
+ * @param grouping Class label for each observation.
+ * @param options See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.
+ */
 export function lda(x: VectorOrMatrix, grouping: readonly GroupLabel[], options: LdaOptions & { CV: true }): LdaCVResult;
 /**
  * Linear discriminant analysis from a formula, e.g. `"class ~ x1 + x2"` or `"class ~ ."`.
@@ -306,6 +313,13 @@ export function lda(x: VectorOrMatrix, grouping: readonly GroupLabel[], options:
  * @param options Prior probabilities, tolerance, and leave-one-out CV.
  */
 export function lda(formula: string, data: DataFrame, options?: LdaOptions & { CV?: false }): LdaFit;
+/**
+ * Formula-input leave-one-out cross-validation result overload.
+ *
+ * @param formula Formula with the class variable on the left and predictors on the right.
+ * @param data Data frame containing the class and predictor variables.
+ * @param options See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.
+ */
 export function lda(formula: string, data: DataFrame, options: LdaOptions & { CV: true }): LdaCVResult;
 export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] | DataFrame, options: LdaOptions = {}): LdaFit | LdaCVResult {
   checkOptions(options, LDA_KEYS, "lda"); // generated: option-keys.mjs
