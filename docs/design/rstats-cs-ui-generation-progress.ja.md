@@ -1339,3 +1339,10 @@ main への統合、merge、PR 作成は行わない。
 - src/models/rq.ts: added overload-specific parameter help for the simple, joint, and reduced-model rqAnova forms.
 - src/htest/multipleComparisons.ts: documented response, group, and option inputs for dunnTest, dunnettTest, and kwManyOneDunnTest.
 - Commits: cfe5a55, 53b95c6, ae374f3, 01a7978, a77bc0a, 13c7262, a68654c. No model fitting, coefficient extraction, or multiple-comparison calculations changed. CI / metadata counts pending.
+
+
+## 2026-12-15 — CI verification: random/QCC and Kalman/ARMA inputs
+
+- UI metadata run 49445263771 passed on 3219bdc (artifact 16835625759): 824 controls without help overall and 647 analysis-role controls, down from 854 / 677.
+- The run includes random-generator and QCC inputs plus Kalman forecast, smoothing, likelihood, ARIMA state-space construction, ARIMA simulation, ACF/PACF, and ARMA-to-MA help.
+- TypeScript typecheck, 69 UI tests, locale and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interactions all passed.
