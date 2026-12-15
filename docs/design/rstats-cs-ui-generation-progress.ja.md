@@ -1225,3 +1225,10 @@ main への統合、merge、PR 作成は行わない。
 
 - src/models/glmNb.ts: separated fitted-GLM and vector-input TSDoc for thetaMl, thetaMd, and thetaMm. The fitted-model overloads now describe the fit object; data overloads document y, mu, residual degrees of freedom where applicable, and ThetaOptions.
 - Commit: 425d55e. Estimation algorithms and overload signatures were not changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — conditional logistic and polychoric input help
+
+- src/models/clogit.ts: documented binary outcome, covariate matrix, matched-set labels, and ClogitOptions.
+- src/htest/polycor.ts: clarified table and vector overload parameter descriptions and the PolycorOptions behavior, avoiding dash-style @param labels that were not reflected in the generated help-gap report.
+- Commits: e80efa4, c7d8e22. No likelihood or correlation computations changed. CI / metadata counts are pending.
