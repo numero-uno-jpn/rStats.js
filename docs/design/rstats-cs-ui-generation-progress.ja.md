@@ -1595,3 +1595,8 @@ main への統合、merge、PR 作成は行わない。
 - The emmeans sample now uses the shared exported adapter; no statistical function or public API changed.
 - Commits: `c1826089d21f3a4b4d3e7245807d17488b5a689a` (extract), `88e89f89603c9036b3ec54afbe8d165d2a5dc219` (sample wiring), `9c2402bddf5e54320e12d429aacfb9e9fedbf895` (tests).
 - Tests and TypeScript checks are unexecuted; no Actions run was started because the free quota is exhausted.
+
+
+- Expanded generated-definition invocation coverage for emmeans beyond mixed models: the UI integration test now fits real `lm`, binomial `glm`, and `manova` objects, routes each through the same generated `emmeans(object, specs)` definition, and checks the resulting `emmSummary` schema and finite numeric estimates. The existing LMM case remains and now also exercises `emmSummary`.
+- This covers five practical fit families across the UI invocation tests when combined with the existing LMM / GLMM browser fixture; it does not yet establish invocation coverage for every kind in the emmeans allowlist (ordinal and survival fits remain).
+- Commit: `94260e57103b547a42a48eb842b62ac9d9e84c19`. Tests remain unexecuted due the exhausted Actions quota; no workflow was triggered.
