@@ -547,6 +547,9 @@ function normalizeSeasonal(opt: ArimaOptions): { P: number; D: number; Q: number
  * Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's
  * `arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.
  *
+ * @param xIn Numeric time series; missing observations are represented by `NaN`.
+ * @param options See {@link ArimaOptions}.
+ *
  * @example
  * ```ts
  * // R's lh (48 luteinizing hormone measurements)
@@ -904,6 +907,9 @@ export interface PredictArimaResult {
  * R's `predict.Arima()`.
  *
  * @category Time series
+ * @param fit An ARIMA fit returned by {@link arima}.
+ * @param nAhead Number of steps to forecast (default `1`).
+ * @param options `newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.
  */
 export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: readonly (readonly number[])[]; sigma2?: number } = {}): PredictArimaResult {
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
