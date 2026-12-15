@@ -3,6 +3,8 @@ import { mean } from "../src/descriptive/basic.js";
 import { tTest } from "../src/htest/tTest.js";
 import { pnorm } from "../src/distributions/normal.js";
 import { glm } from "../src/models/glm.js";
+import { lm } from "../src/index.js";
+import { manova } from "../src/entries/multivariate.js";
 import { princomp, princompPredict } from "../src/multivariate/princomp.js";
 import { lmer } from "../src/models/lmer.js";
 import { emmeans, emmSummary } from "../src/models/emmeans.js";
@@ -501,6 +503,36 @@ describe("framework-neutral UI metadata", () => {
     if (marginalMeans.ok) {
       expect(marginalMeans.value).toEqual(emmeans(fitted.value, "treatment"));
       const summary = emmSummary(marginalMeans.value);
+      expect(summary.columns.length).toBeGreaterThan(0);
+      expect(Object.values(summary.data).flat().some((value) =>
+        typeof value === "number" && Number.isFinite(value))).toBe(true);
+    }
+  });
+
+  it("passes linear, generalized-linear, and multivariate fits through generated emmeans invocation", () => {
+    const data = {
+      G: ["g1", "g1", "g1", "g1", "g1", "g1",
+        "g2", "g2", "g2", "g2", "g2", "g2",
+        "g3", "g3", "g3", "g3", "g3", "g3"],
+      y: [5.1, 6.3, 6.9, 7.4, 6.2, 7.0, 8.8, 7.3, 6.1, 8.7, 8.9, 8.0, 11.2, 8.6, 10.4, 9.1, 10.9, 9.7],
+      y2: [3.2, 4.1, 2.8, 5.0, 4.4, 3.9, 6.1, 5.2, 4.0, 6.3, 5.8, 5.5, 7.1, 7.9, 6.0, 7.4, 6.6, 8.2],
+      yb: [0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+    };
+    const fits = [
+      lm("y ~ G", data),
+      glm("yb ~ G", data, { family: "binomial" }),
+      manova("cbind(y, y2) ~ G", data),
+    ];
+    const definition = resolveUiDefinition(manifest, "emmeans", "fit-specs");
+
+    for (const fit of fits) {
+      const result = invokeUiFunction(emmeans, definition, {
+        object: fit,
+        specs: "G",
+      });
+      expect(result.ok).toBe(true);
+      if (!result.ok) continue;
+      const summary = emmSummary(result.value);
       expect(summary.columns.length).toBeGreaterThan(0);
       expect(Object.values(summary.data).flat().some((value) =>
         typeof value === "number" && Number.isFinite(value))).toBe(true);
