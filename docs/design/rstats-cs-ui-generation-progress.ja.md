@@ -1305,3 +1305,10 @@ main への統合、merge、PR 作成は行わない。
 
 - UI metadata run 49444399922 passed on 9d8b6f9 (artifact 16834483680): 869 controls without help overall and 692 analysis-role controls, down from 872 / 695.
 - poTest, jarqueBeraTest, and runsTest parameter help passed typecheck, 69 UI tests, metadata/schema validation, package checks, generated sample build, and Chromium LMM / GLMM interactions.
+
+
+## 2026-12-15 — Kalman and ARMA tool input help
+
+- src/timeseries/kalman.ts: documented nAhead, state-space model, update, observed series, and smoothing-iteration inputs for kalmanForecast, kalmanSmooth, and makeArima.
+- src/timeseries/armaTools.ts: documented model, sample length, AR/MA coefficients, lag horizon, and option contracts for arimaSim, armaAcf, and armaToMa.
+- Commits: c3c4e9a, 389862e. No state-space or ARMA calculations changed. CI / metadata counts pending.
