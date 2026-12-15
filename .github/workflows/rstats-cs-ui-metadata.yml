@@ -26,7 +26,7 @@ jobs:
       - name: TypeScript type check
         run: npm run typecheck
       - name: Test UI runtime and package area wiring
-        run: npx vitest run test/ui.test.ts test/ui-i18n.test.ts test/areas.test.ts test/ui-adapters.test.ts
+        run: npx vitest run test/ui.test.ts test/ui-i18n.test.ts test/areas.test.ts test/ui-adapters.test.ts test/ui-mixed-integration.test.ts
       - name: Validate localization resources
         run: npm run spec:ui-locales
       - name: Extract API metadata, validate definitions, and report UI metadata gaps
