@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1474 件 (箇条書き 1032、表の行 442)、報告 78 件。
+項目 1474 件 (箇条書き 1032、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -273,16 +273,16 @@
 |---|---|---|---|---|---|---|
 | [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | 受理・議論中 | 2026-11-27 |  | D0799 |
 | [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | 送付済み | 2026-11-27 | 2026-12-01 | D0800 |
-| [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | 受理・議論中 | 2026-11-29 | 2026-12-01 | D0845 |
-| R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 送付済み | 2026-11-29 | 2026-12-01 | D0866 |
-| R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 送付済み | 2026-11-30 | 2026-12-01 | D0890 |
-| R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | 送付済み | 2026-11-27 | 2026-12-01 | D0804 |
+| [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | 修正済み | 2026-11-29 | 2026-12-04 | D0845 |
+| R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 送付済み | 2026-11-29 | 2026-12-09 | D0866 |
+| R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 送付済み | 2026-11-30 | 2026-12-09 | D0890 |
+| R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | 送付済み | 2026-11-27 | 2026-12-09 | D0804 |
 | R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 取り下げ |  | 2026-12-01 | D0804 |
 | [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | 修正済み | 2026-11-27 | 2026-12-01 | D0801 |
 | R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-01 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
 | [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | 送付済み | 2026-12-01 | 2026-12-01 | D0574 |
-| R012 | MASS | predict.polr ignores the offset of newdata | 文案あり |  | 2026-12-01 |  |
+| R012 | MASS | predict.polr ignores the offset of newdata | 送付済み | 2026-11-20 | 2026-12-09 |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 取り下げ |  | 2026-12-01 | D0803 |
 | R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-01 | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
@@ -291,7 +291,7 @@
 | [R018](https://bugs.r-project.org/show_bug.cgi?id=19404) | R (stats) | wilcox.test: exact conditional interval with ties reports conf.level 1 when a limit is the smallest or largest difference | 送付済み | 2026-12-06 | 2026-12-12 | D0079 |
 | R019 | R (stats) | mcnemar.test (continuity correction): With fractional counts whose discordant cells differ by less than 1 | 取り下げ |  | 2026-11-30 | D0081 |
 | R020 | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by): Tied p-values are ranked in the order of the comparisons | 文案あり |  | 2026-11-30 | D0086 |
-| [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | 送付済み | 2026-12-06 | 2026-11-30 | D0087 |
+| [R021](https://bugs.r-project.org/show_bug.cgi?id=19403) | R (stats) | binomial glm with large prior weights reports converged = TRUE at coefficients of 1e15 (no separation): the default start depends on the weights | 送付済み | 2026-12-06 | 2026-12-06 | D0087 |
 | [R022](https://bugs.r-project.org/show_bug.cgi?id=16008) | R (stats) | gaussian()$aic with prior weights 0: The gaussian family's aic takes log | 取り下げ |  | 2026-11-30 | D0101 |
 | R023 | R (stats) | residuals.glm (type = "deviance") without residual df: The deviance residuals are 0 for every row when there are no resi | 文案あり |  | 2026-11-30 | D0102 |
 | R024 | R (stats) | optim(method = "CG") (cgmin): cgmin overwrites the start's value with the accepted one before fitting the parabola | 文案あり |  | 2026-11-30 | D0106 |
@@ -313,7 +313,7 @@
 | R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 取り下げ |  | 2026-12-01 | D0805 |
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | 文案あり |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 文案あり |  | 2026-12-01 | D0805 |
-| [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 受理・議論中 | 2026-11-09 | 2026-12-01 | D0061 |
+| [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 修正済み | 2026-11-09 | 2026-12-07 | D0061 |
 | [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | 修正済み | 2026-11-27 | 2026-12-01 | D0801 |
 | R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | 文案あり |  |  | D0893 |
 | R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | 文案あり |  |  | D0898 |
@@ -339,7 +339,7 @@
 | R066 | forecast | tsoutliers: the first pass is not monotone with adjacent outliers | 取り下げ |  |  |  |
 | R067 | TOSTER | boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location) | 候補 |  |  | D1082 |
 | [R068](https://bugs.r-project.org/show_bug.cgi?id=19401) | R (stats) | kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow | 送付済み | 2026-12-06 |  | D1199 |
-| [R069](https://bugs.r-project.org/show_bug.cgi?id=19402) | R (splines) | splines: predict() of a periodicSpline with deriv = -1 crashes R | 送付済み | 2026-12-06 |  | D1224 |
+| [R069](https://bugs.r-project.org/show_bug.cgi?id=19402) | R (splines) | splines: predict() of a periodicSpline with deriv = -1 crashes R | 修正済み | 2026-12-06 | 2026-12-07 | D1224 |
 | R070 | e1071 | bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults) | 文案あり |  |  | D1400 |
 | R071 | MASS | theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning | 文案あり |  |  | D1406 |
 | R072 | MASS | theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit | 文案あり |  |  | D1407 |
@@ -349,6 +349,7 @@
 | R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | 文案あり |  |  | D1449 |
 | R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | 文案あり |  |  | D1219 |
 | R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  |  | D1472 |
+| [R079](https://github.com/therneau/survival/issues/353) | survival | coxph: Wald test silently drops a covariate measured in large units, but still reports df = k | 送付済み | 2026-11-15 | 2026-12-09 | D0274 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -482,14 +483,14 @@
 
 - R001 acknowledged: check whether it is fixed (R (stats): Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models)
 - R002 sent 2026-11-27: check for an answer (R (stats): Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls)
-- R003 acknowledged: check whether it is fixed (emmeans: mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics)
+- R003 fixed in emmeans development version (GitHub main, merged 2026-12-01); not on CRAN: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R004 sent 2026-11-29: check for an answer (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
 - R005 sent 2026-11-30: check for an answer (pROC: var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)))
 - R006 sent 2026-11-27: check for an answer (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
 - R008 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models": update rStats.js's documents and fixtures if they depend on the old behaviour
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 sent 2026-12-01: check for an answer (R (stats): The third derivative divides by h once instead of h^2)
-- R012 draft: decide whether to send (MASS: predict.polr ignores the offset of newdata)
+- R012 sent 2026-11-20: check for an answer (MASS: predict.polr ignores the offset of newdata)
 - R015 draft: decide whether to send (DescTools: JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6)
 - R016 draft: decide whether to send (epiR: epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate)
 - R017 draft: decide whether to send (Exact: exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity)
@@ -511,7 +512,7 @@
 - R039 draft: decide whether to send (exact2x2: power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power)
 - R041 draft: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
-- R043 acknowledged: check whether it is fixed (R (stats): fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance)
+- R043 fixed in R-devel (Bug 19293 closed 2026-12-07); not yet in a release: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R044 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models": update rStats.js's documents and fixtures if they depend on the old behaviour
 - R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
 - R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
@@ -536,7 +537,7 @@
 - R065 draft: decide whether to send (R (stats4): stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error))
 - R067 candidate: decide whether to send (TOSTER: boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location))
 - R068 sent 2026-12-06: check for an answer (R (stats): kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow)
-- R069 sent 2026-12-06: check for an answer (R (splines): splines: predict() of a periodicSpline with deriv = -1 crashes R)
+- R069 fixed in R-devel svn r91041 (2026-12-07); backport to R-patched planned: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R070 draft: decide whether to send (e1071: bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults))
 - R071 draft: decide whether to send (MASS: theta.ml() keeps Newton steps that leave the maximum of the likelihood and returns far from it without a warning)
 - R072 draft: decide whether to send (MASS: theta.ml(), theta.md() and theta.mm() ignore the prior weights of a weighted glm fit)
@@ -546,6 +547,7 @@
 - R076 draft: decide whether to send (MASS: lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays)
 - R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
 - R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
+- R079 sent 2026-11-15: check for an answer (survival: coxph: Wald test silently drops a covariate measured in large units, but still reports df = k)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v

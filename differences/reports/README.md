@@ -2,14 +2,13 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (49)
+## draft (48)
 
 a draft exists; not sent
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R010](R010.md) | R (stats) | ansari.test | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0242, D0244 |
-| [R012](R012.md) | MASS | predict.polr | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  |  |
 | [R015](R015.md) | DescTools | JonckheereTerpstraTest | GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell) |  | D0262, D0263 |
 | [R016](R016.md) | epiR | epi.2by2 (OR.strata.score) | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0068 |
 | [R017](R017.md) | Exact | exact.test(method = "boschloo"), two-sided "square" | e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION) |  | D0071 |
@@ -66,7 +65,7 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (11)
+## sent (12)
 
 sent; no answer yet
 
@@ -77,31 +76,33 @@ sent; no answer yet
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
+| [R012](R012.md) | MASS | predict.polr | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) | 2026-11-20 |  |
 | [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0079 |
 | [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
-| [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
+| [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
-## acknowledged (3)
+## acknowledged (1)
 
 the maintainer answered and accepts it, or it is under discussion
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R001](R001.md) | R (stats) | predict.HoltWinters | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0799 |
-| [R003](R003.md) | emmeans | mvt adjustment of equivalence tests | GitHub issues: https://github.com/rvlenth/emmeans/issues | 2026-11-29 | D0845 |
-| [R043](R043.md) | R (stats) | fisher.test (2 x 2): conditional MLE and confidence limits | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-09 | D0061 |
 
-## fixed (2)
+## fixed (5)
 
 fixed in R or the package (record the version)
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
+| [R003](R003.md) | emmeans | mvt adjustment of equivalence tests | GitHub issues: https://github.com/rvlenth/emmeans/issues | 2026-11-29 | D0845 |
 | [R008](R008.md) | forecast | forecast.ets: the damping of class 3 models (ETS(M,Ad,M)) |  | 2026-11-27 | D0801 |
+| [R043](R043.md) | R (stats) | fisher.test (2 x 2): conditional MLE and confidence limits | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-09 | D0061 |
 | [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
+| [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
 
 ## withdrawn (12)
 
