@@ -983,3 +983,18 @@ main への統合、merge、PR 作成は行わない。
 1. Allow the latest documentation commit's UI metadata workflow to complete; inspect its TypeScript, tests, metadata generation, and package checks, and compare the new missing-help counts.
 2. Review the remaining high-use hypothesis-test and model-fitting functions for genuinely undocumented overload parameters; use existing interface / implementation contracts rather than parameter-name guesses.
 3. Continue incremental help batches and checkpoint each batch. Keep `main`, PRs, and merges untouched.
+
+
+## 2026-12-15 — effect sizes and model / time-series parameter help
+
+- `src/htest/effectSize.ts`: added input documentation for `cohensD`, `hedgesG`, `etaSquared`, `omegaSquared`, and `epsilonSquared`, referencing the existing option and model types. The ANOVA model description is explicitly linked to `AnovaEffectSizeModel`; no accepted input types changed.
+- Linear / generalized linear models: documented the options argument for both `lm` and `glm` formula and matrix overloads; documented fit / options inputs for `glmSummary`, both `glmResiduals` overloads, `glmHatvalues`, and `glmCooksDistance`.
+- Survival / time series: documented the options argument for formula `coxph`; documented series and options for `arima` and `ets`, plus fit, horizon, and forecast overrides for `predictArima`.
+- Commits: `eecf1c4` (effect sizes), `ee34829` (lm), `02a01e5` (glm), `4b03f94` (coxph), `a45cca1` (ARIMA), `68396ca` (ETS).
+- TSDoc-only; no function bodies, signatures, defaults, or statistical behavior changed. These commits are awaiting a completed UI metadata workflow and refreshed missing-help counts.
+
+### 次の段階
+
+1. Verify the latest UI metadata workflow (including typecheck, tests, metadata/schema validation, package checks, and sample build) and read the generated missing-help totals.
+2. Inspect the next high-use model / meta-analysis parameter-help gaps, paying particular attention to overloads and consumer result types. Do not add help to internal helpers or infer option meaning from names.
+3. Continue in small, documented batches; keep the independent public API coverage gate unchanged and do not touch `main`, create PRs, or merge.
