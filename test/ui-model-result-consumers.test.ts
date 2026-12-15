@@ -38,6 +38,8 @@ describe("broad model-result consumer allowlists", () => {
     expect(NA_RESID_FIT_KINDS).toContain("betareg");
     expect(NA_RESID_FIT_KINDS).toContain("multinom");
     expect(NA_RESID_FIT_KINDS).toContain("glmnet");
+    expect(NA_RESID_FIT_KINDS).not.toContain("cuminc");
+    expect(NA_RESID_FIT_KINDS).not.toContain("forecastArima");
     expect(NA_RESID_FIT_KINDS).not.toContain("emmGrid");
     expect(NA_RESID_FIT_KINDS).not.toContain("emmprep");
     expect(NA_RESID_FIT_KINDS).not.toContain("roc");
