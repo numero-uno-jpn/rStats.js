@@ -145,9 +145,11 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
  * series plus the last cycle of the seasonal component, back-transformed with the fit's lambda.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param fit An STL decomposition with a fitted seasonal-adjusted model, returned by {@link stlm}.
+ * @param options See {@link ForecastStlmOptions}.
  * @category Time series
  */
-export function forecastStlm(fit: StlmResult, options: { h?: number; level?: readonly number[] } = {}): ForecastOutput {
+export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {}): ForecastOutput {
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = fit.frequency; const h = options.h ?? 2 * m; const level = [...(options.level ?? [80, 95])];
