@@ -454,7 +454,39 @@ export interface MstlResult {
  *
  * @category Time series
  */
-export function mstl(x: readonly number[], options: { frequency?: number; sWindow?: number | "periodic"; robust?: boolean } = {}): MstlResult {
+/** Options of {@link mstl}. */
+interface MstlOptions {
+  /** Seasonal period. Default 1 (no seasonal component). */
+  frequency?: number;
+  /** Seasonal LOESS window, or "periodic" for a fixed seasonal pattern. */
+  sWindow?: number | "periodic";
+  /** Use robust STL fitting. Default false. */
+  robust?: boolean;
+}
+
+/** Options of {@link nsdiffs}. */
+interface NsdiffsOptions {
+  /** Seasonal period; required and must exceed 1 for seasonal differencing. */
+  frequency: number;
+  /** Seasonal differencing test: seasonal strength (default "seas") or OCSB. */
+  test?: "seas" | "ocsb";
+  /** Maximum number of seasonal differences. Default 1. */
+  maxD?: number;
+}
+
+/** Options of {@link ocsbTest}. */
+interface OcsbTestOptions {
+  /** Seasonal period; required and must exceed 1. */
+  frequency: number;
+  /** Maximum autoregressive lag considered. Default 0. */
+  maxlag?: number;
+  /** Lag selection: fixed (default), AIC, BIC or AICc. * @param x Numeric time series to decompose.
+ * @param options See {@link MstlOptions}.
+ */
+  lagMethod?: "fixed" | "AIC" | "BIC" | "AICc";
+}
+
+export function mstl(x: readonly number[], options: MstlOptions = {}): MstlResult {
   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // forecast's errors (experiments/check1351-p2f-decomp-probe1.txt): a frequency of 0 or below (R's ts()), fewer than
@@ -519,9 +551,11 @@ function nearlyConstant(x: readonly number[]): boolean {
  * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
  * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
  *
+ * @param x Numeric seasonal time series.
+ * @param options See {@link NsdiffsOptions}.
  * @category Time series
  */
-export function nsdiffs(x: readonly number[], options: { frequency: number; test?: "seas" | "ocsb"; maxD?: number }): number {
+export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
   checkOptions(options, NSDIFFS_KEYS, "nsdiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency; const maxD = options.maxD ?? 1; const test = options.test ?? "seas";
@@ -618,11 +652,13 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number, 
  * L = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's
  * decision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.
  *
+ * @param x Numeric seasonal time series tested for a seasonal unit root.
+ * @param options See {@link OcsbTestOptions}.
  * @category Time series
  */
 export function ocsbTest(
   x: readonly number[],
-  options: { frequency: number; maxlag?: number; lagMethod?: "fixed" | "AIC" | "BIC" | "AICc" },
+  options: OcsbTestOptions,
 ): {
   /** The test statistic. */
   statistic: number;
