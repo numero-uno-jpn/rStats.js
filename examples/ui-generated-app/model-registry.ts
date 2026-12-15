@@ -1,5 +1,5 @@
 /**
- * Application-owned registry for live fitted objects that can feed emmeans.
+ * Application-owned registry for typed statistical results and consumer-specific UI pickers. Original object identity is preserved.
  *
  * Values are deliberately kept as object references: fitted models may contain
  * non-serializable state and must not be cloned or JSON-encoded.
@@ -43,7 +43,7 @@ export const NA_RESID_FIT_KINDS = [
   ...EMMEANS_FIT_KINDS,
   "ar", "arima", "betareg", "btm", "crr", "ets",
   "free1way", "gee", "glmnet", "hclust", "holtWinters", "lda", "loglm",
-  "loess", "mle", "multinom", "naiveBayes", "netmeta", "nls", "ppr",
+  "loess", "mle", "multinom", "mstl", "naiveBayes", "netmeta", "nls", "ppr",
   "prcomp", "princomp", "rlm", "rma", "rmaMh", "rmaMv", "rq",
   "smoothSpline", "stlm", "structTS", "survfit", "survreg", "tobit",
 ] as const satisfies readonly AppModelResultKind[];
@@ -54,7 +54,7 @@ export const NA_RESID_CONSUMER_MODEL_KINDS = {
 
 export const APP_MODEL_RESULT_KINDS = [
   ...EMMEANS_MODEL_RESULT_KINDS,
-  "ar", "arima", "betareg", "blandAltman", "btm", "crr", "cuminc", "cusum",
+  "ar", "arima", "betareg", "blandAltman", "dist", "btm", "crr", "cuminc", "cusum",
   "ets", "ewma", "forecastArima", "free1way", "gee", "glmnet", "hclust",
   "holtWinters", "lda", "loglm", "loess", "mle", "multinom", "naiveBayes",
   "netgraph", "netmeta", "nls", "ppr", "prcomp", "princomp", "qcc", "rlm",
@@ -98,6 +98,7 @@ export const MODEL_RESULT_KIND_BY_TYPE = {
   CoxphFormulaResult: "coxph",
   CoxphResult: "coxph",
   CumincResult: "cuminc",
+  DistResult: "dist",
   CusumResult: "cusum",
   NetmetaResult: "netmeta",
   HclustFit: "hclust",
@@ -116,6 +117,7 @@ export const MODEL_RESULT_KIND_BY_TYPE = {
   ManovaFit: "manova",
   MleFit: "mle",
   MultinomResult: "multinom",
+  MstlResult: "mstl",
   NaiveBayesFit: "naiveBayes",
   NetgraphInput: "netgraph",
   NlsResult: "nls",
@@ -307,4 +309,102 @@ export const ANOVA_CONSUMER_MODEL_KINDS = {
 
 export const MANOVA_CONSUMER_MODEL_KINDS = {
   manovaSummary: ["manova"],
+} as const;
+
+
+/** Beta-regression consumers use the original BetaregResult fit object. */
+export const BETAREG_CONSUMER_MODEL_KINDS = {
+  betaregSummary: ["betareg"],
+  betaregConfint: ["betareg"],
+  betaregPredict: ["betareg"],
+  betaregPredictRows: ["betareg"],
+  betaregResiduals: ["betareg"],
+  betaregResidualsRows: ["betareg"],
+} as const;
+
+/** Nonlinear least-squares consumers; the comparison overload is separate. */
+export const NLS_CONSUMER_MODEL_KINDS = {
+  nlsSummary: ["nls"],
+  nlsVcov: ["nls"],
+  nlsPredict: ["nls"],
+  nlsConfint: ["nls"],
+  nlsAnovaComparison: ["nls"],
+} as const;
+export const NLS_COMPARISON_MODEL_KINDS = ["nls"] as const;
+
+/** Multinomial logistic consumers; the array-of-fits comparison overload is separate. */
+export const MULTINOM_CONSUMER_MODEL_KINDS = {
+  multinomSummary: ["multinom"],
+  multinomVcov: ["multinom"],
+  multinomConfint: ["multinom"],
+  multinomPredict: ["multinom"],
+  multinomPredictRows: ["multinom"],
+  multinomAnovaComparison: ["multinom"],
+} as const;
+export const MULTINOM_COMPARISON_MODEL_KINDS = ["multinom"] as const;
+
+/** Robust linear-model methods accept RlmResult objects. */
+export const RLM_CONSUMER_MODEL_KINDS = {
+  rlmSummary: ["rlm"],
+  rlmVcov: ["rlm"],
+} as const;
+
+/** Quantile-regression consumers accept RqResult; rqAnova has single- and two-fit overloads. */
+export const RQ_CONSUMER_MODEL_KINDS = {
+  rqPredict: ["rq"],
+  rqSummary: ["rq"],
+  rqPredictInterval: ["rq"],
+  rqAnovaSingle: ["rq"],
+  rqAnovaComparison: ["rq"],
+} as const;
+
+/** Penalized-model coefficient and prediction methods accept either glmnet result family. */
+export const GLMNET_CONSUMER_MODEL_KINDS = {
+  glmnetCoef: ["glmnet"],
+  glmnetPredict: ["glmnet"],
+} as const;
+
+/** Meta-analysis result consumers keep inverse-variance, Mantel–Haenszel, and multivariate fits distinct. */
+export const META_MODEL_CONSUMER_MODEL_KINDS = {
+  rmaTablesOf: ["rmaMh"],
+  robustRma: ["rma", "rmaMv"],
+  rmaMvModel: ["rmaMv"],
+  rmaMvBounds: ["rmaMv"],
+  profileRmaMv: ["rmaMv"],
+  confintRmaMv: ["rmaMv"],
+  predictRmaMv: ["rmaMv"],
+} as const;
+
+/** Forecast and state-space consumers are filtered by their concrete fit result type. */
+export const TIME_SERIES_CONSUMER_MODEL_KINDS = {
+  predictAr: ["ar"],
+  predictArima: ["arima"],
+  tsdiag: ["structTS", "arima"],
+  forecastFromArima: ["forecastArima"],
+  forecastEts: ["ets"],
+  tsSmooth: ["structTS"],
+} as const;
+
+/** Clustering and ordination consumers accept their corresponding fitted result objects. */
+export const CLUSTERING_CONSUMER_MODEL_KINDS = {
+  cutree: ["hclust"],
+  ldaPredict: ["lda"],
+  princompPredict: ["princomp"],
+  princompSummary: ["princomp"],
+} as const;
+
+/** Distance-result consumers accept an already computed dissimilarity object. */
+export const DISTANCE_CONSUMER_MODEL_KINDS = {
+  hclust: ["dist"],
+  cmdscale: ["dist"],
+  isoMDS: ["dist"],
+  sammon: ["dist"],
+} as const;
+
+/** Seasonal-decomposition accessors accept an MSTL result. */
+export const MSTL_CONSUMER_MODEL_KINDS = {
+  seasonalComponent: ["mstl"],
+  trendcycle: ["mstl"],
+  remainder: ["mstl"],
+  seasadj: ["mstl"],
 } as const;

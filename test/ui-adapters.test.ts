@@ -20,6 +20,19 @@ import {
   COXME_CONSUMER_MODEL_KINDS,
   ANOVA_CONSUMER_MODEL_KINDS,
   MANOVA_CONSUMER_MODEL_KINDS,
+  BETAREG_CONSUMER_MODEL_KINDS,
+  NLS_CONSUMER_MODEL_KINDS,
+  NLS_COMPARISON_MODEL_KINDS,
+  MULTINOM_CONSUMER_MODEL_KINDS,
+  MULTINOM_COMPARISON_MODEL_KINDS,
+  RLM_CONSUMER_MODEL_KINDS,
+  RQ_CONSUMER_MODEL_KINDS,
+  GLMNET_CONSUMER_MODEL_KINDS,
+  META_MODEL_CONSUMER_MODEL_KINDS,
+  TIME_SERIES_CONSUMER_MODEL_KINDS,
+  CLUSTERING_CONSUMER_MODEL_KINDS,
+  DISTANCE_CONSUMER_MODEL_KINDS,
+  MSTL_CONSUMER_MODEL_KINDS,
   EMTRENDS_FIT_KINDS,
   REF_GRID_FIT_KINDS,
   JOINT_TESTS_OBJECT_KINDS,
@@ -736,5 +749,55 @@ describe("sample UI multi-fit result picker adapter", () => {
     expect((changed as object[])[0]).toBe(lmerFit);
     expect((changed as object[])[1]).toBe(glmerFit);
     expect((changed as object[])[2]).toBe(glmFit);
+  });
+});
+
+
+describe("extended typed model-result consumer coverage", () => {
+  it("maps the remaining regression and meta-analysis families to exact fit kinds", () => {
+    expect(BETAREG_CONSUMER_MODEL_KINDS.betaregPredictRows).toEqual(["betareg"]);
+    expect(NLS_CONSUMER_MODEL_KINDS.nlsAnovaComparison).toEqual(["nls"]);
+    expect(NLS_COMPARISON_MODEL_KINDS).toEqual(["nls"]);
+    expect(MULTINOM_CONSUMER_MODEL_KINDS.multinomPredictRows).toEqual(["multinom"]);
+    expect(MULTINOM_COMPARISON_MODEL_KINDS).toEqual(["multinom"]);
+    expect(RLM_CONSUMER_MODEL_KINDS).toEqual({ rlmSummary: ["rlm"], rlmVcov: ["rlm"] });
+    expect(RQ_CONSUMER_MODEL_KINDS.rqAnovaComparison).toEqual(["rq"]);
+    expect(GLMNET_CONSUMER_MODEL_KINDS).toEqual({
+      glmnetCoef: ["glmnet"],
+      glmnetPredict: ["glmnet"],
+    });
+    expect(META_MODEL_CONSUMER_MODEL_KINDS.robustRma).toEqual(["rma", "rmaMv"]);
+    expect(META_MODEL_CONSUMER_MODEL_KINDS.predictRmaMv).toEqual(["rmaMv"]);
+  });
+
+  it("maps time-series, clustering, distance, and decomposition results by consumer", () => {
+    expect(TIME_SERIES_CONSUMER_MODEL_KINDS.tsdiag).toEqual(["structTS", "arima"]);
+    expect(TIME_SERIES_CONSUMER_MODEL_KINDS.forecastFromArima).toEqual(["forecastArima"]);
+    expect(CLUSTERING_CONSUMER_MODEL_KINDS.cutree).toEqual(["hclust"]);
+    expect(CLUSTERING_CONSUMER_MODEL_KINDS.ldaPredict).toEqual(["lda"]);
+    expect(DISTANCE_CONSUMER_MODEL_KINDS).toEqual({
+      hclust: ["dist"],
+      cmdscale: ["dist"],
+      isoMDS: ["dist"],
+      sammon: ["dist"],
+    });
+    expect(MSTL_CONSUMER_MODEL_KINDS.seasadj).toEqual(["mstl"]);
+  });
+
+  it("resolves additional public result types and accepts the new registry kinds", () => {
+    expect(modelResultKindsFromTypeText("DistResult")).toEqual(["dist"]);
+    expect(modelResultKindsFromTypeText("MstlResult")).toEqual(["mstl"]);
+    expect(modelResultKindsFromTypeText("StructTSResult | ArimaResult")).toEqual(["structTS", "arima"]);
+    expect(modelResultKindsFromTypeText("RmaResult | RmaMvResult")).toEqual(["rma", "rmaMv"]);
+    expect((APP_MODEL_RESULT_KINDS as readonly string[])).toContain("dist");
+    expect((APP_MODEL_RESULT_KINDS as readonly string[])).toContain("mstl");
+
+    const registry = createModelResultRegistry();
+    const distance = { values: [1], size: 2, labels: null, method: null, diag: false, upper: false, warnings: [] };
+    const decomposition = { data: [1, 2], trend: [1, 2], remainder: [0, 0] };
+    registry.register({ id: "dist-1", label: "Dissimilarity", kind: "dist", value: distance });
+    registry.register({ id: "mstl-1", label: "Seasonal decomposition", kind: "mstl", value: decomposition });
+    expect(registry.list(DISTANCE_CONSUMER_MODEL_KINDS.hclust).map((item) => item.value)).toEqual([distance]);
+    expect(registry.list(MSTL_CONSUMER_MODEL_KINDS.seasadj).map((item) => item.value)).toEqual([decomposition]);
   });
 });

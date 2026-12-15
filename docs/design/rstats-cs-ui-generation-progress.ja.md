@@ -1445,3 +1445,12 @@ main への統合、merge、PR 作成は行わない。
 - Added inputs and options to log-linear models and residual / nested-model methods, mixed-model confidence intervals and simulations, and maximum-likelihood estimation / profile / interval methods.
 - Documented self-starting nonlinear model initializers, B-spline and natural-spline basis construction / prediction / conversion, periodic and interpolation splines, time-dependent survival merge counts, and Tukey median polish / resistant-line helpers.
 - These are descriptive additions only; model fitting, covariance, bootstrap, likelihood, spline, and survival computations are unchanged.
+
+
+## 2026-12-15 — typed model-result consumer family expansion
+
+- Expanded the app-owned registry with explicit `DistResult` and `MstlResult` kinds, preserving the original object references.
+- Added consumer-specific allowlists for beta regression, nonlinear least squares (including multi-fit comparison), multinomial regression (including multi-fit comparison), robust linear models, quantile regression, penalized GLMs, meta-analysis / multivariate meta-analysis, AR / ARIMA / ETS / structural time-series results, clustering / ordination, distance results, and MSTL decomposition accessors.
+- The maps follow public function parameter types: for example `robustRma` accepts `RmaResult | RmaMvResult`, `tsdiag` accepts `StructTSResult | ArimaResult`, and distance-based clustering / ordination consumers accept `DistResult`.
+- Added regression tests for every new family map, type-text resolution, and registry acceptance of the new distance / MSTL kinds.
+- These are app-owned registry and test changes only. No statistical implementation or public function signature changed; execution / typecheck / CI acceptance is pending.
