@@ -233,15 +233,7 @@ const PO_TABLE: Record<"demean" | "plain", number[][]> = {
     [-42.87, -37.48, -33.48, -30.93, -28.85, -27.4, -26.17], [-48.52, -42.55, -38.09, -35.51, -33.8, -32.27, -30.9]],
 };
 
-/**
- * The Phillips-Ouliaris cointegration test (tseries' `po.test()`): x has 2 to 6 columns (variables) as rows of
- * observations; u = the residuals of the first column on the others (with an intercept when `demean`, default),
- * Z = (n - 1)(rho - 1) - (lambda^2 - s^2) / (2 sum u_{t-1}^2 / (n - 1)^2) from u_t on u_{t-1}; lag trunc((n - 1)/100)
- * (`lshort`) or trunc((n - 1)/30); p from Table Ib / Ia (clamped to [0.01, 0.15]).
- * Equivalent to `tseries::po.test()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link poTest}. */
 interface PoTestOptions {
   /** Include an intercept when regressing the first series on the remaining series. Default true. */
@@ -261,6 +253,17 @@ interface TerasvirtaTestOptions {
   scale?: boolean;
 }
 
+/**
+ * The Phillips-Ouliaris cointegration test (tseries' `po.test()`): x has 2 to 6 columns (variables) as rows of
+ * observations; u = the residuals of the first column on the others (with an intercept when `demean`, default),
+ * Z = (n - 1)(rho - 1) - (lambda^2 - s^2) / (2 sum u_{t-1}^2 / (n - 1)^2) from u_t on u_{t-1}; lag trunc((n - 1)/100)
+ * (`lshort`) or trunc((n - 1)/30); p from Table Ib / Ia (clamped to [0.01, 0.15]).
+ * Equivalent to `tseries::po.test()` in R.
+ *
+ * @param x Multivariate time series as a matrix of observations by variables (2 to 6 columns).
+ * @param options See {@link PoTestOptions}.
+ * @category Time series
+ */
 export function poTest(x: readonly (readonly number[])[], options: PoTestOptions = {}): TseriesTest {
   checkOptions(options, PO_TEST_KEYS, "poTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
