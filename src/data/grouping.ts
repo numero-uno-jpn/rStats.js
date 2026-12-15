@@ -397,6 +397,10 @@ function aggregateRows(
  * and one row per non-empty combination of the groups (the first factor varying fastest). When `fun` returns k > 1
  * values, a summarised column `y` becomes `y.1`, ..., `y.k` (an array) or `y.<name>` (an object of numbers).
  *
+ * @param formula Formula describing the response columns and grouping variables.
+ * @param data Data frame containing the formula variables.
+ * @param fun Function applied to each group's values in each response column.
+ *
  * @example
  * ```ts
  * aggregate("y ~ g", { y: [1, 2, 3, 4], g: ["b", "a", "b", "a"] }, mean); // { g: ["a", "b"], y: [3, 2] }
@@ -405,6 +409,13 @@ function aggregateRows(
  * @category Data frames
  */
 export function aggregate(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue): DataFrame;
+/**
+ * Data-frame form of aggregation by one or more label columns.
+ *
+ * @param x Data frame whose numeric columns are summarised.
+ * @param by Named grouping-label columns, one label per row.
+ * @param fun Function applied to each group's values in each response column.
+ */
 export function aggregate(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue): DataFrame;
 export function aggregate(
   first: string | DataFrame,
