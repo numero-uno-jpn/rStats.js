@@ -375,6 +375,8 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
  * pnorm((TE_i - TE_j) / se_ij) when undesirable.
  * Equivalent to `netmeta::netrank()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Selects common or random effects and whether smaller or larger values are desirable.
  * @category Meta-analysis
  */
 export function netrank(fit: NetmetaResult, options: { random?: boolean; smallValues?: "desirable" | "undesirable" } = {}): Record<string, number> {
@@ -419,6 +421,7 @@ export interface NetsplitPart {
  * when the fit has none) is written "other:reference", as netmeta.
  * Equivalent to `netmeta::netsplit()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
  * @category Meta-analysis
  */
 export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect.random" | "compare.random" | "direct.common" | "indirect.common" | "compare.common", NetsplitPart> & {
@@ -469,6 +472,9 @@ export function netsplit(fit: NetmetaResult): Record<"direct.random" | "indirect
  * studies k, treatments n and comparisons, and the distance matrix (shortest path lengths; Infinity between subnets).
  * Equivalent to `netmeta::netconnection()` in R.
  *
+ * @param treat1 First treatment label for each study contrast.
+ * @param treat2 Second treatment label for each study contrast, parallel to `treat1`.
+ * @param studlab Optional study labels, parallel to the treatment vectors; defaults to one distinct label per contrast.
  * @category Meta-analysis
  */
 export function netconnection(treat1: readonly string[], treat2: readonly string[], studlab?: readonly string[]): {
@@ -540,6 +546,7 @@ const designsOf = (fit: NetmetaResult): Map<string, string> => {
  * number of arms, then alphabetically.
  * Equivalent to `netmeta::decomp.design()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
  * @category Meta-analysis
  */
 export function decompDesign(fit: NetmetaResult): DecompDesignResult {
@@ -569,6 +576,8 @@ export function decompDesign(fit: NetmetaResult): DecompDesignResult {
  * common-effect model. netmeta's mean path length and minimal parallelism are not provided (log 101: not reproduced).
  * Equivalent to `netmeta::netmeasures()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Selects random effects (default) or common effects.
  * @category Meta-analysis
  */
 export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = {}): {
@@ -599,6 +608,8 @@ export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = 
  * at least 0) when any arm has 0 or n events (log 74); continuous (`mean`, `sd`, `n`; sm "MD").
  * Equivalent to `netmeta::pairwise()` in R.
  *
+ * @param data Arm-level study data: treatment labels and study labels, with sample sizes and either event counts or means and standard deviations.
+ * @param options Selects the effect measure for binary or continuous outcomes and the continuity correction for zero cells.
  * @category Meta-analysis
  */
 export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { sm?: "OR" | "RR" | "RD" | "MD"; incr?: number } = {}): {
@@ -777,6 +788,8 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
 /**
  * {@link discomb} for a fitted network (netmeta's `netcomb()`). Equivalent to `netmeta::netcomb()` in R.
  *
+ * @param fit Result returned by {@link netmeta}.
+ * @param options Controls the display of inactive treatments and comparison labels.
  * @category Meta-analysis
  */
 export function netcomb(fit: NetmetaResult, options: { inactive?: string; sep?: string } = {}): NetcombResult {
@@ -884,6 +897,7 @@ export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): s
  * one" (M0[i][j] = 1: i directly above j).
  * Equivalent to `netmeta::netposet()` in R.
  *
+ * @param P Matrix of treatment ranking scores, with treatments in rows and outcomes in columns; scores must lie in [0, 1] or be missing.
  * @category Meta-analysis
  */
 export function netposet(P: readonly (readonly number[])[]): number[][] {

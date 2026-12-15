@@ -311,6 +311,9 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
  *
  * @throws RangeError for inputs of different lengths or none, a TE that is not finite, a seTE that is not finite or is
  *   negative, or every seTE 0.
+ * @param TE Study-level effect estimates, one per study.
+ * @param seTE Standard errors corresponding to `TE`.
+ * @param options Common- and random-effects estimation, confidence-interval, and prediction settings.
  * @category Meta-analysis
  */
 export function metagen(TE: readonly number[], seTE: readonly number[], options: MetaCommonOptions = {}): MetaResult {

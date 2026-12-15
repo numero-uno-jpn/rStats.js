@@ -1356,3 +1356,12 @@ main への統合、merge、PR 作成は行わない。
 - Added input and option descriptions to the inverse-variance meta-analysis functions `metacor`, `metamean`, `metarate`, `metaprop`, and `metapropGlmm`.
 - Completed the options-object overload documentation for `propTrendTest`, including its shared event / trial vectors and score option.
 - These changes are documentation-only. No model fitting, test statistic, meta-analysis pooling, defaults, or public signatures were changed. The next UI metadata workflow is the acceptance check; no new run result is claimed yet.
+
+
+## 2026-12-15 — GEE / Tobit / survey GLM / network meta-analysis help
+
+- Added parameter-level help to the GEE fit and method APIs: `geeglm`, `geeVcov`, `geeSummary`, `geePredict`, `geeAnova`, and `geeQIC`. The comparison overload distinguishes the reduced nested fit from the options object.
+- Added formula, data, and option descriptions to Tobit fitting and the fit input to its summary.
+- Documented the predictor design, response, and weighting / family options for `svyglm`.
+- Added input help to `metagen` and the network meta-analysis utilities `netrank`, `netsplit`, `netconnection`, `decompDesign`, `netmeasures`, `pairwise`, `netcomb`, and `netposet`.
+- Documentation-only: no estimating equations, model fitting, survival likelihood, network pooling, defaults, or public signatures changed. CI / metadata acceptance is pending.
