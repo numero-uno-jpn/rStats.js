@@ -100,8 +100,7 @@ interface DecomposeOptions {
   frequency: number;
   /** Decomposition type: additive (default) or multiplicative. */
   type?: "additive" | "multiplicative";
-  /** Symmetric moving-average filter; defaults to the classical frequency-dependent filter. * @param x Numeric time-series observations.
- * @param options See {@link BoxTestOptions}.
+  /** Symmetric moving-average filter; defaults to the classical frequency-dependent filter.
  */
   filter?: readonly number[];
 }
