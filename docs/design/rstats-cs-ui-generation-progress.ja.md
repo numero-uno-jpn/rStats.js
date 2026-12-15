@@ -1600,3 +1600,5 @@ main への統合、merge、PR 作成は行わない。
 - Expanded generated-definition invocation coverage for emmeans beyond mixed models: the UI integration test now fits real `lm`, binomial `glm`, and `manova` objects, routes each through the same generated `emmeans(object, specs)` definition, and checks the resulting `emmSummary` schema and finite numeric estimates. The existing LMM case remains and now also exercises `emmSummary`.
 - This covers five practical fit families across the UI invocation tests when combined with the existing LMM / GLMM browser fixture; it does not yet establish invocation coverage for every kind in the emmeans allowlist (ordinal and survival fits remain).
 - Commit: `94260e57103b547a42a48eb842b62ac9d9e84c19`. Tests remain unexecuted due the exhausted Actions quota; no workflow was triggered.
+
+- Test import formatting was normalized in commit `c0d741680d23d7e5c6bbec6b33d22db2020d2b3d`; behavior is unchanged.
