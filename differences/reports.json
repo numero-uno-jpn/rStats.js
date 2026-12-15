@@ -6,13 +6,13 @@
     "component": "predict.HoltWinters",
     "channel": "r-bugzilla",
     "url": "https://bugs.r-project.org/show_bug.cgi?id=19369",
-    "status": "acknowledged",
+    "status": "sent",
     "reporter": "user",
     "dates": {
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": null,
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -23,10 +23,11 @@
       "D0799"
     ],
     "summary": "The multiplicative intervals read the seasonal factors at fixed positions instead of cyclically: the width jumps about threefold from h = 11 to 12 (co2), and h = 12, 24 are NA (AirPassengers).",
-    "response": "Discussed with an R developer on Bugzilla (2026-11-27 to 11-29); the user attached a patch and regression tests on 2026-11-29. Bugzilla status UNCONFIRMED.",
+    "response": "Bugzilla status UNCONFIRMED (checked 2026-12-15: dates and authors only). Comments 1 to 9 between the user and Elin Waring (2026-11-27 to 11-29; she is not in R core), the user's patch and regression tests on 2026-11-29; no activity since. Status set back from acknowledged to sent on 2026-12-15 (no R core confirmation).",
     "fixedIn": null,
     "followUp": [
-      "When fixed in R: the fixtures of predictHoltWinters' multiplicative intervals can compare with R again"
+      "When fixed in R: the fixtures of predictHoltWinters' multiplicative intervals can compare with R again",
+      "If still no activity in early January 2027: one short comment (the patch and tests are attached; happy to help). Do not ping more often (every comment mails R core)."
     ],
     "notes": "Reported by the user after an outside reading of the source (HANDOFF, session 40). Recorded from Bugzilla on 2026-12-01: the first comment, the user's comments (in summary: they discuss R's code) and the dates; the R developers' comments and the attachments were not read.",
     "submission": {
@@ -113,7 +114,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -122,10 +123,11 @@
       "D0800"
     ],
     "summary": "For about one in ten even lengths the robustness weights use a wrong order statistic instead of the median of |R| (6 h scale).",
-    "response": "No answer yet (Bugzilla status UNCONFIRMED, only the report itself on 2026-12-01).",
+    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (the fields and the comment list only).",
     "fixedIn": null,
     "followUp": [
-      "When fixed in R: the stl fixtures with robust = TRUE on even lengths can compare with R again"
+      "When fixed in R: the stl fixtures with robust = TRUE on even lengths can compare with R again",
+      "If still no answer in early January 2027: one short comment with a one-line reproduction from R's output only (a series length and the value that is not the median of |R|), drafted by Claude without reading the source."
     ],
     "notes": "Reported by the user after an outside reading of the source. Recorded on 2026-12-01 from Bugzilla's fields only (the title, the dates, the status); its text was not read.",
     "submission": {
@@ -259,7 +261,7 @@
       "found": "2026-11-29",
       "drafted": "2026-11-29",
       "sent": "2026-11-29",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [
@@ -273,9 +275,11 @@
       "D0866"
     ],
     "summary": "R reports df 60.0852; the trace computed in R from R's own variance and penalty is 60.2998 (rStats.js's value).",
-    "response": "No answer as of the user's forward of 2026-12-09 (only the user's sent e-mail).",
+    "response": "No answer as of 2026-12-15 (sent 2026-11-29). coxme on CRAN is 2.2-22 (2024-08-23); no public repository (e-mail only). The same maintainer answered survival #353 on 2026-11-23. Severity small: only the penalized df (60.09 for 60.30) and the p value, AIC and BIC of the penalized row; coefficients, log-likelihoods and the integrated row unaffected; only sparse terms with several correlated random coefficients per level.",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "Mid-January 2027: one short follow-up e-mail (was the e-mail of 2026-11-29 received; not urgent). Do not raise it in survival #353."
+    ],
     "notes": "The draft was revised after an outside review; whether the user sent it is not recorded (to confirm). The state was unknown until 2026-12-01: the user sent it by e-mail on 2026-11-29 (the text recorded as sent).",
     "submission": {
       "on": "2026-11-29",
@@ -319,14 +323,14 @@
     "component": "var(method = \"obuchowski\"), power.roc.test",
     "channel": "email",
     "url": null,
-    "status": "sent",
+    "status": "wont-fix",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-11-30",
       "sent": "2026-11-30",
-      "lastChecked": "2026-12-09",
-      "resolved": null
+      "lastChecked": "2026-12-15",
+      "resolved": "2026-11-27"
     },
     "drafts": [
       "experiments/tests128-proc-report.md"
@@ -339,12 +343,10 @@
       "D0890"
     ],
     "summary": "The variance has two terms, f² V(A) + g² V(B), while cov keeps the cross terms; the delta method needs 2 f g Cov(A, B). rStats.js includes the term (Choice 16 of 1.28.0).",
-    "response": "No answer as of the user's forward of 2026-12-09 (only the user's sent e-mail).",
+    "response": "Not a bug: the omission is the paper's equation 4, deliberate for conservative sample sizes (confirmed in the paper by the outside reader, experiments/r005-obuchowski-paper.md). No reply needed: the maintainer had answered it in the help pages.",
     "fixedIn": null,
     "followUp": [
-      "Record the channel (GitHub issue or e-mail) and the answer",
-      "If pROC fixes it: rStats.js's varRoc then agrees with pROC's var",
-      "No answer yet: ask the user again later; if there is none for a long while, consider the package's GitHub issues (https://github.com/xrobin/pROC/issues)"
+      "rStats.js 1.44.7: varRoc(method = obuchowski) back to equation 4 (Choice 16 of 1.28.0 withdrawn); D0890 removed then"
     ],
     "notes": "Sent by the user (2026-11-30) after an outside reading of the source (experiments/tests128-log.md section 15).",
     "submission": {
@@ -355,7 +357,14 @@
       "url": null,
       "text": "differences/reports/sent/R005-2026-11-30.md"
     },
-    "correspondence": [],
+    "correspondence": [
+      {
+        "on": "2026-11-27",
+        "from": "maintainer (Xavier Robin), via pROC issue #168",
+        "summary": "Three days before the user's e-mail, another user (chenyangsu) reported the same as pROC issue #168; the maintainer closed it the same day (completed) by documenting in var.Rd and cov.Rd (commit 2347dfe7) that the Obuchowski variance is for sample size and power and that Obuchowski and McClish's equation 4 leaves out the A-B covariance (the third term of equation 6) to make the variance conservative (pp. 1532, 1534). The code was not changed. Found on 2026-12-15 (the issue's state and the commit's help-page text only).",
+        "url": "https://github.com/xrobin/pROC/issues/168"
+      }
+    ],
     "bugReport": {
       "title": "var(method = \"obuchowski\") omits the A-B covariance term (var(r) != cov(r, r))",
       "to": "e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION)",
@@ -394,7 +403,7 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -403,9 +412,13 @@
       "D0804"
     ],
     "summary": "Phillips and Perron's statistic uses the lagged level; urca's uses the current one.",
-    "response": "No answer as of the user's forward of 2026-12-09 (only the user's sent e-mail).",
+    "response": "No answer as of 2026-12-15 (sent 2026-11-27). urca on CRAN is 1.3-4 (2024-05-27); the author's GitHub (bpfaff/urca) unchanged since 2019, the R-Forge urca updated 2025-01. Severity (experiments/tsmeta120-log.md 78, 85): the y_t denominator shifts the statistic by at most 0.025 (constant) to 0.066 (trend), p by at most 3.4e-3, with the same decisions in 600 of 600 and 560 of 560 tested; use.lag = 0 shifts it much more (lh: Z-alpha -23.39 for -19.46, Z-tau -3.65 for -3.38) and can give NaN. forecast's ndiffs(test = 'pp') calls ur.pp.",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "Mid-January 2027: one short follow-up e-mail to the author",
+      "If still no answer: report on the R-Forge urca tracker (where the author seems to work)",
+      "Not to CRAN: the default use rarely changes a decision"
+    ],
     "notes": "Found in 1.20.0 (session 40, outside source reading); the user was to report it to the maintainer: not recorded whether it was sent. The state was unknown until 2026-12-01: the user sent it by e-mail on 2026-11-27 (the text recorded as sent).",
     "submission": {
       "on": "2026-11-27",
@@ -636,7 +649,7 @@
       "found": "2026-10-24",
       "drafted": "2026-10-24",
       "sent": "2026-12-01",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -645,9 +658,11 @@
       "D0574"
     ],
     "summary": "splinefunH(c(0, 2), c(0, 0), c(1, 1))(1, deriv = 3) is 6 in R and 3 (correct) in rStats.js.",
-    "response": "No answer yet (Bugzilla status UNCONFIRMED).",
+    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (the fields and the comment list only).",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "If still no answer in early January 2027: one short comment (a finite-difference check of the example gives 3)."
+    ],
     "notes": "A draft was written in 0.6.1 for the user to submit (memory: rstats-js-project); not recorded whether it was sent. On 2026-12-01 the user said it was not sent; the user's draft quotes R's code (one line and a diff), which is not kept here: the text below says it in words and formulas. Submitted by the user on 2026-12-01 (Bugzilla 19388, 2026-11-30 16:40 UTC).",
     "bugReport": {
       "title": "splinefunH() and splinefun(method = \"monoH.FC\"): the third derivative is h times too large",
@@ -696,7 +711,7 @@
       "found": "2026-11-19",
       "drafted": "2026-12-01",
       "sent": "2026-11-20",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -705,9 +720,11 @@
     ],
     "entries": [],
     "summary": "The fit uses the offset but predictions on newdata drop it, unlike lm and glm.",
-    "response": "Sent by the user by e-mail on 2026-11-20 (the copy in the user's forward of 2026-12-09; its text is the user's own e-mail, not the bugReport draft); no answer as of 2026-12-09.",
+    "response": "Sent by the user by e-mail on 2026-11-20 (the copy in the user's forward of 2026-12-09; its text is the user's own e-mail, not the bugReport draft); no answer as of 2026-12-15; MASS on CRAN is still 7.3-66 (2026-07-15). The maintainer often fixes in a later release without answering: no ping.",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "When a new MASS appears on CRAN: check its NEWS for predict.polr and offset, and run the reproduction on it"
+    ],
     "notes": "Judged a MASS bug (polr choices 13); the user was checking it in another repository; also undecided: cauchit, rlm's MM without nsamp, the exact S coefficient.",
     "bugReport": {
       "title": "predict.polr() ignores the offset of newdata",
@@ -1176,7 +1193,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": "2026-12-07",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -1187,7 +1204,7 @@
       "D0087"
     ],
     "summary": "An IRLS step that increases the deviance is accepted and the fit reports convergence at coefficients of 1e15 (binomial y ~ x with all weights 1000)",
-    "response": "Ben Bolker asked for the use case (2026-12-06); the user answered (2026-12-07). No change of status on Bugzilla as of the user's paste of 2026-12-15.",
+    "response": "Bugzilla status UNCONFIRMED as of 2026-12-15; the last activity is the user's answer to Ben Bolker (not R core) on 2026-12-07. No ping: the question is answered and the next move is R core's. Outlook: glm's convergence rule was discussed in 2017 and 2020 without a change, so works as documented or WONTFIX is possible; record the reason if so.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): checked first by an outside reader (ChatGPT, words only): no bugzilla duplicate found; related R-devel threads July 2017 (Wrongly converging glm()) and August 2020 (converged TRUE with residual deviance above null), no change; glm2 (Marschner 2011) never adopted. New finding on R 4.6.2 before sending: the default start depends on the weights (mustart = (1000 y + 0.5)/1001 gives the same bad fit; mustart 0.5 or (y + 0.5)/2 converges to the MLE with weights 1000); weights 1 to 100 fine, 300 fails. Sent with that.",
@@ -2580,7 +2597,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": null,
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -2589,9 +2606,11 @@
       "D0908"
     ],
     "summary": "R 4.6.2 returned shifted values and an uninitialised first value (reported by others as PR#19300 and fixed in R-devel r90890, 2026-11-14, Martin Maechler, patch by Adam Berkes). What remains in R-devel: the end rule sees the NA because it is applied after the NAs are put back (runmed(c(1, 5, NA, 2, 8, 3, 9), 3, na.action = \"na.omit\") gives 1.5 2 NA 5 3 8 9 where the documented runmed(x[!is.na(x)]) gives 1 2 NA 5 3 8 9; smoothEnds(c(1, 2, NA, 5, 3, 8, 9), 3) gives that 1.5). Sent as a comment on PR#19300, not a new bug.",
-    "response": "",
+    "response": "PR#19300 is CLOSED FIXED (Maechler's comments 2026-11-13 and 11-24); the user's comment 4 (2026-12-05) has no answer as of 2026-12-15. A comment on a closed bug is easily missed.",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "Early January 2027, if still no reaction: re-file the remaining problem as a new bug (title: runmed(na.action = \"na.omit\"): the end rule is applied after the NAs are put back; the comment's text, referring to PR#19300). Before that, rebuild the R-devel image and check that it still happens."
+    ],
     "notes": "Drafted by Claude on 2026-12-01 (session 51). 2026-12-06 (session 59): an outside reader (ChatGPT, words only) found PR#19300 and r90890; checked by the commit message and NEWS of r90890 (GitHub mirror 14f32419, not its code) and by smoothEnds on R 4.6.2 (the same 1.5 2 NA 5 3 8 9 as R-devel r91005). The user added the comment on PR#19300 on 2026-12-06.",
     "bugReport": {
       "title": "runmed(na.action = \"na.omit\") returns shifted values and uninitialised memory",
@@ -2997,7 +3016,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": null,
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -3006,9 +3025,11 @@
       "D0933"
     ],
     "summary": "ARMAacf with lag.max = 0 and pacf = TRUE ends R with \"caught segfault ... memory not mapped\"; with pacf = FALSE it returns two values (named \"0\" and NA); a non-stationary AR part gives the formal solution (values above 1) without a warning",
-    "response": "",
+    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (sent with 19401 to 19404 on 2026-12-05/06; 19402 and 19404 are fixed).",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "Early January 2027, if still no answer: rebuild the R-devel image, check that the segfault remains, then one short comment saying so."
+    ],
     "notes": "Drafted by Claude on 2026-12-01 (session 51); found from R outputs only (clean room). Sent 2026-12-06 (session 59) without the stationarity part of the draft (ARMAacf(1.1) above 1: likely answered as documented behaviour); the segfault re-checked on R 4.6.2 aarch64 that day (x86_64 emulation hangs).",
     "bugReport": {
       "title": "ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values",
@@ -3557,7 +3578,7 @@
       "found": "2026-12-04",
       "drafted": null,
       "sent": "2026-12-06",
-      "lastChecked": null,
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -3566,9 +3587,11 @@
       "D1199"
     ],
     "summary": "kmeans with algorithm MacQueen on data whose squared distances overflow to Inf (values near 1e294) damages the result list of the compiled code (Z$iter is not atomic) or later the heap (gc: unknown SEXP type); the same data times 1e150 clusters normally",
-    "response": "",
+    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15.",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "Early January 2027: rebuild the R-devel image and check the reproduction there (never checked on R-devel); if it still happens and there is no answer, one short comment saying so."
+    ],
     "notes": "Found 2026-12-04 (1.35.1 P2e, NEW-mv-8; experiments/check1351-p2e-kmeans-macqueen1.R and .txt); the explicit 16-row reproduction made and checked on R 4.6.2 aarch64 and x86_64 on 2026-12-06 (session 59); not checked on R-devel (no image at hand). Clean room: from outputs only.",
     "bugReport": {
       "title": "kmeans(algorithm = \"MacQueen\") corrupts R's memory when squared distances overflow",
@@ -4174,13 +4197,13 @@
     "component": "coxph (the overall Wald test, the robust Wald and robust score tests)",
     "channel": "github",
     "url": "https://github.com/therneau/survival/issues/353",
-    "status": "sent",
+    "status": "acknowledged",
     "reporter": "user",
     "dates": {
       "found": "2026-11-15",
       "drafted": null,
       "sent": "2026-11-15",
-      "lastChecked": "2026-12-09",
+      "lastChecked": "2026-12-15",
       "resolved": null
     },
     "drafts": [],
@@ -4191,7 +4214,9 @@
     "summary": "With covariates on very different scales (a coefficient variance about 1e-12 times another's, e.g. lung's age * 1e5 with sex), the overall Wald test (and the robust Wald and robust score tests) silently drop a column while keeping df = k and giving no warning.",
     "response": "",
     "fixedIn": null,
-    "followUp": [],
+    "followUp": [
+      "When a release of survival has the refactoring: compare coxph's Wald and robust tests on rescaled covariates with R again (D0274)"
+    ],
     "notes": "Reported by the user on 2026-11-15 (recorded in briefs/handoff/HANDOFF-until-1.42.1.md and D0274) but missing from this ledger until 2026-12-15. The maintainer's own comments were not read here.",
     "correspondence": [
       {
@@ -4199,6 +4224,18 @@
         "from": "a third party (algoria-contributions)",
         "summary": "Their PR #357 was closed only because its branch moved to another fork, not withdrawn; the same change (rescaling inside coxph.wtest only) is at algoria-contributions/survival, branch issue-353-scale-invariant-wald, and applies to current master; they offer to reopen it as a PR as an interim fix to the refactor the maintainer described. From the notification e-mail (the user's forward of 2026-12-09).",
         "url": "https://github.com/therneau/survival/issues/353"
+      },
+      {
+        "on": "2026-11-23",
+        "from": "maintainer (Terry Therneau)",
+        "summary": "Read on 2026-12-15 (words only, no code in it): round-off is unavoidable at extreme units (R FAQ 7.31; rcond of the example's variance about 1e-13), but the edge case is worth addressing; a consistent fix needs a refactoring (centre and scale the covariates at the top instead of inside the C routines, so that the ancillary computations use the scaled data, and transform back at the end); kept on the issues list behind other fixes, so it may be a while. He argues such scales are rare in practice (Longley 1967 as an example of the stove).",
+        "url": "https://github.com/therneau/survival/issues/353#issuecomment-7108176319"
+      },
+      {
+        "on": "2026-12-15",
+        "from": "user",
+        "summary": "The user thanked him for the explanation and for keeping it on the list, agreed such scales are rare (found while testing an independent implementation against coxph with rescaled covariates), and said they are happy to wait for the refactoring.",
+        "url": "https://github.com/therneau/survival/issues/353#issuecomment-7724002530"
       }
     ]
   }

@@ -65,15 +65,15 @@ worth reporting; nothing drafted or decided yet
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
 
-## sent (11)
+## sent (10)
 
 sent; no answer yet
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
+| [R001](R001.md) | R (stats) | predict.HoltWinters | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0799 |
 | [R002](R002.md) | R (stats) | stl (stlrwt) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0800 |
 | [R004](R004.md) | coxme | sparse trace (penalized df) | e-mail: the maintainer of coxme (Terry Therneau, address in DESCRIPTION) | 2026-11-29 | D0866 |
-| [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |
 | [R012](R012.md) | MASS | predict.polr | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) | 2026-11-20 |  |
@@ -81,7 +81,6 @@ sent; no answer yet
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
-| [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
 ## acknowledged (1)
 
@@ -89,7 +88,7 @@ the maintainer answered and accepts it, or it is under discussion
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
-| [R001](R001.md) | R (stats) | predict.HoltWinters | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0799 |
+| [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
 ## fixed (6)
 
@@ -103,6 +102,14 @@ fixed in R or the package (record the version)
 | [R043](R043.md) | R (stats) | fisher.test (2 x 2): conditional MLE and confidence limits | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-09 | D0061 |
 | [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
 | [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
+
+## wont-fix (1)
+
+the maintainer declined
+
+| Report | Package | Component | Send to | Submitted | Entries |
+|---|---|---|---|---|---|
+| [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
 ## withdrawn (12)
 

@@ -299,8 +299,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "var(r) != cov(r, r) in pROC's own output, and an outside reading of pROC's source (experiments/tests128-log.md sections 14, 15)"
+        "verdict": "not-a-bug",
+        "basis": "Obuchowski and McClish (1997) equation 4 leaves out the A-B covariance on purpose (pp. 1532, 1534), and pROC documents it (issue #168, 2026-11-27); confirmed in the paper by the outside reader on 2026-12-15 (experiments/r005-obuchowski-paper.md). rStats.js follows equation 4 again from 1.44.7."
       },
       "reports": [
         "R005"
