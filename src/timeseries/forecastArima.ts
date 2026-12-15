@@ -486,8 +486,7 @@ interface NdiffsOptions {
 interface InvBoxCoxOptions {
   /** Apply forecast bias adjustment. Default false; requires fvar when true. */
   biasadj?: boolean;
-  /** Forecast variance on the transformed scale, as one value or one per observation. * @param x Numeric time series to difference until the selected stationarity test no longer rejects.
- * @param options See {@link NdiffsOptions}.
+  /** Forecast variance on the transformed scale, as one value or one per observation.
  */
   fvar?: number | readonly number[];
 }
