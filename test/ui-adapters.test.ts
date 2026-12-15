@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createModelResultMultiPickerAdapter } from "../examples/ui-generated-app/model-multi-adapter.js";
+import { createModelResultMultiPickerAdapter, createModelResultPickerAdapter } from "../examples/ui-generated-app/model-multi-adapter.js";
 import {
   createModelResultRegistry,
   modelResultKindsFromTypeText,
@@ -683,6 +683,85 @@ describe("sample UI model result type alias registry completeness", () => {
   });
 });
 
+
+describe("sample UI single-fit result picker adapter", () => {
+  it("filters by consumer kind and returns the selected original object reference", () => {
+    const lmerFit = { fit: "lmer" };
+    const glmerFit = { fit: "glmer" };
+    const models = [
+      { id: "lmer-1", label: "Linear mixed model", kind: "lmer", value: lmerFit },
+      { id: "glmer-1", label: "Generalized mixed model", kind: "glmer", value: glmerFit },
+    ];
+    const options: Array<{ value: string; textContent: string; selected: boolean }> = [];
+    let listener: (() => void) | undefined;
+    let changed: unknown = undefined;
+    const select = {
+      disabled: false,
+      value: "",
+      append(option: { value: string; textContent: string; selected: boolean }) { options.push(option); },
+      addEventListener(_type: string, callback: () => void) { listener = callback; },
+    };
+    const document = {
+      createElement(tag: string) {
+        if (tag === "select") return select;
+        if (tag === "option") return { value: "", textContent: "", selected: false };
+        throw new Error("Unexpected element: " + tag);
+      },
+    };
+    const adapter = createModelResultPickerAdapter(
+      () => models,
+      ["lmer"],
+      "Choose a fitted model",
+    );
+    adapter({
+      document: document as unknown as Document,
+      control: { path: "object", widget: "model-result-picker", source: "test",
+        label: "Fitted model", help: "", required: true, order: 0 } as never,
+      value: undefined,
+      disabled: false,
+      onChange(value) { changed = value; },
+    });
+
+    expect(options.map((option) => option.value)).toEqual(["", "lmer-1"]);
+    expect(options[0]?.textContent).toBe("Choose a fitted model");
+    expect(options[1]?.selected).toBe(false);
+    select.value = "lmer-1";
+    listener?.();
+    expect(changed).toBe(lmerFit);
+    expect(changed).not.toBe("lmer-1");
+  });
+
+  it("retains an already selected fit by object identity", () => {
+    const fit = {};
+    const options: Array<{ value: string; textContent: string; selected: boolean }> = [];
+    const select = {
+      disabled: false,
+      value: "",
+      append(option: { value: string; textContent: string; selected: boolean }) { options.push(option); },
+      addEventListener() {},
+    };
+    const document = {
+      createElement(tag: string) {
+        if (tag === "select") return select;
+        if (tag === "option") return { value: "", textContent: "", selected: false };
+        throw new Error("Unexpected element: " + tag);
+      },
+    };
+    createModelResultPickerAdapter(
+      [{ id: "fit-1", label: "Fit", kind: "lmer", value: fit }],
+      ["lmer"],
+      "Choose",
+    )({
+      document: document as unknown as Document,
+      control: { path: "object", widget: "model-result-picker", source: "test",
+        label: "Fit", help: "", required: true, order: 0 } as never,
+      value: fit,
+      disabled: false,
+      onChange() {},
+    });
+    expect(options[1]?.selected).toBe(true);
+  });
+});
 
 describe("sample UI multi-fit result picker adapter", () => {
   it("filters by allowed kinds, preserves object identity, and enforces minimum selection", () => {
