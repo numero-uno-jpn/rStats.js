@@ -1278,3 +1278,9 @@ main への統合、merge、PR 作成は行わない。
 - The same interface-insertion ordering issue was found in MetaincOptions and NetleagueOptions: function @param tags had been appended to the final option property's comment.
 - Moved the metainc and netleague function TSDoc blocks to the function declarations, removed the misplaced tags from the internal option interfaces, and preserved their property-level descriptions.
 - Commits: 99c0bf3, 78f65b9. A scan of the relevant meta-analysis and time-series option interfaces now finds no @param tags inside interface property comments.
+
+
+## 2026-12-15 — normality and runs test inputs
+
+- src/timeseries/tseries.ts: added x help for jarqueBeraTest and x/options help for runsTest, including the two-valued sequence requirement and alternative-hypothesis choices.
+- Commit: 9d8b6f9. Test statistics unchanged; CI / metadata counts pending.
