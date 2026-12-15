@@ -48,7 +48,6 @@
                 "type": "string-vector",
                 "required": false,
                 "tsType": "readonly string[]",
-                "default": "Study 1",
                 "description": "The study labels. Default `\"Study 1\"`, `\"Study 2\"`, ...",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -56,7 +55,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

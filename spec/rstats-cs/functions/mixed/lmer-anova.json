@@ -199,7 +199,6 @@
                 "type": "string-vector",
                 "required": false,
                 "tsType": "readonly string[]",
-                "default": "MODEL1",
                 "description": "The names of the models, in the order given (default `\"MODEL1\"`, `\"MODEL2\"`, ...).",
                 "conditional": "fits != null",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -207,7 +206,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

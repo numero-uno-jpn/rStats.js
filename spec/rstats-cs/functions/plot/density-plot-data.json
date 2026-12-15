@@ -112,7 +112,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "Sample",
-                "default": 1,
                 "description": "Weights of the observations, non-negative and finite, one per value of `x` (before missing values are removed).\nDefault: 1 / n each. As in R, weights that do not sum to 1 are used as given (with a warning), and the automatic\nbandwidth ignores the weights (with a warning, unless they are all equal). With `naRm`, the weights of the missing\nvalues are dropped and, when the weights summed to 1, the others are rescaled to sum 1 (as R).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -132,7 +131,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -204,7 +202,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "defaultExpression": "from",
                 "description": "How many bandwidths beyond the data the default `from` and `to` reach. Default `3`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -212,7 +209,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

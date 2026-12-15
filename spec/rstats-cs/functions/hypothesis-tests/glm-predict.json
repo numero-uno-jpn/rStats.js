@@ -67,7 +67,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "Sample",
-                "default": 0,
                 "description": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -75,7 +74,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

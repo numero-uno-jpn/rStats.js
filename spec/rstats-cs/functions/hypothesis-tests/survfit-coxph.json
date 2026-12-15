@@ -296,7 +296,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "readonly number[]",
-                "default": 0,
                 "description": "Starting coefficients. Default 0.",
                 "conditional": "fitClass == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -304,7 +303,6 @@
                 "provenance": {
                   "conditional": "verified",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

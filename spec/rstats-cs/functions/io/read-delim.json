@@ -47,7 +47,6 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "default": false,
                 "description": "The first line holds the names (R's `header`); readTable's default false, readCsv's and readDelim's true",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -55,7 +54,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -87,7 +85,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "defaultExpression": "\"\\\"",
                 "description": "The quoting characters (R's `quote`): readTable's default \"\\\"'\", readCsv's \"\\\"\"; \"\" for none",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -95,7 +92,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -289,7 +285,6 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "default": false,
                 "description": "Fill short rows with missing values (R's `fill`); readTable's default false, readCsv's and readDelim's true",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -297,7 +292,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -352,7 +346,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "default": "#",
                 "description": "The comment character (R's `comment.char`): readTable's default \"#\", readCsv's and readDelim's \"\"; \"\" for none",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -360,7 +353,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

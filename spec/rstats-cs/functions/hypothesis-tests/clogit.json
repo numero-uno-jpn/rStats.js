@@ -168,7 +168,6 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "{ eps?: number; iterMax?: number; }",
-                "default": 1e-9,
                 "description": "Convergence: relative change of the log likelihood (default 1e-9) and the most iterations (default 20).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -176,7 +175,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

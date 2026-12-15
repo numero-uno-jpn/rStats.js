@@ -150,13 +150,11 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "Record<string, \"contr.helmert\" | \"contr.sum\" | \"contr.treatment\">",
-                "default": "contr.treatment",
                 "description": "A contrast per factor predictor (default `\"contr.treatment\"`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "provenance": {
                   "conditional": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

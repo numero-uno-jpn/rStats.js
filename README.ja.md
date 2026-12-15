@@ -276,6 +276,8 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 - [rStats-CS](spec/rstats-cs/README.md): すべての公開関数の、言語に依存しない機械可読の仕様です (TypeScript の宣言と照合した
   JSON の契約。画面を作るための表示名・選択肢の当てはまる条件・値の範囲・エラーの条件も含み、各欄に出所と、ライブラリを
   実際に流して確かめたかどうかの印があります)。repo の中だけにあり、npm のパッケージには入っていません。
+- [rstats-ui](https://github.com/numero-uno-jpn/rstats-ui): rStats-CS から、これらの関数の設定画面を作る試験的な別のパッケージです
+  (8 言語の表示名と説明、フレームワークに依存しない DOM の描画、サンプルアプリ)。
 - [llms.txt](llms.txt): AI のコーディング支援向けに、R のコードを rStats.js の呼び出しに書き換える方法 (英語。npm の
   パッケージにも入っていて、<https://numero-uno-jpn.github.io/rStats.js/llms.txt> でも読めます)。
 - [デモ](https://numero-uno-jpn.github.io/rStats.js/demo/): すべての関数をブラウザで試し、R と比べられます。

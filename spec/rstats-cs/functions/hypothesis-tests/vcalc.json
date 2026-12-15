@@ -211,7 +211,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "readonly number[]",
-                "default": 1,
                 "description": "The size (or inverse-variance weight) of the first condition's group; default 1 for every estimate.",
                 "conditional": "rvars == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -219,7 +218,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -232,7 +230,6 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "readonly number[]",
-                "default": 1,
                 "description": "The size (or inverse-variance weight) of the second condition's group; default 1 for every estimate.",
                 "conditional": "rvars == null",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -240,7 +237,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
