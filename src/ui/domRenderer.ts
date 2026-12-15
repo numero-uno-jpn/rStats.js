@@ -182,10 +182,30 @@ export function renderUiForm(
   form.className = options.className ?? "rstats-ui-form";
   form.addEventListener("submit", (event) => event.preventDefault());
   const groups = new Map<string, HTMLFieldSetElement>();
-
   const groupPaths = new Set(definition.controls
     .filter((control) => control.widget === "group")
     .map((control) => control.path));
+
+  // Create every group before appending controls. Metadata order is a display
+  // order, not a parent-before-child guarantee; nested controls may sort before
+  // their group when their property order is derived independently.
+  for (const control of definition.controls) {
+    if (control.widget !== "group") continue;
+    let isVisible = visible.has(control.path);
+    const pathParts = control.path.split(".");
+    while (isVisible && pathParts.length > 1) {
+      pathParts.pop();
+      const parentPath = pathParts.join(".");
+      if (groupPaths.has(parentPath) && !visible.has(parentPath)) isVisible = false;
+    }
+    const fieldset = document.createElement("fieldset");
+    fieldset.hidden = !isVisible;
+    fieldset.disabled = !isVisible || !isUiControlEnabled(definition, control, values);
+    const legend = document.createElement("legend");
+    legend.textContent = control.label;
+    fieldset.append(legend);
+    groups.set(control.path, fieldset);
+  }
 
   for (const control of definition.controls) {
     let isVisible = visible.has(control.path);
@@ -197,15 +217,9 @@ export function renderUiForm(
     }
     const disabled = !isVisible || !isUiControlEnabled(definition, control, values);
     if (control.widget === "group") {
-      const fieldset = document.createElement("fieldset");
-      fieldset.hidden = !isVisible;
-      fieldset.disabled = disabled;
-      const legend = document.createElement("legend");
-      legend.textContent = control.label;
-      fieldset.append(legend);
+      const fieldset = groups.get(control.path)!;
       const parent = parentGroup(control.path, groups);
       (parent ?? form).append(fieldset);
-      groups.set(control.path, fieldset);
       continue;
     }
 
