@@ -1490,6 +1490,8 @@ export function rma(
 }
 
 /** Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.
+ * @param object A fitted meta-analysis model returned by {@link rma}.
+ * @param options See {@link ConfintRmaOptions}.
  * @category Meta-analysis
  */
 export function confintRma(
@@ -1631,6 +1633,8 @@ export function confintRma(
 }
 
 /** Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.
+ * @param object A fitted meta-analysis model returned by {@link rma}.
+ * @param options See {@link PredictRmaOptions}; `newmods` supplies moderator values for prediction.
  * @category Meta-analysis
  */
 export function predictRma(
@@ -1692,6 +1696,9 @@ export function predictRma(
 }
 
 /** Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.
+ * @param x Study effect estimates or a fitted meta-analysis model.
+ * @param viOrOptions Sampling variances, or the options when `x` is a fitted model.
+ * @param maybeOptions Regression-test options when sampling variances are supplied.
  * @category Meta-analysis
  */
 export function regtest(
