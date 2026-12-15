@@ -129,6 +129,57 @@ describe("generated mixed-model comparison workflow", () => {
     expect(invoked.value.pValue.slice(1).every((p) => Number.isFinite(p) && p >= 0 && p <= 1)).toBe(true);
   }, 120_000);
 
+  it("treats named fitted-result objects as opaque references while rejecting non-objects", () => {
+    const lmerResultShape = {
+      kind: "object" as const,
+      text: "LmerResult",
+      properties: [
+        { name: "formula", optional: false, type: { kind: "string" as const, text: "string" } },
+        { name: "internalState", optional: false, type: { kind: "object" as const, text: "InternalState", properties: [] } },
+      ],
+    };
+    const glmerUnionShape = {
+      kind: "union" as const,
+      text: "GlmerResult | LmerResult | GlmResult",
+      variants: [
+        lmerResultShape,
+        { ...lmerResultShape, text: "GlmerResult" },
+        { ...lmerResultShape, text: "GlmResult" },
+      ],
+    };
+    const definitionFor = (element: typeof lmerResultShape | typeof glmerUnionShape): ResolvedUiDefinition => ({
+      functionId: "test.model-result-shape",
+      name: "modelResultShape",
+      description: "",
+      areas: ["mixed"],
+      uiRole: "analysis",
+      overloadId: "fits",
+      overloadIds: ["fits"],
+      signature: "modelResultShape(fits)",
+      returnType: "void",
+      parameters: [{
+        name: "fits",
+        position: 1,
+        required: true,
+        rest: false,
+        typeText: "readonly ModelResult[]",
+        shape: { kind: "array", text: "readonly ModelResult[]", element },
+      }],
+      controls: [],
+      initialValues: {},
+    });
+    const originalFit = { formula: "y ~ x" };
+
+    const lmerResult = buildFunctionArguments(definitionFor(lmerResultShape), { fits: [originalFit] });
+    const glmerResult = buildFunctionArguments(definitionFor(glmerUnionShape), { fits: [originalFit] });
+    const invalid = buildFunctionArguments(definitionFor(lmerResultShape), { fits: [null] });
+
+    expect(lmerResult.ok).toBe(true);
+    expect(glmerResult.ok).toBe(true);
+    expect(invalid.ok).toBe(false);
+    if (lmerResult.ok) expect(lmerResult.args[0]?.[0]).toBe(originalFit);
+  });
+
   it("accepts explicit undefined for optional properties in adapted result and options objects", () => {
     const definition: ResolvedUiDefinition = {
       functionId: "test.optional-undefined",
