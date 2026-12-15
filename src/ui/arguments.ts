@@ -102,7 +102,9 @@ function matchesShape(
         if (hiddenPaths.has(propertyPath)) return true;
         if (!present) return property.optional || Object.hasOwn(property, "defaultValue") ||
           Object.hasOwn(property, "documentedDefaultValue");
-        return matchesShape(property.type, (value as Record<string, unknown>)[property.name], propertyPath, hiddenPaths);
+        const propertyValue = (value as Record<string, unknown>)[property.name];
+        if (property.optional && propertyValue === undefined) return true;
+        return matchesShape(property.type, propertyValue, propertyPath, hiddenPaths);
       });
     }
     case "union":
