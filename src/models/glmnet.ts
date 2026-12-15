@@ -1237,9 +1237,25 @@ export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): n
 export function glmnetPredict(
   fit: GlmnetScalarResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions,
 ): number[][];
+/**
+ * Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
+ *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
+ * @category Regression
+ */
 export function glmnetPredict(
   fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions & { type: "class" },
 ): string[][];
+/**
+ * Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.
+ *
+ * @param fit Original result returned by {@link glmnet}.
+ * @param newx Predictor matrix whose columns correspond to the columns used to fit the model.
+ * @param options Penalty value(s), prediction scale or representation, and optional known offsets.
+ * @category Regression
+ */
 export function glmnetPredict(
   fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions & { type?: "link" | "response" | "nonzero" },
 ): number[][][];
