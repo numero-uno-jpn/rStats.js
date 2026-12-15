@@ -1602,3 +1602,12 @@ main への統合、merge、PR 作成は行わない。
 - Commit: `94260e57103b547a42a48eb842b62ac9d9e84c19`. Tests remain unexecuted due the exhausted Actions quota; no workflow was triggered.
 
 - Test import formatting was normalized in commit `c0d741680d23d7e5c6bbec6b33d22db2020d2b3d`; behavior is unchanged.
+
+
+## Handoff — 2026-12-15, emmeans / picker follow-up
+
+- Completed this pass's source changes: visible emmeans invocation exceptions, direct LMM summary regression coverage, reusable single-fit picker extraction and identity tests, and generated-definition invocation tests for lm / glm / manova in addition to the existing LMM / GLMM coverage.
+- Static source review confirms the sample imports the extracted adapter and the adapter returns original fit object references rather than registry IDs. The branch was kept isolated; no changes to `main`, merge, PR, or GitHub Actions execution.
+- Verification is deliberately pending: TypeScript, Vitest, metadata generation, schema checks, and Chromium were not run because the user reported that the GitHub Actions free quota is exhausted. Do not describe these new tests as passing.
+- Next actions, in order: (1) when a non-exhausted local/CI execution path is available, run the focused UI adapter and UI invocation tests first; (2) inspect the newly visible emmeans error if the browser still fails and fix the actual cause rather than adding further waits; (3) add actual emmeans invocation coverage for the remaining ordinal / survival result kinds where existing fixtures support it; (4) regenerate metadata and gap reports and continue the planned help-coverage batches.
+- Current branch head at handoff: `f96f29732cf62b6da38fe0b36f7b5059e9cda33a`.
