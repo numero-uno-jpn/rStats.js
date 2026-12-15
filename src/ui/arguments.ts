@@ -61,7 +61,7 @@ function isTypedArray(value: unknown): value is ArrayBufferView {
 }
 
 function isModelResultShape(shape: UiTypeShape): boolean {
-  if (shape.kind === "object") return /(?:Result|Fit)$/.test(shape.text.trim());
+  if (shape.kind === "object") return /(?:Result|Fit|Grid)$/.test(shape.text.trim());
   if (shape.kind === "union") {
     const variants = shape.variants ?? [];
     return variants.length > 0 && variants.every(isModelResultShape);
