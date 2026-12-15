@@ -863,7 +863,19 @@ export function tsoutliers(x: readonly number[], options: { frequency?: number; 
  *
  * @category Time series
  */
-export function tsclean(x: readonly number[], options: { frequency?: number; replaceMissing?: boolean; iterate?: number } = {}): number[] {
+/** Options of {@link tsclean}. */
+interface TscleanOptions {
+  /** Seasonal period used for outlier detection and interpolation. Default 1. */
+  frequency?: number;
+  /** Interpolate remaining missing values after replacing outliers. Default true. */
+  replaceMissing?: boolean;
+  /** Number of outlier-detection iterations. * @param x Numeric time series to clean.
+ * @param options See {@link TscleanOptions}.
+ */
+  iterate?: number;
+}
+
+export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;
