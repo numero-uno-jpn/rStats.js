@@ -704,6 +704,8 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
  * simulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval
  * (`bootType`).
  *
+ * @param fit Result returned by {@link lmer}.
+ * @param options See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.
  * @category Mixed models
  */
 export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}): MixedConfintResult {
@@ -718,6 +720,8 @@ export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}):
  * adaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: "boot"` they are
  * those of the parametric bootstrap (as {@link bootMerGlmer}).
  *
+ * @param fit Result returned by {@link glmer}.
+ * @param options See {@link MixedConfintOptions}; selects confidence level, method, and bootstrap settings.
  * @category Mixed models
  */
 export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}): MixedConfintResult {

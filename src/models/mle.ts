@@ -110,6 +110,8 @@ const STATE = "mle";
  * ```
  *
  * @throws RangeError for names in `fixed` or the bounds that are not in `start`, or a singular hessian.
+ * @param minuslogl Negative log-likelihood function evaluated at a named parameter record.
+ * @param options See {@link MleOptions}; supplies starting values, bounds, fixed parameters, and optimizer controls.
  * @category Regression
  */
 export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): MleFit {
@@ -182,6 +184,7 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
  * mleSummary(mle(nll, { start: { lambda: 5 } })).stdError; // [1.0245]
  * ```
  *
+ * @param fit Result returned by {@link mle}.
  * @category Regression
  */
 export function mleSummary(fit: MleFit): {
@@ -306,6 +309,8 @@ function profileAt(fit: MleFit, st: MleState, i: number, theta: number, init: nu
  * mleProfile(mle(nll, { start: { lambda: 5 } }))[0]!.z.length;
  * ```
  *
+ * @param fit Result returned by {@link mle}.
+ * @param options See {@link MleProfileOptions}; selects the parameter and profile-likelihood evaluation range.
  * @category Regression
  */
 export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MleProfile[] {
@@ -354,6 +359,8 @@ export interface MleConfintOptions {
  * mleConfint(mle(nll, { start: { lambda: 5 } })).lower; // [9.6522]
  * ```
  *
+ * @param fit Result returned by {@link mle}.
+ * @param options See {@link MleConfintOptions}; selects parameters and the confidence level.
  * @category Regression
  */
 export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {

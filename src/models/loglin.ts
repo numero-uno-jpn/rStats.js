@@ -254,6 +254,9 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
  * loglin(t, [["A"], ["B"]]).lrt; // 0.80435 (the independence model)
  * ```
+ * @param table Contingency table, as an array or nested table.
+ * @param margin Margins defining the log-linear model, by dimension name or index.
+ * @param options See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.
  * @category Regression
  */
 export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
@@ -329,6 +332,9 @@ export interface LoglmFrequencies {
  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
  * loglm("~ A*B + C", t).deviance; // 0.54958
  * ```
+ * @param formula Log-linear model formula describing the margins to fit.
+ * @param data Contingency table or data frame containing the variables.
+ * @param options See {@link LoglmOptions}; controls fitting and model-matrix construction.
  * @category Regression
  */
 export function loglm(formula: string, data: ArrayTable | NestedTable | DataFrame, options: LoglmOptions = {}): LoglmResult {
@@ -422,6 +428,8 @@ export interface LoglmResidualsOptions {
  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
  * loglmResiduals(loglm("~ A + B", t), { type: "pearson" }); // [-0.57735, 0.4714, 0.37796, -0.30861]
  * ```
+ * @param fit Result returned by {@link loglm}.
+ * @param options See {@link LoglmResidualsOptions}; selects the residual definition.
  * @category Regression
  */
 export function loglmResiduals(fit: LoglmResult, options: LoglmResidualsOptions = {}): number[] {
@@ -470,6 +478,7 @@ export interface LoglmAnovaResult {
  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
  * loglmAnova(loglm("~ A + B + C", t), loglm("~ A*B + C", t)).p; // [NaN, 0.46019, 0.90787]
  * ```
+ * @param fits Two or more nested log-linear model fits to compare.
  * @category Regression
  */
 export function loglmAnova(...fits: LoglmResult[]): LoglmAnovaResult {

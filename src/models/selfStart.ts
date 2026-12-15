@@ -107,6 +107,9 @@ export function SSfpl(input: number | readonly number[], A: number, B: number, x
  * SSmicmen([0.02, 0.1, 1], 200, 0.06).value; // [50, 125, 188.68]
  * ```
  *
+ * @param input Predictor values at which the Michaelis–Menten curve is evaluated.
+ * @param Vm Maximum response (asymptote).
+ * @param K Michaelis constant.
  * @category Regression
  */
 export function SSmicmen(input: number | readonly number[], Vm: number, K: number): SelfStartValue {
@@ -192,6 +195,9 @@ export function SSasympOff(input: number | readonly number[], Asym: number, lrc:
  * SSasympOrig([0, 1, 10], 6, -1).value; // [0, 1.8468, 5.8485]
  * ```
  *
+ * @param input Predictor values at which the original asymptotic curve is evaluated.
+ * @param Asym Horizontal asymptote.
+ * @param lrc Natural logarithm of the rate constant.
  * @category Regression
  */
 export function SSasympOrig(input: number | readonly number[], Asym: number, lrc: number): SelfStartValue {
@@ -360,6 +366,8 @@ export function SSweibull(input: number | readonly number[], Asym: number, Drop:
  * ```
  *
  * @throws RangeError when the model does not converge or the formula has no self-starting model.
+ * @param formula Nonlinear-model formula containing a self-starting model.
+ * @param data Data frame supplying the variables used by the formula.
  * @category Regression
  */
 export function getInitial(formula: string, data: DataFrame): Record<string, number> {

@@ -1436,3 +1436,12 @@ main への統合、merge、PR 作成は行わない。
 - Documented subgroup analysis, meta-regression, leave-one-out and cumulative meta-analysis, Baujat plot coordinates, and trim-and-fill inputs.
 - Callback semantics for subgroup refitting are explicit: the callback receives zero-based study-row indices and returns the refitted meta-analysis result.
 - No heterogeneity statistic, estimator, pooling method, or trim-and-fill iteration changed.
+
+
+## 2026-12-15 — model tables, Bradley–Terry, mixed models, MLE, and splines
+
+- Added parameter help for ANOVA model tables, coefficient contrasts, replication counts, and dummy-coded coefficients.
+- Documented Bradley–Terry ability extraction, count-table conversion, quasi-variance calculations, and worst-error summaries.
+- Added inputs and options to log-linear models and residual / nested-model methods, mixed-model confidence intervals and simulations, and maximum-likelihood estimation / profile / interval methods.
+- Documented self-starting nonlinear model initializers, B-spline and natural-spline basis construction / prediction / conversion, periodic and interpolation splines, time-dependent survival merge counts, and Tukey median polish / resistant-line helpers.
+- These are descriptive additions only; model fitting, covariance, bootstrap, likelihood, spline, and survival computations are unchanged.

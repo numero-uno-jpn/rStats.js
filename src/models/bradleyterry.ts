@@ -486,6 +486,7 @@ export interface BtAbilitiesResult {
  * standard errors from the covariance of beta; contest-level variables are taken as 0.
  *
  * Equivalent to `BradleyTerry2::BTabilities()` in R.
+ * @param fit Bradley–Terry model result returned by the fitting function.
  * @category Regression
  */
 export function btAbilities(fit: BtmResult): BtAbilitiesResult {
@@ -519,6 +520,8 @@ export interface CountsToBinomialResult {
  * losers. One row per pair i < j (in the order of the levels) that met at least once.
  *
  * Equivalent to `BradleyTerry2::countsToBinomial()` in R.
+ * @param table Pairwise outcome-count table.
+ * @param levels Ordered item or team labels corresponding to the rows and columns of `table`.
  * @category Regression
  */
 export function countsToBinomial(table: readonly (readonly number[])[], levels: readonly string[]): CountsToBinomialResult {
@@ -569,6 +572,7 @@ export interface QvcalcResult {
  * model or estimates with their covariance matrix.
  *
  * Equivalent to `qvcalc::qvcalc()` in R.
+ * @param object Bradley–Terry ability result or a named estimate vector with its covariance matrix.
  * @category Regression
  */
 export function qvcalc(object: BtAbilitiesResult | { estimate: readonly number[]; vcov: readonly (readonly number[])[]; names?: readonly string[] }): QvcalcResult {
@@ -649,6 +653,7 @@ export function qvcalc(object: BtAbilitiesResult | { estimate: readonly number[]
  * of the extreme eigenvalues of `(C'VC)^-1 C'QC` minus 1, over a basis C of the contrasts, Q = diag(quasiVar).
  *
  * Equivalent to `qvcalc::worstErrors()` in R.
+ * @param qv Quasi-variance result returned by {@link qvcalc}.
  * @category Regression
  */
 export function worstErrors(qv: QvcalcResult): [number, number] {
