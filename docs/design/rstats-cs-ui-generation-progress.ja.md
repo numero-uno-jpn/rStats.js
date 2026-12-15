@@ -1146,3 +1146,9 @@ main への統合、merge、PR 作成は行わない。
 - src/meta/metaother.ts: added a non-exported MetaincOptions interface with property help for effect measure, pooling method, and continuity correction; documented the event and person-time inputs.
 - src/meta/netmeta.ts: added a non-exported NetleagueOptions interface with property help for effect type, digits, bracket, and interval separator; documented the fitted network model input.
 - Commits: 9f4c2ed, ad8df42, 57247dd. No meta-analysis algorithms or runtime behavior changed. CI / metadata counts are pending.
+
+
+## 2026-12-15 — CI verification: blocked-rank test overload help
+
+- UI metadata run 49440724496 passed on 9ad7f2e (artifact 16833585748): 1,070 controls without help overall and 893 analysis-role controls, down from 1,080 / 903.
+- The two Friedman blocked-design comparison functions now have parameter help for both matrix and long-data overloads. The run passed typecheck, UI tests, metadata/schema validation, package/prepack checks, generated sample build, and Chromium sample interactions.
