@@ -1259,3 +1259,15 @@ main への統合、merge、PR 作成は行わない。
 - A second audit of the new internal time-series option interfaces found a few misplaced @param fragments remaining in the last interface of each adjacent interface block (SimpleForecastOptions, TslmOptions, DecomposeOptions, InvBoxCoxOptions, OcsbTestOptions, PpTestOptions, and TerasvirtaTestOptions).
 - Removed those fragments while preserving the property descriptions. A repository check across the eight affected time-series files now finds no @param tags inside option interfaces; function-level tags remain attached to their declarations.
 - Commits: 5cb1b84, ab48714, 355098c, 8ec5bb2, 112fe48. The next UI metadata run is the acceptance check for this cleanup and the theta / conditional-logistic / polychoric / stationarity-test help.
+
+
+## 2026-12-15 — further time-series, survival, and GLM inference help
+
+- src/timeseries/tseries.ts: repaired the detached poTest documentation after adding PoTestOptions (4f33ae2); the function-level x/options tags now sit on poTest itself.
+- src/timeseries/stl.ts: documented stl input and StlOptions (7438dc8).
+- src/timeseries/holtWinters.ts: documented holtWinters input and HoltWintersOptions (70b4f42).
+- src/timeseries/forecastArima.ts: documented forecastArima input/options and the x/lambda inputs of boxCox (a14b6bb).
+- src/timeseries/forecastUtils.ts: documented ma, checkresiduals, tsCV, and tsoutliers inputs (d63e0f6).
+- src/models/glmNb.ts: added overload-specific fit and vector-input help for thetaMl, thetaMd, and thetaMm (425d55e).
+- src/models/clogit.ts and src/htest/polycor.ts: documented conditional-logistic inputs and clarified polychoric table/vector option descriptions (e80efa4, c7d8e22).
+- These are documentation / internal option metadata changes only; no statistical formulas, model fits, or defaults were changed. The next UI metadata run must verify this combined batch.
