@@ -766,6 +766,20 @@ export interface EtsForecast {
   warnings: string[];
 }
 
+/** Options for forecasts from an ETS model fit. */
+interface ForecastEtsOptions {
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Number of simulated paths used when analytic forecast variances are unavailable. */
+  npaths?: number;
+  /** Seed for reproducible simulation paths. */
+  seed?: number;
+  /** Whether to bias-adjust the inverse Box-Cox transformation of the point forecast. */
+  biasadj?: boolean;
+}
+
 /**
  * Point forecasts and prediction intervals from an {@link ets} fit (forecast's `forecast.ets()`): the analytic
  * variances of classes 1 and 2, the exact moments of class 3 (MNM, MAM, MAdM), and simulation otherwise (npaths
@@ -775,9 +789,11 @@ export interface EtsForecast {
  * of c_j at j mod m = 0.
  * Equivalent to `forecast::forecast()` in R.
  *
+ * @param fit Fitted exponential-smoothing model returned by {@link ets}.
+ * @param options Forecast horizon, interval levels, simulation count and seed, and Box-Cox bias adjustment.
  * @category Time series
  */
-export function forecastEts(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number; biasadj?: boolean } = {}): EtsForecast {
+export function forecastEts(fit: EtsResult, options: ForecastEtsOptions = {}): EtsForecast {
   checkOptions(options, FORECAST_ETS_KEYS, "forecastEts"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   // from the standardised fit when there is one (ets' fits), then back to the scale of the fit
