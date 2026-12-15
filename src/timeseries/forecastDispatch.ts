@@ -83,7 +83,7 @@ export interface ForecastOutput {
  * Options for an STL decomposition with a fitted model for the seasonally adjusted series.
  * @category Time series
  */
-export interface StlmOptions {
+interface StlmOptions {
   /** Seasonal period of the input series; must exceed 1. */
   frequency: number;
   /** Model used for the seasonally adjusted series. */
