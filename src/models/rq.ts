@@ -1282,7 +1282,15 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
  * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
  * @category Regression
  */
+/**
+ * @param fit Fitted quantile-regression result returned by {@link rq}.
+ * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly.
+ */
 export function rqAnova(fit: RqResult): RqWaldResult;
+/**
+ * @param fit Fitted quantile-regression result returned by {@link rq}.
+ * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly.
+ */
 export function rqAnova(fit: RqResult, joint: true): RqWaldResult;
 /**
  * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
