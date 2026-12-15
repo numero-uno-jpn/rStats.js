@@ -1284,8 +1284,24 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
  */
 export function rqAnova(fit: RqResult): RqWaldResult;
 export function rqAnova(fit: RqResult, joint: true): RqWaldResult;
+/**
+ * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
+ *
+ * @param fit Fitted quantile-regression result returned by {@link rq}.
+ * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
+ * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
+ * @category Regression
+ */
 export function rqAnova(fit: RqResult, joint: false): RqWaldResult[];
 export function rqAnova(fit: RqResult, joint: boolean): RqWaldResult | RqWaldResult[];
+/**
+ * Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
+ *
+ * @param fit Fitted quantile-regression result returned by {@link rq}.
+ * @param joint For a multiple-tau fit, whether to test all slope restrictions jointly; false returns one test per slope.
+ * @param reduced Strictly nested reduced-model fit, using the same single quantile, observations, and weights as `fit`.
+ * @category Regression
+ */
 export function rqAnova(fit: RqResult, reduced: RqResult): RqWaldResult;
 export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqWaldResult | RqWaldResult[] {
   if (typeof reducedOrJoint === "object" && reducedOrJoint !== null) {
