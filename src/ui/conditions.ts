@@ -171,7 +171,10 @@ export function evaluateUiCondition(
         throw new SyntaxError(token.value + "() requires one identifier or dotted path.");
       }
       expectPunctuation(")");
-      if (token.value === "exists") return lookupContextValue(argument.value, context).found;
+      if (token.value === "exists") {
+        const result = lookupContextValue(argument.value, context);
+        return result.found && result.value !== undefined;
+      }
       const value = readContextValue(argument.value, context);
       if (typeof value === "string" || Array.isArray(value)) return value.length;
       throw new TypeError("length() requires a string or array value.");
