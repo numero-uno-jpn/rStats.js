@@ -1209,6 +1209,12 @@ function interpolateMultinomial(fit: GlmnetMultinomialResult, s: number): { a0: 
  * @category Regression
  */
 export function glmnetCoef(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][];
+/**
+ * Extract coefficients for each class of a multinomial glmnet fit.
+ *
+ * @param fit Fitted multinomial glmnet result.
+ * @param s Penalty value(s) at which to extract coefficients.
+ */
 export function glmnetCoef(fit: GlmnetMultinomialResult, s?: number | readonly number[]): Record<string, number[][]>;
 export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): number[][] | Record<string, number[][]> {
   s = naNumbers(naNumber(s)); // generated: na-normalize.mjs
