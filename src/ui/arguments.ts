@@ -60,6 +60,14 @@ function isTypedArray(value: unknown): value is ArrayBufferView {
   return ArrayBuffer.isView(value) && !(value instanceof DataView);
 }
 
+function isModelResultShape(shape: UiTypeShape): boolean {
+  if (shape.kind === "object") return /(?:Result|Fit)$/.test(shape.text.trim());
+  if (shape.kind === "union") {
+    const variants = shape.variants ?? [];
+    return variants.length > 0 && variants.every(isModelResultShape);
+  }
+  return false;
+}
 function matchesShape(
   shape: UiTypeShape,
   value: unknown,
@@ -67,6 +75,7 @@ function matchesShape(
   hiddenPaths: ReadonlySet<string>,
 ): boolean {
   if (hiddenPaths.has(path)) return true;
+  if (isModelResultShape(shape)) return value !== null && typeof value === "object" && !Array.isArray(value);
   if (value === undefined) return shape.allowsUndefined === true || shape.kind === "undefined";
   if (shape.acceptedValues && !shape.acceptedValues.some((item) => Object.is(item, value))) return false;
   switch (shape.kind) {
