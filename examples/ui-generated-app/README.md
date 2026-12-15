@@ -142,3 +142,13 @@ The GLMM registry is separate from the LMM registry so that the picker does not 
 ### Mixed-model comparison regression tests
 
 `test/ui-mixed-integration.test.ts` fits the same nested LMM / GLMM examples used by the sample, invokes each comparison overload through `invokeUiFunction`, and checks finite likelihood-ratio statistics and p-values. It also exercises the multi-fit adapter's selection validity, allowed-kind filtering, registry ordering, and object identity. `test/ui-generated-app.browser.mjs` drives the actual sample in Chromium, including the zero / one / two selection states and both comparison actions; the UI metadata workflow runs both test files after building the example.
+
+
+### Model-result picker contracts
+
+Most fitted-result inputs are resolved from their declared TypeScript result aliases by `modelResultKindsFromTypeText`. The remaining broad `object` inputs use explicit consumer allowlists in `model-registry.ts`, rather than offering every registered result indiscriminately:
+
+- `emmeans` (three overloads), `emtrends` (three overloads), `refGrid`, `jointTests`, and `emmipData` use their respective emmeans-family fit / grid allowlists. Grid objects are offered only to consumers whose contracts accept an `emmGrid`.
+- `naResid` uses a fit-only allowlist. It excludes `EmmGrid`, `emmprep`, forecast outputs, and plot-only objects; its input is a fitted result whose optional `naAction` metadata can restore omitted rows.
+
+`test/ui-model-result-consumers.test.ts` guards these consumer-specific lists and verifies that broad `object` types remain unresolved by the type-alias resolver.
