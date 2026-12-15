@@ -5,9 +5,14 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-15、セッション 83: 1.45.0 = 共通仕様 (rStats-CS) を全関数に、公開の途中)
+## 今の状態 (2026-12-16、セッション 83: 1.45.0 = 共通仕様 (rStats-CS) を全関数に、公開済み)
 
-**再開したら最初に: 1.45.0 の公開の続き** (下の「公開の手順」の 3 の後半から: main の CI → タグ → npm の承認 → 確認)。
+**1.45.0 を 2026-12-16 に公開** (main 6bdc1857、タグ v1.45.0、npm 承認済み (staged 4fc0e032))。main とタグの push はユーザーが
+`!` で。CI 緑 (Node 22・24・browser)。公開後の確認: npm の latest 1.45.0、jsDelivr の入口 18 (ESM) と browser + chunk 98 すべて 200、
+Pages の API 英日 1.45.0、公開中のデモ (playwright: 1.45.0、退避なし、エラー 0)。
+
+**再開したら最初に: B (UI のパッケージ) の準備** (repo の名前・場所・npm の名前をユーザーに確かめる)。作業ブランチ dev/cs-1.45 を
+archive/cs-1.45 に push するか・手元のブランチと worktree を消すか、元のブランチ docs/rstats-common-spec-plan の扱いはユーザーに聞く。
 計画 ~/.claude/plans/expressive-splashing-quilt.md、作業ブランチ dev/cs-1.45 (手元だけ、worktree `.claude/worktrees/cs145`)、
 記録 **experiments/cs145-log.md** (A1〜A4・候補の仕分け・独立レビュー・訳) と experiments/cs145-lib-log.md (R の実験)。
 - 元は外部のエージェントのブランチ docs/rstats-common-spec-plan (1543 コミット)。ユーザーの決定: 全関数の中身まで・使い手は
