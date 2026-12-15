@@ -498,10 +498,12 @@ function assertModelResultArrayShape(functionName, path, requiredProperty) {
     overload.parameters.some((item) => item.name === path))
     ?.parameters.find((item) => item.name === path);
   const element = parameter?.shape?.kind === "array" ? parameter.shape.element : null;
-  const properties = element?.kind === "object" ? element.properties ?? [] : [];
-  if (!element || element.kind !== "object" ||
-      !properties.some((property) => property.name === requiredProperty) ||
-      properties.some((property) => ["constructor", "toString", "valueOf", "hasOwnProperty"].includes(property.name))) {
+  const variants = element?.kind === "union" ? element.variants ?? [] : element ? [element] : [];
+  if (variants.length === 0 || variants.some((variant) =>
+    variant.kind !== "object" ||
+    !(variant.properties ?? []).some((property) => property.name === requiredProperty) ||
+    (variant.properties ?? []).some((property) =>
+      ["constructor", "toString", "valueOf", "hasOwnProperty"].includes(property.name)))) {
     throw new Error("Model-result array shape is not restricted to source properties for " +
       functionName + "/" + path);
   }
