@@ -164,15 +164,7 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
   });
 }
 
-/**
- * Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or
- * n + 1..n + h), the sine dropped at k = m / 2; columns named "S1-12", "C1-12", ... `K` is required and must be at
- * least 1, `n` at least 1 and `h` (when given) at least 1, a fraction truncated (R stops for K and n below 1; for h
- * below 1 its rows n + 1, n, ... count down); a frequency of 0 or below is an error (R's ts() stops).
- * Equivalent to `forecast::fourier()` in R.
- *
- * @category Time series
- */
+
 /** Options of {@link fourier}. */
 interface FourierOptions {
   /** Seasonal period; required and must be positive. */
@@ -237,7 +229,17 @@ interface MonthdaysOptions {
   frequency?: 12 | 4;
 }
 
-export function fourier(options: { frequency: number; K: number; n: number; h?: number }): {
+/**
+ * Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or
+ * n + 1..n + h), the sine dropped at k = m / 2; columns named "S1-12", "C1-12", ... `K` is required and must be at
+ * least 1, `n` at least 1 and `h` (when given) at least 1, a fraction truncated (R stops for K and n below 1; for h
+ * below 1 its rows n + 1, n, ... count down); a frequency of 0 or below is an error (R's ts() stops).
+ * Equivalent to `forecast::fourier()` in R.
+ *
+ * @param options See {@link FourierOptions}.
+ * @category Time series
+ */
+export function fourier(options: FourierOptions): {
   /** The column names, "S1-12", "C1-12", ... */
   names: string[];
   /** The columns, one array of values per name. */
@@ -267,9 +269,10 @@ export function fourier(options: { frequency: number; K: number; n: number; h?: 
  * above 1 ("Non-seasonal time series"), `n` at least 1 and `h` (when given) at least 1, as R's.
  * Equivalent to `forecast::seasonaldummy()` in R.
  *
+ * @param options See {@link SeasonalDummyOptions}.
  * @category Time series
  */
-export function seasonaldummy(options: { frequency: number; n: number; start?: number; h?: number }): number[][] {
+export function seasonaldummy(options: SeasonalDummyOptions): number[][] {
   checkOptions(options, SEASONALDUMMY_KEYS, "seasonaldummy"); // generated: option-keys.mjs
   const m = options.frequency; const s0 = (options.start ?? 1) - 1 + (options.h !== undefined ? options.n : 0); const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
@@ -294,9 +297,10 @@ const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ?
 /**
  * Days in each month or quarter (forecast's `monthdays()`). Equivalent to `forecast::monthdays()` in R.
  *
+ * @param options See {@link MonthdaysOptions}.
  * @category Time series
  */
-export function monthdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4 }): number[] {
+export function monthdays(options: MonthdaysOptions): number[] {
   checkOptions(options, MONTHDAYS_KEYS, "monthdays"); // generated: option-keys.mjs
   const f = options.frequency ?? 12; calendarLength(options.n);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => monthsOf(p, f).reduce((a, mo) => a + daysInMonth(Y, mo), 0));
@@ -322,9 +326,10 @@ export function easterSunday(Y: number): [number, number] {
  * length; log 91), rStats.js gives each quarter its share.
  * Equivalent to `forecast::easter()` in R.
  *
+ * @param options See {@link EasterOptions}.
  * @category Time series
  */
-export function easter(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; easterMon?: boolean }): number[] {
+export function easter(options: EasterOptions): number[] {
   checkOptions(options, EASTER_KEYS, "easter"); // generated: option-keys.mjs
   const f = options.frequency ?? 12; calendarLength(options.n);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
@@ -384,9 +389,10 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
  * ("New York" (NYSE, default), "London", "NERC", "Toronto", "Zurich"; the rules of log 30-32).
  * Equivalent to `forecast::bizdays()` in R.
  *
+ * @param options See {@link BizdaysOptions}.
  * @category Time series
  */
-export function bizdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich" }): number[] {
+export function bizdays(options: BizdaysOptions): number[] {
   checkOptions(options, BIZDAYS_KEYS, "bizdays"); // generated: option-keys.mjs
   const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarLength(options.n);
   const cache = new Map<number, Set<Ymd>>();
