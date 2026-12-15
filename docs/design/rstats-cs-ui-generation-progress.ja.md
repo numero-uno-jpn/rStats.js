@@ -1065,3 +1065,10 @@ main への統合、merge、PR 作成は行わない。
 1. Complete the current LM / GLM prediction help CI and compare generated help-gap counts.
 2. Verify this emmeans batch in the same pipeline; preserve overload-specific docs and consumer-specific model-kind allowlists.
 3. Continue the remaining high-use model-result consumers only when their argument semantics are clear from the public API.
+
+
+## 2026-12-15 — CI verification: linear-model prediction help
+
+- UI metadata run `49438987077` passed on `4d77fe3` (artifact `16832328017`). The generated report shows 1,174 controls without help overall and 997 analysis-role controls, down from 1,180 / 1,003.
+- TypeScript typecheck, UI tests, localization validation, metadata/schema validation, package/prepack verification, sample build, and the Chromium LMM / GLMM comparison flow all passed. The UI test suite remains at 69 tests across 6 files.
+- The emmeans grid/inference documentation commit `8acf00f` is now running through the same pipeline; its results are not yet claimed.
