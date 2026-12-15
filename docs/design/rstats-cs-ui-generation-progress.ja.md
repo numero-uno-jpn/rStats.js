@@ -998,3 +998,16 @@ main への統合、merge、PR 作成は行わない。
 1. Verify the latest UI metadata workflow (including typecheck, tests, metadata/schema validation, package checks, and sample build) and read the generated missing-help totals.
 2. Inspect the next high-use model / meta-analysis parameter-help gaps, paying particular attention to overloads and consumer result types. Do not add help to internal helpers or infer option meaning from names.
 3. Continue in small, documented batches; keep the independent public API coverage gate unchanged and do not touch `main`, create PRs, or merge.
+
+
+## 2026-12-15 — meta-analysis inference and prediction help
+
+- `src/models/metaAnalysis.ts`: documented the fitted-model and options arguments for `confintRma` and `predictRma`, and the study-effect / sampling-variance / optional-options overloads of `regtest`. References use the existing `ConfintRmaOptions`, `PredictRmaOptions`, and `RegtestOptions` contracts.
+- Commit: `0d51cdd`. Documentation-only; no meta-analysis calculations, public signatures, or defaults changed.
+- The model/time-series batch immediately before this entry is recorded above. The newest UI metadata workflow is still pending; no refreshed gap count or test success is claimed yet.
+
+### 次の段階
+
+1. Verify the latest UI metadata workflow and inspect its generated missing-help counts, including overload-level coverage for all recent batches.
+2. Review high-use analysis gaps remaining in the generated report. Prefer public fit, prediction, and statistical-test entry points; exclude internal helpers and avoid generic speculative text.
+3. Preserve the separate public API inventory gate and keep `main`, PRs, and merges untouched.
