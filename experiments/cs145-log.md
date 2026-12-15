@@ -175,3 +175,21 @@
   「X を参照。」8 件を既存の 184 件の「X を参照してください。」にそろえた。api-ja-extract: stale 0・未訳 0。記号の不一致 4 件は
   main からのもの (ewma・qcc・ScheffePostHocResult.names・mleConfint、今回は触れない)。新しい訳語 94 件は
   experiments/cs145-translate-ja-report.json (用語集への追加は未決)。抜き取り 12 件を読んで問題なし。
+
+## 2026-12-16 — B: rstats-ui のための抽出の直し (エージェント、作業ブランチ dev/ui-meta)
+
+rstats-ui (`~/repos/EMUYN/rstats-ui`、0.1.0) のメタデータを作るための、`scripts/rstats-cs` だけの変更。src と仕様の中身 (人・llm・verified の欄) には触れていない。`git diff v1.45.0 -- src` は空のまま。
+
+- **overload の対応 (build-ui-metadata.mjs):** 引数の名前と位置が同じ overload が複数あると、仕様の overload が一意に決まらず 87 overload が仕様なしだった (emmeans の sig-01〜03、cor、chol、lda など)。名前と位置 → 宣言の文 (union の順を無視) → overload ID → 順番 の順に決める (`contractMatch`: names 949・signature 82・id 5)。全 1036 overload が対応した。
+- **表示名:** options の入れ物は機械で "Options" / "オプション" (`labelSource: container`)。仕様の欄がない引数は、よくある名前の辞書 (英日、約 100 語、`dictionary`)。最初の UI 案の手書きの hint の英語の表示名 94 語に日本語の表を足した。分析と補助の関数で、表示名のない欄 (generated) は 1086 → 0、日本語の表示名のない欄も 0。
+- **説明:** hint → TSDoc → 仕様の説明 → 入れ物の決まった文。日本語は仕様の `localized.ja`、TSDoc から取った文は docs/ja/api の訳を英文で引く (日本語のない説明 1711 → 306)。説明のない欄 332 → 149 (TSDoc も仕様の help もない欄。一覧は gap report)。
+- **当てはめ結果の型の option** (MatchResult、RobustResult など) は欄の入れ物に展開せず model-result-picker にした。
+- **出す条件:** 仕様の `conditional` を manifest の `visibleWhen` に写す。識別子は欄の path に直し、`overload` は生成時に決める (仕様の overload ID と比べて真偽、ID でない語 ("formula") は真)。他の overload の引数はこの overload では「ない」(null) とする (ansariTest の `formula != null` は x, y の overload で偽 = 隠す、17 件は diagnostics に `condition-never-applies`)。interface の条件 (glm の `overload == formula`) も同じく生成時に決める。456 欄 (verified 169・llm 286・contract-control 1)。変換できない条件は 0。
+- **値の範囲:** constraints の式から min / max / exclusiveMin / exclusiveMax / integer と `constraintSource` (verified / llm)。809 欄。and の各項は必要条件なので、読める項だけを使う。
+- **選択肢:** acceptedValues ごとに 1 つ (仕様の説明があればそれ)。acceptedValues にない仕様の選択肢は diagnostics (survfit の confType 1 件)。
+- **文書の既定値 (build-api-inventory.mjs):** rstats-ui の往復の試験 (既定値と同じ値を渡さない) で見つけた読み違い 2 種。
+  - 「R's default "response"」を survregPredict の type の既定と読んでいた (本当は "lp")。R の既定を述べる句を除いて読む。
+  - 「Default 8 or 4.685」(rlm の c)、「(default 1e-9) ... (default 20)」(clogit の control)、「readTable's default false, readCsv's and readDelim's true」(read 系 5 関数の header・fill・commentChar、型を共有)、「mcr's default is "bootstrap"」(mcreg の methodCi): 既定が 2 つ以上、または他の関数の既定の句がある説明は「既定なし」にした。readDelim で header を省くと 1 行目が列名になり、rowNames の指定が通らなくなっていた。
+  - scaffold --check: 変更前から 1 ファイル (tTest の paired の drift 警告)。変更後は 10 ファイル (tsdoc 由来の `default` が消える 9 契約)。仕様のファイルは書き換えていない (scaffold の再実行は別の判断)。CI の spec:validate は実装の literal の既定値だけを比べるので影響しない。
+- **base calls の書き出し (export-base-calls.mjs、lib/calls-worker.mjs):** verify-claims の基本の呼び出し (TSDoc の @example、--fuzz で fuzz1351 の記録) を JSON にする。当てはめ結果は作った呼び出し `{ $call, args }`、-0・NaN・無限大・undefined・typed array は印つき。JSON から戻した引数で同じ結果になる呼び出しだけを残す。examples だけで 673 関数 916 呼び出し (10 秒)、--fuzz で 815 関数 1230 呼び出し (約 16 分)。残り 108 関数の理由: fuzz1351 の記録なし・再現できない 99、例なし 79 (fuzz と重複)、関数の引数 17、例が呼ばない 10、戻した呼び出しが投げる 2。
+- ui-api-metadata.schema.json に新しい欄、report-ui-metadata-gaps.mjs に日本語の不足・diagnostics・対応の数。
