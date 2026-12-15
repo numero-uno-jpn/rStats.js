@@ -1252,3 +1252,10 @@ main への統合、merge、PR 作成は行わない。
 - Corrected the affected declarations in forecastSimple.ts (rwf/thetaf), statsTs.ts (boxTest/diffinv), forecastArima.ts (ndiffs), stl.ts (mstl), tseries.ts (adfTest), forecastDispatch.ts (forecast/forecastStlm), holtWinters.ts (predictHoltWinters), and forecastUtils.ts (tsclean).
 - Moved the original function documentation back immediately above each function, removed misplaced @param fragments from the option-property comments, and restored parameter help on the correct overload. The property-level option comments remain on their internal interfaces.
 - Commits: f5f6ae0, 9c67f4b, 9f41f60, 32c97ea, 520f7c4, 4a452c5, da9aae6, f9f7319. The next UI metadata run must confirm the repaired help counts; the earlier 959 / 782 snapshot predates this correction.
+
+
+## 2026-12-15 — cleanup of option-interface property comments
+
+- A second audit of the new internal time-series option interfaces found a few misplaced @param fragments remaining in the last interface of each adjacent interface block (SimpleForecastOptions, TslmOptions, DecomposeOptions, InvBoxCoxOptions, OcsbTestOptions, PpTestOptions, and TerasvirtaTestOptions).
+- Removed those fragments while preserving the property descriptions. A repository check across the eight affected time-series files now finds no @param tags inside option interfaces; function-level tags remain attached to their declarations.
+- Commits: 5cb1b84, ab48714, 355098c, 8ec5bb2, 112fe48. The next UI metadata run is the acceptance check for this cleanup and the theta / conditional-logistic / polychoric / stationarity-test help.
