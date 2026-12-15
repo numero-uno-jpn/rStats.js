@@ -1186,3 +1186,9 @@ main への統合、merge、PR 作成は行わない。
 - src/timeseries/forecastUtils.ts: added property help and parameter documentation for tsclean (39e6456).
 - src/timeseries/forecastDispatch.ts: added property help and parameter documentation for forecastStlm (1ec5f29).
 - Documentation / type metadata only; no fitting or forecast algorithms changed. CI / generated counts for this batch are pending.
+
+
+## 2026-12-15 — CI verification: aggregation and smoothing overloads
+
+- UI metadata run 49441345196 passed on 8973333 (artifact 16833078639): 1,031 controls without help overall and 854 analysis-role controls, down from 1,061 / 884.
+- The aggregate, LOESS, and PPR overload-help additions passed typecheck, UI tests, localization and metadata/schema validation, package/prepack checks, generated sample build, and Chromium LMM / GLMM interactions.
