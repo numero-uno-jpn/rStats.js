@@ -5,7 +5,7 @@ import { pnorm } from "../src/distributions/normal.js";
 import { glm } from "../src/models/glm.js";
 import { princomp, princompPredict } from "../src/multivariate/princomp.js";
 import { lmer } from "../src/models/lmer.js";
-import { emmeans } from "../src/models/emmeans.js";
+import { emmeans, emmSummary } from "../src/models/emmeans.js";
 import {
   buildFunctionArguments,
   evaluateUiCondition,
@@ -500,6 +500,10 @@ describe("framework-neutral UI metadata", () => {
     expect(marginalMeans.ok).toBe(true);
     if (marginalMeans.ok) {
       expect(marginalMeans.value).toEqual(emmeans(fitted.value, "treatment"));
+      const summary = emmSummary(marginalMeans.value);
+      expect(summary.columns.length).toBeGreaterThan(0);
+      expect(Object.values(summary.data).flat().some((value) =>
+        typeof value === "number" && Number.isFinite(value))).toBe(true);
     }
   });
 
