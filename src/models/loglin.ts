@@ -289,7 +289,7 @@ export interface LoglmOptions {
   eps?: number;
   /** Maximum number of iterations (default 40). */
   iter?: number;
-  /** The order of the levels of factors of a data frame (default: sorted). */
+  /** The order of the levels of factors of a data frame (default: sorted, a column of numbers numerically). */
   levels?: Record<string, readonly string[]>;
 }
 
@@ -374,7 +374,12 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
       const col = df[v];
       if (col === undefined) throw new RangeError(`object '${v}' not found`);
       const given = options.levels?.[v];
-      return given !== undefined ? Array.from(given) : [...new Set(Array.from(col).filter((x) => !missing(x)).map((x) => String(x)))].sort();
+      if (given !== undefined) return Array.from(given);
+      const present = Array.from(col).filter((x) => !missing(x));
+      // (a column of numbers in numeric order, 1, 2, 10, as R's factor; 1.45.1: sorted as text, 1, 10, 2, which put the
+      // fitted values and the parameters in another order than R's; experiments/levels/09-lda-loglm-numeric.txt)
+      if (present.every((x) => typeof x === "number")) return [...new Set(present as number[])].sort((a, b) => a - b).map(String);
+      return [...new Set(present.map((x) => String(x)))].sort();
     });
     const dim = levels.map((l) => l.length), size = dim.reduce((a, b) => a * b, 1);
     const counts = new Array<number>(size).fill(0), present = new Array<boolean>(size).fill(false);

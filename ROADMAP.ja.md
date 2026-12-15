@@ -29,6 +29,11 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.45.1: デバッグの版 (新しい関数はない)。生存時間の関数の配列版の打ち切りの印を、R の `Surv()` と同じく 0/1・1/2・論理値で
+読む (読み方は 1 か所に)。固定の 2 値の監査で見つかった黙って誤る 7 件 (EV1〜EV7)、カテゴリの順序の誤り 6 件 (OR1〜OR6: lda の
+groupLevels、naiveBayes・glmnet・lda・loglm の数のクラス、contrast の ref)、分散分析の表の `format` で欠けたセルを空欄に (PF1)。
+briefs/levels/audit.md・order-audit.md、experiments/levels-log.md。
+
 1.45.0: rStats-CS (すべての公開関数の、言語に依存しない仕様。spec/rstats-cs、repo の中だけ: 923 の JSON の契約を TypeScript の
 宣言と照合。表示名・選択肢の当てはまる条件・値の範囲・エラーの条件は LLM が下書きし、ライブラリを実際に流して確かめた) と、その
 確かめで見つかった 19 の誤り (pretty・tabulate がプロセスごと落ちる、選択肢と範囲の検査の抜け。reliability/bugs.json の SI1、

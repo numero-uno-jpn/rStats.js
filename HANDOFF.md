@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-16、セッション 83 の終わり: 1.45.1 は作業ブランチで完成・公開の手順の前、rstats-ui 0.1.1 公開済み)
+## 今の状態 (2026-12-16、セッション 84: 1.45.1 は独立レビュー済み・公開の手順の途中、rstats-ui 0.1.1 公開済み)
 
 **再開したら最初に: 1.45.1 の公開の手順。** 作業ブランチ dev/levels-1.45.1 (手元だけ、worktree `.claude/worktrees/levels1451`、
 HEAD 8e203367)。中身: 生存時間の配列版が Surv() と同じ 0/1・1/2・論理値 (R の規則: 最大値がちょうど 2 なら 1/2)、黙って誤る 7 件
@@ -13,7 +13,9 @@ HEAD 8e203367)。中身: 生存時間の配列版が Surv() と同じ 0/1・1/2�
 anova 系の表の欠けたセルを空欄に (PF1)、差異 D1481〜D1487、監査 briefs/levels/audit.md・order-audit.md、記録
 experiments/levels-log.md と experiments/levels/。試験: 全体 Node 24 13081 通過、Node 22 は既知の precleanroomBits 4 件だけ、Linux は
 関係するファイル。
-1. **独立コードレビュー** (Sonnet のエージェント、ユーザーの決定): main からの実行時に効く src の差分 (型を除いた JS の比較で選ぶ)。
+1. **独立コードレビュー済み** (セッション 84、Sonnet のエージェント): 確認 1 件 (lda の数のクラスが文字の順、OR5)、同じ誤りを
+   loglm にも見つけた (OR6)。R で確かめて直した (experiments/levels/09-lda-loglm-numeric、記録は experiments/levels-log.md の
+   末尾、報告 experiments/levels1451-review.md)。全体 Node 24 13082 通過、Node 22 は既知の precleanroomBits 4 件だけ。
 2. 公開の手順 (下の「公開の手順」): 版 1.45.1、demo の VERSION v1.45.1 / PREVIOUS v1.45.0、README・CDN、CHANGELOG の日付、ROADMAP、
    大きさの表、検査一式 → main に 1 コミット → CI → タグ → npm の承認 → 確認。push はユーザーが `!` で。
 3. 公開の後: dev/levels-1.45.1 を archive/levels-1.45.1 に (消す前にユーザーに確認)。rStats Studio への返事はユーザーが渡す

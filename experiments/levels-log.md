@@ -109,3 +109,21 @@ TypeError、clogit の文から要素の番号を外す) は了承済み。監�
   scaffold --check、differences check (1487 項目)、api-ja-extract (stale 0)。
 - Linux x86_64 (Node 24・22) の関係する 13 ファイル (levelsOrder1451・formatAnova1451・levels1451・lda・glmnet・cluster138・
   naiveBayes・emmeans123/124・format・format1442・lmerCompare・nls): 461 通過、どちらも失敗なし。
+
+## 2026-12-16 (セッション 84) — 独立コードレビュー (Sonnet のエージェント、ユーザーの決定)
+
+- 対象: main からの src の差分 17 ファイル (型を除いた JS の比較で 17 ファイルとも実行時の動きが変わる)、差分
+  experiments/levels1451-review.diff、報告 experiments/levels1451-review.md。確認 1 件、ほかは所見なし (生存時間の配列版の
+  0/1・1/2・論理値・Float64Array・重み・層・start・id・cluster、survSplit、btm、trimWeights、contrast の ref、lda の groupLevels、
+  glmnet の多項、/format の空欄)。
+- R1 (medium): OR2・OR3 の数のクラスの順序の修正が lda に及んでいなかった。lda (行列と式の両方) は数のグループを文字の順
+  (1, 10, 2) に並べ、lev・prior・平均・事後確率の列が R と違う順。原因は観測した水準を String にしてから compareLabels で
+  並べていたこと (数の比較にならない)。順序の監査は「数を文字で並べる」所として naiveBayes・glmnet・loglm・kappa2 を挙げたが、
+  lda は挙げず、loglm は確かめていなかった。
+- R で確かめた (experiments/levels/09-lda-loglm-numeric.R・.txt、R 4.6.2 + MASS): lda は行列でも式でも lev "1" "2" "10"、
+  predict の事後確率の列も同じ順。loglm (データフレーム、数の列) の当てはめ値の表の行も 1, 2, 10。rStats.js の loglm は
+  "1" "10" "2" (当てはめ値・表・パラメータの順が R と違う、逸脱度と検定は同じ)。
+- 直した: lda は水準を数のまま compareLabels で並べてから String に (OR5)、loglm はすべて数の列なら数の順 (OR6、TSDoc も)。
+  kappa2 は irr に合わせて意図して文字の順 (監査のとおり、変えない)。
+- 試験 test/levelsOrder1451.test.ts に R1 (lda の行列・式・predict、loglm の水準・当てはめ値・lrt を R の値と)、src を戻すと
+  落ちることを確かめた。台帳 OR5・OR6、CHANGELOG・ROADMAP、日本語の API 1 件、信頼性のページ、spec の試験の参照 2 件。

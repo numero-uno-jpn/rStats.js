@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.45.1 - Unreleased
+## 1.45.1 - 2026-12-16
 
 A debugging release: no new functions. The event indicator of the survival functions' array forms is read as R's
 `Surv()` reads it, as the formulas already did: 0/1 (1 an event), 1/2 (2 an event; the coding when the largest value is
@@ -18,7 +18,8 @@ the array forms and names the values found (R makes it NA with a warning; D1481)
 categories (briefs/levels/order-audit.md), found four faults, each checked against R first; and `format` and `print`
 show the missing cells of analysis-of-variance and model-comparison tables empty, as R's `print.anova`. The audits are
 briefs/levels/audit.md and order-audit.md, the R comparisons experiments/levels/ and experiments/levels-log.md;
-reliability/bugs.json EV1-EV7, OR1-OR4, PF1, differences D1481-D1487.
+reliability/bugs.json EV1-EV7, OR1-OR6, PF1, differences D1481-D1487. The independent review (a Sonnet agent)
+found the numeric order of classes still as text in `lda` (OR5); `loglm` had it too (OR6).
 
 ### Changed
 
@@ -63,6 +64,10 @@ reliability/bugs.json EV1-EV7, OR1-OR4, PF1, differences D1481-D1487.
   numeric order (1, 2, 10), as e1071 and glmnet (OR2, OR3).
 - **`contrast`** ignored `ref` with `trt.vs.ctrl1` and `trt.vs.ctrlk`; a given `ref` now overrides their first or last
   level, as emmeans, also with `exclude` and `include` (OR4).
+- **`lda`** (matrix and formula forms) sorted numeric classes as text (1, 10, 2): `lev`, `prior`, the class means and the
+  posterior columns are now in numeric order (1, 2, 10), as R's `lda` (OR5).
+- **`loglm`** on a data frame sorted the levels of a column of numbers as text: the fitted values, the table and the
+  parameters are now in numeric order, as R's (OR6; the deviance and the tests were not affected).
 
 ## 1.45.0 - 2026-12-15
 

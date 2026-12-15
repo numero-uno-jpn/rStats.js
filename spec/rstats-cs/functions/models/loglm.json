@@ -630,6 +630,7 @@
       "test/degenerate134-models2.test.ts",
       "test/edge116117Third.test.ts",
       "test/fuzz1351-regression-loglin.test.ts",
+      "test/levelsOrder1451.test.ts",
       "test/loglin.test.ts",
       "test/regression117Edge.test.ts",
       "test/regression1443b.test.ts"

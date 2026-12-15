@@ -3,8 +3,8 @@
 // metafor, emmeans, clinfun, PMCMRplus, DescTools in the oracle image).
 import { describe, expect, it } from "vitest";
 import { jonckheereTest, lm, qccGroups, rmaMv } from "../src/index.js";
-import { lda, naiveBayes, naiveBayesPredict } from "../src/entries/multivariate.js";
-import { cvGlmnet, glmnet } from "../src/entries/regression.js";
+import { lda, ldaPredict, naiveBayes, naiveBayesPredict } from "../src/entries/multivariate.js";
+import { cvGlmnet, glmnet, loglm } from "../src/entries/regression.js";
 import { contrast, emmeans, emmSummary } from "../src/entries/emmeans.js";
 
 const close = (a: readonly number[], e: readonly number[], tol: number): void => {
@@ -82,6 +82,24 @@ describe("1.45.1: category order, as R", () => {
     expect(rows("trt.vs.ctrl1", { ref: 3, exclude: [2] })).toEqual(["A - C 0.8250", "D - C 2.7000"]);
     expect(rows("trt.vs.ctrlk", { ref: 2, exclude: [1] })).toEqual(["C - B -1.8750", "D - B 0.8250"]);
     expect(rows("trt.vs.ctrlk", { exclude: [1] })).toEqual(["B - D -0.8250", "C - D -2.7000"]);
+  });
+
+  it("R1 (independent review): lda and loglm order numeric classes numerically (1, 2, 10), as R's factor", () => {
+    // experiments/levels/09-lda-loglm-numeric.txt (R 4.6.2, MASS); before 1.45.1 both sorted them as text, 1, 10, 2
+    const u = [1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 5, 8, 1, 3, 9], v = [2, 1, 5, 3, 6, 4, 9, 7, 8, 2, 5, 9, 1, 2, 9];
+    const g = [1, 2, 10, 1, 2, 10, 1, 2, 10, 1, 2, 10, 1, 2, 10];
+    const f = lda(u.map((a, i) => [a, v[i]!]), g);
+    expect(f.lev).toEqual(["1", "2", "10"]);
+    expect(f.means.rows).toEqual(["1", "2", "10"]);
+    close(f.means.values.flat(), [3, 3.4, 4.6, 4.2, 7, 7], 1e-12);
+    expect(lda("y ~ u + v", { y: g, u, v }).lev).toEqual(["1", "2", "10"]);
+    const p = ldaPredict(f, { newdata: u.slice(0, 3).map((a, i) => [a, v[i]!]) });
+    expect(p.class).toEqual(["1", "2", "1"]);
+    close(p.posterior.values.flat(), [0.7389021, 0.2161096, 0.04498826, 0.4472387, 0.46946, 0.08330136, 0.6795736, 0.1993253, 0.12110112], 1e-6);
+    const m = loglm("n ~ a + b", { n: [5, 3, 4, 6, 2, 7], a: [1, 2, 10, 1, 2, 10], b: [1, 1, 1, 2, 2, 2] });
+    expect(m.frequencies.levels).toEqual([["1", "2", "10"], ["1", "2"]]);
+    close(m.fit, [4.888889, 2.222222, 4.888889, 6.111111, 2.777778, 6.111111], 1e-6);
+    close([m.lrt], [0.7870062], 1e-6);
   });
 
   it("as R, unchanged: qccGroups sorts the sample IDs, rmaMv's AR takes a string inner variable's sorted levels", () => {

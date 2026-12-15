@@ -197,8 +197,10 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   const labels = factorLabels(keep.map((v) => v.g));
   const observed = new Set(labels.map(String));
   const declared = declaredLevels === undefined ? undefined : Array.from(new Set(declaredLevels.map(String)));
+  // (numeric classes in numeric order, 1, 2, 10, as R's factor of the grouping: sorted before String(), which made them
+  // text, 1, 10, 2, before 1.45.1; the independent review of 1.45.1, experiments/levels/09-lda-loglm-numeric.txt)
   const levels = declared === undefined
-    ? Array.from(observed).sort((a, b) => compareLabels(a, b))
+    ? Array.from(new Set(labels)).sort(compareLabels).map(String)
     : declared.filter((level) => observed.has(level));
   const emptyLevels = declared?.filter((level) => !observed.has(level)) ?? [];
   if (levels.length < 2) throw new RangeError("grouping factor must have at least 2 levels");

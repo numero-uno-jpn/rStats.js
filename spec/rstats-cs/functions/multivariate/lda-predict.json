@@ -574,7 +574,8 @@
     "tests": [
       "test/check1351Fixes-p2g.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
-      "test/lda.test.ts"
+      "test/lda.test.ts",
+      "test/levelsOrder1451.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/multivariate.json",

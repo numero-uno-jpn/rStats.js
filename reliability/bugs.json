@@ -1882,6 +1882,26 @@
    "ja": "contrast が trt.vs.ctrl1 と trt.vs.ctrlk で ref を無視した (黙って最初か最後の水準を対照にした) が、emmeans は与えた ref を使う。今は使う (exclude・include とともにでも)"
   },
   {
+   "id": "OR5",
+   "since": "1.9.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "lda sorted the classes of a numeric grouping as text (1, 10, 2), in the matrix and the formula forms, where R's lda orders them as numbers (1, 2, 10): lev, prior, the class means and the columns of the posteriors were in another order than R's (the fit itself was the same)",
+   "ja": "lda が数のグループ分けのクラスを文字として並べた (1、10、2、行列と式の両方の形) が、R の lda は数として並べる (1、2、10): lev・prior・クラスの平均・事後確率の列が R と違う順序だった (当てはめそのものは同じ)"
+  },
+  {
+   "id": "OR6",
+   "since": "1.17.0",
+   "fixed": "1.45.1",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "loglm on a data frame sorted the levels of a column of numbers as text (1, 10, 2), where R's factor orders them as numbers (1, 2, 10): the fitted values, the table and the parameters were in another order than R's (the deviance and the tests were the same)",
+   "ja": "データフレームの loglm が数の列の水準を文字として並べた (1、10、2) が、R の因子は数として並べる (1、2、10): 当てはめ値・表・パラメータが R と違う順序だった (逸脱度と検定は同じ)"
+  },
+  {
    "id": "PF1",
    "since": "1.39.0",
    "fixed": "1.45.1",
