@@ -472,7 +472,11 @@ async function main(): Promise<void> {
       value: interceptFit,
     });
     emmeansValues = { ...emmeansValues, object: fit };
-    lmerAnovaValues = { ...lmerAnovaValues, fits: [fit, interceptFit] };
+    lmerAnovaValues = {
+      ...lmerAnovaValues,
+      fits: [fit, interceptFit],
+      "options.names": ["Treatment model", "Intercept-only model"],
+    };
     mixedResultOutput.textContent = JSON.stringify({
       fixedEffects: fit.fixef,
       residualScale: fit.sigma,
@@ -527,7 +531,11 @@ async function main(): Promise<void> {
       kind: "glmer",
       value: fullFit,
     });
-    glmerAnovaValues = { ...glmerAnovaValues, fits: [reducedFit, fullFit] };
+    glmerAnovaValues = {
+      ...glmerAnovaValues,
+      fits: [reducedFit, fullFit],
+      "options.names": ["Reduced GLMM", "Full GLMM"],
+    };
     renderEmmeans();
     glmerResultOutput.textContent = JSON.stringify({
       fixedEffects: fullFit.fixef,
