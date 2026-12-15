@@ -220,13 +220,33 @@ export function holt(y: readonly number[], options: { h?: number; level?: readon
 }
 
 /**
+ * Options for Holt-Winters seasonal forecasting.
+ */
+interface HwOptions {
+  /** Seasonal period of the observed series. */
+  frequency: number;
+  /** Number of future observations to forecast. */
+  h?: number;
+  /** Prediction-interval confidence levels, expressed as percentages. */
+  level?: readonly number[];
+  /** Additive or multiplicative seasonal component. */
+  seasonal?: "additive" | "multiplicative";
+  /** Whether to damp the trend component. */
+  damped?: boolean;
+  /** Optimal or simple initialization of the level, trend, and seasonal states. */
+  initial?: "optimal" | "simple";
+}
+
+/**
  * Holt-Winters seasonal method (forecast's `hw()`): ets AAA or MAM (damped: AAdA, MAdM); `initial: "simple"` starts at
  * l = mean(y[1:m]), b = (mean(y[m+1:2m]) - mean(y[1:m]))/m, s = y[1:m] - l (or / l).
  * Equivalent to `forecast::hw()` in R.
  *
+ * @param y Seasonal time-series observations used to estimate the level, trend, and seasonal components.
+ * @param options Seasonal period, forecast horizon, interval levels, seasonal form, trend damping, and initialization method.
  * @category Time series
  */
-export function hw(y: readonly number[], options: { frequency: number; h?: number; level?: readonly number[]; seasonal?: "additive" | "multiplicative"; damped?: boolean; initial?: "optimal" | "simple" }): SimpleForecast {
+export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
   checkOptions(options, HW_KEYS, "hw"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
