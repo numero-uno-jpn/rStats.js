@@ -171,6 +171,49 @@ function suggestedWidget(shape, path = "") {
     default: return "unknown";
   }
 }
+/**
+ * Whether a value is one of the TypeScript type (the check of rstats-ui's buildFunctionArguments): a default that is
+ * not one (a TSDoc default written for another overload, such as quantile's probs vector on the overload whose probs is
+ * a number, or for each element, such as weights "1") is not a default of the control, which then has none.
+ */
+function valueFitsShape(shape, value) {
+  if (!shape || typeof shape !== "object" || shape.truncated) return true;
+  if (value === undefined) return shape.allowsUndefined === true || shape.kind === "undefined" || shape.kind === "void";
+  if (Array.isArray(shape.acceptedValues) && !shape.acceptedValues.some((item) => Object.is(item, value))) return false;
+  const isObject = value !== null && typeof value === "object" && !Array.isArray(value);
+  switch (shape.kind) {
+    case "number": return typeof value === "number";
+    case "string": return typeof value === "string";
+    case "boolean": return typeof value === "boolean";
+    case "null": return value === null;
+    case "undefined":
+    case "void": return false;
+    case "array": return Array.isArray(value) && (!shape.element || value.every((item) => valueFitsShape(shape.element, item)));
+    case "tuple": return Array.isArray(value) && value.length === (shape.elements?.length ?? 0) &&
+      shape.elements.every((item, index) => valueFitsShape(item, value[index]));
+    case "record": return isObject && (!shape.value || Object.values(value).every((item) => valueFitsShape(shape.value, item)));
+    case "object": return isObject && (shape.properties ?? []).every((property) => Object.hasOwn(value, property.name)
+      ? (property.optional && value[property.name] === undefined) || valueFitsShape(property.type, value[property.name])
+      : property.optional || Object.hasOwn(property, "defaultValue") || Object.hasOwn(property, "documentedDefaultValue"));
+    case "union": return (shape.variants ?? []).some((variant) => valueFitsShape(variant, value));
+    case "intersection": return (shape.members ?? []).every((member) => valueFitsShape(member, value));
+    case "never": return false;
+    default: return true;
+  }
+}
+// widgets that hold a list of values, and the scalar kinds they cannot hold
+const COLLECTION_WIDGETS = new Set(["numeric-vector-input", "vector-or-matrix-input", "vector-or-matrix-picker",
+  "matrix-picker", "array-input", "tuple-input", "data-frame-picker"]);
+const SCALAR_KINDS = new Set(["number", "string", "boolean"]);
+/** Whether a contract hint's widget can hold a value of the type (a vector widget cannot hold quantile's probs: number). */
+function widgetFitsShape(widget, shape) {
+  if (!shape || !COLLECTION_WIDGETS.has(widget)) return true;
+  const concrete = shape.kind === "union"
+    ? (shape.variants ?? []).filter((variant) => !["null", "undefined", "void"].includes(variant.kind))
+    : [shape];
+  return !(concrete.length > 0 && concrete.every((variant) => SCALAR_KINDS.has(variant.kind)));
+}
+
 function normalizeShape(shape, path = "") {
   if (!shape || typeof shape !== "object") return { kind: "unknown", text: "unknown" };
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
@@ -185,10 +228,14 @@ function normalizeShape(shape, path = "") {
   if (shape.element) result.element = normalizeShape(shape.element, path + "[]");
   if (shape.value) result.value = normalizeShape(shape.value, path + "[*]");
   if (Array.isArray(shape.properties)) {
-    result.properties = shape.properties.map((property) => ({
-      ...property,
-      type: normalizeShape(property.type, path ? path + "." + property.name : property.name),
-    }));
+    result.properties = shape.properties.map((property) => {
+      const { documentedDefaultValue, ...rest } = property;
+      const type = normalizeShape(property.type, path ? path + "." + property.name : property.name);
+      // a TSDoc default that is not a value of the property's type is not its default
+      const documented = Object.hasOwn(property, "documentedDefaultValue") && valueFitsShape(type, documentedDefaultValue)
+        ? { documentedDefaultValue } : {};
+      return { ...rest, ...documented, type };
+    });
   }
   if (Array.isArray(shape.indexSignatures)) {
     result.indexSignatures = shape.indexSignatures.map((entry) => ({
@@ -199,16 +246,19 @@ function normalizeShape(shape, path = "") {
   return result;
 }
 function makeParameter(parameter) {
+  const shape = normalizeShape(parameter.uiType);
+  const documented = Object.hasOwn(parameter, "documentedDefaultValue") &&
+    valueFitsShape(shape, parameter.documentedDefaultValue);
   return {
     name: parameter.name,
     position: parameter.position,
     required: !parameter.optional,
     rest: parameter.rest,
     typeText: parameter.type,
-    shape: normalizeShape(parameter.uiType),
+    shape,
     description: parameter.description || "",
     ...(Object.hasOwn(parameter, "defaultValue") ? { defaultValue: parameter.defaultValue } : {}),
-    ...(Object.hasOwn(parameter, "documentedDefaultValue") ? { documentedDefaultValue: parameter.documentedDefaultValue } : {}),
+    ...(documented ? { documentedDefaultValue: parameter.documentedDefaultValue } : {}),
     ...(parameter.defaultExpression ? { defaultExpression: parameter.defaultExpression } : {}),
   };
 }
@@ -553,13 +603,25 @@ function flattenControls(parameters, contractArguments, hints, context) {
     const resultObject = isResultObjectShape(shape);
     const expandable = expandObject && shape?.kind === "object" && properties.length > 0 && !resultObject;
     const segment = path.split(".").at(-1) ?? path;
+    // a contract hint is for the function (all overloads): its widget is used where it can hold the overload's type
+    const hintWidget = hint?.widget && hint.widget !== "group" ? hint.widget : undefined;
+    if (hintWidget && !widgetFitsShape(hintWidget, shape)) {
+      diagnostics.push({ path, code: "hint-widget-not-in-type", widget: hintWidget });
+    }
     const widget = expandable ? "group"
       : resultObject ? "model-result-picker"
-      : hint?.widget && hint.widget !== "group" ? hint.widget
+      : hintWidget && widgetFitsShape(hintWidget, shape) ? hintWidget
       : suggestedWidget(shape, path);
-    const hasStaticDefault = staticDefault !== undefined;
-    const hasContractDefault = Boolean(descriptor && Object.hasOwn(descriptor, "default"));
-    const hasDocumentedDefault = documentedDefault !== undefined;
+    // a default is a value of the control's type (a TSDoc default of another overload, or of each element, is not)
+    const fits = (source, value) => {
+      if (valueFitsShape(shape, value)) return true;
+      diagnostics.push({ path, code: "default-not-in-type", source, value });
+      return false;
+    };
+    const hasStaticDefault = staticDefault !== undefined && fits("typescript-static", staticDefault);
+    const hasContractDefault = Boolean(descriptor && Object.hasOwn(descriptor, "default")) &&
+      fits("contract", descriptor.default);
+    const hasDocumentedDefault = documentedDefault !== undefined && fits("typescript-doc", documentedDefault);
     const effectiveDefault = hasStaticDefault ? staticDefault
       : hasContractDefault ? descriptor.default
       : hasDocumentedDefault ? documentedDefault : undefined;
@@ -921,6 +983,14 @@ assertControlWidget("glm", 0, "data", "data-frame-picker");
 assertControlWidget("princomp", 0, "x", "matrix-picker");
 assertControlWidget("princompPredict", 0, "fit", "model-result-picker");
 assertControlWidget("princompPredict", 0, "newdata", "vector-or-matrix-picker");
+// quantile's contract hint (a vector of probabilities) is for the overload whose probs is an array; probs: number of
+// the first overload is a number input without the vector's TSDoc default
+assertControlWidget("quantile", 0, "probs", "number-input");
+assertControlWidget("quantile", 1, "probs", "numeric-vector-input");
+if (Object.hasOwn(functions.find((item) => item.name === "quantile").overloads[0].controls
+  .find((control) => control.path === "probs"), "defaultValue")) {
+  throw new Error("quantile/sig-01 probs (a number) must not take the vector default of the other overload.");
+}
 
 function assertModelResultArrayShape(functionName, path, requiredProperties) {
   const fn = functions.find((item) => item.name === functionName);
