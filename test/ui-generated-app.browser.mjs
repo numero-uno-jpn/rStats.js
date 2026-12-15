@@ -45,7 +45,7 @@ try {
 
   await page.click("#run-mixed");
   await page.waitForFunction(() => document.querySelector("#mixed-result")?.textContent?.includes("fixedEffects"));
-  const emmeansPicker = page.locator("#emmeans-settings select");
+  const emmeansPicker = page.locator('#emmeans-settings [data-path="object"] select');
   await emmeansPicker.waitFor();
   await emmeansPicker.selectOption("lmer-treatment-1");
   await page.click("#run-emmeans");

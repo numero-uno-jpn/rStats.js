@@ -1555,3 +1555,6 @@ main への統合、merge、PR 作成は行わない。
 - The matrix invocation test file typechecked and the UI workflow's Vitest step passed after the explicit adapter-registration guard; all ten functions and the optional PCA covariance path therefore passed their numerical assertions in run 802.
 - The workflow also completed localization and metadata definition validation; npm package/prepack and browser stages are still in progress at this checkpoint.
 - Added browser-level emmeans consumer checks for both registered `LmerResult` and `GlmerResult` values. The test changes the specs factor from `treatment` to `f` for the GLMM and asserts finite numeric marginal-mean summaries, exercising the combined typed model-result picker rather than only its registry filter.
+
+
+- Workflow run 803 passed typecheck, UI Vitest (including all matrix adapter invocations), localization, metadata validation, npm package/prepack, and example build. Browser execution stopped immediately because the emmeans picker locator matched all six selects in the form (model plus five options). Narrowed the selector to the model-result field at `data-path="object"`; this is a browser-test locator correction, not a consumer or numerical failure.
