@@ -43,7 +43,8 @@
             "formula",
             "record",
             "semantic",
-            "map"
+            "map",
+            "opaque"
           ]
         },
         "description": {
@@ -155,7 +156,8 @@
                   "table",
                   "formula",
                   "record",
-                  "semantic"
+                  "semantic",
+                  "opaque"
                 ]
               }
             },
@@ -289,7 +291,8 @@
                   "table",
                   "formula",
                   "record",
-                  "semantic"
+                  "semantic",
+                  "opaque"
                 ]
               }
             },
@@ -443,7 +446,8 @@
                   "table",
                   "formula",
                   "record",
-                  "semantic"
+                  "semantic",
+                  "opaque"
                 ]
               }
             },

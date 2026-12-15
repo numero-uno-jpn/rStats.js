@@ -53,19 +53,25 @@ async function expectSpecFailure(name, specRelativePath, mutate, expectedMessage
 
 try {
   await mkdir(dirname(specRoot), { recursive: true });
-  await cp(resolve(repoRoot, "spec/rstats-cs"), specRoot, { recursive: true });
+  await cp(resolve(repoRoot, "spec/rstats-cs"), specRoot, {
+    recursive: true,
+    filter: (source) => !source.startsWith(resolve(repoRoot, "spec/rstats-cs/generated")),
+  });
   await mkdir(dirname(validatorPath), { recursive: true });
   await cp(resolve(repoRoot, "scripts/rstats-cs/validate.mjs"), validatorPath);
 
   const catalog = JSON.parse(await readFile(resolve(specRoot, "catalog.json"), "utf8"));
   for (const entry of catalog.catalog) {
     const spec = JSON.parse(await readFile(resolve(specRoot, entry.spec), "utf8"));
-    for (const kind of ["tests", "fixtures", "oracle"]) {
-      for (const reference of spec.verification?.[kind] ?? []) {
-        const target = resolve(tempRoot, reference);
-        await mkdir(dirname(target), { recursive: true });
-        await writeFile(target, "");
-      }
+    const references = [
+      ...["tests", "fixtures", "oracle"].flatMap((kind) => spec.verification?.[kind] ?? []),
+      ...(spec.verification?.comparisons ?? []).flatMap((item) => [item.test, item.fixture.split("#")[0], item.via]),
+      ...(spec.verification?.fuzz ?? []).map((item) => item.fixture),
+    ].filter(Boolean);
+    for (const reference of new Set(references)) {
+      const target = resolve(tempRoot, reference);
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, "");
     }
     const source = spec.implementations?.typescript?.source;
     if (source) {
@@ -150,6 +156,26 @@ try {
   await expectSpecFailure("unknown overload result type", "functions/models/glm.json", (spec) => {
     spec.contract.overloads.find((overload) => overload.id === "formula").resultType = "not-registered";
   }, "references unknown result type ID");
+
+  // Provenance and pending markers written by scaffold.mjs.
+  const scaffoldSpecPath = "functions/descriptive/weighted-mean.json";
+  await expectSpecFailure("provenance names an absent field", scaffoldSpecPath, (spec) => {
+    spec.semantics.provenance.hypotheses = "llm";
+  }, 'provenance names absent field "hypotheses"');
+
+  await expectSpecFailure("pending field holds an LLM value", scaffoldSpecPath, (spec) => {
+    spec.semantics.details = ["Filled."];
+    spec.semantics.provenance.details = "llm";
+  }, 'field "details" is pending but has a llm value');
+
+  await expectSpecFailure("fallback type without TypeScript text", "functions/hypothesis-tests/aov.json", (spec) => {
+    delete spec.contract.overloads[0].arguments[0].tsType;
+    spec.contract.overloads[0].arguments[0].type = "typescript-type";
+  }, "uses the fallback type typescript-type without tsType");
+
+  await expectSpecFailure("missing fuzz fixture", scaffoldSpecPath, (spec) => {
+    spec.verification.fuzz[0].fixture = "test/fixtures/fuzz1351/absent.json";
+  }, "verification file not found: test/fixtures/fuzz1351/absent.json");
 } finally {
   await rm(tempRoot, { recursive: true, force: true });
 }

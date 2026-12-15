@@ -262,12 +262,21 @@ function fallbackControlLabel(path) {
   return words.replace(/\b[a-z]/g, (letter) => letter.toUpperCase()) || path;
 }
 
+// Contract values that scaffold.mjs derived from TypeScript or TSDoc (provenance typescript, tsdoc or scaffold) repeat
+// what this script reads from the declarations; only values a person, the LLM or verification wrote count as contract.
+const MACHINE_SOURCES = new Set(["typescript", "tsdoc", "scaffold"]);
+function judgedDescriptor(descriptor) {
+  const provenance = descriptor.provenance ?? {};
+  return Object.fromEntries(Object.entries(descriptor).filter(([key]) =>
+    key === "id" || key === "options" || !MACHINE_SOURCES.has(provenance[key])));
+}
+
 function flattenControls(parameters, contractArguments, hints) {
   const descriptors = new Map();
   const visitDescriptors = (items, prefix = "") => {
     for (const descriptor of items ?? []) {
       const path = prefix ? prefix + "." + descriptor.id : descriptor.id;
-      descriptors.set(path, descriptor);
+      descriptors.set(path, judgedDescriptor(descriptor));
       visitDescriptors(descriptor.options, path);
     }
   };

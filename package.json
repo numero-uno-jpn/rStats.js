@@ -143,6 +143,7 @@
     "spec:validate": "node scripts/rstats-cs/validate.mjs && node scripts/rstats-cs/test-bootstrap.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/catalog.schema.json spec/rstats-cs/catalog.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/common-types.schema.json spec/rstats-cs/common-types.json && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/function.schema.json \"spec/rstats-cs/functions/**/*.json\" && node scripts/rstats-cs/test-ajv.mjs && node scripts/rstats-cs/check-exports.mjs && node scripts/rstats-cs/validate-expressions.mjs",
     "spec:inventory": "node scripts/rstats-cs/build-api-inventory.mjs",
     "spec:coverage": "npm run spec:inventory && node scripts/rstats-cs/report-public-api-coverage.mjs",
+    "spec:scaffold": "npm run spec:ui-metadata && node scripts/rstats-cs/scaffold.mjs",
     "spec:ui-metadata": "npm run spec:inventory && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-presets.schema.json spec/rstats-cs/ui-presets.json && node scripts/rstats-cs/build-ui-metadata.mjs && node scripts/rstats-cs/ajv-validate.mjs spec/rstats-cs/schema/ui-api-metadata.schema.json spec/rstats-cs/generated/ui-api-metadata.json",
     "spec:ui-gaps": "npm run spec:ui-metadata && node scripts/rstats-cs/report-ui-metadata-gaps.mjs"
   },

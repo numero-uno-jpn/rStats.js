@@ -43,7 +43,65 @@
       }
     },
     "documentation": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tsdoc": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "TSDoc block tags of the declaration, verbatim, in source order (duplicates across overloads removed).",
+          "properties": {
+            "category": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "returns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "throws": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "see": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        }
+      }
     },
     "compatibility": {
       "type": "object"
@@ -76,6 +134,77 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "comparisons": {
+          "type": "array",
+          "description": "Entries of test/comparisons.json (compared) for this function, verbatim.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test",
+              "fixture"
+            ],
+            "properties": {
+              "test": {
+                "type": "string",
+                "pattern": "^test/"
+              },
+              "fixture": {
+                "type": "string",
+                "pattern": "^test/fixtures/"
+              },
+              "via": {
+                "type": "string",
+                "pattern": "^test/"
+              }
+            }
+          }
+        },
+        "comparisonExempt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reason test/comparisons.json (exempt) gives for having no comparison with R."
+        },
+        "fuzz": {
+          "type": "array",
+          "description": "Cases of the fuzz1351 covering-array fixtures that exercise this function.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fixture",
+              "experiment",
+              "rFunction",
+              "cases"
+            ],
+            "properties": {
+              "fixture": {
+                "type": "string",
+                "pattern": "^test/fixtures/fuzz1351/"
+              },
+              "experiment": {
+                "type": "string",
+                "pattern": "^fuzz1351-"
+              },
+              "rFunction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The value of the cases fn field (the R function the experiment called)."
+              },
+              "cases": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of cases, including those of the -large.json.gz companion."
+              }
+            }
+          }
         }
       }
     }
@@ -105,6 +234,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
         }
       }
     },
@@ -147,6 +282,16 @@
               "resultType": {
                 "type": "string",
                 "description": "Optional shared result type override for this overload; defaults to result.type."
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "pending": {
+                "$ref": "#/$defs/pending"
+              },
+              "tsSignature": {
+                "type": "string",
+                "description": "TypeScript call signature text of this overload (checked by check-exports.mjs)."
               }
             }
           }
@@ -241,6 +386,20 @@
         },
         "allowInfinity": {
           "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "rest": {
+          "type": "boolean",
+          "description": "A TypeScript rest parameter (...name); absent means false."
+        },
+        "tsType": {
+          "type": "string",
+          "description": "TypeScript type text of the parameter (checked by check-exports.mjs). Carries the type when type is the fallback typescript-type."
         }
       }
     },
@@ -273,6 +432,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
         }
       }
     },
@@ -318,9 +483,21 @@
               },
               "required": {
                 "type": "boolean"
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "pending": {
+                "$ref": "#/$defs/pending"
               }
             }
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
         }
       }
     },
@@ -378,6 +555,12 @@
             },
             "additionalProperties": false
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
         }
       }
     },
@@ -498,6 +681,12 @@
               }
             }
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
         }
       }
     },
@@ -526,6 +715,21 @@
           "items": {
             "type": "string"
           }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "subpaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\.(/[a-z0-9-]+)?$"
+          },
+          "uniqueItems": true,
+          "description": "Package export subpaths that expose the function."
         }
       }
     },
@@ -635,6 +839,20 @@
         },
         "appliesTo": {
           "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "pending": {
+          "$ref": "#/$defs/pending"
+        },
+        "tsType": {
+          "type": "string",
+          "description": "TypeScript type text of the property."
+        },
+        "defaultExpression": {
+          "type": "string",
+          "description": "A default described in TSDoc that is not a static literal, verbatim."
         }
       }
     },
@@ -677,6 +895,36 @@
         }
       }
     },
-    "overload": {}
+    "overload": {},
+    "source": {
+      "enum": [
+        "typescript",
+        "tsdoc",
+        "scaffold",
+        "human",
+        "llm",
+        "verified"
+      ],
+      "description": "Where a value came from. typescript: the TypeScript declarations (types, names, positions, literal initializers, implementation literal defaults); tsdoc: verbatim TSDoc text; scaffold: a convention of scripts/rstats-cs/scaffold.mjs (IDs, areas, discovered test references). These three are regenerated on every scaffold run. human, llm and verified values are preserved by the scaffold; verified means checked by running the function."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source of each sibling field, keyed by field name. A field that is present but has no entry was written by a person (human). An entry must name a field that is present.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "pending": {
+      "type": "array",
+      "description": "Sibling fields that need judgement and have not been filled yet (for example details, conditions, constraints, conditional, controls, description). A later step removes a name when it writes the field and records its provenance.",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+      },
+      "uniqueItems": true
+    }
   }
 }

@@ -7,77 +7,18 @@
  * by package.json. It deliberately does not inspect implementation bodies or
  * infer statistical semantics from TypeScript types.
  */
-import ts from "@typescript/typescript6";
 import { readFile } from "node:fs/promises";
-import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { resolve, dirname, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+import { loadPublicProgram, root, collectDirectOptionDefaults } from "./lib/ts-program.mjs";
+import { canonType, canonSignature } from "./lib/type-text.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
-const packageJson = await readJson("package.json");
 const catalog = await readJson("spec/rstats-cs/catalog.json");
 const sharedTypes = await readJson("spec/rstats-cs/common-types.json");
-
-function sourcePathForExport(target) {
-  if (typeof target !== "string" || !target.startsWith("./dist/")) return null;
-  const declarationPath = target.replace(/^\.\/dist\//, "");
-  if (!declarationPath.endsWith(".d.ts")) return null;
-  const sourcePath = declarationPath
-    .replace(/\.d\.ts$/, ".ts")
-    .replace(/^index\.ts$/, "index.ts");
-  return resolve(root, "src", sourcePath);
-}
-
-const entryPoints = new Map();
-for (const [subpath, target] of Object.entries(packageJson.exports ?? {})) {
-  if (subpath === "./package.json") continue;
-  const declarationTarget = typeof target === "string" ? target : target?.types;
-  // JSON metadata exports are package data, not TypeScript callable entry points.
-  // Their contents are validated by the dedicated UI metadata workflow.
-  if (typeof declarationTarget === "string" && declarationTarget.startsWith("./dist/") &&
-      declarationTarget.endsWith(".json")) continue;
-  const sourcePath = sourcePathForExport(declarationTarget);
-  if (!sourcePath) {
-    throw new Error(`Cannot map public export ${subpath} to a TypeScript source entry point (types target: ${String(declarationTarget)})`);
-  }
-  entryPoints.set(subpath, sourcePath);
-}
-
-if (!entryPoints.has(".")) {
-  throw new Error("package.json exports does not define a root TypeScript entry point");
-}
-if (entryPoints.size === 0) {
-  throw new Error("No TypeScript package entry points could be derived from package.json exports");
-}
-
-const configPath = ts.findConfigFile(root, ts.sys.fileExists, "tsconfig.build.json");
-if (!configPath) throw new Error("tsconfig.build.json was not found");
-const configFile = ts.readConfigFile(configPath, ts.sys.readFile);
-if (configFile.error) throw new Error(ts.flattenDiagnosticMessageText(configFile.error.messageText, "\n"));
-const parsed = ts.parseJsonConfigFileContent(configFile.config, ts.sys, dirname(configPath));
-const program = ts.createProgram({
-  rootNames: [...new Set([...parsed.fileNames, ...entryPoints.values()])],
-  options: parsed.options,
-});
-const checker = program.getTypeChecker();
-
-const exportedFunctions = new Map();
-for (const [subpath, sourcePath] of entryPoints) {
-  const sourceFile = program.getSourceFile(sourcePath);
-  if (!sourceFile) throw new Error(`Public TypeScript entry point source file not found: ${sourcePath}`);
-  const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) throw new Error(`Public TypeScript entry point is not a module: ${sourcePath}`);
-  for (const exported of checker.getExportsOfModule(moduleSymbol)) {
-    let resolved = exported;
-    if ((exported.flags & ts.SymbolFlags.Alias) !== 0) {
-      resolved = checker.getAliasedSymbol(exported);
-    }
-    if ((resolved.flags & ts.SymbolFlags.Value) !== 0 && !exportedFunctions.has(exported.getName())) {
-      exportedFunctions.set(exported.getName(), { symbol: resolved, subpath });
-    }
-  }
-}
+const started = Date.now();
+const verbose = process.argv.includes("--verbose");
+let passedScaffold = 0;
+const { ts, program, checker, entryPoints, exportedFunctions } = loadPublicProgram();
 
 function getCallSignatures(symbol) {
   const declaration = symbol.valueDeclaration ?? symbol.declarations?.[0];
@@ -437,6 +378,7 @@ function checkOptionProperties(parameter, argument, context, knownOptionNames = 
       );
     }
     const actualType = checker.getTypeOfSymbolAtLocation(actual, actualDeclaration ?? declaration);
+    count += checkTypeText(option.tsType, typeText(actualType, actualDeclaration ?? declaration), `${context}.${option.id}`);
     const category = optionTypeCategory(actualType);
     const expectedCategory = option.type === "integer" ? "number" : option.type;
     if (["number", "boolean", "string"].includes(expectedCategory) && category && category !== expectedCategory) {
@@ -479,67 +421,27 @@ function checkOptionProperties(parameter, argument, context, knownOptionNames = 
   return count;
 }
 
-function literalValue(expression) {
-  if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) return expression.text;
-  if (ts.isNumericLiteral(expression)) return Number(expression.text.replaceAll("_", ""));
-  if (expression.kind === ts.SyntaxKind.TrueKeyword) return true;
-  if (expression.kind === ts.SyntaxKind.FalseKeyword) return false;
-  if (expression.kind === ts.SyntaxKind.NullKeyword) return null;
-  if (ts.isPrefixUnaryExpression(expression) &&
-      (expression.operator === ts.SyntaxKind.MinusToken || expression.operator === ts.SyntaxKind.PlusToken) &&
-      ts.isNumericLiteral(expression.operand)) {
-    const value = Number(expression.operand.text.replaceAll("_", ""));
-    return expression.operator === ts.SyntaxKind.MinusToken ? -value : value;
-  }
-  return undefined;
-}
 
-function collectDirectOptionDefaults(implementationDeclaration) {
-  const defaults = new Map();
-  const ambiguous = new Set();
-  const add = (name, value) => {
-    if (value === undefined) return;
-    if (defaults.has(name) && !Object.is(defaults.get(name), value)) {
-      defaults.delete(name);
-      ambiguous.add(name);
-    } else if (!ambiguous.has(name)) {
-      defaults.set(name, value);
-    }
-  };
-  const body = implementationDeclaration?.body;
-  if (!body) return defaults;
-  const visit = (node) => {
-    if (node !== body && ts.isFunctionDeclaration(node)) return;
-    if (ts.isVariableDeclaration(node) && ts.isObjectBindingPattern(node.name) &&
-        node.initializer && ts.isIdentifier(node.initializer) && node.initializer.text === "options") {
-      for (const element of node.name.elements) {
-        if (element.dotDotDotToken || !element.initializer) continue;
-        const key = element.propertyName ?? element.name;
-        if (!ts.isIdentifier(key) && !ts.isStringLiteral(key)) continue;
-        add(key.text, literalValue(element.initializer));
-      }
-    }
-    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) {
-      const left = node.left;
-      if (ts.isPropertyAccessExpression(left) &&
-          ts.isIdentifier(left.expression) && left.expression.text === "options") {
-        add(left.name.text, literalValue(node.right));
-      } else if (ts.isElementAccessExpression(left) &&
-                 ts.isIdentifier(left.expression) && left.expression.text === "options" &&
-                 left.argumentExpression && (ts.isStringLiteral(left.argumentExpression) || ts.isNumericLiteral(left.argumentExpression))) {
-        add(left.argumentExpression.text, literalValue(node.right));
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(body);
-  return defaults;
+let pendingDefaults = 0;
+let typeTextChecks = 0;
+const typeText = (type, location) => checker.typeToString(type, location, ts.TypeFormatFlags.NoTruncation);
+
+function checkTypeText(spec, actual, context, canon = canonType) {
+  if (spec === undefined) return 0;
+  typeTextChecks += 1;
+  if (canon(spec) === canon(actual)) return 0;
+  console.error(`FAIL ${context}: tsType differs (spec: ${spec}; TypeScript: ${actual})`);
+  return 1;
 }
 
 function checkOptionDefaults(defaults, argument, context) {
   let count = 0;
   for (const option of optionContractEntries(argument)) {
     if (!defaults.has(option.id)) continue; // Defaults supplied through helpers or computed expressions are not inferred.
+    if (option.pending?.includes("default")) {
+      pendingDefaults += 1; // acknowledged: the literal (often a null sentinel) does not fit the option's type yet
+      continue;
+    }
     const actual = defaults.get(option.id);
     if (!Object.hasOwn(option, "default")) {
       count += 1;
@@ -647,10 +549,15 @@ for (const entry of catalog.catalog ?? []) {
   const implementationDeclaration = resolvedImplementationExport?.declarations?.find((declaration) => ts.isFunctionDeclaration(declaration) && declaration.body);
   const directOptionDefaults = collectDirectOptionDefaults(implementationDeclaration);
   const overloads = spec.contract?.overloads ?? [];
-  const knownOptionNames = new Set(overloads.flatMap((overload) =>
-    (overload.arguments ?? []).filter((argument) => argument.id === "options")
-      .flatMap((argument) => optionContractEntries(argument).map((option) => option.id)),
-  ));
+  const knownOptionNames = new Map();
+  for (const overload of overloads) {
+    for (const argument of overload.arguments ?? []) {
+      const names = knownOptionNames.get(argument.id) ?? new Set();
+      for (const option of optionContractEntries(argument)) names.add(option.id);
+      knownOptionNames.set(argument.id, names);
+    }
+  }
+  const signatureDeclaration = found.symbol.valueDeclaration ?? found.symbol.declarations?.[0];
   if (signatures.length !== overloads.length) {
     functionFailures += 1;
     console.error(
@@ -689,16 +596,30 @@ for (const entry of catalog.catalog ?? []) {
       if (parameterDeclaration) {
         const actualArgumentType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
         functionFailures += checkDeclaredShape(actualArgumentType, argument.type, `${entry.id}/${overloads[index].id}.${argument.id}`);
+        functionFailures += checkTypeText(argument.tsType, typeText(actualArgumentType, parameterDeclaration),
+          `${entry.id}/${overloads[index].id}.${argument.id}`);
+        const actualRest = Boolean(ts.isParameter(parameterDeclaration) && parameterDeclaration.dotDotDotToken);
+        if ((argument.rest ?? false) !== actualRest) {
+          functionFailures += 1;
+          console.error(`FAIL ${entry.id}/${overloads[index].id}.${argument.id}: rest differs (spec: ${argument.rest ?? false}; TypeScript: ${actualRest})`);
+        }
       }
       if (argument.id === "options") {
         functionFailures += checkOptionDefaults(directOptionDefaults, argument, `${entry.id}/${overloads[index].id}`);
+      }
+      if (optionContractEntries(argument).length > 0) {
         functionFailures += checkOptionProperties(
           parameter,
           argument,
           `${entry.id}/${overloads[index].id}`,
-          knownOptionNames,
+          knownOptionNames.get(argument.id),
         );
       }
+    }
+    if (overloads[index].tsSignature !== undefined && signatureDeclaration) {
+      functionFailures += checkTypeText(overloads[index].tsSignature,
+        checker.signatureToString(signatures[index], signatureDeclaration, ts.TypeFormatFlags.NoTruncation),
+        `${entry.id}/${overloads[index].id} signature`, canonSignature);
     }
     functionFailures += checkDeclaredShape(
       signatures[index].getReturnType(),
@@ -715,11 +636,22 @@ for (const entry of catalog.catalog ?? []) {
 
   if (functionFailures > 0) {
     failures += functionFailures;
-  } else {
+  } else if (entry.status !== "scaffold" || verbose) {
     console.log(
       `PASS ${entry.id}: ${entry.name} from ${found.subpath}; ${signatures.length} overload(s), arguments/options/results checked`,
     );
+  } else {
+    passedScaffold += 1;
   }
+}
+
+// Every public function has a contract (the scaffold writes one for each: npm run spec:scaffold).
+const catalogued = new Set((catalog.catalog ?? []).map((entry) => entry.name));
+const uncatalogued = [...exportedFunctions].filter(([name, { symbol }]) => !catalogued.has(name) && getCallSignatures(symbol).length > 0)
+  .map(([name]) => name).sort();
+for (const name of uncatalogued) {
+  failures += 1;
+  console.error(`FAIL ${name}: public function has no rStats-CS contract (run npm run spec:scaffold)`);
 }
 
 if (failures > 0) {
@@ -727,6 +659,6 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions; ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${unverifiedShapeChecks} shape check(s) not statically expressible).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${unverifiedShapeChecks} shape check(s) not statically expressible; ${Date.now() - started} ms).`,
   );
 }

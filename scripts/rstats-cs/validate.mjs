@@ -51,6 +51,76 @@ const fail = (message) => {
   process.exitCode = 1;
 };
 
+const referenceCache = new Map();
+/** Check that a verification reference is a file under its category directory (test/, test/fixtures/, oracle/). */
+async function checkReference(specPath, kind, reference, label = kind) {
+  const expectedPrefix = kind === "tests" ? "test/" : kind === "fixtures" ? "test/fixtures/" : "oracle/";
+  if (typeof reference !== "string" || !reference.startsWith(expectedPrefix)) {
+    fail(`${specPath}: verification.${label} path must be under ${expectedPrefix}: ${reference}`);
+    return;
+  }
+  const key = `${kind}\u0000${reference}`;
+  if (!referenceCache.has(key)) referenceCache.set(key, await referenceProblem(kind, reference, expectedPrefix));
+  const problem = referenceCache.get(key);
+  if (problem) fail(`${specPath}: ${problem.replace("{label}", label)}: ${reference}`);
+}
+
+async function referenceProblem(kind, reference, expectedPrefix) {
+  const resolvedPath = resolve(repoRoot, reference);
+  const fromRepoRoot = relative(repoRoot, resolvedPath);
+  if (fromRepoRoot === ".." || fromRepoRoot.startsWith(`..${sep}`) || isAbsolute(fromRepoRoot)) {
+    return "verification path escapes repository root";
+  }
+  try {
+    const actualPath = await realpath(resolvedPath);
+    const actualRelative = relative(realRepoRoot, actualPath);
+    if (actualRelative === ".." || actualRelative.startsWith(`..${sep}`) || isAbsolute(actualRelative)) {
+      return "verification symlink escapes repository root";
+    }
+    const realCategoryRoot = await realpath(resolve(repoRoot, expectedPrefix));
+    const actualCategoryRelative = relative(realCategoryRoot, actualPath);
+    if (actualCategoryRelative === ".." || actualCategoryRelative.startsWith(`..${sep}`) || isAbsolute(actualCategoryRelative)) {
+      return `verification path escapes its ${kind} directory`;
+    }
+    if (!(await stat(actualPath)).isFile()) return "verification path is not a file";
+  } catch {
+    return "verification file not found";
+  }
+  return null;
+}
+
+const MACHINE_SOURCES = new Set(["typescript", "tsdoc", "scaffold"]);
+/**
+ * Provenance and pending markers (scaffold.mjs): a provenance entry names a present field; a pending field has no
+ * value from a person, the LLM or verification (it is absent or a machine placeholder); typescript-type carries tsType.
+ */
+function checkProvenance(node, specPath, path) {
+  if (Array.isArray(node)) {
+    node.forEach((item, index) => checkProvenance(item, specPath, `${path}[${index}]`));
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+  const provenance = node.provenance;
+  if (provenance && typeof provenance === "object" && !Array.isArray(provenance)) {
+    for (const key of Object.keys(provenance)) {
+      if (!Object.hasOwn(node, key) || key === "provenance" || key === "pending") {
+        fail(`${specPath}: ${path || "/"} provenance names absent field "${key}"`);
+      }
+    }
+  }
+  for (const key of Array.isArray(node.pending) ? node.pending : []) {
+    if (!Object.hasOwn(node, key)) continue;
+    const source = provenance?.[key] ?? "human";
+    if (!MACHINE_SOURCES.has(source)) fail(`${specPath}: ${path || "/"} field "${key}" is pending but has a ${source} value`);
+  }
+  if (node.type === "typescript-type" && Object.hasOwn(node, "id") && typeof node.tsType !== "string") {
+    fail(`${specPath}: ${path || "/"} uses the fallback type typescript-type without tsType`);
+  }
+  for (const [key, value] of Object.entries(node)) {
+    if (key !== "provenance" && key !== "pending") checkProvenance(value, specPath, `${path}/${key}`);
+  }
+}
+
 try {
   const catalog = await readJson("catalog.json");
   if (catalog.formatVersion !== "0.1.0" || !Array.isArray(catalog.catalog)) {
@@ -237,45 +307,26 @@ try {
               continue;
             }
             seenReferences.add(reference);
-            const expectedPrefix = kind === "tests" ? "test/" : kind === "fixtures" ? "test/fixtures/" : "oracle/";
-            if (!reference.startsWith(expectedPrefix)) {
-              fail(`${entry.spec}: verification.${kind} path must be under ${expectedPrefix}: ${reference}`);
-              continue;
-            }
-            const resolvedPath = resolve(repoRoot, reference);
-            const fromRepoRoot = relative(repoRoot, resolvedPath);
-            if (fromRepoRoot === ".." || fromRepoRoot.startsWith(`..${sep}`) || isAbsolute(fromRepoRoot)) {
-              fail(`${entry.spec}: verification path escapes repository root: ${reference}`);
-              continue;
-            }
-            try {
-              const actualPath = await realpath(resolvedPath);
-              const actualRelative = relative(realRepoRoot, actualPath);
-              if (actualRelative === ".." || actualRelative.startsWith(`..${sep}`) || isAbsolute(actualRelative)) {
-                fail(`${entry.spec}: verification symlink escapes repository root: ${reference}`);
-                continue;
-              }
-              const realCategoryRoot = await realpath(resolve(repoRoot, expectedPrefix));
-              const actualCategoryRelative = relative(realCategoryRoot, actualPath);
-              if (actualCategoryRelative === ".." || actualCategoryRelative.startsWith(`..${sep}`) || isAbsolute(actualCategoryRelative)) {
-                fail(`${entry.spec}: verification path escapes its ${kind} directory: ${reference}`);
-                continue;
-              }
-              if (!(await stat(actualPath)).isFile()) {
-                fail(`${entry.spec}: verification path is not a file: ${reference}`);
-              }
-            } catch {
-              fail(`${entry.spec}: verification file not found: ${reference}`);
-            }
+            await checkReference(entry.spec, kind, reference);
           }
         }
+        // Entries of test/comparisons.json and fuzz1351 cases (scaffold.mjs): their files must exist.
+        for (const [index, item] of (Array.isArray(verification.comparisons) ? verification.comparisons : []).entries()) {
+          await checkReference(entry.spec, "tests", item.test, `comparisons[${index}].test`);
+          await checkReference(entry.spec, "fixtures", String(item.fixture).split("#")[0], `comparisons[${index}].fixture`);
+          if (item.via !== undefined) await checkReference(entry.spec, "tests", item.via, `comparisons[${index}].via`);
+        }
+        for (const [index, item] of (Array.isArray(verification.fuzz) ? verification.fuzz : []).entries()) {
+          await checkReference(entry.spec, "fixtures", item.fixture, `fuzz[${index}].fixture`);
+        }
         for (const key of Object.keys(verification)) {
-          if (!["tests", "fixtures", "oracle"].includes(key)) {
+          if (!["tests", "fixtures", "oracle", "comparisons", "comparisonExempt", "fuzz", "provenance", "pending"].includes(key)) {
             fail(`${entry.spec}: unknown verification category ${key}`);
           }
         }
       }
     }
+    checkProvenance(spec, entry.spec, "");
     const typescriptImplementation = spec.implementations?.typescript;
     if (typescriptImplementation?.status === "implemented") {
       if (typescriptImplementation.symbol !== entry.name) {
