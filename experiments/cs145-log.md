@@ -157,3 +157,13 @@
   kernapply・powerRocTest)、thetaMl・thetaMd・thetaMm の overload の順を変えた。計算のない 8 ファイルを main の版に戻し、rocVar.ts
   は LB15 を残して誤った 2 つの文書だけ外した。metacont・metainc の網羅の todo は選択肢の鍵の並び (option-keys の再生成) で
   hash が変わっただけ → fuzz-coverage.mjs --write-todo。scaffold を作り直し (TSDoc の @param が減った分)、spec:validate・typecheck 通過。
+
+## 2026-12-15 (セッション 83) — 独立コードレビュー (Sonnet のエージェント、ユーザーの決定)
+
+- 対象: main から実行時の動きが変わった src の 19 ファイル (型を除いた JS の比較で選んだ)、差分 experiments/cs145-review.diff、
+  報告 experiments/cs145-review.md。確認 2 件:
+  R1 (high) funnelPlotData の LB14 が matchChoice の結果を捨て、略記 "ran" が検査を通って common として使われた → 結果を使う。
+  R2 (medium) lmDiagnosticsData の LB13 で、使う点が 2 つ以下の当てはめが既定の idN 3 でエラーになった (前は動いた) → 既定は
+  点の数で切る、与えた idN の範囲外はエラー (R の plot.lm は既定でも止まる)。
+- 試験 test/cs145Lib.test.ts に 2 件、plot の試験 5 ファイル通過。
+- 日本語の API の訳: A1 の @param で未訳 899・古い 17 (21 ファイル)。訳し方はユーザーに確認中 (作業ツリーに extract の結果、未コミット)。

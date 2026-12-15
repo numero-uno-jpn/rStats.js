@@ -1,0 +1,2838 @@
+diff --git a/src/descriptive/hist.ts b/src/descriptive/hist.ts
+index e185616b..bab691e9 100644
+--- a/src/descriptive/hist.ts
++++ b/src/descriptive/hist.ts
+@@ -52,24 +52,26 @@ export interface PrettyOptions {
+   u5Bias?: number;
+ }
+ 
+ /**
+  * About n + 1 equally spaced "round" values (1, 2 or 5 times a power of 10) covering the range of `x`. Equivalent to
+  * R's `pretty()`.
+  *
+  * @example
+  * ```ts
+  * pretty([0.3, 9.6]); // [0, 2, 4, 6, 8, 10]
+  * ```
+  *
++ * @param x Numeric values whose range determines the pretty break sequence.
++ * @param options See {@link PrettyOptions}; controls the target number of intervals and endpoint expansion.
+  * @category Descriptive statistics
+  */
+ export function pretty(x: Sample, options: PrettyOptions = {}): number[]
+  {
+    checkOptions(options, PRETTY_KEYS, "pretty"); // generated: option-keys.mjs
+    x = naNumbers(x); // generated: na-normalize.mjs
+   const n0 = options.n ?? 5;
+   const finite = Array.from(x).filter((v) => Number.isFinite(v));
+   if (finite.length === 0) return [];
+   if (Number.isNaN(n0) || Math.trunc(n0) < 0 || Math.abs(n0) >= 2 ** 31) throw new RangeError("invalid 'n' argument");
+   const n = Math.trunc(n0) + 0;
+   const minN0 = options.minN ?? Math.floor(n0 / 3);
+@@ -149,24 +151,28 @@ export function pretty(x: Sample, options: PrettyOptions = {}): number[]
+     }
+     // no cell beyond 0 where the data end at 0 (from the outputs of the earlier code, a black box: pretty of [0, 3]
+     // with 8 cells is 0..4 and of [-3, 0] -4..0, while [0.5, 3] gives -0.5..3.5 and [1, 10] with 3 cells -5..10)
+     if (!small && lo === 0 && ns < 0) {
+       nu -= ns;
+       ns = 0;
+     } else if (!small && up === 0 && nu > 0) {
+       ns -= nu;
+       nu = 0;
+     }
+     k = minN;
+   }
++  // 1.45.0 (LB1): a result beyond 2^27 values is an error before it is allocated: an n near 2^31 asked for about 2.4e9
++  // values and killed the process (V8's "invalid table size"); R stops there too ("cannot allocate vector of size
++  // 13.9 Gb", experiments/cs145-lib/p1-crash-arraylen.txt), its bound being the memory (D1475)
++  if (k + 1 > 2 ** 27) throw new RangeError(`cannot allocate ${k + 1} values, more than 2^27 (134217728): use a smaller 'n'`);
+   const from = Math.min(lo, ns * unit);
+   const to = Math.max(up, nu * unit);
+   const s = seqLength(from, to, k + 1);
+   // points within 1e-14 of a cell of zero are zero (as R's output shows: rounding in the sequence leaves 5.6e-17)
+   if (k > 0) {
+     const delta = (to / 2 - from / 2) / k;
+     for (let i = 0; i < s.length; i++) if (Math.abs(s[i]!) < 2e-14 * delta) s[i] = 0;
+   }
+   return s;
+ }
+ 
+ /**
+@@ -257,24 +263,26 @@ function fuzz(br: readonly number[], lo: number, hi: number): number {
+   return 1e-7 * minOf(widths.filter((w) => w > 0));
+ }
+ 
+ /**
+  * Histogram counts. Equivalent to R's `hist(x, plot = FALSE)`. Break points (by default pretty points over the range
+  * with about Sturges' number of cells), counts, densities and cell midpoints. Non-finite values are dropped.
+  *
+  * @example
+  * ```ts
+  * hist([1, 2, 2, 3, 3, 3, 4]).counts; // [3, 3, 1] (for breaks [1, 2, 3, 4])
+  * ```
+  *
++ * @param x Numeric sample to bin.
++ * @param options See {@link HistOptions}; controls breaks, inclusion rules, labels, and frequency / density output.
+  * @category Descriptive statistics
+  */
+ export function hist(x: Sample, options: HistOptions = {}): HistResult
+  {
+    checkOptions(options, HIST_KEYS, "hist"); // generated: option-keys.mjs
+    x = naNumbers(x); // generated: na-normalize.mjs
+    options = naOptions(options, ["breaks"]); // generated: na-normalize.mjs
+   const right = options.right ?? true;
+   const includeLowest = options.includeLowest ?? true;
+   const xs = Array.from(x).filter((v) => Number.isFinite(v));
+   const n = xs.length;
+   const spec = options.breaks ?? "Sturges";
+@@ -366,24 +374,25 @@ function cellOf(v: number, f: readonly number[], right: boolean, includeLowest:
+   return a;
+ }
+ 
+ /**
+  * Empirical distribution function of `x`: a function returning the fraction of values at or below its argument.
+  * Equivalent to R's `ecdf()`. `NaN` values are dropped.
+  *
+  * @example
+  * ```ts
+  * ecdf([3, 1, 2])(2); // 0.6666666666666666
+  * ```
+  *
++ * @param x Numeric sample defining the empirical distribution function.
+  * @category Descriptive statistics
+  */
+ export function ecdf(x: Sample): (q: number) => number
+  {
+    x = naNumbers(x); // generated: na-normalize.mjs
+   const s = Array.from(x)
+     .filter((v) => !Number.isNaN(v))
+     .sort((a, b) => a - b);
+   const n = s.length;
+   if (n === 0) throw new RangeError("'x' must have 1 or more non-missing values");
+   return (q: number): number => {
+     // null is a missing value, as NaN (experiments/debug144-log.md null)
+diff --git a/src/descriptive/table.ts b/src/descriptive/table.ts
+index 7fefe417..413681a4 100644
+--- a/src/descriptive/table.ts
++++ b/src/descriptive/table.ts
+@@ -36,55 +36,63 @@ export interface TabulateOptions {
+ /**
+  * Counts of the integers 1..nbins in `bin` (values truncated towards 0; others, NaN, infinite values and values
+  * beyond the integer range of R are not counted).
+  * Equivalent to R's `tabulate()`. `nbins` defaults to max(1, bin) and is truncated towards 0, as R does; it is the
+  * second argument or the option `nbins` (giving both is a RangeError).
+  *
+  * @example
+  * ```ts
+  * tabulate([1, 2, 2, 5]);    // [1, 2, 0, 0, 1]
+  * tabulate([1, 2, 2, 5], 3); // [1, 2, 0]
+  * ```
+  *
++ * @param bin Values whose integer frequencies are counted.
++ * @param nbins Optional number of bins; values outside 1..nbins are not counted.
+  * @category Descriptive statistics
+  */
+ export function tabulate(bin: Sample, nbins?: number): number[];
+ /**
+  * Counts of the integers 1..nbins in `bin`, with the number of bins in the options: `tabulate(bin, { nbins: 3 })`.
+  *
+  * @example
+  * ```ts
+  * tabulate([1, 2, 2, 5], { nbins: 3 }); // [1, 2, 0]
+  * ```
+- */
++  * @param bin Values whose integer frequencies are counted.
++ * @param options See {@link TabulateOptions}; sets the number of bins.
++*/
+ export function tabulate(bin: Sample, options: TabulateOptions): number[];
+ export function tabulate(bin: Sample, ...args: unknown[]): number[]
+  {
+    checkOptions(optionsIn(args), TABULATE_KEYS, "tabulate"); // generated: option-keys.mjs
+    bin = naNumbers(bin); // generated: na-normalize.mjs
+   const { nbins: given } = optionalArgs<TabulateOptions>(["nbins"], args);
+   // R's integers: truncated towards 0; NaN, infinite values and values beyond the integer range are missing
+   const bins = Array.from(bin, (v) => (Number.isFinite(v) && Math.abs(Math.trunc(v)) < 2 ** 31 ? Math.trunc(v) : NaN));
+   let nbins: number;
+   if (given === undefined) {
+     nbins = 1;
+     for (const b of bins) if (b > nbins) nbins = b;
+   } else {
+     // 1.44.3 (descriptive2 G6): null is R's NA, which errors like a NaN nbin
+     if (given === null || Number.isNaN(given)) throw new RangeError("missing value where TRUE/FALSE needed");
+     // (truncated towards 0 first, as R's as.integer: -0.5 is 0 bins)
+     if (Math.trunc(given) < 0) throw new RangeError("invalid 'nbin' argument");
+     if (given >= 2 ** 31) throw new RangeError("attempt to make a table with >= 2^31 elements");
+     nbins = Math.trunc(given) + 0;
+   }
++  // 1.45.0 (LB2): a table beyond 2^27 bins is an error before it is allocated (2^31 - 1 bins killed the process with
++  // V8's heap out of memory); R stops there too ("cannot allocate vector of size 8.0 Gb"), its bound being the memory
++  // (D1475)
++  if (nbins > 2 ** 27) throw new RangeError(`cannot allocate a table of ${nbins} bins, more than 2^27 (134217728)`);
+   const out = new Array<number>(nbins).fill(0);
+   for (const b of bins) if (b >= 1 && b <= nbins) out[b - 1]!++;
+   return out;
+ }
+ 
+ /**
+  * Options for {@link table}.
+  *
+  * @category Descriptive statistics
+  */
+ export interface TableOptions {
+   /** Count missing values: `"no"` (default), `"ifany"` (when there are some) or `"always"`. */
+@@ -92,24 +100,26 @@ export interface TableOptions {
+ }
+ 
+ /**
+  * Frequency table of the distinct values. Equivalent to R's `table()`. For one numeric vector: `values` in increasing
+  * order (NaN last when counted) with their `counts`. As in R, values with the same text (15 significant digits, as
+  * R's `as.character`) are counted as one, under the smallest of them.
+  *
+  * @example
+  * ```ts
+  * table([3, 1, 3, 2, 3]); // { values: [1, 2, 3], counts: [1, 1, 3] }
+  * ```
+  *
++ * @param x Numeric values whose frequencies are tabulated.
++ * @param options See {@link TableOptions}; controls whether missing values are counted.
+  * @category Descriptive statistics
+  */
+ export function table(
+   x: Sample,
+   options: TableOptions = {},
+ ): {
+   /** The distinct values, in increasing order (NaN last when missing values are counted); R's names. */
+   values: number[];
+   /** How often each value occurs. */
+   counts: number[];
+ } {
+   checkOptions(options, TABLE_KEYS, "table"); // generated: option-keys.mjs
+@@ -133,24 +143,25 @@ export function table(
+   }
+   return out;
+ }
+ 
+ /**
+  * Distinct values in order of first appearance (one NaN at most). Equivalent to R's `unique()`.
+  *
+  * @example
+  * ```ts
+  * unique([3, 1, 3, 2, 1]); // [3, 1, 2]
+  * ```
+  *
++ * @param x Numeric values whose distinct values are returned in first-occurrence order.
+  * @category Descriptive statistics
+  */
+ export function unique(x: Sample): number[]
+  {
+    x = naNumbers(x); // generated: na-normalize.mjs
+   const seen = new Set<number>();
+   const out: number[] = [];
+   for (let i = 0; i < x.length; i++) {
+     const v = x[i]!;
+     // a Set compares as R does here: -0 equals 0, NaN equals NaN; the first of each is kept as written
+     if (seen.has(v)) continue;
+     seen.add(v);
+@@ -270,24 +281,27 @@ export interface FindIntervalOptions {
+   leftOpen?: boolean;
+ }
+ 
+ /**
+  * For each value, the number of break points at or below it (the interval index). Equivalent to R's
+  * `findInterval()`. `vec` must be non-decreasing.
+  *
+  * @example
+  * ```ts
+  * findInterval([0, 1.5, 3, 5], [1, 2, 3]); // [0, 1, 3, 3]
+  * ```
+  *
++ * @param x Numeric values to locate in the intervals.
++ * @param vec Non-decreasing numeric interval boundaries.
++ * @param options See {@link FindIntervalOptions}; controls interval closure and handling of out-of-range values.
+  * @category Descriptive statistics
+  */
+ export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[]
+  {
+    checkOptions(options, FIND_INTERVAL_KEYS, "findInterval"); // generated: option-keys.mjs
+    x = naNumbers(x); // generated: na-normalize.mjs
+    vec = naNumbers(vec); // generated: na-normalize.mjs
+   const n = vec.length;
+   for (let i = 0; i < n; i++) {
+     if (Number.isNaN(vec[i]!) || (i > 0 && vec[i]! < vec[i - 1]!)) {
+       throw new RangeError("'vec' must be sorted non-decreasingly and not contain NAs");
+     }
+diff --git a/src/htest/rocVar.ts b/src/htest/rocVar.ts
+index 697fd99b..ea96c481 100644
+--- a/src/htest/rocVar.ts
++++ b/src/htest/rocVar.ts
+@@ -505,24 +505,26 @@ function checkProb(v: number, name: string): void {
+  * - two paired curves from {@link roc}: the test of their difference, the first curve the reference, with the
+  *   variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:
+  *   pROC stops there, contrary to its help) and the sizes of the curves paired as {@link rocTest} pairs them (where a
+  *   predictor is missing, on the observations where neither is; pROC takes the curves as they are);
+  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
+  *
+  * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the
+  * sizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
+  * curves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full
+  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
+  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
+  *
++ * @param options Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.
++ *
+  * @example
+  * ```ts
+  * powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855
+  * powerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993
+  * ```
+  *
+  * @category Hypothesis tests
+  */
+ export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
+ /** One curve from {@link roc}: its AUC and sizes. */
+ export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
+ /** Two paired curves from {@link roc}. */
+@@ -530,24 +532,28 @@ export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRo
+ /** Two curves from their binormal parameters. */
+ export function powerRocTest(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult;
+ export function powerRocTest(
+   a: PowerRocTestOptions | RocResult | BinormalPairParameters,
+   b?: RocResult | PowerRocTestOptions,
+   c?: PowerRocTestOptions,
+ ): PowerRocTestResult {
+   c = naOptions(c, ["partialAuc"]); // generated: na-normalize.mjs
+   const w = new Warnings();
+   // (its own check of the options: their position depends on the form; scripts/option-keys.mjs's OWN_CHECK)
+   const opts = isCurve(a) && isCurve(b) ? c : isCurve(a) || (typeof a === "object" && a !== null && "A1" in a) ? b : a;
+   checkOptions(opts as Record<string, unknown> | undefined, POWER_ROC_TEST_OPTION_KEYS, "powerRocTest");
++  // 1.45.0 (LB15): an unknown focus is an error in every form, as with two curves (pROC ignores it where no partial AUC
++  // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
++  const focus = (opts as PowerRocTestOptions | undefined)?.focus;
++  if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
+   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
+   if (isCurve(a)) {
+     const o = (b ?? {}) as PowerRocTestOptions;
+     // a corrected partial AUC of the curve: pROC refuses it as for two curves (its power is from the curve's full AUC
+     // otherwise; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
+     if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
+     // a given power with the curve's sizes: the sample size is computed (with the curve's ratio), as pROC
+     const n = o.power != null && o.sigLevel !== null ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
+     return reported("powerRocTest", oneCurve({ kappa: a.controls.length / a.cases.length, ...o, auc: a.auc, ...n }, w));
+   }
+   if (typeof a === "object" && a !== null && "A1" in a) return reported("powerRocTest", fromParameters(a, (b ?? {}) as PowerRocTestOptions, w));
+   return reported("powerRocTest", oneCurve(a as PowerRocTestOptions, w));
+diff --git a/src/htest/sampleSize.ts b/src/htest/sampleSize.ts
+index b427a208..4a132e6e 100644
+--- a/src/htest/sampleSize.ts
++++ b/src/htest/sampleSize.ts
+@@ -111,39 +111,45 @@ function epi(
+   sigma: number | undefined,
+   delta: number | undefined,
+   options: EpiOptions = {},
+ ): EpiResult {
+   
+   const { n, power } = options;
+   // 1.44.3 (X5): a null r, alpha or sidedTest is a missing value (an error in the checks), a null nfractional an error,
+   // not the default
+   rejectNullOptions(options, ["nfractional"]);
+   const r = naNumber(options.r) ?? 1;
+   const alpha = naNumber(options.alpha) ?? DEFAULT_ALPHA;
+   const nfractional = options.nfractional ?? false;
+-  const type = kind === "equivalence" ? matchChoice(options.type, ["equivalence", "equality"] as const) : "equivalence";
++  // 1.45.0 (LB6): type is checked in every design, as sidedTest below (epiR's other functions have no type: "unused
++  // argument"); an unknown type was taken silently outside equivalence
++  const typeGiven = matchChoice(options.type, ["equivalence", "equality"] as const);
++  const type = kind === "equivalence" ? typeGiven : "equivalence";
+   const sides = naNumber(options.sidedTest) ?? 1;
+   if (kind === "equivalence" && type !== "equivalence" && type !== "equality") {
+     throw new RangeError("'type' should be one of “equivalence”, “equality”");
+   }
+   checkNumber(treat, "treat", finite, "'treat' must be finite");
+   checkNumber(control, "control", finite, "'control' must be finite");
+   if (measure === "binary") {
+     checkNumber(treat, "treat", prob, "'treat' must be a probability in [0, 1]");
+     checkNumber(control, "control", prob, "'control' must be a probability in [0, 1]");
+   } else {
+     checkNumber(sigma!, "sigma", positive, "'sigma' must be positive and finite");
+   }
+   checkNumber(r, "r", positive, "'r' must be positive and finite");
+   checkAlpha(alpha);
++  // 1.45.0 (LB7): alpha 0 or 1 is an error, as D1314 says (epiR gives the power 2 of epi.sssupb at alpha 1, 3 of
++  // epi.ssequb; experiments/cs145-lib/p3-tests-power.txt, p4)
++  if (!(alpha > 0 && alpha < 1)) throw new RangeError("'alpha' must be strictly between 0 and 1");
+   if (kind !== "equivalence" || type !== "equality") checkNumber(delta!, "delta", (v) => finite(v) && v >= 0, "'delta' must be nonnegative and finite");
+   // 1.44.3 (X8): checked for every design, though only superiority uses it (epiR's other functions have no sided.test:
+   // "unused argument"); 7 was taken silently
+   if (sides !== 1 && sides !== 2) throw new RangeError("'sidedTest' must be 1 or 2");
+   if (typeof nfractional !== "boolean") throw new TypeError("'nfractional' must be logical");
+   checkExactlyOne([n, power], "exactly one of 'n' and 'power' must be NULL");
+   if (!isUnknown(power)) {
+     checkNumber(power, "power", (v) => prob(v) && v > 0 && v < 1, "'power' must be strictly between 0 and 1");
+   }
+   if (n !== null && n !== undefined) checkNumber(n, "n", (v) => finite(v) && v > 0, "'n' must be positive and finite");
+   const D = treat - control;
+   const vt = measure === "binary" ? treat * (1 - treat) : sigma! * sigma!;
+diff --git a/src/meta/metaother.ts b/src/meta/metaother.ts
+index f7111117..abd8e5d2 100644
+--- a/src/meta/metaother.ts
++++ b/src/meta/metaother.ts
+@@ -8,29 +8,29 @@ import { dot } from "../internal/denseHelpers.js";
+ import { pchisq } from "../distributions/chisq.js";
+ import { pnorm, qnorm } from "../distributions/normal.js";
+ import { qt1 } from "../distributions/t.js";
+ import { glm, glmSummary } from "../models/glm.js";
+ import { glmer } from "../models/glmer.js";
+ import { lgamma } from "../special/gamma.js";
+ import { heterogeneityIntervals, metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
+ import { reported, unreported } from "../internal/warnings.js";
+ import { maxOf } from "../internal/extremes.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const METACONT_KEYS = [
+-  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "sm",
++  "sm", "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat",
+ ] as const;
+ const METAINC_KEYS = /* @__PURE__ */ new Set([
+-  "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "sm", "method",
+-  "incr",
++  "sm", "method", "incr", "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict",
++  "levelHetstat",
+ ]);
+ const METACOR_KEYS = [
+   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "sm",
+ ] as const;
+ const METAMEAN_KEYS = /* @__PURE__ */ new Set([
+   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "nullEffect", "sm",
+ ]);
+ const METARATE_KEYS = /* @__PURE__ */ new Set([
+   "methodTau", "methodRandomCi", "methodTauCi", "level", "levelMa", "levelPredict", "levelHetstat", "nullEffect", "sm",
+   "incr",
+ ]);
+ const METAPROP_KEYS = /* @__PURE__ */ new Set([
+@@ -67,37 +67,50 @@ export interface MetaNullEffectOptions {
+   nullEffect?: number;
+ }
+ 
+ /** The pooled result of study values (NaN values left out of the pooling, kept in TE / seTE), with R's warnings. */
+ function pool(TE: number[], seTE: number[], options: MetaCommonOptions & { nullTE?: number }, warnings: string[] = []): MetaResult {
+   const idx = TE.map((t, i) => (Number.isFinite(t) && Number.isFinite(seTE[i]!) && seTE[i]! > 0 ? i : -1)).filter((i) => i >= 0);
+   if (idx.length === 0) throw new RangeError("meta: no study with a finite estimate and standard error");
+   const core = metaCore(idx.map((i) => TE[i]!), idx.map((i) => seTE[i]!), options);
+   const spread = (v: readonly number[]): number[] => { const o = new Array<number>(TE.length).fill(0); idx.forEach((i, j) => { o[i] = v[j]!; }); return o; };
+   return { ...core, TE, seTE, k: idx.length, "w.common": spread(core["w.common"]), "w.random": spread(core["w.random"]), warnings };
+ }
+ 
++/** Options specific to continuous-outcome meta-analysis. */
++interface MetaContOptions extends MetaCommonOptions {
++  /** Effect measure: mean difference (MD), Hedges' standardized mean difference (SMD), or log ratio of means (ROM). */
++  sm?: "MD" | "SMD" | "ROM";
++}
++
+ /**
+  * Meta-analysis of continuous outcomes (meta's `metacont()`): sm "MD" (default), "SMD" (Hedges' g with the exact J;
+  * variance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or "ROM" (log ratio of means).
+  * A study with a standard deviation of 0 in either group gets no weight, as in meta: its seTE is NaN (R's NA; its TE
+  * too with "SMD"), it is left out of the pooled values and of k, and R's note "Note, studies with non-positive values
+  * for sd.e or sd.c get no weight in meta-analysis." is returned in `warnings` (before 1.34.0 its standard error was
+  * formed from the other group's sd and the study was pooled). With "ROM", a study whose means have opposite signs
+  * has TE and seTE NaN (R's NA, with R's warning "NaNs produced"; before 1.34.0 its seTE was a number) and no weight.
+  * Equivalent to `meta::metacont()` in R.
+  *
++ * @param n1 Sample sizes in the first group, one value per study.
++ * @param m1 Means in the first group, one value per study.
++ * @param sd1 Standard deviations in the first group, one value per study.
++ * @param n2 Sample sizes in the second group, one value per study.
++ * @param m2 Means in the second group, one value per study.
++ * @param sd2 Standard deviations in the second group, one value per study.
++ * @param options Effect measure and common meta-analysis estimation settings.
+  * @category Meta-analysis
+  */
+-export function metacont(n1: readonly number[], m1: readonly number[], sd1: readonly number[], n2: readonly number[], m2: readonly number[], sd2: readonly number[], options: MetaCommonOptions & { sm?: "MD" | "SMD" | "ROM" } = {}): MetaResult {
++export function metacont(n1: readonly number[], m1: readonly number[], sd1: readonly number[], n2: readonly number[], m2: readonly number[], sd2: readonly number[], options: MetaContOptions = {}): MetaResult {
+   checkOptions(options, METACONT_KEYS, "metacont"); // generated: option-keys.mjs
+   n1 = naNumbers(n1); // generated: na-normalize.mjs
+   m1 = naNumbers(m1); // generated: na-normalize.mjs
+   sd1 = naNumbers(sd1); // generated: na-normalize.mjs
+   n2 = naNumbers(n2); // generated: na-normalize.mjs
+   m2 = naNumbers(m2); // generated: na-normalize.mjs
+   sd2 = naNumbers(sd2); // generated: na-normalize.mjs
+   const k = sameLength("metacont", n1, m1, sd1, n2, m2, sd2); const sm = options.sm ?? "MD";
+   finitePos(n1, "metacont", "n1"); finitePos(n2, "metacont", "n2");
+   check([...sd1, ...sd2].every((x) => Number.isFinite(x) && x >= 0), "metacont: sd must be finite and non-negative");
+   check([...m1, ...m2].every(Number.isFinite), "metacont: means must be finite");
+   const TE: number[] = [], seTE: number[] = [];
+@@ -115,34 +128,51 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
+       const J = Math.exp(lgamma(df / 2) - 0.5 * Math.log(df / 2) - lgamma((df - 1) / 2));
+       const g = (J * (m1[i]! - m2[i]!)) / sp;
+       TE.push(g); seTE.push(Math.sqrt(1 / a + 1 / b + (1 - (N - 4) / ((N - 2) * J * J)) * g * g));
+     }
+   }
+   // R's log of a negative ratio of means (experiments/check134-C-log.md, 2), then the note on an sd of 0
+   // (experiments/check134-meta-log.md, 1: in this order)
+   const warnings = sm === "ROM" && m1.some((x, i) => x / m2[i]! < 0) ? ["NaNs produced"] : [];
+   if (sd1.some((s, i) => s === 0 || sd2[i] === 0)) warnings.push("Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.");
+   return reported("metacont", pool(TE, seTE, options, warnings));
+ }
+ 
++
++/** Options of {@link metainc}. */
++interface MetaincOptions extends MetaCommonOptions {
++  /** Effect measure: incidence-rate ratio (default) or incidence-rate difference. */
++  sm?: "IRR" | "IRD";
++  /** Pooling method: Mantel-Haenszel (default) or inverse variance. */
++  method?: "MH" | "Inverse";
++  /** Continuity correction for zero-event studies. Default 0.5.
++ */
++  incr?: number;
++}
++
+ /**
+  * Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm "IRR" (default) or
+  * "IRD"; method "MH" (default; Greenland and Robins 1985, no increments) or "Inverse". Studies with a zero get 0.5 added
+  * to the events for the study values (log 67). {@link metacum} and {@link metainf} pool the steps of an MH fit with MH,
+  * as meta.
+  * Equivalent to `meta::metainc()` in R.
+  *
++ * @param e1 Number of events in the first group for each study.
++ * @param t1 Person-time at risk in the first group for each study.
++ * @param e2 Number of events in the second group for each study.
++ * @param t2 Person-time at risk in the second group for each study.
++ * @param options See {@link MetaincOptions} and {@link MetaCommonOptions}.
+  * @category Meta-analysis
+  */
+-export function metainc(e1: readonly number[], t1: readonly number[], e2: readonly number[], t2: readonly number[], options: MetaCommonOptions & { sm?: "IRR" | "IRD"; method?: "MH" | "Inverse"; incr?: number } = {}): MetaResult {
++export function metainc(e1: readonly number[], t1: readonly number[], e2: readonly number[], t2: readonly number[], options: MetaincOptions = {}): MetaResult {
+   checkOptions(options, METAINC_KEYS, "metainc"); // generated: option-keys.mjs
+   e1 = naNumbers(e1); // generated: na-normalize.mjs
+   t1 = naNumbers(t1); // generated: na-normalize.mjs
+   e2 = naNumbers(e2); // generated: na-normalize.mjs
+   t2 = naNumbers(t2); // generated: na-normalize.mjs
+   const k = sameLength("metainc", e1, t1, e2, t2); const sm = options.sm ?? "IRR"; const method = options.method ?? "MH"; const incr = options.incr ?? 0.5;
+   finitePos([...t1, ...t2], "metainc", "time"); check([...e1, ...e2].every((x) => Number.isFinite(x) && x >= 0), "metainc: events must be finite and non-negative");
+   const TE: number[] = [], seTE: number[] = [];
+   for (let i = 0; i < k; i++) {
+     const z = e1[i] === 0 || e2[i] === 0 ? incr : 0; const x1 = e1[i]! + z, x2 = e2[i]! + z;
+     if (sm === "IRR") { TE.push(Math.log(x1 / t1[i]! / (x2 / t2[i]!))); seTE.push(Math.sqrt(1 / x1 + 1 / x2)); }
+     else { TE.push(e1[i]! / t1[i]! - e2[i]! / t2[i]!); seTE.push(Math.hypot(Math.sqrt(x1) / t1[i]!, Math.sqrt(x2) / t2[i]!)); }
+@@ -167,46 +197,53 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
+     // metacum and metainf pool the steps with MH (experiments/check134-meta2-log.md, a)
+     res.refitInputs = { fn: "metainc", data: [e1, t1, e2, t2].map((v) => v.slice()), options: { ...options } };
+   }
+   return reported("metainc", res);
+ }
+ 
+ /**
+  * Meta-analysis of correlations (meta's `metacor()`): sm "ZCOR" (Fisher's z, variance 1/(n - 3), default) or "COR"
+  * (variance (1 - r^2)^2 / (n - 1)). With "ZCOR" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite
+  * (R pools it to an infinite estimate).
+  * Equivalent to `meta::metacor()` in R.
+  *
++ * @param cor Study-level correlations, one per study.
++ * @param n Sample sizes corresponding to `cor`.
++ * @param options Effect-measure and meta-analysis settings; `sm` selects Fisher-z (`"ZCOR"`) or raw-correlation (`"COR"`) scale.
+  * @category Meta-analysis
+  */
+ export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { sm?: "ZCOR" | "COR" } = {}): MetaResult {
+   checkOptions(options, METACOR_KEYS, "metacor"); // generated: option-keys.mjs
+   cor = naNumbers(cor); // generated: na-normalize.mjs
+   n = naNumbers(n); // generated: na-normalize.mjs
+   sameLength("metacor", cor, n); const sm = options.sm ?? "ZCOR";
+   check(cor.every((r) => Number.isFinite(r) && r >= -1 && r <= 1), "metacor: cor must lie in [-1, 1]");
+   check(n.every((x) => Number.isFinite(x) && x > (sm === "ZCOR" ? 3 : 1)), `metacor: n must exceed ${sm === "ZCOR" ? 3 : 1}`);
+   // a correlation of +-1 has an infinite Fisher z: R pools it to +-Inf, the pooling here would leave it out silently
+   // (1.34.0, experiments/check134-X3-log.md)
+   check(sm !== "ZCOR" || cor.every((r) => Math.abs(r) < 1), "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")");
+   return reported("metacor", pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options));
+ }
+ 
+ /**
+  * Meta-analysis of single means (meta's `metamean()`): sm "MRAW" (default; variance sd^2/n) or "MLN" (log mean,
+  * variance sd^2 / (n mean^2)). A study with a standard deviation of 0 gets no weight, as in meta: its seTE is NaN
+  * (R's NA; before 1.34.0 it was 0), it is left out of the pooled values and of k, and R's note "Studies with
+  * non-positive standard deviation get no weight in meta-analysis." is returned in `warnings`.
+  * Equivalent to `meta::metamean()` in R.
+  *
++ * @param n Study sample sizes.
++ * @param mean Study-level means, corresponding to `n`.
++ * @param sd Study-level standard deviations, corresponding to `n`.
++ * @param options Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`"MRAW"`) or log means (`"MLN"`).
+  * @category Meta-analysis
+  */
+ export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "MRAW" | "MLN" } = {}): MetaResult {
+   checkOptions(options, METAMEAN_KEYS, "metamean"); // generated: option-keys.mjs
+   n = naNumbers(n); // generated: na-normalize.mjs
+   mean = naNumbers(mean); // generated: na-normalize.mjs
+   sd = naNumbers(sd); // generated: na-normalize.mjs
+   sameLength("metamean", n, mean, sd); const sm = options.sm ?? "MRAW";
+   finitePos(n, "metamean", "n"); check(sd.every((x) => Number.isFinite(x) && x >= 0), "metamean: sd must be finite and non-negative");
+   // R's warnings (experiments/check134-C-log.md, 2): the log of a negative mean, and the studies with an sd of 0 left
+   // out of the pooling (their seTE NaN, R's NA: experiments/check134-meta2-log.md, c); with MLN a negative mean's TE and
+   // seTE are both NaN (R's NA; s / (sqrt(n) mean) would be a negative standard error)
+@@ -214,24 +251,27 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
+   if (sm === "MLN" && mean.some((m) => m < 0)) warnings.push("NaNs produced");
+   if (sd.some((s) => s <= 0)) warnings.push("Studies with non-positive standard deviation get no weight in meta-analysis.");
+   const { nullEffect = NaN, ...common } = options;
+   const nullTE = sm === "MRAW" ? nullEffect : Math.log(nullEffect);
+   return reported("metamean", pool(mean.map((m) => (sm === "MRAW" ? m : Math.log(m))), sd.map((s, i) => (s === 0 || (sm === "MLN" && mean[i]! < 0) ? NaN : sm === "MRAW" ? s / Math.sqrt(n[i]!) : s / (Math.sqrt(n[i]!) * mean[i]!))), { ...common, nullTE }, warnings));
+ }
+ 
+ /**
+  * Meta-analysis of single incidence rates (meta's `metarate()`): sm "IRLN" (log rate, default), "IR", "IRS" (square
+  * root) or "IRFT" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.
+  * Equivalent to `meta::metarate()` in R.
+  *
++ * @param event Study-level event counts.
++ * @param time Study-level person-time denominators, corresponding to `event`.
++ * @param options Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.
+  * @category Meta-analysis
+  */
+ export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "IRLN" | "IR" | "IRS" | "IRFT"; incr?: number } = {}): MetaResult {
+   checkOptions(options, METARATE_KEYS, "metarate"); // generated: option-keys.mjs
+   event = naNumbers(event); // generated: na-normalize.mjs
+   time = naNumbers(time); // generated: na-normalize.mjs
+   sameLength("metarate", event, time); const sm = options.sm ?? "IRLN"; const incr = options.incr ?? 0.5;
+   finitePos(time, "metarate", "time"); check(event.every((x) => Number.isFinite(x) && x >= 0), "metarate: events must be finite and non-negative");
+   const TE: number[] = [], seTE: number[] = [];
+   event.forEach((e0, i) => {
+     const t = time[i]!; const e = (sm === "IR" || sm === "IRLN") && e0 === 0 ? e0 + incr : e0;
+     if (sm === "IRLN") { TE.push(Math.log(e / t)); seTE.push(Math.sqrt(1 / e)); }
+@@ -243,24 +283,27 @@ export function metarate(event: readonly number[], time: readonly number[], opti
+   // IRFT)
+   const { nullEffect = NaN, incr: _incr, sm: _sm, ...common } = options; void _incr; void _sm;
+   const nullTE = sm === "IRLN" ? Math.log(nullEffect) : sm === "IR" ? nullEffect : Math.sqrt(nullEffect);
+   return reported("metarate", pool(TE, seTE, { ...common, nullTE }));
+ }
+ 
+ /**
+  * Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = "Inverse")`): sm "PLOGIT"
+  * (default; (x + 0.5)/(n + 1) for 0 or n events), "PFT" (Freeman-Tukey), "PAS" (arcsine), "PRAW" or "PLN"
+  * (log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.
+  * Equivalent to `meta::metaprop()` in R.
+  *
++ * @param event Study-level event counts.
++ * @param n Study sample sizes corresponding to `event`.
++ * @param options Effect-measure, null-proportion, and meta-analysis settings; `sm` selects the proportion transformation and `incr` the continuity correction.
+  * @category Meta-analysis
+  */
+ export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; incr?: number } = {}): MetaResult {
+   checkOptions(options, METAPROP_KEYS, "metaprop"); // generated: option-keys.mjs
+   event = naNumbers(event); // generated: na-normalize.mjs
+   n = naNumbers(n); // generated: na-normalize.mjs
+   sameLength("metaprop", event, n); const sm = options.sm ?? "PLOGIT"; const incr = options.incr ?? 0.5;
+   counts(event, n, "metaprop");
+   const TE: number[] = [], seTE: number[] = [];
+   event.forEach((x, i) => {
+     const N = n[i]!; const edge = x === 0 || x === N;
+     if (sm === "PLOGIT") { const a = edge ? x + incr : x, b = edge ? N - x + incr : N - x; TE.push(Math.log(a / b)); seTE.push(Math.sqrt(1 / a + 1 / b)); }
+@@ -295,24 +338,27 @@ export type MetapropGlmmResult = Omit<MetaResult, "Q" | "df.Q" | "pval.Q"> & {
+   "df.Q": [number, number];
+   /** The p-values of Q as [Wald, LRT] (upper tail of the chi-squared distribution). */
+   "pval.Q": [number, number];
+ };
+ 
+ /**
+  * Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method
+  * "GLMM"; log 75-76): glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7) for the random effect and tau2,
+  * glm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the
+  * common glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones.
+  * Equivalent to `meta::metaprop()` in R.
+  *
++ * @param event Study-level event counts.
++ * @param n Study sample sizes corresponding to `event`.
++ * @param options GLMM estimation and confidence-interval settings.
+  * @category Meta-analysis
+  */
+ export function metapropGlmm(event: readonly number[], n: readonly number[], options: Omit<MetaCommonOptions, "methodTau" | "methodTauCi"> = {}): MetapropGlmmResult {
+   checkOptions(options, METAPROP_GLMM_KEYS, "metapropGlmm"); // generated: option-keys.mjs
+   event = naNumbers(event); // generated: na-normalize.mjs
+   n = naNumbers(n); // generated: na-normalize.mjs
+   const k0 = sameLength("metapropGlmm", event, n);
+   // meta's checks of the levels (R: "Argument 'level' must be a numeric between 0 and 1.")
+   for (const [key, name] of [["level", "level"], ["levelMa", "level.ma"], ["levelPredict", "level.predict"], ["levelHetstat", "level.hetstat"]] as const) {
+     const v = options[key];
+     if (v !== undefined && !(typeof v === "number" && v > 0 && v < 1)) throw new RangeError(`Argument '${name}' must be a numeric between 0 and 1.`);
+   }
+diff --git a/src/meta/rmaMv.ts b/src/meta/rmaMv.ts
+index e70c1238..7e5111af 100644
+--- a/src/meta/rmaMv.ts
++++ b/src/meta/rmaMv.ts
+@@ -525,28 +525,30 @@ function parseRandom(options: RmaMvOptions, kAll: number, rows: number[], struct
+     }
+     if ((SPATIAL.has(struct) || struct === "GEN") && levels.length === 1) throw new RangeError("Cannot fit model since inner term only has a single level.");
+     const byOuter = new Map<number, number[]>();
+     outer.forEach((o, i) => { const l = byOuter.get(o); if (l) l.push(i); else byOuter.set(o, [i]); });
+     const pairs: number[] = [];
+     for (const rws of byOuter.values()) for (let x = 0; x < rws.length; x++) for (let y = x; y < rws.length; y++) pairs.push(rws[x]!, rws[y]!, inner[rws[x]!]!, inner[rws[y]!]!);
+     innerTerms.push({
+       kind: "inner", struct, innerName, outerName: rhs, inner, outer, levels, nOuter: outerLev.length, J: levels.length,
+       pairs: Int32Array.from(pairs), innerNames, dist, distScale, z, zScale,
+     });
+   }
+   void k;
++  // 1.45.0 (LB9): Rscale is checked without R as well, as metafor's ("'arg' should be one of ..."; experiments/
++  // cs145-lib/p4-models-numerics-ts.txt); an unknown value was taken silently when R was not given
++  const scale = rscaleOf(options.Rscale);
+   // known correlation matrices of ~ 1 | id terms (experiment 1)
+   if (options.R !== undefined) {
+     if (typeof options.R !== "object" || options.R === null || Array.isArray(options.R) || isNamedMatrix(options.R)) throw new RangeError("Argument 'R' must be a *named* list.");
+-    const scale = rscaleOf(options.Rscale);
+     let unmatched = false;
+     for (const [key, m] of Object.entries(options.R)) {
+       const term = sigma2Terms.find((t) => t.name === key);
+       if (term === undefined) { unmatched = true; continue; }
+       if (key.includes("/")) throw new RangeError(`A known correlation matrix of the nested term '${key}' is not offered.`);
+       if (!isNamedMatrix(m)) throw new RangeError("Elements of 'R' must have dimension names.");
+       const idx = namedIndex(m, "R");
+       if (!symmetric(m.values)) throw new RangeError("Elements of 'R' must be symmetric matrices.");
+       const pos = term.levels.map((l) => idx.get(l));
+       if (pos.some((p) => p === undefined)) throw new RangeError(`There are levels in '${key}' for which there are no matching rows/columns in the corresponding 'R' matrix.`);
+       if (m.names.length > term.nlevels) warnings.push(`There are rows/columns in the 'R' matrix for '${key}' for which there are no data.`);
+       const n = term.nlevels, out = new Float64Array(n * n);
+diff --git a/src/models/emmeans.ts b/src/models/emmeans.ts
+index da4315e6..f1b98ad2 100644
+--- a/src/models/emmeans.ts
++++ b/src/models/emmeans.ts
+@@ -152,35 +152,43 @@ function gridRows(vars: readonly { name: string; levels: GridValue[] }[]): Recor
+  * const emm = emmeans(lm("y ~ g + h", d), "g");
+  * emmSummary(emm).data.emmean; // the means of g averaged over h
+  * ```
+  *
+  * @category Estimated marginal means
+  */
+ export function emmeans(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid;
+ /**
+  * Estimated marginal means and their contrasts, with a two-sided formula `"method ~ specs"` or `"method ~ specs | by"`
+  * (R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the
+  * method on the left; `adjust` is the contrasts' default adjustment.
+  *
++ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
++ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
++ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
++ *
+  * @example
+  * ```ts
+  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+  * const { emmeans: means, contrasts } = emmeans(lm("y ~ g", d), "pairwise ~ g");
+  * emmSummary(contrasts).data.contrast; // ["a - b", "a - c", "b - c"]
+  * ```
+  */
+ export function emmeans(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList;
+ /**
+  * Estimated marginal means of the variables named in `specs` (see the first form).
+  *
++ * @param object Supported fitted-model result, prepared emmeans object, or existing marginal-means grid.
++ * @param specs Variables defining the marginal means; a two-sided formula supplies the contrast method on the left and factors on the right.
++ * @param options Reference-grid construction, averaging weights, and contrast adjustment settings.
++ *
+  * @example
+  * ```ts
+  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+  * emmSummary(emmeans(lm("y ~ g", d), "g")).data.emmean; // [6, 7.5, 10.5]
+  * ```
+  */
+ export function emmeans(object: object, specs: string | readonly string[], options?: EmmeansOptions): EmmGrid;
+ export function emmeans(object: object, specs: string | readonly string[], options: EmmeansOptions = {}): EmmGrid | EmmList {
+   checkOptions(options, EMMEANS_KEYS, "emmeans"); // generated: option-keys.mjs
+   options = naOptions(options, ["weights", "rescale"]); // generated: na-normalize.mjs
+   const fn = "emmeans";
+   const two = twoSidedSpecs(fn, specs);
+@@ -549,25 +557,27 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string,
+           names.push(`${labels[j]} - ${labels[i]}`);
+         }
+       }
+       return { K, names, adjust: "tukey", pairs: true, desc: "pairwise differences" };
+     }
+     case "trt.vs.ctrl":
+     case "trt.vs.ctrl1":
+     case "trt.vs.ctrlk":
+     case "dunnett": {
+       let ref = method === "trt.vs.ctrlk" ? k - 1 : 0;
+       if (opts.ref !== undefined && method !== "trt.vs.ctrl1" && method !== "trt.vs.ctrlk") {
+         ref = typeof opts.ref === "number" ? opts.ref - 1 : labels.indexOf(opts.ref);
+-        if (!(ref >= 0 && ref < k)) throw new RangeError(`${fn}: invalid 'ref' ${String(opts.ref)}`);
++        // 1.45.0 (LB5): a fractional position is an error, as emmeans' ("'ref' levels are out of range"); it gave
++        // contrasts against an undefined level
++        if (!(Number.isInteger(ref) && ref >= 0 && ref < k)) throw new RangeError(`${fn}: invalid 'ref' ${String(opts.ref)}`);
+       }
+       const K: number[][] = [];
+       const names: string[] = [];
+       for (let i = 0; i < k; i++) {
+         if (i === ref) continue;
+         K.push(diff(i, ref));
+         names.push(`${labels[i]} - ${labels[ref]}`);
+       }
+       return { K, names, adjust: "dunnettx", pairs: false, desc: "differences from control" };
+     }
+     case "consec": {
+       const K: number[][] = [];
+@@ -768,25 +778,25 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string,
+       let m: ReturnType<typeof methodCoefficients>;
+       // (a group whose levels are all kept, a nest of one level among others: as without exclude/include)
+       if (inc === undefined || (inc.length === labels.length && labels.length < 2)) m = methodCoefficients(fn, method, labels, options);
+       else {
+         if (typeof method !== "string" || method === "poly") throw new RangeError(`${fn}: 'exclude' and 'include' are not supported with ${typeof method === "string" ? "poly" : "given coefficients"}`);
+         const minLevels = method === "identity" ? 1 : 2;
+         if (inc.length < minLevels) throw new RangeError(`${fn}: fewer than ${minLevels} levels left after 'exclude'/'include'`);
+         // trt.vs.ctrl's ref: a position among all the levels, or a label; it must be included (log124 3.3)
+         let ref: number | string | undefined = options.ref;
+         const all = labels.length;
+         const refAll = method === "trt.vs.ctrlk" ? all - 1 : method === "trt.vs.ctrl1" || (ref === undefined && (method === "trt.vs.ctrl" || method === "dunnett")) ? 0 : typeof ref === "number" ? ref - 1 : ref === undefined ? -1 : labels.indexOf(ref);
+         if (method.startsWith("trt.vs.ctrl") || method === "dunnett") {
+-          if (!(refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
++          if (!(Number.isInteger(refAll) && refAll >= 0 && refAll < all)) throw new RangeError(`${fn}: invalid 'ref' ${String(ref)}`);
+           if (!inc.includes(refAll)) throw new RangeError(`${fn}: the 'ref' level ${labels[refAll]} is excluded`);
+           ref = inc.indexOf(refAll) + 1;
+         }
+         const sub = methodCoefficients(fn, method === "trt.vs.ctrlk" || method === "trt.vs.ctrl1" ? "trt.vs.ctrl" : method, inc.map((i) => labels[i]!), { ...options, ...(ref === undefined ? {} : { ref }) });
+         m = { ...sub, K: sub.K.map((row) => labels.map((_, i) => (inc.includes(i) ? row[inc.indexOf(i)]! : 0))) };
+         famRows = inc.map((i) => rows[i]!);
+       }
+       K = m.K;
+       names = m.names.map((n) => [n]);
+       adjust = m.adjust;
+       pairsKind = m.pairs;
+       desc = m.desc;
+@@ -844,24 +854,27 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string,
+   delete result.counterfactuals;
+   if (ct.tran !== undefined) result.tran = ct.tran;
+   if (ct.invLabel !== undefined) result.invLabel = ct.invLabel;
+   if (ct.stillOn !== undefined) result.stillOn = ct.stillOn;
+   else delete (result as Partial<EmmGrid>).stillOn;
+   return result;
+ }
+ 
+ /**
+  * Pairwise comparisons of estimated marginal means: {@link contrast} with "pairwise" ("revpairwise" with `reverse`),
+  * as R's `pairs(emm)`. Default adjustment tukey. Equivalent to `emmeans::pairs.emmGrid()` in R.
+  *
++ * @param grid An estimated-marginal-means grid.
++ * @param options See {@link ContrastOptions} (without `interaction`).
++ *
+  * @example
+  * ```ts
+  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
+  * emmSummary(pairs(emmeans(lm("y ~ g", d), "g"))).data["p.value"];
+  * ```
+  *
+  * @category Estimated marginal means
+  */
+ export function pairs(grid: EmmGrid, options: Omit<ContrastOptions, "interaction"> = {}): EmmGrid {
+   checkOptions(options, PAIRS_KEYS, "pairs"); // generated: option-keys.mjs
+   return contrast(grid, "pairwise", options);
+ }
+@@ -1372,48 +1385,52 @@ function biasOf(t: EmmTransform, adjust: boolean, sigma: number | readonly numbe
+ }
+ 
+ function adjustMessage(what: string, method: string, fam: number | string, m: number | string, rank: number | string, noun: string): string {
+   if (method === "tukey") return fam === "varying" ? `${what}: tukey method for varying family sizes` : `${what}: tukey method for comparing a family of ${fam} estimates`;
+   if (method === "scheffe") return `${what}: scheffe method with rank ${rank}`;
+   return m === "varying" ? `${what}: ${method} method for varying numbers of ${noun}` : `${what}: ${method} method for ${m} ${noun}`;
+ }
+ 
+ /**
+  * The intervals of a grid: {@link emmSummary} with `infer: [true, false]`, as R's `confint(emm)`. Equivalent to `emmeans::confint.emmGrid()` in R.
+  *
+  * @category Estimated marginal means
++ * @param grid An estimated-marginal-means grid.
++ * @param options Summary options other than `infer`; see {@link EmmSummaryOptions}.
+  */
+ export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
+   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
+   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
+   return reported("emmConfint", summaryOf("emmConfint", grid, { ...options, infer: [true, false] }), grid);
+ }
+ 
+ /**
+  * Options of {@link emmTest}.
+  *
+  * @category Estimated marginal means
+  */
+ export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
+   /** The joint (F or chi-square) test of all rows of each `by` group instead of row-wise tests. */
+   joint?: boolean;
+ }
+ 
+ /**
+  * Tests of a grid's rows (as {@link emmSummary} with `infer: [false, true]`), or with `joint: true` the joint Wald
+  * test of each `by` group (linearly dependent rows reduced), as R's `test(emm, joint = TRUE)`: F with df2 (the
+  * residual df; for lmer the smallest df of an orthonormal basis of the rows, as emmeans), or chi-square when the df
+  * are infinite. Equivalent to `emmeans::test.emmGrid()` in R.
+  *
+  * @category Estimated marginal means
++ * @param grid An estimated-marginal-means grid returned by {@link emmeans} or another grid constructor.
++ * @param options See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.
+  */
+ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary {
+   checkOptions(options, EMM_TEST_KEYS, "emmTest"); // generated: option-keys.mjs
+   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
+   const { joint, ...rest } = options;
+   if (joint !== true) return reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid);
+   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
+   const groups = byGroups(grid, by);
+   const rows = groups.map((grp) => jointTestOf(grid, grp.rows, options.null, options.df));
+   const columns = [...by, "df1", "df2", "F.ratio"];
+   const anyChisq = rows.some((r) => r.df2 === Infinity);
+   if (anyChisq) columns.push("Chisq");
+@@ -1818,24 +1835,26 @@ import { pnorm1, qnorm1 } from "../distributions/normal.js";
+ 
+ const pnormStd = (x: number): number => pnorm1(x, 0, 1, true, false);
+ const qnormStd = (p: number): number => qnorm1(p, 0, 1, true, false);
+ const dnormStd = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+ 
+ /**
+  * A grid re-expressed on a new scale, as R's `regrid(emm, transform)`: the estimates are back-transformed (the link
+  * and the response transformation) and become the new linear scale, their covariance by the delta method, so that
+  * later means and contrasts are of the back-transformed values (differences of probabilities, for instance).
+  * `transform: "log"` puts them on the log scale (then ratios with `type: "response"`), "logit" on the logit scale. Equivalent to `emmeans::regrid()` in R.
+  *
+  * @category Estimated marginal means
++ * @param grid An estimated-marginal-means grid to re-express on another scale.
++ * @param options See {@link RegridOptions}.
+  */
+ export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
+   checkOptions(options, REGRID_KEYS, "regrid"); // generated: option-keys.mjs
+   options = naOptions(options, ["sigma"]); // generated: na-normalize.mjs
+   if (!isEmmGrid(grid)) throw new TypeError("regrid: the first argument must be a grid");
+   const transform = options.transform ?? "response";
+   const { est, df, nonEst: nonEst0 } = rowInference(grid);
+   const n = est.length;
+   const t = grid.tran;
+   let nonEst = nonEst0;
+   // (bias-adjusted with biasAdjust: log135 1.4; without a valid sigma R's warning and no adjustment)
+   const warnings = grid.warnings.slice();
+@@ -2123,34 +2142,42 @@ function exprSlope(e: Expr, name: string, x: number, h: number): number {
+  * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+  * emmSummary(emtrends(lm("y ~ g * x", d), "g", { var: "x" })).data["x.trend"]; // [1, 3]
+  * ```
+  *
+  * @category Estimated marginal means
+  */
+ export function emtrends(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid;
+ /**
+  * Trends and their contrasts, with a two-sided formula `"method ~ specs"` (R's `emtrends(fit, pairwise ~ A, var)`):
+  * {@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is
+  * the contrasts' default adjustment.
+  *
++ * @param fit Supported fitted-model result used to estimate the marginal trends.
++ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
++ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
++ *
+  * @example
+  * ```ts
+  * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+  * emmSummary(emtrends(lm("y ~ g * x", d), "pairwise ~ g", { var: "x" }).contrasts).data.estimate; // [-2]
+  * ```
+  */
+ export function emtrends(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList;
+ /**
+  * Trends over the variables named in `specs` (see the first form).
+  *
++ * @param fit Supported fitted-model result used to estimate the marginal trends.
++ * @param specs Variables defining the groups over which trends are estimated; a two-sided formula also requests contrasts.
++ * @param options Required trend variable (`var`), finite-difference settings, and reference-grid options.
++ *
+  * @example
+  * ```ts
+  * const d = { y: [1, 2, 3, 2, 5, 8], g: ["a", "a", "a", "b", "b", "b"], x: [1, 2, 3, 1, 2, 3] };
+  * emmSummary(emtrends(lm("y ~ g * x", d), "g", { var: "x" })).data["x.trend"]; // [1, 3]
+  * ```
+  */
+ export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid;
+ export function emtrends(fit: object, specs: string | readonly string[], options: EmtrendsOptions): EmmGrid | EmtrendsList {
+   checkOptions(options, EMTRENDS_KEYS, "emtrends"); // generated: option-keys.mjs
+   options = naOptions(options, ["rescale", "weights"]); // generated: na-normalize.mjs
+   const fn = "emtrends";
+   const two = twoSidedSpecs(fn, specs);
+diff --git a/src/models/loglin.ts b/src/models/loglin.ts
+index 5fbd3fe3..de637f16 100644
+--- a/src/models/loglin.ts
++++ b/src/models/loglin.ts
+@@ -215,24 +215,27 @@ function resolveMargin(m: readonly (string | number)[] | string | number, t: Tab
+   const parts = Array.isArray(m) ? m : [m as string | number];
+   return parts.map((v) => {
+     const k = typeof v === "number" ? v - 1 : t.names?.indexOf(v) ?? -1;
+     if (!Number.isInteger(k) || k < 0 || k >= t.dim.length) throw new RangeError("'margin' must contain names or numbers corresponding to 'table'");
+     return k;
+   });
+ }
+ 
+ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, iter: number): LoglinResult {
+   if (!(eps > 0)) throw new RangeError("'eps' must be positive");
+   // (R errors for iter = 0: "incorrect specification of 'table' or 'start'")
+   if (!Number.isInteger(iter) || iter < 1) throw new RangeError("'iter' must be a positive integer");
++  // 1.45.0 (LB10): a negative start is an error, as R's loglin and loglm ("incorrect specification of 'table' or
++  // 'start'"; a zero is accepted; experiments/cs145-lib/p4, p5); it was fitted, with a negative deviance
++  if (start.some((v) => v < 0)) throw new RangeError("'start' must be non-negative");
+   const r = ipf(t.counts, t.dim, margins, start, eps, iter);
+   const dimNames = t.dim.map((_, k) => t.names?.[k] ?? String(k + 1));
+   const terms = modelTerms(margins);
+   const cells = t.counts.length;
+   const df = cells - 1 - terms.reduce((a, term) => a + term.reduce((p, k) => p * (t.dim[k]! - 1), 1), 0);
+   const { lrt, pearson } = statistics(t.counts, r.fit, start);
+   // a missing count or start makes every margin, the fit and the statistics NaN, without R's warning (R: NA, no
+   // warning; 1.35.1, experiments/check1351-p3b-loglinnaprobe1.txt)
+   const missing = t.counts.some(Number.isNaN) || start.some(Number.isNaN);
+   return {
+     lrt, pearson, df, margin: margins.map((m) => m.map((k) => t.names?.[k] ?? k + 1)), fit: r.fit,
+     param: parameters(r.fit, t.dim, terms, dimNames), paramNames: ["(Intercept)", ...terms.map((term) => term.map((k) => dimNames[k]).join("."))], iterations: r.iterations, deviation: r.deviation,
+@@ -245,24 +248,27 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number,
+  * given the margins to fit (the maximal terms, e.g. `[["A", "B"], ["A", "C"]]` for [AB][AC]). Margins are names of
+  * dimensions or 1-based numbers, as in R. Equivalent to R's `loglin()`. It returns the fit and
+  * the parameters (R's `fit = TRUE, param = TRUE`).
+  *
+  * The iterations stop when the largest absolute difference between observed and fitted margins falls below `eps`
+  * (0.1 by default, a loose bound, as R) or after `iter` cycles. A missing count (NaN) makes the statistics, the fit and
+  * the parameters NaN, as R's NA; a negative count is an error.
+  * @example
+  * ```ts
+  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
+  * loglin(t, [["A"], ["B"]]).lrt; // 0.80435 (the independence model)
+  * ```
++ * @param table Contingency table, as an array or nested table.
++ * @param margin Margins defining the log-linear model, by dimension name or index.
++ * @param options See {@link LoglinOptions}; controls fitting, convergence, and returned fitted values.
+  * @category Regression
+  */
+ export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
+   checkOptions(options, LOGLIN_KEYS, "loglin"); // generated: option-keys.mjs
+   options = naOptions(options, ["start"]); // generated: na-normalize.mjs
+   const t = toTable(table);
+   // a missing count (NaN) gives NaN statistics and fit, as R's NA (1.35.1: it was an error, where loglm gave NaN;
+   // experiments/check1351-p3b-loglinnaprobe1.txt); a negative count is an error, as R's
+   if (t.counts.some((v) => v < 0)) throw new RangeError("the counts must be non-negative numbers");
+   const start = options.start === undefined ? t.counts.map(() => 1) : Array.from(options.start);
+   if (start.length !== t.counts.length) throw new RangeError("'start' and 'table' must be same length");
+   const margins = margin.map((m) => resolveMargin(m, t));
+@@ -320,24 +326,27 @@ export interface LoglmFrequencies {
+ /**
+  * Log-linear model given by a formula: a front end to {@link loglin}. The right-hand side gives the margins (its
+  * maximal terms; `a:b`, `a*b` and `a/b` are the same margin). `data` is a table with named dimensions (numbers in
+  * the formula stand for dimensions), or a data frame with the frequencies on the left of the formula, where cells
+  * absent from the data are structural zeros and each takes one degree of freedom off (rows with a missing frequency or
+  * factor are left out; a negative frequency is an error, as in {@link loglin}). With a table, each zero of `start` is
+  * a structural zero and takes one degree of freedom off too. Equivalent to R's `MASS::loglm()`.
+  * @example
+  * ```ts
+  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
+  * loglm("~ A*B + C", t).deviance; // 0.54958
+  * ```
++ * @param formula Log-linear model formula describing the margins to fit.
++ * @param data Contingency table or data frame containing the variables.
++ * @param options See {@link LoglmOptions}; controls fitting and model-matrix construction.
+  * @category Regression
+  */
+ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFrame, options: LoglmOptions = {}): LoglmResult {
+   checkOptions(options, LOGLM_KEYS, "loglm"); // generated: option-keys.mjs
+   options = naOptions(options, ["start"]); // generated: na-normalize.mjs
+   const isTable = Array.isArray(data) || (typeof (data as ArrayTable).dim === "object" && Array.isArray((data as ArrayTable).counts));
+   // numbers in the formula stand for dimensions: they become names .v1, .v2, ...
+   // (not the power of ^2)
+   const f = formula.replace(/(?<!\^\s*)(?<![A-Za-z0-9._])(\d+)(?![A-Za-z0-9._])/g, (_, d: string) => `.v${d}`);
+   const parsed = parseFormula(f);
+   let t: Table, start: number[], structural = 0;
+   if (isTable) {
+@@ -413,24 +422,26 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
+ export interface LoglmResidualsOptions {
+   /** `"deviance"` (default), `"pearson"` or `"response"`. */
+   type?: "deviance" | "pearson" | "response";
+ }
+ 
+ /**
+  * Residuals of a {@link loglm} fit, one per cell (R's order). Equivalent to `MASS::residuals.loglm()` in R.
+  * @example
+  * ```ts
+  * const t = { counts: [10, 20, 30, 40], dim: [2, 2], names: ["A", "B"] };
+  * loglmResiduals(loglm("~ A + B", t), { type: "pearson" }); // [-0.57735, 0.4714, 0.37796, -0.30861]
+  * ```
++ * @param fit Result returned by {@link loglm}.
++ * @param options See {@link LoglmResidualsOptions}; selects the residual definition.
+  * @category Regression
+  */
+ export function loglmResiduals(fit: LoglmResult, options: LoglmResidualsOptions = {}): number[] {
+   checkOptions(options, LOGLM_RESIDUALS_KEYS, "loglmResiduals"); // generated: option-keys.mjs
+   const type = options.type ?? "deviance";
+   if (type !== "deviance" && type !== "pearson" && type !== "response") throw new RangeError("'arg' should be one of “deviance”, “pearson”, “response”");
+   return fit.frequencies.counts.map((o, c) => {
+     const f = fit.fit[c]!;
+     if (type === "response") return o - f;
+     if (type === "pearson") return (o - f) / Math.sqrt(f);
+     return Math.sign(o - f) * Math.sqrt(2 * Math.abs((o > 0 ? o * Math.log(o / f) : 0) - (o - f)));
+   });
+@@ -461,24 +472,25 @@ export interface LoglmAnovaResult {
+   /** R's warnings, each once, in R's order (an empty array when there are none): those of the fits. */
+   warnings: string[];
+ }
+ 
+ /**
+  * Likelihood-ratio tests between nested {@link loglm} fits and of the last against the saturated model. Equivalent
+  * to `MASS::anova.loglm()` in R.
+  * @example
+  * ```ts
+  * const t = { counts: [10, 20, 30, 40, 12, 18, 25, 35], dim: [2, 2, 2], names: ["A", "B", "C"] };
+  * loglmAnova(loglm("~ A + B + C", t), loglm("~ A*B + C", t)).p; // [NaN, 0.46019, 0.90787]
+  * ```
++ * @param fits Two or more nested log-linear model fits to compare.
+  * @category Regression
+  */
+ export function loglmAnova(...fits: LoglmResult[]): LoglmAnovaResult {
+   if (fits.length < 1) throw new RangeError("give at least one fit");
+   const deviance = [...fits.map((f) => f.deviance), 0], df = [...fits.map((f) => f.df), 0];
+   const deltaDeviance = deviance.map((d, i) => (i === 0 ? NaN : deviance[i - 1]! - d));
+   const deltaDf = df.map((d, i) => (i === 0 ? NaN : df[i - 1]! - d));
+   return reported("loglmAnova", {
+     rows: [...fits.map((_, i) => `Model ${i + 1}`), "Saturated"], formulas: [...fits.map((f) => f.formula), ""],
+     // R computes 1 - pchisq(...): p-values below about 1e-16 are 0 and small ones lose digits (2.8967876430918693e-7
+     // where the upper tail is 2.896787643364249e-7). Kept as R (demo example loglm-anova, log 26)
+     deviance, df, deltaDeviance, deltaDf, p: deltaDeviance.map((d, i) => (i === 0 ? NaN : 1 - (pchisq(d, deltaDf[i]!) as number))),
+diff --git a/src/models/metaAnalysis.ts b/src/models/metaAnalysis.ts
+index ce28ad6e..48aac5e2 100644
+--- a/src/models/metaAnalysis.ts
++++ b/src/models/metaAnalysis.ts
+@@ -29,28 +29,32 @@ const ESCALC_KEYS = /* @__PURE__ */ new Set([
+   "mi", "ti", "add", "to", "drop00",
+ ]);
+ const RMA_KEYS = ["method", "mods", "data", "intercept", "test", "level", "control", "weights"] as const;
+ const RMA_CONTROL_KEYS = ["tau2Init", "threshold", "maxiter", "stepadj", "tol", "tau2Max"] as const;
+ const CONFINT_RMA_KEYS = ["type", "level"] as const;
+ const PREDICT_RMA_KEYS = ["newmods", "predtype", "level"] as const;
+ const REGTEST_KEYS = ["model", "predictor", "ni", "retFit", "level"] as const;
+ // Generated by `node scripts/option-keys.mjs --write` (end)
+ 
+ /**
+  * metafor's `level` (its help page misc-options): values of 1 and above are percentages, values in (0.5, 1) proportions
+  * and values in (0, 0.5] two-sided alpha levels, so 95, 0.95 and 0.05 are the same level; the result is the percentage
+- * (1.35.1: earlier versions took every value as a percentage, so 0.95 was a 0.95% interval). 0 and other values are
+- * returned as they are (checked by the caller). @internal
++ * (1.35.1: earlier versions took every value as a percentage, so 0.95 was a 0.95% interval). 0 and other values in
++ * [0, 100] are returned as they are (checked by the caller); a number outside [0, 100] is an error. @internal
+  */
+ export function metaforLevel(level: number): number {
++  // 1.45.0 (LB8): outside [0, 100] (or NaN) an error, as metafor's "Argument 'level' must be between 0 and 100."
++  // (experiments/cs145-lib/p4, p5): confintRma, predictRma, regtest, predictRmaMv, confintRmaMv and rmaGlmm took a
++  // negative level (an interval with its ends swapped) and one above 100 (NaN); rma, rmaMv and rmaMh check (0, 100)
++  if (typeof level === "number" && !(level >= 0 && level <= 100)) throw new RangeError("level must be between 0 and 100");
+   if (typeof level !== "number" || !(level > 0) || level >= 1) return level;
+   return level > 0.5 ? 100 * level : 100 * (1 - level);
+ }
+ 
+ /** Estimator for the between-study variance. "PMM" is the median-unbiased Paule-Mandel estimator, "GENQ" the
+  * generalized Q-statistic estimator and "GENQM" its median-unbiased version (the last two need `weights`; 1.35.0).
+  * @category Meta-analysis
+  */
+ export type MetaMethod = "EE" | "FE" | "DL" | "HE" | "HS" | "HSk" | "SJ" | "ML" | "REML" | "EB" | "PM" | "PMM" | "GENQ" | "GENQM";
+ /** Inference method for model coefficients.
+  * @category Meta-analysis
+  */
+@@ -1481,24 +1485,26 @@ export function rma(
+       level,
+       warnings: built.warnings,
+       covariance,
+       tau2Null,
+       weights: userWeights,
+     }),
+   );
+   if (isEscalc) (out as RmaResult).escalcMeasure = (yi as EscalcResult).measure;
+   return out;
+ }
+ 
+ /** Computes heterogeneity confidence intervals. Equivalent to `metafor::confint.rma()` in R.
++ * @param object A fitted meta-analysis model returned by {@link rma}.
++ * @param options See {@link ConfintRmaOptions}.
+  * @category Meta-analysis
+  */
+ export function confintRma(
+   object: RmaResult,
+   options: ConfintRmaOptions = {},
+ ): {
+   /** The estimates and intervals of tau^2, tau, I^2 (%) and H^2, as a 4 x 3 matrix with names. */
+   random: {
+     /** The dimensions [4, 3]. */
+     dim: number[];
+     /** The names of the rows: tau^2, tau, I^2(%) and H^2. */
+     rowNames: string[];
+@@ -1622,24 +1628,26 @@ export function confintRma(
+     },
+     digits: { est: "4", se: "4", test: "4", pval: "4", ci: "4", var: "4", sevar: "4", fit: "4", het: "4" },
+     // (the empty set: metafor's ci.null TRUE and "<" signs, experiments/check135-fixmeta-probe1.R)
+     "ci.null": empty,
+     "lb.sign": empty ? "<" : "",
+     "ub.sign": empty ? "<" : "",
+     "tau2.min": "0",
+     warnings: object.warnings.slice(),
+   };
+ }
+ 
+ /** Predicts the mean effect and its prediction interval at moderator values. Equivalent to `metafor::predict.rma()` in R.
++ * @param object A fitted meta-analysis model returned by {@link rma}.
++ * @param options See {@link PredictRmaOptions}; `newmods` supplies moderator values for prediction.
+  * @category Meta-analysis
+  */
+ export function predictRma(
+   object: RmaResult,
+   options: PredictRmaOptions = {},
+ ): {
+   /** The predicted values. */
+   pred: number | number[];
+   /** The standard errors of the predicted values. */
+   se: number | number[];
+   /** The lower bounds of the confidence intervals. */
+   "ci.lb": number | number[];
+@@ -1683,24 +1691,27 @@ export function predictRma(
+   return {
+     pred: scalar(pred),
+     se: scalar(se),
+     "ci.lb": scalar(pred.map((z, i) => z - crit * se[i]!)),
+     "ci.ub": scalar(pred.map((z, i) => z + crit * se[i]!)),
+     "pi.lb": scalar(pred.map((z, i) => z - piCrit * piScale[i]!)),
+     "pi.ub": scalar(pred.map((z, i) => z + piCrit * piScale[i]!)),
+     warnings: object.warnings.slice(),
+   };
+ }
+ 
+ /** Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.
++ * @param x Study effect estimates or a fitted meta-analysis model.
++ * @param viOrOptions Sampling variances, or the options when `x` is a fitted model.
++ * @param maybeOptions Regression-test options when sampling variances are supplied.
+  * @category Meta-analysis
+  */
+ export function regtest(
+   x: readonly number[] | RmaResult,
+   viOrOptions?: readonly number[] | RegtestOptions,
+   maybeOptions: RegtestOptions = {},
+ ): {
+   /** The regression model used. */
+   model: string;
+   /** The predictor used. */
+   predictor: string;
+   /** The test statistic of the asymmetry test (the predictor's coefficient for "rma", the intercept for "lm"). */
+diff --git a/src/models/mle.ts b/src/models/mle.ts
+index 4ec2af7e..0d105fbf 100644
+--- a/src/models/mle.ts
++++ b/src/models/mle.ts
+@@ -101,24 +101,26 @@ const STATE = "mle";
+  * Maximum likelihood estimation by minimising a minus log-likelihood with optim. Equivalent to `stats4::mle()` in R. The
+  * likelihood is a function of an object of named parameters; `start` names them all. The covariance is the inverse of
+  * the numerical hessian at the optimum.
+  *
+  * @example
+  * ```ts
+  * const y = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];
+  * const nll = (p: Record<string, number>) => -y.reduce((s, v) => s + v * Math.log(p.lambda!) - p.lambda! - lgamma(v + 1), 0);
+  * mle(nll, { start: { lambda: 5 }, nobs: 11 }).coef.lambda; // 11.545
+  * ```
+  *
+  * @throws RangeError for names in `fixed` or the bounds that are not in `start`, or a singular hessian.
++ * @param minuslogl Negative log-likelihood function evaluated at a named parameter record.
++ * @param options See {@link MleOptions}; supplies starting values, bounds, fixed parameters, and optimizer controls.
+  * @category Regression
+  */
+ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): MleFit {
+   checkOptions(options, MLE_KEYS, "mle"); // generated: option-keys.mjs
+   checkOptions(nestedOptions(options, "control"), MLE_CONTROL_KEYS, "mle", "control"); // generated: option-keys.mjs
+   const start = options.start;
+   const names = Object.keys(start);
+   const fixed = options.fixed ?? {};
+   for (const k of [...Object.keys(fixed), ...Object.keys(options.lower ?? {}), ...Object.keys(options.upper ?? {})]) {
+     if (!names.includes(k)) throw new RangeError("some named values are not arguments to the supplied log-likelihood");
+   }
+   const free = names.filter((k) => !(k in fixed));
+@@ -173,24 +175,25 @@ export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): M
+ 
+ /**
+  * The coefficient table of an mle fit: estimates and standard errors of the free parameters, and -2 logLik. Equivalent
+  * to `stats4::summary()` in R. For an mle fit.
+  *
+  * @example
+  * ```ts
+  * const y = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];
+  * const nll = (p: Record<string, number>) => -y.reduce((s, v) => s + v * Math.log(p.lambda!) - p.lambda! - lgamma(v + 1), 0);
+  * mleSummary(mle(nll, { start: { lambda: 5 } })).stdError; // [1.0245]
+  * ```
+  *
++ * @param fit Result returned by {@link mle}.
+  * @category Regression
+  */
+ export function mleSummary(fit: MleFit): {
+   /** The names of the free parameters. */
+   names: string[];
+   /** The estimates of the free parameters. */
+   estimate: number[];
+   /** The standard errors, the square roots of the diagonal of the covariance matrix. */
+   stdError: number[];
+   /** Minus twice the log-likelihood at the estimate. */
+   m2logL: number;
+   /**
+@@ -297,35 +300,38 @@ function profileAt(fit: MleFit, st: MleState, i: number, theta: number, init: nu
+ 
+ /**
+  * The likelihood profiles of the free parameters of an mle fit, on R's grid (steps of del standard errors until |z|
+  * reaches zmax). Equivalent to `stats4::profile()` in R. For an mle fit.
+  *
+  * @example
+  * ```ts
+  * const y = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];
+  * const nll = (p: Record<string, number>) => -y.reduce((s, v) => s + v * Math.log(p.lambda!) - p.lambda! - lgamma(v + 1), 0);
+  * mleProfile(mle(nll, { start: { lambda: 5 } }))[0]!.z.length;
+  * ```
+  *
++ * @param fit Result returned by {@link mle}.
++ * @param options See {@link MleProfileOptions}; selects the parameter and profile-likelihood evaluation range.
+  * @category Regression
+  */
+ export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MleProfile[] {
+   checkOptions(options, MLE_PROFILE_KEYS, "mleProfile"); // generated: option-keys.mjs
+   const st = typeof fit === "object" && fit !== null ? stateOf<MleState>(fit, STATE) : undefined;
+   if (st === undefined) throw new RangeError("mleProfile: not an mle fit");
+   const alpha = options.alpha ?? 0.01;
+   const zmax = options.zmax ?? (qnorm(1 - alpha / 2) as number);
+-  // (an alpha outside [0, 1) without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
+-  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k)
+-  if (Number.isNaN(zmax) || zmax === -Infinity) throw new RangeError("mleProfile: alpha must be in [0, 1) when zmax is not given");
++  // (an alpha outside [0, 1] without zmax leaves no zmax: R stops with "missing value where TRUE/FALSE needed";
++  // experiments/fuzz1351-regression-mle.json, 1.35.1 P3/p3k; 1.45.0 (LB11): also for alpha in (1, 2), which gave the
++  // estimate alone here, experiments/cs145-lib/p4; alpha 1 is R's estimate alone)
++  if (Number.isNaN(zmax) || zmax === -Infinity || (options.zmax === undefined && alpha > 1)) throw new RangeError("mleProfile: alpha must be in [0, 1] when zmax is not given");
+   const del = options.del ?? zmax / 5;
+   const maxsteps = options.maxsteps ?? 100;
+   const which = (options.which ?? fit.free).map((w) => (typeof w === "number" ? w : fit.free.indexOf(w)));
+   if (which.some((i) => i < 0 || i >= fit.free.length)) throw new RangeError("mleProfile: 'which' must name free parameters");
+   const profiles = which.map((i) => profileOne(fit, st, i, zmax, del, maxsteps));
+   // R's "NaNs produced" of the standard error of a negative variance (the array has no `warnings`: the handler only)
+   if (which.some((i) => fit.vcov[i]![i]! < 0)) reportWarnings("mleProfile", ["NaNs produced"]);
+   return profiles;
+ }
+ 
+ /**
+  * Options for {@link mleConfint}.
+@@ -345,24 +351,26 @@ export interface MleConfintOptions {
+  * Profile-likelihood confidence intervals of the free parameters of an mle fit. Equivalent to `stats4::confint()` in
+  * R. With the exact roots of the profile likelihood by default (R interpolates its profile grid: `method:
+  * "spline"` gives R's values; R's are about 1e-4 relative off the roots on smooth likelihoods, more near a bound). NaN
+  * where the profile does not reach the level (R: NA).
+  *
+  * @example
+  * ```ts
+  * const y = [26, 17, 13, 12, 20, 5, 9, 8, 5, 4, 8];
+  * const nll = (p: Record<string, number>) => -y.reduce((s, v) => s + v * Math.log(p.lambda!) - p.lambda! - lgamma(v + 1), 0);
+  * mleConfint(mle(nll, { start: { lambda: 5 } })).lower; // [9.6522]
+  * ```
+  *
++ * @param fit Result returned by {@link mle}.
++ * @param options See {@link MleConfintOptions}; selects parameters and the confidence level.
+  * @category Regression
+  */
+ export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {
+   /** The names of the parameters with an interval. */
+   names: string[];
+   /** The lower limits, in the order of `names`. */
+   lower: number[];
+   /** The upper limits, in the order of `names`. */
+   upper: number[];
+   /**
+    * R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then `"NaNs
+    * produced"` when a variance is negative (R then stops with an error; the limits here are NaN).
+diff --git a/src/models/modelMatrix.ts b/src/models/modelMatrix.ts
+index d8296cdc..6a4f9160 100644
+--- a/src/models/modelMatrix.ts
++++ b/src/models/modelMatrix.ts
+@@ -316,24 +316,31 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
+         const role = parsed.response === label ? "y" : "x";
+         throw new RangeError(`NA/NaN/Inf in '${role}': the variable '${label}' has infinite values`);
+       }
+     }
+   }
+   const vars = frame.variables;
+   const nr = frame.rows.length;
+   // the terms that get columns, and the code of each variable in them
+   const used = terms.terms.map((_, j) => j !== terms.responseTerm);
+   // the contrasts given: a warning for each name that is not a variable of the formula (in the order of the object),
+   // an error for a numeric variable
+   const contrastWarnings: string[] = [];
++  // 1.45.0 (LB12): contrasts that are not an object are an error (a string's characters were read as names); R's lm
++  // and multinom ignore them with the warning "non-list contrasts argument ignored", polr fails ("variable lengths
++  // differ"; experiments/cs145-lib/p4-models-numerics-ts.txt; D1477)
++  const givenContrasts: unknown = options.contrasts;
++  if (givenContrasts !== undefined && (typeof givenContrasts !== "object" || !givenContrasts || Array.isArray(givenContrasts))) {
++    throw new TypeError("'contrasts' must be an object naming a contrast for each factor");
++  }
+   const present = options.contrastVariables ?? terms.variables;
+   for (const name of Object.keys(options.contrasts ?? {})) {
+     if (!present.includes(name)) contrastWarnings.push(`variable '${name}' is absent, its contrast will be ignored`);
+     else if (vars[terms.variables.indexOf(name)]?.kind === "numeric") throw new TypeError("contrasts apply only to factors");
+   }
+   const codes = terms.terms.map((t, j) => t.map((v) => terms.factors[v]![j]!));
+   for (let j = 0; j < terms.terms.length; j++) {
+     if (!used[j]) continue;
+     for (const v of terms.terms[j]!) {
+       const fv = vars[v]!;
+       if (fv.kind === "factor" && fv.levels.length < 2) throw new RangeError("contrasts can be applied only to factors with 2 or more levels");
+     }
+diff --git a/src/plot/meta.ts b/src/plot/meta.ts
+index efc9ff22..4554f6f4 100644
+--- a/src/plot/meta.ts
++++ b/src/plot/meta.ts
+@@ -1,23 +1,24 @@
+ // Plot data for meta-analyses (1.21.0): forest and funnel plots of meta's results (metagen, metabin, metacont, ...) and
+ // of metafor's rma, and the network graph of netmeta. Written for rStats.js from the documented content of those
+ // plots (meta's forest and funnel, metafor's forest.rma and funnel.rma, netmeta's netgraph): the study estimates with
+ // intervals estimate +- z_{(1 + level) / 2} se, the weights in percent, the pooled estimates as diamonds, the pseudo
+ // confidence region estimate +- z se of a funnel plot.
+ // generated: na-normalize.mjs (import)
+ import { naOptions } from "../internal/missing.js";
+ import { qnorm } from "../distributions/normal.js";
+ import type { MetaResult } from "../meta/metagen.js";
+ import { rma, type RmaResult } from "../models/metaAnalysis.js";
+ import { levelCheck } from "./types.js";
++import { matchChoice } from "../htest/power.js";
+ import { rmaMh, rmaPeto, rmaTablesOf, type RmaMhOptions, type RmaMhResult } from "../meta/rmaMh.js";
+ import { rmaMvModel, type RmaMvResult } from "../meta/rmaMv.js";
+ import type { RmaGlmmResult } from "../meta/rmaGlmm.js";
+ import { unreported } from "../internal/warnings.js";
+ import { maxOf, minOf } from "../internal/extremes.js";
+ // Generated by `node scripts/option-keys.mjs --write` from the option types; do not edit (begin)
+ import { checkOptions } from "../internal/checkOptions.js";
+ const FOREST_PLOT_DATA_KEYS = ["labels", "level", "transform", "common", "random", "prediction"] as const;
+ const FUNNEL_PLOT_DATA_KEYS = ["level", "reference", "contours", "contourCentre", "n"] as const;
+ const LABBE_PLOT_DATA_KEYS = ["flip", "plim"] as const;
+ // Generated by `node scripts/option-keys.mjs --write` (end)
+ 
+@@ -276,24 +277,26 @@ export interface FunnelPlotDataOptions {
+  */
+ export function funnelPlotData(
+   fit: MetaResult | RmaResult,
+   options: FunnelPlotDataOptions = {},
+ ) {
+   checkOptions(options, FUNNEL_PLOT_DATA_KEYS, "funnelPlotData"); // generated: option-keys.mjs
+   options = naOptions(options, ["contours"]); // generated: na-normalize.mjs
+   const zq = z(options.level ?? 0.95);
+   const rma = isRma(fit);
+   const te = rma ? fit.yi : fit.TE;
+   const se = rma ? fit.vi.map(Math.sqrt) : fit.seTE;
+   const refOpt = options.reference ?? "common";
++  // 1.45.0 (LB14): an unknown reference is an error (it was the common effect; an rma fit's estimate whatever the text)
++  if (typeof refOpt !== "number") matchChoice(refOpt, ["common", "random"] as const, "reference");
+   let ref: number;
+   if (typeof refOpt === "number") ref = refOpt;
+   else if (rma) ref = fit.beta.rows[0]![0]!;
+   else ref = refOpt === "random" ? fit["TE.random"] : fit["TE.common"];
+   const n = options.n ?? 50;
+   if (!(Number.isInteger(n) && n >= 2)) throw new RangeError("'n' must be an integer of at least 2");
+   const maxSe = maxOf(se.filter(Number.isFinite));
+   const grid = Array.from({ length: n }, (_, i) => (maxSe * i) / (n - 1));
+   const region = grid.map((s) => ({
+     /** The standard error at this point of the outline. */
+     y: s,
+     /** The left edge of the region, reference - z * se. */
+diff --git a/src/plot/models.ts b/src/plot/models.ts
+index fa8aba49..ffb26bc9 100644
+--- a/src/plot/models.ts
++++ b/src/plot/models.ts
+@@ -75,28 +75,31 @@ function smooth(x: readonly number[], y: readonly number[], f: number): {
+  * const d = lmDiagnosticsData(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
+  * d.layers.leverage.length; // 5
+  * ```
+  *
+  * @category Plot data
+  */
+ export function lmDiagnosticsData(
+   fit: LmResult,
+   options: LmDiagnosticsDataOptions = {},
+ ) {
+   checkOptions(options, LM_DIAGNOSTICS_DATA_KEYS, "lmDiagnosticsData"); // generated: option-keys.mjs
+   options = naOptions(options, ["cookLevels"]); // generated: na-normalize.mjs
+-  const idN = options.idN ?? 3;
+   const span = options.span ?? 2 / 3;
+   const rowsAll = fit.rows ?? fit.residuals.map((_, i) => i);
+   const used = fit.residuals.flatMap((_, i) => ((fit.weights?.[i] ?? 1) > 0 ? [i] : []));
++  // 1.45.0 (LB13): truncated towards 0 and from 0 to the number of points, as plot.lm's id.n (-0.5 and 5.5 of 5 points
++  // are drawn, -1 and 6 stop: "'id.n' must be in {1,..,5}"; experiments/cs145-lib/p4, p5); a negative one was taken
++  const idN = Math.trunc(options.idN ?? 3);
++  if (!(idN >= 0 && idN <= used.length)) throw new RangeError(`'idN' must be from 0 to ${used.length}`);
+   const index = used.map((i) => rowsAll[i] ?? i);
+   const fitted = used.map((i) => fit.fittedValues[i]!);
+   const res = used.map((i) => Math.sqrt(fit.weights?.[i] ?? 1) * fit.residuals[i]!);
+   const h = lmHatvaluesRows(fit);
+   const rs = lmRstandardRows(fit);
+   const cooks = lmCooksDistanceRows(fit);
+   const ext1 = topN(res.map(Math.abs), idN);
+   const extR = topN(rs.map(Math.abs), idN);
+   const extC = topN(cooks, idN);
+   const ok = rs.map(Number.isFinite);
+   const residualsFitted = fitted.map((x, i) => ({
+     /** The fitted value. */
+diff --git a/src/random/sample.ts b/src/random/sample.ts
+index acf3e746..5e8f6554 100644
+--- a/src/random/sample.ts
++++ b/src/random/sample.ts
+@@ -94,30 +94,33 @@ function sampleInt1(n: number, options: SampleOptions): number[] {
+   // For sampling without replacement with large n and size <= n/2, R remembers drawn values and redraws duplicates
+   if (!replace && n > 1e7 && sizeGiven && k <= n / 2) {
+     const seen = new Set<number>();
+     const out: number[] = [];
+     while (out.length < k) {
+       const v = unifIndex(n);
+       if (seen.has(v)) continue;
+       seen.add(v);
+       out.push(v + 1);
+     }
+     return out;
+   }
+-  const out = new Array<number>(k);
+   if (replace || k < 2) {
++    const out = new Array<number>(k);
+     for (let i = 0; i < k; i++) out[i] = unifIndex(n) + 1;
+     return out;
+   }
+   if (n >= 2 ** 31) throw new RangeError("n must be less than 2^31 to sample without replacement with size above n / 2");
++  // 1.45.0 (SI1): the output is allocated after the check above; before, a size of 2^32 or more failed in new Array
++  // with the engine's "Invalid array length" instead of this message
++  const out = new Array<number>(k);
+   const x = new Int32Array(n);
+   for (let i = 0; i < n; i++) x[i] = i;
+   let m = n;
+   for (let i = 0; i < k; i++) {
+     const j = unifIndex(m);
+     out[i] = x[j]! + 1;
+     x[j] = x[--m]!;
+   }
+   return out;
+ }
+ 
+ /**
+diff --git a/src/smoothing/ppr.ts b/src/smoothing/ppr.ts
+index 552d786e..2162ecf1 100644
+--- a/src/smoothing/ppr.ts
++++ b/src/smoothing/ppr.ts
+@@ -112,37 +112,44 @@ function solve(A: number[][], b: number[]): number[] | null {
+   const x = new Array<number>(n).fill(0);
+   for (let i = n - 1; i >= 0; i--) { let s = M[i]![n]!; for (let q = i + 1; q < n; q++) s -= M[i]![q]! * x[q]!; x[i] = s / M[i]![i]!; }
+   return x;
+ }
+ 
+ /**
+  * Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.
+  * Built from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on
+  * the data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few
+  * per cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data
+  * frame.
+  *
++ * @param x Predictor matrix, with one row per observation.
++ * @param y Numeric response for each observation.
++ * @param options See {@link PprOptions}; `nterms` is required.
++ *
+  * @example
+  * ```ts
+  * const x = [[0.1, 0.4], [0.5, 0.2], [0.9, 0.8], [0.3, 0.9], [0.7, 0.1], [0.2, 0.6], [0.8, 0.5], [0.6, 0.3], [0.4, 0.7], [1, 0.9]];
+  * const y = x.map(([a, b]) => Math.sin(2 * (a! + b!)));
+  * ppr(x, y, { nterms: 1 }).gof;
+  * ```
+  *
+  * @throws RangeError for missing values, weights of the wrong length or negative, nterms < 1 or nterms > maxTerms.
+  * @category Smoothing
+  */
+ export function ppr(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult;
+ /**
+  * Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).
++ * @param formula Formula with the numeric response on the left and predictors on the right.
++ * @param data Data frame containing the formula variables.
++ * @param options See {@link PprOptions}; `nterms` is required.
+  */
+ export function ppr(formula: string, data: DataFrame, options: PprOptions): PprResult;
+ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly number[] | DataFrame, options: PprOptions): PprResult {
+   checkOptions(options, PPR_KEYS, "ppr"); // generated: option-keys.mjs
+   xIn = naNumbers(xIn); // generated: na-normalize.mjs
+   yIn = naNumbers(yIn); // generated: na-normalize.mjs
+   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+   let X: number[][], y: number[], xNames: string[];
+   if (typeof xIn === "string") {
+     const parsed = parseFormula(xIn);
+     const d = design(parsed, yIn as DataFrame, {});
+     if (d.y === undefined) throw new RangeError("ppr: the formula has no response");
+@@ -154,25 +161,26 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly
+     X = xIn.map((r) => Array.from(r));
+     y = Array.from(yIn as readonly number[]);
+     xNames = (X[0] ?? []).map((_, j) => `x${j + 1}`);
+   }
+   const n = y.length, p = X[0]?.length ?? 0;
+   if (X.length !== n) throw new RangeError("ppr: 'x' and 'y' must have the same number of rows");
+   if (X.some((r) => r.some((v) => !Number.isFinite(v))) || y.some((v) => !Number.isFinite(v))) throw new RangeError("ppr: missing or infinite values in 'x' or 'y'");
+   const mu = options.nterms;
+   if (!(Number.isInteger(mu) && mu >= 1)) throw new RangeError("ppr: 'nterms' must be a positive integer");
+   const ml = options.maxTerms ?? mu;
+   if (!(Number.isInteger(ml) && ml >= mu)) throw new RangeError("ppr: 'max.terms' must be at least 'nterms'");
+   // R's ranges: optlevel 0..3 (outside: the nearest end), bass outside 0..10 acts as 0, span below 0 as 0, above 1 as 1
+-  const optlevel = Math.min(3, Math.max(0, Math.round(options.optlevel ?? 2)));
++  // (1.45.0, LB18: optlevel truncated towards 0, as R's: 0.5 is 0 and 1.5 is 1, experiments/cs145-lib/p5; it was rounded)
++  const optlevel = Math.min(3, Math.max(0, Math.trunc(options.optlevel ?? 2)));
+   const bass0 = options.bass ?? 0, bass = bass0 >= 0 && bass0 <= 10 ? bass0 : 0;
+   const span0 = options.span ?? 0, span = span0 <= 0 ? 0 : Math.min(1, span0);
+   const method = options.smMethod ?? "supsmu";
+   if (method !== "supsmu" && method !== "spline" && method !== "gcvspline") throw new RangeError(`ppr: 'sm.method' should be one of "supsmu", "spline", "gcvspline"`);
+   const w0 = options.weights ?? new Array<number>(n).fill(1);
+   if (w0.length !== n) throw new RangeError("ppr: 'weights' must have one value per case");
+   if (w0.some((v) => !(v >= 0))) throw new RangeError("ppr: 'weights' must be non-negative");
+   const wsum = w0.reduce((a, b) => a + b, 0);
+   if (!(wsum > 0)) throw new RangeError("ppr: the weights must not all be 0");
+   const w = w0.map((v) => (v * n) / wsum);
+   const W = n;
+   const yb = dot(w, y) / W;
+diff --git a/src/smoothing/smoothSpline.ts b/src/smoothing/smoothSpline.ts
+index f650d57c..16e3e5e2 100644
+--- a/src/smoothing/smoothSpline.ts
++++ b/src/smoothing/smoothSpline.ts
+@@ -237,24 +237,28 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
+   }
+   const nx = ux.length;
+   if (nx < 4) throw new RangeError("need at least four unique 'x' values");
+   const yin = wy.map((v, k) => (wk[k]! > 0 ? v / wk[k]! : 0));
+   const min = ux[0]!, range = ux[nx - 1]! - ux[0]!;
+   const xbar = ux.map((v) => (v - min) / range);
+   // knots
+   let nknots: number;
+   if (options.allKnots === true) nknots = nx;
+   else nknots = options.nknots ?? nknotsSmspl(nx);
+   if (nknots > nx) throw new RangeError("cannot use more inner knots than unique 'x' values");
+   if (!(nknots >= 4)) throw new RangeError("'nknots' must be at least 4");
++  // 1.45.0 (LB3): a fractional nknots failed with the engine's "Invalid array length"; R fits it with the warning
++  // "bvalue() mflag != 0: should never happen!" and a df that does not depend on it (3.208 for 4.000004, 4.5 and 4.9;
++  // experiments/cs145-lib/p2-distributions.txt), so it is rStats.js's error (D1476)
++  if (!Number.isInteger(nknots)) throw new RangeError("'nknots' must be an integer");
+   const inner = options.allKnots === true ? xbar.slice() : Array.from({ length: nknots }, (_, i) => xbar[Math.floor(1 + i * ((nx - 1) / (nknots - 1))) - 1]!);
+   const knot = [inner[0]!, inner[0]!, inner[0]!, ...inner, inner[nknots - 1]!, inner[nknots - 1]!, inner[nknots - 1]!];
+   const nk = nknots + 2;
+   // basis at the unique x, X'WX and X'W yin
+   const B = xbar.map((u) => bsplineValues(knot, 4, u));
+   const XtWX = Array.from({ length: nk }, () => new Array<number>(nk).fill(0));
+   const XtWz = new Array<number>(nk).fill(0);
+   B.forEach((row, k) => {
+     for (let i = 0; i < nk; i++) {
+       if (row[i] === 0) continue;
+       XtWz[i]! += wk[k]! * row[i]! * yin[k]!;
+       for (let j = 0; j < nk; j++) if (row[j] !== 0) XtWX[i]![j]! += wk[k]! * row[i]! * row[j]!;
+diff --git a/src/timeseries/forecastUtils.ts b/src/timeseries/forecastUtils.ts
+index 33e82e7d..93f17827 100644
+--- a/src/timeseries/forecastUtils.ts
++++ b/src/timeseries/forecastUtils.ts
+@@ -57,34 +57,60 @@ export interface AccuracyRow {
+   /** The mean percentage error. */
+   MPE: number;
+   /** The mean absolute percentage error. */
+   MAPE: number;
+   /** The mean absolute scaled error: MAE over the training data's mean |y_t - y_{t-m}|. */
+   MASE: number;
+   /** The lag-1 autocorrelation of the errors. */
+   ACF1: number;
+   /** Theil's U (only for the test set). */
+   TheilU?: number;
+ }
+ 
++/** Training observations and their corresponding in-sample fitted values. */
++interface AccuracyTraining {
++  /** Observed values in the training series. */
++  y: readonly number[];
++  /** Fitted values aligned with the training observations. */
++  fitted: readonly number[];
++}
++
++/** Observations and forecasts for an optional held-out test set. */
++interface AccuracyTestSet {
++  /** Observed values in the test period. */
++  y: readonly number[];
++  /** Forecasts aligned with the test observations. */
++  forecast: readonly number[];
++}
++
++/** Options for forecast accuracy calculations. */
++interface AccuracyOptions {
++  /** Seasonal period used when scaling the mean absolute scaled error (MASE). */
++  frequency?: number;
++  /** Optional held-out observations and their forecasts. */
++  test?: AccuracyTestSet;
++}
++
+ /**
+  * Accuracy measures (forecast's `accuracy()`): ME, RMSE, MAE, MPE, MAPE, MASE (scaled by the training data's mean
+  * |y_t - y_{t-m}|), ACF1 of the errors; for a test set also Theil's U. The seasonal lag m is the `frequency` rounded
+  * (half to even, as R's); a frequency below 1 is an error (R's ts() stops at 0 and below, and R's lag rounds 0.5 to 0),
+  * as is a row without an observed error (R stops).
+  * Equivalent to `forecast::accuracy()` in R.
+  *
++ * @param training Training observations and fitted values used to calculate in-sample accuracy measures.
++ * @param options Seasonal period for MASE and an optional test set for out-of-sample accuracy.
+  * @category Time series
+  */
+-export function accuracy(training: { y: readonly number[]; fitted: readonly number[] }, options: { frequency?: number; test?: { y: readonly number[]; forecast: readonly number[] } } = {}): {
++export function accuracy(training: AccuracyTraining, options: AccuracyOptions = {}): {
+   /** The measures on the training data. */
+   training: AccuracyRow;
+   /** The measures on the test set (when `test` is given). */
+   test?: AccuracyRow;
+ } {
+   checkOptions(training, ACCURACY_KEYS_0, "accuracy"); // generated: option-keys.mjs
+   checkOptions(options, ACCURACY_KEYS_1, "accuracy"); // generated: option-keys.mjs
+   checkOptions(nestedOptions(options, "test"), ACCURACY_TEST_KEYS, "accuracy", "test"); // generated: option-keys.mjs
+   const f = options.frequency ?? 1;
+   // (experiments/check1351-p2f-fcutil-probe1.txt: R's lag for frequencies 1.5, 2 and 2.5 is 2)
+   if (!(f >= 1)) throw new RangeError("accuracy: 'frequency' must be at least 1");
+   const m = roundHalfEven(f); const y = training.y;
+@@ -109,24 +135,27 @@ export function accuracy(training: { y: readonly number[]; fitted: readonly numb
+     return out;
+   };
+   const tr = row(y, training.fitted, false);
+   return options.test ? { training: tr, test: row(options.test.y, options.test.forecast, true) } : { training: tr };
+ }
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // ma, fourier, seasonaldummy
+ 
+ /**
+  * Moving-average smoother (forecast's `ma()`): order k, centred (a 2 x k average) for even k when `centre`. Equivalent to `forecast::ma()` in R.
+  *
++ * @param x Numeric time series to smooth.
++ * @param order Moving-average window length.
++ * @param options Set `centre` to use a centered 2-by-order average for even orders.
+  * @category Time series
+  */
+ export function ma(x: readonly number[], order: number, options: { centre?: boolean } = {}): number[] {
+   checkOptions(options, MA_KEYS, "ma"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   order = naNumber(order); // generated: na-normalize.mjs
+   // an order NaN, below 1 or not whole is R's error; it made an array of an invalid length (1.44.6,
+   // experiments/posnan1446/probe1.out: forecast's "order must be an integer" for 2.5)
+   checkArgNotNaN(order, "order");
+   if (!Number.isInteger(order)) throw new RangeError("order must be an integer");
+   if (order < 1) throw new RangeError("'order' must be a positive integer");
+   const centre = options.centre ?? true; const n = x.length;
+@@ -135,34 +164,100 @@ export function ma(x: readonly number[], order: number, options: { centre?: bool
+   else if (centre) w = [0.5, ...new Array<number>(order - 1).fill(1), 0.5].map((v) => v / order);
+   else w = new Array<number>(order).fill(1 / order);
+   // (a filter longer than the series is R's error; it gave all NaN)
+   if (w.length > n) throw new RangeError("'filter' is longer than time series");
+   const half = Math.floor(w.length / 2); const off = order % 2 === 0 && !centre ? order / 2 - 1 : half;
+   return Array.from({ length: n }, (_, i) => {
+     let s = 0;
+     for (let j = 0; j < w.length; j++) { const k = i - off + j; if (k < 0 || k >= n) return NaN; s += w[j]! * x[k]!; }
+     return s;
+   });
+ }
+ 
++
++/** Options of {@link fourier}. */
++interface FourierOptions {
++  /** Seasonal period; required and must be positive. */
++  frequency: number;
++  /** Number of Fourier harmonics; required and between 1 and frequency / 2. */
++  K: number;
++  /** Number of rows in the historical series; required. */
++  n: number;
++  /** Number of future rows to generate instead of historical rows. */
++  h?: number;
++}
++
++/** Options of {@link seasonaldummy}. */
++interface SeasonalDummyOptions {
++  /** Seasonal period; required and must exceed 1. */
++  frequency: number;
++  /** Number of historical rows; required. */
++  n: number;
++  /** Cycle position of the first row (1-based). Default 1. */
++  start?: number;
++  /** Number of future rows to generate instead of historical rows. */
++  h?: number;
++}
++
++/** Options of {@link bizdays}. */
++interface BizdaysOptions {
++  /** First calendar year; required. */
++  startYear: number;
++  /** First month (monthly data) or quarter (quarterly data). Default 1. */
++  startPeriod?: number;
++  /** Number of months or quarters to return; required. */
++  n: number;
++  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
++  frequency?: 12 | 4;
++  /** Financial centre whose public holidays are excluded. Default "New York". */
++  finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich";
++}
++
++/** Options of {@link easter}. */
++interface EasterOptions {
++  /** First calendar year; required. */
++  startYear: number;
++  /** First month (monthly data) or quarter (quarterly data). Default 1. */
++  startPeriod?: number;
++  /** Number of months or quarters to return; required. */
++  n: number;
++  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
++  frequency?: 12 | 4;
++  /** Include Easter Monday in addition to Good Friday through Easter Sunday. Default false. */
++  easterMon?: boolean;
++}
++
++/** Options of {@link monthdays}. */
++interface MonthdaysOptions {
++  /** First calendar year; required. */
++  startYear: number;
++  /** First month (monthly data) or quarter (quarterly data). Default 1. */
++  startPeriod?: number;
++  /** Number of months or quarters to return; required. */
++  n: number;
++  /** Calendar frequency: 12 (monthly, default) or 4 (quarterly). */
++  frequency?: 12 | 4;
++}
++
+ /**
+  * Fourier terms (forecast's `fourier()`): S_k = sin(2 pi k t / m), C_k = cos(2 pi k t / m) for k = 1..K, t = 1..n (or
+  * n + 1..n + h), the sine dropped at k = m / 2; columns named "S1-12", "C1-12", ... `K` is required and must be at
+  * least 1, `n` at least 1 and `h` (when given) at least 1, a fraction truncated (R stops for K and n below 1; for h
+  * below 1 its rows n + 1, n, ... count down); a frequency of 0 or below is an error (R's ts() stops).
+  * Equivalent to `forecast::fourier()` in R.
+  *
++ * @param options See {@link FourierOptions}.
+  * @category Time series
+  */
+-export function fourier(options: { frequency: number; K: number; n: number; h?: number }): {
++export function fourier(options: FourierOptions): {
+   /** The column names, "S1-12", "C1-12", ... */
+   names: string[];
+   /** The columns, one array of values per name. */
+   columns: number[][];
+ } {
+   checkOptions(options, FOURIER_KEYS, "fourier"); // generated: option-keys.mjs
+   const m = options.frequency; const t0 = options.h !== undefined ? options.n : 0; const len = options.h ?? options.n;
+   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
+   if (!(m > 0)) throw new RangeError("fourier: 'frequency' must be positive");
+   if (!(options.K >= 1)) throw new RangeError("fourier: 'K' must be at least 1");
+   if (!(options.n >= 1)) throw new RangeError("'ts' object must have one or more observations");
+   if (options.h !== undefined && !(options.h >= 1)) throw new RangeError("fourier: 'h' must be at least 1");
+@@ -174,84 +269,97 @@ export function fourier(options: { frequency: number; K: number; n: number; h?:
+     if (2 * k !== m) { names.push(`S${k}-${m}`); columns.push(t.map((v) => Math.sin((2 * Math.PI * k * v) / m))); }
+     names.push(`C${k}-${m}`); columns.push(t.map((v) => Math.cos((2 * Math.PI * k * v) / m)));
+   }
+   return { names, columns };
+ }
+ 
+ /**
+  * Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position
+  * (1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. The frequency must be
+  * above 1 ("Non-seasonal time series"), `n` at least 1 and `h` (when given) at least 1, as R's.
+  * Equivalent to `forecast::seasonaldummy()` in R.
+  *
++ * @param options See {@link SeasonalDummyOptions}.
+  * @category Time series
+  */
+-export function seasonaldummy(options: { frequency: number; n: number; start?: number; h?: number }): number[][] {
++export function seasonaldummy(options: SeasonalDummyOptions): number[][] {
+   checkOptions(options, SEASONALDUMMY_KEYS, "seasonaldummy"); // generated: option-keys.mjs
+   const m = options.frequency; const s0 = (options.start ?? 1) - 1 + (options.h !== undefined ? options.n : 0); const len = options.h ?? options.n;
+   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
+   if (!(m > 1)) throw new RangeError("Non-seasonal time series");
+   if (!(options.n >= 1) || (options.h !== undefined && !(options.h >= 1))) throw new RangeError("'ts' object must have one or more observations");
+   // (the position modulo m: a start of 0 or below is a period of the cycle before)
+   return Array.from({ length: m - 1 }, (_, k) => Array.from({ length: len }, (_, i) => ((((s0 + i) % m) + m) % m === k ? 1 : 0)));
+ }
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // calendars
+ 
+ /** Date.UTC for every year (Date.UTC maps the years 0..99 to 1900..1999) */
+ const utc = (Y: number, mo0: number, d: number): number => { const t = new Date(0); t.setUTCFullYear(Y, mo0, d); return t.getTime(); };
+ const daysInMonth = (Y: number, mo: number): number => new Date(utc(Y, mo, 0)).getUTCDate();
+ /** The periods of a calendar function: n at least 1 (R's ts() stops) */
+ const calendarLength = (n: number): void => { if (!(n >= 1)) throw new RangeError("'ts' object must have one or more observations"); };
++/**
++ * 1.45.0 (LB17): the start and the length are whole numbers (a year of 2000.5 was read as a leap year for February, a
++ * period of 1.5 as a month of its own; R's ts reads a fractional start as a time, July for 2000.5, and its monthdays
++ * is then NA; experiments/cs145-lib/p4); then n at least 1
++ */
++const calendarArgs = (o: { startYear: number; startPeriod?: number; n: number }): void => {
++  if (![o.startYear, o.startPeriod ?? 1, o.n].every((v) => Number.isInteger(v))) throw new RangeError("'startYear', 'startPeriod' and 'n' must be integers");
++  calendarLength(o.n);
++};
+ const periodsOf = (startYear: number, startPeriod: number, n: number, frequency: 12 | 4): { Y: number; p: number }[] =>
+   Array.from({ length: n }, (_, i) => { const k = startPeriod - 1 + i; return { Y: startYear + Math.floor(k / frequency), p: (k % frequency) + 1 }; });
+ const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ? [p] : [3 * p - 2, 3 * p - 1, 3 * p]);
+ 
+ /**
+  * Days in each month or quarter (forecast's `monthdays()`). Equivalent to `forecast::monthdays()` in R.
+  *
++ * @param options See {@link MonthdaysOptions}.
+  * @category Time series
+  */
+-export function monthdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4 }): number[] {
++export function monthdays(options: MonthdaysOptions): number[] {
+   checkOptions(options, MONTHDAYS_KEYS, "monthdays"); // generated: option-keys.mjs
+-  const f = options.frequency ?? 12; calendarLength(options.n);
++  const f = options.frequency ?? 12; calendarArgs(options);
+   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => monthsOf(p, f).reduce((a, mo) => a + daysInMonth(Y, mo), 0));
+ }
+ 
+ /**
+  * Easter Sunday of year Y (anonymous Gregorian algorithm) as [month, day]. Not an R function.
+  *
++ * @param Y Gregorian calendar year.
+  * @category Time series
+  */
+ export function easterSunday(Y: number): [number, number] {
+   Y = naNumber(Y); // generated: na-normalize.mjs
+   const a = Y % 19, b = Math.floor(Y / 100), c = Y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+   const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+   const m = Math.floor((a + 11 * h + 22 * l) / 451); const v = h + l - 7 * m + 114;
+   return [Math.floor(v / 31), (v % 31) + 1];
+ }
+ 
+ /**
+  * The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..
+  * Monday with `easterMon`) falling in the period, rounded to two decimals (as R). Departs from R for quarterly data
+  * with `easterMon` when the holidays span two quarters: R's shares are shifted there (it warns about a replacement
+  * length; log 91), rStats.js gives each quarter its share.
+  * Equivalent to `forecast::easter()` in R.
+  *
++ * @param options See {@link EasterOptions}.
+  * @category Time series
+  */
+-export function easter(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; easterMon?: boolean }): number[] {
++export function easter(options: EasterOptions): number[] {
+   checkOptions(options, EASTER_KEYS, "easter"); // generated: option-keys.mjs
+-  const f = options.frequency ?? 12; calendarLength(options.n);
++  const f = options.frequency ?? 12; calendarArgs(options);
+   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
+     const [mo, d] = easterSunday(Y); const sun = utc(Y, mo - 1, d);
+     const days = Array.from({ length: options.easterMon ? 4 : 3 }, (_, i) => new Date(sun + (i - 2) * 86400000));
+     const months = monthsOf(p, f);
+     const share = days.filter((dd) => dd.getUTCFullYear() === Y && months.includes(dd.getUTCMonth() + 1)).length / days.length;
+     return Math.round(share * 100) / 100;
+   });
+ }
+ 
+ type Ymd = number; // days since epoch (UTC)
+ const D = (Y: number, m: number, d: number): Ymd => utc(Y, m - 1, d) / 86400000;
+ const wday = (x: Ymd): number => { const w = new Date(x * 86400000).getUTCDay(); return w === 0 ? 7 : w; }; // 1 = Monday .. 7 = Sunday
+@@ -291,53 +399,67 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
+   },
+   NERC: (Y) => {
+     const obs = (x: Ymd): Ymd => (wday(x) === 7 ? x + 1 : x);
+     return [obs(D(Y, 1, 1)), lastDow(Y, 5, 1), obs(D(Y, 7, 4)), nthDow(Y, 9, 1, 1), nthDow(Y, 11, 4, 4), obs(D(Y, 12, 25))];
+   },
+ };
+ 
+ /**
+  * Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre
+  * ("New York" (NYSE, default), "London", "NERC", "Toronto", "Zurich"; the rules of log 30-32).
+  * Equivalent to `forecast::bizdays()` in R.
+  *
++ * @param options See {@link BizdaysOptions}.
+  * @category Time series
+  */
+-export function bizdays(options: { startYear: number; startPeriod?: number; n: number; frequency?: 12 | 4; finCenter?: "New York" | "London" | "NERC" | "Toronto" | "Zurich" }): number[] {
++export function bizdays(options: BizdaysOptions): number[] {
+   checkOptions(options, BIZDAYS_KEYS, "bizdays"); // generated: option-keys.mjs
+-  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarLength(options.n);
++  const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarArgs(options);
+   const cache = new Map<number, Set<Ymd>>();
+   const isHol = (x: Ymd): boolean => { const Y = new Date(x * 86400000).getUTCFullYear(); if (!cache.has(Y)) cache.set(Y, new Set(hol(Y))); return cache.get(Y)!.has(x); };
+   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
+     let c = 0;
+     for (const mo of monthsOf(p, f)) for (let d = 1; d <= daysInMonth(Y, mo); d++) { const x = D(Y, mo, d); if (wday(x) <= 5 && !isHol(x)) c++; }
+     return c;
+   });
+ }
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // dm.test, CV, checkresiduals, tsCV, arimaorder
+ 
++/** Options for the Diebold-Mariano forecast-accuracy comparison. */
++interface DmTestOptions {
++  /** Alternative hypothesis for the mean loss differential. */
++  alternative?: "two.sided" | "less" | "greater";
++  /** Forecast horizon used in the long-run variance estimate. */
++  h?: number;
++  /** Power applied to absolute forecast errors before comparing losses. */
++  power?: number;
++}
++
+ /**
+  * The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -
+  * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the
+  * number of errors is an error, missing differences at the ends are dropped (an internal one is an error, as R's
+  * na.omit of a series), and a variance of 0 or below with h > 1 gives the warning "Variance is negative. Try varestimator = bartlett. Proceeding
+  * with horizon h=1." and the test with h = 1. Unlike R (whose parameter is c(h, power)), `parameter` is the t's degrees
+  * of freedom.
+  * Equivalent to `forecast::dm.test()` in R.
+  *
++ * @param e1 Forecast errors from the first forecasting method, aligned by observation.
++ * @param e2 Forecast errors from the second forecasting method, aligned with `e1`.
++ * @param options Alternative hypothesis, forecast horizon, and absolute-error power.
+  * @category Time series
+  */
+-export function dmTest(e1: readonly number[], e2: readonly number[], options: { alternative?: "two.sided" | "less" | "greater"; h?: number; power?: number } = {}): {
++export function dmTest(e1: readonly number[], e2: readonly number[], options: DmTestOptions = {}): {
+   /** The test statistic. */
+   statistic: number;
+   /** The degrees of freedom of the t distribution (n - 1). */
+   parameter: number;
+   /** The p-value. */
+   pValue: number;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ } {
+   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
+   e1 = naNumbers(e1); // generated: na-normalize.mjs
+   e2 = naNumbers(e2); // generated: na-normalize.mjs
+@@ -378,24 +500,26 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: {
+   const pValue = alt === "two.sided" ? 2 * (pt(-Math.abs(statistic), df) as number) : alt === "less" ? (pt(statistic, df) as number) : (pt(statistic, df, { lowerTail: false }) as number);
+   return reported("dmTest", { statistic, parameter: df, pValue, warnings });
+ }
+ 
+ /**
+  * Cross-validation and information criteria of a linear model (forecast's `CV()`): CV = mean((e / (1 - h_ii))^2), AIC =
+  * n log(SSE/n) + 2(k + 2), AICc, BIC, adjusted R^2 (k = the number of predictors). Rows with a missing value are
+  * left out (as lm's na.omit). A constant response is fitted exactly (CV 0, the criteria -Inf, adjusted R^2 NaN, with
+  * summary.lm's warning "essentially perfect fit: summary may be unreliable"); CV is NaN for a model with as many
+  * coefficients as rows, and the adjusted R^2 NaN without residual degrees of freedom.
+  * Equivalent to `forecast::CV()` in R.
+  *
++ * @param x Numeric predictor matrix, one row per observation and one column per predictor.
++ * @param y0 Numeric response vector, one value per row of `x`.
+  * @category Time series
+  */
+ export function cvLm(x: readonly (readonly number[])[], y0: readonly number[]): {
+   /** The cross-validation statistic: the mean of the squared leave-one-out errors. */
+   CV: number;
+   /** Akaike's information criterion. */
+   AIC: number;
+   /** The corrected Akaike criterion. */
+   AICc: number;
+   /** The Bayesian information criterion. */
+   BIC: number;
+   /** The adjusted R^2. */
+@@ -439,24 +563,26 @@ function invertSmall(A: number[][]): number[][] {
+     for (let r = 0; r < k; r++) if (r !== i) { const fct = M[r]![i]!; for (let c = 0; c < 2 * k; c++) M[r]![c]! -= fct * M[i]![c]!; }
+   }
+   return M.map((r) => r.slice(k));
+ }
+ 
+ /**
+  * The Ljung-Box test of a model's residuals (forecast's `checkresiduals()`, without the plots): lag = min(2m, n/5) for
+  * seasonal data or min(10, n/5), at least df + 3, df = the number of ARMA coefficients (0 for plain residuals; R's
+  * checkresiduals of a series ignores its df, so `df` stands for the model R would be given). Missing residuals at the
+  * ends are dropped and those inside interpolated ({@link naInterp}), as R's. A frequency of 0 or below and a negative `df` are errors.
+  * Equivalent to `forecast::checkresiduals()` in R.
+  *
++ * @param residuals Model residuals or a numeric residual series.
++ * @param options Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.
+  * @category Time series
+  */
+ export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): {
+   /** The Ljung-Box statistic. */
+   statistic: number;
+   /** The degrees of freedom (lag - df). */
+   parameter: number;
+   /** The p-value. */
+   pValue: number;
+   /** The lag used. */
+   lag: number;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+@@ -482,24 +608,27 @@ export function checkresiduals(residuals: readonly number[], options: { frequenc
+   const r = unreported(() => boxTest(res, { lag, type: "Ljung-Box", fitdf: df }));
+   return reported("checkresiduals", { statistic: r.statistic, parameter: r.parameter, pValue: r.pValue, lag, warnings: r.warnings });
+ }
+ 
+ /** The number of ARMA coefficients of a fit (for checkresiduals' df). */
+ export function armaCoefficients(fit: ArimaResult): number { return fit.arma[0] + fit.arma[1] + fit.arma[2] + fit.arma[3]; }
+ 
+ /**
+  * Time series cross-validation (forecast's `tsCV()`): for each origin t the forecast errors of y_{t+1..t+h} from the fit
+  * to y_1..y_t, stored in row t (NaN where unavailable).
+  * Equivalent to `forecast::tsCV()` in R.
+  *
++ * @param y Numeric time series to cross-validate.
++ * @param forecastFun Function that fits to a training prefix and returns the next h forecasts.
++ * @param options Set `h` to the forecast horizon (default 1).
+  * @category Time series
+  */
+ export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { h?: number } = {}): number[][] {
+   checkOptions(options, TS_CV_KEYS, "tsCV"); // generated: option-keys.mjs
+   y = naNumbers(y); // generated: na-normalize.mjs
+   const h = Math.floor(options.h ?? 1); const n = y.length;
+   // (R stops for h below 1; a fraction is truncated: experiments/check1351-p2f-fcutil-probe1.txt)
+   if (!(h >= 1)) throw new RangeError("tsCV: 'h' must be at least 1");
+   return Array.from({ length: n }, (_, t) => {
+     let fc: readonly number[] | null = null;
+     try { fc = forecastFun(y.slice(0, t + 1), h); } catch { fc = null; }
+     return Array.from({ length: h }, (_, k) => (fc && t + k + 1 < n ? y[t + k + 1]! - fc[k]! : NaN));
+@@ -566,24 +695,26 @@ export interface SpecArResult {
+  *
+  * @example
+  * ```ts
+  * const lh = [2.4, 2.4, 2.4, 2.2, 2.1, 1.5, 2.3, 2.3, 2.5, 2.0, 1.9, 1.7, 2.2, 1.8, 3.2, 3.2, 2.7, 2.2, 2.2, 1.9, 1.9,
+  *   1.8, 2.7, 3.0, 2.3, 2.0, 2.0, 2.9, 2.9, 2.7, 2.7, 2.3, 2.6, 2.4, 1.8, 1.7, 1.5, 1.4, 2.1, 3.3, 3.5, 3.5, 3.1, 2.6, 2.1,
+  *   3.4, 3.0, 2.9];
+  * const s = specAr(lh, { nFreq: 3 });
+  * [s.order, ...s.spec]; // [3, 0.48246, 0.11858, 0.088215]
+  * ```
+  *
+  * @throws RangeError for a negative order or one not below the length, nFreq below 1, a frequency of 0 or below, or the
+  *   errors of {@link ar}.
++ * @param x Numeric series or an autoregressive fit returned by {@link ar}.
++ * @param options See {@link SpecArOptions}; controls the spectral frequency grid and related settings.
+  * @category Time series
+  */
+ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
+   checkOptions(options, SPEC_AR_KEYS, "specAr"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   const nf = Math.ceil(options.nFreq ?? 500);
+   if (!(nf >= 1)) throw new RangeError("'nFreq' must be at least 1");
+   let fit: ArResult;
+   if (Array.isArray(x)) {
+     const order = options.order === undefined ? undefined : Math.trunc(options.order);
+     // order 0 is the white noise, AR (0), for the OLS and MLE fits, as R (Yule-Walker and Burg: ar's error;
+     // experiments/fuzz1351-timeseries-spec.json)
+@@ -601,24 +732,25 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
+     return fit.varPred / (re * re + im * im) / fr;
+   });
+   return reported("specAr", { freq: freq.map((f) => f * fr), spec, order: fit.order, method: `AR (${fit.order}) spectrum `, warnings: fit.warnings.slice() },
+     ...(Array.isArray(x) ? [] : [x]));
+ }
+ 
+ /**
+  * The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the
+  * detrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at
+  * the largest value after the spectrum first rises (1 if that is the last frequency).
+  * Equivalent to `forecast::findfrequency()` in R.
+  *
++ * @param x Numeric time series, with missing observations allowed.
+  * @category Time series
+  */
+ export function findfrequency(x: readonly number[]): number {
+   x = naNumbers(x); // generated: na-normalize.mjs
+   const x0 = tsInput(x, "findfrequency", { missing: "allow", minLength: 2 });
+   // forecast's findfrequency: the residuals of the regression on the time (the times of the observed values, NA at the
+   // missing ones), then the longest stretch without a missing value (na.contiguous; the first of equal ones). Before
+   // 1.43.0 the missing values were dropped first and the times renumbered (experiments/fuzz1351-na-ts.json)
+   const obs = x0.flatMap((v, t) => (Number.isFinite(v) ? [t] : []));
+   const fitted = unreported(() => lm(obs.map((t) => [t + 1]), obs.map((t) => x0[t]!), {})).residuals;
+   const full = x0.map(() => NaN);
+   obs.forEach((t, k) => { full[t] = fitted[k]!; });
+@@ -652,24 +784,26 @@ function approxRule2(x: readonly number[]): number[] {
+     let k = 0; while (idx[k + 1]! < i) k++; const a = idx[k]!, b = idx[k + 1]!;
+     return x[a]! + ((x[b]! - x[a]!) * (i - a)) / (b - a);
+   });
+ }
+ 
+ /**
+  * Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods
+  * observed); for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K =
+  * min(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated
+  * linearly.
+  * Equivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).
+  *
++ * @param x Numeric time series in which missing values are to be interpolated.
++ * @param options Optional seasonal frequency used for the seasonal adjustment before interpolation.
+  * @category Time series
+  */
+ export function naInterp(x: readonly number[], options: { frequency?: number } = {}): number[] {
+   checkOptions(options, NA_INTERP_KEYS, "naInterp"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   x = tsInput(x, "naInterp", { missing: "allow" });
+   const m = options.frequency ?? 1; const n = x.length; const obs = x.filter((v) => !Number.isNaN(v)).length;
+   // (R's ts() refuses a frequency of 0 or below)
+   if (!(m > 0)) throw new RangeError("'frequency' must be positive");
+   if (!x.some((v) => Number.isNaN(v))) return x.slice();
+   // R's error (one value was spread over the series)
+   if (obs < 2) throw new RangeError("need at least two non-NA values to interpolate");
+@@ -721,24 +855,26 @@ function outlierPass(x: readonly number[], m: number): number[] {
+   resid = resid.map((v, i) => (Number.isNaN(x[i]!) ? NaN : Math.abs(v) <= 1e-12 * big ? 0 : v));
+   const q1 = quantile7(resid, 0.25), q3 = quantile7(resid, 0.75); const iqr = q3 - q1;
+   return resid.map((v, i) => (Number.isFinite(v) && (v < q1 - 3 * iqr || v > q3 + 3 * iqr) ? i : -1)).filter((i) => i >= 0);
+ }
+ 
+ /**
+  * Outliers and their replacements (forecast's `tsoutliers()`): the remainder of seasadj(robust mstl) minus supsmu where the
+  * strength of seasonality of the robust mstl is at least 0.6 (else x minus supsmu), points outside [Q1 - 3 IQR, Q3 + 3 IQR], replaced by na.interp with them removed; `iterate` passes
+  * (default 2; below 1 one pass, as R), the union of the flags.
+  * Equivalent to `forecast::tsoutliers()` in R. As forecast, fewer than two observed values with missing ones are an error,
+  * as is a frequency of 0 or below (R's ts()).
+  *
++ * @param x Numeric time series to inspect for outliers.
++ * @param options Seasonal frequency and number of detection passes; `iterate` defaults to 2.
+  * @category Time series
+  */
+ export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): {
+   /** The 0-based positions of the outliers, increasing. */
+   index: number[];
+   /** The values that replace them, in the same order. */
+   replacements: number[];
+ } {
+   checkOptions(options, TSOUTLIERS_KEYS, "tsoutliers"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   // as forecast: a frequency of 0 or below and fewer than two observed values with missing ones are errors, and an
+   // iterate below 1 is one pass (experiments/fuzz1351-timeseries-decomp.json)
+@@ -751,54 +887,71 @@ export function tsoutliers(x: readonly number[], options: { frequency?: number;
+     if (idx.length === 0) break;
+     idx.forEach((i) => flags.add(i));
+     const removed = x.map((v, i) => (flags.has(i) ? NaN : v));
+     cur = naInterp(removed, { frequency: m });
+   }
+   const index = [...flags].sort((a, b) => a - b);
+   if (index.length === 0) return { index: [], replacements: [] };
+   const filled = naInterp(x.map((v, i) => (flags.has(i) ? NaN : v)), { frequency: m });
+   flags = new Set(index);
+   return { index, replacements: index.map((i) => filled[i]!) };
+ }
+ 
++
++/** Options of {@link tsclean}. */
++interface TscleanOptions {
++  /** Seasonal period used for outlier detection and interpolation. Default 1. */
++  frequency?: number;
++  /** Interpolate remaining missing values after replacing outliers. Default true. */
++  replaceMissing?: boolean;
++  /** Number of outlier-detection iterations.
++ */
++  iterate?: number;
++}
++
+ /**
+  * The series with missing values interpolated and outliers replaced (forecast's `tsclean()`).
+  * Equivalent to `forecast::tsclean()` in R.
+  *
++ * @param x Numeric time series to clean.
++ * @param options See {@link TscleanOptions}.
+  * @category Time series
+  */
+-export function tsclean(x: readonly number[], options: { frequency?: number; replaceMissing?: boolean; iterate?: number } = {}): number[] {
++export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
+   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   const m = options.frequency ?? 1;
+   const o = tsoutliers(x, { frequency: m, ...(options.iterate !== undefined ? { iterate: options.iterate } : {}) });
+   // the outliers replaced first, then the missing values interpolated (as R, log 91)
+   const out = x.slice(); o.index.forEach((i, k) => { out[i] = o.replacements[k]!; });
+   return options.replaceMissing ?? true ? naInterp(out, { frequency: m }) : out;
+ }
+ 
+ /**
+  * The seasonal component of an {@link mstl} decomposition (forecast's `seasonal()`; zeros without one). Equivalent to `forecast::seasonal()` in R.
+  *
++ * @param dec Result returned by {@link mstl}.
+  * @category Time series
+  */
+ export function seasonalComponent(dec: MstlResult): number[] {
+   return dec.seasonal ?? dec.data.map(() => 0);
+ }
+ 
+ /**
+  * The trend-cycle component of an {@link mstl} decomposition (forecast's `trendcycle()`). Equivalent to `forecast::trendcycle()` in R.
+  *
++ * @param dec Result returned by {@link mstl}.
+  * @category Time series
+  */
+ export function trendcycle(dec: MstlResult): number[] {
+   return dec.trend.slice();
+ }
+ 
+ /**
+  * The remainder component of an {@link mstl} decomposition (forecast's `remainder()`). Equivalent to `forecast::remainder()` in R.
+  *
++ * @param dec Result returned by {@link mstl}.
+  * @category Time series
+  */
+ export function remainder(dec: MstlResult): number[] {
+   return dec.remainder.slice();
+ }
+diff --git a/src/timeseries/statsTs.ts b/src/timeseries/statsTs.ts
+index 3500b39b..6f55cbfb 100644
+--- a/src/timeseries/statsTs.ts
++++ b/src/timeseries/statsTs.ts
+@@ -17,33 +17,48 @@ import { minOf } from "../internal/extremes.js";
+ import { checkOptions } from "../internal/checkOptions.js";
+ const TS_FILTER_KEYS = ["method", "sides", "circular", "init"] as const;
+ const BOX_TEST_KEYS = ["lag", "type", "fitdf"] as const;
+ const DIFFINV_KEYS = ["lag", "differences", "xi"] as const;
+ const DECOMPOSE_KEYS = ["frequency", "type", "filter"] as const;
+ const AR_KEYS = ["method", "orderMax", "aic", "demean", "varMethod"] as const;
+ const ARIMA0_KEYS = ["order", "seasonal", "frequency", "includeMean", "delta"] as const;
+ // Generated by `node scripts/option-keys.mjs --write` (end)
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // filter
+ 
++/** Options for linear filtering of a time series. */
++interface TsFilterOptions {
++  /** Filtering method: finite convolution or recursive filtering. */
++  method?: "convolution" | "recursive";
++  /** For convolution, 1 is one-sided and 2 is centered. */
++  sides?: 1 | 2;
++  /** Whether convolution wraps values around the ends of the series. */
++  circular?: boolean;
++  /** Initial past outputs for recursive filtering, most recent value first. */
++  init?: readonly number[];
++}
++
+ /**
+  * Linear filtering of a series (stats' `filter()`): convolution, y_i = sum_j f_j x_{i + o - (j - 1)} with o = 0 for
+  * `sides: 1` and floor(p / 2) for `sides: 2` (NaN where an index falls outside, or wrapped with `circular`), or
+  * recursive, y_i = x_i + sum_j f_j y_{i - j} with `init` (the most recent value first, as R).
+  * Equivalent to R's `filter()`.
+  *
++ * @param x Input time-series observations.
++ * @param f Filter coefficients, applied in the order described by the selected filtering method.
++ * @param options Convolution or recursive method, one-sided/centered alignment, circular boundaries, and recursive initial values.
+  * @category Time series
+  */
+-export function tsFilter(x: readonly number[], f: readonly number[], options: { method?: "convolution" | "recursive"; sides?: 1 | 2; circular?: boolean; init?: readonly number[] } = {}): number[] {
++export function tsFilter(x: readonly number[], f: readonly number[], options: TsFilterOptions = {}): number[] {
+   checkOptions(options, TS_FILTER_KEYS, "tsFilter"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   f = naNumbers(f); // generated: na-normalize.mjs
+   options = naOptions(options, ["init"]); // generated: na-normalize.mjs
+   const n = x.length; const p = f.length; const method = options.method ?? "convolution";
+   // R's rule (log 107): a convolution filter no longer than the series
+   if (method === "convolution" && p > n) throw new RangeError("tsFilter: the filter is longer than the series");
+   if (method === "convolution") {
+     const o = (options.sides ?? 2) === 2 ? Math.floor(p / 2) : 0; const circ = options.circular ?? false;
+     return Array.from({ length: n }, (_, i) => {
+       let s = 0;
+       for (let j = 0; j < p; j++) {
+@@ -59,33 +74,57 @@ export function tsFilter(x: readonly number[], f: readonly number[], options: {
+   const prev = [...init]; const out: number[] = [];
+   for (let i = 0; i < n; i++) {
+     let s = x[i]!;
+     for (let j = 0; j < p; j++) s += f[j]! * (j < out.length ? out[out.length - 1 - j]! : prev[j - out.length]!);
+     out.push(s);
+   }
+   return out;
+ }
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // Box.test
+ 
++
++/** Options of {@link boxTest}. */
++interface BoxTestOptions {
++  /** Number of autocorrelation lags included. Default 1. */
++  lag?: number;
++  /** Test statistic: Box-Pierce (default) or Ljung-Box. */
++  type?: "Box-Pierce" | "Ljung-Box";
++  /** Degrees of freedom consumed by fitted model parameters. Default 0. */
++  fitdf?: number;
++}
++
++/** Options of {@link decompose}. */
++interface DecomposeOptions {
++  /** Seasonal period; required and must exceed 1. */
++  frequency: number;
++  /** Decomposition type: additive (default) or multiplicative. */
++  type?: "additive" | "multiplicative";
++  /** Symmetric moving-average filter; defaults to the classical frequency-dependent filter.
++ */
++  filter?: readonly number[];
++}
++
+ /**
+  * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
+  * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
+  * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
+  * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
+  *
++ * @param x Numeric time-series observations.
++ * @param options See {@link BoxTestOptions}.
+  * @category Time series
+  */
+-export function boxTest(x: readonly number[], options: { lag?: number; type?: "Box-Pierce" | "Ljung-Box"; fitdf?: number } = {}): {
++export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
+   /** The test statistic Q. */
+   statistic: number;
+   /** The degrees of freedom of the chi-squared distribution (lag - fitdf). */
+   parameter: number;
+   /** The p-value. */
+   pValue: number;
+   /** The name of the test. */
+   method: string;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ } {
+   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
+@@ -111,38 +150,54 @@ export function boxTest(x: readonly number[], options: { lag?: number; type?: "B
+     const r = missing ? ra[k]! : ck / c0; q += type === "Box-Pierce" ? r * r : (r * r) / (n - k);
+   }
+   // a constant series has no autocorrelation (0 / 0): NaN, as R (the rounding of the mean above would leave residues)
+   const statistic = v.every((a) => a === v[0]) ? NaN : type === "Box-Pierce" ? n * q : n * (n + 2) * q;
+   const df = lag - fitdf;
+   // (R's Box.test gives no warning: experiments/check134-C-log.md, 3)
+   return reported("boxTest", { statistic, parameter: df, pValue: pchisq(statistic, df, { lowerTail: false }) as number, method, warnings: [] });
+ }
+ 
+ // ---------------------------------------------------------------------------------------------------------------
+ // diffinv
+ 
++
++/** Options of {@link diffinv}. */
++interface DiffInvOptions {
++  /** Lag of the differencing operation. Default 1. */
++  lag?: number;
++  /** Number of times differencing was applied. Default 1. */
++  differences?: number;
++  /** Initial values for the inverse operation; length must equal lag * differences. Default all zeros.
++ */
++  xi?: readonly number[];
++}
++
+ /**
+  * The inverse of differencing (stats' `diffinv()`): the cumulative sums at the given lag, repeated `differences`
+  * times, starting from `xi` (zeros by default).
+  * Equivalent to R's `diffinv()`. As R, a lag or a number of differences below 1 is an error.
+  *
++ * @param x Differenced time-series values.
++ * @param options See {@link DiffInvOptions}.
+  * @category Time series
+  */
+-export function diffinv(x: readonly number[], options: { lag?: number; differences?: number; xi?: readonly number[] } = {}): number[] {
++export function diffinv(x: readonly number[], options: DiffInvOptions = {}): number[] {
+   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["xi"]); // generated: na-normalize.mjs
+-  const lag = options.lag ?? 1; const d = options.differences ?? 1;
++  // 1.45.0 (LB4): truncated towards 0, as R (lag 2.5 is 2, and xi's length is the truncated lag times differences;
++  // experiments/cs145-lib/p1-crash-arraylen.txt): a fraction failed with the engine's "Invalid array length"
++  const lag = Math.trunc(options.lag ?? 1); const d = Math.trunc(options.differences ?? 1);
+   // as R: a lag or a number of differences below 1 is an error (experiments/fuzz1351-timeseries-filter.json)
+-  if (!(lag >= 1) || !(d >= 1)) throw new RangeError("bad value for 'lag' or 'differences'");
++  if (!(lag >= 1 && Number.isFinite(lag)) || !(d >= 1 && Number.isFinite(d))) throw new RangeError("bad value for 'lag' or 'differences'");
+   const xi = options.xi ?? new Array<number>(lag * d).fill(0);
+   if (xi.length !== lag * d) throw new RangeError("'xi' does not have the right length");
+   if (d === 1) {
+     const out = xi.slice(0, lag);
+     for (let i = 0; i < x.length; i++) out.push(x[i]! + out[i]!);
+     return out;
+   }
+   // recursively: the inner inverse starts from the lag-th differences of xi
+   const xiDiff = xi.slice(lag).map((v, i) => v - xi[i]!);
+   const inner = diffinv(x, { lag, differences: d - 1, xi: xiDiff });
+   return diffinv(inner, { lag, differences: 1, xi: xi.slice(0, lag) });
+ }
+@@ -168,27 +223,29 @@ export interface DecomposeResult {
+   figure: number[];
+   /** The kind of decomposition. */
+   type: "additive" | "multiplicative";
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ }
+ 
+ /**
+  * Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)
+  * of the first observation in the cycle; `figure` starts at that position, as R's.
+  * Equivalent to R's `decompose()`.
+  *
++ * @param x Numeric seasonal time series with at least two complete periods.
++ * @param options See {@link DecomposeOptions}.
+  * @category Time series
+  */
+-export function decompose(x: readonly number[], options: { frequency: number; type?: "additive" | "multiplicative"; filter?: readonly number[] }): DecomposeResult {
++export function decompose(x: readonly number[], options: DecomposeOptions): DecomposeResult {
+   checkOptions(options, DECOMPOSE_KEYS, "decompose"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["filter"]); // generated: na-normalize.mjs
+   const f = options.frequency; const type = options.type ?? "additive"; const n = x.length;
+   // missing values: an error, as R's (log 107)
+   x = tsInput(x, "decompose");
+   if (!(f > 1) || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
+   const filt = options.filter ?? (f % 2 === 0 ? [0.5, ...new Array<number>(f - 1).fill(1), 0.5].map((v) => v / f) : new Array<number>(f).fill(1 / f));
+   const trend = tsFilter(x, filt, { sides: 2 });
+   const detr = x.map((v, i) => (type === "additive" ? v - trend[i]! : v / trend[i]!));
+   const sums = new Array<number>(f).fill(0), cnt = new Array<number>(f).fill(0);
+   detr.forEach((v, i) => { if (!Number.isNaN(v)) { sums[i % f]! += v; cnt[i % f]!++; } });
+@@ -232,33 +289,49 @@ export interface ArResult {
+   orderMax: number;
+   /** The series (for predictions). */
+   x: number[];
+   /**
+    * R's warnings, each once, in R's order (an empty array when there are none): for "mle", those of the arima0 fits
+    * of the orders.
+    */
+   warnings: string[];
+   /** The variance of the innovations of the standardised series and its scale c (a fit far from unit scale): `predictAr` uses it. R has no such element. */
+   arScale?: { varPred: number; c: number };
+ }
+ 
++/** Options for autoregressive model fitting. */
++interface ArOptions {
++  /** Estimation method: Yule-Walker, Burg, ordinary least squares, or maximum likelihood. */
++  method?: "yule-walker" | "burg" | "ols" | "mle";
++  /** Largest autoregressive order considered when selecting by AIC. */
++  orderMax?: number;
++  /** Whether to choose the order by AIC; false fits the maximum order. */
++  aic?: boolean;
++  /** Whether to subtract the sample mean before estimating autoregressive coefficients. */
++  demean?: boolean;
++  /** Autocovariance denominator convention used by Yule-Walker estimation. */
++  varMethod?: 1 | 2;
++}
++
+ /**
+  * Fits an autoregressive model with the order chosen by AIC (stats' `ar()`): Yule-Walker (default), Burg, OLS or MLE
+  * (arima0 for each order; OLS and MLE with `aic: false` fit the order `orderMax` alone). As R's, a given `orderMax` is truncated and
+  * must be below the number of values, and OLS fits an intercept only with `demean`.
+  * Equivalent to R's `ar()`.
+  *
++ * @param x Univariate time-series observations used to fit the autoregressive process.
++ * @param options Estimation method, maximum candidate order, AIC selection, centering, and autocovariance convention.
+  * @category Time series
+  */
+-export function ar(x: readonly number[], options: { method?: "yule-walker" | "burg" | "ols" | "mle"; orderMax?: number; aic?: boolean; demean?: boolean; varMethod?: 1 | 2 } = {}): ArResult {
++export function ar(x: readonly number[], options: ArOptions = {}): ArResult {
+   checkOptions(options, AR_KEYS, "ar"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   // missing values and series of one value: errors, as R's (log 107)
+   x = tsInput(x, "ar", { minLength: 2 });
+   // far from unit scale (the squares near the ends of the range), the fit of x / c for a power of two c (exact), mapped
+   // back (1.20.0, log 104); at ordinary scales the series itself (the MLE's optimiser is R's)
+   const c = powerOfTwoScale(x.map(Number));
+   if (Math.abs(Math.log2(c)) <= 200) return reported("ar", arFit(x, options));
+   const r = arFit(x.map((v) => Number(v) / c), options);
+   const out = { ...r, varPred: r.varPred * c * c, xMean: r.xMean * c, ...(r.xIntercept !== undefined ? { xIntercept: r.xIntercept * c } : {}),
+     residuals: r.residuals.map((v) => v * c), x: x.map(Number) };
+   // the standardised variance kept for predictAr's standard errors, in range where varPred itself is not (log 110)
+@@ -351,24 +424,26 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg"
+   // experiments/fuzz1351-timeseries-arsim.json)
+   const fits = useAic ? Array.from({ length: orderMax + 1 }, (_, k) => unreported(() => arima0(xs, { order: [k, 0, 0], includeMean: demean })))
+     : [unreported(() => arima0(xs, { order: [orderMax, 0, 0], includeMean: demean }))];
+   const aicM = fits.map((f) => f.aic); const order = useAic ? pickOrder(aicM) : orderMax; const ff = fits[useAic ? order : 0]!;
+   const mean = demean ? ff.coef[ff.coef.length - 1]! : 0;
+   return { order, ar: ff.coef.slice(0, order), varPred: ff.sigma2, xMean: mean, aic: rel(aicM), residuals: residualsOf(ff.coef.slice(0, order), mean), method: "MLE", orderMax, x: xs,
+     warnings: [...new Set(fits.flatMap((f) => f.warnings))] };
+ }
+ 
+ /**
+  * Predictions from an {@link ar} fit (stats' `predict.ar`): the AR recursion about the mean, se = sqrt(var.pred cumsum(psi^2)). Equivalent to R's `predict()`.
+  *
++ * @param fit Result returned by {@link ar}.
++ * @param nAhead Number of future observations to predict (default 1).
+  * @category Time series
+  */
+ export function predictAr(fit: ArResult, nAhead = 1): {
+   /** The point predictions. */
+   pred: number[];
+   /** Their standard errors. */
+   se: number[];
+ } {
+   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
+   // 1.44.4: an NA horizon (null or NaN) gave no predictions but one standard error; experiments/review1444-log.md 3
+   if (Number.isNaN(nAhead)) throw new RangeError("'n.ahead' is NA");
+   const p = fit.order; const x = fit.x; const mu = fit.xMean; const c = fit.xIntercept ?? 0;
+@@ -414,33 +489,49 @@ function arima0Filter(w: readonly number[], phi: readonly number[], theta: reado
+       let v = w[t]!; for (let i = 0; i < p; i++) v -= phi[i]! * (t - i - 1 >= 0 ? w[t - i - 1]! : 0);
+       for (let k = 0; k < q; k++) v -= theta[k]! * (t - k - 1 >= 0 ? resid[t - k - 1]! : 0);
+       resid.push(v); ssq += v * v; continue;
+     }
+     const F = P[0]![0]!;
+     if (Number.isNaN(w[t]!)) { resid.push(NaN); continue; }
+     const v = w[t]! - a[0]!; const e = v / Math.sqrt(F); resid.push(e); ssq += e * e; sumlog += Math.log(F);
+     const PZ = P.map((row) => row[0]!); a = a.map((ak, k) => ak + (PZ[k]! * v) / F); P = P.map((row, i) => row.map((pv, k) => pv - (PZ[i]! * PZ[k]!) / F));
+   }
+   return { ssq, sumlog, n: resid.filter((v) => !Number.isNaN(v)).length, resid };
+ }
+ 
++/** Options for the conditional-likelihood ARIMA fit. */
++interface Arima0Options {
++  /** Nonseasonal ARIMA orders [p, d, q]. */
++  order?: readonly [number, number, number];
++  /** Seasonal ARIMA orders [P, D, Q]. */
++  seasonal?: readonly [number, number, number];
++  /** Seasonal period of the time series. */
++  frequency?: number;
++  /** Whether to include a mean when no differencing is applied. */
++  includeMean?: boolean;
++  /** Prediction-variance convergence threshold; a negative value requests the exact likelihood. */
++  delta?: number;
++}
++
+ /**
+  * stats' `arima0()`: an ARIMA model by maximum likelihood of the differenced series (no diffuse prior; the mean with
+  * `includeMean` when d + D = 0), with R's fast recursions once the prediction variance is within `delta` of its limit
+  * (default 0.01, as R; a negative delta gives the exact likelihood, equal to arima's). Log 84, 87.
+  * Equivalent to R's `arima0()`.
+  *
++ * @param x Time-series observations; missing values trigger the exact-likelihood fallback when the fast recursion is requested.
++ * @param options Nonseasonal and seasonal orders, seasonal period, mean inclusion, and the fast-recursion threshold.
+  * @category Time series
+  */
+-export function arima0(x: readonly number[], options: { order?: readonly [number, number, number]; seasonal?: readonly [number, number, number]; frequency?: number; includeMean?: boolean; delta?: number } = {}): ArimaResult {
++export function arima0(x: readonly number[], options: Arima0Options = {}): ArimaResult {
+   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   options = naOptions(options, ["order", "seasonal"]); // generated: na-normalize.mjs
+   const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0]; const s = options.frequency ?? 1;
+   // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)
+   if (!(s > 0)) throw new RangeError("'frequency' must be positive");
+   const delta0 = options.delta ?? 0.01;
+   let w = tsInput(x, "arima0", { missing: "allow" });
+   // R's warning where missing values make it use the exact likelihood (experiments/fuzz1351-timeseries-arima.json)
+   const naWarning = delta0 >= 0 && w.some((v) => Number.isNaN(v)) ? ["NAs present: setting 'delta' to -1"] : [];
+   const delta = naWarning.length > 0 ? -1 : delta0;
+   for (let k = 0; k < order[1]; k++) w = w.slice(1).map((v, i) => v - w[i]!);
+diff --git a/src/timeseries/stl.ts b/src/timeseries/stl.ts
+index ac1ab4e9..62bcceef 100644
+--- a/src/timeseries/stl.ts
++++ b/src/timeseries/stl.ts
+@@ -147,24 +147,26 @@ export interface StlResult {
+   inner: number;
+   /** The number of outer iterations used. */
+   outer: number;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ }
+ 
+ /**
+  * Seasonal-trend decomposition by loess (Cleveland et al. 1990). Equivalent to R's `stl()`. It differs in that the
+  * robustness weights use the true median of |remainder| (R takes a wrong order statistic for some even-length series:
+  * R bug 19370, see the documentation's departures from R).
+  *
++ * @param x Numeric seasonal time series to decompose.
++ * @param options See {@link StlOptions}.
+  * @category Time series
+  */
+ export function stl(x: readonly number[], options: StlOptions): StlResult {
+   checkOptions(options, STL_KEYS, "stl"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   const y = tsInput(x, "stl"); const n = y.length; const np = options.frequency;
+   if (!(np >= 2) || n <= 2 * np) throw new RangeError("stl: series is not periodic or has less than two periods");
+   if (options.sWindow === undefined) throw new RangeError("argument \"s.window\" is missing, with no default");
+   const periodic = options.sWindow === "periodic";
+   // as R (experiments/check1351-p2f-decomp-probe1.txt): windows below 1 are 1 and jumps below 1 are 1; the numbers of
+   // iterations are truncated, an inner count below 1 leaves the components 0 and an outer one below 0 is 0
+   const win = (w: number): number => nextOdd(Math.max(1, w));
+@@ -315,24 +317,27 @@ export interface SupsmuOptions {
+ /**
+  * Friedman's super smoother (running lines with a cross-validated variable span). Equivalent to R's `supsmu()`.
+  * Observations with a missing or infinite value are left out with R's warning. The
+  * result has the unique x; tied x are ordered by y (as R) and their fits averaged. With tied x and the span `"cv"` the
+  * result differs from R's (R's cross-validation with ties was not found): give a fixed span for such data.
+  *
+  * @example
+  * ```ts
+  * supsmu([1, 2, 3, 4, 5, 6, 7, 8], [1, 3, 2, 5, 4, 6, 7, 6], { span: 0.5 }).y;
+  * ```
+  *
+  * @throws RangeError for a span outside [0, 1], weights of the wrong length, or periodic x outside [0, 1].
++ * @param x Numeric predictor or time values.
++ * @param y Numeric response values corresponding to `x`.
++ * @param options See {@link SupsmuOptions}; controls the smoothing span and periodicity.
+  * @category Smoothing
+  */
+ export function supsmu(x: readonly number[], y: readonly number[], options: SupsmuOptions = {}): {
+   /** The unique x values, sorted. */
+   x: number[];
+   /** The smoothed values at them. */
+   y: number[];
+ } {
+   checkOptions(options, SUPSMU_KEYS, "supsmu"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   y = naNumbers(y); // generated: na-normalize.mjs
+   options = naOptions(options, ["wt"]); // generated: na-normalize.mjs
+@@ -441,34 +446,68 @@ export interface MstlResult {
+   /** The trend component. */
+   trend: number[];
+   /** The seasonal component (absent for a non-seasonal series). */
+   seasonal?: number[];
+   /** The remainder: the series minus the trend and seasonal components (NaN where the series is missing). */
+   remainder: number[];
+   /** The seasonal period used (1 by default). */
+   frequency: number;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ }
+ 
++
++/** Options of {@link mstl}. */
++interface MstlOptions {
++  /** Seasonal period. Default 1 (no seasonal component). */
++  frequency?: number;
++  /** Seasonal LOESS window, or "periodic" for a fixed seasonal pattern. */
++  sWindow?: number | "periodic";
++  /** Use robust STL fitting. Default false. */
++  robust?: boolean;
++}
++
++/** Options of {@link nsdiffs}. */
++interface NsdiffsOptions {
++  /** Seasonal period; required and must exceed 1 for seasonal differencing. */
++  frequency: number;
++  /** Seasonal differencing test: seasonal strength (default "seas") or OCSB. */
++  test?: "seas" | "ocsb";
++  /** Maximum number of seasonal differences. Default 1. */
++  maxD?: number;
++}
++
++/** Options of {@link ocsbTest}. */
++interface OcsbTestOptions {
++  /** Seasonal period; required and must exceed 1. */
++  frequency: number;
++  /** Maximum autoregressive lag considered. Default 0. */
++  maxlag?: number;
++  /** Lag selection: fixed (default), AIC, BIC or AICc.
++ */
++  lagMethod?: "fixed" | "AIC" | "BIC" | "AICc";
++}
++
+ /**
+  * forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is
+  * supsmu(1:n, x).
+  * Equivalent to `forecast::mstl()` in R. As forecast, a seasonal series of at most two periods is an error ("series is not
+  * periodic or has less than two periods"), as are a frequency of 0 or below and fewer than two observed values with
+  * missing ones.
+  *
++ * @param x Numeric time series to decompose.
++ * @param options See {@link MstlOptions}.
+  * @category Time series
+  */
+-export function mstl(x: readonly number[], options: { frequency?: number; sWindow?: number | "periodic"; robust?: boolean } = {}): MstlResult {
++export function mstl(x: readonly number[], options: MstlOptions = {}): MstlResult {
+   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   // forecast's errors (experiments/check1351-p2f-decomp-probe1.txt): a frequency of 0 or below (R's ts()), fewer than
+   // two observed values with missing ones (na.interp), a seasonal series of at most two periods (stl: n = 8 at m = 4)
+   const m = options.frequency ?? 1; const data = tsInput(x, "mstl", { missing: "allow" });
+   if (!(m > 0)) throw new RangeError("'frequency' must be positive");
+   if (data.some(Number.isNaN) && data.filter((v) => !Number.isNaN(v)).length < 2) throw new RangeError("need at least two non-NA values to interpolate");
+   if (m > 1 && data.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
+   return mstlFit(data, options);
+ }
+ 
+ /**
+@@ -487,24 +526,25 @@ export function mstlFit(x: readonly number[], options: { frequency?: number; sWi
+   if (m > 1 && n > 2 * m) {
+     const r = unreported(() => stl(data, { frequency: m, sWindow: options.sWindow ?? 11, robust: options.robust ?? false }));
+     return reported("mstl", { data, trend: r.trend, seasonal: r.seasonal, remainder: r.remainder, frequency: m, warnings: r.warnings });
+   }
+   const t = supsmu(data.map((_, i) => i + 1), data).y;
+   // (R's mstl gives no warning: experiments/check134-C-log.md, 3)
+   return reported("mstl", { data, trend: t, remainder: data.map((v, i) => v - t[i]!), frequency: m, warnings: [] });
+ }
+ 
+ /**
+  * The seasonally adjusted series of an mstl / stl decomposition (data - seasonal). Equivalent to `forecast::seasadj()` in R.
+  *
++ * @param dec Seasonal decomposition returned by {@link mstl} or {@link stl}.
+  * @category Time series
+  */
+ export function seasadj(dec: MstlResult): number[] {
+   return dec.seasonal ? dec.data.map((v, i) => v - dec.seasonal![i]!) : dec.data.slice();
+ }
+ 
+ const variance = (v: readonly number[]): number => {
+   const m = v.reduce((a, b) => a + b, 0) / v.length; return v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1);
+ };
+ 
+ /**
+  * Equal to the first value as all.equal compares, relatively (the mean absolute difference within 1.5e-8 of |x_1|).
+@@ -515,27 +555,29 @@ function nearlyConstant(x: readonly number[]): boolean {
+   const a = x[0]!;
+   let d = 0; for (const v of x) d += Math.abs(v - a);
+   return a === 0 ? d === 0 : d / x.length <= 1.5e-8 * Math.abs(a);
+ }
+ 
+ /**
+  * The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /
+  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
+  * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
+  * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
+  * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
+  *
++ * @param x Numeric seasonal time series.
++ * @param options See {@link NsdiffsOptions}.
+  * @category Time series
+  */
+-export function nsdiffs(x: readonly number[], options: { frequency: number; test?: "seas" | "ocsb"; maxD?: number }): number {
++export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
+   checkOptions(options, NSDIFFS_KEYS, "nsdiffs"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   const m = options.frequency; const maxD = options.maxD ?? 1; const test = options.test ?? "seas";
+   // the tests do not depend on the scale: the series divided by a power of two (exact), so that 1e+-300 works
+   const input = tsInput(x, "nsdiffs", { missing: "allow" });
+   let y = standardise(centred(input.filter(Number.isFinite)));
+   // as forecast: a constant series (without missing values) needs none; a frequency of 1 is an error and one below 1
+   // a warning (experiments/fuzz1351-timeseries-urtest.json)
+   // "constant" as all.equal's comparison with the first value (tolerance 1.5e-8, relative): R gives 0 for 1e8 plus
+   // differences of 1e-12 relative (and, comparing absolutely, for values near 1e-305), and stops at frequency 1 for
+   // other series (UNRESOLVED-ts-2 of briefs/check-1.35.1/p2f-done.ja.md, settled from the cases of
+   // experiments/fuzz1351-timeseries-urtest.json); rStats.js compared exactly
+@@ -564,24 +606,25 @@ export function nsdiffs(x: readonly number[], options: { frequency: number; test
+   while (D < maxD && tryDiff(y)) { D++; y = y.slice(m).map((v, i) => v - y[i]!); if (y.every((v) => v === y[0])) break; }
+   return D;
+ }
+ 
+ /** The limit of the OCSB critical value for large m */
+ const OCSB_LIMIT = -1.652202;
+ 
+ /**
+  * The 5% critical value of the OCSB test for period m. As forecast's `ocsb.test`, a smooth function of log m,
+  * d - exp(a + b log m + c log^2 m), which tends to d = -1.652202 for large m (R's own values at m = 2..400, 500, 730,
+  * 1000 and 8766); a non-integer m is rounded half to even first. Not an R function.
+  *
++ * @param m Seasonal period for which the 5% OCSB critical value is required.
+  * @category Time series
+  */
+ export function ocsbCritical(m: number): number {
+   m = naNumber(m); // generated: na-normalize.mjs
+   const mm = roundHalfEven(m);
+   const i = OCSB_M.indexOf(mm);
+   if (i >= 0) return OCSB_CRITICAL[i]!;
+   // The function behind R's values (experiments/check134-fix-log.md, 1a): log(d - crit) is exactly quadratic in log m
+   // over R's values; d and c are seven-digit decimals, a and b their least-squares fit to R's 403 values (which it
+   // reproduces within 2.2e-16, and R's values at 401 .. 50000 exactly). Before 1.34.0: linear interpolation in log m
+   // and the last value beyond 8766, up to 1.2e-3 off
+   const L = Math.log(mm);
+@@ -614,45 +657,50 @@ function ocsbRegression(y: readonly number[], m: number, L: number, t0: number,
+ 
+ /**
+  * The Osborn-Chui-Smith-Birchenhall test for a seasonal unit root: with w = Delta_m Delta_1 y and L lags, the AR(L)
+  * coefficients a of w by least squares (no mean), then the regression of w_t on w_{t-1..L} and the two auxiliary
+  * series filtered by a, (1 - a(B)) Delta_m y_{t-1} and (1 - a(B)) Delta_1 y_{t-m}, without a constant; the statistic
+  * is the t value of the second (log 41, 80). Equivalent to `forecast::ocsb.test()` in R. A frequency of 1 or below is an error, as R. With `lagMethod` "fixed" (the
+  * default) L = `maxlag` (R's default 0). With "AIC", "BIC" or "AICc" the lags 0..maxlag are compared on a common
+  * sample (the rows of maxlag lags, the prefilter too) by the lm criterion with k = coefficients + 1 (AICc = AIC +
+  * 2k(k + 1) / (n - k - 1), forecast's help), and the chosen L is used. **This departs from R:** forecast 9.0.2 compares
+  * L = 1..maxlag that way but reports and uses one lag fewer than the chosen L (log 89-90, an off-by-one; the user's
+  * decision 2026-11-27 is not to imitate it). Candidates with a perfect fit (and for AICc, n <= k + 1) are skipped.
+  *
++ * @param x Numeric seasonal time series tested for a seasonal unit root.
++ * @param options See {@link OcsbTestOptions}.
+  * @category Time series
+  */
+ export function ocsbTest(
+   x: readonly number[],
+-  options: { frequency: number; maxlag?: number; lagMethod?: "fixed" | "AIC" | "BIC" | "AICc" },
++  options: OcsbTestOptions,
+ ): {
+   /** The test statistic. */
+   statistic: number;
+   /** The critical value for the period. */
+   critical: number;
+   /** The number of lags used. */
+   lagOrder: number;
+   /** R's warnings, each once, in R's order (an empty array when there are none). */
+   warnings: string[];
+ } {
+   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
+   x = naNumbers(x); // generated: na-normalize.mjs
+   // missing values: an error, as R's (log 107)
+   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
+   // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)
+   if (!(m > 1)) throw new RangeError("Data must be seasonal to use `ocsb.test`. Check your ts frequency.");
++  // 1.45.0 (LB16): a negative or fractional maxlag is an error, as forecast's ("argument must be coercible to
++  // non-negative integer" for -1, an error for 0.5; experiments/cs145-lib/p4); -1 gave a statistic
++  if (!(Number.isInteger(maxlag) && maxlag >= 0)) throw new RangeError("'maxlag' must be a non-negative integer");
+   let L = maxlag;
+   if (method !== "fixed" && maxlag > 0) {
+     let best = Infinity; L = 0;
+     for (let cand = 0; cand <= maxlag; cand++) {
+       const f = ocsbRegression(y, m, cand, m + 1 + maxlag, maxlag);
+       const nobs = f.residuals.length; const k = f.rank + 1;
+       if (method === "AICc" && nobs - k - 1 <= 0) continue;
+       const rss = f.residuals.reduce((s, e) => s + e * e, 0);
+       if (!(rss > 0)) continue;
+       const aic = nobs * (Math.log((2 * Math.PI * rss) / nobs) + 1) + 2 * k;
+       const crit = method === "AIC" ? aic : method === "BIC" ? aic - 2 * k + Math.log(nobs) * k : aic + (2 * k * (k + 1)) / (nobs - k - 1);
+       if (crit < best) { best = crit; L = cand; }

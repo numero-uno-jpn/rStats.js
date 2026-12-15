@@ -89,7 +89,9 @@ export function lmDiagnosticsData(
   const used = fit.residuals.flatMap((_, i) => ((fit.weights?.[i] ?? 1) > 0 ? [i] : []));
   // 1.45.0 (LB13): truncated towards 0 and from 0 to the number of points, as plot.lm's id.n (-0.5 and 5.5 of 5 points
   // are drawn, -1 and 6 stop: "'id.n' must be in {1,..,5}"; experiments/cs145-lib/p4, p5); a negative one was taken
-  const idN = Math.trunc(options.idN ?? 3);
+  // 1.45.0 (review R2): the default 3 is cut to the number of points, so that a fit of 1 or 2 used points still works
+  // as before LB13 (R's plot.lm stops there with its default id.n = 3); a given idN out of range is an error, as R
+  const idN = options.idN === undefined ? Math.min(3, used.length) : Math.trunc(options.idN);
   if (!(idN >= 0 && idN <= used.length)) throw new RangeError(`'idN' must be from 0 to ${used.length}`);
   const index = used.map((i) => rowsAll[i] ?? i);
   const fitted = used.map((i) => fit.fittedValues[i]!);

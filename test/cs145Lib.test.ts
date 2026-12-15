@@ -134,10 +134,20 @@ describe("LB13-LB15: plot data and powerRocTest", () => {
     expect(lmDiagnosticsData(f, { idN: 5.5 }).layers.residualsFitted.filter((p) => p.extreme).length).toBe(5);
     expect(lmDiagnosticsData(f, { idN: -0.5 }).layers.residualsFitted.filter((p) => p.extreme).length).toBe(0);
   });
+  it("review R2: the default idN is cut to the number of points (a fit of 2 points worked before LB13)", () => {
+    const f = lm([1, 2], [1.5, 2.5]);
+    expect(lmDiagnosticsData(f).layers.residualsFitted.length).toBe(2);
+    expect(() => lmDiagnosticsData(f, { idN: 3 })).toThrow(/'idN' must be from 0 to 2/);
+  });
   it("LB14 funnelPlotData with an unknown reference is an error (it was the common effect)", () => {
     const m = metagen([0.2, 0.5, -0.1, 0.3], [0.1, 0.2, 0.15, 0.3]);
     expect(() => funnelPlotData(m, { reference: "bad" as never })).toThrow(/should be one of/);
     expect(() => funnelPlotData(rma([0.1, 0.3, 0.2], [0.02, 0.03, 0.02]), { reference: "bad" as never })).toThrow(/should be one of/);
+  });
+  it("review R1: an abbreviated reference is the choice it matches", () => {
+    const m = metagen([0.2, 0.5, -0.1, 0.3], [0.1, 0.2, 0.15, 0.3]);
+    expect(funnelPlotData(m, { reference: "ran" as never })).toEqual(funnelPlotData(m, { reference: "random" }));
+    expect(funnelPlotData(m, { reference: "ran" as never })).not.toEqual(funnelPlotData(m, { reference: "common" }));
   });
   it("LB15 powerRocTest with an unknown focus is an error for one curve too", () => {
     expect(() => powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25, focus: "bad" })).toThrow(/should be one of/);
