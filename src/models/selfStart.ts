@@ -285,7 +285,7 @@ export function SSfol(Dose: number | readonly number[], input: number | readonly
  * @param input Predictor values.
  * @param Asym Upper asymptote of the response.
  * @param b2 Scale parameter inside the outer exponential.
- * @param b3 Positive base raised to the predictor; controls the growth shape.
+ * @param b3 Base parameter raised to the predictor; controls the growth shape.
  *
  * @example
  * ```ts
