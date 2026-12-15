@@ -644,6 +644,9 @@ thead th {
   color: var(--muted);
   font-size: 0.85rem;
 }
+.dataset-meta a {
+  white-space: nowrap;
+}
 .dataset-note {
   font-size: 0.85rem;
   padding: 6px 8px;

@@ -298,7 +298,8 @@ function comparePanel(ctx, entry) {
 function card(ctx, entry) {
   const { ex } = entry;
   const d = ctx.display?.[ex.id];
-  const fn = mainCall(ctx, d ? `${d.code}\n${d.values ?? ""}` : ex.js);
+  // (an example of a sample dataset is named by its analysis, not by the readCsv of its load line)
+  const fn = mainCall(ctx, d ? `${ex.data ? d.code.split("\n").slice(1).join("\n") : d.code}\n${d.values ?? ""}` : ex.js);
   const open = h(
     "button",
     {

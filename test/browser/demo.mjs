@@ -51,6 +51,9 @@ const MIME = {
 const shotsDir = process.env.DEMO_SCREENSHOTS;
 const examplesPath = join(root, "demo", "examples.json");
 const exampleCount = existsSync(examplesPath) ? JSON.parse(readFileSync(examplesPath, "utf8")).examples.length : 0;
+/** The examples on the sample datasets (datasets/; computed only when a tab wants them) */
+const datasetExampleIds = existsSync(examplesPath) ? JSON.parse(readFileSync(examplesPath, "utf8")).examples.filter((e) => e.data).map((e) => e.id) : [];
+const datasetExampleCount = datasetExampleIds.length;
 
 let failures = 0;
 let checks = 0;
@@ -78,6 +81,9 @@ async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, 
   const context = await browser.newContext({ locale: "en-US", viewport: { width: 1280, height: 900 }, ...contextOptions });
   const page = await context.newPage();
   const errors = [];
+  // every request of the page and its workers (the sample datasets must not be fetched when the page opens)
+  const requests = [];
+  context.on("request", (r) => requests.push(r.url()));
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
   page.on("console", (m) => {
     if (m.type() === "error" && cdn === "ok") errors.push(`console: ${m.text()}`);
@@ -109,7 +115,7 @@ async function openDemo(browser, { cdn = "ok", query = "", contextOptions = {}, 
     );
   }
   await page.goto(`${origin}/demo/${query}`);
-  return { context, page, errors };
+  return { context, page, errors, requests };
 }
 
 const settle = (page) => page.waitForTimeout(220);
@@ -809,6 +815,70 @@ async function testDataFiles(page) {
   check("files: a file chosen by the user", (await page.textContent(tid("files-summary"))).startsWith("survey.por"));
 }
 
+/** The Sample datasets tab: the catalog's 12 cards, a dataset read, the examples on the datasets, Japanese */
+async function testDatasets(page, requests) {
+  await page.click(tid("tab-datasets"));
+  await page.waitForFunction(() => document.querySelectorAll('[data-testid="datasets-card"]').length > 0, null, { timeout: 20000 });
+  const cards = await page.$$eval(tid("datasets-card"), (cs) => cs.map((c) => c.dataset.id));
+  check("datasets: the twelve datasets listed", cards.length === 12 && new Set(cards).size === 12, cards.join());
+  const links = await page.$$eval(`${tid("datasets-card")} a`, (as) => as.map((a) => a.getAttribute("href")));
+  check("datasets: a CSV, metadata and NOTICE link and a license link on each card", links.filter((h) => /^\.\.\/datasets\/.*\/data\.csv$/.test(h)).length === 12 && links.filter((h) => h.endsWith("NOTICE.md")).length === 12 && links.filter((h) => h.startsWith("https://creativecommons.org/")).length === 12, links.slice(0, 5).join());
+  const credits = await page.$$eval('[data-testid="datasets-card"] .dataset-credit', (ps) => ps.map((p) => p.textContent));
+  check("datasets: the credit of each dataset (CC BY's attribution)", credits.length === 12 && credits.filter((c) => c.includes("UCI Machine Learning Repository")).length === 6, credits.join(" | ").slice(0, 300));
+  // Palmer Penguins read: 344 rows of 8 columns, the first 20 shown, the code in both languages
+  await page.click(tid("datasets-read-palmer-penguins"));
+  await page.waitForSelector(`${tid("datasets-summary")}[data-id="palmer-penguins"]`, { timeout: 20000 });
+  const size = await page.$eval(tid("datasets-summary"), (e) => [Number(e.dataset.rows), Number(e.dataset.columns)]);
+  check("datasets: Palmer Penguins reads as 344 rows × 8 columns", size[0] === 344 && size[1] === 8, size.join(" × "));
+  const shown = await page.$$eval(`${tid("datasets-data")} tbody tr`, (rs) => rs.length);
+  const na = await page.$$eval(`${tid("datasets-columns")} tbody tr`, (rs) => Object.fromEntries(rs.map((r) => [...r.querySelectorAll("td,th")].map((c) => c.textContent)).map((c) => [c[0], c[2]])));
+  check("datasets: the first 20 rows and the NA counts (sex: 11)", shown === 20 && na.sex === "11" && na.bill_length_mm === "2", `${shown} ${JSON.stringify(na)}`);
+  // (the code is laid out by Prettier and the demo's R formatter: compared without white space)
+  const js = (await page.textContent(tid("datasets-code-js"))).replace(/\s+/g, "");
+  const r = (await page.textContent(tid("datasets-code-r"))).replace(/\s+/g, "");
+  const url = "https://numero-uno-jpn.github.io/rStats.js/datasets/real/palmer-penguins/data.csv";
+  check("datasets: the code reads the published file in JS and R", js.includes(`readCsv(await(awaitfetch("${url}"`) && r.includes(`read.csv("${url}")`), `${js.slice(0, 260)} | ${r.slice(0, 120)}`);
+  check("datasets: the file came from the demo's own site", requests.some((u) => u === `${origin}/datasets/real/palmer-penguins/data.csv`) && !requests.some((u) => u.startsWith("https://numero-uno-jpn.github.io/")));
+  // Bank Marketing: NaN (the original unknown) read as NA
+  await page.click(tid("datasets-read-bank-marketing"));
+  await page.waitForSelector(`${tid("datasets-summary")}[data-id="bank-marketing"]`, { timeout: 30000 });
+  const bank = await page.$$eval(`${tid("datasets-columns")} tbody tr`, (rs) => Object.fromEntries(rs.map((r) => [...r.querySelectorAll("td,th")].map((c) => c.textContent)).map((c) => [c[0], c[2]])));
+  const bankR = await page.textContent(tid("datasets-code-r"));
+  check("datasets: Bank Marketing's NaN read as NA (job 288), in R too", bank.job === "288" && bankR.includes('na.strings = c("NA", "NaN")'), `${JSON.stringify(bank)} ${bankR.slice(-60)}`);
+  // the examples on the datasets: grouped by dataset, every one computed and equal to R
+  const groups = await page.$$eval('[data-testid="panel-datasets"] [data-testid="example-group"]', (gs) => gs.map((g) => g.dataset.group));
+  check("datasets: the examples grouped by dataset (12 groups)", new Set(groups).size === 12, groups.join());
+  await page.waitForFunction((n) => document.querySelectorAll('[data-testid="panel-datasets"] .example-card:not(.status-pending)').length === n, datasetExampleCount, { timeout: 180000 }).catch(() => {});
+  const status = await page.$$eval('[data-testid="panel-datasets"] .example-card', (cs) => cs.map((c) => [c.dataset.id, c.className.replace("example-card status-", "")]));
+  check(`datasets: all ${datasetExampleCount} examples match R`, status.length === datasetExampleCount && status.every(([, s]) => s === "pass"), JSON.stringify(status.filter(([, s]) => s !== "pass")));
+  // an example's code runs from its load line (the file fetched first; the worker has no top-level await)
+  await page.locator('[data-testid="panel-datasets"] [data-testid="example-card"][data-id="ds-penguins-welch"] [data-testid="example-open"]').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="run-modal"]')?.dataset.state === "idle" && document.querySelector('[data-testid="run-out"]').children.length > 0, null, { timeout: 30000 });
+  const code = (await page.inputValue(tid("run-code"))).replace(/\s+/g, "");
+  check("datasets: an example's code has the load line", code.includes("constd=readCsv(await(awaitfetch("), code.slice(0, 300));
+  const out = (await page.textContent(tid("run-out"))) ?? "";
+  check("datasets: ... and runs to its result (the file fetched first)", (await page.$$(tid("run-error"))).length === 0 && (await page.$$(tid("run-htest"))).length === 1, out.slice(0, 300));
+  await page.click(tid("modal-tab-compare"));
+  const rCode = ((await page.textContent(tid("ex-r-code"))) ?? "").replace(/\s+/g, "");
+  check("datasets: R's code in the comparison reads the file too", rCode.includes("d<-read.csv(") && rCode.includes("t.test("), rCode.slice(0, 200));
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector('[data-testid="run-modal"]').open);
+  // Japanese
+  await page.click(tid("lang-toggle"));
+  await settle(page);
+  const ja = {
+    tab: await page.textContent(tid("tab-datasets")),
+    card: await page.textContent(`${tid("datasets-card")}[data-id="iris"] .dataset-name`),
+    summary: await page.textContent(tid("datasets-summary")),
+    group: await page.textContent('[data-testid="panel-datasets"] [data-testid="example-group"] .example-group-title'),
+  };
+  check("datasets: Japanese (tab, cards, the dataset read, the groups)", ja.tab === "サンプルデータ" && ja.card.includes("アヤメ") && ja.summary.includes("行") && ja.group.includes("ペンギン"), JSON.stringify(ja));
+  await page.click(tid("lang-toggle"));
+  await settle(page);
+  check("datasets: English again", (await page.textContent(tid("tab-datasets"))) === "Sample datasets" && (await page.textContent(`${tid("datasets-card")}[data-id="iris"] .dataset-name`)) === "Iris");
+  await noErrors(page, "datasets");
+}
+
 async function testLinalg(page) {
   await page.click(tid("tab-linalg"));
   const ops = await page.$$eval(`${tid("linalg-op")} option`, (os) => os.map((o) => o.value));
@@ -921,9 +991,10 @@ async function testLanguage(page) {
 async function testNoHorizontalScroll(browser) {
   const { context, page, errors } = await openDemo(browser, { contextOptions: { viewport: { width: 360, height: 780 } } });
   await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-  for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
+  for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
     await page.click(tid(`tab-${tab}`));
     await settle(page);
+    if (tab === "datasets") await page.waitForSelector(tid("datasets-card"), { timeout: 20000 });
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
     check(`360px: no horizontal scroll on ${tab}`, w <= 360, String(w));
   }
@@ -941,9 +1012,10 @@ async function screenshots(browser) {
   for (const { name, contextOptions } of configs) {
     const { context, page } = await openDemo(browser, { contextOptions });
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`);
-    for (const tab of ["distributions", "descriptive", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
+    for (const tab of ["distributions", "descriptive", "datasets", "special", "random", "tests", "models", "survival", "meta", "multivariate", "timeseries", "smoothing", "causal", "linalg", "numerics", "plots", "compare"]) {
       await page.click(tid(`tab-${tab}`));
       await settle(page);
+      if (tab === "datasets") await page.waitForSelector(tid("datasets-card"), { timeout: 20000 });
       await page.screenshot({ path: join(shotsDir, `${name}-${tab}.png`), fullPage: true });
       await page.screenshot({ path: join(shotsDir, `${name}-${tab}-top.png`) });
     }
@@ -956,7 +1028,7 @@ const browser = await chromium.launch();
 try {
   // Main run: CDN URL intercepted and served from dist/rstats.js
   {
-    const { context, page, errors } = await openDemo(browser);
+    const { context, page, errors, requests } = await openDemo(browser);
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
     check("status shows the CDN source", (await page.getAttribute(tid("status"), "data-source")) === "cdn");
     // the busy cursor: while the status says loading (style.css), not once ready
@@ -978,6 +1050,9 @@ try {
       ).flatMap((m) => Object.keys(m)),
     ).size;
     check(`status mentions ${exportCount} functions`, (await page.textContent(tid("status"))).includes(String(exportCount)));
+    // the sample datasets are fetched when a tab wants them, not when the page opens (the worker computes the others)
+    await page.waitForTimeout(2000);
+    check("no sample dataset fetched when the page opens", !requests.some((u) => u.includes("/datasets/")), requests.filter((u) => u.includes("/datasets/")).join());
     for (const [name, fn] of [
       ["code blocks", testCodeBlocks],
       ["run modal", testRunModal],
@@ -986,6 +1061,7 @@ try {
       ["random numbers", testRandom],
       ["descriptive statistics", testDescriptive],
       ["data files", testDataFiles],
+      ["sample datasets", (p) => testDatasets(p, requests)],
       ["hypothesis tests", testTests],
       ["area tabs", testAreas],
       ["area forms", testAreaForms],
@@ -1033,8 +1109,10 @@ try {
   {
     const { context, page, errors } = await openDemo(browser);
     await page.waitForSelector(`${tid("status")}[data-state="ready"]`, { timeout: 20000 });
-    const t = await page.evaluate(async () => {
-      const pending = document.querySelectorAll('[data-testid="example-status"].badge-pending').length;
+    const t = await page.evaluate(async (held) => {
+      // (the examples of the sample datasets are held until a tab wants them: not counted, on their cards or in the table)
+      const waiting = () => [...document.querySelectorAll('[data-testid="example-status"].badge-pending')].filter((b) => !held.includes(b.closest("[data-id]")?.dataset.id));
+      const pending = waiting().length;
       // the longest gap between animation frames while the examples are computed
       let worst = 0;
       let last = performance.now();
@@ -1043,13 +1121,13 @@ try {
         const tick = (now) => {
           worst = Math.max(worst, now - last);
           last = now;
-          if (!document.querySelector('[data-testid="example-status"].badge-pending') || now - t0 > 60000) resolve();
+          if (!waiting().length || now - t0 > 60000) resolve();
           else requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
       });
       return { pending, worst: Math.round(worst), total: Math.round(performance.now() - t0) };
-    });
+    }, datasetExampleIds);
     check("examples: pending when the page is ready", t.pending > 0, JSON.stringify(t));
     check("examples: the page stays responsive (no frame gap over 1 s)", t.worst < 1000, JSON.stringify(t));
     console.log(`  examples computed in ${(t.total / 1000).toFixed(1)} s after ready; longest frame gap ${t.worst} ms`);

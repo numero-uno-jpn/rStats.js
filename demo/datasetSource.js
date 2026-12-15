@@ -50,10 +50,11 @@ export const jsLoadLine = (id, file) => `const d = readCsv(await (await fetch(${
 export const rLoadLine = (id, file) => `d <- read.csv(${JSON.stringify(datasetUrl(file))}${rReadOptions(id)})`;
 
 /**
- * `await (await fetch("url")).text()` in a code: the form of jsLoadLine. The [Run] button fetches these texts first
- * (the code runs as a script, where await cannot be used) and gives each to the code as a variable (resolveFetches).
+ * `await (await fetch("url")).text()` in a code: the form of jsLoadLine, also as Prettier lays it out (on several
+ * lines, with a comma after the URL). The [Run] button fetches these texts first (the code runs as a script, where
+ * await cannot be used) and gives each to the code as a variable (resolveFetches).
  */
-export const FETCH_TEXT = /await\s*\(\s*await\s+fetch\(\s*(["'`])([^"'`]+)\1\s*\)\s*\)\s*\.text\(\s*\)/g;
+export const FETCH_TEXT = /await\s*\(\s*await\s+fetch\(\s*(["'`])([^"'`]+)\1\s*,?\s*\)\s*\)\s*\.text\(\s*\)/g;
 
 /** The name of the variable that holds the i-th fetched text */
 export const fetchedName = (i) => `__rsFetched${i}`;

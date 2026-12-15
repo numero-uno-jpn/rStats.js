@@ -43,13 +43,15 @@ export function createDatasetsTab(ctx) {
   const output = h("div", { class: "output", "data-testid": "datasets-output" }, h("p", { class: "hint", i18n: "datasets.empty" }));
   const jsCode = codeBlock("js", "code.js", "datasets-code-js");
   const rCode = codeBlock("r", "code.r", "datasets-code-r");
+  // (shown once a dataset has been read: empty code blocks before that say nothing)
+  const codePanel = h("section", { class: "code-panel", hidden: true }, h("h3", { class: "sub-heading", i18n: "datasets.code" }), h("p", { class: "hint", i18n: "datasets.codeHint" }), h("div", { class: "code-grid" }, rCode.el, jsCode.el));
   const viewer = h(
     "section",
     { class: "card result-card", "data-testid": "datasets-viewer" },
     h("h3", { class: "sub-heading", i18n: "datasets.viewer" }),
     err.el,
     output,
-    h("section", { class: "code-panel" }, h("h3", { class: "sub-heading", i18n: "datasets.code" }), h("p", { class: "hint", i18n: "datasets.codeHint" }), h("div", { class: "code-grid" }, rCode.el, jsCode.el)),
+    codePanel,
   );
   /** The catalog's datasets once fetched, and the dataset shown with its reading */
   let catalog = null;
@@ -133,6 +135,7 @@ export function createDatasetsTab(ctx) {
       h("h4", { class: "sub-heading" }, t("files.rows", Math.min(result.nrow, PREVIEW_ROWS), count(result.nrow))),
       table(["", ...names], rows, { testid: "datasets-data", className: "data-table compact" }),
     );
+    codePanel.hidden = false;
     jsCode.set([ctx.importLine(["readCsv"]), jsLoadLine(d.id, d.file), "d;"].join("\n"));
     rCode.set(`${rLoadLine(d.id, d.file)}\nstr(d)`);
   }
