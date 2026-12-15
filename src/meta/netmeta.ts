@@ -694,15 +694,31 @@ export interface NetcombResult {
 }
 
 /**
+ * Options for the additive component network meta-analysis.
+ */
+interface DiscombOptions {
+  /** Treatment label whose component is treated as inactive and omitted from the component estimates. */
+  inactive?: string;
+  /** Separator used to split combination-treatment labels into component names. */
+  sep?: string;
+}
+
+/**
  * The additive component network meta-analysis (netmeta's `netcomb()` / `discomb()`, Ruecker et al. 2020; the network
  * may be disconnected): treatments are "+"-joined components; the components' effects by weighted least squares on
  * X = B C (C treatment by component, the `inactive` treatment left out), Q.additive the weighted residual sum of squares
  * on comparisons - rank(X) df, tau2 by the DL generalisation with the additive hat matrix (two-arm studies; log 77).
  * Equivalent to `netmeta::discomb()` in R.
  *
+ * @param TE Direct treatment-effect estimates for each comparison.
+ * @param seTE Standard errors corresponding to the treatment-effect estimates.
+ * @param treat1 First treatment label for each comparison; combination labels are split into components.
+ * @param treat2 Second treatment label for each comparison; combination labels are split into components.
+ * @param studlab Study identifier for each direct comparison.
+ * @param options Inactive component and separator used in combination-treatment labels.
  * @category Meta-analysis
  */
-export function discomb(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: { inactive?: string; sep?: string } = {}): NetcombResult {
+export function discomb(TE: readonly number[], seTE: readonly number[], treat1: readonly string[], treat2: readonly string[], studlab: readonly string[], options: DiscombOptions = {}): NetcombResult {
   checkOptions(options, DISCOMB_KEYS, "discomb"); // generated: option-keys.mjs
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
