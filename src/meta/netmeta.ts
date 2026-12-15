@@ -837,7 +837,21 @@ const roundTo = (x: number, digits: number): number => (Number.isFinite(x) ? Num
  *
  * @category Meta-analysis
  */
-export function netleague(fit: NetmetaResult, options: { random?: boolean; digits?: number; bracket?: "(" | "["; separator?: string } = {}): string[][] {
+/** Options of {@link netleague}. */
+interface NetleagueOptions {
+  /** Use random-effects (default) or common-effect network estimates. */
+  random?: boolean;
+  /** Number of decimal places for estimates and interval limits. Default 2. */
+  digits?: number;
+  /** Opening bracket for confidence intervals. Default "(". */
+  bracket?: "(" | "[";
+  /** Separator between lower and upper confidence limits. Default " to ". * @param fit A fitted network meta-analysis returned by {@link netmeta}.
+ * @param options See {@link NetleagueOptions}.
+ */
+  separator?: string;
+}
+
+export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): string[][] {
   checkOptions(options, NETLEAGUE_KEYS, "netleague"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const digits = options.digits ?? 2;
   // (R's message for a negative digits; a fractional one, which R's round takes, is an error here)
